@@ -41,7 +41,12 @@ function sum(rows, field) {
   return total;
 }
 function ratio(n, d) {
-  return n === null || d === null || d === 0 ? null : Math.round((n / d) * 10000) / 10000;
+  if (n === null || d === null || d === 0) return null;
+  const value = n / d;
+  requireThat(Number.isFinite(value), "razão excede representação numérica");
+  const rounded = Math.round(value * 10000) / 10000;
+  requireThat(Number.isFinite(rounded), "razão arredondada excede representação numérica");
+  return rounded;
 }
 function summarize(rows, complete) {
   const totals = Object.fromEntries(["spendMinor", "impressions", "clicks", "conversions", "revenueMinor"].map((field) => [field, complete ? sum(rows, field) : null]));

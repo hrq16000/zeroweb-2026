@@ -61,3 +61,11 @@ test("agregação não transforma parcial em zero", () => {
   assert.equal(google.current.spendMinor, 28000);
   assert.equal(google.current.costPerConversionMinor, null);
 });
+
+test("rejeita razão não finita e overflow no arredondamento antes de serializar", () => {
+  const input = demoInput();
+  input.current.rows[0].conversions = Number.MIN_VALUE;
+  assert.throws(() => buildPaidMediaReport(input), /razão excede representação numérica/);
+  input.current.rows[0].conversions = 1e-303;
+  assert.throws(() => buildPaidMediaReport(input), /razão arredondada excede representação numérica/);
+});
