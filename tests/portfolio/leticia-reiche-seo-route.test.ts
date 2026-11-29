@@ -16,14 +16,29 @@ describe("Letícia Reiche — demonstração restrita R13", () => {
   });
   it("não permite descoberta, publicação ou indexação comercial", () => {
     const item = JSON.parse(read("src/config/portfolio-catalog.json")).find((x: any) => x.slug === "leticia-reiche");
-    const manifest = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects["leticia-reiche"];
+    const managed = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects;
+    const manifest = JSON.parse(read("docs/portfolio/drafts/leticia-reiche-manifest.json"));
+    expect(managed["leticia-reiche"]).toBeUndefined();
     expect(item).toBeUndefined();
     const draft = JSON.parse(read("docs/portfolio/drafts/leticia-reiche-catalog.json"));
     expect(draft.status).toBe("draft"); expect(draft.live).toBe(false); expect(draft.indexable).toBe(false);
     expect(isPublicPortfolioCatalogItem(draft)).toBe(false);
+    expect(manifest.slug).toBe("leticia-reiche");
     expect(manifest.stage).toBe("design"); expect(manifest.decision).toBe("QA_AND_CLIENT_APPROVAL_PENDING");
+    expect(manifest.publicationException.mode).toBe("preview-only");
+    expect(manifest.publicationException.authorizedPublicPresentation).toBe(false);
+    expect(manifest.publicationException.indexable).toBe(false);
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("QA_PENDING"))).toBe(true);
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("CLIENT_APPROVAL_PENDING"))).toBe(true);
+  });
+  it("restringe o ambiente de QA local e verifica o aviso realmente exibido", () => {
+    const runner = read("scripts/preview-prod.mjs");
+    const visual = read("scripts/playwright-visual-regression.mjs");
+    expect(runner).toContain('process.env.VERCEL_ENV === "preview"');
+    expect(runner).toContain('PASSTHROUGH.VERCEL_ENV = "preview"');
+    expect(runner).toContain('"--ip", "127.0.0.1"');
+    expect(visual).toContain('page.locator("body").innerText()');
+    expect(visual).toContain("prévia não informa caráter não oficial");
   });
   it("usa somente identidade autoral e remove campanha sem confirmação", () => {
     const page = read("src/components/site/LeticiaReichePreviewPage.tsx");

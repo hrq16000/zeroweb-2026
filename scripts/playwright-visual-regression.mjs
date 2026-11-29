@@ -280,8 +280,9 @@ async function capture(context, route, viewport) {
       if (navigation?.status() !== 200) throw new Error(`prévia retornou HTTP ${navigation?.status() ?? "sem resposta"}`);
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
       if (!robots?.includes("noindex")) throw new Error("prévia sem noindex");
-      const content = (await page.locator("main").innerText()).toLowerCase();
-      if (!content.includes("não oficial")) throw new Error("prévia não informa caráter não oficial");
+      // O aviso pode estar antes do main ou no rodapé; innerText lê o texto renderizado.
+      const content = await page.locator("body").innerText();
+      if (!/não (?:é (?:o )?site )?oficial/i.test(content)) throw new Error("prévia não informa caráter não oficial");
     }
     await page.addStyleTag({ content: FREEZE_CSS }).catch(() => {});
     // Estabiliza a captura: imagens decodificadas + fontes prontas, com teto de tempo.
