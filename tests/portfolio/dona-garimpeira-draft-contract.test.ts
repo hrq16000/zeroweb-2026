@@ -62,6 +62,28 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     expect(component).not.toContain("mailto:");
   });
 
+  test("contact stays fail-closed while WhatsApp and funnel remain unverified", () => {
+    const contact = parse(`docs/portfolio/drafts/${slug}-contact.json`);
+    expect(contact.provenance.status).toBe("CONFIGURED_UNVERIFIED");
+    expect(contact.provenance.verifiedAt).toBeNull();
+    const funnel = parse(`docs/portfolio/drafts/${slug}-funnel-contract.json`);
+    expect(funnel.status).toBe("draft");
+    expect(funnel.publicationAllowed).toBe(false);
+
+    const page = read("src/components/site/DonaGarimpeiraBrechoPage.tsx");
+    expect(page).toContain("DonaGarimpeiraContactNotice");
+    const notice = read("src/components/site/DonaGarimpeiraOfflineFunnel.tsx");
+    expect(notice).toContain("export function DonaGarimpeiraContactNotice");
+    expect(notice).toContain("Atendimento em preparação");
+    expect(notice).not.toContain("useServerFn");
+    expect(notice).not.toContain("dynamic-funnel.functions");
+    expect(notice).not.toContain("sessionStorage");
+    expect(notice).not.toContain("submitFunnel");
+    expect(notice).not.toContain("<form");
+    expect(notice).not.toContain("<input");
+    expect(notice).not.toContain("wa.me/");
+  });
+
   test("funnel SQL stays inert until real database schema is verified", () => {
     expect(existsSync(resolve(process.cwd(), "supabase/migrations/20261102170400_seed_dona_garimpeira_brecho_funnel.sql"))).toBe(false);
     const sql = read("docs/portfolio/drafts/dona-garimpeira-brecho-funnel-seed.sql");

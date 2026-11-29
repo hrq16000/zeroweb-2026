@@ -15,7 +15,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { DonaGarimpeiraOfflineFunnel, type DonaGarimpeiraInterest } from "./DonaGarimpeiraOfflineFunnel";
+import { DonaGarimpeiraContactNotice, type DonaGarimpeiraInterest } from "./DonaGarimpeiraContactNotice";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
@@ -400,7 +400,7 @@ export function DonaGarimpeiraBrechoPage({ onPreviewInterest }: { onPreviewInter
         </footer>
       </main>
       {!onPreviewInterest && (
-        <DonaGarimpeiraOfflineFunnel
+        <DonaGarimpeiraContactNotice
           interest={offlineInterest}
           onClose={() => setOfflineInterest(null)}
         />
