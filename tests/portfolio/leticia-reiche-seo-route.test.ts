@@ -31,5 +31,8 @@ describe("Letícia Reiche — demonstração restrita R13", () => {
     expect(page).toContain("não é site oficial");
     expect(page).not.toMatch(/Jotform|jotform|iframe|Natal 2026|40%|Belford Roxo/);
     expect(brand.authored).toBe(true); expect(brand.brandReview).toBe("PENDING_CLIENT_APPROVAL");
+    const assets = JSON.parse(read("src/config/portfolio-assets.json"));
+    expect(assets.clients["leticia-reiche"]).toBeUndefined();
+    expect(page).toContain("/images/leticia-reiche/logo.svg");
   });
 });
