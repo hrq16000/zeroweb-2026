@@ -2285,7 +2285,7 @@
       "slug": "leticia-reiche",
       "lifecycleContract": 1,
       "contractVersion": 4,
-      "stage": "ready",
+      "stage": "design",
       "lifecycle": {
         "intake": "complete",
         "entityDiscovery": "complete",
@@ -2364,6 +2364,7 @@
         "notes": "A aprovação visual será registrada somente após capturas Chromium reais em 390, 768 e 1440 px."
       },
       "blockers": [
+        "QA_PENDING: capturas de 390/768/1440 e revisão visual independente antes de declarar READY.",
         "CLIENT_APPROVAL_PENDING: autorização escrita para uso público do nome, identidade conceitual e informações do briefing; sem isso a rota permanece somente em Preview e noindex."
       ],
       "warnings": [
@@ -2401,9 +2402,9 @@
       "notes": {
         "enrichment": "docs/portfolio/enrichment/leticia-reiche.json",
         "mediaPlan": "docs/portfolio/media-plans/leticia-reiche.json",
-        "decision": "B — tecnicamente concluído, aguardando somente aprovação escrita da profissional."
+        "decision": "QA técnico e aprovação escrita da profissional pendentes."
       },
-      "decision": "B_TECHNICALLY_COMPLETE_AWAITING_CLIENT"
+      "decision": "QA_AND_CLIENT_APPROVAL_PENDING"
     }
   }
 }

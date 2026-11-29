@@ -2,7 +2,7 @@
 
 ## Decisão R13
 
-**Estado:** B — tecnicamente concluído, aguardando aprovação da profissional.  
+**Estado:** Implementação preparada; homologação técnica e aprovação da profissional pendentes.  
 **Rota:** somente Preview (/portfolio-preview/leticia-reiche).  
 **Publicação comercial:** não autorizada/documentada.  
 **Formulário, WhatsApp e coleta de dados:** desativados.
@@ -31,9 +31,11 @@ O telefone anteriormente citado foi removido deste registro e não é tratado co
 - Sem formulário, iframe Jotform, agenda, WhatsApp, reserva ou coleta de dados.
 - Nenhum contato comercial é encaminhado.
 
-## Única ação externa
+## Aprovação comercial e QA
 
 A profissional deve aprovar por escrito o uso público do nome, da identidade conceitual e das informações do briefing. Até essa resposta, a demonstração permanece restrita e não indexável.
+
+A revisão visual em capturas reais 390/768/1440 deve ser concluída antes de declarar READY. A captura inicial não é uma comparação aprovada.
 
 ## Evidência
 

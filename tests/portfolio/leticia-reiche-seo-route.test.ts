@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
+import { isPublicPortfolioCatalogItem } from "@/lib/portfolio-public-catalog";
 const read = (path: string) => readFileSync(path, "utf8");
 describe("Letícia Reiche — demonstração restrita R13", () => {
   it("mantém somente a rota de Preview protegida, canônica e noindex", () => {
@@ -16,8 +17,10 @@ describe("Letícia Reiche — demonstração restrita R13", () => {
     const item = JSON.parse(read("src/config/portfolio-catalog.json")).find((x: any) => x.slug === "leticia-reiche");
     const manifest = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects["leticia-reiche"];
     expect(item.status).toBe("draft"); expect(item.live).toBe(false); expect(item.indexable).toBe(false);
-    expect(manifest.stage).toBe("ready"); expect(manifest.decision).toBe("B_TECHNICALLY_COMPLETE_AWAITING_CLIENT");
-    expect(manifest.blockers).toHaveLength(1);
+    expect(isPublicPortfolioCatalogItem(item)).toBe(false);
+    expect(manifest.stage).toBe("design"); expect(manifest.decision).toBe("QA_AND_CLIENT_APPROVAL_PENDING");
+    expect(manifest.blockers.some((blocker: string) => blocker.startsWith("QA_PENDING"))).toBe(true);
+    expect(manifest.blockers.some((blocker: string) => blocker.startsWith("CLIENT_APPROVAL_PENDING"))).toBe(true);
   });
   it("usa somente identidade autoral e remove campanha sem confirmação", () => {
     const page = read("src/components/site/LeticiaReichePreviewPage.tsx");
