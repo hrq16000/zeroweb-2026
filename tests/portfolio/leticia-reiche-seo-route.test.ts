@@ -17,8 +17,10 @@ describe("Letícia Reiche — demonstração restrita R13", () => {
   it("não permite descoberta, publicação ou indexação comercial", () => {
     const item = JSON.parse(read("src/config/portfolio-catalog.json")).find((x: any) => x.slug === "leticia-reiche");
     const manifest = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects["leticia-reiche"];
-    expect(item.status).toBe("draft"); expect(item.live).toBe(false); expect(item.indexable).toBe(false);
-    expect(isPublicPortfolioCatalogItem(item)).toBe(false);
+    expect(item).toBeUndefined();
+    const draft = JSON.parse(read("docs/portfolio/drafts/leticia-reiche-catalog.json"));
+    expect(draft.status).toBe("draft"); expect(draft.live).toBe(false); expect(draft.indexable).toBe(false);
+    expect(isPublicPortfolioCatalogItem(draft)).toBe(false);
     expect(manifest.stage).toBe("design"); expect(manifest.decision).toBe("QA_AND_CLIENT_APPROVAL_PENDING");
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("QA_PENDING"))).toBe(true);
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("CLIENT_APPROVAL_PENDING"))).toBe(true);

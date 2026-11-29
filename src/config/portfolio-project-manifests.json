@@ -2300,8 +2300,8 @@
         "seo": "complete",
         "funnel": "complete",
         "cover": "complete",
-        "qa": "pending",
-        "publish": "pending"
+        "qa": "in_progress",
+        "publish": "not_started"
       },
       "compositionContract": 0,
       "individualSiteContract": {
@@ -2333,7 +2333,7 @@
             "desativado até autorização comercial"
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "catálogo draft/live=false/indexable=false; somente rota Preview protegida"
+            "registro draft isolado em docs/portfolio/drafts/leticia-reiche-catalog.json; fora do catálogo público; somente rota Preview protegida"
           ]
         }
       },
@@ -2350,7 +2350,7 @@
         ]
       },
       "visualQa": {
-        "status": "PENDING_TARGETED_CI",
+        "status": "NOT_EXECUTED",
         "checkedAt": "2026-11-28",
         "viewports": [
           390,

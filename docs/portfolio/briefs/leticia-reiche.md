@@ -27,7 +27,7 @@ O telefone anteriormente citado foi removido deste registro e não é tratado co
 
 - Página visual responsiva preparada em rota protegida de Preview.
 - Metadados com canonical e noindex,nofollow,noarchive,noimageindex.
-- Catálogo em draft, live=false, indexable=false.
+- Registro de catálogo em `docs/portfolio/drafts/leticia-reiche-catalog.json` (draft, live=false, indexable=false), fora da vitrine e das configurações públicas.
 - Sem formulário, iframe Jotform, agenda, WhatsApp, reserva ou coleta de dados.
 - Nenhum contato comercial é encaminhado.
 

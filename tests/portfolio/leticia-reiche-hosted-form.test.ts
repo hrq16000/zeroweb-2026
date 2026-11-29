@@ -15,6 +15,6 @@ describe("Letícia Reiche — handoff comercial desativado", () => {
     expect(enrichment.identity.telephone.value).toBeNull();
     expect(enrichment.identity.telephone.confirmedAsWhatsapp).toBe(false);
     expect(enrichment.researchLedger.phoneSearch.queries.every((query: string) => !/\\d(?:[\\s()+.-]*\\d){8,}/.test(query))).toBe(true);
-    expect(whatsapp.contacts["leticia-reiche"]?.whatsapp ?? null).toBeNull();
+    expect(whatsapp.contacts["leticia-reiche"]).toBeUndefined();
   });
 });
