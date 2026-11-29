@@ -61,7 +61,7 @@
 .lr-visual-seal span {font-family:Georgia,serif;font-style:italic;}
 .lr-visual-seal b {font-family:Georgia,serif;font-size:23px;line-height:1.05;text-align:center;font-weight:400;}
 .lr-visual-seal svg {margin-top:6px;color:#b59b68;}
-.lr-visual-caption {padding-top:25px;text-align:right;font-size:10px;color:#926e79;letter-spacing:.16em;font-weight:700;}
+.lr-visual-caption {padding-top:52px;text-align:right;font-size:10px;color:#926e79;letter-spacing:.16em;font-weight:700;}
 .lr-care-section { padding:110px clamp(25px,8vw,130px) 90px;background:#fffdf9; }
 .lr-care-heading { display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);column-gap:6vw;align-items:end;margin-bottom:36px; }
 .lr-care-heading .lr-eyebrow { grid-column:1/-1;margin-bottom:12px; }
@@ -185,7 +185,7 @@
  .lr *, .lr *::before, .lr *::after {scroll-behavior:auto!important;transition:none!important;animation:none!important;}
 }
 
-/* Jotform é carregado somente após interação; não impacta o LCP da prévia. */
+/* Aviso de privacidade da prévia; nenhum formulário fica ativo. */
 .lr-request-privacy { max-width:670px;border-left:3px solid #ab667b;background:#fff0ec;padding:17px 21px;margin-top:20px; }
 .lr-request-privacy strong {font-family:Georgia,serif;font-size:19px;font-weight:400;color:#682e46;}
 .lr-request-paper .lr-request-privacy p {font-size:12px!important;color:#715263!important;line-height:1.7;margin:8px 0 0;}

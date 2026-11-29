@@ -16,7 +16,7 @@ describe("Assistência Microondas Santos · asset LCP do header", () => {
   });
 
   test("preserva hero e funil", () => {
-    expect(source).toContain('src="/images/assistencia-microondas-santos/hero.png"');
+    expect(source).toContain('src="/images/_generated/assistencia-microondas-santos/hero.webp"');
     expect(source).toContain('clientKey="assistencia-microondas-santos"');
     expect(source).toContain("Solicitar atendimento");
   });

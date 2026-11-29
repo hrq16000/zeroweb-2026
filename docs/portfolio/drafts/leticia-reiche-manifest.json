@@ -67,21 +67,21 @@
     ]
   },
   "visualQa": {
-    "status": "NOT_EXECUTED",
-    "checkedAt": "2026-11-28",
+    "status": "INITIAL_CAPTURE_PASS_REVIEW_FIX_PENDING",
+    "checkedAt": "2026-11-29",
     "viewports": [
       390,
       768,
       1440
     ],
-    "evidence": "Aguardando execução do workflow direcionado R13; não declarar PASS antes do run."
+    "evidence": "Run 46294714447, job 141445957675, artifact 15323830993: 3 capturas iniciais Chromium; revisadas. Ajuste de espaçamento da legenda e checagem interativa requerem nova confirmação no HEAD corrigido; sem aprovação de baseline histórica."
   },
   "perceptualReview": {
-    "status": "PENDING_TARGETED_CI",
-    "notes": "A aprovação visual será registrada somente após capturas Chromium reais em 390, 768 e 1440 px."
+    "status": "INITIAL_CAPTURES_REVIEWED",
+    "notes": "390/768/1440 inspecionadas; CTA e aviso visíveis. Legenda do tablet encostava na sombra da ilustração, corrigido padding. Novo QA verifica a página inteira, seleção e bloqueio de formulário."
   },
   "blockers": [
-    "QA_PENDING: capturas de 390/768/1440 e revisão visual independente antes de declarar READY.",
+    "QA_PENDING: confirmar correção de espaçamento e QA interativo da revisão; capturas iniciais 3/3 aprovadas na execução 46294714447.",
     "CLIENT_APPROVAL_PENDING: autorização escrita para uso público do nome, identidade conceitual e informações do briefing; sem isso a rota permanece somente em Preview e noindex."
   ],
   "warnings": [
@@ -113,7 +113,7 @@
     "indexable": false,
     "followUp": "Após aprovação escrita, abrir revisão comercial específica; só então decidir eventual publicação e indexação."
   },
-  "lastUpdatedAt": "2026-11-28",
+  "lastUpdatedAt": "2026-11-29",
   "routeFile": "src/routes/portfolio-preview.leticia-reiche.tsx",
   "creativeBriefFile": "docs/portfolio/briefs/leticia-reiche.md",
   "notes": {

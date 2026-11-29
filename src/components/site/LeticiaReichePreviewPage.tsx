@@ -39,7 +39,7 @@ export function LeticiaReichePreviewPage() {
         <nav className="lr-nav" aria-label="Navegação da prévia">
           <a href="#cuidados">Cuidados</a>
           <a href="#processo">Como funciona</a>
-          <a href="#solicitar">Como agendar</a>
+          <a href="#solicitar">Limites da prévia</a>
         </nav>
         <a className="lr-header-action" href="#cuidados">Ver cuidados <ArrowRight size={17} aria-hidden="true" /></a>
       </header>

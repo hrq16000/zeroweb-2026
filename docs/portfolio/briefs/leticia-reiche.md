@@ -36,7 +36,7 @@ O telefone anteriormente citado foi removido deste registro e não é tratado co
 
 A profissional deve aprovar por escrito o uso público do nome, da identidade conceitual e das informações do briefing. Até essa resposta, a demonstração permanece restrita e não indexável.
 
-A revisão visual em capturas reais 390/768/1440 deve ser concluída antes de declarar READY. A captura inicial não é uma comparação aprovada.
+Capturas iniciais Chromium em 390/768/1440 concluídas no run 46294714447, job 141445957675 (artifact 15323830993), e inspecionadas. Incluído ajuste pontual de espaçamento da legenda, checagens de navegação/seleção, ausência de coleta e captura de página inteira para o próximo HEAD. Nenhuma baseline histórica regravada. O gate global segue exigido para integração.
 
 ## Evidência
 

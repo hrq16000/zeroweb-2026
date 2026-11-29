@@ -79,7 +79,7 @@
     "privacy": "Nenhum dado é coletado; formulário, iframe, WhatsApp e agenda desativados.",
     "formProvider": null,
     "formUrl": null,
-    "formNotes": "Formulário de demonstração, incorporado à rota de preview por consentimento e carregado após clique; sem API Supabase, slot ou redirect WhatsApp. Sem publicação oficial.",
+    "formNotes": "Prévia estritamente demonstrativa: nenhum formulário, iframe, coleta de dados, reserva ou encaminhamento de mensagens está ativo.",
     "canonical": "https://0web.com.br/portfolio-preview/leticia-reiche"
   }
 }

@@ -322,6 +322,34 @@ async function capture(context, route, viewport) {
         throw new Error("imagem administrada ausente na Production: " + route.name);
       }
     }
+    if (route.name === "preview-leticia-reiche") {
+      const root = page.locator('[data-page-mode="preview-only"]');
+      if (await root.count() !== 1) throw new Error("prévia Letícia ausente");
+      if (await root.locator('form, iframe, a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"], a[href*="whatsapp.com"]').count()) {
+        throw new Error("prévia Letícia expõe coleta ou contato ativo");
+      }
+      const pedicure = root.getByRole("button", { name: /Pedicure/i });
+      const manicure = root.getByRole("button", { name: /Manicure/i });
+      // Espera a hidratação e exige estado interativo real; não basta renderizar HTML.
+      await pedicure.click();
+      await page.waitForFunction(() => document.querySelector(".lr-care-summary")?.textContent?.includes("Pedicure"));
+      if (await pedicure.getAttribute("aria-pressed") !== "true") throw new Error("seleção Pedicure não atualizada");
+      const disabled = root.getByRole("button", { name: /Agendamento indisponível/ });
+      if (!(await disabled.isDisabled())) throw new Error("agendamento ativo sem autorização");
+      for (const id of ["cuidados", "processo", "solicitar"]) {
+        if (await root.locator("#" + id).count() !== 1) throw new Error("âncora ausente: " + id);
+      }
+      await manicure.click();
+      await page.waitForFunction(() => document.querySelector(".lr-care-summary")?.textContent?.includes("Manicure"));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) {
+        throw new Error("overflow horizontal na prévia Letícia");
+      }
+      console.log("[visual] Letícia " + viewport.width + "px: navegação, seleção responsiva e bloqueio comercial OK");
+      if (update && process.env.VISUAL_BASELINE_DIR === "seo-reports/visual-r13-candidate") {
+        await page.screenshot({ path: join(outDir, route.name + "-" + viewport.name + "-full.png"), fullPage: true, animations: "disabled", timeout: routeTimeout });
+      }
+    }
     await page.waitForTimeout(settleMs);
     await page.evaluate(HIDE_FIXED_LAYERS).catch(() => {});
     let buffer = await page.screenshot({ timeout: routeTimeout, animations: "disabled" });

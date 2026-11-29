@@ -213,7 +213,7 @@
     "WhatsApp comercial do telefone informado",
     "direitos de uso do material promocional e fotos reais"
   ],
-  "lifecycleRecommendation": "Pesquisa inicial concluída; prosseguir R2 em PR isolada após direção autoral e com conteúdo transparente. Não inserir manifesto stage=ready, publicar URL, vincular telefone como WhatsApp ou afirmar agendamento funcional ainda.",
+  "lifecycleRecommendation": "Implementação isolada e capturas iniciais concluídas; homologação da revisão pontual e aprovação escrita da profissional ainda pendentes. Sem ativar coleta ou indexação.",
   "safeguards": {
     "noDNSChanges": true,
     "noLovable": true,
@@ -226,5 +226,94 @@
     "formEnabled": false,
     "whatsappEnabled": false,
     "telephoneWithheld": true
-  }
+  },
+  "sources": [
+    {
+      "type": "USER_SUPPLIED_ARTWORK",
+      "url": null,
+      "status": "BRIEFING_NOT_AUTHORIZED_FOR_PUBLIC_USE"
+    },
+    {
+      "type": "OPERATOR_MESSAGE",
+      "url": null,
+      "status": "UNVERIFIED_LOCALITY"
+    }
+  ],
+  "google": {
+    "placeId": null,
+    "dataId": null,
+    "cid": null,
+    "status": "NOT_VERIFIED"
+  },
+  "social": {
+    "instagram": {
+      "searched": true,
+      "handle": null,
+      "url": null,
+      "latestSix": [],
+      "status": "NOT_VERIFIED"
+    },
+    "facebook": {
+      "searched": true,
+      "url": null,
+      "status": "NOT_VERIFIED"
+    },
+    "other": []
+  },
+  "location": {
+    "street": null,
+    "number": null,
+    "neighborhood": null,
+    "city": "Belford Roxo",
+    "state": "RJ",
+    "postalCode": null,
+    "country": "BR",
+    "source": "OPERATOR_MESSAGE",
+    "status": "UNVERIFIED_NOT_PUBLISHED"
+  },
+  "reviews": {
+    "items": [],
+    "status": "NO_VERIFIED_REVIEWS"
+  },
+  "facts": [
+    {
+      "claim": "Nome e categorias informados no briefing",
+      "source": "USER_SUPPLIED_ARTWORK",
+      "status": "UNVERIFIED"
+    },
+    {
+      "claim": "Localidade informada no briefing",
+      "source": "OPERATOR_MESSAGE",
+      "status": "UNVERIFIED"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Identidade comercial não resolvida",
+      "status": "PENDING_PROFESSIONAL_CONFIRMATION",
+      "resolution": "Não associar perfis homônimos nem contato; não publicar até aprovação escrita."
+    }
+  ],
+  "generatedAssets": [
+    {
+      "path": "public/images/leticia-reiche/logo.svg",
+      "sourceType": "ORIGINAL_GRAPHIC_SVG",
+      "status": "CONCEPT_ONLY_PENDING_CLIENT_APPROVAL"
+    },
+    {
+      "path": "public/images/leticia-reiche/editorial.svg",
+      "sourceType": "ORIGINAL_GRAPHIC_SVG",
+      "status": "CONCEPT_ONLY_PENDING_CLIENT_APPROVAL"
+    },
+    {
+      "path": "public/images/leticia-reiche/capa-card.svg",
+      "sourceType": "ORIGINAL_GRAPHIC_SVG",
+      "status": "CONCEPT_ONLY_PENDING_CLIENT_APPROVAL"
+    },
+    {
+      "path": "public/images/leticia-reiche/social-og.svg",
+      "sourceType": "ORIGINAL_GRAPHIC_SVG",
+      "status": "CONCEPT_ONLY_PENDING_CLIENT_APPROVAL"
+    }
+  ]
 }
