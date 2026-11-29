@@ -26,7 +26,7 @@ try {
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
       assert.match(robots || "", /index,follow/, "portfólio publicado deve permitir rastreamento");
       assert.doesNotMatch(robots || "", /noindex/, "portfólio comercial não pode estar noindex");
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://0web.com.br/portfolio/agropet-filt");
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://www.0web.com.br/portfolio/agropet-filt");
       await page.evaluate(() => document.fonts?.ready);
       await page.screenshot({ path: out + "/" + width + ".png", fullPage: true, animations: "disabled", timeout: 30000 });
       const overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
