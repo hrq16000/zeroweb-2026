@@ -41,6 +41,7 @@ describe("Performance das imagens — Denise e Santos", () => {
       expect(priorities[0]).toContain('managedField="heroImageUrl"');
     }
     const flyer = imageTags(santos).find(tag => tag.includes("/flyer.webp"))!;
-    expect(flyer).toContain("width={1040} height={545}");
+    expect(flyer).toContain("width={1040}");
+    expect(flyer).toContain("height={545}");
   });
 });
