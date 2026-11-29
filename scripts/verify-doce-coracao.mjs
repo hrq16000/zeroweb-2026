@@ -51,11 +51,11 @@ try {
       }
       const sitemap = await context.request.get(base + "/sitemap-portfolio.xml");
       assert.equal(sitemap.status(), 200, "sitemap de portfólios disponível");
-      const ownUrl = "https://0web.com.br/portfolio/" + slug;
+      const ownUrl = "https://www.0web.com.br/portfolio/" + slug;
       assert.equal((await sitemap.text()).includes("<loc>" + ownUrl + "</loc>"), !demo,
         "sitemap deve refletir exatamente o estado comercial");
       assert.equal(await page.locator('link[rel="canonical"]').first().getAttribute("href"),
-        "https://0web.com.br/portfolio/" + slug);
+        "https://www.0web.com.br/portfolio/" + slug);
       assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content") || "").includes(slug));
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
       assert.ok(schemas.some(s => s.includes("Bakery")), "schema Bakery");
