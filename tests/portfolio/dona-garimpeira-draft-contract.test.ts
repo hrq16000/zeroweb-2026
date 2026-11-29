@@ -84,6 +84,11 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     expect(notice).not.toContain("wa.me/");
   });
 
+  test("the universal floating contact CTA is disabled until the owner's channel is verified", () => {
+    const config = parse("src/config/portfolio-global-config.json");
+    expect(config.overrides[slug].contactFloating.enabled).toBe(false);
+  });
+
   test("funnel SQL stays inert until real database schema is verified", () => {
     expect(existsSync(resolve(process.cwd(), "supabase/migrations/20261102170400_seed_dona_garimpeira_brecho_funnel.sql"))).toBe(false);
     const sql = read("docs/portfolio/drafts/dona-garimpeira-brecho-funnel-seed.sql");

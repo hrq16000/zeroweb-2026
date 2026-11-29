@@ -34,6 +34,13 @@ describe("padrões globais de /portfolio/:slug", () => {
     }
   });
 
+  it("mantém o contato flutuante desativado para Dona Garimpeira enquanto o destino não é verificado", () => {
+    const standards = resolvePortfolioStandards("dona-garimpeira-brecho");
+    expect(standards.contactFloating.enabled).toBe(false);
+    // A camada institucional de hospedagem permanece independente do funil do cliente.
+    expect(standards.hostCapturePopup.enabled).toBe(true);
+  });
+
   it("resolve pelo slug ou pela clientKey", () => {
     expect(resolvePortfolioStandards("r_beauty")).toEqual(resolvePortfolioStandards("r-beauty"));
   });
