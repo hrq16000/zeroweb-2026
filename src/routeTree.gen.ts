@@ -914,10 +914,15 @@ const PortfolioPreviewAgropetFiltRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioPreviewDonaGarimpeiraBrechoRoute =
-const PortfolioPreviewLeticiaReicheRoute =
   PortfolioPreviewDonaGarimpeiraBrechoRouteImport.update({
     id: '/portfolio-preview/dona-garimpeira-brecho',
     path: '/portfolio-preview/dona-garimpeira-brecho',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioPreviewLeticiaReicheRoute =
+  PortfolioPreviewLeticiaReicheRouteImport.update({
+    id: '/portfolio-preview/leticia-reiche',
+    path: '/portfolio-preview/leticia-reiche',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioIndexRoute = PortfolioIndexRouteImport.update({

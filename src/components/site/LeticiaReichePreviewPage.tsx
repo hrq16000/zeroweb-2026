@@ -120,7 +120,7 @@ export function LeticiaReichePreviewPage() {
             <div className="lr-request-line"><MapPin size={17} aria-hidden="true" /><span>Localidade informada no briefing · a confirmar</span><span className="lr-request-line-end">PRÉVIA RESTRITA</span></div>
             <p className="lr-eyebrow">DEMONSTRAÇÃO SEM ATENDIMENTO ATIVO</p>
             <h2 id="lr-request-title">Esta prévia não recebe <em>solicitações.</em></h2>
-            <p>Você selecionou <${selectedCare.toLowerCase()}>. Esta demonstração não coleta dados, não reserva horários e não encaminha mensagens à profissional.</p>
+            <p>Você selecionou {selectedCare.toLowerCase()}. Esta demonstração não coleta dados, não reserva horários e não encaminha mensagens à profissional.</p>
             <div className="lr-request-privacy">
               <strong>O que permanece desativado</strong>
               <p>Formulário, WhatsApp, agenda, preços e disponibilidade só poderão ser apresentados depois da confirmação escrita da profissional.</p>
