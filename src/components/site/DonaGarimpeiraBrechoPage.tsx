@@ -15,7 +15,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { DonaGarimpeiraContactNotice, type DonaGarimpeiraInterest } from "./DonaGarimpeiraContactNotice";
+import { DonaGarimpeiraContactNotice, type DonaGarimpeiraInterest } from "./DonaGarimpeiraOfflineFunnel";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
