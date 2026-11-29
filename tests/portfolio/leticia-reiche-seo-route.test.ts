@@ -11,6 +11,7 @@ describe("Letícia Reiche — demonstração restrita R13", () => {
     expect(route).toContain('rel: "canonical"');
     expect(route).toContain("noindex,nofollow,noarchive,noimageindex");
     expect(routeTree).toContain("portfolio-preview/leticia-reiche");
+    expect(routeTree.split("    | '/portfolio-preview/leticia-reiche'").length - 1).toBe(3);
     expect(existsSync("src/routes/portfolio.leticia-reiche.tsx")).toBe(false);
   });
   it("não permite descoberta, publicação ou indexação comercial", () => {
