@@ -87,3 +87,27 @@
 4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
 
 **Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
+
+
+## Evidência visual reconciliada — 30/11/2026
+
+### Diagnóstico por artefatos dos HEADs #568, #573 e #576
+- #568: run `46371660639`, artifact `15355613617`, digest `sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a`, HEAD `4e9973b4daada55ee98d6f38fb664d20fb850b2b`.
+- #573: run `46371992373`, artifact `15356546975`, digest `sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed`, HEAD `5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4`.
+- #576: run `46477490147`, artifact `15407303522`, digest `sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365`, HEAD `3495ae7613cd415567ad319797e517d4240e0af8`.
+- Foram comparadas as 57 capturas por hash de pixels nos três artefatos: **56/57 são idênticas** entre as três PRs. A única exceção é `dyzpromo-desktop.png`, cuja rasterização varia em 13 pixels entre execuções (diferença inter-run inferior a 0,002%). As 31 capturas que excediam o baseline foram visualmente revisadas; composição, conteúdo, CTA e mídia disponível estão coerentes.
+- O harness visual remove camadas sticky/fixed apenas durante o screenshot para evitar artefatos do compositor. Em quatro rotas, imagens administradas são mascaradas preservando o espaço; o runtime de produção não é alterado por essa regra de captura.
+- A mensagem `SIGTERM` nos logs ocorre na limpeza do preview local após o comando de teste terminar; não é a causa raiz do gate. O aviso de `SUPABASE_SERVICE_ROLE_KEY` ausente vem da ingestão opcional de Web Vitals, cujo handler captura a falha e responde 204; não deve ser confundido com erro de renderização nem corrigido expondo segredo.
+
+### Correção de aprovação exata
+- Branch: `fix/visual-approvals-reviewed-20261130`, criada sobre a main `76981496e5be8cbcac9c8f4976d28a237649c220`.
+- Atualizados `tests/visual/approved-hashes.json` e `scripts/playwright-visual-regression.mjs`.
+- 31 hashes exatos adicionados/atualizados em 12 rotas/viewports; D.Y.Z desktop aceita somente três hashes exatos observados nos três artefatos, sem limiar/tolerância adicional.
+- O limiar visual global permanece **2%**. Nenhuma baseline PNG foi regravada; nenhuma diferença arbitrária foi ignorada.
+- Commits: `b0b75588fac4e69943c61796901a16c0e582ffee` (suporte a variantes exatas) e `4b580bdacbd65c307f680277d0140a4fa6675710` (aprovações revisadas).
+
+### Próxima ação
+1. Abrir PR para esta correção e aguardar CI completo.
+2. Se os gates passarem, integrar somente esta correção de teste.
+3. Atualizar #576 sobre a main atualizada e reexecutar gates; o Lighthouse já passa nesse candidato.
+4. Depois retomar #568/#573, corrigindo seus problemas Lighthouse específicos. Não publicar Production até resolver o estado `live=false`, canonical/redirect e rollback do host.
