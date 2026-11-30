@@ -5,7 +5,7 @@ const assets = new URL('../../public/images/dona-lucy-salgados/', import.meta.ur
 const source = readFileSync(new URL('../../src/components/site/DonaLucySalgadosPage.tsx', import.meta.url), 'utf8');
 
 test('Dona Lucy preserves original media and serves responsive WebP without replacing managed overrides', () => {
-  expect(source).toContain('src="/images/dona-lucy-salgados/hero.webp" widths={[480, 960, 1440]}');
+  expect(source).toMatch(/src="\/images\/dona-lucy-salgados\/hero\.webp"\s+widths=\{\[480, 960, 1440\]\}/);
   expect(source).toContain('src="/images/dona-lucy-salgados/logo.webp"');
   expect(source).toContain('managedField="heroImageUrl"');
   expect(source).toContain('managedField="logoUrl"');

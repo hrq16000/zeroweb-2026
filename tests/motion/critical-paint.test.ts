@@ -23,3 +23,11 @@ test('S&S and Miro Tech scope first paint to their critical titles', () => {
     expect(source).toContain('<MotionStagger');
   }
 });
+
+// Only the first above-the-fold list entry opts out of delayed reveal.
+test('Brecho Sao Francisco preserves first-row paint and later reveals', () => {
+  const source = readFileSync(new URL('../../src/components/site/BrechoSaoFranciscoPage.tsx', import.meta.url), 'utf8');
+  expect(source).toContain('const PaintBoundary = i === 0 ? MotionFirstPaint : Fragment;');
+  expect(source).toMatch(/<PaintBoundary key=\{item\.numero\}>\s*<MotionReveal\s+as="li"/);
+  expect(source).toContain('delay={i * 120}');
+});
