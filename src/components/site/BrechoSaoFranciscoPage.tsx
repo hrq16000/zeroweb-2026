@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { ManagedText } from "@/components/portfolio/ManagedText";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
@@ -128,16 +127,15 @@ export function BrechoSaoFranciscoPage() {
               </figcaption>
             </figure>
 
-            <ol className="mt-12 divide-y divide-[var(--sf-gold)]/40 border-y border-[var(--sf-gold)]/40">
-              {araras.map((item, i) => {
-                // The first row can become LCP; later rows retain their staggered reveal.
-                const PaintBoundary = i === 0 ? MotionFirstPaint : Fragment;
-                return (
-                  <PaintBoundary key={item.numero}>
+            {/* The short list shares LCP candidates at different viewport heights.
+                Keep all four text rows visible from the first paint; hover motion remains. */}
+            <MotionFirstPaint>
+              <ol className="mt-12 divide-y divide-[var(--sf-gold)]/40 border-y border-[var(--sf-gold)]/40">
+                {araras.map((item) => (
                     <MotionReveal
+                      key={item.numero}
                       as="li"
                       variant="right"
-                      delay={i * 120}
                       className="group block py-7"
                     >
                       <p className="text-[0.66rem] uppercase tracking-[0.34em] text-[var(--sf-terra)] transition-transform duration-200 group-hover:translate-x-1">
@@ -150,10 +148,9 @@ export function BrechoSaoFranciscoPage() {
                         {item.texto}
                       </p>
                     </MotionReveal>
-                  </PaintBoundary>
-                );
-              })}
-            </ol>
+                ))}
+              </ol>
+            </MotionFirstPaint>
 
             <aside id="garimpo-orientado" className="mt-10 border-l border-[var(--sf-gold)]/60 pl-5" aria-labelledby="garimpo-title">
               <h2 id="garimpo-title" className="max-w-[24ch] font-display text-2xl font-semibold">

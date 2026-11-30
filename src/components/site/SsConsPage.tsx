@@ -554,7 +554,6 @@ export function SsConsPage() {
                     </MotionReveal>
                   </ManagedRich>
                 </h1>
-                </MotionFirstPaint>
 
                 <MotionReveal variant="up" delay={380}>
                   <p className="mb-10 max-w-xl text-lg text-white/75 sm:text-xl">
@@ -564,6 +563,7 @@ export function SsConsPage() {
                     />
                   </p>
                 </MotionReveal>
+                </MotionFirstPaint>
 
                 <MotionReveal variant="up" delay={480}>
                   <div className="flex flex-col gap-4 sm:flex-row">
