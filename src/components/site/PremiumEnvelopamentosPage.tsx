@@ -5,7 +5,7 @@ import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit"
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioSocialProofPopup } from "@/components/portfolio/PortfolioSocialProofPopup";
 import { PortfolioUpsellPopup } from "@/components/site/PortfolioUpsellPopup";
-import { MotionImageReveal, MotionReveal, MotionScope } from "@/components/motion";
+import { MotionFirstPaint, MotionImageReveal, MotionReveal, MotionScope } from "@/components/motion";
 
 /** Catálogo de superfícies: linhas técnicas numeradas, não cards. */
 const catalogo = [
@@ -66,17 +66,20 @@ export function PremiumEnvelopamentosPage() {
             </dl>
           </div>
         </div>
-        <MotionImageReveal direction="left">
-        <PortfolioImage
-          src="/images/premium-envelopamentos/hero.png"
-          alt="Aplicação de envelopamento em geladeira pela Premium Envelopamentos"
-          priority
-          width={1024}
-          height={1024}
-          className="h-56 w-full object-cover object-center sm:h-80 lg:h-[26rem]"
-          managedField="heroImageUrl"
-        />
-        </MotionImageReveal>
+        <MotionFirstPaint>
+          <MotionImageReveal direction="left">
+            <PortfolioImage
+              src="/images/premium-envelopamentos/hero.png"
+              alt="Aplicação de envelopamento em geladeira pela Premium Envelopamentos"
+              priority
+              width={1024}
+              height={1024}
+              decoding="async"
+              className="h-56 w-full object-cover object-center sm:h-80 lg:h-[26rem]"
+              managedField="heroImageUrl"
+            />
+          </MotionImageReveal>
+        </MotionFirstPaint>
       </section>
 
       <main>

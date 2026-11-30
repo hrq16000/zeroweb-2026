@@ -64,3 +64,33 @@
 - **#568 Dona Garimpeira:** não integrada. No HEAD anterior `eba5409c`, Lighthouse falhou no Moreira (corrigido pela #575) e regressão visual global falhou com 31 diferenças; requer reexecução de CI sobre a main pós-#575 e classificação individual dos deltas, sem atualizar baselines em lote. O redirect de domínio continua bloqueando promoção.
 - **#573 contratos comerciais:** permanece HOLD. Artifact `15347458437` aponta 35 diferenças visuais, 27 localidades dinâmicas ausentes apenas no preview sem regressão dura comprovada, 6 páginas noindex a confirmar e preview isolado sem `SUPABASE_SERVICE_ROLE_KEY`; não flexibilizar gates nem alterar dados.
 - **Próxima sequência:** revalidar #568/#573 contra a main pós-#575; separar visual debt existente de regressão real; só integrar quando checks exigidos estiverem verdes. Resolver em paralelo a configuração do redirect Vercel via painel autorizado; não usar DNS/Cloudflare como atalho. Sem Vercel manual deploy enquanto `live=false`, sem Lovable/Max e sem alteração de banco.
+
+
+## 30/11/2026 — correção de LCP e first paint em portfólios
+
+### Evidência do Lighthouse (HEAD conciliado pós-#575)
+- Runs de referência: [#568 Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660645) e [#573 Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992413). Ambos falharam somente em scores de performance abaixo de 0,90 nas rotas legadas abaixo; build e Publication Gate passaram.
+- `/portfolio/carecas-infotec`: performance 0,87/0,89; LCP era o logo do header com `loading=lazy` e `fetchpriority=auto`; o load delay consumia 69% do LCP (1.432 ms).
+- `/portfolio/sscons`: performance 0,89; LCP era o primeiro item da lista de sinais no hero; render delay de 1.666 ms (92%), com `MotionReveal delay=640`.
+- `/portfolio/premium-envelopamentos`: performance 0,89; LCP era a imagem do hero dentro de `MotionImageReveal`; load time de 1.054 ms e render delay de 584 ms.
+- `/portfolio/auto-socorro-dentinho`: performance 0,89; LCP era o hero com prioridade alta, mas `decoding=sync`; load time de 699 ms e render delay de 855 ms.
+- As diferenças visuais históricas e os warnings de formatos responsivos foram mantidos separados desses quatro erros de score. Nenhum threshold foi reduzido e nenhum baseline foi atualizado.
+
+### Implementado nesta micro-rodada
+- Blueprint: logo persistente do header recebe `priority`, evitando lazy load para um elemento sempre visível no primeiro paint.
+- S&S: a lista de sinais do hero passa a `MotionFirstPaint`; conteúdo crítico deixa de esperar 640 ms, enquanto as demais seções mantêm sua gramática de motion.
+- Premium Envelopamentos: imagem LCP do hero recebe `MotionFirstPaint`; `MotionImageReveal` permanece como primitive, mas não oculta/recorta a mídia crítica na primeira dobra. A imagem também usa decodificação assíncrona.
+- Auto Socorro Dentinho: hero LCP mantém eager + fetchpriority high, com `decoding="async"` explícito.
+- `PortfolioImage`: o prop `decoding` explícito passa a prevalecer sobre o default de `priority`; imagens prioritárias continuam eager/high, mas podem optar por decodificação assíncrona quando forem grandes.
+- Originais, crops, dimensões, alt, conteúdo, CTA, funis, identidade e motion das demais seções permanecem.
+
+### Skills e padrões aplicados
+- `0web-skill-router`, `0web-skill-discovery`, `0web-ui-quality-gates`; `PortfolioImage` e `MotionFirstPaint`.
+- `docs/design/MOTION.md`, `docs/LANDING_PAGE_MOTION_EVIDENCE_STANDARD.md`, `docs/PORTFOLIO_LANDING_MOTION_ADDENDUM.md`, `docs/PORTFOLIO_TECH_STACK_PARAMETRIZATION.md` e `docs/PORTFOLIO_RESOURCE_UTILIZATION_STANDARD.md`.
+- Princípio: conteúdo crítico aparece imediatamente; motion continua nas regiões não críticas. Sem novas dependências.
+
+### Escopo, validação e publicação
+- Arquivos: `PortfolioBlueprintRenderer.tsx`, `SsConsPage.tsx`, `PremiumEnvelopamentosPage.tsx`, `AutoSocorroDentinhoPage.tsx`, `PortfolioImage.tsx` e este documento.
+- CI desta branch deve confirmar build, Lighthouse e regressão visual; avaliar os quatro slugs no SHA exato. Não considerar aprovação por amostras históricas.
+- **Não publicado:** Vercel permanece `live=false` e o conflito de canonical apex/www ainda exige correção autorizada no painel. Sem DNS, redirect, alias ou deploy manual.
+- PR independente das #568/#573; não toca seus arquivos. Não altera `src/styles.css` institucional congelado.
