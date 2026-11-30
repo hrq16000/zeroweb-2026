@@ -89,6 +89,9 @@
 - `docs/design/MOTION.md`, `docs/LANDING_PAGE_MOTION_EVIDENCE_STANDARD.md`, `docs/PORTFOLIO_LANDING_MOTION_ADDENDUM.md`, `docs/PORTFOLIO_TECH_STACK_PARAMETRIZATION.md` e `docs/PORTFOLIO_RESOURCE_UTILIZATION_STANDARD.md`.
 - Princípio: conteúdo crítico aparece imediatamente; motion continua nas regiões não críticas. Sem novas dependências.
 
+### Correção de contrato de teste após CI
+- O segundo CI confirmou que typecheck e validadores de blueprint passaram, mas a suíte estática `tests/performance/portfolio-lazy.test.ts` ainda exigia a expressão antiga de `decoding`. Atualizada a asserção para o contrato novo: `priority` mantém eager/high e o chamador pode sobrescrever a decodificação para `async`.
+
 ### Correção de sintaxe após CI inicial
 - O primeiro CI da #576 apontou sintaxe JSX inválida no comentário inserido junto ao ternário do logo Blueprint (`Expected ")" but found "priority"`). O comentário foi removido; o prop `priority` permanece no componente. Nenhuma lógica adicional foi alterada.
 
