@@ -201,10 +201,13 @@ function pixelSha256(png) {
 function approvedPixelReference(routeName, viewportName, png) {
   const approval = approvedHashes?.[routeName]?.viewports?.[viewportName];
   if (!approval) return false;
+  const approvedHashesForViewport = Array.isArray(approval.pixelSha256s)
+    ? approval.pixelSha256s
+    : [approval.pixelSha256];
   return (
     Number(approval.width) === png.width &&
     Number(approval.height) === png.height &&
-    approval.pixelSha256 === pixelSha256(png)
+    approvedHashesForViewport.includes(pixelSha256(png))
   );
 }
 
