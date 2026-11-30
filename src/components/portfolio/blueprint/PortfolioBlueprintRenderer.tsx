@@ -66,7 +66,6 @@ export function PortfolioBlueprintRenderer({ blueprint }: { blueprint: Portfolio
           <div className={cn("mx-auto flex min-h-20 items-center justify-between gap-4", maxWidth)}>
             <a href="#inicio" aria-label={`${identity.name} — início`} className="shrink-0">
               {identity.logo ? (
-                {/* Header logo is visible on first paint and may be the LCP element. */}
                 <PortfolioImage
                   priority
                   src={identity.logo.src}

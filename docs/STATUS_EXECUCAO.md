@@ -89,6 +89,9 @@
 - `docs/design/MOTION.md`, `docs/LANDING_PAGE_MOTION_EVIDENCE_STANDARD.md`, `docs/PORTFOLIO_LANDING_MOTION_ADDENDUM.md`, `docs/PORTFOLIO_TECH_STACK_PARAMETRIZATION.md` e `docs/PORTFOLIO_RESOURCE_UTILIZATION_STANDARD.md`.
 - Princípio: conteúdo crítico aparece imediatamente; motion continua nas regiões não críticas. Sem novas dependências.
 
+### Correção de sintaxe após CI inicial
+- O primeiro CI da #576 apontou sintaxe JSX inválida no comentário inserido junto ao ternário do logo Blueprint (`Expected ")" but found "priority"`). O comentário foi removido; o prop `priority` permanece no componente. Nenhuma lógica adicional foi alterada.
+
 ### Escopo, validação e publicação
 - Arquivos: `PortfolioBlueprintRenderer.tsx`, `SsConsPage.tsx`, `PremiumEnvelopamentosPage.tsx`, `AutoSocorroDentinhoPage.tsx`, `PortfolioImage.tsx` e este documento.
 - CI desta branch deve confirmar build, Lighthouse e regressão visual; avaliar os quatro slugs no SHA exato. Não considerar aprovação por amostras históricas.
