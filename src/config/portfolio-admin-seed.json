@@ -1056,10 +1056,12 @@
       "published": false,
       "status": "LEGACY",
       "issues": [
-        "PORTFOLIO_TECHNICAL_PASS_REQUIRED"
+        "PORTFOLIO_TECHNICAL_PASS_REQUIRED",
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
       ],
       "blocking": [
-        "PORTFOLIO_TECHNICAL_PASS_REQUIRED"
+        "PORTFOLIO_TECHNICAL_PASS_REQUIRED",
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
       ]
     },
     {
