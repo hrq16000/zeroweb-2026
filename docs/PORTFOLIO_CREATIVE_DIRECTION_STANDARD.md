@@ -445,16 +445,9 @@ direção criativa ainda está incompleta.
 
 ## 10. WhatsApp e conversão
 
-Todo cliente usa `clientKey`, funil individual e contato privado server-side.
-Para novos clientes, a convenção canônica é:
+Todo cliente usa `clientKey` e funil individual, com resolução do destino server-side após persistir o lead. O número comercial confirmado é dado comum do portfolio: cadastrar por `clientKey` em `src/config/portfolio-whatsapp.json` (número próprio ou `null`), sem secret/cofre/env obrigatório. Env legado é apenas compatibilidade temporária até migração dos destinos existentes.
 
-```text
-PORTFOLIO_WHATSAPP_<CLIENT_KEY_NORMALIZADO>
-```
-
-Ex.: `clientKey="sscons"` → `PORTFOLIO_WHATSAPP_SSCONS`.
-
-Nenhum `wa.me`, telefone ou e-mail operacional entra no bundle público.
+Telefone comercial público confirmado pode aparecer como texto/JSON-LD, conforme allowlist e gates vigentes; nenhum `wa.me`, `tel:`, botão de ligação ou outro atalho público pode contornar a triagem. Sem número, concluir o funil e salvar o lead sem redirecionar. Nunca usar contato de outro cliente ou da 0WEB como fallback.
 
 ## 11. Definição de pronto
 

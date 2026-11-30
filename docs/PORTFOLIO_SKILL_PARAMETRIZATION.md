@@ -48,13 +48,9 @@ override do cliente > registro gerado da página > padrão por segmento do catá
 ```
 
 Isso evita perguntas de outro segmento. O destino WhatsApp continua server-side
-por `clientKey`. Para novos clientes, o secret canônico é:
+por `clientKey`, em `src/config/portfolio-whatsapp.json`, sem secret/cofre/env obrigatório. Env legado é apenas compatibilidade temporária até migração dos destinos existentes. Sem número (`whatsapp: null`), persistir o lead e concluir sem redirecionamento. Nunca usar fallback de outro cliente ou da 0WEB.
 
-```text
-PORTFOLIO_WHATSAPP_<CLIENT_KEY_NORMALIZADO>
-```
-
-Nenhum telefone, `wa.me` ou e-mail entra no bundle público.
+Telefone comercial público confirmado pode aparecer como texto/JSON-LD, respeitando allowlist e gates vigentes. Proibidos `wa.me`, `tel:`, botão de ligação ou outro atalho público que contorne a triagem.
 
 ## Prova social
 
@@ -95,7 +91,7 @@ bun run build
 4. Criar identidade/assets próprios e componente autoral.
 5. Criar override de motion próprio.
 6. Preencher e publicar funil somente depois de validar perguntas.
-7. Cadastrar `PORTFOLIO_WHATSAPP_<CLIENT_KEY>` quando houver número oficial.
+7. Cadastrar o número comercial confirmado por `clientKey` em `src/config/portfolio-whatsapp.json`, ou `null` quando não houver número.
 8. Rodar gates + browser/funnel QA.
 
 Funil seguro, share, captação, tracking e infraestrutura são herdados. **A
