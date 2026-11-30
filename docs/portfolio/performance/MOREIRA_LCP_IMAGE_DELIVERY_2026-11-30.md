@@ -12,7 +12,7 @@ Workflow Lighthouse do PR #568, shard 1, SHA de merge `eba5409cb88a7fdf135fdf45a
 - Render delay: 1.572 ms e 1.537 ms.
 - Imagem LCP: `hero-1200.webp`, 1200×900, 332.294 bytes.
 - Dimensão efetivamente exibida no trace desktop: aproximadamente 953×714.
-- Lighthouse estimou 218.883 bytes de desperdício para o hero; a auditoria separa 196.916 bytes atribuídos à compressão e 53.919 bytes ao tamanho acima do slot.
+- Lighthouse estimou 218.883 bytes de desperdício para o hero; a auditoria separa 196.916 bytes atribuídos à compressão e 53.919 bytes ao tamanho acima do slot. As estimativas se sobrepõem e não devem ser somadas.
 
 O request já tinha `loading=eager`, `fetchpriority=high` e era descoberto no HTML inicial. Portanto, não foi alterada a prioridade de carregamento nem a lógica de descoberta.
 
