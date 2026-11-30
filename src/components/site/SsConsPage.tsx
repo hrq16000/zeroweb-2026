@@ -43,6 +43,7 @@ import { ManagedRich, ManagedText } from "@/components/portfolio/ManagedText";
 import { PortfolioSocialProofPopup } from "@/components/portfolio/PortfolioSocialProofPopup";
 import { PortfolioUpsellPopup } from "@/components/site/PortfolioUpsellPopup";
 import {
+  MotionFirstPaint,
   MotionImageReveal,
   MotionReveal,
   MotionScope,
@@ -541,6 +542,7 @@ export function SsConsPage() {
                   </p>
                 </MotionReveal>
 
+                <MotionFirstPaint>
                 <h1
                   id="ss-hero-title"
                   className="mb-6 text-4xl font-bold leading-[1.05] tracking-tight [font-family:var(--ss-display)] sm:text-5xl lg:text-7xl"
@@ -552,6 +554,7 @@ export function SsConsPage() {
                     </MotionReveal>
                   </ManagedRich>
                 </h1>
+                </MotionFirstPaint>
 
                 <MotionReveal variant="up" delay={380}>
                   <p className="mb-10 max-w-xl text-lg text-white/75 sm:text-xl">
