@@ -23,7 +23,7 @@ describe("Moreira Auto Mecânica — LCP e contraste", () => {
 
   it("preserva hero, fonte real das fotos e funil individual", () => {
     expect(src).toContain('clientKey="moreira-auto-mecanica"');
-    expect(src).toContain('src: "/images/_generated/moreira-auto-mecanica/hero-1200.webp"');
+    expect(src).toContain('src: "/images/_generated/moreira-auto-mecanica/hero-960.webp"');
     expect(src).toContain("MEDIA_ATTRIBUTION");
     expect(src).toContain('/images/_generated/moreira-auto-mecanica/google-fachada-960.webp');
     expect(src).toContain('/images/_generated/moreira-auto-mecanica/google-motor-aberto-1200.webp');

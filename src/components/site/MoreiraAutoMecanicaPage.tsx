@@ -194,10 +194,10 @@ export const blueprint: PortfolioBlueprint = {
         subheadline:
           "A Moreira Auto Mecânica atende no Cidade Jardim, em São José dos Pinhais, e tem 4,8 de nota pública no Google em 105 avaliações — 93 delas de cinco estrelas. Descreva pelo formulário o que o carro está apresentando e escolha o período para levar.",
         image: {
-          src: "/images/_generated/moreira-auto-mecanica/hero-1200.webp",
+          src: "/images/_generated/moreira-auto-mecanica/hero-960.webp",
           alt: "Galpão coberto da Moreira Auto Mecânica com vários carros em manutenção e um veículo sobre o elevador",
-          width: 1200,
-          height: 900,
+          width: 960,
+          height: 720,
           priority: true,
         },
         highlights: ["Cidade Jardim · SJP", "Segunda a sexta, 08h–18h30", "Atendimento presencial na oficina"],
