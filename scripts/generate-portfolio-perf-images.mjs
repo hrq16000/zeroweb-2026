@@ -746,8 +746,9 @@ const moreiraTargets = [
   },
   {
     source: "public/images/moreira-auto-mecanica/google-oficina-coberta.jpg",
-    output: "public/images/_generated/moreira-auto-mecanica/hero-1200.webp",
-    width: 1200,
+    output: "public/images/_generated/moreira-auto-mecanica/hero-960.webp",
+    width: 960,
+    quality: 84,
     lossless: false,
   },
 ];
@@ -760,7 +761,7 @@ for (const target of moreiraTargets) {
   const pipeline = sharp(input).resize({ width: target.width, withoutEnlargement: true });
   await (target.lossless
     ? pipeline.webp({ lossless: true, effort: 6 })
-    : pipeline.webp({ quality: 92, effort: 6 })
+    : pipeline.webp({ quality: target.quality ?? 92, effort: 6 })
   ).toFile(output);
   const metadata = await sharp(output).metadata();
   if (metadata.width !== target.width) {
