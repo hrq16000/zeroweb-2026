@@ -64,3 +64,26 @@
 - **#568 Dona Garimpeira:** não integrada. No HEAD anterior `eba5409c`, Lighthouse falhou no Moreira (corrigido pela #575) e regressão visual global falhou com 31 diferenças; requer reexecução de CI sobre a main pós-#575 e classificação individual dos deltas, sem atualizar baselines em lote. O redirect de domínio continua bloqueando promoção.
 - **#573 contratos comerciais:** permanece HOLD. Artifact `15347458437` aponta 35 diferenças visuais, 27 localidades dinâmicas ausentes apenas no preview sem regressão dura comprovada, 6 páginas noindex a confirmar e preview isolado sem `SUPABASE_SERVICE_ROLE_KEY`; não flexibilizar gates nem alterar dados.
 - **Próxima sequência:** revalidar #568/#573 contra a main pós-#575; separar visual debt existente de regressão real; só integrar quando checks exigidos estiverem verdes. Resolver em paralelo a configuração do redirect Vercel via painel autorizado; não usar DNS/Cloudflare como atalho. Sem Vercel manual deploy enquanto `live=false`, sem Lovable/Max e sem alteração de banco.
+
+
+## Reconciliação atual de #568/#573 — 30/11/2026
+
+### Base confirmada
+- `main` consultada: `5c1eebbfc76d95b118f8f1026d7fe58515481eee`.
+- #574 e #575 continuam integradas; ambas passaram seus gates no SHA de integração. Isso não significa promoção a Production.
+- A última evidência de Production registrada continua sendo READY `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3` no SHA `38188f1df853e658f0bdc67f30f13c8f66e042f3`. O projeto Vercel estava `live=false`; o redirect 308 do apex para www permanece incompatível com o canonical apex do site. Não executar deploy manual, alterar DNS/alias ou promover enquanto a divergência do host não for resolvida pelo fluxo autorizado.
+
+### PRs abertas e CI dos HEADs atuais
+- **#568** — HEAD `4e9973b4daada55ee98d6f38fb664d20fb850b2b`, 18 commits à frente de main e nenhum atrás. Pré-voo, Publication Gate, build e hidratação SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660645), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660639).
+- **#573** — HEAD `5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4`, 4 commits à frente e nenhum atrás. Build, hidratação e Publication Gate SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992413), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992373).
+- A regressão visual do run #573 identifica `eletro-solucoes-eficazes-mobile.png` com 79,49% de pixels alterados, acima do limite de 2%. Não atualizar baseline em lote, não relaxar o gate e não atribuir a divergência a Dona Garimpeira sem prova individual.
+- Nos previews isolados dos gates aparece `SUPABASE_SERVICE_ROLE_KEY` ausente; o runtime de preview registra falha de ingestão e encerramento `SIGTERM`. Isso não prova falha da produção nem autoriza expor/adicionar segredo ao PR. Manter a distinção entre falha de ambiente de preview e regressão visual.
+- Os resultados Lighthouse continuam reprovados nos HEADs atuais. Corrigir somente rotas/ativos comprovadamente abaixo do orçamento, preservando os thresholds e os demais portfólios.
+
+### Próxima ação / GO
+1. Resolver a diferença visual mobile de Eletro Soluções Eficazes por evidência da rota e viewport, sem regravar snapshots aprovados.
+2. Isolar as medições Lighthouse que reprovam nos SHAs atuais e corrigir apenas os elementos LCP/JS/imagens demonstrados.
+3. Reexecutar os gates no HEAD final de cada PR; integrar #568/#573 somente quando todos os gates aplicáveis estiverem SUCCESS.
+4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
+
+**Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
