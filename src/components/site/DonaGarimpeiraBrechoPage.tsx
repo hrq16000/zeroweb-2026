@@ -82,7 +82,7 @@ export const composition: PortfolioComposition = {
     proofNarrative:
       "Endereço, horário informado e processos reais de compra e doação; sem avaliações ou métricas fabricadas.",
     conversionNarrative:
-      "Comprar, vender e doar chegam ao mesmo funil identificado por intenção, sem contato direto de WhatsApp.",
+      "Comprar, vender e doar abrem o aviso contextual da amostra e o perfil oficial, sem coleta de dados ou WhatsApp não verificado.",
     motionNarrative:
       "Movimento leve de etiquetas e transições fotográficas; redução de movimento desliga os efeitos.",
     signatureMoments: [
@@ -117,7 +117,7 @@ export const composition: PortfolioComposition = {
 const FAQS: [string, string][] = [
   ["Posso vender minhas roupas à Dona Garimpeira?", "Sim. A loja avalia presencialmente roupas usadas em excelente estado e, quando aprovadas, pode pagar na hora em Pix ou dinheiro."],
   ["Posso levar roupas para doação?", "Sim. A loja recebe doações presencialmente, conforme as condições de recebimento confirmadas com a equipe. Não há promessa de destinação beneficente."],
-  ["É possível reservar uma peça?", "Sim, pelo WhatsApp, após confirmação da disponibilidade. O prazo é combinado individualmente e a retirada e o pagamento acontecem na loja."],
+  ["É possível reservar uma peça?", "A reserva depende da confirmação de disponibilidade diretamente com a loja. O canal de atendimento desta demonstração ainda não está habilitado."],
   ["A vitrine mostra tudo que está à venda agora?", "Não. As fotografias são referências do estilo do brechó e não representam estoque em tempo real."],
   ["Como posso pagar na loja?", "A Dona Garimpeira aceita Pix, dinheiro, cartão de débito e cartão de crédito."],
   ["A loja abre aos domingos?", "Segundo informações fornecidas pela responsável, o atendimento habitual é de segunda a domingo, das 9h às 18h. Feriados podem ter horários especiais."],
@@ -354,7 +354,7 @@ export function DonaGarimpeiraBrechoPage({ onPreviewInterest }: { onPreviewInter
             </div>
             <div className="dg-how-notes">
               <div><span>01</span><div><h3>Escolha pessoalmente</h3><p>A venda e o pagamento acontecem na loja física. Aceitamos Pix, dinheiro, débito e crédito.</p></div></div>
-              <div><span>02</span><div><h3>Quer reservar?</h3><p>Envie foto, print ou descrição pelo atendimento. Confirmamos a disponibilidade e combinamos o prazo individualmente.</p></div></div>
+              <div><span>02</span><div><h3>Quer reservar?</h3><p>A disponibilidade e o prazo precisam ser confirmados diretamente com a loja. Acompanhe as atualizações pelo perfil oficial.</p></div></div>
               <div><span>03</span><div><h3>Vai vender ou doar?</h3><p>Traga suas roupas em excelente estado para avaliação ou recebimento presencial, no horário da loja.</p></div></div>
             </div>
           </div>
@@ -372,7 +372,7 @@ export function DonaGarimpeiraBrechoPage({ onPreviewInterest }: { onPreviewInter
               <span className="dg-visit-star" aria-hidden="true">✳</span>
               <p><Clock3 size={19} aria-hidden="true" /> Segunda a domingo, das 9h às 18h.<br /><small>Horário informado pela responsável. Confirme antes de visitar, especialmente em feriados.</small></p>
               <p><Check size={19} aria-hidden="true" /> Entrada acessível para cadeira de rodas, conforme informação da responsável.</p>
-              <p>Venda presencial · Reserva consultada pelo atendimento</p>
+              <p>Venda presencial · Consulte a disponibilidade com a loja</p>
               <InterestCta interest="comprar" placement="visita">Falar sobre minha visita <ArrowUpRight size={17} aria-hidden="true" /></InterestCta>
             </div>
           </div>

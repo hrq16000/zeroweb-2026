@@ -23,7 +23,7 @@ try {
       assert.equal(response?.status(), 200);
       assert.match(await page.locator("h1").first().innerText(), /cantinho de carinho/i);
       assert.match(await page.locator('meta[name="robots"]').getAttribute("content") || "", /index,follow/);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://www.0web.com.br/portfolio/cantinho-da-tia-mari");
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://0web.com.br/portfolio/cantinho-da-tia-mari");
       await page.locator('img[alt*="fachada"]').waitFor();
       assert.ok(await page.locator('img[alt*="fachada"]').evaluate(el => el.complete && el.naturalWidth > 10), "foto real carregada");
       await page.screenshot({path:dest+"/"+width+".png",fullPage:true,animations:"disabled",timeout:30000});

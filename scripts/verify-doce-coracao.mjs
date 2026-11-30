@@ -8,9 +8,8 @@ const slug = "panificadora-doce-coracao-santo-antonio";
 const dest = "seo-reports/doce-coracao-visual";
 const entry = JSON.parse(readFileSync("src/config/portfolio-catalog.json", "utf8")).find(c => c.slug === slug);
 assert.ok(entry, "projeto no catálogo");
-const demo = entry.status === "draft" && entry.live === true && entry.indexable === false;
-const published = entry.status === "published" && entry.live === true && entry.indexable === true;
-assert.ok(demo || published, "estado comercial coerente");
+const demo = entry.status === "draft" && entry.live === false;
+assert.ok(demo || (entry.status === "published" && entry.live === true), "estado comercial coerente");
 mkdirSync(dest, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const report = { checks: [], noBrand: { status: "REVIEW_REQUIRED", captures: [] } };
@@ -52,11 +51,11 @@ try {
       }
       const sitemap = await context.request.get(base + "/sitemap-portfolio.xml");
       assert.equal(sitemap.status(), 200, "sitemap de portfólios disponível");
-      const ownUrl = "https://www.0web.com.br/portfolio/" + slug;
+      const ownUrl = "https://0web.com.br/portfolio/" + slug;
       assert.equal((await sitemap.text()).includes("<loc>" + ownUrl + "</loc>"), !demo,
         "sitemap deve refletir exatamente o estado comercial");
       assert.equal(await page.locator('link[rel="canonical"]').first().getAttribute("href"),
-        "https://www.0web.com.br/portfolio/" + slug);
+        "https://0web.com.br/portfolio/" + slug);
       assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content") || "").includes(slug));
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
       assert.ok(schemas.some(s => s.includes("Bakery")), "schema Bakery");

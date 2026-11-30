@@ -30,9 +30,11 @@ import {
 /** Metadados dos projetos criados pelo painel: 100% derivados dos dados salvos. */
 function managedHead(project: ManagedProject) {
   const isInfinitoSpa = project.slug === "infinito-spa";
-  const url = absUrl(project.canonicalUrl);
+  const url = project.canonicalUrl;
   const social = project.socialImage
-    ? absUrl(project.socialImage)
+    ? project.socialImage.startsWith("http")
+      ? project.socialImage
+      : absUrl(project.socialImage)
     : absUrl("/og-default.jpg");
   const icon = project.logoUrl ? absUrl(project.logoUrl) : social;
   return {
@@ -1462,7 +1464,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
 function PortfolioPrototypePage() {
   const { vertical, slug, overrides, managed } = Route.useLoaderData();
   const effective = applyPortfolioRuntime(
-    { slug, title: "", description: "", canonicalUrl: `https://www.0web.com.br/portfolio/${slug}`, socialImage: "" },
+    { slug, title: "", description: "", canonicalUrl: `https://0web.com.br/portfolio/${slug}`, socialImage: "" },
     overrides,
   );
   // Composição autoral (padrão para projetos novos) ou Blueprint legado dos

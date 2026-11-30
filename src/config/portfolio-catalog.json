@@ -2276,7 +2276,7 @@
     "location": "Rua Loanda, 60 · Boneca do Iguaçu · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Segunda a domingo · 9h às 18h",
-    "summary": "Dona Garimpeira é um brechó de roupas e acessórios femininos, masculinos e infantis em São José dos Pinhais. Consulte peças, saiba como vender ou doar pelo funil de atendimento.",
+    "summary": "Dona Garimpeira é um brechó de roupas e acessórios femininos, masculinos e infantis em São José dos Pinhais. Conheça a proposta e acompanhe as informações públicas da loja.",
     "live": true,
     "indexable": false
   },
@@ -2343,7 +2343,7 @@
     "segment": "restaurantes",
     "projectType": "landing",
     "status": "draft",
-    "live": true,
+    "live": false,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2358,8 +2358,7 @@
     "image": "/images/salgados-da-fran/social-og.svg",
     "fallbackImage": "/images/salgados-da-fran/marca.svg",
     "metrics": "Consulta de encomenda pelo funil",
-    "summary": "Demonstração de presença digital para Salgados da Fran, com informações do cartão público, referência local e formulário de consulta; não é canal oficial.",
-    "indexable": false
+    "summary": "Demonstração de presença digital para Salgados da Fran, com informações do cartão público, referência local e formulário de consulta; não é canal oficial."
   },
   {
     "slug": "panificadora-doce-coracao-santo-antonio",
@@ -2368,7 +2367,7 @@
     "segment": "comercios",
     "projectType": "landing",
     "status": "draft",
-    "live": true,
+    "live": false,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2388,8 +2387,7 @@
     "fallbackImage": "/images/panificadora-doce-coracao-santo-antonio/social-og.png",
     "imageFocalPoint": "center",
     "metrics": "Endereço confirmado, rotas e página autoral otimizada",
-    "summary": "Conceito de site demonstrativo 0WEB para a Panificadora Doce Coração do Santo Antônio, em São José dos Pinhais. Conteúdo original sobre pães, salgados, bolos e doces, endereço verificado, FAQ, ilustrações editoriais e dados estruturados. Sem vínculo oficial confirmado.",
-    "indexable": false
+    "summary": "Conceito de site demonstrativo 0WEB para a Panificadora Doce Coração do Santo Antônio, em São José dos Pinhais. Conteúdo original sobre pães, salgados, bolos e doces, endereço verificado, FAQ, ilustrações editoriais e dados estruturados. Sem vínculo oficial confirmado."
   },
   {
     "slug": "infinito-spa",
@@ -2426,7 +2424,7 @@
     "segment": "beleza",
     "projectType": "landing",
     "status": "draft",
-    "live": true,
+    "live": false,
     "city": "Guaratuba",
     "state": "PR",
     "tags": [
@@ -2453,7 +2451,7 @@
     "segment": "comercios",
     "projectType": "landing",
     "status": "draft",
-    "live": true,
+    "live": false,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2488,7 +2486,7 @@
       "curitiba",
       "almoço"
     ],
-    "live": true,
+    "live": false,
     "subtitle": "Costela na brasa e frango recheado — estudo demonstrativo",
     "location": "Xaxim · Curitiba — PR",
     "badge": "Demonstração 0WEB · parametrização pendente",
