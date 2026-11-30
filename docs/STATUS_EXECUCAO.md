@@ -1,5 +1,11 @@
 # 0WEB — Continuidade de execução
 
+## 30/11/2026 — R14/R15: correção definitiva de contatos comerciais
+
+- **Feito / conciliado:** proprietário reafirmou na [Issue #469](https://github.com/hrq16000/zeroweb-2026/issues/469#issuecomment-7267729806) a regra original de PORTFOLIO_FUNNELS e CLIENT_STANDARD, divergente de AGENTS/router/playbook. Telefone comercial não é segredo; restrição é atalho clicável direto. Endereço/mapa, links e galeria social Instagram/Facebook oficiais são desejáveis. Main de partida `86514cac9ec86544d489e262c488bdb0c9f4159b` integrou #559 (piloto offline, sem deploy); sem sobreposição com arquivos das PRs #512/#568/#569/#561.
+- **Implementado nesta candidata:** conciliação dos contratos e dos dois painéis existentes (`/app/funis/portfolios`, `/app/funis/numeros`), número comercial efetivo completo após autenticação e autorização administrativa. A visão de números distingue registro legado da fonte efetiva e preserva os destinos Managed já regidos pelo cadastro comum. Não modifica banco, formulário público, redirecionamento, lead, SEO, DNS ou publicação. Compatibilidade de dois destinos env legados mantida; novas entradas não precisam de secret.
+- **Em andamento / pendente:** CI do SHA candidato, revisão e merge incremental; publicação somente com gates aplicáveis e smoke no host oficial. Preservar histórico de propostas e proteção de PII/credenciais; migrar referências env legadas apenas com número comercial comprovado. Na revisão material de cada portfolio, verificar galeria social legítima e triagem comercial mínima, sem reconstruir páginas. Não rebaixar amostras indexáveis por suposto sigilo. Skills: router 0web, contratos Git-first e de funis; sem redesign ou descoberta externa. Sem créditos Lovable.
+
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)
 
 - **Fonte oficial:** main, AGENTS e contratos existentes. Base conciliada `c959fa580`; Production READY anterior `38188f1df853e658f0bdc67f30f13c8f66e042f3` / `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3`. Canonical público apex; www redireciona ao apex. Não alterar DNS, canonical global nem estados comerciais concorrentes.

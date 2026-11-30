@@ -36,6 +36,9 @@ export type PortfolioFunnelAdminRow = {
   questionCount: number;
   leadCount: number;
   destinationStatus: "configured" | "lead_only";
+  /** Número comercial efetivo; somente após autorização administrativa. */
+  destinationNumber: string | null;
+  /** Campo legado preservado para compatibilidade. */
   destinationMasked: string | null;
   contactMode: string | null;
   isAlias: boolean;
@@ -231,6 +234,7 @@ export const listPortfolioFunnels = createServerFn({ method: "GET" })
         questionCount: form ? questionCounts.get(form.id) ?? 0 : 0,
         leadCount: form ? leadCounts.get(form.id) ?? 0 : 0,
         destinationStatus: destination ? "configured" : "lead_only",
+        destinationNumber: destination,
         destinationMasked: destination ? maskWhatsAppDigits(destination) : null,
         contactMode: client?.contactMode ?? null,
         isAlias: Boolean(form && form.slug !== canonical),

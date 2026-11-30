@@ -14,6 +14,9 @@ export type ClientSettings = {
   /** JSON-LD administrável, já serializado para edição no painel. */
   seo_schema: string;
   funnel_recipient_masked: string;
+  /** Número comercial cadastrado, disponível apenas no painel autorizado. */
+  funnel_recipient_commercial: string;
+  managed_recipient_active: boolean;
   funnel_configured: boolean;
   funnel_enabled: boolean;
   published: boolean;
@@ -75,13 +78,13 @@ const upsertSchema = z.object({
         return false;
       }
     }, "Schema precisa ser um JSON válido (objeto ou lista)."),
-  /** Número/destinatário do funil. Nunca é devolvido em texto puro ao cliente. */
+  /** Número comercial do funil; somente usuários administrativos autorizados. */
   funnel_recipient: z.string().trim().max(60).optional(),
   funnel_enabled: z.boolean().optional(),
   published: z.boolean().optional(),
 });
 
-/** Mascara o destinatário do funil: nunca expomos o número real no bundle/painel. */
+/** Máscara somente para compatibilidade de histórico e consumidores legados. */
 export function maskRecipient(value: string): string {
   const digits = (value || "").replace(/\D/g, "");
   if (!digits) return "";
@@ -117,6 +120,8 @@ function toPublic(row: any): ClientSettings {
           ? row.seo_schema
           : JSON.stringify(row.seo_schema, null, 2),
     funnel_recipient_masked: maskRecipient(recipient),
+    funnel_recipient_commercial: recipient.replace(/\D/g, ""),
+    managed_recipient_active: row.project_kind === "managed" && row.lifecycle_status === "published" && row.published === true && Boolean(row.funnel_enabled) && /^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/.test(row.client_key) && /^\d{10,15}$/.test(recipient.replace(/\D/g, "")),
     funnel_configured: recipient.replace(/\D/g, "").length >= 10,
     funnel_enabled: Boolean(row.funnel_enabled),
     published: Boolean(row.published),
@@ -124,7 +129,7 @@ function toPublic(row: any): ClientSettings {
   };
 }
 
-/** Lista as configurações por cliente (SEO + estado do funil), sem expor o número real. */
+/** Lista configurações por cliente após verificação administrativa; contato comercial não é segredo. */
 export const listClientSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ rows: ClientSettings[] }> => {

@@ -54,6 +54,10 @@ metadata completa, canonical, dados estruturados adequados, CTA funcional e
 contato seguro. O catálogo deve priorizar descoberta, comparação, prova visual,
 clareza de segmento/região e conversão — não apenas contar projetos.
 
+## Padrão comercial dos portfólios — clarificação definitiva (30/11/2026)
+
+**Contato comercial de portfólio (30/11/2026):** telefone/WhatsApp comercial confirmado é dado comum, não segredo. Cadastrar por `clientKey` em `src/config/portfolio-whatsapp.json` (número ou `null`); não exigir cofre/secret/env para o destino dos portfólios versionados. Projetos Managed dinâmicos preservam seu cadastro administrativo comum existente, sem criar cofre ou fonte paralela. Mostrar número completo no painel administrativo autorizado. Referências `env:` existentes são apenas compatibilidade legada; migrar quando houver número comercial comprovado. Na landing, telefone confirmado pode aparecer como texto/JSON-LD, mas nunca como atalho clicável `tel:`, `wa.me` ou botão que burle a triagem. CTA abre funil curto, contextual, sem perguntas redundantes; persistir lead antes de abrir WhatsApp do mesmo cliente, sem fallback entre projetos. Endereço comercial, mapa, horário e links oficiais de Instagram/Facebook com galerias recentes reais são desejáveis. Não confundir dados comerciais com credenciais, PII de visitantes ou contatos privados de outros projetos. O funil comprova valor para o comerciante fechar serviço com a 0WEB; o popup institucional Quero meu site continua separado. Seguir `docs/PORTFOLIO_FUNNELS.md` e `docs/PORTFOLIO_SOCIAL_LATEST_SIX_STANDARD.md`.
+
 ## SEO e IA
 
 Indexabilidade é requisito contínuo, não promessa de ranking: conteúdo relevante

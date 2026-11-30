@@ -206,8 +206,8 @@ function PortfolioFunnelsPage() {
         <p className="mt-1 text-muted-foreground">
           O slug canônico criado por esta tela é <code>funnel-&lt;clientKey&gt;</code>, que é o padrão
           já usado pelos funis individuais existentes. O alias antigo <code>portfolio-&lt;clientKey&gt;</code>
-          é reconhecido somente para leitura, evitando duplicação. O WhatsApp exibido é sempre mascarado
-          e continua vindo da configuração versionada do próprio projeto.
+          é reconhecido somente para leitura, evitando duplicação. O WhatsApp comercial é exibido completo
+          neste painel administrativo, a partir da configuração canônica do próprio projeto.
         </p>
       </div>
 
@@ -290,7 +290,7 @@ function PortfolioFunnelsPage() {
                       {row.destinationStatus === "configured" ? (
                         <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
                           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          {row.destinationMasked}
+                          {row.destinationNumber}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400">

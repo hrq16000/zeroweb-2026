@@ -14,7 +14,11 @@ Todo CTA interno de um projeto publicado deve usar o contexto comercial do próp
 
 Nenhum CTA interno pode herdar automaticamente o funil institucional da 0WEB. O componente `FunnelCTAButton` resolve a intenção do cliente antes de abrir o modal; o destinatário é lido do dado versionado do próprio `clientKey` em `src/config/portfolio-whatsapp.json`.
 
-WhatsApp de portfolio **não é segredo**. Não usar vault/cofre, secret/env obrigatório ou `portfolio_client_settings` como fonte do destino.
+WhatsApp de portfolio **não é segredo**. Para portfólios versionados, não usar vault/cofre, secret/env obrigatório ou `portfolio_client_settings` como fonte do destino. Projetos Managed dinâmicos conservam seu cadastro operacional comum e o resolvedor existente, sem exigir cofre.
+
+**Contato comercial de portfólio (30/11/2026):** telefone/WhatsApp comercial confirmado é dado comum, não segredo. Cadastrar por `clientKey` em `src/config/portfolio-whatsapp.json` (número ou `null`); não exigir cofre/secret/env para o destino dos portfólios versionados. Projetos Managed dinâmicos preservam seu cadastro administrativo comum existente, sem criar cofre ou fonte paralela. Mostrar número completo no painel administrativo autorizado. Referências `env:` existentes são apenas compatibilidade legada; migrar quando houver número comercial comprovado. Na landing, telefone confirmado pode aparecer como texto/JSON-LD, mas nunca como atalho clicável `tel:`, `wa.me` ou botão que burle a triagem. CTA abre funil curto, contextual, sem perguntas redundantes; persistir lead antes de abrir WhatsApp do mesmo cliente, sem fallback entre projetos. Endereço comercial, mapa, horário e links oficiais de Instagram/Facebook com galerias recentes reais são desejáveis. Não confundir dados comerciais com credenciais, PII de visitantes ou contatos privados de outros projetos. O funil comprova valor para o comerciante fechar serviço com a 0WEB; o popup institucional Quero meu site continua separado.
+
+A interpretação original foi reafirmada pelo proprietário na [Issue #469](https://github.com/hrq16000/zeroweb-2026/issues/469#issuecomment-7267729806); prevalece sobre regras conflitantes de agentes. Não impor fotos obrigatórias, cobrança técnica ou perguntas irrelevantes ao comércio; sem destino legítimo, manter lead-only. A amostra promocional pode ser indexável conforme a política vigente sem fingir que um canal não configurado está ativo.
 
 ## Checklist para novos projetos
 
@@ -23,7 +27,7 @@ WhatsApp de portfolio **não é segredo**. Não usar vault/cofre, secret/env obr
    - `whatsapp: "<numero>"` quando existir WhatsApp do próprio cliente;
    - `whatsapp: null` quando não existir ou não for o canal do projeto.
 3. Declarar `companySlug` e `purpose` no CTA ou no wrapper do funil.
-4. Escolher perguntas próprias para o objetivo do projeto (orçamento, pedido, agendamento etc.).
+4. Escolher perguntas mínimas necessárias para o objetivo do projeto (orçamento, pedido, agendamento etc.), aproveitando contexto já conhecido.
 5. Validar rotas, metadados e fluxo antes do deploy.
 
 O texto “Protegido por 0WEB” identifica apenas a infraestrutura técnica; não transforma o funil do cliente em funil comercial da 0WEB.
@@ -81,8 +85,7 @@ Princípios:
 - o slug canônico de funil individual continua sendo `funnel-<clientKey>`;
 - o alias histórico `portfolio-<clientKey>` é reconhecido apenas para leitura,
   evitando duplicação;
-- a tela mostra somente o destino mascarado resolvido do cadastro versionado do
-  próprio projeto;
+- a tela mostra o destino comercial efetivo completo do cadastro versionado do próprio projeto, somente a administradores autorizados; a visão `/app/funis/numeros` usa a mesma fonte; histórico legado pode permanecer mascarado sem reconstrução;
 - ausência de destino é exibida como `lead-only`, não como falha;
 - criar/publicar/despublicar atua apenas em `dynamic_forms` e
   `dynamic_form_questions`; HTML, SEO, imagens e lifecycle da landing não são
