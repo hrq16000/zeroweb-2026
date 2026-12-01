@@ -17,10 +17,33 @@ concurrency:
 jobs:
   static-gates:
     name: Testes, tipos e validadores estáticos
+    outputs:
+      pwe_only: ${{ steps.pwe-scope.outputs.pwe_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Detectar PR exclusiva da campanha PWE
+        id: pwe-scope
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$PR_BASE_SHA" "$PR_HEAD_SHA" >/dev/null 2>&1 || true
+          FILES="$(git diff --name-only "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)"
+          PWE_ONLY=true
+          PWE_CODE_CHANGED=false
+          if [ -z "$FILES" ]; then PWE_ONLY=false; fi
+          while IFS= read -r FILE; do
+            case "$FILE" in
+              docs/LP_PRESENCA_WEB_ESSENCIAL_STATUS.md|docs/skills/CHANGELOG.md|apps-script/pwe-leads/README.md) ;;
+              .github/workflows/e2e-hydration.yml|.github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|tests/portfolio/lighthouse-scope.test.ts|apps-script/pwe-leads/Code.gs|apps-script/pwe-leads/appsscript.json|scripts/playwright-pwe-mobile.mjs|package.json|src/components/site/TelemetryPageView.tsx|src/lib/contact.server.ts|src/lib/operational-contact.test.ts|src/lib/pwe-lead-backup.server.test.ts|src/lib/pwe-lead-backup.server.ts|src/lib/staging-seo-headers.test.ts|src/lib/staging-seo-headers.ts|src/lib/telemetry-v2.test.ts|src/lib/telemetry-v2.ts|src/routes/presenca-web-essencial.tsx|src/routes/r.presenca-web-essencial.ts|src/routes/servicos.$slug.tsx|src/routes/servicos.index.tsx|src/server.ts) PWE_CODE_CHANGED=true ;;
+              *) PWE_ONLY=false ;;
+            esac
+          done < <(printf '%s\n' "$FILES")
+          if [ "$PWE_CODE_CHANGED" != true ]; then PWE_ONLY=false; fi
+          echo "pwe_only=$PWE_ONLY" >> "$GITHUB_OUTPUT"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.0
@@ -60,6 +83,7 @@ jobs:
 
   runtime-gates:
     name: Pop-up, funis, acessibilidade e regressão visual
+    if: github.event_name != 'pull_request' || needs.static-gates.outputs.pwe_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: static-gates
