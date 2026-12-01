@@ -30,43 +30,47 @@ const PWE_PLANS_ = ["mensal", "anual", "orientacao"];
 const PWE_LANDING_PAGE_ = "https://0web.com.br/presenca-web-essencial";
 
 function doPost(e) {
+  const properties = PropertiesService.getScriptProperties();
+  const spreadsheetId = properties.getProperty("PWE_SPREADSHEET_ID");
+  const expectedSecret = properties.getProperty("PWE_SHARED_SECRET");
+  if (!spreadsheetId || !expectedSecret) {
+    return json_({ ok: false, error: "not_configured" });
+  }
+
+  const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : "";
+  if (!rawBody || rawBody.length > 12000) {
+    return json_({ ok: false, error: "invalid_request" });
+  }
+
+  let body;
+  try {
+    body = JSON.parse(rawBody);
+  } catch (_) {
+    return json_({ ok: false, error: "invalid_json" });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json_({ ok: false, error: "invalid_request" });
+  }
+
+  const suppliedSecret = String(body.secret || "");
+  delete body.secret;
+  if (!constantTimeEquals_(suppliedSecret, expectedSecret)) {
+    return json_({ ok: false, error: "unauthorized" });
+  }
+
+  if (properties.getProperty("PWE_FIELD_CONTRACT_CONFIRMED") !== "yes") {
+    return json_({ ok: false, error: "field_contract_not_confirmed" });
+  }
+
+  const lead = validateLead_(body);
+  if (!lead) return json_({ ok: false, error: "invalid_payload" });
+
+  // Acquire the global lock only after authentication and payload validation.
+  // Unauthenticated traffic must not be able to hold the sheet-write lock.
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return json_({ ok: false, error: "busy" });
 
   try {
-    const properties = PropertiesService.getScriptProperties();
-    const spreadsheetId = properties.getProperty("PWE_SPREADSHEET_ID");
-    const expectedSecret = properties.getProperty("PWE_SHARED_SECRET");
-    const fieldContractConfirmed =
-      properties.getProperty("PWE_FIELD_CONTRACT_CONFIRMED") === "yes";
-    if (!spreadsheetId || !expectedSecret) {
-      return json_({ ok: false, error: "not_configured" });
-    }
-    if (!fieldContractConfirmed) {
-      return json_({ ok: false, error: "field_contract_not_confirmed" });
-    }
-
-    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : "";
-    if (!rawBody || rawBody.length > 12000) {
-      return json_({ ok: false, error: "invalid_request" });
-    }
-
-    let body;
-    try {
-      body = JSON.parse(rawBody);
-    } catch (_) {
-      return json_({ ok: false, error: "invalid_json" });
-    }
-
-    const suppliedSecret = String(body.secret || "");
-    delete body.secret;
-    if (!constantTimeEquals_(suppliedSecret, expectedSecret)) {
-      return json_({ ok: false, error: "unauthorized" });
-    }
-
-    const lead = validateLead_(body);
-    if (!lead) return json_({ ok: false, error: "invalid_payload" });
-
     const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
     const sheet = spreadsheet.getSheetByName(PWE_TAB_NAME_);
     if (!sheet) return json_({ ok: false, error: "sheet_not_found" });
@@ -76,21 +80,26 @@ function doPost(e) {
       .getValues()[0]
       .map(function (value) { return String(value || "").trim(); });
 
+    // Validate the existing business schema before making any sheet mutation.
+    const requiredDataHeaders = PWE_REQUIRED_HEADERS_.filter(function (header) {
+      return header !== "lead_id";
+    });
+    const headerMap = {};
+    headers.forEach(function (header, index) {
+      if (header) headerMap[header] = index;
+    });
+    if (requiredDataHeaders.some(function (header) {
+      return headerMap[header] === undefined;
+    })) {
+      return json_({ ok: false, error: "sheet_schema_mismatch" });
+    }
+
     let leadIdIndex = headers.indexOf("lead_id");
     if (leadIdIndex < 0) {
       leadIdIndex = headers.length;
       sheet.getRange(1, leadIdIndex + 1).setValue("lead_id");
       headers.push("lead_id");
-    }
-
-    const headerMap = {};
-    headers.forEach(function (header, index) {
-      if (header) headerMap[header] = index;
-    });
-    if (PWE_REQUIRED_HEADERS_.some(function (header) {
-      return headerMap[header] === undefined;
-    })) {
-      return json_({ ok: false, error: "sheet_schema_mismatch" });
+      headerMap.lead_id = leadIdIndex;
     }
 
     const leadIdColumn = headerMap.lead_id + 1;
@@ -123,7 +132,6 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
-
 function authorizeSpreadsheetAccess() {
   const spreadsheetId = PropertiesService.getScriptProperties().getProperty("PWE_SPREADSHEET_ID");
   if (!spreadsheetId) throw new Error("Configure PWE_SPREADSHEET_ID em Script Properties antes de autorizar.");
