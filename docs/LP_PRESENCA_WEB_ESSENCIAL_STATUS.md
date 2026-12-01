@@ -11,7 +11,7 @@
 ## 1. Fonte de verdade e preservação
 
 - Base de trabalho: `main` no commit `76981496`.
-- Commits da branch: `b516b26`, `36e1ebbd`, `91c6d440`, `4ba964be` e `7acda293` (implementação, refinamentos e documentação).
+- Commits da branch: `b516b26`, `36e1ebbd`, `91c6d440`, `4ba964be`, `7acda293` e `bd69a64d` (implementação, refinamentos e documentação).
 - A rota legada `/presenca-digital` continua preservada e redireciona para `/servicos/presenca-digital`.
 - A nova LP tem rota própria, canonical próprio e entrada no `sitemap-pages.xml`.
 - A página de Presença Digital existente recebe link cruzado discreto para o pacote de entrada.
