@@ -1,17 +1,18 @@
-## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1)
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação final
 
-- **Objetivo autorizado:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”, conceito editorial “Do Zero ao Digital”.
-- **Base reconciliada:** main após merge da PR #581, SHA `32df6148290c0acf1d7d69ae46833f386eaaf585`. PR #582 retargetada para `main`; branch `feat/home-agencia-integrada-r1-20261201`.
-- **Conciliação:** PR #581 foi integrada à main em 01/12/2026 (merge `32df6148`); o card Presença Web Essencial está preservado. PR #561 permanece aberta, 44 commits atrás e com Lighthouse/portfolio-gates reprovados no último SHA conhecido; não integrar cegamente.
-- **Direção:** hero editorial com benefício claro e diagrama de serviços conectados; soluções organizadas por necessidade; serviços contratáveis dinâmicos; projetos reais existentes; processo em três etapas; CTA pelo `FunnelCTAButton` e FAQ alinhado ao JSON-LD.
-- **Preservação:** Header/Footer, marca, rotas, catálogo/preços, imagens e status de projetos, funis, analytics, consentimento, floating CTA, schema base, canonical, sitemap, integrações e páginas internas. Sem novas dependências, alterações de banco, Lovable/Max ou deploy nesta rodada.
-- **Revisão visual:** o run 46594686714 mostrou a diferença intencional do novo hero. As capturas desktop/tablet/mobile foram inspecionadas; hashes exatos aprovados em `tests/visual/approved-hashes.json` (artifact 15461850006, head `dfe1f8ce57a62421ab4935bf0d7a8db242f30ff3`). Baselines binárias e limite global de 2% permanecem intactos. Nova execução do gate visual pendente para confirmar as aprovações.
-- **Correção do gate unitário:** a primeira reexecução detectou que `visual-approved-hashes.test.ts` ainda exigia a evidência antiga da Home (PR #581). A expectativa foi atualizada para os hashes R1 desktop/tablet/mobile e o run 46594686714; falha restrita ao contrato de teste, sem falha de runtime.
-- **Em andamento:** branch atualizada com a main pós-#581 por merge commit; CI/QA do HEAD reconciliado em execução. Não declarar validado/publicado até os gates e o host oficial serem verificados.
-- **Eficiência de CI:** escopo Home-only reconhecido pelo resolvedor visual: mantém regressão/axe/indexabilidade e Lighthouse institucional com thresholds integrais; evita E2E de pop-up/funil dos portfólios que não foram alterados. Teste fail-closed adicionado; qualquer arquivo compartilhado fora da allowlist volta ao escopo global.
-- **Próximo passo:** acompanhar build/typecheck, testes Home/SSR, visual regression/Lighthouse e browser QA 390/768/1440 + reduced-motion; corrigir apenas falhas reproduzíveis do escopo.
+- **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
+- **Base/PR:** main 32df6148290c0acf1d7d69ae46833f386eaaf585; PR #582, branch feat/home-agencia-integrada-r1-20261201, HEAD validado 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7. Comparação com main: 5 commits à frente, 0 atrás; PR aberta, não Draft e mergeável.
+- **Revisão de código:** diff restrito aos nove arquivos da Home, testes e documentação. Preservados Header/Footer, rotas, catálogo/preços dinâmicos, projetos reais, CTA/funil canônico, analytics, consentimento, schemas e integrações. Sem alteração de runtime compartilhado, banco, infraestrutura ou dependências. Nenhum finding P0/P1 identificado na revisão manual; sem threads inline pendentes.
+- **CI no HEAD 4f45f7e:** cinco workflows SUCCESS: build-validate 46596540691; E2E hidratação 46596540739; Lighthouse CI 46596540634; portfolio-gates 46596540676; New Portfolio Publication Gate 46596540749.
+- **Evidências:** typecheck, testes unitários, validadores, build dev/prod, SSR/hidratação, Lighthouse institucional, axe-core, indexabilidade, prévias/ícones e regressão visual PASS. O gate visual confirmou os hashes aprovados da Home. Capturas de referência inspecionadas em 1280×900, 834×1112 e 393×852 no run 46594686714, artifact 15461850006; baselines binárias e limite global de 2% preservados.
+- **SKIPs intencionais:** E2E de pop-up/funil de portfólios individuais não alterados; captura de baseline Production redundante; evidência específica de hero de portfólio não relacionada. O job de mídia/funis para novos portfólios foi omitido porque a PR não cria portfólio. Não são falhas.
+- **Revisões automáticas:** Codex Review não concluiu por limite de uso do serviço; CodeRabbit não iniciou revisão automática porque o repositório tem menos de 10 estrelas. Não há findings inline registrados; esses estados não alteram os cinco workflows aprovados.
+- **Documentação:** este status, o relatório docs/reports/HOME_AGENCIA_INTEGRADA_R1_2026-12-01.md e docs/skills/CHANGELOG.md foram reconciliados com as evidências finais. Commit documental final ainda precisa concluir seus próprios checks antes do merge.
+- **Publicação separada — NÃO REALIZADA:** vercel.json mantém git.deploymentEnabled: false. O último Production READY consultado é dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585 (merge #581), não o candidato #582; projeto Vercel live=false. Vercel informa 0web.com.br como domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o apex está configurado no projeto Vercel para redirecionar 308 a www, enquanto o canonical da aplicação permanece no apex. A Home pública consultada ainda não corresponde ao novo conteúdo da R1.
+- **Próxima ação:** concluir CI do commit documental, integrar #582 por PR com lease do HEAD e registrar o merge. Publicação da R1 exige uma autorização de release separada e alinhamento do DNS/origem/canonical; não alterar DNS, criar deployment ou promover alias nesta rodada.
 
 ---
+
 
 # 0WEB — Continuidade de execução
 

@@ -1,4 +1,13 @@
-## 2026-12-01 — Home 0WEB: Agência Digital Integrada (R1)
+## 2026-12-01 — Fechamento da Home 0WEB Agência Digital Integrada (R1)
+
+- **Resultado:** revisão manual do diff da PR #582 concluída; nove arquivos no escopo aprovado, sem findings P0/P1 e sem threads inline pendentes.
+- **CI no HEAD 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7:** 5/5 workflows SUCCESS (build, hidratação, Lighthouse, portfolio-gates e publication gate). Typecheck, unit tests, validadores, axe-core, indexabilidade, ícones e regressão visual PASS.
+- **Evidência visual:** Home desktop/tablet/mobile com hashes aprovados; run 46594686714, artifact 15461850006; baselines binárias e threshold de 2% preservados.
+- **SKIPs:** somente fluxos E2E de portfólios individuais não alterados e jobs de publicação de novos portfólios não aplicáveis à Home.
+- **Revisão automatizada:** Codex não concluiu por quota; CodeRabbit não iniciou por elegibilidade do repositório. Nenhum finding inline registrado.
+- **Release:** nenhuma publicação executada. git.deploymentEnabled=false; Production READY atual ainda aponta para SHA da main pós-#581. Vercel informa domínio externo/misconfigured e redirect apex→www incompatível com canonical apex. Alinhamento de origem/DNS/canonical e autorização de release permanecem fora desta rodada.
+
+### 2026-12-01 — Home 0WEB: Agência Digital Integrada (R1) — registro de implementação inicial
 
 - **Tarefa:** reformulação da Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”.
 - **Stack selecionado:** `0web-skill-router`, `0web-skill-discovery`, `0web-experience-design-max`, `0web-portfolio-art-direction`, `0web-landing-page-premium`, `0web-landing-experience`, `0web-design-system`, `0web-ui-quality-gates`, `web-design-guidelines` (princípios) e `react-best-practices` (princípios). Apple HIG usado como revisão de interação; layout híbrido Grid/Flexbox.

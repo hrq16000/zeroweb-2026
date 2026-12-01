@@ -5,7 +5,7 @@
 **Branch:** feat/home-agencia-integrada-r1-20261201  
 **Base atual:** main após merge da PR #581, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585  
 **PR:** #582, retargetada para main  
-**Estado:** implementação em branch reconciliada; CI/QA do novo HEAD pendentes.
+**Estado:** implementação e homologação concluídas no HEAD 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7; PR #582 pronta para integração após a validação deste commit documental. Publicação no domínio oficial permanece separada e não executada.
 
 ## 1. Brief estratégico aprovado
 
@@ -88,19 +88,23 @@ Nenhuma dependência ou CLI foi instalada. Nenhum Max Mode ou operação paga do
 
 ## 10. Validação e estado de release
 
-- **Implementado:** branch isolada; confirmar SHA e arquivos no PR.
-- **Já aprovados no HEAD anterior:** build/typecheck, SSR/hidratação, Lighthouse institucional, axe-core, indexabilidade, prévias e ícones. **Pendente:** reexecução do visual gate para confirmar as aprovações exatas e revalidar o HEAD final.
-- **Não declarado:** PASS visual, merge, deployment, publicação em 0web.com.br ou sincronização Lovable.
-- **Release:** somente após gates verdes, revalidação da main e fluxo de publicação autorizado. Não fazer merge automático apenas porque a PR #581 foi integrada. A política Git-first registra git.deploymentEnabled: false e que o host público ainda pode resolver para Lovable; Vercel READY isolado não prova publicação no domínio oficial.
+- **HEAD homologado:** 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7, baseado na main 32df6148290c0acf1d7d69ae46833f386eaaf585; 5 commits à frente e nenhum atrás.
+- **CI final:** cinco workflows SUCCESS — build-validate 46596540691, hidratação 46596540739, Lighthouse CI 46596540634, portfolio-gates 46596540676 e New Portfolio Publication Gate 46596540749.
+- **Qualidade:** typecheck, testes unitários, validadores, builds, SSR/hidratação, Lighthouse institucional, axe-core, indexabilidade, previews/ícones e regressão visual PASS. SKIPs limitados aos E2E de funis de portfólios individuais não alterados e tarefas de portfólio que não se aplicam a esta Home.
+- **Evidência visual:** hashes exatos da Home aprovados e confirmados pelo gate atual; referência inspecionada no run 46594686714, artifact 15461850006, viewports 1280×900, 834×1112 e 393×852. Baselines binárias e threshold global de 2% preservados. Não declarar teste manual separado de teclado/reduced-motion além das evidências automatizadas e dos contratos já existentes.
+- **Revisão:** diff de nove arquivos revisado manualmente; nenhum finding P0/P1 identificado e nenhum thread inline pendente. Codex Review não concluiu por quota de uso; CodeRabbit não iniciou revisão automática por regra de elegibilidade do repositório. Nenhum dos dois gerou finding de código.
+- **Merge:** após o CI do commit documental final, integrar a PR #582 à main com proteção do HEAD esperado. Registrar o SHA do merge no PR.
+- **Publicação:** não realizada nem presumida. vercel.json contém git.deploymentEnabled: false; o Production READY mais recente consultado é dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1. O projeto Vercel retorna live=false. Vercel informa domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o projeto redireciona apex para www, enquanto o canonical da aplicação é apex. A Home pública consultada ainda não corresponde à R1.
+- **Release independente:** antes de publicar, alinhar origem/DNS/canonical e redirects, confirmar o host oficial, definir o deployment Production do SHA final da main e rollback. Não alterar DNS, criar deployment ou promover alias sem autorização específica.
 
 ## 11. Definition of done
 
-- [ ] Copy e hierarquia alinhadas ao posicionamento aprovado.
-- [ ] Rotas e links de serviço válidos.
-- [ ] Catálogo e projetos continuam dinâmicos e factuais.
-- [ ] Funil comercial e analytics preservados.
-- [ ] Metadata/JSON-LD/canonical validados.
-- [ ] Build/typecheck/tests do SHA candidato verdes.
-- [ ] Visual 390/768/1440, teclado e reduced-motion verificados.
-- [ ] PR revisada e reconciliada com a main atual.
-- [ ] Produção e host oficial verificados separadamente, quando a release for autorizada.
+- [x] Copy e hierarquia alinhadas ao posicionamento aprovado.
+- [x] Rotas e links de serviço validados por tipagem/build.
+- [x] Catálogo e projetos continuam dinâmicos e factuais.
+- [x] Funil comercial e analytics preservados.
+- [x] Metadata/JSON-LD/canonical validados pelos gates.
+- [x] Build/typecheck/tests do HEAD homologado verdes.
+- [x] Evidência visual desktop/tablet/mobile, axe-core e regressão visual aprovadas; reduced-motion permanece no contrato MotionScope existente.
+- [x] PR revisada e reconciliada com a main atual.
+- [ ] Publicação Production: pendente de alinhamento de host/DNS/canonical e autorização de release independente.
