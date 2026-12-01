@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { Header } from "@/components/site/Header";
@@ -213,6 +213,24 @@ function Index() {
               <HomeHeroV2 />
             </MotionChoreo>
           ) : null}
+
+          <section aria-labelledby="pwe-home-link-title" className="mx-auto max-w-7xl px-5 pb-8 lg:px-8">
+            <Link
+              to="/presenca-web-essencial"
+              className="group flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elegant sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Pacote de entrada</p>
+                <h2 id="pwe-home-link-title" className="mt-2 text-xl font-bold sm:text-2xl">Presença Web Essencial</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  Site, hospedagem, manutenção mensal, conteúdo para Instagram e impulsionamento em uma oferta.
+                </p>
+              </div>
+              <span className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition group-hover:opacity-90">
+                Conhecer o pacote <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </section>
 
           {on("solutions") ? (
             <MotionChoreo surface="root-editorial" role="answer">

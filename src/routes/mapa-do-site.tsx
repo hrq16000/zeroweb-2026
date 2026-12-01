@@ -55,6 +55,7 @@ const MAIN_SECTIONS: Array<{ title: string; items: { to: string; label: string }
     items: [
       { to: "/", label: "Início" },
       { to: "/servicos", label: "Catálogo de serviços" },
+      { to: "/presenca-web-essencial", label: "Pacote Presença Web Essencial" },
       { to: "/planos", label: "Planos e mensalidades" },
       { to: "/marketplace", label: "Marketplace de profissionais" },
       { to: "/parceiros", label: "Programa de parceiros" },
