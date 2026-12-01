@@ -287,3 +287,24 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - Portfolio gates: pop-ups/funis individuais de portfólios são pulados; regressão visual compara Home e índice de portfólio, que cobrem o shell global.
 - E2E dedicado da campanha cobre 375×667, 390×844, 768×1024 e 1440×900, incluindo abertura/fechamento do funil, CTA, overflow e interação.
 - Acessibilidade, indexabilidade, build, typecheck, runtime compatibility e validação do endpoint continuam ativos. Não executar suíte visual de todos os portfólios para esta alteração.
+
+
+## R5 — correção dirigida após Lighthouse do HEAD dc25291 (01/12/2026)
+
+### Evidência do CI
+- Run Lighthouse: [46714327675](https://github.com/hrq16000/zeroweb-2026/actions/runs/46714327675), artifact `15522299809`.
+- Os outros quatro workflows do SHA `dc25291d6a6c665263368bdbce5ee697e10ed645` passaram; somente o Lighthouse reprovou.
+- Presença Web Essencial: Performance 0,93; SEO 1,00; acessibilidade 0,96; LCP 2.001 ms; TBT 219,47 ms (meta adicional da campanha: 150 ms); CLS 0,069.
+- Sete páginas de serviço: LCP entre 2.814 e 3.128 ms; performance entre 0,81 e 0,90. Gestão de Redes Sociais: CLS 0,174.
+- O CSS de serviços gerado tinha 65.204 bytes e era render-blocking (economia estimada 1.473–1.783 ms); a folha Google Fonts era render-blocking na landing (1.405 ms). O escopo Tailwind incluía todo `components/site`, embora as rotas usem apenas um subconjunto.
+- O relatório de CLS identificou a imagem hero da página Gestão de Redes Sociais como elemento deslocado; ela estava com `loading=lazy`.
+- O guard global de hidratação fazia leitura de `document.body.innerText` após cinco segundos, operação que força cálculo de layout em páginas extensas. A substituição por uma varredura de nós de texto sem layout é uma correção de baixo risco; não altera a regra de recuperação.
+
+### Correções na mesma PR #585
+- Fontes continuam sendo as mesmas, mas a folha externa passa a ser ativada após o evento `load`; fontes também são pré-carregadas na landing. O teste protege contra promoção prematura de um stylesheet ainda em carregamento.
+- Tailwind passa a escanear somente os componentes efetivamente usados pelas rotas de serviços, preservando as fontes de funil e UI.
+- Imagem hero de Gestão de Redes Sociais volta a ser eager/high-priority e mantém dimensões intrínsecas.
+- Guard de hidratação troca `innerText` por `TreeWalker`, ignorando scripts, estilos e conteúdo explicitamente oculto.
+- Budgets Lighthouse, URLs, identidade, preços, imagens, Home R1 e conteúdo da landing permanecem inalterados.
+
+**Estado:** correções registradas no novo HEAD; build, E2E, regressão e Lighthouse desse SHA ainda precisam passar. Sem merge, deployment, publicação ou alteração DNS nesta rodada.
