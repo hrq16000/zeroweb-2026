@@ -81,7 +81,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
-    const isPwe = matches.some((match) => match.routeId === "/presenca-web-essencial");
+    const isPwe = matches.some((match) => String(match.routeId) === "/presenca-web-essencial");
     return ({
     meta: [
       { charSet: "utf-8" },

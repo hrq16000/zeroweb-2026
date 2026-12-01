@@ -7,7 +7,7 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
   const globalShell = readFileSync("src/components/site/GlobalAppShell.tsx", "utf8");
 
   test("PWE loads only its route-scoped Tailwind stylesheet", () => {
-    expect(root).toContain('match.routeId === "/presenca-web-essencial"');
+    expect(root).toContain('String(match.routeId) === "/presenca-web-essencial"');
     expect(root).toContain("href: isPwe ? pweCss : appCss");
     expect(root).toContain("isPwe ? <Outlet /> :");
     expect(pweCss).toContain('@source "../routes/presenca-web-essencial.tsx"');

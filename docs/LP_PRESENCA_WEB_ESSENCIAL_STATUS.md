@@ -234,3 +234,14 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - **R1 NÃO HOMOLOGADA:** o gate LCP/TBT falha e o último commit Apps Script ainda não tem CI associado.
 - **Não integrar PR #580, não iniciar Rodada 2 e não publicar** até resolver a performance e validar o HEAD atual.
 - A próxima correção necessária é uma intervenção focada no custo de renderização inicial (bundle compartilhado/CSS crítico), que é mais ampla que a correção de prioridade do logo. Não reduzir thresholds nem mascarar o resultado; aguardar autorização específica antes de ampliar o escopo.
+
+
+## Checkpoint de reconciliação e performance — 01/12/2026
+
+- Main ratificada: `32df6148290c0acf1d7d69ae46833f386eaaf585`; PR #581 integrada.
+- PR antiga #580 preservada, mas não deve ser integrada: a branch estava divergente da main e sem CI no HEAD mais recente.
+- Nova PR draft #583 criada sobre a main atual: `feat/pwe-r3-main-reconciled-20261201`, commit inicial `ec699d444fffaf97848351a6a2977c06167ab014`.
+- A nova rodada isola o CSS da campanha, move providers globais para chunk sob demanda e mantém os budgets Lighthouse originais. O Lighthouse local audita SEO indexável apenas com opt-in loopback; preview/staging continuam noindex.
+- Primeiro CI da PR #583: typecheck encontrou uma comparação de literal de rota no `head()` raiz; correção restrita aplicada no commit seguinte. Build dev/prod, runtime, Lighthouse e E2E seguem em execução; não integrar antes do resultado final.
+- O LHR anterior apontou noindex local como causa do SEO 0,69, não falha dos metadados públicos. A exceção é restrita a 127.0.0.1/localhost e nunca a domínios preview.
+- Nenhum deployment manual, promoção, alteração DNS ou sincronização Lovable foi executado nesta etapa.

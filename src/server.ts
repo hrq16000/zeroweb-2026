@@ -76,7 +76,7 @@ export default {
       return applyStagingNoindex(
         applySecurityHeaders(protectSsrHtml(normalized)),
         request,
-        { allowIndexableLocal: process.env.LHCI_ALLOW_INDEXABLE_LOCAL === "1" },
+        { allowIndexableLocal: typeof process !== "undefined" && process.env?.LHCI_ALLOW_INDEXABLE_LOCAL === "1" },
       );
     } catch (error) {
       // Cliente fechou a conexão no meio do stream: não é falha da aplicação.
