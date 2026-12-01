@@ -18,6 +18,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 7. No host oficial autorizado (Lovable, somente após aprovação da Rodada 2), configure:
    - PRESENCA_WEB_APPS_SCRIPT_URL: URL /exec do Web App.
    - PRESENCA_WEB_APPS_SCRIPT_SECRET: o mesmo valor de PWE_SHARED_SECRET.
+   - PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED: defina como yes somente depois de comparar a seção 9 original com a allowlist aprovada.
    - SUPPORT_WHATSAPP_NUMBER: 5541997452053.
 8. Não configurar variáveis na Vercel. A Vercel permanece congelada.
 
@@ -25,7 +26,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 
 O script escreve somente os campos correspondentes aos cabeçalhos existentes da aba Leads: received_at, name, whatsapp, email, moment, plan, consent, consent_at, landing_page, utm_source, utm_medium, utm_campaign e utm_content. O campo técnico lead_id é acrescentado para deduplicação, conforme a ordem R3. A coluna legada source permanece vazia; nenhum valor é inferido.
 
-A seção 9 original da Ordem Executiva não foi recuperada em forma literal nesta sessão. A implementação usa os cabeçalhos já existentes na planilha privada como esquema operacional e não usa o adendo posterior marcado como pendente de aprovação. O endpoint recusa gravações até que PWE_FIELD_CONTRACT_CONFIRMED=yes seja configurado após a confirmação da equivalência com a seção 9 original.
+A seção 9 original da Ordem Executiva não foi recuperada em forma literal nesta sessão. A implementação usa os cabeçalhos já existentes na planilha privada como esquema operacional e não usa o adendo posterior marcado como pendente de aprovação. O endpoint não envia dados ao Apps Script até que PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED=yes esteja no host; o Apps Script também recusa gravações até PWE_FIELD_CONTRACT_CONFIRMED=yes em Script Properties. Ambos só devem ser definidos após confirmação da equivalência com a seção 9 original.
 
 ## Segurança e comportamento
 

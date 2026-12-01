@@ -21,6 +21,7 @@ const lead: PweLeadBackupPayload = {
 const env = {
   PRESENCA_WEB_APPS_SCRIPT_URL: "https://script.google.com/macros/s/testDeployment123/exec",
   PRESENCA_WEB_APPS_SCRIPT_SECRET: "unit-test-secret",
+  PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED: "yes",
 };
 
 describe("backup Google Sheets da Presença Web Essencial", () => {
@@ -36,6 +37,25 @@ describe("backup Google Sheets da Presença Web Essencial", () => {
       status: "backup_pending",
       attempts: 0,
       reason: "configuration_missing",
+    });
+    expect(calls).toBe(0);
+  });
+
+  it("não envia dados ao Apps Script antes da confirmação da allowlist original", async () => {
+    let calls = 0;
+    const fetcher = (async () => {
+      calls += 1;
+      return new Response(JSON.stringify({ ok: true, lead_id: lead.lead_id }));
+    }) as unknown as typeof fetch;
+
+    const result = await persistPweLeadBackup(lead, {
+      env: { ...env, PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED: "no" },
+      fetcher,
+    });
+    expect(result).toEqual({
+      status: "backup_pending",
+      attempts: 0,
+      reason: "field_contract_not_confirmed",
     });
     expect(calls).toBe(0);
   });

@@ -28,6 +28,7 @@ export type PweLeadBackupResult =
       attempts: number;
       reason:
         | "configuration_missing"
+        | "field_contract_not_confirmed"
         | "invalid_endpoint"
         | "request_failed"
         | "http_error"
@@ -68,6 +69,9 @@ export async function persistPweLeadBackup(
 
   if (!endpoint || !secret) {
     return { status: "backup_pending", attempts: 0, reason: "configuration_missing" };
+  }
+  if (env.PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED?.trim() !== "yes") {
+    return { status: "backup_pending", attempts: 0, reason: "field_contract_not_confirmed" };
   }
   if (!isAllowedAppsScriptEndpoint(endpoint)) {
     return { status: "backup_pending", attempts: 0, reason: "invalid_endpoint" };
