@@ -5,6 +5,7 @@
 - **Decisões:** preservar a identidade 0WEB e o conceito “Do Zero ao Digital”; substituir linguagem técnica por caminhos orientados à necessidade; não criar estatísticas, depoimentos ou garantias; manter catálogo dinâmico, projetos/capas reais, FAQ e CTA/funil canônico. Reutilizar `MotionScope`/`MotionChoreo`; nenhuma dependência, CLI ou script externo instalado/executado.
 - **Discovery/rejeições:** catálogo local e registry consultados; nenhuma skill CRO externa selecionada por redundância com as skills de landing existentes. Parallax, marquee, float e efeitos de mídia pesada classificados como `NOT_APPLICABLE` para esta Home; manter conteúdo fail-open e reduced-motion.
 - **Conciliação:** PR #581 integrada à main (merge `32df6148`); PR #582 retargetada para main e branch atualizada com merge commit. PR #561 não integrada devido à divergência de 44 commits e falhas Lighthouse/portfolio-gates no último SHA conhecido.
+- **Eficiência de CI:** adicionado escopo estrito para mudanças apenas da Home (Home + índice do portfólio), preservando os thresholds Lighthouse e os gates visuais/acessibilidade; E2E de pop-up/funil de portfólios é omitido somente quando nenhuma superfície de cliente foi alterada. Teste fail-closed cobre fallback ao escopo global.
 - **Validação:** CI/QA vinculados ao HEAD reconciliado; estado `PENDING` até conclusão dos workflows. Não alegar build, visual QA, performance, merge ou publicação sem evidência.
 
 # Skill changelog / usage log

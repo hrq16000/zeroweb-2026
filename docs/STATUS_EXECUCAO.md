@@ -6,6 +6,7 @@
 - **Direção:** hero editorial com benefício claro e diagrama de serviços conectados; soluções organizadas por necessidade; serviços contratáveis dinâmicos; projetos reais existentes; processo em três etapas; CTA pelo `FunnelCTAButton` e FAQ alinhado ao JSON-LD.
 - **Preservação:** Header/Footer, marca, rotas, catálogo/preços, imagens e status de projetos, funis, analytics, consentimento, floating CTA, schema base, canonical, sitemap, integrações e páginas internas. Sem novas dependências, alterações de banco, Lovable/Max ou deploy nesta rodada.
 - **Em andamento:** branch atualizada com a main pós-#581 por merge commit; CI/QA do HEAD reconciliado em execução. Não declarar validado/publicado até os gates e o host oficial serem verificados.
+- **Eficiência de CI:** escopo Home-only reconhecido pelo resolvedor visual: mantém regressão/axe/indexabilidade e Lighthouse institucional com thresholds integrais; evita E2E de pop-up/funil dos portfólios que não foram alterados. Teste fail-closed adicionado; qualquer arquivo compartilhado fora da allowlist volta ao escopo global.
 - **Próximo passo:** acompanhar build/typecheck, testes Home/SSR, visual regression/Lighthouse e browser QA 390/768/1440 + reduced-motion; corrigir apenas falhas reproduzíveis do escopo.
 
 ---

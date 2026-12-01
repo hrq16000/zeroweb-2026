@@ -131,6 +131,32 @@ function institutionalNavigationScope(files) {
   return ["home", "portfolio-index"];
 }
 
+const HOME_EDITORIAL_ALLOWED_FILES = new Set([
+  "src/routes/index.tsx",
+  "src/components/site/HomeAgencyExperienceR1.tsx",
+  "docs/STATUS_EXECUCAO.md",
+  "docs/skills/CHANGELOG.md",
+  "docs/reports/HOME_AGENCIA_INTEGRADA_R1_2026-12-01.md",
+]);
+
+// Uma mudança editorial isolada da Home mantém os gates visuais/SEO da
+// superfície institucional, sem reexecutar E2E de pop-up e funis de clientes.
+// Qualquer arquivo de runtime fora desta allowlist volta ao escopo global.
+function homeEditorialScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+
+  const required = [
+    "src/routes/index.tsx",
+    "src/components/site/HomeAgencyExperienceR1.tsx",
+  ];
+  if (!required.every((file) => relevant.includes(file))) return null;
+  if (!relevant.every((file) => HOME_EDITORIAL_ALLOWED_FILES.has(file))) return null;
+  return ["home", "portfolio-index"];
+}
+
 function localDirectoryRepresentativeScope(files) {
   const relevant = files
     .map(normalize)
@@ -311,6 +337,9 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   if (previewScope) return previewScope;
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
+
+  const homeScope = homeEditorialScope(files);
+  if (homeScope) return homeScope;
 
   const navigationScope = institutionalNavigationScope(files);
   if (navigationScope) return navigationScope;

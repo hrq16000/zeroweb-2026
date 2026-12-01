@@ -72,14 +72,20 @@ Nenhuma dependência ou CLI foi instalada. Nenhum Max Mode ou operação paga do
 - **PR #581:** integrada à main em 01/12/2026 (merge 32df6148290c0acf1d7d69ae46833f386eaaf585). O card de Presença Web Essencial está preservado na Home. PR #582 foi retargetada para main e reconciliada por merge commit, sem reescrever histórico.
 - **PR #561:** branch feat/premium-home-showcase-r3-20261127, HEAD b9591af8224b55258900cd7a34483009aa0b9b0b; 17 commits à frente e 44 atrás da main consultada. Lighthouse CI e portfolio-gates falharam no último conjunto conhecido. Não integrar esse HEAD cegamente; a nova rodada parte do estado atual e deixa a PR antiga intacta para reconciliação independente.
 
-## 8. Validação e estado de release
+## 8. Escopo de CI proporcional
+
+- O resolvedor visual reconhece a combinação exata de rota Home + componente exclusivo da Home e documentação desta rodada como `home,portfolio-index`.
+- Mantém build, typecheck, hidratação, sitemap/indexabilidade, prévias/ícones, axe-core, regressão visual e Lighthouse institucional com os thresholds existentes.
+- Evita apenas E2E de pop-up/funil de portfólios individuais não alterados. A allowlist é fail-closed: qualquer componente/rota/asset compartilhado adicional retorna ao escopo global.
+
+## 9. Validação e estado de release
 
 - **Implementado:** branch isolada; confirmar SHA e arquivos no PR.
 - **Pendente:** CI de build/typecheck, hidratação/SSR, testes Home, visual regression, Lighthouse e browser QA em 390/768/1440 + reduced-motion para o HEAD reconciliado.
 - **Não declarado:** PASS visual, merge, deployment, publicação em 0web.com.br ou sincronização Lovable.
 - **Release:** somente após gates verdes, revalidação da main e fluxo de publicação autorizado. Não fazer merge automático apenas porque a PR #581 foi integrada. A política Git-first registra git.deploymentEnabled: false e que o host público ainda pode resolver para Lovable; Vercel READY isolado não prova publicação no domínio oficial.
 
-## 9. Definition of done
+## 10. Definition of done
 
 - [ ] Copy e hierarquia alinhadas ao posicionamento aprovado.
 - [ ] Rotas e links de serviço válidos.
