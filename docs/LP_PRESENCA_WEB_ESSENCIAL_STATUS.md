@@ -3,11 +3,12 @@
 
 - **Data:** 1º de dezembro de 2026
 - **Repositório:** `hrq16000/zeroweb-2026`
-- **Branch:** `feat/presenca-web-essencial-r1`
-- **PR:** #579
+- **PR:** #579 — merged
+- **Merge commit:** `1c5a71cfef133f6cd7556a826df979bde45d5ddf`
+- **Hotfix de build:** regeneração determinística do seed de admin no `prebuild`
 - **Rota:** `/presenca-web-essencial`
 - **Contato institucional:** +55 41 99745-2053
-- **Status:** correção final de contato e remoção de bloqueios artificiais; publicação oficial ainda depende da integração Git e do host que efetivamente atende `0web.com.br`.
+- **Status:** código integrado à `main`; publicação Vercel em andamento; publicação oficial no domínio Lovable depende de novo build e publish.
 
 ## Entrega implementada
 
@@ -19,51 +20,70 @@
 - Metadados, canonical, JSON-LD, sitemap e imagem social.
 - Rota legada e demais páginas do portal preservadas.
 
-## Contato: regra definitiva
+## Contato institucional
 
-O número institucional universal dos funis próprios da 0WEB é **+55 41 99745-2053** (`5541997452053`).
+O número universal dos funis próprios da 0WEB é **+55 41 99745-2053** (`5541997452053`).
 
-- `getOperationalContact()` retorna esse número diretamente, em módulo server-only.
-- `SUPPORT_WHATSAPP_NUMBER` e `UAZAPI_ALERT_NUMBER` foram removidas deste fluxo: eram nomes de variáveis de ambiente consultadas por código legado, não requisitos de negócio nem credenciais fornecidas pelo proprietário.
+- `getOperationalContact()` retorna esse número diretamente em módulo server-only.
+- `SUPPORT_WHATSAPP_NUMBER` e `UAZAPI_ALERT_NUMBER` foram removidas deste fluxo: eram nomes de variáveis consultadas por código legado, não requisitos de negócio.
 - A regra institucional não altera o isolamento dos portfólios: destinos individuais continuam resolvidos pelo registry de `clientKey`.
+- O resolvedor compartilhado também é utilizado pelo `whatsapp-redirect.server.ts`, portanto o contato institucional é aplicado aos fluxos próprios que usam esse mecanismo.
 
 ## Persistência e backup
 
 **Não existe requisito de backup para esta campanha.**
 
 - Não grava lead em Supabase.
-- Não depende de Vercel Environment Variables para o WhatsApp institucional.
+- Não depende de variáveis Vercel para o WhatsApp institucional.
 - Não depende de Google Sheets ou Apps Script.
-- O envio encaminha os dados e a atribuição diretamente ao WhatsApp institucional, com confirmação humana no canal.
+- O envio encaminha dados e atribuição diretamente ao WhatsApp institucional.
 - O endpoint não bloqueia a conversão por falta de planilha ou serviço externo.
 
-O Apps Script e a documentação de planilha foram removidos da implementação desta campanha. A planilha temporária criada durante a investigação foi descartada; não contém leads.
+O código Apps Script e a documentação de planilha foram removidos da campanha. A planilha temporária criada durante a investigação foi enviada à lixeira; não contém leads.
 
 ## CI e Git
 
-- PR #579 mantém a implementação isolada até os checks aplicáveis terminarem.
-- TypeScript, testes unitários, build de produção e E2E de hidratação já passaram no HEAD anterior à correção final.
-- A correção final altera o resolvedor institucional, a rota de handoff, a divulgação de privacidade e os documentos; precisa receber CI no novo HEAD.
-- Não fazer merge cego nem afirmar publicação antes de confirmar o SHA integrado.
+- PR #579 integrada à `main` no commit `1c5a71cf`.
+- No HEAD integrado: TypeScript/testes estáticos, build de produção, compatibilidade de runtime, E2E de hidratação e New Portfolio Publication Gate passaram.
+- Lighthouse (4 shards) e regressão visual ampla continuavam em execução após o merge; não foram reportados como aprovados.
+- O merge ocorreu após os gates de build e runtime aprovados.
+
+## Recuperação do build Lovable
+
+A aba do projeto Lovable confirmou que a sincronização GitHub → Lovable recebeu o merge #579, mas o build de preview falhou por um artefato derivado desatualizado:
+
+`[portfolio-admin-seed] desatualizado. Rode: bun run build:portfolio-admin-seed`
+
+Causa: `prebuild` chamava `build-portfolio-admin-seed.mjs --check`. O script só autorregenerava o seed em ambientes com `VERCEL=1` ou `CI=true`; o ambiente de build Lovable não fornecia essas variáveis.
+
+Correção aplicada em hotfix:
+- `prebuild` agora executa `node scripts/build-portfolio-admin-seed.mjs` em modo gerador, regenerando o artefato determinístico durante o build.
+- `bun run validate:portfolio-admin-seed` continua disponível para validação estrita fora do build.
+- Não altera dados de clientes, destinos de WhatsApp, banco, portfólios ou DNS.
 
 ## Host e publicação oficial
 
-Evidência consultada em 1º de dezembro de 2026:
-
+- Projeto Lovable 0WEB: `18313c7b-223e-4a34-8548-d2c238b6caf1`.
+- O domínio `0web.com.br` continua apontando para Lovable via Cloudflare; A record observado: `185.158.133.1`.
 - Projeto Vercel existente: `zeroweb-2026`, ID `prj_IiJJUu2Rr4vV20tWJ6WaZ7nlr6xv`.
-- `vercel.json` mantém `git.deploymentEnabled: false`; deploy de produção deve ser explícito, a partir de SHA aprovado da `main`.
-- `0web.com.br` está anexado ao projeto Vercel, mas a configuração consultada está **misconfigured**: nameservers Cloudflare (`joaquin.ns.cloudflare.com`, `ligia.ns.cloudflare.com`) e A record atual `185.158.133.1`, diferente dos destinos recomendados pela Vercel.
-- Não alterar DNS nesta entrega.
-- O host atual do domínio oficial continua sendo o serviço apontado pelo DNS existente. Um deployment READY na Vercel, isoladamente, não publica a nova rota em `0web.com.br`.
-- Projeto Lovable histórico do 0WEB: `18313c7b-223e-4a34-8548-d2c238b6caf1`. A API do conector Lovable apresentou erro interno durante esta execução; não declarar sincronização ou publicação nele sem confirmação.
-- A publicação deve ocorrer pelo host oficial já associado ao domínio, sem criar outro projeto e sem alterar DNS.
+- A configuração do domínio no Vercel aparece como `misconfigured`; o Vercel deployment isolado não atualiza o domínio oficial enquanto o DNS continuar no Lovable.
+- Nenhuma alteração de DNS foi feita.
+- O conector Lovable apresentou erro interno nas ações de API. O browser confirma a sincronização GitHub e o build failed acima; após o hotfix, é necessário confirmar build e acionar Publish no projeto existente.
 
-## Próximo estado esperado
+## Deploy Vercel iniciado
 
-1. CI verde no HEAD final da PR #579.
-2. Merge em `main`.
-3. Sincronizar/publicar o SHA integrado no host que atende `0web.com.br`.
-4. Verificar HTTP 200, canonical, metadata, layout mobile e CTA.
+- Deployment: `dpl_FjmeNLDQ6RFRP1aMRfNLq8P68LwP`
+- SHA: `1c5a71cfef133f6cd7556a826df979bde45d5ddf`
+- URL: `https://zeroweb-2026-l5m2fgwuj-msolus.vercel.app`
+- Estado na última consulta: `BUILDING`
+- Não inclui alias de `0web.com.br`; não declarar domínio oficial publicado por esse deployment.
+
+## Próximos passos
+
+1. Confirmar o hotfix de seed em `main` e a sincronização automática com Lovable.
+2. Confirmar que o preview Lovable compila sem erro.
+3. Publicar o projeto Lovable existente no domínio já conectado.
+4. Verificar HTTP 200 em `https://0web.com.br/presenca-web-essencial`, canonical, metadados, layout mobile e CTA.
 5. Testar o POST do funil e confirmar redirect 303 para `wa.me/5541997452053`.
 
-Não declarar concluído antes da verificação pública da rota no domínio oficial.
+**Não declarar a publicação oficial concluída até a verificação da rota no domínio público.**
