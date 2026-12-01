@@ -112,6 +112,8 @@ module.exports = {
       numberOfRuns: PWE_ONLY ? 1 : 2,
       settings: {
         ...(PWE_ONLY ? {} : { preset: "desktop" }),
+        // PWE: medição real sob o mesmo perfil mobile; thresholds permanecem iguais.
+        throttlingMethod: PWE_ONLY ? "devtools" : "simulate",
         chromeFlags: "--no-sandbox --headless=new",
       },
     },
