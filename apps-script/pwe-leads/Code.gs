@@ -37,8 +37,13 @@ function doPost(e) {
     const properties = PropertiesService.getScriptProperties();
     const spreadsheetId = properties.getProperty("PWE_SPREADSHEET_ID");
     const expectedSecret = properties.getProperty("PWE_SHARED_SECRET");
+    const fieldContractConfirmed =
+      properties.getProperty("PWE_FIELD_CONTRACT_CONFIRMED") === "yes";
     if (!spreadsheetId || !expectedSecret) {
       return json_({ ok: false, error: "not_configured" });
+    }
+    if (!fieldContractConfirmed) {
+      return json_({ ok: false, error: "field_contract_not_confirmed" });
     }
 
     const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : "";

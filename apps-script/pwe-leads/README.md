@@ -9,6 +9,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 3. Em **Configurações do projeto → Propriedades do script**, configure:
    - PWE_SPREADSHEET_ID: ID da planilha existente.
    - PWE_SHARED_SECRET: segredo aleatório forte (mínimo 32 bytes). Gere-o com um gerenciador de senhas ou openssl rand -hex 32. Não o envie em mensagens, não o coloque no Git.
+   - PWE_FIELD_CONTRACT_CONFIRMED: mantenha ausente até comparar a seção 9 original com os cabeçalhos da planilha; somente após confirmação explícita, defina o valor yes.
 4. Salve e execute a função authorizeSpreadsheetAccess() pelo editor, concedendo acesso à planilha privada.
 5. Em **Implantar → Nova implantação → Aplicativo da Web**:
    - Executar como: **Minha conta**.
@@ -24,7 +25,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 
 O script escreve somente os campos correspondentes aos cabeçalhos existentes da aba Leads: received_at, name, whatsapp, email, moment, plan, consent, consent_at, landing_page, utm_source, utm_medium, utm_campaign e utm_content. O campo técnico lead_id é acrescentado para deduplicação, conforme a ordem R3. A coluna legada source permanece vazia; nenhum valor é inferido.
 
-A seção 9 original da Ordem Executiva não foi recuperada em forma literal nesta sessão. A implementação usa os cabeçalhos já existentes na planilha privada como esquema operacional e não usa o adendo posterior marcado como pendente de aprovação. Confirmar a equivalência com a seção 9 original antes de ativar o Web App.
+A seção 9 original da Ordem Executiva não foi recuperada em forma literal nesta sessão. A implementação usa os cabeçalhos já existentes na planilha privada como esquema operacional e não usa o adendo posterior marcado como pendente de aprovação. O endpoint recusa gravações até que PWE_FIELD_CONTRACT_CONFIRMED=yes seja configurado após a confirmação da equivalência com a seção 9 original.
 
 ## Segurança e comportamento
 
