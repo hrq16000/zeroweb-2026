@@ -238,3 +238,85 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - **R1 NÃO HOMOLOGADA:** o gate LCP/TBT falha e o último commit Apps Script ainda não tem CI associado.
 - **Não integrar PR #580, não iniciar Rodada 2 e não publicar** até resolver a performance e validar o HEAD atual.
 - A próxima correção necessária é uma intervenção focada no custo de renderização inicial (bundle compartilhado/CSS crítico), que é mais ampla que a correção de prioridade do logo. Não reduzir thresholds nem mascarar o resultado; aguardar autorização específica antes de ampliar o escopo.
+
+---
+
+## Checkpoint executivo R3 — 01/12/2026
+
+**Branch:** `feat/presenca-web-essencial-r2`  
+**HEAD no início deste checkpoint:** `efe470e20e543db4a20e8e96c8c69818c7768365`  
+**PR de execução:** [#580](https://github.com/hrq16000/zeroweb-2026/pull/580)  
+**Main observado:** `32df6148290c0acf1d7d69ae46833f386eaaf585`
+
+### 1. Reconciliação com a navegação institucional
+
+- PR #581 foi integrada à `main` em `32df6148290c0acf1d7d69ae46833f386eaaf585`.
+- O Header desktop/mobile, Home, Footer e mapa humano do site já contêm links para `/presenca-web-essencial`.
+- A rota da campanha também contém breadcrumb visual e JSON-LD BreadcrumbList, além de links contextuais para `/servicos` e páginas de serviço.
+- A antiga nota de que a PR #581 deveria permanecer sem merge foi corrigida no comentário da própria PR; a solicitação explícita do proprietário autorizou a inclusão aditiva da navegação.
+- O escopo do Lighthouse foi reconciliado com as mudanças de navegação da main: o workflow e `.lighthouserc.cjs` preservam simultaneamente o gate `navigation` e o gate móvel `pwe`. O classificador PWE também ignora documentação isolada, sem ignorar mudanças de código.
+
+### 2. Estado observado no domínio público
+
+- A página direta `https://0web.com.br/presenca-web-essencial` carregou na inspeção do navegador, mas apresentou a versão visual anterior: não foi observado breadcrumb visual nem os novos pontos de entrada do menu.
+- O Lovable ainda exibe preview desatualizado e build malsucedido. As 52 mensagens continuam congeladas; nenhuma foi reativada e nenhum botão de publicação foi acionado.
+- O projeto Vercel permanece congelado. O projeto ainda lista os domínios oficiais e um deployment READY, mas isso não comprova que o DNS atual esteja apontando para esse deployment.
+- **DNS:** a verificação exigida por `dig/curl` ainda não foi comprovada nesta rodada. Não alterar DNS, aliases ou deployments. A última observação histórica de DNS não deve ser tratada como prova atual.
+- Resultado: a rota existe no código e o caminho institucional foi integrado à main, mas a publicação efetiva da versão atual no domínio oficial permanece NÃO COMPROVADA.
+
+### 3. Execução funcional da Rodada 1
+
+- Modal limitado à viewport, rolagem interna e ações fixas: implementado na PR #580.
+- Estado do formulário preservado no retorno/avanço: implementado e coberto pelo E2E.
+- Telemetria atualiza o caminho antes da regra de ignore da campanha: implementado e coberto por teste unitário.
+- Staging: `X-Robots-Tag: noindex,nofollow` via SSR; canonical continua apontando para a URL oficial.
+- WhatsApp: `SUPPORT_WHATSAPP_NUMBER` lido no servidor por configuração de ambiente; sem número institucional hardcoded no bundle público.
+- Backup: Apps Script versionado em `apps-script/pwe-leads/`; planilha privada existente localizada e cabeçalhos da aba `Leads` confirmados em leitura somente. O script usa `lead_id` UUID, deduplicação e LockService. Endpoint faz tentativa inicial + um retry, com timeout por tentativa e fallback para WhatsApp; sem fila persistente fictícia.
+- O Apps Script ainda NÃO está implantado na conta proprietária. Permanecem necessários os Script Properties e a implantação como Web App descritos em `apps-script/pwe-leads/README.md`. Nenhuma credencial foi inventada ou gravada no Git.
+- A autorização de restauração do backup contida na Ordem R3 prevalece sobre a anotação histórica anterior de que backup Sheets não era requisito. Registrar essa ratificação; não reverter a PR #579 nem o hotfix.
+
+### 4. Gates — evidências e limites
+
+| Gate | Evidência mais recente disponível | Estado |
+|---|---|---|
+| TypeScript/build/runtime | Build e runtime compatíveis no run `46591749690`, HEAD `1401e28` | PASS naquele HEAD |
+| Hidratação SSR | Run `46591749759` | PASS naquele HEAD |
+| E2E mobile 375×667 | Run `46591749759`; modal, scroll, ações, dados, UUID, UTMs e canonical/noindex | PASS naquele HEAD |
+| E2E mobile 390×844 | Mesmo run; Event Timing máximo 56 ms | PASS naquele HEAD |
+| Lighthouse mobile | Run `46591749664`, quatro shards | FAIL |
+| Acessibilidade | Score 0,96 nos shards observados | PASS |
+| CLS | 0,07 nos quatro shards observados | PASS |
+| LCP | 2.480–2.720 ms; meta ≤2.500 ms | FAIL em três medições |
+| TBT | 215–457 ms; meta ≤200 ms | FAIL nos quatro shards |
+| INP lab | Event Timing Playwright ≤56 ms | PASS naquele HEAD |
+| Revisão de diff/mergeabilidade | PR #580 permanece aberta; GitHub ainda informa `mergeable=false` | PENDENTE |
+| Apps Script/Sheets real | Sem implantação/lead de teste confirmado | PENDENTE |
+| DNS + domínio oficial | Sem evidência atual de `dig/curl` e sem smoke test de produção | PENDENTE |
+
+**Diagnóstico Lighthouse:** o LCP continua dominado por atraso de renderização. No shard 0, FCP/LCP foram 2.700 ms, TBT 299 ms e CLS 0,07; o main thread somou aproximadamente 2,1 s, com cerca de 618 ms de avaliação de scripts. O bundle de entrada observado no relatório tinha aproximadamente 1,94 MB descomprimido / 557 KB transferidos, com cerca de 225 KB de JavaScript não utilizado. CSS global (74,5 KB transferidos) e a folha externa do Google Fonts também aparecem como recursos bloqueantes. O chunk específico da campanha era aproximadamente 47 KB descomprimido / 11,7 KB transferidos.
+
+### 5. Micro-rodada de otimização e sincronização Git
+
+- A prioridade de carregamento do logo foi reduzida para `fetchPriority="low"`, pois não é o elemento LCP.
+- A rota da campanha deixou de importar o runtime `motion/react`; menu, hero, preview e revelações usam CSS/scroll-driven animation, preservando `prefers-reduced-motion`.
+- A branch recebeu as regras de navegação da main nos arquivos de Lighthouse, mantendo os gates PWE e navigation separados.
+- O último CI verde citado acima corresponde ao HEAD `1401e28c89f3dba4221dd121cc6b8f80ee3ceeee`. Os commits posteriores desta branch não têm execução de CI associada visível nesta consulta. Portanto, as alterações mais recentes ainda NÃO estão homologadas.
+- Comparação atual: branch divergente da main; 20 commits à frente e 9 atrás no momento da consulta. O GitHub ainda reporta `mergeable=false`; não fazer merge nem forçar atualização enquanto esse estado não for resolvido e os gates não estiverem verdes.
+
+### 6. Registro de desvios e ratificações
+
+1. **PR #579:** manter o merge e o hotfix; nenhum rollback.
+2. **Backup Sheets:** Ordem R3 ratifica a autorização original de restauração, substituindo a anotação histórica anterior que dispensava backup.
+3. **Navegação:** PR #581 integrada à main; a solicitação do proprietário de inserir a campanha no menu e interligar os serviços constitui autorização aditiva, preservando o restante do Header/Footer.
+4. **Datas:** usar exclusivamente `30/11/2026` ou `01/12/2026`; não reutilizar `31/11/2026`.
+5. **Host:** nenhum deploy, promoção, mudança de DNS, remoção de alias ou publicação Lovable foi executado nesta Rodada 1.
+
+### 7. Pendências e próxima ação
+
+1. Resolver a divergência/mergeabilidade da PR #580 e obter CI no HEAD atual; não integrar antes disso.
+2. Tratar o custo do bundle compartilhado/critical path. A evidência mostra que a maior parte do atraso não está isolada na rota PWE. Uma correção estrutural exige uma micro-rodada delimitada de code-splitting dos módulos compartilhados (Supabase/admin seed, blog e catálogo/portfólio) e validação de regressão das rotas afetadas; não afrouxar thresholds.
+3. Proprietário implantar o Apps Script na conta Google autorizada, configurar Script Properties e fornecer o endpoint Web App para configurar os envs do host autorizado.
+4. Fazer a verificação DNS read-only com `dig/curl`; sem alteração de DNS.
+5. Somente depois de todos os gates verdes e das confirmações da seção 4 da Ordem R3, iniciar a Rodada 2 de publicação.
+
+**Status executivo:** Rodada 1 em andamento, funcionalmente avançada, mas NÃO concluída. Não mergear, não publicar e não iniciar Rodada 2 ainda.
