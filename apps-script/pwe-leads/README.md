@@ -9,7 +9,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 3. Em **Configurações do projeto → Propriedades do script**, configure:
    - PWE_SPREADSHEET_ID: ID da planilha existente.
    - PWE_SHARED_SECRET: segredo aleatório forte (mínimo 32 bytes). Gere-o com um gerenciador de senhas ou openssl rand -hex 32. Não o envie em mensagens, não o coloque no Git.
-4. Salve e execute uma vez a função de autorização do projeto pelo editor, concedendo acesso à planilha privada.
+4. Salve e execute a função authorizeSpreadsheetAccess() pelo editor, concedendo acesso à planilha privada.
 5. Em **Implantar → Nova implantação → Aplicativo da Web**:
    - Executar como: **Minha conta**.
    - Quem pode acessar: **Qualquer pessoa**. O endpoint valida o segredo compartilhado em toda requisição.

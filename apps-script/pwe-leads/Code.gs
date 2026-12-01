@@ -119,6 +119,15 @@ function doPost(e) {
   }
 }
 
+function authorizeSpreadsheetAccess() {
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty("PWE_SPREADSHEET_ID");
+  if (!spreadsheetId) throw new Error("Configure PWE_SPREADSHEET_ID em Script Properties antes de autorizar.");
+  const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  const sheet = spreadsheet.getSheetByName(PWE_TAB_NAME_);
+  if (!sheet) throw new Error("A aba Leads não foi encontrada na planilha configurada.");
+  return sheet.getName();
+}
+
 function doGet() {
   return json_({ ok: false, error: "method_not_allowed" });
 }

@@ -88,6 +88,7 @@ try {
     await dialog.locator('button[aria-pressed]').first().click();
     await actions.getByRole("button", { name: /continuar/i }).click();
 
+    await page.waitForFunction(() => document.querySelector('input[name="utm_source"]')?.value === "qa");
     await dialog.locator("#pwe-name").fill("Pessoa Teste E2E");
     await dialog.locator("#pwe-whatsapp").fill("41999990000");
     await dialog.locator("#pwe-email").fill("teste-pwe@example.test");
@@ -140,9 +141,15 @@ try {
       throw new Error(`Consent is not reachable inside the scroll area at ${viewport.name}`);
     }
     const footerAfterScroll = await actions.boundingBox();
+    const submitButton = actions.getByRole("button", { name: /confirmar e falar no whatsapp/i });
+    const submitBox = await submitButton.boundingBox();
     if (
       !footerAfterScroll ||
-      footerAfterScroll.y + footerAfterScroll.height > viewport.height
+      footerAfterScroll.y < 0 ||
+      footerAfterScroll.y + footerAfterScroll.height > viewport.height ||
+      !submitBox ||
+      submitBox.y < 0 ||
+      submitBox.y + submitBox.height > viewport.height
     ) {
       throw new Error(`Submit actions are not visible after scrolling at ${viewport.name}`);
     }
