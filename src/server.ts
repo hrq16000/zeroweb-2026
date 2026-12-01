@@ -49,6 +49,14 @@ async function normalizeCatastrophicSsrResponse(
   });
 }
 
+function allowIndexableLocalAudit(env: unknown): boolean {
+  const workerEnv = env as { LHCI_ALLOW_INDEXABLE_LOCAL?: unknown } | null;
+  return (
+    workerEnv?.LHCI_ALLOW_INDEXABLE_LOCAL === "1" ||
+    (typeof process !== "undefined" && process.env?.LHCI_ALLOW_INDEXABLE_LOCAL === "1")
+  );
+}
+
 function protectSsrHtml(response: Response): Response {
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return response;
@@ -76,7 +84,7 @@ export default {
       return applyStagingNoindex(
         applySecurityHeaders(protectSsrHtml(normalized)),
         request,
-        { allowIndexableLocal: typeof process !== "undefined" && process.env?.LHCI_ALLOW_INDEXABLE_LOCAL === "1" },
+        { allowIndexableLocal: allowIndexableLocalAudit(env) },
       );
     } catch (error) {
       // Cliente fechou a conexão no meio do stream: não é falha da aplicação.
