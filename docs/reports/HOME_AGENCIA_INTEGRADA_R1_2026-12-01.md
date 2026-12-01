@@ -3,9 +3,9 @@
 **Código:** 0WEB-HOME-AGENCIA-INTEGRADA-R1-20261201  
 **Repositório:** hrq16000/zeroweb-2026  
 **Branch:** feat/home-agencia-integrada-r1-20261201  
-**Base atual:** main após merge da PR #581, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585  
+**Base atual na reconciliação:** main SHA bbd5cc867318137b07aa2ff61c1be354e6939090, incluindo os dois commits concorrentes descritos na seção 12.  
 **PR:** #582, retargetada para main  
-**Estado:** implementação e homologação concluídas no HEAD 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7; PR #582 pronta para integração após a validação deste commit documental. Publicação no domínio oficial permanece separada e não executada.
+**Estado:** HEAD f6171d66d9e2d478d5ecf16f1596180604a56e9c homologado com 5/5 workflows (Lighthouse attempt 2 incluído); branch reconciliada com a main bbd5cc867318137b07aa2ff61c1be354e6939090. Validação completa do HEAD combinado pendente antes do merge. Publicação no domínio oficial permanece separada e não executada.
 
 ## 1. Brief estratégico aprovado
 
@@ -88,14 +88,23 @@ Nenhuma dependência ou CLI foi instalada. Nenhum Max Mode ou operação paga do
 
 ## 10. Validação e estado de release
 
-- **HEAD homologado:** 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7, baseado na main 32df6148290c0acf1d7d69ae46833f386eaaf585; 5 commits à frente e nenhum atrás.
-- **CI final:** cinco workflows SUCCESS — build-validate 46596540691, hidratação 46596540739, Lighthouse CI 46596540634, portfolio-gates 46596540676 e New Portfolio Publication Gate 46596540749.
-- **Qualidade:** typecheck, testes unitários, validadores, builds, SSR/hidratação, Lighthouse institucional, axe-core, indexabilidade, previews/ícones e regressão visual PASS. SKIPs limitados aos E2E de funis de portfólios individuais não alterados e tarefas de portfólio que não se aplicam a esta Home.
-- **Evidência visual:** hashes exatos da Home aprovados e confirmados pelo gate atual; referência inspecionada no run 46594686714, artifact 15461850006, viewports 1280×900, 834×1112 e 393×852. Baselines binárias e threshold global de 2% preservados. Não declarar teste manual separado de teclado/reduced-motion além das evidências automatizadas e dos contratos já existentes.
-- **Revisão:** diff de nove arquivos revisado manualmente; nenhum finding P0/P1 identificado e nenhum thread inline pendente. Codex Review não concluiu por quota de uso; CodeRabbit não iniciou revisão automática por regra de elegibilidade do repositório. Nenhum dos dois gerou finding de código.
-- **Merge:** após o CI do commit documental final, integrar a PR #582 à main com proteção do HEAD esperado. Registrar o SHA do merge no PR.
-- **Publicação:** não realizada nem presumida. vercel.json contém git.deploymentEnabled: false; o Production READY mais recente consultado é dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1. O projeto Vercel retorna live=false. Vercel informa domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o projeto redireciona apex para www, enquanto o canonical da aplicação é apex. A Home pública consultada ainda não corresponde à R1.
-- **Release independente:** antes de publicar, alinhar origem/DNS/canonical e redirects, confirmar o host oficial, definir o deployment Production do SHA final da main e rollback. Não alterar DNS, criar deployment ou promover alias sem autorização específica.
+- **HEAD R1 homologado antes da atualização concorrente:** f6171d66d9e2d478d5ecf16f1596180604a56e9c; cinco workflows SUCCESS. Lighthouse CI attempt 2: Home 0,90; Serviços 0,94; Portfólio 0,93; Mapa 0,96. A primeira amostra 0,85 foi oscilação de medição; a repetição direcionada passou sem alteração de código ou threshold.
+- **Conciliação com a main:** a main avançou até bbd5cc867318137b07aa2ff61c1be354e6939090 por dois commits. O commit 3cbadeac adiciona fallback seguro de storage em previewAuthStorage.ts; bbd5cc8 atualiza somente o seed de imagens de Dona Lucy Salgados. Os arquivos não se sobrepõem à Home; ambos foram preservados na branch por merge commit de dois pais.
+- **CI da main consultado:** build-validate 46655481734, hidratação 46655481911, Lighthouse 46655482498, SEO/JSON-LD 46655482675 e New Portfolio Publication Gate 46655481844 SUCCESS. Portfolio-gates 46655481753 estava em execução no momento do checkpoint. RLS Security Gate 46655482481 falhou na etapa de verificação da credencial obrigatória; instalação e testes reais de RLS foram SKIPPED. Não classificar como falha de política nem como validação RLS aprovada.
+- **Próximo gate:** executar CI completo do HEAD combinado. Como o merge inclui src/integrations/supabase/previewAuthStorage.ts, o resolvedor visual deve operar em escopo global (fail-closed), sem usar a exceção Home-only. Não reduzir thresholds nem atualizar baselines em lote.
+- **Evidência visual R1:** hashes exatos da Home aprovados; referência inspecionada no run 46594686714, artifact 15461850006, viewports 1280×900, 834×1112 e 393×852. Baselines binárias e threshold global de 2% preservados.
+- **Revisão:** diff original da Home revisado manualmente; nenhum finding P0/P1 identificado e nenhum thread inline pendente. Codex Review não concluiu por quota; CodeRabbit não iniciou por elegibilidade do repositório.
+- **Merge na main:** somente após CI do HEAD combinado, confirmar novamente main/PR HEAD e integrar com expected_head_sha. A base e os commits concorrentes devem permanecer no histórico.
+- **Publicação:** não realizada nem presumida. vercel.json contém git.deploymentEnabled: false; Production READY consultado dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD ainda aponta para SHA 32df6148290c0acf1d7d69ae46833f386eaaf585. Projeto Vercel live=false. Vercel informa domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o projeto redireciona apex para www, enquanto o canonical da aplicação é apex. A Home pública consultada ainda não corresponde à R1.
+- **Release independente:** antes de publicar, alinhar origem/DNS/canonical e redirects, confirmar host oficial, definir deployment Production do SHA final da main e rollback. Não alterar DNS, criar deployment ou promover alias sem autorização específica.
+
+## 12. Reconciliação concorrente da main
+
+- Commits preservados: 3cbadeac7c298d97b68936362f7f7649b56dbb00 e bbd5cc867318137b07aa2ff61c1be354e6939090.
+- Arquivos incorporados sem conflito: src/integrations/supabase/previewAuthStorage.ts e src/config/portfolio-admin-seed.json.
+- A Home R1 não alterou esses arquivos; o merge commit preserva os dois pais.
+- CI completo do HEAD reconciliado ainda precisa ser confirmado antes de integrar a PR à main.
+
 
 ## 11. Definition of done
 

@@ -1,3 +1,11 @@
+## 2026-12-01 — Reconciliação da Home R1 com a main concorrente
+
+- **Preservação de histórico:** branch R1 reconciliada com main bbd5cc867318137b07aa2ff61c1be354e6939090 por merge commit de dois pais, sem reescrever histórico.
+- **Deltas da main:** 3cbadeac adicionou fallback seguro quando localStorage está bloqueado; bbd5cc8 atualizou a galeria de imagens de Dona Lucy Salgados. Nenhum arquivo sobreposto com a Home R1.
+- **CI R1 anterior:** 5/5 workflows SUCCESS no HEAD f6171d66; Lighthouse attempt 2 PASS (Home 0,90, Serviços 0,94, Portfólio 0,93, Mapa 0,96).
+- **CI da main:** build, hidratação, Lighthouse, SEO/JSON-LD e Publication Gate SUCCESS; portfolio-gates ainda em execução no checkpoint. RLS Security Gate não conseguiu validar a credencial e pulou os testes reais; não houve finding de política.
+- **Próximo passo:** CI global do HEAD combinado e merge da PR #582 somente após gates aplicáveis verdes. Nenhuma publicação, alteração DNS ou deploy.
+
 ## 2026-12-01 — Fechamento da Home 0WEB Agência Digital Integrada (R1)
 
 - **Resultado:** revisão manual do diff da PR #582 concluída; nove arquivos no escopo aprovado, sem findings P0/P1 e sem threads inline pendentes.
