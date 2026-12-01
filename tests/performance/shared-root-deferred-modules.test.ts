@@ -5,6 +5,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 
 test("public root defers cart, auth, debug, error and 404-only modules", () => {
   const root = read("src/routes/__root.tsx");
+  const globalShell = read("src/components/site/GlobalAppShell.tsx");
   for (const path of [
     "components/site/CartDrawer",
     "components/site/AuthErrorGuard",
@@ -16,7 +17,9 @@ test("public root defers cart, auth, debug, error and 404-only modules", () => {
   }
   expect(root).toContain('pathname.startsWith("/app") || pathname.startsWith("/painel")');
   expect(root).toContain('new URLSearchParams(searchStr ?? "").get("debug") === "spacing"');
-  expect(root).toContain("<CartDrawerGate />");
+  expect(root).toContain('import("../components/site/GlobalAppShell")');
+  expect(globalShell).toContain("<CartDrawerGate />");
+  expect(globalShell).toContain('<Toaster position="top-center" richColors />');
 });
 
 test("the cart opens after its lazy chunk installs listeners, without losing the first click", () => {

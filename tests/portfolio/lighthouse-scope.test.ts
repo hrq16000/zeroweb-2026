@@ -41,7 +41,7 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("SHARDS='[0]'");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "navigation"');
     expect(config).toContain('`${TARGET_URL}/mapa-do-site`');
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || PWE_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
     expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
   });
