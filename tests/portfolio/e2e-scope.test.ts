@@ -41,6 +41,7 @@ describe("escopo E2E de portfólios no CI", () => {
 
 
 test("R5 service performance changes remain in the strict PWE scope", () => {
+  const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
   const allowlist = workflow.split("\n").find((line) => line.includes(") PWE_CODE_CHANGED=true ;;"));
   expect(allowlist).toBeDefined();
   const scopedPaths = allowlist!.trim().split(") PWE_CODE_CHANGED=true ;;")[0].split("|");
