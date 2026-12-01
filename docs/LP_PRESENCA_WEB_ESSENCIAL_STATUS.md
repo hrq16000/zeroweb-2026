@@ -31,6 +31,7 @@
 | D-04 | Número institucional ficou hardcoded no módulo server-only. | Substituído por SUPPORT_WHATSAPP_NUMBER do ambiente do host autorizado. |
 | D-05 | Referência de data inválida no histórico. | Normalizada para 30/11/2026 ou 01/12/2026 conforme contexto. |
 | D-06 | Fila Lovable continha 52 mensagens pendentes. | Mantida congelada; nenhuma ação sobre a fila. |
+| D-07 | Histórico afirmava que a planilha temporária havia sido enviada à lixeira. | R3 confirmou a planilha privada existente, aba Leads; ela permanece preservada e sem dados de leads consultados. |
 
 ### Rodada 1 — gates e evidências
 

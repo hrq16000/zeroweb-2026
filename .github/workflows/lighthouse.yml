@@ -67,7 +67,7 @@ jobs:
               src/routes/presenca-web-essencial.tsx|src/routes/r.presenca-web-essencial.ts|src/components/site/TelemetryPageView.tsx|src/lib/telemetry-v2.ts|src/lib/telemetry-v2.test.ts|src/lib/contact.server.ts|src/lib/contact.server.test.ts|src/lib/pwe-lead-backup.server.ts|src/lib/pwe-lead-backup.server.test.ts|src/lib/staging-seo-headers.ts|src/lib/staging-seo-headers.test.ts|src/server.ts|apps-script/pwe-leads/Code.gs|apps-script/pwe-leads/appsscript.json|apps-script/pwe-leads/README.md|scripts/playwright-pwe-mobile.mjs|package.json|.lighthouserc.cjs|.github/workflows/lighthouse.yml|.github/workflows/e2e-hydration.yml|docs/LP_PRESENCA_WEB_ESSENCIAL_STATUS.md|docs/skills/CHANGELOG.md) ;;
               *) PWE_ONLY=false ;;
             esac
-          done < <(printf '%s\\n' "$FILES")
+          done < <(printf '%s\n' "$FILES")
           if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
             RUN=true
             MODE=portfolio
