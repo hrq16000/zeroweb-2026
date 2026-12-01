@@ -105,3 +105,9 @@
 4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
 
 **Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
+
+## 2026-12-01 — Home (/): motion e 3D (pedido explícito do proprietário)
+
+- **Feito (implementado e validado no preview, não publicado):** camada isolada `HomeAgencyMotion.tsx` + `home-agency-motion.css` — cena 3D em CSS no topo (cartão do ecossistema inclina com ponteiro/rolagem, pilares em órbita), linha de progresso, brilho no ponteiro, faixa ligada à rolagem, entradas em sequência, linha do processo e parallax no bloco final. Textos, CTAs, SEO e funil inalterados; /home2 e /home3 intocadas.
+- **Validação:** Playwright 1280/768/390 + reduced-motion, zero overflow lateral.
+- **Pendente:** reaprovar os hashes visuais da Home no CI (a aparência mudou de propósito); medir Lighthouse da Home após publicar.
