@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { getOperationalContact } from "@/lib/contact.server";
 import {
   buildPresencaWebMessage,
   normalizePwePhone,
@@ -193,6 +192,7 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
           utm_content: data.utm_content,
         });
 
+        const { getOperationalContact } = await import("@/lib/contact.server");
         const { whatsappNumber } = getOperationalContact();
         const destination = normalizePwePhone(whatsappNumber ?? "");
         if (destination.length < 10 || destination.length > 15) {

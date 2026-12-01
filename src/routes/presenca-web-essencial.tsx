@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -26,6 +27,8 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
+  DialogOverlay,
+  DialogPortal,
   DialogOverlay,
   DialogPortal,
   DialogTitle,
@@ -410,7 +413,7 @@ function PresencaWebEssencialPage() {
             <motion.nav
               initial={reduceMotion ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
               className="border-t border-white/10 bg-[var(--pwe-navy-2)] px-5 py-4 md:hidden"
               aria-label="Menu mobile"
             >
@@ -896,7 +899,7 @@ function PresencaWebEssencialPage() {
       ) : null}
 
       <Dialog open={funnelOpen} onOpenChange={closeFunnel}>
-        <DialogContent className="max-w-xl border border-cyan-300/30 p-0 text-white sm:rounded-3xl" style={{ backgroundColor: "#0A1A3A", borderColor: "rgba(0,212,255,.3)", "--pwe-navy": "#0A1A3A", "--pwe-cyan": "#00D4FF", "--pwe-copper": "#C9A05C" } as CSSProperties}>
+        <DialogContent className="max-w-xl border border-cyan-300/30 p-0 text-white motion-reduce:animate-none motion-reduce:transition-none sm:rounded-3xl" style={{ backgroundColor: "#0A1A3A", borderColor: "rgba(0,212,255,.3)", "--pwe-navy": "#0A1A3A", "--pwe-cyan": "#00D4FF", "--pwe-copper": "#C9A05C" } as CSSProperties}>
           <div className="p-6 sm:p-8">
             <DialogHeader>
               <p className="text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: "var(--pwe-copper)" }}>Etapa {step} de 3</p>
@@ -1034,10 +1037,10 @@ function PresencaWebEssencialPage() {
 
       <Dialog open={exitOpen} onOpenChange={setExitOpen}>
         <DialogPortal>
-          <DialogOverlay className="bg-black/60 duration-300" />
+          <DialogOverlay className="bg-black/60 duration-300 motion-reduce:animate-none motion-reduce:transition-none" />
           <DialogPrimitive.Content
-            className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-3xl border-2 p-6 text-white shadow-2xl outline-none duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0"
-            style={{ backgroundColor: "#0A1A3A", borderColor: "#C9A05C" }}
+            className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-3xl border-2 p-6 text-white shadow-2xl outline-none duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 motion-reduce:animate-none motion-reduce:transition-none"
+            style={{ backgroundColor: "#0A1A3A", borderColor: "#C9A05C", "--pwe-copper": "#C9A05C" } as CSSProperties}
           >
           <DialogHeader>
             <p className="text-xs font-bold uppercase tracking-[.18em]" style={{ color: "var(--pwe-copper)" }}>Antes de sair</p>
