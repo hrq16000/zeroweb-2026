@@ -117,7 +117,8 @@ function recordRedirectHit(fromPath: string): void {
 }
 
 const canonicalRedirectMiddleware = createMiddleware().server(async ({ next, request }) => {
-  if (new URL(request.url).pathname.startsWith("/lovable/")) return next();
+  const pathname = new URL(request.url).pathname;
+  if (pathname.startsWith("/lovable/") || pathname === "/presenca-web-essencial" || pathname === "/r/presenca-web-essencial") return next();
   try {
     await loadRedirectsIntoCache();
     const decision = computeCanonicalRedirect({
@@ -148,7 +149,8 @@ const canonicalRedirectMiddleware = createMiddleware().server(async ({ next, req
 
 
 const globalBlockMiddleware = createMiddleware().server(async ({ next, request }) => {
-  if (new URL(request.url).pathname.startsWith("/lovable/")) return next();
+  const pathname = new URL(request.url).pathname;
+  if (pathname.startsWith("/lovable/") || pathname === "/presenca-web-essencial" || pathname === "/r/presenca-web-essencial") return next();
   // Fail-open by design: CI/local previews do not carry the service-role secret.
   if (!hasSupabaseAdminConfig()) return next();
   try {
@@ -245,7 +247,8 @@ function allowInsert(ipHash: string): boolean {
 }
 
 const visitorTrackingMiddleware = createMiddleware().server(async ({ next, request }) => {
-  if (new URL(request.url).pathname.startsWith("/lovable/")) return next();
+  const pathname = new URL(request.url).pathname;
+  if (pathname.startsWith("/lovable/") || pathname === "/presenca-web-essencial" || pathname === "/r/presenca-web-essencial") return next();
   let setCookieValue: string | null = null;
   try {
     const url = new URL(request.url);

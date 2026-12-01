@@ -1,7 +1,7 @@
 import { subscribeScroll } from "@/lib/scroll-bus";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Search, ShoppingCart, LogIn, ChevronDown } from "lucide-react";
+import { Menu, X, Search, ShoppingCart, LogIn, ChevronDown, ArrowRight } from "lucide-react";
 import { cartCount, openCart } from "@/lib/cart";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -166,7 +166,7 @@ export function Header() {
               {menuServices.length > 0 && <ChevronDown className="w-3.5 h-3.5" />}
             </Link>
             <AnimatePresence>
-              {servicesOpen && menuServices.length > 0 && (
+              {servicesOpen && (
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -189,6 +189,17 @@ export function Header() {
                         </span>
                       </Link>
                     ))}
+                    <Link
+                      to="/presenca-web-essencial"
+                      onClick={() => setServicesOpen(false)}
+                      className="col-span-2 mt-1 flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-3 py-3 text-sm font-semibold text-foreground transition hover:bg-primary/10"
+                    >
+                      <span>
+                        <span className="block">Presença Web Essencial</span>
+                        <span className="block text-[10px] font-normal uppercase tracking-wider text-muted-foreground">Pacote de entrada</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-primary" />
+                    </Link>
                     <Link
                       to="/servicos"
                       onClick={() => setServicesOpen(false)}
@@ -374,6 +385,18 @@ export function Header() {
                     </motion.div>
                   ))}
                 </div>
+
+                <Link
+                  to="/presenca-web-essencial"
+                  onClick={() => setOpen(false)}
+                  className="mx-2 mt-2 flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-3 py-3 text-sm font-semibold text-foreground transition hover:bg-primary/10"
+                >
+                  <span>
+                    <span className="block">Presença Web Essencial</span>
+                    <span className="block text-[10px] font-normal uppercase tracking-wider text-muted-foreground">Pacote de entrada</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-primary" />
+                </Link>
 
                 <div className="h-px bg-border my-2" />
 

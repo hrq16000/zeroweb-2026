@@ -198,6 +198,15 @@ jobs:
             SHARDS='[0]'
           fi
 
+          # Navegação institucional: testar somente as superfícies que usam
+          # Header/Footer globais; thresholds permanecem iguais.
+          if [ "$ONLY" = "home,portfolio-index" ]; then
+            RUN=true
+            MODE=navigation
+            SHARDS='[0]'
+            ONLY=""
+          fi
+
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "shards=$SHARDS" >> "$GITHUB_OUTPUT"

@@ -1,3 +1,33 @@
+## 01/12/2026 — Reconciliação visual da PR #577 com Home R1 (micro-rodada 2)
+
+- **Base:** main `fa3d61486d2c50af60a98d65e62a1b8088041175`; PR #577 retomada, HEAD anterior `0033f6fe0f0fbb1572e750c84abf599418cb6d20` (checks anteriores verdes). PR #585 independente; nenhuma alteração na landing PWE, Home, conteúdo, banco ou produção.
+- **Feito:** run [46658440110](https://github.com/hrq16000/zeroweb-2026/actions/runs/46658440110), artifact 15496101957, digest `sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c` verificado no ZIP. 29 diferenças; 28 capturas (nove rotas × três viewports e Ecommerce On mobile) são bit-idênticas aos hashes revisados da #577. D.Y.Z desktop foi revisada novamente: 7/1.152.000 pixels acima de soma RGB >30 frente ao artefato #576 (0,00061%); adicionada somente a quarta variante exata. Capturas desktop/tablet/mobile do artefato atual inspecionadas; máscaras existentes são exclusivas do harness, não evidência de mídia real em produção. Três hashes da Home R1 preservados.
+- **Governança:** threshold 2%, baselines PNG históricas e demais aprovações preservados. Sem novas máscaras. Contrato de fixtures existente passa a rodar também no escopo global e nos escopos que incluam uma das quatro rotas administradas, independentemente do resultado da comparação, sem dados reais; não duplicar execução especial da #552.
+- **Cobertura:** run global anterior: 228 de 324 capturas sem referência histórica versionada (96). Capturas novas não são regressões aprovadas: inventário explícito por rota/viewport, dimensão e hash em `seo-reports/visual/coverage.json`, sem acrescentar aprovação ou PNG em massa. Pendente campanha separada de revisão e versionamento dessas referências; não declarar cobertura histórica completa.
+- **Skills:** `0web-skill-router` e `0web-ui-quality-gates`; manutenção do harness/QA, não redesign. Marketplace, motion, alterações de layout e novas dependências não aplicáveis.
+- **Em andamento:** PR #577 reconciliada com a main por commit de dois pais, sem reescrita. CI aplicável do novo HEAD deve confirmar hashes e contrato das quatro mídias antes de qualquer merge. Validar novamente main/HEAD; não integrar PR #585 nesta frente.
+- **Pendente:** homologação RLS não comprovada por falta de credencial (não alterada). Publicação no domínio oficial é independente: nenhum deployment, DNS, alias, host ou operação Lovable nesta rodada.
+
+---
+
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação e reconciliação final
+
+- **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
+- **PR/base:** PR #582; base atual da main na reconciliação: bbd5cc867318137b07aa2ff61c1be354e6939090. Branch feat/home-agencia-integrada-r1-20261201 reconciliada com a main sem reescrever histórico.
+- **HEAD anterior homologado:** f6171d66d9e2d478d5ecf16f1596180604a56e9c; cinco workflows SUCCESS. Lighthouse attempt 2 PASS: Home 0,90; Serviços 0,94; Portfólio 0,93; Mapa 0,96. Typecheck, unit tests, validadores, build, SSR/hidratação, axe-core, indexabilidade e regressão visual PASS.
+- **Conciliação da main:** preservados os commits 3cbadeac7c298d97b68936362f7f7649b56dbb00 e bbd5cc867318137b07aa2ff61c1be354e6939090. Alterações exclusivas em src/integrations/supabase/previewAuthStorage.ts (fallback seguro quando localStorage está bloqueado) e src/config/portfolio-admin-seed.json (mídias adicionais de Dona Lucy Salgados). Nenhum caminho sobreposto com a Home R1; os dois deltas foram incorporados à branch como segundo pai de um merge commit, sem sobrescrita.
+- **CI da main consultado:** build-validate, hidratação, Lighthouse, SEO/JSON-LD e New Portfolio Publication Gate SUCCESS. Portfolio-gates run 46655481753 estava em execução durante a reconciliação. RLS Security Gate run 46655482481 falhou no preflight por ausência da credencial obrigatória; as etapas reais de RLS foram SKIPPED, portanto não houve teste RLS executado nem finding de política.
+- **Próximo gate:** executar validação completa do HEAD reconciliado, com resolvedor visual em escopo global por incluir a alteração compartilhada previewAuthStorage. Não afrouxar thresholds, não regravar baselines e não reexecutar testes de forma redundante. Integrar PR #582 somente após os gates aplicáveis do HEAD combinado estarem verdes ou bloqueios ambientais estarem explicitamente classificados e aceitos.
+- **Revisão da Home:** diff restrito à experiência da Home, rota, scripts de escopo, testes e documentação. Preservados Header/Footer, rotas, catálogo/preços dinâmicos, projetos reais, CTA/funil canônico, analytics, consentimento, schemas e integrações. Sem alteração de banco ou dependências.
+- **Revisão visual:** capturas de referência inspecionadas em 1280×900, 834×1112 e 393×852 no run 46594686714, artifact 15461850006; hashes exatos aprovados para a Home. Baselines binárias e limite global de 2% preservados.
+- **Revisões automáticas:** Codex Review não concluiu por limite de uso; CodeRabbit não iniciou por regra de elegibilidade do repositório. Revisão manual sem findings P0/P1 e sem threads inline pendentes.
+- **Publicação separada — NÃO REALIZADA:** vercel.json mantém git.deploymentEnabled: false. Production READY consultado: dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1 e às alterações recentes da main. Projeto Vercel live=false. Vercel informa 0web.com.br como domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o apex está configurado no projeto para redirecionar 308 a www, enquanto o canonical da aplicação permanece no apex. A Home pública consultada ainda não corresponde à R1.
+- **Release:** nenhuma alteração de DNS, deployment ou alias nesta rodada. A publicação exige alinhamento de origem/DNS/canonical, confirmação do host oficial, rollback e autorização específica.
+
+---
+
+
+
 # 0WEB — Continuidade de execução
 
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)
@@ -87,27 +117,3 @@
 4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
 
 **Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
-
-
-## Evidência visual reconciliada — 30/11/2026
-
-### Diagnóstico por artefatos dos HEADs #568, #573 e #576
-- #568: run `46371660639`, artifact `15355613617`, digest `sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a`, HEAD `4e9973b4daada55ee98d6f38fb664d20fb850b2b`.
-- #573: run `46371992373`, artifact `15356546975`, digest `sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed`, HEAD `5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4`.
-- #576: run `46477490147`, artifact `15407303522`, digest `sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365`, HEAD `3495ae7613cd415567ad319797e517d4240e0af8`.
-- Foram comparadas as 57 capturas por hash de pixels nos três artefatos: **56/57 são idênticas** entre as três PRs. A única exceção é `dyzpromo-desktop.png`, cuja rasterização varia em 13 pixels entre execuções (diferença inter-run inferior a 0,002%). As 31 capturas que excediam o baseline foram visualmente revisadas; composição, conteúdo, CTA e mídia disponível estão coerentes.
-- O harness visual remove camadas sticky/fixed apenas durante o screenshot para evitar artefatos do compositor. Em quatro rotas, imagens administradas são mascaradas preservando o espaço; o runtime de produção não é alterado por essa regra de captura.
-- A mensagem `SIGTERM` nos logs ocorre na limpeza do preview local após o comando de teste terminar; não é a causa raiz do gate. O aviso de `SUPABASE_SERVICE_ROLE_KEY` ausente vem da ingestão opcional de Web Vitals, cujo handler captura a falha e responde 204; não deve ser confundido com erro de renderização nem corrigido expondo segredo.
-
-### Correção de aprovação exata
-- Branch: `fix/visual-approvals-reviewed-20261130`, criada sobre a main `76981496e5be8cbcac9c8f4976d28a237649c220`.
-- Atualizados `tests/visual/approved-hashes.json` e `scripts/playwright-visual-regression.mjs`.
-- 31 hashes exatos adicionados/atualizados em 12 rotas/viewports; D.Y.Z desktop aceita somente três hashes exatos observados nos três artefatos, sem limiar/tolerância adicional.
-- O limiar visual global permanece **2%**. Nenhuma baseline PNG foi regravada; nenhuma diferença arbitrária foi ignorada.
-- Commits: `b0b75588fac4e69943c61796901a16c0e582ffee` (suporte a variantes exatas) e `4b580bdacbd65c307f680277d0140a4fa6675710` (aprovações revisadas).
-
-### Próxima ação
-1. Abrir PR para esta correção e aguardar CI completo.
-2. Se os gates passarem, integrar somente esta correção de teste.
-3. Atualizar #576 sobre a main atualizada e reexecutar gates; o Lighthouse já passa nesse candidato.
-4. Depois retomar #568/#573, corrigindo seus problemas Lighthouse específicos. Não publicar Production até resolver o estado `live=false`, canonical/redirect e rollback do host.

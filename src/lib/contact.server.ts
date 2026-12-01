@@ -20,15 +20,14 @@ export type OperationalContact = {
 };
 
 /**
- * Contato operacional institucional da 0WEB. Nunca é fallback de portfolio.
+ * Número institucional universal dos funis próprios da 0WEB.
+ * Destinos de portfólios continuam isolados em portfolio-whatsapp.json.
  */
+const INSTITUTIONAL_WHATSAPP_NUMBER = "5541997452053";
+
 export function getOperationalContact(): OperationalContact {
-  const whatsappNumber =
-    process.env.SUPPORT_WHATSAPP_NUMBER ??
-    process.env.UAZAPI_ALERT_NUMBER ??
-    "";
   const supportEmail = process.env.SUPPORT_EMAIL ?? null;
-  return { whatsappNumber, supportEmail };
+  return { whatsappNumber: INSTITUTIONAL_WHATSAPP_NUMBER, supportEmail };
 }
 
 /**

@@ -190,6 +190,8 @@ const browser = await chromium.launch({
 const failures = [];
 const created = [];
 const compared = [];
+const missingReferences = [];
+const exactApprovals = [];
 
 function pixelSha256(png) {
   return createHash("sha256")
@@ -384,6 +386,7 @@ async function capture(context, route, viewport) {
     if (update || !existsSync(baselinePath)) {
       writeFileSync(baselinePath, buffer);
       created.push(key);
+      if (!update) missingReferences.push({ key, width: currentPng.width, height: currentPng.height, pixelSha256: pixelSha256(currentPng) });
       return;
     }
     const baselinePng = PNG.sync.read(readFileSync(baselinePath));
@@ -392,6 +395,7 @@ async function capture(context, route, viewport) {
     if (ratio > threshold) {
       writeFileSync(join(outDir, key), buffer);
       if (approvedPixelReference(route.name, viewport.name, currentPng)) {
+        exactApprovals.push(key);
         const evidence = approvedHashes?.[route.name]?.evidence;
         console.log(
           `[visual] ${key} APPROVED (${(ratio * 100).toFixed(2)}%) · evidence run ${evidence?.runId ?? "n/a"}`,
@@ -431,10 +435,25 @@ for (const viewport of viewports) {
 
 await browser.close();
 
+// Missing historical references are not approved comparisons.
+const coverage = {
+  schemaVersion: 1,
+  mode: update ? "explicit-update" : "compare",
+  baselineDirectory: process.env.VISUAL_BASELINE_DIR ?? "tests/visual/baseline",
+  requested: routes.length * viewports.length,
+  compared: compared.length,
+  exactApprovals: exactApprovals.length,
+  created: created.length,
+  missingReferences,
+  failures: failures.length,
+};
+const coverageName = process.env.VISUAL_BASELINE_DIR ? "coverage-custom.json" : "coverage.json";
+writeFileSync(join(outDir, coverageName), JSON.stringify(coverage, null, 2) + "\n");
 if (created.length) console.log(`[visual] baselines gravadas: ${created.length}`);
+if (missingReferences.length) console.warn(`[visual] SEM REFERÊNCIA HISTÓRICA — ${missingReferences.length} captura(s); não equivalem a comparação ou aprovação`);
 if (failures.length) {
   console.error(`\n[visual] FAIL — ${failures.length} diferença(s)`);
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`\n[visual] OK — ${compared.length} comparação(ões) dentro do limiar, ${created.length} baseline(s) nova(s)`);
+console.log(`\n[visual] OK nas comparações executadas — ${compared.length} comparação(ões), ${exactApprovals.length} aprovação(ões) exata(s), ${missingReferences.length} sem referência histórica, ${created.length} baseline(s) gravada(s)`);
