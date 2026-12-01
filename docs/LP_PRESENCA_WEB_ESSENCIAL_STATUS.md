@@ -6,7 +6,7 @@
 ## R3 — reconciliação e governança (01/12/2026)
 
 - **Código de continuidade:** 0WEB-PWE-RESOLUCAO-R3-20261201.
-- **Branch reconciliada:** feat/pwe-r3-main-reconciled-20261201, criada diretamente da main 32df6148290c0acf1d7d69ae46833f386eaaf585 após o merge institucional #581; não houve rebase nem force-push.
+- **Branch reconciliada:** feat/pwe-r3-main-reconciled-20261201-r2, criada a partir da primeira branch reconciliada sobre a main 32df6148290c0acf1d7d69ae46833f386eaaf585; não houve rebase nem force-push.
 - **Estratégia:** FIX-FORWARD; PR #579 permanece integrada. Nenhum rollback.
 - **Publicação:** nenhum deploy manual, promoção ou novo projeto Vercel foi solicitado. O merge da PR #581, porém, disparou automaticamente o deployment de produção já existente; não criar outro deployment nem promover manualmente. vercel.json mantém git.deploymentEnabled=false.
 - **Vercel:** deployment automático do merge #581: dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, READY, commit 32df6148290c0acf1d7d69ae46833f386eaaf585. Aliases 0web.com.br e www.0web.com.br continuam anexados; DNS público segue apontando para Lovable (A 185.158.133.1). Nenhuma alteração DNS ou de projeto foi feita.
@@ -240,8 +240,17 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 
 - Main ratificada: `32df6148290c0acf1d7d69ae46833f386eaaf585`; PR #581 integrada.
 - PR antiga #580 preservada, mas não deve ser integrada: a branch estava divergente da main e sem CI no HEAD mais recente.
-- Nova PR draft #583 criada sobre a main atual: `feat/pwe-r3-main-reconciled-20261201`, commit inicial `ec699d444fffaf97848351a6a2977c06167ab014`.
+- A PR draft #583 foi encerrada como substituída para reiniciar a homologação no HEAD final; a branch `feat/pwe-r3-main-reconciled-20261201-r2` preserva a mesma base e incorpora o escopo CI revisado. A PR #584 será a referência ativa.
 - A nova rodada isola o CSS da campanha, move providers globais para chunk sob demanda e mantém os budgets Lighthouse originais. O Lighthouse local audita SEO indexável apenas com opt-in loopback; preview/staging continuam noindex.
 - Primeiro CI da PR #583: typecheck encontrou uma comparação de literal de rota no `head()` raiz; correção restrita aplicada no commit seguinte. Build dev/prod, runtime, Lighthouse e E2E seguem em execução; não integrar antes do resultado final.
 - O LHR anterior apontou noindex local como causa do SEO 0,69, não falha dos metadados públicos. A exceção é restrita a 127.0.0.1/localhost e nunca a domínios preview.
 - Nenhum deployment manual, promoção, alteração DNS ou sincronização Lovable foi executado nesta etapa.
+
+
+### Ajuste final do escopo de homologação — 01/12/2026
+
+- A PR #583 foi fechada como substituída; a branch final é `feat/pwe-r3-main-reconciled-20261201-r2`, que preserva os commits da correção e acrescenta a política de testes proporcional ao diff.
+- Lighthouse PWE: 8 rotas (landing + hub + 6 serviços contextuais), 1 shard, 1 execução mobile por rota, budgets originais intactos.
+- Portfolio gates: pop-ups/funis individuais de portfólios são pulados; regressão visual compara Home e índice de portfólio, que cobrem o shell global.
+- E2E dedicado da campanha cobre 375×667, 390×844, 768×1024 e 1440×900, incluindo abertura/fechamento do funil, CTA, overflow e interação.
+- Acessibilidade, indexabilidade, build, typecheck, runtime compatibility e validação do endpoint continuam ativos. Não executar suíte visual de todos os portfólios para esta alteração.

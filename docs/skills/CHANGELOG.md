@@ -1823,3 +1823,10 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - Shell global (React Query, funnel institucional, cart e toaster) separado em chunk sob demanda; a rota PWE usa o próprio funil e não baixa esses módulos no primeiro carregamento.
 - Lighthouse local recebe uma exceção explícita e restrita ao loopback para auditar os metadados indexáveis da campanha; hosts preview/staging continuam recebendo X-Robots-Tag noindex/nofollow. Nenhum threshold foi reduzido.
 - Skills/políticas aplicadas: 0web-skill-router, 0WEB execution contract e Git-first release/SEO policy; sem dependências ou CLIs novas.
+
+
+### Complemento — CI proporcional e responsividade PWE (01/12/2026)
+
+- Portfolio gates PWE-only: pula testes de pop-up/funil de portfólios sem relação com a campanha; preserva acessibilidade e indexabilidade; compara apenas Home/índice do portfólio para verificar o shell compartilhado.
+- E2E dedicado agora percorre 375×667, 390×844, 768×1024 e 1440×900.
+- Lighthouse mantém 8 rotas mobile, um shard e thresholds inalterados; a allowlist falha fechado para qualquer arquivo fora do escopo.
