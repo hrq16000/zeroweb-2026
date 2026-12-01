@@ -102,10 +102,10 @@ try {
     const footerBefore = await actions.boundingBox();
     if (
       !footerBefore ||
-      footerBefore.y < modalBox.y ||
-      footerBefore.y + footerBefore.height > modalBox.y + modalBox.height + 1
+      footerBefore.y < 0 ||
+      footerBefore.y + footerBefore.height > viewport.height
     ) {
-      throw new Error(`Action bar is not fixed inside the dialog at ${viewport.name}`);
+      throw new Error(`Action bar is not visible in the viewport at ${viewport.name}: ${JSON.stringify({ modalBox, footerBefore })}`);
     }
 
     await actions.getByRole("button", { name: /voltar e editar/i }).click();
@@ -149,9 +149,10 @@ try {
       footerAfterScroll.y + footerAfterScroll.height > viewport.height ||
       !submitBox ||
       submitBox.y < 0 ||
-      submitBox.y + submitBox.height > viewport.height
+      submitBox.y + submitBox.height > viewport.height ||
+      Math.abs(footerAfterScroll.y - footerBefore.y) > 2
     ) {
-      throw new Error(`Submit actions are not visible after scrolling at ${viewport.name}`);
+      throw new Error(`Submit actions are not fixed/visible after scrolling at ${viewport.name}: ${JSON.stringify({ footerBefore, footerAfterScroll, submitBox })}`);
     }
 
     await page.screenshot({

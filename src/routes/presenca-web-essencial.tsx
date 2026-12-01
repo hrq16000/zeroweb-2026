@@ -450,7 +450,7 @@ function PresencaWebEssencialPage() {
         </AnimatePresence>
       </header>
 
-      <main>
+      <main style={{ animation: "none", opacity: 1, transform: "none" }}>
         <section className="relative isolate overflow-hidden">
           <div
             className="pointer-events-none absolute inset-0 -z-10"
