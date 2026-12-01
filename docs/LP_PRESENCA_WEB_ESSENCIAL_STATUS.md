@@ -308,3 +308,9 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - Budgets Lighthouse, URLs, identidade, preços, imagens, Home R1 e conteúdo da landing permanecem inalterados.
 
 **Estado:** correções registradas no novo HEAD; build, E2E, regressão e Lighthouse desse SHA ainda precisam passar. Sem merge, deployment, publicação ou alteração DNS nesta rodada.
+
+## R5 — cobertura de homologação mista (01/12/2026)
+
+- O workflow do HEAD `46828bb` classificou o diff como global devido ao guard de hidratação compartilhado. O escopo global desktop não inclui todas as oito rotas e não aplica a meta mobile/TBT 150 ms da campanha.
+- Correção exclusiva de CI: diffs mistos que incluem a campanha mantêm os quatro shards globais e ganham um shard adicional exclusivamente PWE, com as oito URLs mobile, a exceção indexável local já existente e todos os budgets originais. Diffs exclusivos PWE continuam com um único shard; outros escopos permanecem inalterados.
+- Sem alteração de código da landing, Home R1, conteúdo, design, fluxo, hospedagem ou segredos. A aprovação explícita do proprietário para integrar/publicar foi registrada nesta rodada, condicionada aos gates e à homologação real; o Apps Script continua sem conexão autenticada e o conector Lovable retorna erro interno. Não houve merge nem publicação.

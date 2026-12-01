@@ -103,3 +103,14 @@ test("R5 service performance changes remain in the strict PWE scope", () => {
   expect(scopedPaths).not.toContain("src/styles.css");
   expect(scopedPaths).not.toContain("src/routes/index.tsx");
 });
+
+test("mixed campaign and shared changes preserve global desktop and add the complete mobile PWE gate", () => {
+  const workflow = readFileSync(".github/workflows/lighthouse.yml", "utf8");
+  expect(workflow).toContain("PWE_CAMPAIGN_CHANGED=true");
+  expect(workflow).toContain('elif [ "$PWE_CAMPAIGN_CHANGED" = true ]; then');
+  expect(workflow).toContain("SHARDS='[0,1,2,3,4]'");
+  expect(workflow).toContain("matrix.shard == 4 && 'pwe'");
+  expect(workflow).toContain("matrix.shard == 4 && '0'");
+  expect(workflow).toContain("needs.scope.outputs.mode == 'pwe' || matrix.shard == 4");
+  expect(workflow).toContain("LHCI_SHARD_COUNT: 4");
+});
