@@ -9,7 +9,7 @@ import { ProductActionGate } from "@/components/site/ProductActionGate";
 import { absUrl, ORIGIN, DEFAULT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
 import { GEO_SERVICE_SLUGS, SERVICES, relatedServices } from "@/lib/services-data";
 import { CITIES } from "@/lib/geo-data";
-import { getServicePublic, type PublicServiceFull, type GalleryItem } from "@/lib/services-public.functions";
+import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.functions";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { RelatedServicesCarousel } from "@/components/site/RelatedServicesCarousel";
@@ -22,7 +22,14 @@ import { WorkProcess } from "@/components/site/WorkProcess";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 
-const GEO_SET = new Set(GEO_SERVICE_SLUGS);
+const PWE_RELATED_SERVICE_SLUGS = new Set([
+  "criacao-de-sites",
+  "landing-pages",
+  "seo",
+  "marketing-digital",
+  "gestao-redes-sociais",
+  "automacao-com-ia",
+]);
 
 // Garante que toda Offer emitida no JSON-LD tenha priceValidUntil + seller,
 // evitando erros intermitentes no Schema Validator caso algum bloco extra
@@ -65,6 +72,7 @@ export const Route = createFileRoute("/servicos/$slug")({
     }
   },
   loader: async ({ params }) => {
+    const { getServicePublic } = await import("@/lib/services-public.functions");
     const { service } = await getServicePublic({ data: { slug: params.slug } });
     if (!service) throw notFound();
     return service;
@@ -206,6 +214,8 @@ export const Route = createFileRoute("/servicos/$slug")({
 function ServicePage() {
   const data = Route.useLoaderData() as PublicServiceFull;
   const { slug } = Route.useParams();
+  const geoSet = new Set(GEO_SERVICE_SLUGS);
+  const showPweCrossLink = PWE_RELATED_SERVICE_SLUGS.has(slug);
   type AiItem = Awaited<ReturnType<typeof listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
   useEffect(() => {
@@ -225,7 +235,7 @@ function ServicePage() {
   const otherSvcs = aiItems
     ? aiItems.map((s) => ({ ...(SERVICES[s.slug] ?? {}), ...s }) as unknown as ReturnType<typeof relatedServices>[number] & { price: number; imageUrl: string })
     : relatedServices(slug, 6);
-  const hasGeo = GEO_SET.has(slug);
+  const hasGeo = geoSet.has(slug);
   const funnels = data.funnels ?? {};
   const isTrafegoPago = slug === "trafego-pago";
   const [failedImageUrls, setFailedImageUrls] = useState<string[]>([]);
@@ -586,6 +596,18 @@ function ServicePage() {
               </div>
             </div>
             <RelatedServicesCarousel items={otherSvcs} />
+            {showPweCrossLink ? (
+              <aside className="mt-8 flex flex-col gap-4 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Pacote complementar</p>
+                  <h3 className="mt-2 text-xl font-bold">Presença Web Essencial</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Conheça uma opção integrada da 0WEB para estruturar site, conteúdo e presença digital.</p>
+                </div>
+                <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/30 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  Conhecer pacote <ArrowRight className="h-4 w-4" />
+                </Link>
+              </aside>
+            ) : null}
             <div className="mt-10 flex justify-center">
               {isProduct ? (
                 <ProductActionGate

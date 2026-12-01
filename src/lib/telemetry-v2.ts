@@ -119,6 +119,30 @@ export function normalizePath(input: string | null | undefined): string {
   return raw.toLowerCase() || "/";
 }
 
+export type PageViewTransition = {
+  path: string;
+  changed: boolean;
+  shouldTrack: boolean;
+};
+
+/**
+ * Decide a transição antes de aplicar a allowlist de page_view.
+ * A rota da campanha atualiza o caminho observado, mas não emite page_view;
+ * assim, a navegação seguinte continua sendo reconhecida como nova transição.
+ */
+export function resolvePageViewTransition(
+  input: string | null | undefined,
+  previousPath: string | null,
+): PageViewTransition {
+  const path = normalizePath(input);
+  const changed = path !== previousPath;
+  return {
+    path,
+    changed,
+    shouldTrack: changed && path !== "/presenca-web-essencial",
+  };
+}
+
 /** Extrai apenas os parâmetros analíticos permitidos de uma query string. */
 export function pickAllowedParams(search: string | null | undefined): Record<string, string> {
   const out: Record<string, string> = {};
