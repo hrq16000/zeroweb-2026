@@ -41,9 +41,18 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("SHARDS='[0]'");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "navigation"');
     expect(config).toContain('`${TARGET_URL}/mapa-do-site`');
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: PWE_ONLY || NAVIGATION_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || PWE_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+  });
+
+  test("Presença Web Essencial mede somente a rota da campanha com perfil mobile", () => {
+    expect(workflow).toContain("MODE=pwe");
+    expect(workflow).toContain("SHARDS='[0,1,2,3]'");
+    expect(config).toContain('LIGHTHOUSE_SCOPE === "pwe"');
+    expect(config).toContain('`${TARGET_URL}/presenca-web-essencial`');
+    expect(config).toContain('throttlingMethod: PWE_ONLY ? "devtools" : "simulate"');
+    expect(config).toContain("numberOfRuns: PWE_ONLY || NAVIGATION_ONLY ? 1 : 2");
   });
 
   test("push em main mede o próprio commit e não disputa com o deploy", () => {
