@@ -331,7 +331,8 @@ function GestaoRedesSociaisPage() {
               alt="Equipe de social media planejando conteúdo profissional para Instagram"
               width={1200}
               height={1200}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl ring-1 ring-white/10"
             />
