@@ -2,6 +2,7 @@
 
 @import "tailwindcss" source(none);
 @source "../routes/__root.tsx";
+@source "../routes/servicos.tsx";
 @source "../routes/servicos.index.tsx";
 @source "../routes/servicos.$slug.tsx";
 @source "../routes/servicos.gestao-redes-sociais.tsx";

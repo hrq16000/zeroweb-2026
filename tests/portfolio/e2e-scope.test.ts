@@ -38,3 +38,16 @@ describe("escopo E2E de portfólios no CI", () => {
     expect(funnels).toContain("onlySlugs.includes(client.slug)");
   });
 });
+
+
+test("R5 service performance changes remain in the strict PWE scope", () => {
+  const allowlist = workflow.split("\n").find((line) => line.includes(") PWE_CODE_CHANGED=true ;;"));
+  expect(allowlist).toBeDefined();
+  const scopedPaths = allowlist!.trim().split(") PWE_CODE_CHANGED=true ;;")[0].split("|");
+  expect(scopedPaths).toContain("src/components/site/RedesSimulator.tsx");
+  expect(scopedPaths).toContain("src/components/site/ServicesWebMcpRegistration.tsx");
+  expect(scopedPaths).toContain("src/styles/services.css");
+  expect(scopedPaths).toContain("tests/performance/services-critical-css.test.ts");
+  expect(scopedPaths).not.toContain("src/styles.css");
+  expect(scopedPaths).not.toContain("src/routes/index.tsx");
+});

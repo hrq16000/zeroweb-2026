@@ -26,3 +26,10 @@ test("non-critical service integrations are deferred", () => {
   expect(serviceIndex).toContain("ServicesWebMcpRegistration");
   expect(serviceIndex).toContain("webMcpReady");
 });
+
+
+test("only the explicit service index and target details get the scoped stylesheet", () => {
+  expect(rootRoute).not.toContain('return routeId === "/servicos" ||');
+  expect(rootRoute).toContain('routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais"');
+  expect(serviceCss).toContain('@source "../routes/servicos.tsx";');
+});

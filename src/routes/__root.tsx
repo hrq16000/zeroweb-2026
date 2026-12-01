@@ -90,7 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const isServicePerfRoute =
       matches.some((match) => {
         const routeId = String(match.routeId);
-        return routeId === "/servicos" || routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais";
+        // /servicos is the parent match for every service child; match only the index and target detail.
+        return routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais";
       }) ||
       (Boolean(serviceSlugMatch) && ["criacao-de-sites", "landing-pages", "seo", "marketing-digital", "automacao-com-ia"].includes(serviceSlug));
     return ({
