@@ -27,6 +27,25 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
     expect(globalShell).toContain("Toaster");
   });
 
+  test("campaign dialogs load on intent with their own Tailwind source", () => {
+    const route = readFileSync("src/routes/presenca-web-essencial.tsx", "utf8");
+    const dialogs = readFileSync("src/components/site/PweDialogs.tsx", "utf8");
+    expect(route).toContain('lazy(() => import("@/components/site/PweDialogs")');
+    expect(route).toContain("{dialogsRequested ? (");
+    expect(route).not.toContain('from "@radix-ui/react-dialog"');
+    expect(pweCss).toContain('@source "../components/site/PweDialogs.tsx"');
+    expect(dialogs).toContain('onCloseAutoFocus={restoreFocus}');
+    expect(route).toContain("pwe-enter 480ms");
+    expect(route).toContain("motion-safe:hover:-translate-y-1");
+  });
+
+  test("related social service paints its hero before client hydration", () => {
+    const social = readFileSync("src/routes/servicos.gestao-redes-sociais.tsx", "utf8");
+    const hero = social.slice(social.indexOf("{/* HERO */}"), social.indexOf("</section>", social.indexOf("{/* HERO */}")));
+    expect(hero).toContain("<h1");
+    expect(hero).not.toContain('initial={{ opacity: 0');
+  });
+
   test("LHCI indexability opt-in reaches only the local Worker binding", () => {
     expect(server).toContain('workerEnv?.LHCI_ALLOW_INDEXABLE_LOCAL === "1"');
     expect(server).toContain("allowIndexableLocalAudit(env)");

@@ -1,3 +1,9 @@
+## 2026-12-01 — Presença Web Essencial R4: continuidade Git-first
+
+- Stack local: 0web-skill-router, 0web-experience-design-max, 0web-ui-quality-gates; padrões Motion/A11y e Landing Motion Evidence. Direção visual, fatos, layout e marca existentes preservados; discovery externo, novos pacotes e redesign rejeitados por redundância/escopo.
+- Diálogos sob demanda (feedback de carregamento e foco), entrada hero abaixo de 500 ms, progress transform e motion-safe; hero da rota social relacionada visível antes de JS. Proteção contra fórmula em Sheets; nenhuma alteração de preço, logo, Header/Footer, fontes ou CSS global.
+- Gates: 1.359 testes locais PASS, 6 skips condicionais, build local concluído na candidata experimental; índice de blog revertido por ausência de redução mensurável do entry. Lighthouse, evidência temporal/visual e E2E real precisam ser homologados pelo CI do novo HEAD; CUA não autorizou editor do proprietário, navegador local indisponível. Sem Max mode, fila, deployment, DNS, secrets ou novas dependências runtime.
+
 ## 2026-12-01 — 0WEB Presença Web Essencial R3 (branch-only)
 
 - Tarefa: correção pontual do funil mobile, preservação de estado, transição de telemetria, transporte Apps Script fail-open e noindex SSR de staging.
@@ -8,6 +14,35 @@
 - QA previsto no PR: unitários direcionados, build, SSR/hidratação, E2E mobile 375/390, Event Timing ≤200ms, screenshots e Lighthouse 4 shards. Nenhum deployment Vercel, nenhuma alteração DNS, nenhuma sincronização/ação na fila Lovable.
 - Discovery externo NOT_APPLICABLE: bugfix delimitado sem nova dependência; catálogo local cobriu a competência necessária. Nenhuma skill externa/CLI/pacote instalado.
 - Evidência de runtime e gates será anexada após os workflows do PR; não declarar PASS antes dos resultados reais.
+
+## 2026-12-01 — Reconciliação da Home R1 com a main concorrente
+
+- **Preservação de histórico:** branch R1 reconciliada com main bbd5cc867318137b07aa2ff61c1be354e6939090 por merge commit de dois pais, sem reescrever histórico.
+- **Deltas da main:** 3cbadeac adicionou fallback seguro quando localStorage está bloqueado; bbd5cc8 atualizou a galeria de imagens de Dona Lucy Salgados. Nenhum arquivo sobreposto com a Home R1.
+- **CI R1 anterior:** 5/5 workflows SUCCESS no HEAD f6171d66; Lighthouse attempt 2 PASS (Home 0,90, Serviços 0,94, Portfólio 0,93, Mapa 0,96).
+- **CI da main:** build, hidratação, Lighthouse, SEO/JSON-LD e Publication Gate SUCCESS; portfolio-gates ainda em execução no checkpoint. RLS Security Gate não conseguiu validar a credencial e pulou os testes reais; não houve finding de política.
+- **Próximo passo:** CI global do HEAD combinado e merge da PR #582 somente após gates aplicáveis verdes. Nenhuma publicação, alteração DNS ou deploy.
+
+## 2026-12-01 — Fechamento da Home 0WEB Agência Digital Integrada (R1)
+
+- **Resultado:** revisão manual do diff da PR #582 concluída; nove arquivos no escopo aprovado, sem findings P0/P1 e sem threads inline pendentes.
+- **CI no HEAD 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7:** 5/5 workflows SUCCESS (build, hidratação, Lighthouse, portfolio-gates e publication gate). Typecheck, unit tests, validadores, axe-core, indexabilidade, ícones e regressão visual PASS.
+- **Evidência visual:** Home desktop/tablet/mobile com hashes aprovados; run 46594686714, artifact 15461850006; baselines binárias e threshold de 2% preservados.
+- **SKIPs:** somente fluxos E2E de portfólios individuais não alterados e jobs de publicação de novos portfólios não aplicáveis à Home.
+- **Revisão automatizada:** Codex não concluiu por quota; CodeRabbit não iniciou por elegibilidade do repositório. Nenhum finding inline registrado.
+- **Release:** nenhuma publicação executada. git.deploymentEnabled=false; Production READY atual ainda aponta para SHA da main pós-#581. Vercel informa domínio externo/misconfigured e redirect apex→www incompatível com canonical apex. Alinhamento de origem/DNS/canonical e autorização de release permanecem fora desta rodada.
+
+### 2026-12-01 — Home 0WEB: Agência Digital Integrada (R1) — registro de implementação inicial
+
+- **Tarefa:** reformulação da Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”.
+- **Stack selecionado:** `0web-skill-router`, `0web-skill-discovery`, `0web-experience-design-max`, `0web-portfolio-art-direction`, `0web-landing-page-premium`, `0web-landing-experience`, `0web-design-system`, `0web-ui-quality-gates`, `web-design-guidelines` (princípios) e `react-best-practices` (princípios). Apple HIG usado como revisão de interação; layout híbrido Grid/Flexbox.
+- **Decisões:** preservar a identidade 0WEB e o conceito “Do Zero ao Digital”; substituir linguagem técnica por caminhos orientados à necessidade; não criar estatísticas, depoimentos ou garantias; manter catálogo dinâmico, projetos/capas reais, FAQ e CTA/funil canônico. Reutilizar `MotionScope`/`MotionChoreo`; nenhuma dependência, CLI ou script externo instalado/executado.
+- **Discovery/rejeições:** catálogo local e registry consultados; nenhuma skill CRO externa selecionada por redundância com as skills de landing existentes. Parallax, marquee, float e efeitos de mídia pesada classificados como `NOT_APPLICABLE` para esta Home; manter conteúdo fail-open e reduced-motion.
+- **Conciliação:** PR #581 integrada à main (merge `32df6148`); PR #582 retargetada para main e branch atualizada com merge commit. PR #561 não integrada devido à divergência de 44 commits e falhas Lighthouse/portfolio-gates no último SHA conhecido.
+- **Eficiência de CI:** adicionado escopo estrito para mudanças apenas da Home (Home + índice do portfólio), preservando os thresholds Lighthouse e os gates visuais/acessibilidade; E2E de pop-up/funil de portfólios é omitido somente quando nenhuma superfície de cliente foi alterada. Teste fail-closed cobre fallback ao escopo global.
+- **Aprovação visual R1:** capturas Home desktop 1280x900, tablet 834x1112 e mobile 393x852 inspecionadas; hashes exatos registrados em `tests/visual/approved-hashes.json` com run 46594686714/artifact 15461850006. Apenas a Home recebe aprovação explícita; baselines binárias e threshold global de 2% não foram alterados. Reexecução do visual gate pendente.
+- **Correção do gate unitário:** atualizada a asserção da aprovação visual da Home para os hashes R1 desktop/tablet/mobile. O primeiro rerun apontou apenas a expectativa antiga vinculada à evidência da PR #581; nenhum código de runtime foi alterado nesta correção.
+- **Validação:** CI/QA vinculados ao HEAD reconciliado; estado `PENDING` até conclusão dos workflows. Não alegar build, visual QA, performance, merge ou publicação sem evidência.
 
 # Skill changelog / usage log
 

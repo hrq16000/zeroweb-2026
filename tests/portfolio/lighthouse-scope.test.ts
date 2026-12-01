@@ -59,6 +59,9 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
     expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
     expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');
+    expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 150 }]');
+    expect(config).toContain("assertMatrix");
+    expect(config).toContain("assertions: baselineAssertions");
   });
 
   test("push em main mede o próprio commit e não disputa com o deploy", () => {

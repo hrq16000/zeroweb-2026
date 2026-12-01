@@ -164,6 +164,23 @@ describe("escopo seguro da regressão visual", () => {
     expect(workflow).toContain('VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual');
   });
 
+  test("reformulação editorial isolada da Home usa escopo Home + índice e não dispara funis de portfólio", () => {
+    const homeFiles = [
+      "src/routes/index.tsx",
+      "src/components/site/HomeAgencyExperienceR1.tsx",
+      "docs/STATUS_EXECUCAO.md",
+      "docs/skills/CHANGELOG.md",
+      "docs/reports/HOME_AGENCIA_INTEGRADA_R1_2026-12-01.md",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(homeFiles, clients)).toEqual(["home", "portfolio-index"]);
+    expect(resolveVisualRegressionScope(
+      [...homeFiles, "src/components/site/Header.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
   test("navegação institucional mede somente Home e índice do portfólio", () => {
     const navFiles = [
       "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { persistPweLeadBackup, type PweLeadBackupPayload } from "./pwe-lead-backup.server";
 
 const lead: PweLeadBackupPayload = {
@@ -124,5 +126,20 @@ describe("backup Google Sheets da Presença Web Essencial", () => {
       reason: "request_failed",
     });
     expect(calls).toBe(2);
+  });
+});
+
+
+describe("Apps Script protects spreadsheet cells from formula injection", () => {
+  it("writes formula-like user text literally while preserving ordinary values", () => {
+    const script = readFileSync("apps-script/pwe-leads/Code.gs", "utf8");
+    const safeCell = runInNewContext(script + "\n sheetCellValue_;") as (value: unknown) => unknown;
+    for (const value of ["=IMPORTXML(\"https://example.test\",\"//a\")", "+1+1", "-1+1", "@SUM(1,2)"]) {
+      expect(safeCell(value)).toBe("'" + value);
+    }
+    expect(safeCell("Pessoa Teste")).toBe("Pessoa Teste");
+    expect(safeCell("41999990000")).toBe("41999990000");
+    expect(safeCell(42)).toBe(42);
+    expect(script).toContain("row[headerMap[key]] = sheetCellValue_(lead[key])");
   });
 });

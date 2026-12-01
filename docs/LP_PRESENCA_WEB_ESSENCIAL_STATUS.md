@@ -3,6 +3,16 @@
 
 > **Autoridade vigente:** a ordem R3 de 01/12/2026 substitui as afirmações conflitantes do histórico abaixo. O conteúdo anterior é preservado como registro da execução da PR #579, não como estado operacional atual.
 
+## R4 — go-live autorizado, checkpoint técnico (01/12/2026)
+
+- **Continuidade:** `0WEB-PWE-FINAL-GO-LIVE-R4-20261201`. Quatro rodadas previstas: (1) reconciliação, (2) correção/CI, (3) backup privado, (4) release e homologação. Nenhuma etapa futura é presumida aprovada tecnicamente.
+- **R1:** PR #585 preservada; `main` ratificada `fa3d61486d2c50af60a98d65e62a1b8088041175`, HEAD anterior `11798c8ef3e3f4319b545f24f8b220df0a364675` (2 à frente / 8 atrás). Reconciliação de dois pais, sem rebase/force-push. Único conflito: `docs/skills/CHANGELOG.md`, ambos os históricos mantidos. Nove arquivos da Home R1 incorporados sem modificar a versão da main, salvo a concatenação do changelog.
+- **R2 — código:** diálogos PWE carregados sob demanda com estado preservado e restauração de foco; hero 480 ms, hover com motion-safe, progresso por transform e variante reduced-motion. A rota relacionada Gestão de Redes Sociais deixa de ocultar o hero antes da hidratação (LCP anterior 7.689 ms). Proteção de células Sheets contra interpretação de fórmulas; teste unitário em VM. Identidade, preço, oferta, links, destino, CSS global e demais páginas preservados.
+- **R2 — evidência local:** Bun 1.4.0, lock congelado; 1.359 testes PASS, 0 falhas, 6 skips condicionais de infraestrutura/RLS; typecheck aprovado na primeira candidata. Build Vercel da base reconciliada e build Cloudflare da candidata experimental concluíram; verificação de privacidade pública passou. O experimento de deferir metadados do índice de blog não reduziu o entry compartilhado (aprox. 1,70 MB raw / 500 kB gzip) e foi revertido. CI do SHA final deve revalidar build, runtime, QA e todos os gates. Chromium local ausente/download 403 e preview Wrangler bloqueado por `uv_interface_addresses`; sem declarar E2E/Lighthouse local PASS.
+- **Budgets:** oito rotas mobile mantidas. Performance >=0,90; SEO/A11y >=0,95; LCP <=2.500 ms; CLS <=0,10; TBT <=200 ms para todas, adicional <=150 ms exclusivamente para a landing. Cenário 390px reduced-motion/teclado incluído. O último Lighthouse oficial foi FAIL e não autoriza release; o candidate gate permanece obrigatório.
+- **R3 — bloqueado operacionalmente:** planilha privada encontrada no Drive pelo nome exato, sem ler leads. Apps Script requer sessão autenticada do proprietário; acesso ao Lovable pelo conector retornou erro interno e navegador não concedeu acesso ao painel. Nenhum segredo, URL ou lead gravado; nenhum envio real de WhatsApp. Configuração e smoke real dependem dos acessos e gates.
+- **R4 — pendente:** merge somente após gates verdes/revisão e confirmação fresh-main; sincronizar/publicar projeto Lovable existente, sem fila/Max, sem alteração DNS ou Vercel. Homologar host oficial, SEO, fluxo e backup/dedup/fail-open com fixtures de teste. Não declarar publicação por HTTP 200 antigo.
+
 ## R3 — reconciliação fresh-main (01/12/2026)
 
 - **PR ativa:** #585 (Draft), branch `feat/pwe-r3-current-main-20261201`.

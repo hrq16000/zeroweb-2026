@@ -7,6 +7,7 @@ const viewports = [
   { name: "390x844", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "768x1024", width: 768, height: 1024, isMobile: false, hasTouch: true },
   { name: "1440x900", width: 1440, height: 900, isMobile: false, hasTouch: false },
+  { name: "390x844-reduced-motion", width: 390, height: 844, isMobile: true, hasTouch: true, reducedMotion: "reduce" },
 ];
 
 mkdirSync("artifacts", { recursive: true });
@@ -19,6 +20,7 @@ try {
       deviceScaleFactor: 1,
       isMobile: viewport.isMobile,
       hasTouch: viewport.hasTouch,
+      reducedMotion: viewport.reducedMotion ?? "no-preference",
     });
     const page = await context.newPage();
     const pageErrors = [];
@@ -68,6 +70,22 @@ try {
     await page.locator('[data-testid="pwe-open-funnel"]').first().click();
     const dialog = page.locator('[data-testid="pwe-dialog"]');
     await dialog.waitFor({ state: "visible" });
+
+    if (viewport.reducedMotion === "reduce") {
+      const motion = await page.locator(".pwe-hero-enter").evaluate((el) => getComputedStyle(el).animationName);
+      if (motion !== "none") throw new Error(`Hero continues animating with reduced motion: ${motion}`);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      const trigger = page.locator('[data-testid="pwe-open-funnel"]').first();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await dialog.waitFor({ state: "visible" });
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await page.waitForFunction(() => document.activeElement === document.querySelector('[data-testid="pwe-open-funnel"]'));
+      await page.keyboard.press("Enter");
+      await dialog.waitFor({ state: "visible" });
+    }
 
     const modalBox = await dialog.boundingBox();
     if (

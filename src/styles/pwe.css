@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../routes/presenca-web-essencial.tsx";
+@source "../components/site/PweDialogs.tsx";
 @source "../components/ui/dialog.tsx";
 @source "../components/site/RouteLoader.tsx";
 @source "../components/site/BrandLogo.tsx";

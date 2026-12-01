@@ -252,7 +252,7 @@ function GestaoRedesSociaisPage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-[#1a0b2e] via-[#0f0c29] to-[#1f1147] text-white">
         <div className="absolute inset-0 bg-mesh opacity-20" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-400">
               <Flame className="w-3.5 h-3.5" /> Sua marca ativa todos os dias
             </p>
@@ -295,14 +295,9 @@ function GestaoRedesSociaisPage() {
               <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
               <span className="ml-1">Sem contrato · Sem fidelidade · Cancelamento a qualquer momento</span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="relative"
-          >
+          <div className="relative">
             <div className="absolute -inset-6 bg-gradient-to-tr from-fuchsia-500/30 to-primary/30 rounded-[3rem] blur-3xl" />
             <img
               src={HERO_IMG}
@@ -314,7 +309,7 @@ function GestaoRedesSociaisPage() {
               decoding="async"
               className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl ring-1 ring-white/10"
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 

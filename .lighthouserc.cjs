@@ -114,6 +114,38 @@ const commonUrls =
         ]
       : [];
 
+const baselineAssertions = {
+  // Budgets mínimos — bloqueiam o PR quando quebrados.
+  "categories:performance": ["error", { minScore: 0.9 }],
+  // Uma prévia deliberadamente noindex não é uma página elegível ao Google.
+  // SEO público permanece obrigatório nos portfolios indexáveis.
+  "categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }],
+  "categories:accessibility": ["error", { minScore: 0.95 }],
+  "categories:best-practices": ["warn", { minScore: 0.9 }],
+
+  // Core Web Vitals (lab proxies; INP estimated via TBT)
+  "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
+  "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
+  "total-blocking-time": ["error", { maxNumericValue: 200 }],
+  "first-contentful-paint": ["warn", { maxNumericValue: 1800 }],
+
+  // SEO musts
+  "meta-description": "error",
+  "document-title": "error",
+  "html-has-lang": "error",
+  "canonical": PREVIEW_ONLY ? "off" : "error",
+  "robots-txt": "error",
+  "image-alt": "error",
+  "http-status-code": "error",
+
+  // Performance dos projetos de portfólio: imagens e JS sob demanda.
+  "uses-responsive-images": ["warn", { maxLength: 0 }],
+  "modern-image-formats": ["warn", { maxLength: 0 }],
+  "offscreen-images": ["error", { maxLength: 0 }],
+  "unused-javascript": ["warn", { maxNumericValue: 150000 }],
+  "uses-long-cache-ttl": ["warn", { maxNumericValue: 200000 }],
+};
+
 module.exports = {
   ci: {
     collect: {
@@ -135,39 +167,15 @@ module.exports = {
         chromeFlags: "--no-sandbox --headless=new",
       },
     },
-    assert: {
-      assertions: {
-        // Budgets mínimos — bloqueiam o PR quando quebrados.
-        "categories:performance": ["error", { minScore: 0.9 }],
-        // Uma prévia deliberadamente noindex não é uma página elegível ao Google.
-        // SEO público permanece obrigatório nos portfolios indexáveis.
-        "categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }],
-        "categories:accessibility": ["error", { minScore: 0.95 }],
-        "categories:best-practices": ["warn", { minScore: 0.9 }],
-
-        // Core Web Vitals (lab proxies; INP estimated via TBT)
-        "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
-        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
-        "total-blocking-time": ["error", { maxNumericValue: 200 }],
-        "first-contentful-paint": ["warn", { maxNumericValue: 1800 }],
-
-        // SEO musts
-        "meta-description": "error",
-        "document-title": "error",
-        "html-has-lang": "error",
-        "canonical": PREVIEW_ONLY ? "off" : "error",
-        "robots-txt": "error",
-        "image-alt": "error",
-        "http-status-code": "error",
-
-        // Performance dos projetos de portfólio: imagens e JS sob demanda.
-        "uses-responsive-images": ["warn", { maxLength: 0 }],
-        "modern-image-formats": ["warn", { maxLength: 0 }],
-        "offscreen-images": ["error", { maxLength: 0 }],
-        "unused-javascript": ["warn", { maxNumericValue: 150000 }],
-        "uses-long-cache-ttl": ["warn", { maxNumericValue: 200000 }],
-      },
-    },
+    assert: PWE_ONLY ? {
+      assertMatrix: [
+        { assertions: baselineAssertions },
+        // Tighten only the acquisition landing; retain every existing assertion on all eight routes.
+        { matchingUrlPattern: "^https?://[^/]+/presenca-web-essencial(?:[/?#]|$)", assertions: {
+          "total-blocking-time": ["error", { maxNumericValue: 150 }],
+        } },
+      ],
+    } : { assertions: baselineAssertions },
     upload: {
       target: "temporary-public-storage",
     },

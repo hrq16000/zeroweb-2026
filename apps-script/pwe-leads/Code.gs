@@ -119,7 +119,7 @@ function doPost(e) {
     // column is intentionally left blank: no source value is inferred.
     const row = new Array(headers.length).fill("");
     Object.keys(lead).forEach(function (key) {
-      if (headerMap[key] !== undefined) row[headerMap[key]] = lead[key];
+      if (headerMap[key] !== undefined) row[headerMap[key]] = sheetCellValue_(lead[key]);
     });
 
     const nextRow = Math.max(2, sheet.getLastRow() + 1);
@@ -192,6 +192,12 @@ function clean_(value, maxLength) {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLength);
+}
+
+// setValues interprets strings starting with "=" as formulas. Prefix untrusted
+// spreadsheet formula sigils as literal text (including CSV/Excel exports).
+function sheetCellValue_(value) {
+  return typeof value === "string" && /^[=+@-]/.test(value) ? "'" + value : value;
 }
 
 function parseDate_(value) {
