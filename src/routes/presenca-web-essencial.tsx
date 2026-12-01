@@ -21,14 +21,11 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogOverlay,
-  DialogPortal,
   DialogOverlay,
   DialogPortal,
   DialogTitle,
