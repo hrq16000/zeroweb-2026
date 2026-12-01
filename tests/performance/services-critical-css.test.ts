@@ -9,9 +9,13 @@ const globalCss = readFileSync("src/styles.css", "utf8");
 test("service routes use scoped CSS while global stylesheet remains the default", () => {
   expect(rootRoute).toContain('import servicesCss from "../styles/services.css?url";');
   expect(rootRoute).toContain("isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
+  expect(rootRoute).toContain("isPwe || isServicePerfRoute");
+  expect(rootRoute).toContain('window.addEventListener("load", activate, { once: true })');
   expect(serviceCss).toContain('@source "../routes/servicos.index.tsx";');
   expect(serviceCss).toContain('@source "../routes/servicos.$slug.tsx";');
-  expect(serviceCss).toContain('@source "../components/site";');
+  expect(serviceCss).toContain('@source "../components/site/Header.tsx";');
+  expect(serviceCss).toContain('@source "../components/site/ServiceCoverImage.tsx";');
+  expect(serviceCss).not.toContain('@source "../components/site";');
   expect(serviceCss).not.toContain('@source "../src";');
   expect(globalCss).toContain('@source "../src";');
 });
