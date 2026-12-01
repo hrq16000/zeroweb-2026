@@ -81,49 +81,6 @@ function htmlResponse(status: number, title: string, body: string): Response {
   });
 }
 
-async function backupLead(payload: Record<string, unknown>): Promise<boolean> {
-  const enabled = process.env.PRESENCA_WEB_APPS_SCRIPT_ENABLED === "true";
-  const endpoint = process.env.PRESENCA_WEB_APPS_SCRIPT_URL;
-  const token = process.env.PRESENCA_WEB_APPS_SCRIPT_TOKEN;
-  if (!enabled || !endpoint || !token) return false;
-
-  let parsedUrl: URL;
-  try {
-    parsedUrl = new URL(endpoint);
-  } catch {
-    return false;
-  }
-
-  if (
-    parsedUrl.hostname !== "script.google.com" ||
-    !parsedUrl.pathname.startsWith("/macros/s/") ||
-    !parsedUrl.pathname.endsWith("/exec")
-  ) {
-    return false;
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, token }),
-      signal: controller.signal,
-      redirect: "follow",
-    });
-    if (!response.ok) return false;
-    const result = await response.json().catch(() => null);
-    return Boolean(result && result.ok === true);
-  } catch {
-    // Sem confirmação de gravação, não iniciar o handoff nem descartar o lead silenciosamente.
-    return false;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 export const Route = createFileRoute("/r/presenca-web-essencial")({
   server: {
     handlers: {
@@ -180,32 +137,11 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
           return htmlResponse(422, "WhatsApp inválido", "Informe um número de WhatsApp com DDD e confira os dígitos.");
         }
 
-        const receivedAt = new Date().toISOString();
-        const backupSaved = await backupLead({
-          received_at: receivedAt,
-          name: data.name,
-          whatsapp: whatsappDigits,
-          email: data.email,
-          moment: data.moment,
-          plan: data.plan,
-          consent: true,
-          consent_at: receivedAt,
-          source: "presenca-web-essencial",
-          landing_page: "/presenca-web-essencial",
-          utm_source: data.utm_source,
-          utm_medium: data.utm_medium,
-          utm_campaign: data.utm_campaign || "presenca-web-essencial",
-          utm_content: data.utm_content,
-        });
-        if (!backupSaved) {
-          return htmlResponse(503, "Não foi possível registrar sua solicitação", "O registro seguro está temporariamente indisponível. Por segurança, o encaminhamento não foi iniciado. Tente novamente mais tarde.");
-        }
-
         const { getOperationalContact } = await import("@/lib/contact.server");
         const { whatsappNumber } = getOperationalContact();
         const destination = normalizePwePhone(whatsappNumber ?? "");
         if (destination.length < 10 || destination.length > 15) {
-          return htmlResponse(503, "Canal de atendimento indisponível", "Sua solicitação foi registrada com segurança, mas o WhatsApp institucional está indisponível no momento. Não envie novamente para evitar duplicidade. Acesse 0web.com.br para conhecer os canais de atendimento.");
+          return htmlResponse(503, "Canal de atendimento indisponível", "Não foi possível abrir o WhatsApp institucional neste momento. Tente novamente em instantes ou acesse 0web.com.br.");
         }
 
         const message = buildPresencaWebMessage({

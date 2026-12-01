@@ -28,7 +28,7 @@ function PoliticaPage() {
         <article className="mx-auto max-w-3xl px-5 lg:px-8 prose-like">
           <p className="text-xs uppercase tracking-wider text-primary font-semibold">Legal</p>
           <h1 className="mt-3 text-4xl font-bold font-display">Política de Privacidade</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Última atualização: 30 de novembro de 2026.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Última atualização: 1º de dezembro de 2026.</p>
 
           <div className="mt-8 space-y-6 text-foreground/85 leading-relaxed">
             <section>
@@ -58,9 +58,7 @@ function PoliticaPage() {
 
             <section>
               <h2 className="text-xl font-bold font-display">4. Compartilhamento</h2>
-              <p>Não vendemos seus dados. Compartilhamos apenas com prestadores essenciais (ex.: Google Analytics, hospedagem, e-mail e Google Sheets) para operar o site e atender solicitações, com acesso restrito e deveres de confidencialidade.</p>
-              <p className="mt-2">No formulário do Pacote Presença Web Essencial, os dados de contato, as respostas e as UTMs são registrados em uma planilha operacional privada no Google Sheets para acompanhamento da solicitação. O Google LLC pode processar esses dados como fornecedor da infraestrutura do serviço, conforme os termos e políticas aplicáveis.</p>
-              <p className="mt-2">Os registros são mantidos pelo tempo necessário para responder à solicitação e cumprir obrigações legais; quando não forem mais necessários, serão eliminados ou anonimizados, conforme aplicável.</p>
+              <p>Não vendemos seus dados. Compartilhamos apenas com prestadores essenciais (ex.: Google Analytics, hospedagem e e-mail) para operar o site e atender solicitações, com acesso restrito e deveres de confidencialidade. Quando você opta por continuar o atendimento pelo WhatsApp, as informações incluídas na mensagem são encaminhadas a esse canal.</p>
             </section>
 
             <section>
@@ -70,7 +68,7 @@ function PoliticaPage() {
 
             <section>
               <h2 className="text-xl font-bold font-display">6. Segurança</h2>
-              <p>Aplicamos medidas técnicas e organizacionais (HTTPS, controle de acesso e criptografia em trânsito) para proteger seus dados contra acessos não autorizados. A planilha operacional da campanha permanece privada e acessível apenas a pessoas autorizadas pela 0WEB.</p>
+              <p>Aplicamos medidas técnicas e organizacionais (HTTPS e controle de acesso) para proteger seus dados contra acessos não autorizados.</p>
             </section>
 
             <section>

@@ -1025,7 +1025,7 @@ function PresencaWebEssencialPage() {
                     <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 accent-cyan-400" />
                     <span>Autorizo a 0WEB a utilizar os dados informados para responder a esta solicitação, conforme a <Link to="/politica-privacidade" className="underline underline-offset-2 hover:text-white">Política de Privacidade</Link>.</span>
                   </label>
-                  <p className="text-[11px] leading-relaxed text-slate-400">Os dados informados e a origem da campanha serão registrados na planilha operacional privada da 0WEB (Google Sheets) para acompanhamento desta solicitação, conforme a Política de Privacidade.</p>
+                  <p className="text-[11px] leading-relaxed text-slate-400">Seus dados serão usados para responder à solicitação e preparar o atendimento pelo WhatsApp institucional da 0WEB, conforme a Política de Privacidade.</p>
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                     <button type="button" onClick={() => setStep(2)} className="min-h-12 flex-1 rounded-full border border-white/20 px-5 font-semibold text-white">Voltar e editar</button>
                     <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-bold text-slate-950" style={{ backgroundColor: "var(--pwe-cyan)" }}>
