@@ -188,3 +188,53 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - Header/Footer globais, DNS, Vercel, projeto Lovable e fila de 52 mensagens permanecem intocados.
 - Nenhum deploy, promoção, merge ou alteração de DNS foi executado.
 - O merge continua bloqueado pelo gate Lighthouse e pela regressão visual ampla pendente.
+
+## Checkpoint de conciliação R1 — 01/12/2026 06:42 UTC
+
+### Git e conflitos
+- PR #579 permanece integrada; nenhum rollback.
+- PR #580 continua aberta na branch `feat/presenca-web-essencial-r2`, HEAD `388d88d673a220b982e6aa6de1450b48cf10f65c`. Nenhum merge, deploy, promoção ou alteração DNS foi executado.
+- A classificação Lighthouse agora reconhece também `src/routes/servicos.$slug.tsx` (padrão literal) e `src/routes/servicos.index.tsx`; o run 46591749664 confirmou `PWE_ONLY=true`, quatro shards e somente `/presenca-web-essencial`.
+- Documentação-only changes deixam de iniciar os quatro shards Lighthouse.
+- PR #581 continua aberta e não deve ser integrada como está: modifica Header/Footer institucionais congelados. Comentário de governança registrado em https://github.com/hrq16000/zeroweb-2026/pull/581#issuecomment-7303003623. A rota pode ser descoberta sem alterar esses componentes: menu existente **Serviços** → página `/servicos` → card da campanha, além de links contextuais nas páginas de serviço.
+
+### Descoberta e navegação
+- URL direta: https://0web.com.br/presenca-web-essencial
+- A evidência read-only anterior deste documento registra DNS do apex em `185.158.133.1`, `www` redirecionando para o apex e HTTP 200 para a rota. A campanha está no host atual; não é uma publicação Vercel.
+- A PR #580 adiciona o card em `/servicos`, CTA recíproco nas páginas de serviço, navegação própria da campanha e breadcrumb visual **Início → Serviços → Presença Web Essencial**, além de BreadcrumbList. Esses links ainda não estão na produção porque a PR não foi integrada.
+- Não há item direto “Presença Web Essencial” no Header global. Não foi autorizada exceção específica à regra de congelamento de Header/Footer.
+
+### Gates — evidência disponível
+| Gate | Resultado | Evidência |
+|---|---|---|
+| Build de produção + privacy/meta/boundaries | PASS | run 46591749690, commit de CI 1401e28 |
+| SSR/hidratação | PASS | run 46591749759 |
+| E2E modal mobile 375×667 e 390×844 | PASS | ambos os viewports; barra fixa, consentimento alcançável, voltar/editar preserva nome/WhatsApp/e-mail/consentimento/UUID e UTMs |
+| Event Timing mobile (proxy INP) | PASS | máximo 56 ms nos dois viewports |
+| Evidência visual da campanha | CAPTURADA | artifact 15459438127; screenshots da rota e modal nos dois viewports |
+| CLS | PASS | 0,07 nos quatro shards Lighthouse |
+| LCP | FAIL | 2.480,84–2.719,51 ms; três dos quatro shards acima de 2.500 ms |
+| TBT adicional do Lighthouse | FAIL | 215,27–457,31 ms; limite configurado 200 ms |
+| Lighthouse global | NÃO EXECUTADO | quatro shards foram direcionados somente à campanha; não usar resultados de portfólios não relacionados como gate desta PR |
+| Apps Script deploy / smoke real Sheets | PENDENTE | requer ação na conta proprietária; nenhum lead real ou de teste foi gravado |
+
+- O Lighthouse da campanha usa throttling mobile DevTools com os limites numéricos preservados (LCP 2.500 ms, CLS 0,10, TBT 200 ms). O logo não-LCP passou a `fetchPriority="low"`; isso não foi suficiente para aprovar LCP/TBT.
+- A medição de Event Timing do E2E não substitui RUM de INP em produção; é a evidência lab disponível para o gate solicitado.
+
+### Google Sheets e segurança
+- A aba privada `Leads` foi consultada somente na linha de cabeçalhos; nenhuma linha com lead foi lida.
+- Cabeçalhos existentes confirmados: `received_at, name, whatsapp, email, moment, plan, consent, consent_at, source, landing_page, utm_source, utm_medium, utm_campaign, utm_content`. O Apps Script acrescenta `lead_id` para idempotência; a coluna legada `source` permanece vazia.
+- README versionado em `apps-script/pwe-leads/README.md` contém o passo a passo do proprietário. A ordem R3 ratifica a autorização original; não é solicitada nova autorização.
+- Commit `388d88d` endurece o Apps Script: autenticação e validação do payload antes de adquirir o lock; validação dos cabeçalhos antes de acrescentar `lead_id`; liberação do lock em `finally`. Revisão estática confirmou a ordem, mas esse commit foi criado após o último run de CI identificado; não declarar CI verde no HEAD atual.
+- Nenhuma URL /exec, segredo, ID de planilha ou credencial foi inventado ou versionado. A implantação real depende do proprietário: Script Properties, autorização de acesso, Web App como “Minha conta / Qualquer pessoa” com segredo compartilhado, e configuração server-side no host oficial.
+- `SUPPORT_WHATSAPP_NUMBER` permanece obrigatório via ambiente do host autorizado (`5541997452053`); não há fallback hardcoded.
+
+### Hospedagem
+- `vercel.json` já desativa deployments Git (`git.deploymentEnabled=false`). Nenhum deployment ou promoção Vercel foi criado.
+- O projeto Vercel ainda lista os aliases `0web.com.br` e `www.0web.com.br`, embora a evidência DNS registrada indique que o tráfego oficial não aponta para Vercel. O conector disponível permite listar domínios, mas não expõe ação de remoção; nenhum workaround ou alteração de domínio foi tentado.
+- Nenhuma alteração DNS, projeto Vercel ou fila Lovable (52 mensagens) foi realizada.
+
+### Decisão de encerramento
+- **R1 NÃO HOMOLOGADA:** o gate LCP/TBT falha e o último commit Apps Script ainda não tem CI associado.
+- **Não integrar PR #580, não iniciar Rodada 2 e não publicar** até resolver a performance e validar o HEAD atual.
+- A próxima correção necessária é uma intervenção focada no custo de renderização inicial (bundle compartilhado/CSS crítico), que é mais ampla que a correção de prioridade do logo. Não reduzir thresholds nem mascarar o resultado; aguardar autorização específica antes de ampliar o escopo.
