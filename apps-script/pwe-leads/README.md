@@ -9,7 +9,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 3. Em **Configurações do projeto → Propriedades do script**, configure:
    - PWE_SPREADSHEET_ID: ID da planilha existente.
    - PWE_SHARED_SECRET: segredo aleatório forte (mínimo 32 bytes). Gere-o com um gerenciador de senhas ou openssl rand -hex 32. Não o envie em mensagens, não o coloque no Git.
-   - PWE_FIELD_CONTRACT_CONFIRMED: mantenha ausente até comparar a seção 9 original com os cabeçalhos da planilha; somente após confirmação explícita, defina o valor yes.
+   - PWE_FIELD_CONTRACT_CONFIRMED: defina como yes após conferir a linha de cabeçalhos da aba Leads com o contrato abaixo. A ordem R3 ratifica a autorização original para restaurar a integração; não é necessária uma nova autorização do proprietário.
 4. Salve e execute a função authorizeSpreadsheetAccess() pelo editor, concedendo acesso à planilha privada.
 5. Em **Implantar → Nova implantação → Aplicativo da Web**:
    - Executar como: **Minha conta**.
@@ -18,7 +18,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 7. No host oficial autorizado (Lovable, somente após aprovação da Rodada 2), configure:
    - PRESENCA_WEB_APPS_SCRIPT_URL: URL /exec do Web App.
    - PRESENCA_WEB_APPS_SCRIPT_SECRET: o mesmo valor de PWE_SHARED_SECRET.
-   - PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED: defina como yes somente depois de comparar a seção 9 original com a allowlist aprovada.
+   - PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED: defina como yes após a mesma conferência dos cabeçalhos. A autorização de restauração já foi ratificada na ordem R3.
    - SUPPORT_WHATSAPP_NUMBER: 5541997452053.
 8. Não configurar variáveis na Vercel. A Vercel permanece congelada.
 
@@ -26,7 +26,7 @@ Código versionado para o backup privado da campanha. O script não contém ID d
 
 O script escreve somente os campos correspondentes aos cabeçalhos existentes da aba Leads: received_at, name, whatsapp, email, moment, plan, consent, consent_at, landing_page, utm_source, utm_medium, utm_campaign e utm_content. O campo técnico lead_id é acrescentado para deduplicação, conforme a ordem R3. A coluna legada source permanece vazia; nenhum valor é inferido.
 
-A seção 9 original da Ordem Executiva não foi recuperada em forma literal nesta sessão. A implementação usa os cabeçalhos já existentes na planilha privada como esquema operacional e não usa o adendo posterior marcado como pendente de aprovação. O endpoint não envia dados ao Apps Script até que PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED=yes esteja no host; o Apps Script também recusa gravações até PWE_FIELD_CONTRACT_CONFIRMED=yes em Script Properties. Ambos só devem ser definidos após confirmação da equivalência com a seção 9 original.
+A ordem R3 ratifica a autorização original para restaurar a integração. A linha de cabeçalhos da aba Leads foi verificada em modo somente leitura e é o contrato operacional: received_at, name, whatsapp, email, moment, plan, consent, consent_at, source, landing_page, utm_source, utm_medium, utm_campaign e utm_content. O script acrescenta lead_id para idempotência e mantém a coluna legada source vazia. O endpoint só envia dados quando PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED=yes estiver no host; o Apps Script também exige PWE_FIELD_CONTRACT_CONFIRMED=yes em Script Properties. Esses são gates técnicos de ativação, não uma solicitação de nova autorização.
 
 ## Segurança e comportamento
 
