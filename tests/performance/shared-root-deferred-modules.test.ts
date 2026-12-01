@@ -22,6 +22,32 @@ test("public root defers cart, auth, debug, error and 404-only modules", () => {
   expect(globalShell).toContain('<Toaster position="top-center" richColors />');
 });
 
+test("blog, portfolio admin and service records load only at their route boundaries", () => {
+  const portfolioDetail = read("src/routes/portfolio.$slug.tsx");
+  const portfolioIndex = read("src/routes/portfolio.index.tsx");
+  const blogPost = read("src/routes/blog.$slug.tsx");
+  const serviceDetail = read("src/routes/servicos.$slug.tsx");
+
+  expect(portfolioDetail).not.toContain('from "@/lib/portfolio-managed.functions"');
+  expect(portfolioDetail).not.toContain('from "@/lib/portfolio-runtime.functions"');
+  expect(portfolioDetail).toContain('import("@/lib/portfolio-managed.functions")');
+  expect(portfolioDetail).toContain('import("@/lib/portfolio-runtime.functions")');
+  expect(portfolioDetail).toContain('import("@/lib/portfolio-site-registry")');
+  expect(portfolioDetail).toContain("head: async");
+
+  expect(portfolioIndex).not.toContain('from "@/lib/portfolio-managed.functions"');
+  expect(portfolioIndex).toContain('import("@/lib/portfolio-managed.functions")');
+
+  expect(blogPost).not.toContain('from "@/lib/blog-data"');
+  expect(blogPost).not.toContain('from "@/lib/blog-seo.functions"');
+  expect(blogPost).toContain('import("@/lib/blog-data")');
+  expect(blogPost).toContain('import("@/lib/blog-seo.functions")');
+
+  expect(serviceDetail).not.toContain('import { getServicePublic');
+  expect(serviceDetail).toContain('import("@/lib/services-public.functions")');
+  expect(serviceDetail).toContain("const geoSet = new Set(GEO_SERVICE_SLUGS)");
+});
+
 test("the cart opens after its lazy chunk installs listeners, without losing the first click", () => {
   const gate = read("src/components/site/CartDrawerGate.tsx");
   const drawer = read("src/components/site/CartDrawer.tsx");

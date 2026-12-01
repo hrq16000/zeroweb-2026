@@ -9,7 +9,7 @@ import { ProductActionGate } from "@/components/site/ProductActionGate";
 import { absUrl, ORIGIN, DEFAULT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
 import { GEO_SERVICE_SLUGS, SERVICES, relatedServices } from "@/lib/services-data";
 import { CITIES } from "@/lib/geo-data";
-import { getServicePublic, type PublicServiceFull, type GalleryItem } from "@/lib/services-public.functions";
+import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.functions";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { RelatedServicesCarousel } from "@/components/site/RelatedServicesCarousel";
@@ -22,7 +22,6 @@ import { WorkProcess } from "@/components/site/WorkProcess";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 
-const GEO_SET = new Set(GEO_SERVICE_SLUGS);
 const PWE_RELATED_SERVICE_SLUGS = new Set([
   "criacao-de-sites",
   "landing-pages",
@@ -73,6 +72,7 @@ export const Route = createFileRoute("/servicos/$slug")({
     }
   },
   loader: async ({ params }) => {
+    const { getServicePublic } = await import("@/lib/services-public.functions");
     const { service } = await getServicePublic({ data: { slug: params.slug } });
     if (!service) throw notFound();
     return service;
@@ -214,6 +214,7 @@ export const Route = createFileRoute("/servicos/$slug")({
 function ServicePage() {
   const data = Route.useLoaderData() as PublicServiceFull;
   const { slug } = Route.useParams();
+  const geoSet = new Set(GEO_SERVICE_SLUGS);
   const showPweCrossLink = PWE_RELATED_SERVICE_SLUGS.has(slug);
   type AiItem = Awaited<ReturnType<typeof listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
@@ -234,7 +235,7 @@ function ServicePage() {
   const otherSvcs = aiItems
     ? aiItems.map((s) => ({ ...(SERVICES[s.slug] ?? {}), ...s }) as unknown as ReturnType<typeof relatedServices>[number] & { price: number; imageUrl: string })
     : relatedServices(slug, 6);
-  const hasGeo = GEO_SET.has(slug);
+  const hasGeo = geoSet.has(slug);
   const funnels = data.funnels ?? {};
   const isTrafegoPago = slug === "trafego-pago";
   const [failedImageUrls, setFailedImageUrls] = useState<string[]>([]);
