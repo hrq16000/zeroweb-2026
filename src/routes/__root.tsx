@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import {
   Outlet,
   createRootRouteWithContext,
@@ -10,15 +10,11 @@ import {
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import pweCss from "../styles/pwe.css?url";
 import faviconAsset from "../assets/favicon-0web.png.asset.json";
-import { WaFunnelProvider } from "../components/site/WaFunnelModal";
 import { AnalyticsBootstrap } from "../components/site/AnalyticsBootstrap";
 import { TelemetryPageView } from "../components/site/TelemetryPageView";
 import { RouteLoader } from "../components/site/RouteLoader";
-import { CartDrawerGate } from "../components/site/CartDrawerGate";
-
-
-import { Toaster } from "../components/ui/sonner";
 import { HYDRATION_GUARD_SCRIPT } from "@/lib/hydration-guard";
 import { FUNNEL_EARLY_CLICK_SCRIPT } from "@/lib/funnel-early-click";
 
@@ -29,11 +25,8 @@ const NotFoundComponent = lazy(() =>
 const ErrorState = lazy(() =>
   import("../components/site/ErrorState").then(({ ErrorState }) => ({ default: ErrorState })),
 );
-const AuthErrorGuard = lazy(() =>
-  import("../components/site/AuthErrorGuard").then(({ AuthErrorGuard }) => ({ default: AuthErrorGuard })),
-);
-const SpacingDebugOverlay = lazy(() =>
-  import("../components/site/SpacingDebugOverlay").then(({ SpacingDebugOverlay }) => ({ default: SpacingDebugOverlay })),
+const GlobalAppShell = lazy(() =>
+  import("../components/site/GlobalAppShell").then(({ GlobalAppShell }) => ({ default: GlobalAppShell })),
 );
 
 // 404 chrome is not needed on successful routes; keep its modules out of the shared entry chunk.
@@ -87,7 +80,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => {
+    const isPwe = matches.some((match) => match.routeId === "/presenca-web-essencial");
+    return ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -102,9 +97,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "8T74s_DMPj2w764HA4c_vL7zVpKJU9GU6o2piGK0Fbc" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: isPwe ? pweCss : appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      ...(isPwe ? [] : [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]),
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
@@ -166,7 +161,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         }),
       },
     ],
-  }),
+    });
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -223,20 +219,28 @@ function RootComponent() {
 
 
 
+  const isPwe = pathname === "/presenca-web-essencial";
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <WaFunnelProvider>
-        <AnalyticsBootstrap />
-        <TelemetryPageView />
-        {needsAuthGuard ? <Suspense fallback={null}><AuthErrorGuard /></Suspense> : null}
-        <ScrollToTop />
-        <RouteLoader />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+    <>
+      <AnalyticsBootstrap />
+      <TelemetryPageView />
+      <ScrollToTop />
+      <RouteLoader />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {isPwe ? (
         <Outlet />
-        <CartDrawerGate />
-        <Toaster position="top-center" richColors />
-        {showSpacingDebug ? <Suspense fallback={null}><SpacingDebugOverlay /></Suspense> : null}
-      </WaFunnelProvider>
-    </QueryClientProvider>
+      ) : (
+        <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+          <GlobalAppShell
+            queryClient={queryClient}
+            needsAuthGuard={needsAuthGuard}
+            showSpacingDebug={showSpacingDebug}
+          >
+            <Outlet />
+          </GlobalAppShell>
+        </Suspense>
+      )}
+    </>
   );
 }

@@ -46,6 +46,21 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
   });
 
+  test("PWE mede campanha e serviços em mobile com budgets estritos e sem noindex local", () => {
+    expect(workflow).toContain("PWE_ONLY=true");
+    expect(workflow).toContain("MODE=pwe");
+    expect(workflow).toContain("LHCI_ALLOW_INDEXABLE_LOCAL");
+    expect(config).toContain('LIGHTHOUSE_SCOPE === "pwe"');
+    expect(config).toContain('`${TARGET_URL}/presenca-web-essencial`');
+    expect(config).toContain('`${TARGET_URL}/servicos/automacao-com-ia`');
+    expect(config).toContain('formFactor: "mobile"');
+    expect(config).toContain('throttlingMethod: "devtools"');
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
+    expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');
+  });
+
   test("push em main mede o próprio commit e não disputa com o deploy", () => {
     expect(workflow).toContain("LHCI_USE_LOCAL:");
     expect(workflow).toContain("github.event_name != 'workflow_dispatch'");

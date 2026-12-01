@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useEffect, useState, type CSSProperties } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
 import {
   ArrowRight,
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   Cloud,
   Gift,
   Globe,
@@ -234,6 +235,7 @@ export const Route = createFileRoute("/presenca-web-essencial")({
             },
             breadcrumbLd([
               { name: "Início", path: "/" },
+              { name: "Serviços", path: "/servicos" },
               { name: "Presença Web Essencial", path: "/presenca-web-essencial" },
             ]),
           ],
@@ -244,13 +246,29 @@ export const Route = createFileRoute("/presenca-web-essencial")({
   component: PresencaWebEssencialPage,
 });
 
+function createPweLeadId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 function PresencaWebEssencialPage() {
-  const reduceMotion = useReducedMotion();
   const [funnelOpen, setFunnelOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [moment, setMoment] = useState<PweMoment | "">("");
   const [plan, setPlan] = useState<PwePlan | "">("");
+  const [leadName, setLeadName] = useState("");
+  const [leadWhatsapp, setLeadWhatsapp] = useState("");
+  const [leadEmail, setLeadEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [leadId, setLeadId] = useState("");
   const [preview, setPreview] = useState<PreviewKey>("servicos");
   const [menuOpen, setMenuOpen] = useState(false);
   const [stickyVisible, setStickyVisible] = useState(false);
@@ -326,8 +344,14 @@ function PresencaWebEssencialPage() {
   const openFunnel = (preferredPlan?: PwePlan) => {
     setExitOpen(false);
     setStep(1);
+    setMoment("");
     if (preferredPlan) setPlan(preferredPlan);
     else setPlan("");
+    setLeadName("");
+    setLeadWhatsapp("");
+    setLeadEmail("");
+    setConsent(false);
+    setLeadId(createPweLeadId());
     setFunnelOpen(true);
     setMenuOpen(false);
     trackCampaignEvent("pwe_funnel_open");
@@ -360,6 +384,31 @@ function PresencaWebEssencialPage() {
         } as CSSProperties
       }
     >
+      <style>{`
+        @keyframes pwe-enter {
+          from { opacity: 0; transform: translate3d(0, 12px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes pwe-scroll-reveal {
+          from { opacity: 0; transform: translate3d(0, 16px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .pwe-menu-enter { animation: pwe-enter 180ms ease-out both; }
+        .pwe-hero-enter { animation: pwe-enter 650ms cubic-bezier(.22,1,.36,1) both; }
+        .pwe-preview-enter { animation: pwe-enter 280ms ease-out both; }
+        @supports (animation-timeline: view()) {
+          .pwe-reveal {
+            animation: pwe-scroll-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pwe-menu-enter, .pwe-hero-enter, .pwe-preview-enter, .pwe-reveal {
+            animation: none !important;
+          }
+        }
+      `}</style>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--pwe-navy)]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           <Link to="/" aria-label="0WEB — início" className="flex shrink-0 items-center">
@@ -369,14 +418,15 @@ function PresencaWebEssencialPage() {
                 alt="0WEB — Do zero ao digital"
                 width={920}
                 height={250}
-                fetchPriority="high"
+                fetchPriority="low"
                 decoding="async"
                 className="h-auto w-[142px] sm:w-[178px]"
               />
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-[var(--pwe-muted)] md:flex" aria-label="Navegação da campanha">
+          <nav className="hidden items-center gap-5 text-sm text-[var(--pwe-muted)] md:flex" aria-label="Navegação da campanha">
+            <Link to="/servicos" className="transition hover:text-white">Serviços</Link>
             <a href="#beneficios" className="transition hover:text-white">O que inclui</a>
             <a href="#como-funciona" className="transition hover:text-white">Como funciona</a>
             <a href="#planos" className="transition hover:text-white">Planos</a>
@@ -406,13 +456,9 @@ function PresencaWebEssencialPage() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {menuOpen ? (
-            <motion.nav
-              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-              className="border-t border-white/10 bg-[var(--pwe-navy-2)] px-5 py-4 md:hidden"
+        {menuOpen ? (
+            <nav
+              className="pwe-menu-enter border-t border-white/10 bg-[var(--pwe-navy-2)] px-5 py-4 md:hidden"
               aria-label="Menu mobile"
             >
               <div className="mx-auto grid max-w-7xl gap-3 text-sm">
@@ -420,14 +466,27 @@ function PresencaWebEssencialPage() {
                 <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
                 <a href="#planos" onClick={() => setMenuOpen(false)}>Planos</a>
                 <a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a>
+                <Link to="/servicos" onClick={() => setMenuOpen(false)}>Todos os serviços</Link>
+                <Link to="/portfolio" onClick={() => setMenuOpen(false)}>Portfólio</Link>
                 <Link to="/" onClick={() => setMenuOpen(false)}>Conhecer a 0WEB</Link>
               </div>
-            </motion.nav>
+            </nav>
           ) : null}
-        </AnimatePresence>
       </header>
 
-      <main>
+      <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-[var(--pwe-navy)]/70">
+        <div className="mx-auto max-w-7xl px-5 py-3 lg:px-8">
+          <ol className="flex flex-wrap items-center gap-2 text-xs text-[var(--pwe-muted)]">
+            <li><Link to="/" className="transition hover:text-white">Início</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3 opacity-60" /></li>
+            <li><Link to="/servicos" className="transition hover:text-white">Serviços</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3 opacity-60" /></li>
+            <li><span aria-current="page" className="font-semibold text-white/90">Presença Web Essencial</span></li>
+          </ol>
+        </div>
+      </nav>
+
+      <main style={{ animation: "none", opacity: 1, transform: "none" }}>
         <section className="relative isolate overflow-hidden">
           <div
             className="pointer-events-none absolute inset-0 -z-10"
@@ -466,6 +525,7 @@ function PresencaWebEssencialPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
+                  data-testid="pwe-open-funnel"
                   onClick={() => openFunnel()}
                   className={buttonPrimary}
                   style={{ backgroundColor: "var(--pwe-cyan)", color: "#07162d" }}
@@ -479,12 +539,7 @@ function PresencaWebEssencialPage() {
               </p>
             </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
-              className="relative mx-auto w-full max-w-[590px]"
-            >
+            <div className="pwe-hero-enter relative mx-auto w-full max-w-[590px]">
               <div className="absolute -inset-8 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />
               <div className="relative rounded-[2rem] border border-white/15 bg-slate-950/80 p-3 shadow-[0_28px_90px_rgba(0,0,0,.38)]">
                 <div className="flex items-center gap-2 rounded-t-2xl bg-slate-900 px-4 py-3">
@@ -535,7 +590,7 @@ function PresencaWebEssencialPage() {
               <p className="mt-10 text-center text-[10px] uppercase tracking-[.16em] text-[var(--pwe-muted)]">
                 Exemplo ilustrativo · seu projeto será único
               </p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="border-y border-white/10 bg-black/10">
@@ -560,21 +615,17 @@ function PresencaWebEssencialPage() {
               </p>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {FIT.map((item, index) => (
-                <motion.article
+              {FIT.map((item) => (
+                <article
                   key={item.title}
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl"
+                  className="pwe-reveal group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl"
                 >
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-slate-950 text-cyan-300">
                     <item.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-5 font-display text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.description}</p>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>
@@ -601,14 +652,10 @@ function PresencaWebEssencialPage() {
             </div>
 
             <div className="divide-y divide-white/10 border-y border-white/10">
-              {BENEFITS.map((item, index) => (
-                <motion.div
+              {BENEFITS.map((item) => (
+                <div
                   key={item.number}
-                  initial={reduceMotion ? false : { opacity: 0, x: 16 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.04 }}
-                  className="grid gap-4 py-6 sm:grid-cols-[52px_1fr_auto] sm:items-center"
+                  className="pwe-reveal grid gap-4 py-6 sm:grid-cols-[52px_1fr_auto] sm:items-center"
                 >
                   <span className="font-display text-sm font-bold" style={{ color: "var(--pwe-copper)" }}>{item.number}</span>
                   <div>
@@ -619,7 +666,7 @@ function PresencaWebEssencialPage() {
                     <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--pwe-muted)]">{item.description}</p>
                   </div>
                   <CheckCircle2 className="hidden h-5 w-5 sm:block" style={{ color: "var(--pwe-cyan)" }} />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -654,15 +701,10 @@ function PresencaWebEssencialPage() {
 
             <div className="relative">
               <div className="absolute -inset-5 rounded-[2rem] bg-cyan-400/10 blur-2xl" aria-hidden="true" />
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={preview}
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28 }}
-                  className="relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-slate-100 p-4 text-slate-950 shadow-2xl sm:p-7"
-                >
+              <div
+                key={preview}
+                className="pwe-preview-enter relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-slate-100 p-4 text-slate-950 shadow-2xl sm:p-7"
+              >
                   <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
                     <span className="font-display font-bold">Sua marca</span>
                     <span className="rounded-full bg-slate-200 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-600">Exemplo</span>
@@ -683,8 +725,7 @@ function PresencaWebEssencialPage() {
                       </div>
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
           </div>
         </section>
@@ -700,20 +741,16 @@ function PresencaWebEssencialPage() {
                 { number: "01", icon: MessageCircle, title: "Conte seu momento", text: "Responda três etapas rápidas para explicar como está sua presença digital e o que procura." },
                 { number: "02", icon: ShieldCheck, title: "Alinhamos o escopo", text: "A equipe conversa com você e confirma o que será criado ou otimizado e as condições do pacote." },
                 { number: "03", icon: Rocket, title: "Organize sua presença", text: "Com o escopo alinhado, o trabalho segue para site, hospedagem, conteúdo e impulsionamento previstos." },
-              ].map((item, index) => (
-                <motion.article
+              ].map((item) => (
+                <article
                   key={item.number}
-                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="relative border-t-2 border-slate-200 pt-6"
+                  className="pwe-reveal relative border-t-2 border-slate-200 pt-6"
                 >
                   <span className="font-display text-sm font-bold" style={{ color: "#0a7895" }}>{item.number}</span>
                   <item.icon className="mt-5 h-7 w-7" style={{ color: "#0a7895" }} />
                   <h3 className="mt-4 font-display text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>
@@ -840,19 +877,41 @@ function PresencaWebEssencialPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 bg-white/[.035] py-10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.16em]" style={{ color: "var(--pwe-copper)" }}>Conheça também</p>
-              <h2 className="mt-2 font-display text-xl font-bold">Precisa de uma estratégia de presença digital mais ampla?</h2>
-              <p className="mt-1 text-sm text-[var(--pwe-muted)]">Veja a solução de Presença Digital da 0WEB, com posicionamento e escopo próprios.</p>
+        <section className="border-y border-white/10 bg-white/[.035] py-12" aria-labelledby="related-services-title">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div className="mb-6 max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[.16em]" style={{ color: "var(--pwe-copper)" }}>Continue explorando</p>
+              <h2 id="related-services-title" className="mt-2 font-display text-2xl font-bold">Serviços que podem complementar sua presença digital</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--pwe-muted)]">Conheça outras frentes da 0WEB e escolha o que faz sentido para o momento do seu negócio.</p>
             </div>
-            <Link
-              to="/servicos/presenca-digital"
-              className={buttonSecondary + " shrink-0"}
-            >
-              Conhecer Presença Digital <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { slug: "criacao-de-sites", name: "Criação de Sites", description: "Estruture um site profissional para sua empresa." },
+                { slug: "landing-pages", name: "Landing Pages", description: "Apresente ofertas e campanhas em páginas focadas." },
+                { slug: "seo", name: "SEO", description: "Melhore a descoberta orgânica da sua empresa." },
+                { slug: "marketing-digital", name: "Marketing Digital", description: "Conecte canais e ações em uma estratégia integrada." },
+                { slug: "gestao-redes-sociais", name: "Gestão de Redes Sociais", description: "Organize conteúdo e presença nas redes sociais." },
+                { slug: "automacao-com-ia", name: "Automação com IA", description: "Simplifique etapas de atendimento e operação." },
+                { slug: "presenca-digital", name: "Presença Digital", description: "Amplie o posicionamento digital da sua marca." },
+              ].map((service) => (
+                <Link
+                  key={service.slug}
+                  to="/servicos/$slug"
+                  params={{ slug: service.slug }}
+                  className="group rounded-2xl border border-white/10 bg-white/[.025] p-5 transition hover:-translate-y-0.5 hover:border-[var(--pwe-cyan)]/50 hover:bg-white/[.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pwe-cyan)]"
+                >
+                  <span className="block font-semibold text-white">{service.name}</span>
+                  <span className="mt-2 block text-xs leading-relaxed text-[var(--pwe-muted)]">{service.description}</span>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold" style={{ color: "var(--pwe-cyan)" }}>
+                    Conhecer serviço <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/servicos" className={buttonSecondary}>Ver todos os serviços <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/portfolio" className={buttonSecondary}>Ver projetos publicados <ArrowRight className="h-4 w-4" /></Link>
+            </div>
           </div>
         </section>
       </main>
@@ -870,6 +929,8 @@ function PresencaWebEssencialPage() {
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-[var(--pwe-muted)]" aria-label="Links institucionais">
             <Link to="/" className="hover:text-white">Início</Link>
+            <Link to="/servicos" className="hover:text-white">Serviços</Link>
+            <Link to="/portfolio" className="hover:text-white">Portfólio</Link>
             <Link to="/servicos/presenca-digital" className="hover:text-white">Presença Digital</Link>
             <Link to="/politica-privacidade" className="hover:text-white">Privacidade</Link>
             <Link to="/termos" className="hover:text-white">Termos</Link>
@@ -897,69 +958,142 @@ function PresencaWebEssencialPage() {
       ) : null}
 
       <Dialog open={funnelOpen} onOpenChange={closeFunnel}>
-        <DialogContent className="max-w-xl border border-cyan-300/30 p-0 text-white motion-reduce:animate-none motion-reduce:transition-none sm:rounded-3xl" style={{ backgroundColor: "#0A1A3A", borderColor: "rgba(0,212,255,.3)", "--pwe-navy": "#0A1A3A", "--pwe-cyan": "#00D4FF", "--pwe-copper": "#C9A05C" } as CSSProperties}>
-          <div className="p-6 sm:p-8">
-            <DialogHeader>
-              <p className="text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: "var(--pwe-copper)" }}>Etapa {step} de 3</p>
-              <DialogTitle className="mt-2 font-display text-2xl font-bold text-white">
-                {step === 1 ? "Como está sua presença digital?" : step === 2 ? "Qual plano faz mais sentido?" : "Vamos organizar seu contato."}
-              </DialogTitle>
-              <DialogDescription className="mt-2 text-sm leading-relaxed text-slate-300">
-                {step === 1 ? "Escolha a opção que mais se aproxima do seu momento." : step === 2 ? "Você pode escolher uma opção ou pedir orientação." : "Confira o resumo e deixe seus dados para continuar no WhatsApp."}
-              </DialogDescription>
-            </DialogHeader>
+        <DialogContent
+          data-testid="pwe-dialog"
+          className="flex max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] max-w-xl flex-col gap-0 overflow-hidden border border-cyan-300/30 p-0 text-white motion-reduce:animate-none motion-reduce:transition-none sm:rounded-3xl"
+          style={{ backgroundColor: "#0A1A3A", borderColor: "rgba(0,212,255,.3)", "--pwe-navy": "#0A1A3A", "--pwe-cyan": "#00D4FF", "--pwe-copper": "#C9A05C" } as CSSProperties}
+        >
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div className="shrink-0 px-6 pt-6 sm:px-8 sm:pt-8">
+              <DialogHeader>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: "var(--pwe-copper)" }}>Etapa {step} de 3</p>
+                <DialogTitle className="mt-2 pr-8 font-display text-2xl font-bold text-white">
+                  {step === 1 ? "Como está sua presença digital?" : step === 2 ? "Qual plano faz mais sentido?" : "Vamos organizar seu contato."}
+                </DialogTitle>
+                <DialogDescription className="mt-2 text-sm leading-relaxed text-slate-300">
+                  {step === 1 ? "Escolha a opção que mais se aproxima do seu momento." : step === 2 ? "Você pode escolher uma opção ou pedir orientação." : "Confira o resumo e deixe seus dados para continuar no WhatsApp."}
+                </DialogDescription>
+              </DialogHeader>
 
-            <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progresso do formulário" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step * 33.333}>
-              <div className="h-full rounded-full transition-all duration-300" style={{ width: step === 1 ? "33.333%" : step === 2 ? "66.666%" : "100%", backgroundColor: "var(--pwe-cyan)" }} />
+              <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progresso do formulário" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step * 33.333}>
+                <div className="h-full rounded-full transition-all duration-300" style={{ width: step === 1 ? "33.333%" : step === 2 ? "66.666%" : "100%", backgroundColor: "var(--pwe-cyan)" }} />
+              </div>
             </div>
 
-            {step === 1 ? (
-              <div className="mt-6 grid gap-3">
-                {PWE_MOMENTS.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    onClick={() => setMoment(item.value)}
-                    aria-pressed={moment === item.value}
-                    className={moment === item.value
-                      ? "rounded-2xl border p-4 text-left transition"
-                      : "rounded-2xl border border-white/15 bg-white/[.035] p-4 text-left transition hover:border-white/35"}
-                    style={moment === item.value ? { borderColor: "var(--pwe-cyan)", backgroundColor: "rgba(0,212,255,.10)" } : undefined}
+            <div data-testid="pwe-dialog-scroll" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
+              {step === 1 ? (
+                <div className="grid gap-3">
+                  {PWE_MOMENTS.map((item) => (
+                    <button
+                      key={item.value}
+                      type="button"
+                      onClick={() => setMoment(item.value)}
+                      aria-pressed={moment === item.value}
+                      className={moment === item.value
+                        ? "rounded-2xl border p-4 text-left transition"
+                        : "rounded-2xl border border-white/15 bg-white/[.035] p-4 text-left transition hover:border-white/35"}
+                      style={moment === item.value ? { borderColor: "var(--pwe-cyan)", backgroundColor: "rgba(0,212,255,.10)" } : undefined}
+                    >
+                      <span className="block font-semibold">{item.label}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-slate-300">{item.detail}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              {step === 2 ? (
+                <div className="grid gap-3">
+                  {PWE_PLANS.map((item) => (
+                    <button
+                      key={item.value}
+                      type="button"
+                      onClick={() => setPlan(item.value)}
+                      aria-pressed={plan === item.value}
+                      className={plan === item.value
+                        ? "rounded-2xl border p-4 text-left transition"
+                        : "rounded-2xl border border-white/15 bg-white/[.035] p-4 text-left transition hover:border-white/35"}
+                      style={plan === item.value ? { borderColor: "var(--pwe-cyan)", backgroundColor: "rgba(0,212,255,.10)" } : undefined}
+                    >
+                      <span className="block font-semibold">{item.label}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-slate-300">{item.detail}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              {step === 3 ? (
+                <div className="space-y-5">
+                  <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                    <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--pwe-copper)" }}>Resumo da solicitação</p>
+                    <p className="mt-3 text-sm"><span className="text-slate-400">Momento atual:</span> {selectedMoment?.label}</p>
+                    <p className="mt-2 text-sm"><span className="text-slate-400">Plano de interesse:</span> {selectedPlan?.label}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-300">Ao confirmar, você será encaminhado ao WhatsApp da 0WEB com a mensagem da sua solicitação pronta para envio.</p>
+                  </div>
+
+                  <form
+                    id="pwe-lead-form"
+                    action="/r/presenca-web-essencial"
+                    method="post"
+                    className="space-y-4"
+                    onSubmit={() => {
+                      try { localStorage.setItem("0web:pwe:submitted", "1"); } catch { /* noop */ }
+                      trackCampaignEvent("pwe_funnel_submit", {
+                        plan: plan || "orientacao",
+                        utm_source: utm.source,
+                        utm_medium: utm.medium,
+                        utm_campaign: utm.campaign,
+                        utm_content: utm.content,
+                      });
+                    }}
                   >
-                    <span className="block font-semibold">{item.label}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-slate-300">{item.detail}</span>
-                  </button>
-                ))}
+                    <input type="hidden" name="lead_id" value={leadId} />
+                    <input type="hidden" name="moment" value={moment} />
+                    <input type="hidden" name="plan" value={plan} />
+                    <input type="hidden" name="utm_source" value={utm.source} />
+                    <input type="hidden" name="utm_medium" value={utm.medium} />
+                    <input type="hidden" name="utm_campaign" value={utm.campaign} />
+                    <input type="hidden" name="utm_content" value={utm.content} />
+                    <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                      <label htmlFor="pwe-company-site">Não preencha este campo</label>
+                      <input id="pwe-company-site" type="text" name="company_site" tabIndex={-1} autoComplete="off" />
+                    </div>
+
+                    <div>
+                      <label htmlFor="pwe-name" className="mb-1.5 block text-sm font-medium">Seu nome</label>
+                      <input id="pwe-name" name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" placeholder="Como podemos chamar você?" value={leadName} onChange={(event) => setLeadName(event.target.value)} className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
+                    </div>
+                    <div>
+                      <label htmlFor="pwe-whatsapp" className="mb-1.5 block text-sm font-medium">Seu WhatsApp com DDD</label>
+                      <input id="pwe-whatsapp" name="whatsapp" type="tel" required minLength={10} maxLength={30} inputMode="tel" autoComplete="tel" placeholder="(00) 00000-0000" value={leadWhatsapp} onChange={(event) => setLeadWhatsapp(event.target.value)} className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
+                    </div>
+                    <div>
+                      <label htmlFor="pwe-email" className="mb-1.5 block text-sm font-medium">Seu e-mail</label>
+                      <input id="pwe-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Seu e-mail profissional" value={leadEmail} onChange={(event) => setLeadEmail(event.target.value)} className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
+                    </div>
+                    <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-300">
+                      <input type="checkbox" name="consent" value="yes" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-cyan-400" />
+                      <span>Autorizo a 0WEB a utilizar os dados informados para responder a esta solicitação, conforme a <Link to="/politica-privacidade" className="underline underline-offset-2 hover:text-white">Política de Privacidade</Link>.</span>
+                    </label>
+                    <p className="text-[11px] leading-relaxed text-slate-400">Seus dados serão usados para responder à solicitação e preparar o atendimento pelo WhatsApp institucional da 0WEB, conforme a Política de Privacidade.</p>
+                  </form>
+                </div>
+              ) : null}
+            </div>
+
+            <div data-testid="pwe-dialog-actions" className="shrink-0 border-t border-white/10 bg-[#0A1A3A] px-6 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-8">
+              {step === 1 ? (
                 <button
                   type="button"
                   disabled={!moment}
                   onClick={() => { setStep(2); trackCampaignEvent("pwe_funnel_step", { step: 2 }); }}
-                  className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40"
                   style={{ backgroundColor: "var(--pwe-cyan)" }}
                 >
                   Continuar <ArrowRight className="h-4 w-4" />
                 </button>
-              </div>
-            ) : null}
-
-            {step === 2 ? (
-              <div className="mt-6 grid gap-3">
-                {PWE_PLANS.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    onClick={() => setPlan(item.value)}
-                    aria-pressed={plan === item.value}
-                    className={plan === item.value
-                      ? "rounded-2xl border p-4 text-left transition"
-                      : "rounded-2xl border border-white/15 bg-white/[.035] p-4 text-left transition hover:border-white/35"}
-                    style={plan === item.value ? { borderColor: "var(--pwe-cyan)", backgroundColor: "rgba(0,212,255,.10)" } : undefined}
-                  >
-                    <span className="block font-semibold">{item.label}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-slate-300">{item.detail}</span>
-                  </button>
-                ))}
-                <div className="mt-3 flex gap-3">
+              ) : null}
+              {step === 2 ? (
+                <div className="flex gap-3">
                   <button type="button" onClick={() => setStep(1)} className="min-h-12 flex-1 rounded-full border border-white/20 px-5 font-semibold text-white">Voltar</button>
                   <button
                     type="button"
@@ -971,70 +1105,16 @@ function PresencaWebEssencialPage() {
                     Continuar <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
-              </div>
-            ) : null}
-
-            {step === 3 ? (
-              <div className="mt-6">
-                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--pwe-copper)" }}>Resumo da solicitação</p>
-                  <p className="mt-3 text-sm"><span className="text-slate-400">Momento atual:</span> {selectedMoment?.label}</p>
-                  <p className="mt-2 text-sm"><span className="text-slate-400">Plano de interesse:</span> {selectedPlan?.label}</p>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-300">Ao confirmar, você será encaminhado ao WhatsApp da 0WEB com a mensagem da sua solicitação pronta para envio.</p>
+              ) : null}
+              {step === 3 ? (
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button type="button" onClick={() => setStep(2)} className="min-h-12 flex-1 rounded-full border border-white/20 px-5 font-semibold text-white">Voltar e editar</button>
+                  <button type="submit" form="pwe-lead-form" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-bold text-slate-950" style={{ backgroundColor: "var(--pwe-cyan)" }}>
+                    Confirmar e falar no WhatsApp <ArrowRight className="h-4 w-4" />
+                  </button>
                 </div>
-
-                <form
-                  action="/r/presenca-web-essencial"
-                  method="post"
-                  className="mt-5 space-y-4"
-                  onSubmit={() => {
-                    try { localStorage.setItem("0web:pwe:submitted", "1"); } catch { /* noop */ }
-                    trackCampaignEvent("pwe_funnel_submit", {
-                      plan: plan || "orientacao",
-                      utm_source: utm.source,
-                      utm_medium: utm.medium,
-                      utm_campaign: utm.campaign,
-                      utm_content: utm.content,
-                    });
-                  }}
-                >
-                  <input type="hidden" name="moment" value={moment} />
-                  <input type="hidden" name="plan" value={plan} />
-                  <input type="hidden" name="utm_source" value={utm.source} />
-                  <input type="hidden" name="utm_medium" value={utm.medium} />
-                  <input type="hidden" name="utm_campaign" value={utm.campaign} />
-                  <input type="hidden" name="utm_content" value={utm.content} />
-                  <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-                    <label htmlFor="pwe-company-site">Não preencha este campo</label>
-                    <input id="pwe-company-site" type="text" name="company_site" tabIndex={-1} autoComplete="off" />
-                  </div>
-
-                  <div>
-                    <label htmlFor="pwe-name" className="mb-1.5 block text-sm font-medium">Seu nome</label>
-                    <input id="pwe-name" name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" placeholder="Como podemos chamar você?" className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
-                  </div>
-                  <div>
-                    <label htmlFor="pwe-whatsapp" className="mb-1.5 block text-sm font-medium">Seu WhatsApp com DDD</label>
-                    <input id="pwe-whatsapp" name="whatsapp" type="tel" required minLength={10} maxLength={30} inputMode="tel" autoComplete="tel" placeholder="(00) 00000-0000" className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
-                  </div>
-                  <div>
-                    <label htmlFor="pwe-email" className="mb-1.5 block text-sm font-medium">Seu e-mail</label>
-                    <input id="pwe-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Seu e-mail profissional" className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
-                  </div>
-                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-300">
-                    <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 accent-cyan-400" />
-                    <span>Autorizo a 0WEB a utilizar os dados informados para responder a esta solicitação, conforme a <Link to="/politica-privacidade" className="underline underline-offset-2 hover:text-white">Política de Privacidade</Link>.</span>
-                  </label>
-                  <p className="text-[11px] leading-relaxed text-slate-400">Seus dados serão usados para responder à solicitação e preparar o atendimento pelo WhatsApp institucional da 0WEB, conforme a Política de Privacidade.</p>
-                  <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-                    <button type="button" onClick={() => setStep(2)} className="min-h-12 flex-1 rounded-full border border-white/20 px-5 font-semibold text-white">Voltar e editar</button>
-                    <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-bold text-slate-950" style={{ backgroundColor: "var(--pwe-cyan)" }}>
-                      Confirmar e falar no WhatsApp <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </form>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
           </div>
         </DialogContent>
       </Dialog>

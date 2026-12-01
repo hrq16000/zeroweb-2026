@@ -20,14 +20,14 @@ export type OperationalContact = {
 };
 
 /**
- * Número institucional universal dos funis próprios da 0WEB.
- * Destinos de portfólios continuam isolados em portfolio-whatsapp.json.
+ * Número institucional dos funis próprios da 0WEB.
+ * O destino é configurado no host autorizado; nunca existe fallback hardcoded.
+ * Destinos de portfólios continuam isolados no registry de clientKey.
  */
-const INSTITUTIONAL_WHATSAPP_NUMBER = "5541997452053";
-
 export function getOperationalContact(): OperationalContact {
-  const supportEmail = process.env.SUPPORT_EMAIL ?? null;
-  return { whatsappNumber: INSTITUTIONAL_WHATSAPP_NUMBER, supportEmail };
+  const whatsappNumber = process.env.SUPPORT_WHATSAPP_NUMBER?.trim() ?? "";
+  const supportEmail = process.env.SUPPORT_EMAIL?.trim() || null;
+  return { whatsappNumber, supportEmail };
 }
 
 /**

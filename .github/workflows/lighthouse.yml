@@ -60,6 +60,21 @@ jobs:
           MODE=full
           FRAMEWORK_COMPAT=false
           VERCEL_MCP_GUARD_ONLY=false
+
+          # Campanha Presença Web Essencial: allowlist estrita; qualquer
+          # arquivo fora do escopo restaura o gate Lighthouse completo.
+          PWE_ONLY=true
+          PWE_CODE_CHANGED=false
+          if [ -z "$FILES" ]; then PWE_ONLY=false; fi
+          while IFS= read -r FILE; do
+            case "$FILE" in
+              docs/LP_PRESENCA_WEB_ESSENCIAL_STATUS.md|docs/skills/CHANGELOG.md|apps-script/pwe-leads/README.md) ;;
+              .github/workflows/e2e-hydration.yml|.github/workflows/lighthouse.yml|.lighthouserc.cjs|apps-script/pwe-leads/Code.gs|apps-script/pwe-leads/appsscript.json|package.json|scripts/playwright-pwe-mobile.mjs|src/components/site/TelemetryPageView.tsx|src/components/site/GlobalAppShell.tsx|src/lib/contact.server.ts|src/lib/operational-contact.test.ts|src/lib/pwe-lead-backup.server.ts|src/lib/pwe-lead-backup.server.test.ts|src/lib/staging-seo-headers.ts|src/lib/staging-seo-headers.test.ts|src/lib/telemetry-v2.ts|src/lib/telemetry-v2.test.ts|src/routes/presenca-web-essencial.tsx|src/routes/r.presenca-web-essencial.ts|'src/routes/servicos.$slug.tsx'|src/routes/servicos.index.tsx|src/routes/__root.tsx|src/server.ts|src/styles/pwe.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/pwe-critical-css.test.ts) PWE_CODE_CHANGED=true ;;
+              *) PWE_ONLY=false ;;
+            esac
+          done < <(printf '%s\n' "$FILES")
+          if [ "$PWE_CODE_CHANGED" != true ]; then PWE_ONLY=false; fi
+
           if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
             RUN=true
             MODE=portfolio
@@ -207,6 +222,13 @@ jobs:
             ONLY=""
           fi
 
+          if [ "$PWE_ONLY" = true ]; then
+            RUN=true
+            MODE=pwe
+            SHARDS='[0]'
+            ONLY=""
+          fi
+
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "shards=$SHARDS" >> "$GITHUB_OUTPUT"
@@ -238,6 +260,7 @@ jobs:
           LHCI_TARGET_URL: ${{ github.event.inputs.target_url || 'https://0web.com.br' }}
           LHCI_USE_LOCAL: ${{ github.event_name != 'workflow_dispatch' && '1' || '0' }}
           LHCI_IS_PULL_REQUEST: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+          LHCI_ALLOW_INDEXABLE_LOCAL: ${{ needs.scope.outputs.mode == 'pwe' && '1' || '0' }}
           LHCI_SHARD_INDEX: ${{ matrix.shard }}
           LHCI_SHARD_COUNT: 4
           LHCI_SCOPE: ${{ needs.scope.outputs.mode }}
