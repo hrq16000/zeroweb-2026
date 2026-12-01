@@ -43,7 +43,7 @@ import { absUrl, breadcrumbLd, ORG_REF } from "@/lib/seo";
 
 const PAGE_TITLE = "Presença Web Essencial | Site, Hospedagem e Instagram | 0WEB";
 const PAGE_DESCRIPTION =
-  "Criação ou otimização de site, hospedagem, uma manutenção mensal, quatro postagens no Instagram e R$ 50 mensais em impulsionamento. Conheça o Pacote Presença Web Essencial da 0WEB.";
+  "Criação ou otimização de site, hospedagem, uma manutenção mensal, quatro postagens no Instagram e " + formatPweCurrency(PWE_OFFER.boostMonthly) + " mensais em impulsionamento. Conheça o Pacote Presença Web Essencial da 0WEB.";
 const PAGE_URL = absUrl("/presenca-web-essencial");
 const SOCIAL_IMAGE = absUrl("/og-presenca-web-essencial.jpg");
 
@@ -101,7 +101,7 @@ const BENEFITS = [
   {
     number: "05",
     icon: Megaphone,
-    title: "{formatPweCurrency(PWE_OFFER.boostMonthly)}/mês em impulsionamento pago",
+    title: formatPweCurrency(PWE_OFFER.boostMonthly) + "/mês em impulsionamento pago",
     description: "Verba mensal de impulsionamento incluída no pacote.",
   },
 ];
@@ -730,9 +730,9 @@ function PresencaWebEssencialPage() {
               <article className="rounded-[1.8rem] border border-white/15 bg-white/[.04] p-7 sm:p-9">
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--pwe-muted)]">Plano mensal</p>
                 <p className="mt-5 font-display text-4xl font-bold">{formatPweCurrency(PWE_OFFER.monthly.installment)}<span className="ml-1 text-base font-medium text-white/65">/mês</span></p>
-                <p className="mt-2 text-sm text-[var(--pwe-muted)]">12 pagamentos mensais</p>
+                <p className="mt-2 text-sm text-[var(--pwe-muted)]">{PWE_OFFER.monthly.installments} pagamentos mensais</p>
                 <div className="mt-6 rounded-xl bg-white/5 p-4">
-                  <p className="text-xs text-[var(--pwe-muted)]">Total em 12 meses</p>
+                  <p className="text-xs text-[var(--pwe-muted)]">Total em {PWE_OFFER.monthly.installments} meses</p>
                   <p className="mt-1 text-xl font-bold">{formatPweCurrency(PWE_OFFER.monthly.total)}</p>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-white/85">
@@ -758,13 +758,13 @@ function PresencaWebEssencialPage() {
                   <Gift className="h-4 w-4" /> Brinde anual
                 </p>
                 <p className="mt-5 font-display text-4xl font-bold">{formatPweCurrency(PWE_OFFER.annual.price)}</p>
-                <p className="mt-2 text-sm text-[var(--pwe-muted)]">Pagamento anual à vista · 12 meses</p>
+                <p className="mt-2 text-sm text-[var(--pwe-muted)]">Pagamento anual à vista · {PWE_OFFER.annual.months} meses</p>
                 <div className="mt-6 rounded-xl p-4 text-slate-950" style={{ backgroundColor: "var(--pwe-copper)" }}>
                   <p className="text-xs font-bold uppercase tracking-wider">Pague o equivalente a {PWE_OFFER.annual.paidMonths} meses</p>
                   <p className="mt-1 text-lg font-black">Utilize {PWE_OFFER.annual.months} meses + domínio como brinde</p>
                 </div>
                 <p className="mt-5 text-sm text-white/80">
-                  Economia de <strong className="text-white">{formatPweCurrency(PWE_OFFER.annual.savings)}</strong> em relação aos 12 pagamentos mensais.
+                  Economia de <strong className="text-white">{formatPweCurrency(PWE_OFFER.annual.savings)}</strong> em relação aos {PWE_OFFER.monthly.installments} pagamentos mensais.
                 </p>
                 <ul className="mt-5 space-y-3 text-sm text-white/85">
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Os mesmos benefícios do pacote</li>

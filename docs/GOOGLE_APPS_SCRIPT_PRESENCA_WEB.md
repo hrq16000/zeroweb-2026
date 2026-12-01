@@ -4,16 +4,17 @@
 
 A integração é opcional. A LP e o handoff para WhatsApp funcionam sem ela.
 
-O servidor só tenta enviar leads quando as duas variáveis estão configuradas no host:
+O servidor só tenta enviar leads quando a ativação explícita e as credenciais estão configuradas no host:
 
-- \`PRESENCA_WEB_APPS_SCRIPT_URL\`
-- \`PRESENCA_WEB_APPS_SCRIPT_TOKEN\`
+- `PRESENCA_WEB_APPS_SCRIPT_ENABLED=true`
+- `PRESENCA_WEB_APPS_SCRIPT_URL`
+- `PRESENCA_WEB_APPS_SCRIPT_TOKEN`
 
 Nenhuma credencial deve ser adicionada ao Git, ao frontend ou ao HTML.
 
 ## 1. Criar a planilha
 
-Crie uma planilha Google com uma aba chamada \`Leads\` (o script cria a aba se não existir).
+Crie uma planilha Google com uma aba chamada `Leads` (o script cria a aba se não existir).
 
 Copie o ID da planilha da URL.
 
@@ -21,7 +22,7 @@ Copie o ID da planilha da URL.
 
 No Google Sheets, abra Extensões → Apps Script e cole o conteúdo de:
 
-\`integrations/google-apps-script/presenca-web-essencial.gs\`
+`integrations/google-apps-script/presenca-web-essencial.gs`
 
 ## 3. Configurar Script Properties
 
@@ -29,10 +30,10 @@ No Apps Script, abra Configurações do projeto → Propriedades do script e cri
 
 | Propriedade | Valor |
 |---|---|
-| \`PRESENCA_WEB_SPREADSHEET_ID\` | ID da planilha |
-| \`PRESENCA_WEB_TOKEN\` | token aleatório forte, gerado fora do repositório |
+| `PRESENCA_WEB_SPREADSHEET_ID` | ID da planilha |
+| `PRESENCA_WEB_TOKEN` | token aleatório forte, gerado fora do repositório |
 
-O mesmo token deve ser configurado como \`PRESENCA_WEB_APPS_SCRIPT_TOKEN\` no ambiente do host.
+O mesmo token deve ser configurado como `PRESENCA_WEB_APPS_SCRIPT_TOKEN` no ambiente do host. Só ativar o envio depois de revisar a Política de Privacidade, configurando também `PRESENCA_WEB_APPS_SCRIPT_ENABLED=true`.
 
 ## 4. Publicar como Web App
 
@@ -41,7 +42,7 @@ O mesmo token deve ser configurado como \`PRESENCA_WEB_APPS_SCRIPT_TOKEN\` no am
 - Acesso: qualquer pessoa com o URL.
 - A proteção de escrita é feita pelo token verificado no servidor Apps Script.
 
-Copie o URL terminado em \`/exec\` e configure-o como \`PRESENCA_WEB_APPS_SCRIPT_URL\` no ambiente de produção.
+Copie o URL terminado em `/exec` e configure-o como `PRESENCA_WEB_APPS_SCRIPT_URL` no ambiente de produção.
 
 Não colocar o URL/token no código client-side.
 
@@ -61,7 +62,7 @@ Não ativar o backup até a revisão da política estar concluída.
 
 ## 6. Campos enviados
 
-\`received_at\`, \`name\`, \`whatsapp\`, \`email\`, \`moment\`, \`plan\`, \`consent\`, \`consent_at\`, \`source\`, \`landing_page\`, \`utm_source\`, \`utm_medium\`, \`utm_campaign\`, \`utm_content\`.
+`received_at`, `name`, `whatsapp`, `email`, `moment`, `plan`, `consent`, `consent_at`, `source`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`.
 
 O script:
 - exige token;

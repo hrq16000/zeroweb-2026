@@ -6,13 +6,13 @@ export const PWE_OFFER = {
   monthly: {
     installment: offerConfig.monthlyInstallment,
     installments: offerConfig.monthlyInstallments,
-    total: offerConfig.monthlyInstallment * offerConfig.monthlyInstallments,
+    total: Math.round(offerConfig.monthlyInstallment * offerConfig.monthlyInstallments * 100) / 100,
   },
   annual: {
     price: offerConfig.annualPrice,
     months: offerConfig.annualMonths,
     paidMonths: offerConfig.annualPaidMonths,
-    savings: offerConfig.monthlyInstallment * offerConfig.monthlyInstallments - offerConfig.annualPrice,
+    savings: Math.round((offerConfig.monthlyInstallment * offerConfig.monthlyInstallments - offerConfig.annualPrice) * 100) / 100,
   },
   boostMonthly: offerConfig.boostMonthly,
 } as const;
@@ -50,7 +50,7 @@ export const PWE_PLANS: { value: PwePlan; label: string; detail: string }[] = [
   {
     value: "mensal",
     label: "Plano mensal",
-    detail: "12 pagamentos de " + formatPweCurrency(PWE_OFFER.monthly.installment) + ".",
+    detail: PWE_OFFER.monthly.installments + " pagamentos de " + formatPweCurrency(PWE_OFFER.monthly.installment) + ".",
   },
   {
     value: "anual",
@@ -78,7 +78,7 @@ export const PWE_FAQ = [
     a: "O prazo depende do material, dos acessos e do escopo aprovado. A equipe confirma a previsão no alinhamento inicial, antes de começar.",
   },
   {
-    q: "Como funciona o impulsionamento de R$ 50?",
+    q: "Como funciona o impulsionamento de " + formatPweCurrency(PWE_OFFER.boostMonthly) + "?",
     a: "O pacote contempla " + formatPweCurrency(PWE_OFFER.boostMonthly) + " mensais em impulsionamento pago. A plataforma e a forma de veiculação são alinhadas antes da campanha.",
   },
   {

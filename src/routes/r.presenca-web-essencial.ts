@@ -82,9 +82,10 @@ function htmlResponse(status: number, title: string, body: string): Response {
 }
 
 async function backupLead(payload: Record<string, unknown>): Promise<void> {
+  const enabled = process.env.PRESENCA_WEB_APPS_SCRIPT_ENABLED === "true";
   const endpoint = process.env.PRESENCA_WEB_APPS_SCRIPT_URL;
   const token = process.env.PRESENCA_WEB_APPS_SCRIPT_TOKEN;
-  if (!endpoint || !token) return;
+  if (!enabled || !endpoint || !token) return;
 
   let parsedUrl: URL;
   try {

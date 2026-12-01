@@ -1,35 +1,35 @@
 # 0WEB — LP Presença Web Essencial
 ## Registro de execução e continuidade
 
-**Código:** \`0WEB-LP-PRESENCA-ESSENCIAL-FINAL-R2-20261201\`  
+**Código:** `0WEB-LP-PRESENCA-ESSENCIAL-FINAL-R2-20261201`  
 **Data:** 2026-11-30  
-**Repositório:** \`hrq16000/zeroweb-2026\`  
-**Branch:** \`feat/presenca-web-essencial-r1\`  
-**Rota:** \`/presenca-web-essencial\`  
+**Repositório:** `hrq16000/zeroweb-2026`  
+**Branch:** `feat/presenca-web-essencial-r1`  
+**Rota:** `/presenca-web-essencial`  
 **Status:** implementação em branch isolada; CI, sincronização Lovable e publicação ainda pendentes.
 
 ## 1. Fonte de verdade e preservação
 
-- Base de trabalho: \`main\` no commit \`76981496\`.
-- Commits iniciais da branch: \`b516b26\` e \`36e1ebbd\`.
-- A rota legada \`/presenca-digital\` continua preservada e redireciona para \`/servicos/presenca-digital\`.
-- A nova LP tem rota própria, canonical próprio e entrada no \`sitemap-pages.xml\`.
+- Base de trabalho: `main` no commit `76981496`.
+- Commits da branch: `b516b26`, `36e1ebbd`, `91c6d440`, `4ba964be` e `7acda293` (implementação, refinamentos e documentação).
+- A rota legada `/presenca-digital` continua preservada e redireciona para `/servicos/presenca-digital`.
+- A nova LP tem rota própria, canonical próprio e entrada no `sitemap-pages.xml`.
 - A página de Presença Digital existente recebe link cruzado discreto para o pacote de entrada.
 - Nenhuma rota de cliente ou portfólio foi modificada.
 
 ## 2. Escopo implementado na branch
 
 - Landing page institucional autoral com identidade 0WEB navy/ciano/cobre.
-- Logo oficial \`public/0web-logo.png\`, em superfície clara para manter legibilidade do wordmark.
+- Logo oficial `public/0web-logo.png`, em superfície clara para manter legibilidade do wordmark.
 - Hero com preço visível acima da dobra e mockup explicitamente ilustrativo.
 - Seções de público, benefícios, preview interativo por segmento, processo, preços, FAQ, CTA e footer.
-- Comparação mensal/anual com cálculo centralizado em \`src/lib/presenca-web-essencial.ts\`.
+- Valores comerciais centralizados em `src/config/presenca-web-essencial.json`, com cálculos e labels derivados em `src/lib/presenca-web-essencial.ts`.
 - Funil próprio de três etapas: momento atual, plano de interesse e contato.
 - Resumo contextual antes do envio.
 - CTA secundário para o site institucional.
 - Exit-intent desktop e timer mobile, com cooldown de 24 horas.
-- UTM first-touch reaproveitando \`0web_attr_v1\`.
-- Mensuração client-side apenas via dataLayer/gtag e somente quando \`analytics_storage=granted\`.
+- UTM first-touch reaproveitando `0web_attr_v1`.
+- Mensuração client-side apenas via dataLayer/gtag e somente quando `analytics_storage=granted`.
 - Open Graph/JPEG 1200×630 gerado no build a partir da logo oficial e arte vetorial da campanha.
 - FAQPage, Service, Offer, WebPage e BreadcrumbList.
 - Testes unitários para cálculo de preços, opções e mensagem contextualizada.
@@ -40,12 +40,12 @@ A rota e o handoff não usam Supabase.
 
 Para impedir que os middlewares globais façam consultas/telemetria Supabase nestes caminhos, foram adicionadas exceções estritas em:
 
-- \`src/start.ts\`: canonical redirect, bloqueio global e visitor tracking ignoram apenas \`/presenca-web-essencial\` e \`/r/presenca-web-essencial\`.
-- \`src/components/site/TelemetryPageView.tsx\`: não emite page_view Supabase para a LP.
-- A página não importa \`Header\`, \`Footer\`, \`ProductActionGate\`, \`trackEvent\`, \`persistLead\` ou o funil institucional que grava no Supabase.
-- O \`WaFunnelProvider\` global permanece inerte nesta rota; os CTAs da campanha usam o funil local de três etapas.
-- \`CartDrawerGate\` não carrega o drawer sem evento e não consulta Supabase no mount.
-- \`AnalyticsBootstrap\` limita-se a atribuição local e scripts configurados com consentimento.
+- `src/start.ts`: canonical redirect, bloqueio global e visitor tracking ignoram apenas `/presenca-web-essencial` e `/r/presenca-web-essencial`.
+- `src/components/site/TelemetryPageView.tsx`: não emite page_view Supabase para a LP.
+- A página não importa `Header`, `Footer`, `ProductActionGate`, `trackEvent`, `persistLead` ou o funil institucional que grava no Supabase.
+- O `WaFunnelProvider` global permanece inerte nesta rota; os CTAs da campanha usam o funil local de três etapas.
+- `CartDrawerGate` não carrega o drawer sem evento e não consulta Supabase no mount.
+- `AnalyticsBootstrap` limita-se a atribuição local e scripts configurados com consentimento.
 
 O endpoint de handoff usa somente validação Zod, rate limit em memória, o resolvedor server-only de contato institucional e redirecionamento HTTP 303.
 
@@ -53,8 +53,9 @@ O endpoint de handoff usa somente validação Zod, rate limit em memória, o res
 
 Integração opcional preparada por Google Apps Script:
 
-- \`PRESENCA_WEB_APPS_SCRIPT_URL\`
-- \`PRESENCA_WEB_APPS_SCRIPT_TOKEN\`
+- `PRESENCA_WEB_APPS_SCRIPT_ENABLED=true`
+- `PRESENCA_WEB_APPS_SCRIPT_URL`
+- `PRESENCA_WEB_APPS_SCRIPT_TOKEN`
 
 Sem ambas as variáveis, o endpoint não tenta persistir e continua o handoff direto ao WhatsApp.
 
@@ -62,7 +63,7 @@ O endpoint não grava PII em console, arquivo local, JSON público ou armazename
 
 Antes de ativar Google Sheets em produção:
 1. criar a planilha;
-2. configurar \`PRESENCA_WEB_SPREADSHEET_ID\` e \`PRESENCA_WEB_TOKEN\` nas Script Properties;
+2. configurar `PRESENCA_WEB_SPREADSHEET_ID` e `PRESENCA_WEB_TOKEN` nas Script Properties;
 3. publicar o Apps Script como Web App;
 4. configurar URL/token no ambiente do host;
 5. confirmar que a Política de Privacidade descreve a planilha como destino operacional/operador de dados e informa finalidade e retenção;
@@ -72,11 +73,11 @@ A ausência da planilha não bloqueia o código nem a publicação da LP.
 
 ## 5. WhatsApp institucional
 
-O handoff usa \`getOperationalContact()\` de \`src/lib/contact.server.ts\`, importado dinamicamente apenas no servidor.
+O handoff usa `getOperationalContact()` de `src/lib/contact.server.ts`, importado dinamicamente apenas no servidor.
 
-O resolvedor atual consulta \`SUPPORT_WHATSAPP_NUMBER\` e, como fallback já existente no projeto, \`UAZAPI_ALERT_NUMBER\`.
+O resolvedor atual consulta `SUPPORT_WHATSAPP_NUMBER` e, como fallback já existente no projeto, `UAZAPI_ALERT_NUMBER`.
 
-Não há telefone nem URL \`wa.me\` no bundle client. O servidor constrói a mensagem contextualizada e responde com 303.
+Não há telefone nem URL `wa.me` no bundle client. O servidor constrói a mensagem contextualizada e responde com 303.
 
 **Pendência de homologação:** confirmar no ambiente oficial que o resolvedor retorna o número público correto da 0WEB. Não usar número de teste nem inferir contato a partir de peças de terceiros.
 
@@ -116,7 +117,7 @@ Não há telefone nem URL \`wa.me\` no bundle client. O servidor constrói a men
 
 **proofStrategy:** demonstração ilustrativa identificada; nenhuma métrica, review ou depoimento inventado.
 
-**nearestPortfolioRisks:** evitar estrutura repetida de portfólio de cliente e não confundir com a rota avançada \`/servicos/presenca-digital\`.
+**nearestPortfolioRisks:** evitar estrutura repetida de portfólio de cliente e não confundir com a rota avançada `/servicos/presenca-digital`.
 
 **antiTemplateDecisions:** não usar depoimentos placeholder, contadores, urgência falsa, mapas ou cards genéricos como estrutura dominante; usar device mockup, preview contextual e narrativa própria.
 
@@ -127,16 +128,16 @@ Não há telefone nem URL \`wa.me\` no bundle client. O servidor constrói a men
 ## 7. Skills e repertório revisados
 
 Skills locais aplicadas:
-- \`0web-skill-discovery\`
-- \`0web-skill-router\`
-- \`0web-experience-design-max\`
-- \`0web-portfolio-art-direction\`
-- \`0web-landing-page-premium\`
-- \`0web-landing-experience\`
-- \`0web-design-system\`
-- \`0web-ui-quality-gates\`
+- `0web-skill-discovery`
+- `0web-skill-router`
+- `0web-experience-design-max`
+- `0web-portfolio-art-direction`
+- `0web-landing-page-premium`
+- `0web-landing-experience`
+- `0web-design-system`
+- `0web-ui-quality-gates`
 
-Catálogo consultado: \`src/config/skill-marketplace-catalog.json\` e \`docs/SKILL_MARKETPLACE_DISCOVERY_STANDARD.md\`.
+Catálogo consultado: `src/config/skill-marketplace-catalog.json` e `docs/SKILL_MARKETPLACE_DISCOVERY_STANDARD.md`.
 
 Candidatas consideradas: frontend-design, UI/UX Pro Max, web-design-guidelines, react-best-practices e agent-browser. Nenhuma nova skill/CLI/dependência foi instalada; o stack local existente cobre as competências necessárias para esta primeira implementação.
 
@@ -161,6 +162,6 @@ Candidatas consideradas: frontend-design, UI/UX Pro Max, web-design-guidelines, 
 
 ## 10. Próximo passo
 
-Abrir PR a partir de \`feat/presenca-web-essencial-r1\`, aguardar os gates relevantes e corrigir somente falhas reais. Não misturar as falhas preexistentes de RLS/GSC da main com esta entrega e não contornar gates de segurança.
+Abrir PR a partir de `feat/presenca-web-essencial-r1`, aguardar os gates relevantes e corrigir somente falhas reais. Não misturar as falhas preexistentes de RLS/GSC da main com esta entrega e não contornar gates de segurança.
 
 **Status de produção:** ainda não publicado. Este documento registra implementação em branch, não afirma deploy concluído.

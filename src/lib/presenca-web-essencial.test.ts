@@ -9,6 +9,15 @@ import {
 } from "./presenca-web-essencial";
 
 describe("Pacote Presença Web Essencial", () => {
+  it("mantém os valores comerciais aprovados", () => {
+    expect(PWE_OFFER.monthly.installment).toBe(299.99);
+    expect(PWE_OFFER.monthly.installments).toBe(12);
+    expect(PWE_OFFER.annual.price).toBe(2999.9);
+    expect(PWE_OFFER.annual.paidMonths).toBe(10);
+    expect(PWE_OFFER.annual.months).toBe(12);
+    expect(PWE_OFFER.boostMonthly).toBe(50);
+  });
+
   it("mantém o total mensal e a economia anual coerentes", () => {
     expect(PWE_OFFER.monthly.installment * PWE_OFFER.monthly.installments).toBeCloseTo(
       PWE_OFFER.monthly.total,
