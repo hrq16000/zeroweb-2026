@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useEffect, useState, type CSSProperties } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
 import {
   ArrowRight,
   Check,
@@ -259,7 +259,6 @@ function createPweLeadId(): string {
 }
 
 function PresencaWebEssencialPage() {
-  const reduceMotion = useReducedMotion();
   const [funnelOpen, setFunnelOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [step, setStep] = useState(1);
@@ -385,6 +384,31 @@ function PresencaWebEssencialPage() {
         } as CSSProperties
       }
     >
+      <style>{`
+        @keyframes pwe-enter {
+          from { opacity: 0; transform: translate3d(0, 12px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes pwe-scroll-reveal {
+          from { opacity: 0; transform: translate3d(0, 16px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .pwe-menu-enter { animation: pwe-enter 180ms ease-out both; }
+        .pwe-hero-enter { animation: pwe-enter 650ms cubic-bezier(.22,1,.36,1) both; }
+        .pwe-preview-enter { animation: pwe-enter 280ms ease-out both; }
+        @supports (animation-timeline: view()) {
+          .pwe-reveal {
+            animation: pwe-scroll-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pwe-menu-enter, .pwe-hero-enter, .pwe-preview-enter, .pwe-reveal {
+            animation: none !important;
+          }
+        }
+      `}</style>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--pwe-navy)]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           <Link to="/" aria-label="0WEB — início" className="flex shrink-0 items-center">
@@ -432,13 +456,9 @@ function PresencaWebEssencialPage() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {menuOpen ? (
-            <motion.nav
-              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-              className="border-t border-white/10 bg-[var(--pwe-navy-2)] px-5 py-4 md:hidden"
+        {menuOpen ? (
+            <nav
+              className="pwe-menu-enter border-t border-white/10 bg-[var(--pwe-navy-2)] px-5 py-4 md:hidden"
               aria-label="Menu mobile"
             >
               <div className="mx-auto grid max-w-7xl gap-3 text-sm">
@@ -450,9 +470,8 @@ function PresencaWebEssencialPage() {
                 <Link to="/portfolio" onClick={() => setMenuOpen(false)}>Portfólio</Link>
                 <Link to="/" onClick={() => setMenuOpen(false)}>Conhecer a 0WEB</Link>
               </div>
-            </motion.nav>
+            </nav>
           ) : null}
-        </AnimatePresence>
       </header>
 
       <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-[var(--pwe-navy)]/70">
@@ -520,12 +539,7 @@ function PresencaWebEssencialPage() {
               </p>
             </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
-              className="relative mx-auto w-full max-w-[590px]"
-            >
+            <div className="pwe-hero-enter relative mx-auto w-full max-w-[590px]">
               <div className="absolute -inset-8 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />
               <div className="relative rounded-[2rem] border border-white/15 bg-slate-950/80 p-3 shadow-[0_28px_90px_rgba(0,0,0,.38)]">
                 <div className="flex items-center gap-2 rounded-t-2xl bg-slate-900 px-4 py-3">
@@ -576,7 +590,7 @@ function PresencaWebEssencialPage() {
               <p className="mt-10 text-center text-[10px] uppercase tracking-[.16em] text-[var(--pwe-muted)]">
                 Exemplo ilustrativo · seu projeto será único
               </p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="border-y border-white/10 bg-black/10">
@@ -601,21 +615,17 @@ function PresencaWebEssencialPage() {
               </p>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {FIT.map((item, index) => (
-                <motion.article
+              {FIT.map((item) => (
+                <article
                   key={item.title}
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl"
+                  className="pwe-reveal group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl"
                 >
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-slate-950 text-cyan-300">
                     <item.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-5 font-display text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.description}</p>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>
@@ -642,14 +652,10 @@ function PresencaWebEssencialPage() {
             </div>
 
             <div className="divide-y divide-white/10 border-y border-white/10">
-              {BENEFITS.map((item, index) => (
-                <motion.div
+              {BENEFITS.map((item) => (
+                <div
                   key={item.number}
-                  initial={reduceMotion ? false : { opacity: 0, x: 16 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.04 }}
-                  className="grid gap-4 py-6 sm:grid-cols-[52px_1fr_auto] sm:items-center"
+                  className="pwe-reveal grid gap-4 py-6 sm:grid-cols-[52px_1fr_auto] sm:items-center"
                 >
                   <span className="font-display text-sm font-bold" style={{ color: "var(--pwe-copper)" }}>{item.number}</span>
                   <div>
@@ -660,7 +666,7 @@ function PresencaWebEssencialPage() {
                     <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--pwe-muted)]">{item.description}</p>
                   </div>
                   <CheckCircle2 className="hidden h-5 w-5 sm:block" style={{ color: "var(--pwe-cyan)" }} />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -695,15 +701,10 @@ function PresencaWebEssencialPage() {
 
             <div className="relative">
               <div className="absolute -inset-5 rounded-[2rem] bg-cyan-400/10 blur-2xl" aria-hidden="true" />
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={preview}
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28 }}
-                  className="relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-slate-100 p-4 text-slate-950 shadow-2xl sm:p-7"
-                >
+              <div
+                key={preview}
+                className="pwe-preview-enter relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-slate-100 p-4 text-slate-950 shadow-2xl sm:p-7"
+              >
                   <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
                     <span className="font-display font-bold">Sua marca</span>
                     <span className="rounded-full bg-slate-200 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-600">Exemplo</span>
@@ -724,8 +725,7 @@ function PresencaWebEssencialPage() {
                       </div>
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
           </div>
         </section>
@@ -741,20 +741,16 @@ function PresencaWebEssencialPage() {
                 { number: "01", icon: MessageCircle, title: "Conte seu momento", text: "Responda três etapas rápidas para explicar como está sua presença digital e o que procura." },
                 { number: "02", icon: ShieldCheck, title: "Alinhamos o escopo", text: "A equipe conversa com você e confirma o que será criado ou otimizado e as condições do pacote." },
                 { number: "03", icon: Rocket, title: "Organize sua presença", text: "Com o escopo alinhado, o trabalho segue para site, hospedagem, conteúdo e impulsionamento previstos." },
-              ].map((item, index) => (
-                <motion.article
+              ].map((item) => (
+                <article
                   key={item.number}
-                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="relative border-t-2 border-slate-200 pt-6"
+                  className="pwe-reveal relative border-t-2 border-slate-200 pt-6"
                 >
                   <span className="font-display text-sm font-bold" style={{ color: "#0a7895" }}>{item.number}</span>
                   <item.icon className="mt-5 h-7 w-7" style={{ color: "#0a7895" }} />
                   <h3 className="mt-4 font-display text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>
