@@ -8,7 +8,7 @@
 - **Hotfix de build:** regeneração determinística do seed de admin no `prebuild`
 - **Rota:** `/presenca-web-essencial`
 - **Contato institucional:** +55 41 99745-2053
-- **Status:** código integrado à `main`; publicação Vercel em andamento; publicação oficial no domínio Lovable depende de novo build e publish.
+- **Status:** código integrado à `main`; deployment Vercel READY; domínio oficial Lovable ainda aguarda atualização da prévia e publicação.
 
 ## Entrega implementada
 
@@ -87,3 +87,19 @@ Correção aplicada em hotfix:
 5. Testar o POST do funil e confirmar redirect 303 para `wa.me/5541997452053`.
 
 **Não declarar a publicação oficial concluída até a verificação da rota no domínio público.**
+
+
+## Fechamento da rodada — 1º de dezembro de 2026
+
+- **Merge da campanha:** `1c5a71cfef133f6cd7556a826df979bde45d5ddf` (PR #579).
+- **Hotfix do build host:** `f8ae12535b035efcbdfbd168c5321275d39fd880`. O `prebuild` agora regenera o seed derivado; a validação estrita permanece em `bun run validate:portfolio-admin-seed`.
+- **Vercel:** deployment `dpl_FjmeNLDQ6RFRP1aMRfNLq8P68LwP` está `READY`, URL `https://zeroweb-2026-l5m2fgwuj-msolus.vercel.app`, construído do merge commit `1c5a71cf`. Aliases Vercel incluem `0web.com.br` e `www.0web.com.br`.
+- **DNS:** apesar dos aliases, o A record público observado continua `185.158.133.1` (Lovable), enquanto a configuração de domínio na Vercel permanece `misconfigured: true`. Nenhum DNS foi alterado.
+- **Lovable:** o browser do projeto mostra que o merge #579 e o hotfix foram recebidos como commits GitHub. O painel ainda exibia o build falho anterior e o botão `Atualizar prévia`; não há confirmação de build novo ou publicação após o hotfix. As ações API do conector Lovable falharam internamente nesta sessão.
+- **Contato e backup:** contato institucional +55 41 99745-2053 no resolvedor server-only; sem variáveis `SUPPORT_WHATSAPP_NUMBER`/`UAZAPI_ALERT_NUMBER`; sem backup, Sheets, Apps Script ou Supabase para a campanha.
+
+### Estado de entrega
+
+**Código integrado e deployment Vercel READY.** A rota foi publicada na infraestrutura Vercel. **O domínio público 0web.com.br ainda não foi comprovadamente atualizado**, porque continua resolvendo para Lovable e o publish Lovable não pôde ser acionado/confirmado nesta sessão.
+
+Próxima ação operacional única no projeto Lovable existente: clicar em **Atualizar prévia**, aguardar build bem-sucedido do hotfix `f8ae1253`, depois clicar em **Publicar**. Em seguida verificar `https://0web.com.br/presenca-web-essencial` e o redirect para `wa.me/5541997452053`. Não criar projeto, não mexer no DNS.
