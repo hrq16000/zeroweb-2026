@@ -28,6 +28,7 @@ const shardCount = Math.max(1, Number(process.env.LHCI_SHARD_COUNT || 1));
 const shardIndex = Math.max(0, Number(process.env.LHCI_SHARD_INDEX || 0));
 const LIGHTHOUSE_SCOPE = process.env.LHCI_SCOPE || "full";
 const PREVIEW_ONLY = LIGHTHOUSE_SCOPE === "preview";
+const NAVIGATION_ONLY = LIGHTHOUSE_SCOPE === "navigation";
 const PWE_ONLY = LIGHTHOUSE_SCOPE === "pwe";
 const pweUrls = PWE_ONLY ? [`${TARGET_URL}/presenca-web-essencial`] : [];
 const LIGHTHOUSE_ONLY = (process.env.LHCI_ONLY || "")
@@ -64,13 +65,21 @@ const serviceUrls = LIGHTHOUSE_SCOPE === "services" && shardIndex === 0
       `${TARGET_URL}/servicos/seo`,
     ]
   : [];
+const navigationUrls = NAVIGATION_ONLY && shardIndex === 0
+  ? [
+      `${TARGET_URL}/`,
+      `${TARGET_URL}/servicos`,
+      `${TARGET_URL}/portfolio`,
+      `${TARGET_URL}/mapa-do-site`,
+    ]
+  : [];
 const previewUrls = PREVIEW_ONLY && shardIndex === 0
   ? LIGHTHOUSE_ONLY.filter((name) => /^preview-[a-z0-9-]+$/.test(name))
       .map((name) => `${TARGET_URL}/portfolio-preview/${name.slice(8)}`)
   : [];
 const portfolioIndexOnly = LIGHTHOUSE_ONLY.includes("portfolio-index");
 const individualPortfolioOnly = selectedPortfolioSlugs.filter((slug) => slug !== "portfolio-index");
-const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
+const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
   ? individualPortfolioOnly.map((slug) => `${TARGET_URL}/portfolio/${slug}`)
   : LIGHTHOUSE_ONLY.length
     ? []
@@ -80,7 +89,7 @@ const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || PWE_ONL
           .filter(({ slug }, index) => !draftPortfolioSlugs.has(slug) && index % shardCount === shardIndex)
           .map(({ slug }) => `${TARGET_URL}/portfolio/${slug}`);
 const commonUrls =
-  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || PWE_ONLY ? [] :
+  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] :
   portfolioIndexOnly && shardIndex === 0
     ? [`${TARGET_URL}/portfolio`]
     : LIGHTHOUSE_ONLY.length === 0 && LIGHTHOUSE_SCOPE !== "regional" && shardIndex === 0
@@ -97,7 +106,7 @@ const commonUrls =
 module.exports = {
   ci: {
     collect: {
-      url: [...pweUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
+      url: [...pweUrls, ...navigationUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
@@ -109,10 +118,10 @@ module.exports = {
             startServerReadyTimeout: 180000,
           }
         : {}),
-      numberOfRuns: PWE_ONLY ? 1 : 2,
+      numberOfRuns: PWE_ONLY || NAVIGATION_ONLY ? 1 : 2,
       settings: {
         ...(PWE_ONLY ? {} : { preset: "desktop" }),
-        // PWE: medição real sob o mesmo perfil mobile; thresholds permanecem iguais.
+        // PWE usa perfil mobile DevTools; thresholds numéricos permanecem iguais.
         throttlingMethod: PWE_ONLY ? "devtools" : "simulate",
         chromeFlags: "--no-sandbox --headless=new",
       },
@@ -127,7 +136,7 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["warn", { minScore: 0.9 }],
 
-        // Core Web Vitals: LCP/CLS + TBT lab proxy. PWE mobile Event Timing is gated by Playwright.
+        // Core Web Vitals (lab proxies; INP estimated via TBT)
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
         "total-blocking-time": ["error", { maxNumericValue: 200 }],
