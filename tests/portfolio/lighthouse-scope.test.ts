@@ -1,3 +1,4 @@
+// Keep institutional navigation and PWE campaign Lighthouse budgets independently covered.
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 
