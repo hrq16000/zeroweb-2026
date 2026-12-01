@@ -1,3 +1,15 @@
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1)
+
+- **Objetivo autorizado:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”, conceito editorial “Do Zero ao Digital”.
+- **Base reconciliada:** main após merge da PR #581, SHA `32df6148290c0acf1d7d69ae46833f386eaaf585`. PR #582 retargetada para `main`; branch `feat/home-agencia-integrada-r1-20261201`.
+- **Conciliação:** PR #581 foi integrada à main em 01/12/2026 (merge `32df6148`); o card Presença Web Essencial está preservado. PR #561 permanece aberta, 44 commits atrás e com Lighthouse/portfolio-gates reprovados no último SHA conhecido; não integrar cegamente.
+- **Direção:** hero editorial com benefício claro e diagrama de serviços conectados; soluções organizadas por necessidade; serviços contratáveis dinâmicos; projetos reais existentes; processo em três etapas; CTA pelo `FunnelCTAButton` e FAQ alinhado ao JSON-LD.
+- **Preservação:** Header/Footer, marca, rotas, catálogo/preços, imagens e status de projetos, funis, analytics, consentimento, floating CTA, schema base, canonical, sitemap, integrações e páginas internas. Sem novas dependências, alterações de banco, Lovable/Max ou deploy nesta rodada.
+- **Em andamento:** branch atualizada com a main pós-#581 por merge commit; CI/QA do HEAD reconciliado em execução. Não declarar validado/publicado até os gates e o host oficial serem verificados.
+- **Próximo passo:** acompanhar build/typecheck, testes Home/SSR, visual regression/Lighthouse e browser QA 390/768/1440 + reduced-motion; corrigir apenas falhas reproduzíveis do escopo.
+
+---
+
 # 0WEB — Continuidade de execução
 
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)

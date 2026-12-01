@@ -1,3 +1,12 @@
+## 2026-12-01 — Home 0WEB: Agência Digital Integrada (R1)
+
+- **Tarefa:** reformulação da Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”.
+- **Stack selecionado:** `0web-skill-router`, `0web-skill-discovery`, `0web-experience-design-max`, `0web-portfolio-art-direction`, `0web-landing-page-premium`, `0web-landing-experience`, `0web-design-system`, `0web-ui-quality-gates`, `web-design-guidelines` (princípios) e `react-best-practices` (princípios). Apple HIG usado como revisão de interação; layout híbrido Grid/Flexbox.
+- **Decisões:** preservar a identidade 0WEB e o conceito “Do Zero ao Digital”; substituir linguagem técnica por caminhos orientados à necessidade; não criar estatísticas, depoimentos ou garantias; manter catálogo dinâmico, projetos/capas reais, FAQ e CTA/funil canônico. Reutilizar `MotionScope`/`MotionChoreo`; nenhuma dependência, CLI ou script externo instalado/executado.
+- **Discovery/rejeições:** catálogo local e registry consultados; nenhuma skill CRO externa selecionada por redundância com as skills de landing existentes. Parallax, marquee, float e efeitos de mídia pesada classificados como `NOT_APPLICABLE` para esta Home; manter conteúdo fail-open e reduced-motion.
+- **Conciliação:** PR #581 integrada à main (merge `32df6148`); PR #582 retargetada para main e branch atualizada com merge commit. PR #561 não integrada devido à divergência de 44 commits e falhas Lighthouse/portfolio-gates no último SHA conhecido.
+- **Validação:** CI/QA vinculados ao HEAD reconciliado; estado `PENDING` até conclusão dos workflows. Não alegar build, visual QA, performance, merge ou publicação sem evidência.
+
 # Skill changelog / usage log
 
 ## 2026-11-29 — Reconciliação da PR #559
