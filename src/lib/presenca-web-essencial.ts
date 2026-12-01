@@ -131,7 +131,9 @@ export function buildPresencaWebMessage(input: {
   moment: PweMoment;
   plan: PwePlan;
   utmSource?: string;
+  utmMedium?: string;
   utmCampaign?: string;
+  utmContent?: string;
 }): string {
   const lines = [
     "Olá! Quero saber mais sobre o Pacote Presença Web Essencial da 0WEB.",
@@ -143,8 +145,17 @@ export function buildPresencaWebMessage(input: {
     "Plano de interesse: " + getPwePlanLabel(input.plan),
   ];
 
-  if (input.utmSource) lines.push("Origem: " + cleanMessageField(input.utmSource, 120));
-  if (input.utmCampaign) lines.push("Campanha: " + cleanMessageField(input.utmCampaign, 120));
+  const utmValues = [
+    ["utm_source", input.utmSource],
+    ["utm_medium", input.utmMedium],
+    ["utm_campaign", input.utmCampaign],
+    ["utm_content", input.utmContent],
+  ] as const;
+  const utmSummary = utmValues
+    .filter(([, value]) => Boolean(value))
+    .map(([key, value]) => key + "=" + cleanMessageField(value ?? "", 120))
+    .join(" | ");
+  if (utmSummary) lines.push("UTMs: " + utmSummary);
 
   lines.push("", "Gostaria de conversar sobre os próximos passos.");
   return lines.join("\n");

@@ -45,7 +45,7 @@ const PAGE_TITLE = "Presença Web Essencial | Site, Hospedagem e Instagram | 0WE
 const PAGE_DESCRIPTION =
   "Criação ou otimização de site, hospedagem, uma manutenção mensal, quatro postagens no Instagram e " + formatPweCurrency(PWE_OFFER.boostMonthly) + " mensais em impulsionamento. Conheça o Pacote Presença Web Essencial da 0WEB.";
 const PAGE_URL = absUrl("/presenca-web-essencial");
-const SOCIAL_IMAGE = absUrl("/og-presenca-web-essencial.jpg");
+const SOCIAL_IMAGE = absUrl("/og-presenca-web-essencial.webp");
 
 declare global {
   interface Window {
@@ -166,6 +166,7 @@ export const Route = createFileRoute("/presenca-web-essencial")({
       { property: "og:site_name", content: "0WEB" },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:image", content: SOCIAL_IMAGE },
+      { property: "og:image:type", content: "image/webp" },
       { property: "og:image:alt", content: "Pacote Presença Web Essencial da 0WEB" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -988,7 +989,13 @@ function PresencaWebEssencialPage() {
                   className="mt-5 space-y-4"
                   onSubmit={() => {
                     try { localStorage.setItem("0web:pwe:submitted", "1"); } catch { /* noop */ }
-                    trackCampaignEvent("pwe_funnel_submit", { plan: plan || "orientacao" });
+                    trackCampaignEvent("pwe_funnel_submit", {
+                      plan: plan || "orientacao",
+                      utm_source: utm.source,
+                      utm_medium: utm.medium,
+                      utm_campaign: utm.campaign,
+                      utm_content: utm.content,
+                    });
                   }}
                 >
                   <input type="hidden" name="moment" value={moment} />
@@ -1018,7 +1025,7 @@ function PresencaWebEssencialPage() {
                     <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 accent-cyan-400" />
                     <span>Autorizo a 0WEB a utilizar os dados informados para responder a esta solicitação, conforme a <Link to="/politica-privacidade" className="underline underline-offset-2 hover:text-white">Política de Privacidade</Link>.</span>
                   </label>
-                  <p className="text-[11px] leading-relaxed text-slate-400">Se o backup operacional estiver configurado, os dados também poderão ser registrados na planilha de atendimento da 0WEB. A ausência desse backup não impede a abertura do WhatsApp.</p>
+                  <p className="text-[11px] leading-relaxed text-slate-400">Os dados informados e a origem da campanha serão registrados na planilha operacional privada da 0WEB (Google Sheets) para acompanhamento desta solicitação, conforme a Política de Privacidade.</p>
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                     <button type="button" onClick={() => setStep(2)} className="min-h-12 flex-1 rounded-full border border-white/20 px-5 font-semibold text-white">Voltar e editar</button>
                     <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-bold text-slate-950" style={{ backgroundColor: "var(--pwe-cyan)" }}>

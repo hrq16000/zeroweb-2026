@@ -6,7 +6,7 @@ const offerConfig = JSON.parse(await readFile(resolve("src/config/presenca-web-e
 const monthlyPriceLabel = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(offerConfig.monthlyInstallment);
 
 const logoPath = resolve("public/0web-logo.png");
-const outputPath = resolve("public/og-presenca-web-essencial.jpg");
+const outputPath = resolve("public/og-presenca-web-essencial.webp");
 const logo = await readFile(logoPath);
 const logoData = logo.toString("base64");
 
@@ -62,7 +62,7 @@ const svg = [
 ].join("");
 
 await sharp(Buffer.from(svg))
-  .jpeg({ quality: 86, progressive: true, mozjpeg: true })
+  .webp({ quality: 78, effort: 6 })
   .toFile(outputPath);
 
-console.log("[pwe-og] generated public/og-presenca-web-essencial.jpg (1200x630)");
+console.log("[pwe-og] generated public/og-presenca-web-essencial.webp (1200x630)");

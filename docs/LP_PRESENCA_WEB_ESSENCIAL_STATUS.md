@@ -6,7 +6,7 @@
 **Repositório:** `hrq16000/zeroweb-2026`  
 **Branch:** `feat/presenca-web-essencial-r1`  
 **Rota:** `/presenca-web-essencial`  
-**Status:** implementação em branch isolada; CI, sincronização Lovable e publicação ainda pendentes.
+**Status:** implementação em branch isolada; PR/CI pendentes; produção bloqueada até ativação do backup obrigatório, confirmação do WhatsApp institucional e definição do host permitido.
 
 ## 1. Fonte de verdade e preservação
 
@@ -165,3 +165,19 @@ Candidatas consideradas: frontend-design, UI/UX Pro Max, web-design-guidelines, 
 Abrir PR a partir de `feat/presenca-web-essencial-r1`, aguardar os gates relevantes e corrigir somente falhas reais. Não misturar as falhas preexistentes de RLS/GSC da main com esta entrega e não contornar gates de segurança.
 
 **Status de produção:** ainda não publicado. Este documento registra implementação em branch, não afirma deploy concluído.
+
+
+## 11. Atualização executiva — pós-aprovação
+
+Esta atualização substitui qualquer trecho anterior que descreva o backup como opcional ou a publicação como autorizada por Vercel/Lovable.
+
+- **Git:** branch `feat/presenca-web-essencial-r1`, base `main` sem divergência; HEAD anterior a esta rodada `270cf7e6c943a5c8721065f9d413557961226ad8`.
+- **Backup obrigatório:** planilha Google Sheets privada criada com aba `Leads`, cabeçalhos canônicos, filtro e linha de cabeçalho congelada. O Apps Script ainda precisa ser publicado e configurado.
+- **Fail-closed:** a rota só encaminha ao WhatsApp depois de receber confirmação de gravação `ok: true`; sem backup válido retorna 503 e não inicia o handoff.
+- **Atribuição:** `utm_source`, `utm_medium`, `utm_campaign` e `utm_content` passam a ser incluídos no evento de conversão, no registro Sheets e na mensagem WhatsApp.
+- **WhatsApp:** destino continua exclusivamente server-side. É necessário validar no host oficial o número institucional autorizado; não hardcodar nem inferir número histórico.
+- **SEO:** imagem OG gerada em WebP 1200×630 pelo script existente; nenhuma dependência nova.
+- **Hospedagem:** sem Supabase; evitar Vercel; Lovable permanece congelado; sem DNS ou projeto novo. O host alternativo oficial ainda não foi confirmado.
+- **Produção:** não publicada. PR/CI e QA ainda pendentes; publicação só após Apps Script, número e host homologados.
+
+A planilha foi criada vazia e permanece privada; nenhum lead real ou dado pessoal foi inserido nesta preparação.

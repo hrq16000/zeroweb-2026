@@ -58,12 +58,17 @@ describe("Pacote Presença Web Essencial", () => {
       moment: "sem-site",
       plan: "anual",
       utmSource: "whatsapp",
+      utmMedium: "broadcast",
       utmCampaign: "presenca-web-essencial",
+      utmContent: "criativo-v1",
     });
 
     expect(message).toContain("Ana");
     expect(message).toContain("Ainda não tenho site");
     expect(message).toContain("Anual à vista");
-    expect(message).toContain("presenca-web-essencial");
+    expect(message).toContain("utm_source=whatsapp");
+    expect(message).toContain("utm_medium=broadcast");
+    expect(message).toContain("utm_campaign=presenca-web-essencial");
+    expect(message).toContain("utm_content=criativo-v1");
   });
 });
