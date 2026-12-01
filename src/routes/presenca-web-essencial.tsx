@@ -1019,7 +1019,7 @@ function PresencaWebEssencialPage() {
                   </div>
                   <div>
                     <label htmlFor="pwe-email" className="mb-1.5 block text-sm font-medium">Seu e-mail</label>
-                    <input id="pwe-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="voce@empresa.com.br" className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
+                    <input id="pwe-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Seu e-mail profissional" className="min-h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-cyan-300" />
                   </div>
                   <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-300">
                     <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 accent-cyan-400" />
