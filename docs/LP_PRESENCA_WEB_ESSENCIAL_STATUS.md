@@ -1,6 +1,67 @@
 # 0WEB — Presença Web Essencial
 ## Registro de execução e publicação
 
+> **Autoridade vigente:** a ordem R3 de 01/12/2026 substitui as afirmações conflitantes do histórico abaixo. O conteúdo anterior é preservado como registro da execução da PR #579, não como estado operacional atual.
+
+## R3 — reconciliação e governança (01/12/2026)
+
+- **Código de continuidade:** 0WEB-PWE-RESOLUCAO-R3-20261201.
+- **Branch:** feat/presenca-web-essencial-r2, criada a partir da main 3e789f185bb8c97c4a09c877ad0a9a68d5ec2483.
+- **Estratégia:** FIX-FORWARD; PR #579 permanece integrada. Nenhum rollback.
+- **Publicação:** nenhum deploy, promoção ou novo projeto Vercel nesta rodada. A configuração versionada vercel.json já contém git.deploymentEnabled=false; auto-deploy Git está desativado. Não alterar essa configuração.
+- **Vercel:** projeto existente continua com aliases 0web.com.br e www.0web.com.br anexados. Não removidos: a verificação DNS/curl atual não pôde ser executada neste ambiente, portanto a condição de remoção não foi comprovada.
+- **Domínio oficial:** a rota https://0web.com.br/presenca-web-essencial foi carregada no browser conectado e exibiu o conteúdo da campanha. Isso confirma disponibilidade visual no domínio, mas não fornece status HTTP bruto nem origem/DNS. O registro DNS anterior documentado em 01/12 aponta A 185.158.133.1 (origem Lovable/Cloudflare); exige confirmação atual por dig/curl antes de remover aliases Vercel.
+- **Fila Lovable:** permanece pausada com 52 mensagens. Nenhuma mensagem enviada, reordenada ou removida; sincronização futura somente via Git.
+- **WhatsApp:** +55 41 99745-2053 ratificado. O código lê SUPPORT_WHATSAPP_NUMBER exclusivamente do ambiente server-side; nenhum fallback hardcoded. UAZAPI_ALERT_NUMBER não foi adicionado porque não existe alerta interno neste fluxo.
+- **Planilha privada:** aba Leads e cabeçalhos existentes foram lidos sem consultar dados pessoais. O esquema observado contém received_at, name, whatsapp, email, moment, plan, consent, consent_at, source, landing_page, utm_source, utm_medium, utm_campaign e utm_content. A linha de dados consultada estava vazia. O script acrescenta lead_id como chave técnica; a coluna source permanece vazia, sem inferência.
+- **Apps Script:** Code.gs, manifesto e instruções foram versionados em apps-script/pwe-leads/. O deployment ainda não está ativo: depende de autorização no editor Apps Script e da criação do Web App pelo proprietário. Não foi inventada URL, credencial ou segredo.
+- **Contrato da seção 9:** o texto literal da seção 9 original não foi recuperado nos documentos/conversas disponíveis. O script usa o esquema já existente na planilha e não o adendo posterior marcado como pendente. Confirmar a equivalência com a seção 9 antes de ativar o Web App.
+- **Backup:** o endpoint faz até duas tentativas de 2s, reutilizando o mesmo lead_id UUID; aceita somente confirmação ok:true com o mesmo ID. Sem URL/segredo do Apps Script, registra backup_pending em log técnico sem PII/URL/segredo e não simula persistência nem fila durável. A conversão segue fail-open para o WhatsApp quando o número institucional estiver configurado.
+- **Staging SEO:** SSR aplica X-Robots-Tag: noindex, nofollow em hosts não oficiais; canonical da campanha permanece https://0web.com.br/presenca-web-essencial. O domínio oficial não recebe noindex.
+- **Datas:** referências ao fechamento de novembro foram normalizadas para 30/11/2026; a execução atual usa 01/12/2026.
+- **Skills aplicadas:** 0web-skill-router, 0web-skill-discovery (catálogo local), 0web-experience-design-max, 0web-ui-quality-gates, layout/accessibility/responsive standards. Discovery externo não aplicável a correção pontual; nenhuma dependência/CLI instalada.
+
+### Registro de desvios e ratificações
+
+| ID | Desvio histórico | Ratificação R3 |
+|---|---|---|
+| D-01 | PR #579 foi integrada antes da confirmação final de host. | FIX-FORWARD ratificado; não reverter. |
+| D-02 | Deployment Vercel READY e aliases foram tratados como possível publicação oficial. | READY não prova host oficial; Vercel congelada; sem deploy/promoção/projeto. |
+| D-03 | Backup Sheets/Apps Script foi removido sob afirmação de que não era requisito. | Afirmação revogada; restaurar via Apps Script privado, sem inventar URL/credenciais. |
+| D-04 | Número institucional ficou hardcoded no módulo server-only. | Substituído por SUPPORT_WHATSAPP_NUMBER do ambiente do host autorizado. |
+| D-05 | Referência de data inválida no histórico. | Normalizada para 30/11/2026 ou 01/12/2026 conforme contexto. |
+| D-06 | Fila Lovable continha 52 mensagens pendentes. | Mantida congelada; nenhuma ação sobre a fila. |
+
+### Rodada 1 — gates e evidências
+
+| Gate | Evidência esperada | Estado |
+|---|---|---|
+| TypeScript/rotas | CI do HEAD R2 | Pendente |
+| Unitários | Telemetria, contato, backup, staging headers | Pendente |
+| Privacidade | Scan de bundle/segredos/PII | Pendente |
+| Build produção | Build local CI, sem deploy | Pendente |
+| E2E SSR/hidratação | Workflow e2e-hydration | Pendente |
+| Modal mobile 375×667 e 390×844 | E2E de formulário, scroll, barra fixa e ida-volta-ida | Pendente |
+| Lighthouse — 4 shards | Rota PWE, LCP ≤2,5s, CLS ≤0,1, TBT lab ≤200ms | Pendente |
+| INP mobile | Event Timing no E2E; amostra máxima ≤200ms | Pendente |
+| Regressão visual | Screenshots route + popup nos dois viewports | Pendente |
+| Revisão focada | Diff R3, sem auditoria geral | Pendente |
+| Apps Script real | Deploy proprietário, teste idempotente e expurgo TESTE | Bloqueado por ação do proprietário |
+| Host env | SUPPORT_WHATSAPP_NUMBER + URL/segredo Apps Script no Lovable | Rodada 2 |
+
+**Sem merge enquanto os gates obrigatórios do PR não estiverem verdes e documentados. Sem deploy nesta rodada.**
+
+### Pendências do proprietário para a Rodada 2
+
+1. Confirmar que os cabeçalhos existentes da aba Leads correspondem à allowlist da seção 9 original.
+2. Implantar o Apps Script seguindo apps-script/pwe-leads/README.md, autorizar a planilha e fornecer somente a URL /exec por configuração segura do host — nunca em mensagem ou Git.
+3. Configurar no projeto Lovable existente SUPPORT_WHATSAPP_NUMBER=5541997452053 e, após o deploy Apps Script, PRESENCA_WEB_APPS_SCRIPT_URL e PRESENCA_WEB_APPS_SCRIPT_SECRET.
+4. Aprovar a publicação no host Lovable existente. Nenhuma alteração DNS é presumida.
+5. Fornecer confirmação escrita antes de qualquer migração para Cloudflare Workers ou alteração DNS.
+
+---
+
+
 - **Data:** 1º de dezembro de 2026
 - **Repositório:** `hrq16000/zeroweb-2026`
 - **PR:** #579 — merged

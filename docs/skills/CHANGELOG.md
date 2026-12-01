@@ -1,3 +1,14 @@
+## 2026-12-01 — 0WEB Presença Web Essencial R3 (branch-only)
+
+- Tarefa: correção pontual do funil mobile, preservação de estado, transição de telemetria, transporte Apps Script fail-open e noindex SSR de staging.
+- Stack local efetivamente aplicado: 0web-skill-router + 0web-skill-discovery (catálogo local) + 0web-experience-design-max + 0web-ui-quality-gates; standards de responsividade, acessibilidade, layout e execução Git-first.
+- Correções: modal com header/footer fixos e scroll interno/safe-area; estado controlado para nome/WhatsApp/e-mail/consentimento; UUID v4 preservado em ida-volta-ida; telemetria atualiza lastPath antes de ignorar a rota da campanha.
+- Backup: Apps Script versionado com segredo em Script Properties, lock, deduplicação por lead_id, allowlist derivada dos cabeçalhos já existentes e endpoint HTTPS com duas tentativas de 2s. Deployment manual do proprietário permanece pendente; sem URL/segredo não há persistência nem fila durável.
+- SEO: X-Robots-Tag noindex/nofollow via SSR em hosts não oficiais; canonical oficial preservado.
+- QA previsto no PR: unitários direcionados, build, SSR/hidratação, E2E mobile 375/390, Event Timing ≤200ms, screenshots e Lighthouse 4 shards. Nenhum deployment Vercel, nenhuma alteração DNS, nenhuma sincronização/ação na fila Lovable.
+- Discovery externo NOT_APPLICABLE: bugfix delimitado sem nova dependência; catálogo local cobriu a competência necessária. Nenhuma skill externa/CLI/pacote instalado.
+- Evidência de runtime e gates será anexada após os workflows do PR; não declarar PASS antes dos resultados reais.
+
 # Skill changelog / usage log
 
 ## 2026-11-29 — Reconciliação da PR #559

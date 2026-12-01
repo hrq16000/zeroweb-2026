@@ -68,7 +68,7 @@ const previewUrls = PREVIEW_ONLY && shardIndex === 0
   : [];
 const portfolioIndexOnly = LIGHTHOUSE_ONLY.includes("portfolio-index");
 const individualPortfolioOnly = selectedPortfolioSlugs.filter((slug) => slug !== "portfolio-index");
-const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] : individualPortfolioOnly.length
+const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
   ? individualPortfolioOnly.map((slug) => `${TARGET_URL}/portfolio/${slug}`)
   : LIGHTHOUSE_ONLY.length
     ? []
@@ -78,7 +78,7 @@ const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] : ind
           .filter(({ slug }, index) => !draftPortfolioSlugs.has(slug) && index % shardCount === shardIndex)
           .map(({ slug }) => `${TARGET_URL}/portfolio/${slug}`);
 const commonUrls =
-  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] :
+  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || PWE_ONLY ? [] :
   portfolioIndexOnly && shardIndex === 0
     ? [`${TARGET_URL}/portfolio`]
     : LIGHTHOUSE_ONLY.length === 0 && LIGHTHOUSE_SCOPE !== "regional" && shardIndex === 0
@@ -107,9 +107,9 @@ module.exports = {
             startServerReadyTimeout: 180000,
           }
         : {}),
-      numberOfRuns: 2,
+      numberOfRuns: PWE_ONLY ? 1 : 2,
       settings: {
-        preset: "desktop",
+        ...(PWE_ONLY ? {} : { preset: "desktop" }),
         chromeFlags: "--no-sandbox --headless=new",
       },
     },
@@ -119,11 +119,11 @@ module.exports = {
         "categories:performance": ["error", { minScore: 0.9 }],
         // Uma prévia deliberadamente noindex não é uma página elegível ao Google.
         // SEO público permanece obrigatório nos portfolios indexáveis.
-        "categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }],
+        "categories:seo": [PREVIEW_ONLY || DEMO_ONLY || PWE_ONLY ? "warn" : "error", { minScore: 0.95 }],
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["warn", { minScore: 0.9 }],
 
-        // Core Web Vitals (lab proxies; INP estimated via TBT)
+        // Core Web Vitals: LCP/CLS + TBT lab proxy. PWE mobile Event Timing is gated by Playwright.
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
         "total-blocking-time": ["error", { maxNumericValue: 200 }],

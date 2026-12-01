@@ -57,8 +57,19 @@ jobs:
       - name: Gate — dehydrated state no HTML SSR
         run: bun run validate:ssr-payload
 
+      - name: Gate — E2E mobile Presença Web Essencial (375/390px)
+        run: bun run test:e2e:pwe-mobile
+
       - name: Gate — E2E de hidratação (sem console error, sem blank screen)
         run: bun run test:e2e:hydration
+
+      - name: Evidência visual mobile da campanha
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pwe-mobile-visual-${{ github.run_id }}
+          path: artifacts/pwe-*.png
+          if-no-files-found: ignore
 
       - name: Logs do servidor (em caso de falha)
         if: failure()
