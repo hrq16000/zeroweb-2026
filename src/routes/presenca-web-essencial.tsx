@@ -280,22 +280,6 @@ function PresencaWebEssencialPage() {
   });
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    let stored: Record<string, string> = {};
-    try {
-      stored = JSON.parse(localStorage.getItem("0web_attr_v1") || "{}") as Record<string, string>;
-    } catch {
-      stored = {};
-    }
-    setUtm({
-      source: params.get("utm_source") || stored.utm_source || "",
-      medium: params.get("utm_medium") || stored.utm_medium || "",
-      campaign: params.get("utm_campaign") || stored.utm_campaign || "presenca-web-essencial",
-      content: params.get("utm_content") || stored.utm_content || "",
-    });
-  }, []);
-
-  useEffect(() => {
     const update = () => {
       const nearBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 260;
@@ -342,6 +326,19 @@ function PresencaWebEssencialPage() {
   }, [funnelOpen, exitOpen]);
 
   const openFunnel = (preferredPlan?: PwePlan) => {
+    const params = new URLSearchParams(window.location.search);
+    let stored: Record<string, string> = {};
+    try {
+      stored = JSON.parse(localStorage.getItem("0web_attr_v1") || "{}") as Record<string, string>;
+    } catch {
+      stored = {};
+    }
+    setUtm({
+      source: params.get("utm_source") || stored.utm_source || "",
+      medium: params.get("utm_medium") || stored.utm_medium || "",
+      campaign: params.get("utm_campaign") || stored.utm_campaign || "presenca-web-essencial",
+      content: params.get("utm_content") || stored.utm_content || "",
+    });
     setExitOpen(false);
     setStep(1);
     setMoment("");
@@ -414,7 +411,7 @@ function PresencaWebEssencialPage() {
           <Link to="/" aria-label="0WEB — início" className="flex shrink-0 items-center">
             <span className="rounded-xl bg-white px-2 py-1 shadow-lg sm:px-3">
               <img
-                src="/0web-logo.png"
+                src="/0web-logo.webp"
                 alt="0WEB — Do zero ao digital"
                 width={920}
                 height={250}
@@ -920,7 +917,7 @@ function PresencaWebEssencialPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:grid-cols-[1fr_auto] sm:items-end lg:px-8">
           <div>
             <Link to="/" aria-label="0WEB — início" className="inline-flex">
-              <span className="rounded-xl bg-white px-3 py-1.5 shadow-lg"><img src="/0web-logo.png" alt="0WEB — Do zero ao digital" width={920} height={250} className="h-auto w-[160px]" loading="lazy" decoding="async" /></span>
+              <span className="rounded-xl bg-white px-3 py-1.5 shadow-lg"><img src="/0web-logo.webp" alt="0WEB — Do zero ao digital" width={920} height={250} className="h-auto w-[160px]" loading="lazy" decoding="async" /></span>
             </Link>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--pwe-muted)]">
               Sites · Marketing · IA & Automação · SaaS
