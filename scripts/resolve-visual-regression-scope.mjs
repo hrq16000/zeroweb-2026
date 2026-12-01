@@ -101,6 +101,36 @@ function portfolioIndexScope(files) {
     : null;
 }
 
+const INSTITUTIONAL_NAV_REQUIRED_FILES = [
+  "src/components/site/Header.tsx",
+  "src/components/site/Footer.tsx",
+  "src/config/brand-integrity.json",
+  "src/routes/index.tsx",
+  "src/routes/mapa-do-site.tsx",
+];
+const INSTITUTIONAL_NAV_ALLOWED_FILES = new Set([
+  ...INSTITUTIONAL_NAV_REQUIRED_FILES,
+  "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+  ".github/workflows/lighthouse.yml",
+  ".github/workflows/portfolio-gates.yml",
+  ".lighthouserc.cjs",
+]);
+
+// A navegação institucional usa Header/Footer compartilhados somente nas
+// superfícies institucionais. Portfólios individuais usam PortfolioStandardShell.
+function institutionalNavigationScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+
+  if (!relevant.length || !relevant.every((file) => INSTITUTIONAL_NAV_ALLOWED_FILES.has(file))) {
+    return null;
+  }
+  if (!INSTITUTIONAL_NAV_REQUIRED_FILES.every((file) => relevant.includes(file))) return null;
+  return ["home", "portfolio-index"];
+}
+
 function localDirectoryRepresentativeScope(files) {
   const relevant = files
     .map(normalize)
@@ -281,6 +311,9 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   if (previewScope) return previewScope;
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
+
+  const navigationScope = institutionalNavigationScope(files);
+  if (navigationScope) return navigationScope;
 
   const localDirectoryScope = localDirectoryRepresentativeScope(files);
   if (localDirectoryScope) return localDirectoryScope;
