@@ -82,24 +82,29 @@
     }
   },
   "home": {
-    "reason": "As capturas responsivas tablet/mobile da Home mostram a composição atual do hero, que já existia no branch base e não foi alterada por esta PR de navegação. O desktop ficou dentro do baseline (0,14%); as duas capturas atuais foram revisadas após build, Lighthouse, indexabilidade e acessibilidade aprovados, sem overflow, texto cortado ou sobreposição. A aprovação fixa somente estes hashes exatos; as imagens de baseline e o limite global de 2% permanecem inalterados.",
+    "reason": "A reformulação R1 da Home substituiu intencionalmente a composição do hero. As capturas desktop (1280x900), tablet (834x1112) e mobile (393x852) do run 46594686714 foram inspecionadas individualmente: headline, CTAs, público e painel de integração permanecem legíveis; sem overflow horizontal, texto cortado ou sobreposição. Aprovação exata dos pixels revisados, sem atualizar as baselines binárias e sem alterar o limite global de 2%. Qualquer mudança posterior de pixels volta a exigir revisão.",
     "reviewedAt": "2026-12-01",
     "evidence": {
-      "runId": 46589908526,
-      "artifactId": 15459595808,
-      "artifactDigest": "sha256:98dbf0cfae9f8ca188dc57e917ea500e596612a32c225a5d05d283108db6bb74",
-      "headSha": "3abd52e4c51178a9ad50aae678d470f032f10d7c"
+      "runId": 46594686714,
+      "artifactId": 15461850006,
+      "artifactDigest": "sha256:8decc805fc1517197be758bceeb1524880ef84ae787fa9d0a9be4af541e0c73c",
+      "headSha": "dfe1f8ce57a62421ab4935bf0d7a8db242f30ff3"
     },
     "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "e54c185a2640ffea9e2f987fc5697cc6cccd2cfdc86525f1bc2f98582a1dfe5c"
+      },
       "tablet": {
         "width": 834,
         "height": 1112,
-        "pixelSha256": "f830100b7516995a5c5379ca5446ee2b87adfa9c84227dd1c79cdca75c155047"
+        "pixelSha256": "3156564ff01c9618941172f390e064e8bb1eefe0942532ce45578f10823c7f11"
       },
       "mobile": {
         "width": 393,
         "height": 852,
-        "pixelSha256": "c2a420075451d12f24f06fbbd8caddef2cd4ccfe0b93d021b6e9a3329e69616f"
+        "pixelSha256": "1cf06f43d0f89af9fef7e1993e6186a0533a710db3f8f98181628f37cb27f02c"
       }
     }
   },

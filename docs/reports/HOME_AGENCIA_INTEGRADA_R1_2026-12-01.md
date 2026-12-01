@@ -78,14 +78,21 @@ Nenhuma dependência ou CLI foi instalada. Nenhum Max Mode ou operação paga do
 - Mantém build, typecheck, hidratação, sitemap/indexabilidade, prévias/ícones, axe-core, regressão visual e Lighthouse institucional com os thresholds existentes.
 - Evita apenas E2E de pop-up/funil de portfólios individuais não alterados. A allowlist é fail-closed: qualquer componente/rota/asset compartilhado adicional retorna ao escopo global.
 
-## 9. Validação e estado de release
+## 9. Revisão visual e aprovação exata
+
+- O primeiro visual gate apontou diferenças esperadas do novo hero: Home desktop 17,03%, tablet 81,71%, mobile 72,75%. O índice do portfólio permaneceu dentro do baseline desktop/tablet e com mobile já aprovado.
+- Capturas do artifact 15461850006 (run 46594686714) foram abertas e inspecionadas em 1280x900, 834x1112 e 393x852. Headline, CTAs, hierarquia, painel e quebras responsivas estão legíveis; sem overflow horizontal, corte ou sobreposição visível.
+- Os hashes exatos foram registrados para Home em tests/visual/approved-hashes.json. A aprovação é específica dos pixels revisados; não altera baselines binárias nem o threshold global de 2%.
+- A execução CI seguinte deve confirmar os hashes aprovados antes de qualquer merge.
+
+## 10. Validação e estado de release
 
 - **Implementado:** branch isolada; confirmar SHA e arquivos no PR.
-- **Pendente:** CI de build/typecheck, hidratação/SSR, testes Home, visual regression, Lighthouse e browser QA em 390/768/1440 + reduced-motion para o HEAD reconciliado.
+- **Já aprovados no HEAD anterior:** build/typecheck, SSR/hidratação, Lighthouse institucional, axe-core, indexabilidade, prévias e ícones. **Pendente:** reexecução do visual gate para confirmar as aprovações exatas e revalidar o HEAD final.
 - **Não declarado:** PASS visual, merge, deployment, publicação em 0web.com.br ou sincronização Lovable.
 - **Release:** somente após gates verdes, revalidação da main e fluxo de publicação autorizado. Não fazer merge automático apenas porque a PR #581 foi integrada. A política Git-first registra git.deploymentEnabled: false e que o host público ainda pode resolver para Lovable; Vercel READY isolado não prova publicação no domínio oficial.
 
-## 10. Definition of done
+## 11. Definition of done
 
 - [ ] Copy e hierarquia alinhadas ao posicionamento aprovado.
 - [ ] Rotas e links de serviço válidos.
