@@ -3,8 +3,10 @@ import { chromium } from "playwright";
 
 const baseUrl = (process.env.E2E_BASE_URL || "http://127.0.0.1:8080").replace(/\/$/, "");
 const viewports = [
-  { name: "375x667", width: 375, height: 667 },
-  { name: "390x844", width: 390, height: 844 },
+  { name: "375x667", width: 375, height: 667, isMobile: true, hasTouch: true },
+  { name: "390x844", width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: "768x1024", width: 768, height: 1024, isMobile: false, hasTouch: true },
+  { name: "1440x900", width: 1440, height: 900, isMobile: false, hasTouch: false },
 ];
 
 mkdirSync("artifacts", { recursive: true });
@@ -15,8 +17,8 @@ try {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
-      isMobile: true,
-      hasTouch: true,
+      isMobile: viewport.isMobile,
+      hasTouch: viewport.hasTouch,
     });
     const page = await context.newPage();
     const pageErrors = [];
