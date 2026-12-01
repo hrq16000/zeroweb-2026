@@ -7,10 +7,13 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
   const globalShell = readFileSync("src/components/site/GlobalAppShell.tsx", "utf8");
   const server = readFileSync("src/server.ts", "utf8");
   const previewRunner = readFileSync("scripts/preview-prod.mjs", "utf8");
+  const hydrationGuard = readFileSync("src/lib/hydration-guard.ts", "utf8");
 
   test("PWE loads only its route-scoped Tailwind stylesheet", () => {
     expect(root).toContain('String(match.routeId) === "/presenca-web-essencial"');
     expect(root).toContain("href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
+    expect(root).toContain("isPwe || isServicePerfRoute");
+    expect(root).toContain('media: "print", id: "0web-fonts"');
     expect(root).toContain("{isPwe ? (");
     expect(root).toContain("<Outlet />");
     expect(pweCss).toContain('@source "../routes/presenca-web-essencial.tsx"');
@@ -44,6 +47,13 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
     const hero = social.slice(social.indexOf("{/* HERO */}"), social.indexOf("</section>", social.indexOf("{/* HERO */}")));
     expect(hero).toContain("<h1");
     expect(hero).not.toContain('initial={{ opacity: 0');
+    expect(hero).toContain('loading="eager"');
+    expect(hero).toContain('fetchPriority="high"');
+  });
+
+  test("hydration guard avoids layout-forcing full-page text reads", () => {
+    expect(hydrationGuard).toContain("document.createTreeWalker(document.body, 4, null)");
+    expect(hydrationGuard).not.toContain("document.body.innerText");
   });
 
   test("LHCI indexability opt-in reaches only the local Worker binding", () => {
