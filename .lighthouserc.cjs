@@ -28,6 +28,8 @@ const shardCount = Math.max(1, Number(process.env.LHCI_SHARD_COUNT || 1));
 const shardIndex = Math.max(0, Number(process.env.LHCI_SHARD_INDEX || 0));
 const LIGHTHOUSE_SCOPE = process.env.LHCI_SCOPE || "full";
 const PREVIEW_ONLY = LIGHTHOUSE_SCOPE === "preview";
+const PWE_ONLY = LIGHTHOUSE_SCOPE === "pwe";
+const pweUrls = PWE_ONLY ? [`${TARGET_URL}/presenca-web-essencial`] : [];
 const LIGHTHOUSE_ONLY = (process.env.LHCI_ONLY || "")
   .split(",")
   .map((slug) => slug.trim())
@@ -95,7 +97,7 @@ const commonUrls =
 module.exports = {
   ci: {
     collect: {
-      url: [...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
+      url: [...pweUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
