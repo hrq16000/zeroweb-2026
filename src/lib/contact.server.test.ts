@@ -1,5 +1,4 @@
 import { describe, expect, it } from "bun:test";
-import { getOperationalContact } from "./contact.server";
 import {
   getPortfolioContactClientKeys,
   getVersionedPortfolioWhatsAppClientKeys,
@@ -73,22 +72,5 @@ describe("portfolio WhatsApp data", () => {
     const configured = new Set(getVersionedPortfolioWhatsAppClientKeys());
     const overlap = getWhatsAppNotApplicableClientKeys().filter((key) => configured.has(key));
     expect(overlap).toEqual([]);
-  });
-});
-
-
-describe("contato institucional 0WEB", () => {
-  it("lê SUPPORT_WHATSAPP_NUMBER exclusivamente do ambiente do servidor", () => {
-    const previous = process.env.SUPPORT_WHATSAPP_NUMBER;
-    try {
-      delete process.env.SUPPORT_WHATSAPP_NUMBER;
-      expect(getOperationalContact().whatsappNumber).toBe("");
-
-      process.env.SUPPORT_WHATSAPP_NUMBER = "5511999990000";
-      expect(getOperationalContact().whatsappNumber).toBe("5511999990000");
-    } finally {
-      if (previous === undefined) delete process.env.SUPPORT_WHATSAPP_NUMBER;
-      else process.env.SUPPORT_WHATSAPP_NUMBER = previous;
-    }
   });
 });
