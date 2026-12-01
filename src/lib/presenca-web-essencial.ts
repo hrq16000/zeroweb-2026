@@ -1,4 +1,13 @@
-import offerConfig from "@/config/presenca-web-essencial.json";
+import offerConfigRaw from "@/config/presenca-web-essencial.json?raw";
+
+const offerConfig = JSON.parse(offerConfigRaw) as {
+  monthlyInstallment: number;
+  monthlyInstallments: number;
+  annualPrice: number;
+  annualMonths: number;
+  annualPaidMonths: number;
+  boostMonthly: number;
+};
 
 export const PRESENCA_WEB_PATH = "/presenca-web-essencial";
 
