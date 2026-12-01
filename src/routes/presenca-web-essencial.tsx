@@ -394,7 +394,7 @@ function PresencaWebEssencialPage() {
                 alt="0WEB — Do zero ao digital"
                 width={920}
                 height={250}
-                fetchPriority="high"
+                fetchPriority="low"
                 decoding="async"
                 className="h-auto w-[142px] sm:w-[178px]"
               />
