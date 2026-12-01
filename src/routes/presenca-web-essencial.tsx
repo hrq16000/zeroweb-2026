@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   Cloud,
   Gift,
   Globe,
@@ -234,6 +235,7 @@ export const Route = createFileRoute("/presenca-web-essencial")({
             },
             breadcrumbLd([
               { name: "Início", path: "/" },
+              { name: "Serviços", path: "/servicos" },
               { name: "Presença Web Essencial", path: "/presenca-web-essencial" },
             ]),
           ],
@@ -399,7 +401,8 @@ function PresencaWebEssencialPage() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-[var(--pwe-muted)] md:flex" aria-label="Navegação da campanha">
+          <nav className="hidden items-center gap-5 text-sm text-[var(--pwe-muted)] md:flex" aria-label="Navegação da campanha">
+            <Link to="/servicos" className="transition hover:text-white">Serviços</Link>
             <a href="#beneficios" className="transition hover:text-white">O que inclui</a>
             <a href="#como-funciona" className="transition hover:text-white">Como funciona</a>
             <a href="#planos" className="transition hover:text-white">Planos</a>
@@ -443,12 +446,26 @@ function PresencaWebEssencialPage() {
                 <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
                 <a href="#planos" onClick={() => setMenuOpen(false)}>Planos</a>
                 <a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a>
+                <Link to="/servicos" onClick={() => setMenuOpen(false)}>Todos os serviços</Link>
+                <Link to="/portfolio" onClick={() => setMenuOpen(false)}>Portfólio</Link>
                 <Link to="/" onClick={() => setMenuOpen(false)}>Conhecer a 0WEB</Link>
               </div>
             </motion.nav>
           ) : null}
         </AnimatePresence>
       </header>
+
+      <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-[var(--pwe-navy)]/70">
+        <div className="mx-auto max-w-7xl px-5 py-3 lg:px-8">
+          <ol className="flex flex-wrap items-center gap-2 text-xs text-[var(--pwe-muted)]">
+            <li><Link to="/" className="transition hover:text-white">Início</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3 opacity-60" /></li>
+            <li><Link to="/servicos" className="transition hover:text-white">Serviços</Link></li>
+            <li aria-hidden="true"><ChevronRight className="h-3 w-3 opacity-60" /></li>
+            <li><span aria-current="page" className="font-semibold text-white/90">Presença Web Essencial</span></li>
+          </ol>
+        </div>
+      </nav>
 
       <main style={{ animation: "none", opacity: 1, transform: "none" }}>
         <section className="relative isolate overflow-hidden">
@@ -864,19 +881,41 @@ function PresencaWebEssencialPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 bg-white/[.035] py-10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.16em]" style={{ color: "var(--pwe-copper)" }}>Conheça também</p>
-              <h2 className="mt-2 font-display text-xl font-bold">Precisa de uma estratégia de presença digital mais ampla?</h2>
-              <p className="mt-1 text-sm text-[var(--pwe-muted)]">Veja a solução de Presença Digital da 0WEB, com posicionamento e escopo próprios.</p>
+        <section className="border-y border-white/10 bg-white/[.035] py-12" aria-labelledby="related-services-title">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div className="mb-6 max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[.16em]" style={{ color: "var(--pwe-copper)" }}>Continue explorando</p>
+              <h2 id="related-services-title" className="mt-2 font-display text-2xl font-bold">Serviços que podem complementar sua presença digital</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--pwe-muted)]">Conheça outras frentes da 0WEB e escolha o que faz sentido para o momento do seu negócio.</p>
             </div>
-            <Link
-              to="/servicos/presenca-digital"
-              className={buttonSecondary + " shrink-0"}
-            >
-              Conhecer Presença Digital <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { slug: "criacao-de-sites", name: "Criação de Sites", description: "Estruture um site profissional para sua empresa." },
+                { slug: "landing-pages", name: "Landing Pages", description: "Apresente ofertas e campanhas em páginas focadas." },
+                { slug: "seo", name: "SEO", description: "Melhore a descoberta orgânica da sua empresa." },
+                { slug: "marketing-digital", name: "Marketing Digital", description: "Conecte canais e ações em uma estratégia integrada." },
+                { slug: "gestao-redes-sociais", name: "Gestão de Redes Sociais", description: "Organize conteúdo e presença nas redes sociais." },
+                { slug: "automacao-com-ia", name: "Automação com IA", description: "Simplifique etapas de atendimento e operação." },
+                { slug: "presenca-digital", name: "Presença Digital", description: "Amplie o posicionamento digital da sua marca." },
+              ].map((service) => (
+                <Link
+                  key={service.slug}
+                  to="/servicos/$slug"
+                  params={{ slug: service.slug }}
+                  className="group rounded-2xl border border-white/10 bg-white/[.025] p-5 transition hover:-translate-y-0.5 hover:border-[var(--pwe-cyan)]/50 hover:bg-white/[.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pwe-cyan)]"
+                >
+                  <span className="block font-semibold text-white">{service.name}</span>
+                  <span className="mt-2 block text-xs leading-relaxed text-[var(--pwe-muted)]">{service.description}</span>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold" style={{ color: "var(--pwe-cyan)" }}>
+                    Conhecer serviço <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/servicos" className={buttonSecondary}>Ver todos os serviços <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/portfolio" className={buttonSecondary}>Ver projetos publicados <ArrowRight className="h-4 w-4" /></Link>
+            </div>
           </div>
         </section>
       </main>
@@ -894,6 +933,8 @@ function PresencaWebEssencialPage() {
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-[var(--pwe-muted)]" aria-label="Links institucionais">
             <Link to="/" className="hover:text-white">Início</Link>
+            <Link to="/servicos" className="hover:text-white">Serviços</Link>
+            <Link to="/portfolio" className="hover:text-white">Portfólio</Link>
             <Link to="/servicos/presenca-digital" className="hover:text-white">Presença Digital</Link>
             <Link to="/politica-privacidade" className="hover:text-white">Privacidade</Link>
             <Link to="/termos" className="hover:text-white">Termos</Link>

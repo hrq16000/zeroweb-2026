@@ -9,8 +9,8 @@
 - **Branch:** feat/presenca-web-essencial-r2, criada a partir da main 3e789f185bb8c97c4a09c877ad0a9a68d5ec2483.
 - **Estratégia:** FIX-FORWARD; PR #579 permanece integrada. Nenhum rollback.
 - **Publicação:** nenhum deploy, promoção ou novo projeto Vercel nesta rodada. A configuração versionada vercel.json já contém git.deploymentEnabled=false; auto-deploy Git está desativado. Não alterar essa configuração.
-- **Vercel:** projeto existente continua com aliases 0web.com.br e www.0web.com.br anexados. Não removidos: a verificação DNS/curl atual não pôde ser executada neste ambiente, portanto a condição de remoção não foi comprovada.
-- **Domínio oficial:** a rota https://0web.com.br/presenca-web-essencial foi carregada no browser conectado e exibiu o conteúdo da campanha. Isso confirma disponibilidade visual no domínio, mas não fornece status HTTP bruto nem origem/DNS. O registro DNS anterior documentado em 01/12 aponta A 185.158.133.1 (origem Lovable/Cloudflare); exige confirmação atual por dig/curl antes de remover aliases Vercel.
+- **Vercel:** projeto existente continua com aliases 0web.com.br e www.0web.com.br anexados. A remoção não foi executada nesta sessão; não houve deploy, promoção ou alteração de projeto.
+- **Domínio oficial:** verificação read-only de 01/12 via Google DoH + curl: apex e www resolvem para A 185.158.133.1 (TTL 3600); www responde 301 para o apex; apex responde HTTP/2 200 com canonical oficial. O browser exibiu a campanha. Isso confirma a rota e o host público atuais, mas não comprova a versão R2 nem o funcionamento do funil em produção. Nenhum DNS foi alterado.
 - **Fila Lovable:** permanece pausada com 52 mensagens. Nenhuma mensagem enviada, reordenada ou removida; sincronização futura somente via Git.
 - **WhatsApp:** +55 41 99745-2053 ratificado. O código lê SUPPORT_WHATSAPP_NUMBER exclusivamente do ambiente server-side; nenhum fallback hardcoded. UAZAPI_ALERT_NUMBER não foi adicionado porque não existe alerta interno neste fluxo.
 - **Planilha privada:** aba Leads e cabeçalhos existentes foram lidos sem consultar dados pessoais. O esquema observado contém received_at, name, whatsapp, email, moment, plan, consent, consent_at, source, landing_page, utm_source, utm_medium, utm_campaign e utm_content. A linha de dados consultada estava vazia. O script acrescenta lead_id como chave técnica; a coluna source permanece vazia, sem inferência.
@@ -35,20 +35,20 @@
 
 ### Rodada 1 — gates e evidências
 
-| Gate | Evidência esperada | Estado |
+| Gate | Evidência no HEAD 6b2dfc8 | Estado |
 |---|---|---|
-| TypeScript/rotas | CI do HEAD R2 | Pendente |
-| Unitários | Telemetria, contato, backup, staging headers | Pendente |
-| Privacidade | Scan de bundle/segredos/PII | Pendente |
-| Build produção | Build local CI, sem deploy | Pendente |
-| E2E SSR/hidratação | Workflow e2e-hydration | Pendente |
-| Modal mobile 375×667 e 390×844 | E2E de formulário, scroll, barra fixa e ida-volta-ida | Pendente |
-| Lighthouse — 4 shards | Rota PWE, LCP ≤2,5s, CLS ≤0,1, TBT lab ≤200ms | Pendente |
-| INP mobile | Event Timing no E2E; amostra máxima ≤200ms | Pendente |
-| Regressão visual | Screenshots route + popup nos dois viewports | Pendente |
-| Revisão focada | Diff R3, sem auditoria geral | Pendente |
-| Apps Script real | Deploy proprietário, teste idempotente e expurgo TESTE | Bloqueado por ação do proprietário |
-| Host env | SUPPORT_WHATSAPP_NUMBER + URL/segredo Apps Script no Lovable | Rodada 2 |
+| TypeScript/rotas | CI da PR #580 | PASS |
+| Unitários | Telemetria, contato, backup e staging headers | PASS |
+| Privacidade | Scan de bundle/segredos/PII | PASS |
+| Build produção | Build CI, sem deploy | PASS |
+| E2E SSR/hidratação | Workflow e2e-hydration | PASS |
+| Modal mobile 375×667 e 390×844 | E2E do funil e preservação de dados | PASS |
+| Lighthouse — 4 shards | Run 46581523686; LCP 5,65–6,15s; CLS 0,07 | FAIL — LCP acima de 2,5s |
+| INP mobile | Event Timing 48ms/56ms em laboratório; não equivale a INP de campo | PASS — evidência de laboratório |
+| Regressão visual | Artefato 15455695251 capturado; comparação ampla ainda não concluída | PARCIAL |
+| Revisão focada | Revisão final do diff e dos novos links | PENDENTE |
+| Apps Script real | Implantação e teste idempotente na planilha existente | Bloqueado por ação do proprietário |
+| Host env | Configuração segura do endpoint e número institucional no host autorizado | Rodada 2 |
 
 **Sem merge enquanto os gates obrigatórios do PR não estiverem verdes e documentados. Sem deploy nesta rodada.**
 
@@ -165,3 +165,26 @@ Correção aplicada em hotfix:
 **Código integrado e deployment Vercel READY.** A rota foi publicada na infraestrutura Vercel. **O domínio público 0web.com.br ainda não foi comprovadamente atualizado**, porque continua resolvendo para Lovable e o publish Lovable não pôde ser acionado/confirmado nesta sessão.
 
 Próxima ação operacional única no projeto Lovable existente: clicar em **Atualizar prévia**, aguardar build bem-sucedido do hotfix `f8ae1253`, depois clicar em **Publicar**. Em seguida verificar `https://0web.com.br/presenca-web-essencial` e o redirect para `wa.me/5541997452053`. Não criar projeto, não mexer no DNS.
+
+
+## Micro-rodada de navegação interna — 01/12/2026
+
+### Diagnóstico
+- A rota já existia e possuía canonical e BreadcrumbList JSON-LD, mas não tinha breadcrumb visual.
+- A landing usa cabeçalho e rodapé próprios; o Header/Footer institucionais compartilhados permanecem congelados conforme AGENTS.md e não foram modificados.
+- O menu institucional já leva a /servicos, mas a vitrine não destacava esta campanha.
+- A landing tinha apenas um link contextual para Presença Digital; as páginas de serviços não tinham link recíproco para o pacote.
+
+### Correções na branch R2
+- Adicionado breadcrumb visual e hierarquia JSON-LD Início → Serviços → Presença Web Essencial.
+- Navegação própria da campanha ganhou links para Serviços e Portfólio em desktop e mobile.
+- A página /servicos ganhou um destaque para a campanha, acessível pelo item Serviços do menu institucional.
+- A landing agora conecta-se a Criação de Sites, Landing Pages, SEO, Marketing Digital, Gestão de Redes Sociais, Automação com IA e Presença Digital.
+- As páginas de serviços relevantes receberam um link recíproco para Presença Web Essencial.
+- O rodapé próprio da campanha ganhou links para Serviços e Portfólio.
+
+### Estado de publicação
+- Alterações ficam na branch feat/presenca-web-essencial-r2 e na PR #580; ainda não estão na main nem foram publicadas no host oficial.
+- Header/Footer globais, DNS, Vercel, projeto Lovable e fila de 52 mensagens permanecem intocados.
+- Nenhum deploy, promoção, merge ou alteração de DNS foi executado.
+- O merge continua bloqueado pelo gate Lighthouse e pela regressão visual ampla pendente.

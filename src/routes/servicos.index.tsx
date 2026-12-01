@@ -226,7 +226,20 @@ function ServicosHub() {
           </div>
         </section>
 
-
+        <section className="py-6 sm:py-8" aria-labelledby="pwe-featured-title">
+          <div className="mx-auto max-w-6xl px-5 lg:px-8">
+            <div className="flex flex-col gap-5 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Pacote em destaque</p>
+                <h2 id="pwe-featured-title" className="mt-2 text-2xl font-bold tracking-tight">Presença Web Essencial</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Uma opção integrada da 0WEB para organizar site, conteúdo e presença digital da sua empresa.</p>
+              </div>
+              <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                Conhecer o pacote <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
         <section className="py-10 sm:py-12" id="catalogo" aria-labelledby="catalogo-title">
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
