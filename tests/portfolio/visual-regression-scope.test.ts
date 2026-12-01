@@ -164,6 +164,29 @@ describe("escopo seguro da regressão visual", () => {
     expect(workflow).toContain('VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual');
   });
 
+  test("navegação institucional mede somente Home e índice do portfólio", () => {
+    const navFiles = [
+      "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+      "src/components/site/Header.tsx",
+      "src/components/site/Footer.tsx",
+      "src/config/brand-integrity.json",
+      "src/routes/index.tsx",
+      "src/routes/mapa-do-site.tsx",
+      ".github/workflows/lighthouse.yml",
+      ".github/workflows/portfolio-gates.yml",
+      ".lighthouserc.cjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/portfolio/lighthouse-scope.test.ts",
+      "tests/portfolio/e2e-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(navFiles, clients)).toEqual(["home", "portfolio-index"]);
+    expect(resolveVisualRegressionScope(
+      [...navFiles, "src/components/portfolio/PortfolioStandardShell.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
   test("mantém escopo global para componente compartilhado", () => {
     expect(
       resolveVisualRegressionScope(

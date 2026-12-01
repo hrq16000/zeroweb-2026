@@ -46,3 +46,16 @@ Os hashes de `Header.tsx` e `Footer.tsx` foram atualizados no manifesto `src/con
 - `0WEB_EXECUTION_CONTRACT` e `0WEB_GIT_FIRST_RELEASE_AND_SEO_POLICY`: branch isolada, PR, sem deploy experimental.
 - `0WEB_UNIVERSAL_ADDITIVE_GROWTH_CONSTITUTION`: adição de caminhos internos, preservando páginas e conteúdo existentes.
 - Skills visuais adicionais: `NOT_APPLICABLE` — sem redesign ou alteração de composição visual; apenas links aditivos.
+
+
+## CI — escopo proporcional ao diff
+
+A navegação institucional compartilha Header/Footer apenas nas superfícies institucionais; páginas individuais de portfólio usam `PortfolioStandardShell`. Para este diff estritamente allowlisted:
+
+- Lighthouse mede `/`, `/servicos`, `/portfolio` e `/mapa-do-site` em um shard e uma execução por rota.
+- Os thresholds originais permanecem inalterados: Performance ≥ 0,90, SEO/Acessibilidade ≥ 0,95 e os limites Core Web Vitals existentes.
+- Regressão visual compara somente Home e índice do portfólio, que usam o Header/Footer institucional.
+- E2E de pop-up e funis individuais de portfólio são pulados porque nenhuma rota/funil de portfólio foi alterada.
+- Typecheck, unit tests, privacidade, brand integrity, link previews, ícones, indexabilidade e acessibilidade continuam ativos.
+
+O classificador falha fechado: qualquer arquivo fora da allowlist ou mudança adicional em shell/rota de portfólio restaura o escopo global.
