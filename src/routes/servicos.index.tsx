@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, useTransition } from "react";
 import { ArrowRight, Sparkles, Search, AlertCircle } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -9,8 +9,10 @@ import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
-import { useWebMCP } from "use-webmcp-tool";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
+
+const ServicesWebMcpRegistration = lazy(() =>
+  import("@/components/site/ServicesWebMcpRegistration").then(({ ServicesWebMcpRegistration }) => ({ default: ServicesWebMcpRegistration })),
+);
 
 /** Produtos com mais de uma opção comercial real exigem escolha do plano. */
 const MULTI_VARIANT_SERVICE_SLUGS = new Set([
@@ -195,23 +197,21 @@ function ServicosHub() {
   };
   // Index global (na lista filtrada) para badge "Novo" nos 3 primeiros.
   const newSet = new Set(filtered.slice(0, 3).map((s) => s.slug));
+  const [webMcpReady, setWebMcpReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWebMcpReady(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-  useWebMCP({
-    name: "list_visible_products",
-    description: "Consulte somente os produtos visíveis na página atual, respeitando os filtros e a paginação.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, untrustedContentHint: true },
-    execute: () => runWebMCPTool("list_visible_products", () => {
-      if (isPending) return "Catálogo carregando.";
-      if (!paginated.length) return "Nenhum produto nesta página.";
-      return paginated.map(s => `${s.slug}: ${s.name} — R$ ${Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}${s.pricePeriod ? `/${s.pricePeriod}` : ""} — ${s.description}`).join("\n");
-    }),
-  });
+
 
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <Suspense fallback={null}>
+        {webMcpReady ? <ServicesWebMcpRegistration isPending={isPending} services={paginated} /> : null}
+      </Suspense>
       <main>
         <section className="border-b border-border bg-card/60">
           <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">

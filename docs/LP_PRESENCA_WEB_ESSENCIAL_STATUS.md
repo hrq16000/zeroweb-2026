@@ -1,6 +1,18 @@
 # 0WEB — Presença Web Essencial
 ## Registro de execução e publicação
 
+
+
+## R5 — performance compartilhada e acessibilidade (01/12/2026)
+
+- **Baseline:** Lighthouse run 46703785885, artifact `lighthouse-r5-baseline.zip`, HEAD `21d9c573f18a97b6db333899dc4c54a4564f4bd9`.
+- **Landing preservada:** /presenca-web-essencial manteve o último resultado aprovado (Performance 0,96; SEO 1,00; A11y 0,96; LCP 1.715 ms; TBT 138 ms; CLS 0,07). Não foi reotimizada.
+- **Diagnóstico das sete páginas:** /servicos LCP 3.400 ms e render delay 2.835 ms; cinco páginas de detalhe retornaram `NO_LCP` apesar de conteúdo visível nas capturas; Gestão de Redes Sociais registrou LCP 2.905 ms, CLS 0,122 e A11y 0,89.
+- **Causas no LHR:** CSS global transferido de 74,7 KB com bloqueio estimado de 1.932–1.935 ms; Google Fonts com bloqueio estimado de 1.360 ms; entry JS compartilhado com cerca de 202–208 KB não utilizados nas rotas de serviço; CLS social dominado pela troca de fonte (0,1166), com contraste e labels insuficientes.
+- **Correção candidata:** CSS Tailwind específico para as rotas de serviço; preload e ativação não bloqueante das fontes somente nessas rotas; WebMCP e recomendações de IA adiados; carrossel e simulador abaixo da dobra sob demanda; imagem social responsiva; labels e contraste corrigidos.
+- **Preservação:** `src/styles.css`, `src/styles/pwe.css`, Header/Footer, Home R1, funil, preços, conteúdo comercial e SEO sem refatoração global.
+- **Estado:** candidato enviado à branch da PR #585; CI, Lighthouse e regressão visual ainda precisam confirmar os resultados. Sem merge, deploy, DNS, Vercel ou ativação do Apps Script nesta etapa.
+
 > **Autoridade vigente:** a ordem R3 de 01/12/2026 substitui as afirmações conflitantes do histórico abaixo. O conteúdo anterior é preservado como registro da execução da PR #579, não como estado operacional atual.
 
 ## R4 — go-live autorizado, checkpoint técnico (01/12/2026)

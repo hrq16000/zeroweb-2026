@@ -1,5 +1,6 @@
 // Página dedicada — Gestão de Redes Sociais (a partir de R$149,99/mês)
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   CheckCircle2, ArrowRight, Sparkles, Instagram, Facebook, Linkedin,
@@ -7,12 +8,15 @@ import {
   Users, TrendingUp, Clock, ShieldCheck, Star, Flame,
   FileText, Check, Minus, Heart, Eye, MessageSquare, MousePointerClick,
 } from "lucide-react";
-import { RedesSimulator } from "@/components/site/RedesSimulator";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
+
+const RedesSimulator = lazy(() =>
+  import("@/components/site/RedesSimulator").then(({ RedesSimulator }) => ({ default: RedesSimulator })),
+);
 const TITLE = "Gestão de Redes Sociais · 0WEB · Planos a partir de R$149,99/mês";
 const DESC =
   "Sua marca ativa todos os dias no Instagram, Facebook, TikTok e LinkedIn. Calendário editorial, design profissional, reels, copywriting e relatórios reais. Planos a partir de R$149,99/mês.";
@@ -20,7 +24,8 @@ const URL = "https://0web.com.br/servicos/gestao-redes-sociais";
 
 // Fotografias editoriais ilustrativas do Unsplash; não documentam a equipe 0WEB.
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1600&q=80";
+  "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80";
+const HERO_IMG_720 = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=720&q=80";
 const GALLERY = [
   { src: "https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&w=900&q=80", alt: "Equipe planejando posts para Instagram" },
   { src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80", alt: "Reunião de planejamento editorial" },
@@ -245,6 +250,26 @@ export const Route = createFileRoute("/servicos/gestao-redes-sociais")({
 });
 
 function GestaoRedesSociaisPage() {
+  const simulatorSectionRef = useRef<HTMLElement | null>(null);
+  const [simulatorReady, setSimulatorReady] = useState(false);
+
+  useEffect(() => {
+    const target = simulatorSectionRef.current;
+    if (!target) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setSimulatorReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setSimulatorReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "500px 0px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -301,11 +326,12 @@ function GestaoRedesSociaisPage() {
             <div className="absolute -inset-6 bg-gradient-to-tr from-fuchsia-500/30 to-primary/30 rounded-[3rem] blur-3xl" />
             <img
               src={HERO_IMG}
+              srcSet={`${HERO_IMG_720} 720w, ${HERO_IMG} 1200w`}
+              sizes="(min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
               alt="Equipe de social media planejando conteúdo profissional para Instagram"
               width={1200}
               height={1200}
-              loading="eager"
-              fetchPriority="high"
+              loading="lazy"
               decoding="async"
               className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl ring-1 ring-white/10"
             />
@@ -389,7 +415,7 @@ function GestaoRedesSociaisPage() {
       <section id="planos" className="py-20 bg-surface scroll-mt-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-600">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-700">
               <Sparkles className="w-3.5 h-3.5" /> 4 planos para cada momento da sua marca
             </p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
@@ -575,7 +601,7 @@ function GestaoRedesSociaisPage() {
                 </div>
 
                 <div className="mt-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2">Inclui no mês</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-2">Inclui no mês</p>
                   <ul className="space-y-2 text-sm">
                     {p.mes.map((m) => (
                       <li key={m} className="flex items-start gap-2">
@@ -853,9 +879,15 @@ function GestaoRedesSociaisPage() {
 
 
       {/* SIMULADOR */}
-      <section className="py-20 bg-gradient-to-br from-muted/30 to-fuchsia-50/30 dark:from-slate-900/40 dark:to-fuchsia-950/20">
+      <section ref={simulatorSectionRef} className="py-20 bg-gradient-to-br from-muted/30 to-fuchsia-50/30 dark:from-slate-900/40 dark:to-fuchsia-950/20">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
-          <RedesSimulator />
+          {simulatorReady ? (
+            <Suspense fallback={<div className="min-h-[42rem]" aria-hidden="true" />}>
+              <RedesSimulator />
+            </Suspense>
+          ) : (
+            <div className="min-h-[42rem]" aria-hidden="true" />
+          )}
         </div>
       </section>
 

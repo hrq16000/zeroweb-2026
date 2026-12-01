@@ -1865,3 +1865,11 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - Portfolio gates PWE-only: pula testes de pop-up/funil de portfólios sem relação com a campanha; preserva acessibilidade e indexabilidade; compara apenas Home/índice do portfólio para verificar o shell compartilhado.
 - E2E dedicado agora percorre 375×667, 390×844, 768×1024 e 1440×900.
 - Lighthouse mantém 8 rotas mobile, um shard e thresholds inalterados; a allowlist falha fechado para qualquer arquivo fora do escopo.
+
+
+## 2026-12-01 — 0WEB R5 performance das páginas de serviços
+
+- **Skills aplicadas:** Vercel React Best Practices e Web Interface Guidelines, em escopo restrito a carregamento, imagens, contraste e labels.
+- **Mudança:** stylesheet isolada para rotas de serviços sem alterar `src/styles.css`; preload/ativação não bloqueante de fontes; WebMCP, recomendações de IA, carrossel e simulador adiados; imagem hero responsiva; correções de contraste e associação de labels.
+- **Preservado:** CSS/landing PWE, Home R1, identidade, preços, conteúdo, funil, SEO, Header/Footer e histórico da PR #585.
+- **Validação:** teste de escopo CSS e módulos adiados adicionado; CI/Lighthouse e regressão visual pendentes antes de qualquer merge.

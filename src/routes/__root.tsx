@@ -11,6 +11,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import pweCss from "../styles/pwe.css?url";
+import servicesCss from "../styles/services.css?url";
 import faviconAsset from "../assets/favicon-0web.png.asset.json";
 import { AnalyticsBootstrap } from "../components/site/AnalyticsBootstrap";
 import { RouteLoader } from "../components/site/RouteLoader";
@@ -84,6 +85,14 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
     const isPwe = matches.some((match) => String(match.routeId) === "/presenca-web-essencial");
+    const serviceSlugMatch = matches.find((match) => String(match.routeId) === "/servicos/$slug");
+    const serviceSlug = String((serviceSlugMatch?.params as { slug?: string } | undefined)?.slug ?? "");
+    const isServicePerfRoute =
+      matches.some((match) => {
+        const routeId = String(match.routeId);
+        return routeId === "/servicos" || routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais";
+      }) ||
+      (Boolean(serviceSlugMatch) && ["criacao-de-sites", "landing-pages", "seo", "marketing-digital", "automacao-com-ia"].includes(serviceSlug));
     return ({
     meta: [
       { charSet: "utf-8" },
@@ -99,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "8T74s_DMPj2w764HA4c_vL7zVpKJU9GU6o2piGK0Fbc" },
     ],
     links: [
-      { rel: "stylesheet", href: isPwe ? pweCss : appCss },
+      { rel: "stylesheet", href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       ...(isPwe ? [] : [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]),
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
@@ -107,13 +116,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      ...(isServicePerfRoute ? [
+        { rel: "preload", href: "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+        { rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      ] : []),
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        ...(isServicePerfRoute ? { media: "print", id: "0web-fonts" } : {}),
       },
     ],
     scripts: [
       { children: HYDRATION_GUARD_SCRIPT },
+      ...(isServicePerfRoute ? [{
+        children: `(() => { const link = document.getElementById("0web-fonts"); if (!link) return; const activate = () => { link.media = "all"; }; if (link.sheet) activate(); else link.addEventListener("load", activate, { once: true }); })();`,
+      }] : []),
       ...(!isPwe ? [{ children: FUNNEL_EARLY_CLICK_SCRIPT }] : []),
       {
         type: "application/ld+json",

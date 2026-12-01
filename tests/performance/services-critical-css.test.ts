@@ -1,0 +1,28 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+
+const rootRoute = readFileSync("src/routes/__root.tsx", "utf8");
+const serviceCss = readFileSync("src/styles/services.css", "utf8");
+const serviceIndex = readFileSync("src/routes/servicos.index.tsx", "utf8");
+const globalCss = readFileSync("src/styles.css", "utf8");
+
+test("service routes use scoped CSS while global stylesheet remains the default", () => {
+  expect(rootRoute).toContain('import servicesCss from "../styles/services.css?url";');
+  expect(rootRoute).toContain("isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
+  expect(serviceCss).toContain('@source "../routes/servicos.index.tsx";');
+  expect(serviceCss).toContain('@source "../routes/servicos.$slug.tsx";');
+  expect(serviceCss).toContain('@source "../components/site";');
+  expect(serviceCss).not.toContain('@source "../src";');
+  expect(globalCss).toContain('@source "../src";');
+});
+
+test("PWE and Home keep their existing stylesheet selection", () => {
+  expect(rootRoute).toContain('String(match.routeId) === "/presenca-web-essencial"');
+  expect(rootRoute).toContain("isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
+});
+
+test("non-critical service integrations are deferred", () => {
+  expect(serviceIndex).not.toContain('import { useWebMCP } from "use-webmcp-tool";');
+  expect(serviceIndex).toContain("ServicesWebMcpRegistration");
+  expect(serviceIndex).toContain("webMcpReady");
+});
