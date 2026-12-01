@@ -7,6 +7,7 @@
 - **Conciliação:** PR #581 integrada à main (merge `32df6148`); PR #582 retargetada para main e branch atualizada com merge commit. PR #561 não integrada devido à divergência de 44 commits e falhas Lighthouse/portfolio-gates no último SHA conhecido.
 - **Eficiência de CI:** adicionado escopo estrito para mudanças apenas da Home (Home + índice do portfólio), preservando os thresholds Lighthouse e os gates visuais/acessibilidade; E2E de pop-up/funil de portfólios é omitido somente quando nenhuma superfície de cliente foi alterada. Teste fail-closed cobre fallback ao escopo global.
 - **Aprovação visual R1:** capturas Home desktop 1280x900, tablet 834x1112 e mobile 393x852 inspecionadas; hashes exatos registrados em `tests/visual/approved-hashes.json` com run 46594686714/artifact 15461850006. Apenas a Home recebe aprovação explícita; baselines binárias e threshold global de 2% não foram alterados. Reexecução do visual gate pendente.
+- **Correção do gate unitário:** atualizada a asserção da aprovação visual da Home para os hashes R1 desktop/tablet/mobile. O primeiro rerun apontou apenas a expectativa antiga vinculada à evidência da PR #581; nenhum código de runtime foi alterado nesta correção.
 - **Validação:** CI/QA vinculados ao HEAD reconciliado; estado `PENDING` até conclusão dos workflows. Não alegar build, visual QA, performance, merge ou publicação sem evidência.
 
 # Skill changelog / usage log

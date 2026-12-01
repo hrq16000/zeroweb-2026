@@ -83,6 +83,7 @@ Nenhuma dependência ou CLI foi instalada. Nenhum Max Mode ou operação paga do
 - O primeiro visual gate apontou diferenças esperadas do novo hero: Home desktop 17,03%, tablet 81,71%, mobile 72,75%. O índice do portfólio permaneceu dentro do baseline desktop/tablet e com mobile já aprovado.
 - Capturas do artifact 15461850006 (run 46594686714) foram abertas e inspecionadas em 1280x900, 834x1112 e 393x852. Headline, CTAs, hierarquia, painel e quebras responsivas estão legíveis; sem overflow horizontal, corte ou sobreposição visível.
 - Os hashes exatos foram registrados para Home em tests/visual/approved-hashes.json. A aprovação é específica dos pixels revisados; não altera baselines binárias nem o threshold global de 2%.
+- O primeiro rerun apontou uma asserção unitária que ainda esperava a evidência anterior da Home (PR #581); o teste foi atualizado para os hashes R1. A falha era de expectativa de teste, sem alteração de runtime.
 - A execução CI seguinte deve confirmar os hashes aprovados antes de qualquer merge.
 
 ## 10. Validação e estado de release
