@@ -155,7 +155,6 @@ const globalBlockMiddleware = createMiddleware().server(async ({ next, request }
   if (!hasSupabaseAdminConfig()) return next();
   try {
     const url = new URL(request.url);
-    if (url.pathname === "/presenca-web-essencial" || url.pathname === "/r/presenca-web-essencial") return next();
     if (request.method !== "GET" || shouldSkip(url.pathname)) return next();
 
     const headers = request.headers;

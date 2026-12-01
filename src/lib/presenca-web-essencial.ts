@@ -71,8 +71,8 @@ export const PWE_FAQ = [
     a: "O pacote inclui uma manutenção mensal do site. O tipo de ajuste e os materiais necessários são alinhados previamente com a equipe.",
   },
   {
-    q: "A hospedagem está incluída?",
-    a: "Sim. A hospedagem está incluída no pacote. As condições técnicas são apresentadas no alinhamento do projeto.",
+    q: "Quanto tempo leva para o site ficar pronto?",
+    a: "O prazo depende do material, dos acessos e do escopo aprovado. A equipe confirma a previsão no alinhamento inicial, antes de começar.",
   },
   {
     q: "Como funciona o impulsionamento de R$ 50?",

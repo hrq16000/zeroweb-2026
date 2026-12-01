@@ -7,11 +7,9 @@ import {
   CheckCircle2,
   ChevronDown,
   Cloud,
-  Code2,
   Gift,
   Globe,
   Instagram,
-  Laptop,
   Menu,
   MessageCircle,
   Megaphone,
@@ -19,16 +17,17 @@ import {
   Rocket,
   Settings,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   X,
-  Zap,
 } from "lucide-react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
+  DialogOverlay,
+  DialogPortal,
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
@@ -363,15 +362,17 @@ function PresencaWebEssencialPage() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--pwe-navy)]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           <Link to="/" aria-label="0WEB — início" className="flex shrink-0 items-center">
-            <img
-              src="/0web-logo.png"
-              alt="0WEB — Do zero ao digital"
-              width={920}
-              height={250}
-              fetchPriority="high"
-              decoding="async"
-              className="h-auto w-[150px] sm:w-[190px]"
-            />
+            <span className="rounded-xl bg-white px-2 py-1 shadow-lg sm:px-3">
+              <img
+                src="/0web-logo.png"
+                alt="0WEB — Do zero ao digital"
+                width={920}
+                height={250}
+                fetchPriority="high"
+                decoding="async"
+                className="h-auto w-[142px] sm:w-[178px]"
+              />
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm text-[var(--pwe-muted)] md:flex" aria-label="Navegação da campanha">
@@ -785,6 +786,12 @@ function PresencaWebEssencialPage() {
               <Gift className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--pwe-copper)" }} />
               <p><strong style={{ color: "var(--pwe-copper)" }}>Brinde no anual à vista:</strong> o registro do domínio está incluído. Titularidade e condições de renovação são confirmadas na proposta.</p>
             </div>
+            <p className="mt-8 text-center text-sm text-[var(--pwe-muted)]">
+              Prefere conhecer a empresa antes de escolher?{" "}
+              <Link to="/" className="font-semibold underline decoration-[var(--pwe-copper)] underline-offset-4 transition hover:text-white">
+                Conheça a 0WEB <ArrowRight className="inline h-3.5 w-3.5" />
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -853,7 +860,7 @@ function PresencaWebEssencialPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:grid-cols-[1fr_auto] sm:items-end lg:px-8">
           <div>
             <Link to="/" aria-label="0WEB — início" className="inline-flex">
-              <img src="/0web-logo.png" alt="0WEB — Do zero ao digital" width={920} height={250} className="h-auto w-[170px]" loading="lazy" decoding="async" />
+              <span className="rounded-xl bg-white px-3 py-1.5 shadow-lg"><img src="/0web-logo.png" alt="0WEB — Do zero ao digital" width={920} height={250} className="h-auto w-[160px]" loading="lazy" decoding="async" /></span>
             </Link>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--pwe-muted)]">
               Sites · Marketing · IA & Automação · SaaS
@@ -889,7 +896,7 @@ function PresencaWebEssencialPage() {
       ) : null}
 
       <Dialog open={funnelOpen} onOpenChange={closeFunnel}>
-        <DialogContent className="max-w-xl border border-cyan-300/30 bg-[var(--pwe-navy)] p-0 text-white sm:rounded-3xl">
+        <DialogContent className="max-w-xl border border-cyan-300/30 p-0 text-white sm:rounded-3xl" style={{ backgroundColor: "#0A1A3A", borderColor: "rgba(0,212,255,.3)", "--pwe-navy": "#0A1A3A", "--pwe-cyan": "#00D4FF", "--pwe-copper": "#C9A05C" } as CSSProperties}>
           <div className="p-6 sm:p-8">
             <DialogHeader>
               <p className="text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: "var(--pwe-copper)" }}>Etapa {step} de 3</p>
@@ -901,7 +908,7 @@ function PresencaWebEssencialPage() {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10" aria-label="Progresso do formulário">
+            <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Progresso do formulário" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step * 33.333}>
               <div className="h-full rounded-full transition-all duration-300" style={{ width: step === 1 ? "33.333%" : step === 2 ? "66.666%" : "100%", backgroundColor: "var(--pwe-cyan)" }} />
             </div>
 
@@ -1026,7 +1033,12 @@ function PresencaWebEssencialPage() {
       </Dialog>
 
       <Dialog open={exitOpen} onOpenChange={setExitOpen}>
-        <DialogContent className="w-[90vw] max-w-[400px] border-2 border-[var(--pwe-copper)] bg-[var(--pwe-navy)] text-white sm:rounded-3xl">
+        <DialogPortal>
+          <DialogOverlay className="bg-black/60 duration-300" />
+          <DialogPrimitive.Content
+            className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-3xl border-2 p-6 text-white shadow-2xl outline-none duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0"
+            style={{ backgroundColor: "#0A1A3A", borderColor: "#C9A05C" }}
+          >
           <DialogHeader>
             <p className="text-xs font-bold uppercase tracking-[.18em]" style={{ color: "var(--pwe-copper)" }}>Antes de sair</p>
             <DialogTitle className="font-display text-xl font-bold text-white">No anual à vista, você paga 10 meses e utiliza 12.</DialogTitle>
@@ -1038,11 +1050,15 @@ function PresencaWebEssencialPage() {
             type="button"
             onClick={() => { setExitOpen(false); openFunnel("anual"); }}
             className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 font-bold text-slate-950"
-            style={{ backgroundColor: "var(--pwe-cyan)" }}
+            style={{ backgroundColor: "#00D4FF" }}
           >
             Quero conhecer o anual <ArrowRight className="h-4 w-4" />
           </button>
-        </DialogContent>
+          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Fechar oferta">
+            <X className="h-4 w-4" />
+          </DialogPrimitive.Close>
+        </DialogPrimitive.Content>
+        </DialogPortal>
       </Dialog>
     </div>
   );

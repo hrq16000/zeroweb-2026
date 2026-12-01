@@ -196,7 +196,7 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
         const { whatsappNumber } = getOperationalContact();
         const destination = normalizePwePhone(whatsappNumber ?? "");
         if (destination.length < 10 || destination.length > 15) {
-          return htmlResponse(503, "Canal de atendimento indisponível", "Sua solicitação foi recebida nesta página, mas o WhatsApp institucional não está configurado no momento. Tente novamente mais tarde ou acesse 0web.com.br.");
+          return htmlResponse(503, "Canal de atendimento indisponível", "Não foi possível encaminhar sua solicitação pelo WhatsApp porque o canal institucional não está configurado no momento. Acesse 0web.com.br ou tente novamente mais tarde.");
         }
 
         const message = buildPresencaWebMessage({
