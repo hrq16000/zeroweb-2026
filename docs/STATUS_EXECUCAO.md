@@ -1,3 +1,21 @@
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação e reconciliação final
+
+- **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
+- **PR/base:** PR #582; base atual da main na reconciliação: bbd5cc867318137b07aa2ff61c1be354e6939090. Branch feat/home-agencia-integrada-r1-20261201 reconciliada com a main sem reescrever histórico.
+- **HEAD anterior homologado:** f6171d66d9e2d478d5ecf16f1596180604a56e9c; cinco workflows SUCCESS. Lighthouse attempt 2 PASS: Home 0,90; Serviços 0,94; Portfólio 0,93; Mapa 0,96. Typecheck, unit tests, validadores, build, SSR/hidratação, axe-core, indexabilidade e regressão visual PASS.
+- **Conciliação da main:** preservados os commits 3cbadeac7c298d97b68936362f7f7649b56dbb00 e bbd5cc867318137b07aa2ff61c1be354e6939090. Alterações exclusivas em src/integrations/supabase/previewAuthStorage.ts (fallback seguro quando localStorage está bloqueado) e src/config/portfolio-admin-seed.json (mídias adicionais de Dona Lucy Salgados). Nenhum caminho sobreposto com a Home R1; os dois deltas foram incorporados à branch como segundo pai de um merge commit, sem sobrescrita.
+- **CI da main consultado:** build-validate, hidratação, Lighthouse, SEO/JSON-LD e New Portfolio Publication Gate SUCCESS. Portfolio-gates run 46655481753 estava em execução durante a reconciliação. RLS Security Gate run 46655482481 falhou no preflight por ausência da credencial obrigatória; as etapas reais de RLS foram SKIPPED, portanto não houve teste RLS executado nem finding de política.
+- **Próximo gate:** executar validação completa do HEAD reconciliado, com resolvedor visual em escopo global por incluir a alteração compartilhada previewAuthStorage. Não afrouxar thresholds, não regravar baselines e não reexecutar testes de forma redundante. Integrar PR #582 somente após os gates aplicáveis do HEAD combinado estarem verdes ou bloqueios ambientais estarem explicitamente classificados e aceitos.
+- **Revisão da Home:** diff restrito à experiência da Home, rota, scripts de escopo, testes e documentação. Preservados Header/Footer, rotas, catálogo/preços dinâmicos, projetos reais, CTA/funil canônico, analytics, consentimento, schemas e integrações. Sem alteração de banco ou dependências.
+- **Revisão visual:** capturas de referência inspecionadas em 1280×900, 834×1112 e 393×852 no run 46594686714, artifact 15461850006; hashes exatos aprovados para a Home. Baselines binárias e limite global de 2% preservados.
+- **Revisões automáticas:** Codex Review não concluiu por limite de uso; CodeRabbit não iniciou por regra de elegibilidade do repositório. Revisão manual sem findings P0/P1 e sem threads inline pendentes.
+- **Publicação separada — NÃO REALIZADA:** vercel.json mantém git.deploymentEnabled: false. Production READY consultado: dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1 e às alterações recentes da main. Projeto Vercel live=false. Vercel informa 0web.com.br como domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o apex está configurado no projeto para redirecionar 308 a www, enquanto o canonical da aplicação permanece no apex. A Home pública consultada ainda não corresponde à R1.
+- **Release:** nenhuma alteração de DNS, deployment ou alias nesta rodada. A publicação exige alinhamento de origem/DNS/canonical, confirmação do host oficial, rollback e autorização específica.
+
+---
+
+
+
 # 0WEB — Continuidade de execução
 
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)

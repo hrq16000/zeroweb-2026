@@ -13,14 +13,15 @@ describe("aprovação visual criptográfica", () => {
     expect(source).toContain('createHash("sha256")');
   });
 
-  test("Home tablet/mobile approval is tied to the reviewed navigation evidence", () => {
-    expect(home.evidence.runId).toBe(46589908526);
-    expect(home.evidence.artifactId).toBe(15459595808);
-    expect(home.evidence.artifactDigest).toBe("sha256:98dbf0cfae9f8ca188dc57e917ea500e596612a32c225a5d05d283108db6bb74");
-    expect(home.evidence.headSha).toBe("3abd52e4c51178a9ad50aae678d470f032f10d7c");
-    expect(Object.keys(home.viewports).sort()).toEqual(["mobile", "tablet"]);
-    expect(home.viewports.tablet.pixelSha256).toBe("f830100b7516995a5c5379ca5446ee2b87adfa9c84227dd1c79cdca75c155047");
-    expect(home.viewports.mobile.pixelSha256).toBe("c2a420075451d12f24f06fbbd8caddef2cd4ccfe0b93d021b6e9a3329e69616f");
+  test("Home desktop/tablet/mobile approval is tied to the reviewed R1 evidence", () => {
+    expect(home.evidence.runId).toBe(46594686714);
+    expect(home.evidence.artifactId).toBe(15461850006);
+    expect(home.evidence.artifactDigest).toBe("sha256:8decc805fc1517197be758bceeb1524880ef84ae787fa9d0a9be4af541e0c73c");
+    expect(home.evidence.headSha).toBe("dfe1f8ce57a62421ab4935bf0d7a8db242f30ff3");
+    expect(Object.keys(home.viewports).sort()).toEqual(["desktop", "mobile", "tablet"]);
+    expect(home.viewports.desktop.pixelSha256).toBe("e54c185a2640ffea9e2f987fc5697cc6cccd2cfdc86525f1bc2f98582a1dfe5c");
+    expect(home.viewports.tablet.pixelSha256).toBe("3156564ff01c9618941172f390e064e8bb1eefe0942532ce45578f10823c7f11");
+    expect(home.viewports.mobile.pixelSha256).toBe("1cf06f43d0f89af9fef7e1993e6186a0533a710db3f8f98181628f37cb27f02c");
   });
 
   test("evidência A&G é rastreável ao run revisado", () => {
