@@ -117,20 +117,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      ...(isServicePerfRoute ? [
+      ...((isPwe || isServicePerfRoute) ? [
         { rel: "preload", href: "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
         { rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
       ] : []),
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
-        ...(isServicePerfRoute ? { media: "print", id: "0web-fonts" } : {}),
+        ...((isPwe || isServicePerfRoute) ? { media: "print", id: "0web-fonts" } : {}),
       },
     ],
     scripts: [
       { children: HYDRATION_GUARD_SCRIPT },
-      ...(isServicePerfRoute ? [{
-        children: `(() => { const link = document.getElementById("0web-fonts"); if (!link) return; const activate = () => { link.media = "all"; }; if (link.sheet) activate(); else link.addEventListener("load", activate, { once: true }); })();`,
+      ...((isPwe || isServicePerfRoute) ? [{
+        children: `(() => { const link = document.getElementById("0web-fonts"); if (!link) return; const activate = () => { link.media = "all"; }; if (document.readyState === "complete") activate(); else window.addEventListener("load", activate, { once: true }); })();`,
       }] : []),
       ...(!isPwe ? [{ children: FUNNEL_EARLY_CLICK_SCRIPT }] : []),
       {
