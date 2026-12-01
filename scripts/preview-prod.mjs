@@ -48,6 +48,7 @@ const PASSTHROUGH = {
   SUPABASE_PUBLISHABLE_KEY:
     process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_PUBLISHABLE_KEY,
   SUPABASE_PROJECT_ID: process.env.SUPABASE_PROJECT_ID ?? process.env.VITE_SUPABASE_PROJECT_ID,
+  LHCI_ALLOW_INDEXABLE_LOCAL: process.env.LHCI_ALLOW_INDEXABLE_LOCAL === "1" ? "1" : undefined,
 };
 
 // Opcional: só existe quando o ambiente realmente fornece a credencial.
