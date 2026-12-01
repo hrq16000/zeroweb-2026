@@ -59,3 +59,8 @@ A navegação institucional compartilha Header/Footer apenas nas superfícies in
 - Typecheck, unit tests, privacidade, brand integrity, link previews, ícones, indexabilidade e acessibilidade continuam ativos.
 
 O classificador falha fechado: qualquer arquivo fora da allowlist ou mudança adicional em shell/rota de portfólio restaura o escopo global.
+
+
+## Regressão visual — aprovação responsiva rastreável
+
+No run `46589908526`, a Home desktop passou (0,14%) e o índice do portfólio passou/permaneceu aprovado nos três viewports. As capturas Home tablet/mobile foram revisadas; o hero responsivo já existia no branch base e não foi alterado por esta PR. Somente os hashes exatos destas duas capturas foram adicionados a `tests/visual/approved-hashes.json`, com artefato `15459595808` e digest registrado. As imagens de baseline e o limite global de 2% não foram alterados.
