@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import pweCss from "../styles/pwe.css?url";
 import faviconAsset from "../assets/favicon-0web.png.asset.json";
 import { AnalyticsBootstrap } from "../components/site/AnalyticsBootstrap";
-import { TelemetryPageView } from "../components/site/TelemetryPageView";
 import { RouteLoader } from "../components/site/RouteLoader";
 import { HYDRATION_GUARD_SCRIPT } from "@/lib/hydration-guard";
 import { FUNNEL_EARLY_CLICK_SCRIPT } from "@/lib/funnel-early-click";
@@ -27,6 +26,9 @@ const ErrorState = lazy(() =>
 );
 const GlobalAppShell = lazy(() =>
   import("../components/site/GlobalAppShell").then(({ GlobalAppShell }) => ({ default: GlobalAppShell })),
+);
+const TelemetryPageView = lazy(() =>
+  import("../components/site/TelemetryPageView").then(({ TelemetryPageView }) => ({ default: TelemetryPageView })),
 );
 
 // 404 chrome is not needed on successful routes; keep its modules out of the shared entry chunk.
@@ -112,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { children: HYDRATION_GUARD_SCRIPT },
-      { children: FUNNEL_EARLY_CLICK_SCRIPT },
+      ...(!isPwe ? [{ children: FUNNEL_EARLY_CLICK_SCRIPT }] : []),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -224,7 +226,7 @@ function RootComponent() {
   return (
     <>
       <AnalyticsBootstrap />
-      <TelemetryPageView />
+      {!isPwe ? <Suspense fallback={null}><TelemetryPageView /></Suspense> : null}
       <ScrollToTop />
       <RouteLoader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
