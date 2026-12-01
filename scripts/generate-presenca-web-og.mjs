@@ -2,6 +2,8 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+const offerConfig = JSON.parse(await readFile(resolve("src/config/presenca-web-essencial.json"), "utf8"));
+const monthlyPriceLabel = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(offerConfig.monthlyInstallment);
 
 const logoPath = resolve("public/0web-logo.png");
 const outputPath = resolve("public/og-presenca-web-essencial.jpg");
@@ -28,7 +30,7 @@ const svg = [
   '<text x="68" y="430" fill="#ffffff" font-family="Arial,sans-serif" font-size="48" font-weight="800">não vê retorno?</text>',
   '<text x="68" y="480" fill="#B8C5D6" font-family="Arial,sans-serif" font-size="22">Saia do improviso. Tenha presença digital profissional.</text>',
   '<rect x="68" y="520" width="365" height="70" rx="18" fill="url(#cyan)"/>',
-  '<text x="92" y="565" fill="#07142f" font-family="Arial,sans-serif" font-size="31" font-weight="800">R$ 299,99/mês</text>',
+  '<text x="92" y="565" fill="#07142f" font-family="Arial,sans-serif" font-size="31" font-weight="800">' + monthlyPriceLabel + '/mês</text>',
   '<text x="470" y="560" fill="#ffffff" font-family="Arial,sans-serif" font-size="19" font-weight="700">Saiba mais em 0web.com.br</text>',
   '<g transform="translate(760 120)">',
   '<rect x="0" y="0" width="360" height="260" rx="22" fill="#07101f" stroke="#00D4FF" stroke-width="3"/>',

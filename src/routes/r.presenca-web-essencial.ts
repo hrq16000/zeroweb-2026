@@ -21,6 +21,10 @@ const LeadSchema = z.object({
   utm_content: z.string().max(120).optional().default(""),
 });
 
+function cleanLeadField(value: string, maxLength: number): string {
+  return value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
 const rateBuckets = new Map<string, number[]>();
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
@@ -130,17 +134,17 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
         }
 
         const raw = {
-          name: String(form.get("name") ?? ""),
-          whatsapp: String(form.get("whatsapp") ?? ""),
-          email: String(form.get("email") ?? ""),
+          name: cleanLeadField(String(form.get("name") ?? ""), 100),
+          whatsapp: String(form.get("whatsapp") ?? "").trim(),
+          email: cleanLeadField(String(form.get("email") ?? ""), 254),
           moment: String(form.get("moment") ?? ""),
           plan: String(form.get("plan") ?? ""),
           consent: String(form.get("consent") ?? ""),
           company_site: String(form.get("company_site") ?? ""),
-          utm_source: String(form.get("utm_source") ?? ""),
-          utm_medium: String(form.get("utm_medium") ?? ""),
-          utm_campaign: String(form.get("utm_campaign") ?? "presenca-web-essencial"),
-          utm_content: String(form.get("utm_content") ?? ""),
+          utm_source: cleanLeadField(String(form.get("utm_source") ?? ""), 120),
+          utm_medium: cleanLeadField(String(form.get("utm_medium") ?? ""), 120),
+          utm_campaign: cleanLeadField(String(form.get("utm_campaign") ?? "presenca-web-essencial"), 120),
+          utm_content: cleanLeadField(String(form.get("utm_content") ?? ""), 120),
         };
 
         if (raw.company_site.trim()) {

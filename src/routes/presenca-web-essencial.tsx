@@ -101,7 +101,7 @@ const BENEFITS = [
   {
     number: "05",
     icon: Megaphone,
-    title: "R$ 50/mês em impulsionamento pago",
+    title: "{formatPweCurrency(PWE_OFFER.boostMonthly)}/mês em impulsionamento pago",
     description: "Verba mensal de impulsionamento incluída no pacote.",
   },
 ];
@@ -199,7 +199,7 @@ export const Route = createFileRoute("/presenca-web-essencial")({
                   name: "Plano mensal",
                   price: String(PWE_OFFER.monthly.installment),
                   priceCurrency: "BRL",
-                  description: "12 pagamentos mensais de R$ 299,99, total de R$ 3.599,88.",
+                  description: PWE_OFFER.monthly.installments + " pagamentos mensais de " + formatPweCurrency(PWE_OFFER.monthly.installment) + ", total de " + formatPweCurrency(PWE_OFFER.monthly.total) + ".",
                   url: PAGE_URL,
                 },
                 {
@@ -207,7 +207,7 @@ export const Route = createFileRoute("/presenca-web-essencial")({
                   name: "Plano anual à vista",
                   price: String(PWE_OFFER.annual.price),
                   priceCurrency: "BRL",
-                  description: "12 meses pelo valor de 10 meses, com registro do domínio como brinde.",
+                  description: PWE_OFFER.annual.months + " meses pelo valor de " + PWE_OFFER.annual.paidMonths + " meses, com registro do domínio como brinde.",
                   url: PAGE_URL,
                 },
               ],
@@ -458,7 +458,7 @@ function PresencaWebEssencialPage() {
                 <div className="max-w-xs rounded-2xl border border-[var(--pwe-copper)]/50 bg-[var(--pwe-copper)]/10 px-4 py-3 text-sm text-white">
                   <span className="font-bold" style={{ color: "var(--pwe-copper)" }}>🎁 No anual à vista:</span>
                   <br />
-                  pague 10 meses, utilize 12 e ganhe o registro do domínio.
+                  pague {PWE_OFFER.annual.paidMonths} meses, utilize {PWE_OFFER.annual.months} e ganhe o registro do domínio.
                 </div>
               </div>
 
@@ -739,7 +739,7 @@ function PresencaWebEssencialPage() {
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Site e hospedagem inclusos</li>
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Uma manutenção mensal</li>
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Quatro postagens por mês</li>
-                  <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> R$ 50/mês em impulsionamento</li>
+                  <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> {formatPweCurrency(PWE_OFFER.boostMonthly)}/mês em impulsionamento</li>
                 </ul>
                 <button
                   type="button"
@@ -760,8 +760,8 @@ function PresencaWebEssencialPage() {
                 <p className="mt-5 font-display text-4xl font-bold">{formatPweCurrency(PWE_OFFER.annual.price)}</p>
                 <p className="mt-2 text-sm text-[var(--pwe-muted)]">Pagamento anual à vista · 12 meses</p>
                 <div className="mt-6 rounded-xl p-4 text-slate-950" style={{ backgroundColor: "var(--pwe-copper)" }}>
-                  <p className="text-xs font-bold uppercase tracking-wider">Pague o equivalente a 10 meses</p>
-                  <p className="mt-1 text-lg font-black">Utilize 12 meses + domínio como brinde</p>
+                  <p className="text-xs font-bold uppercase tracking-wider">Pague o equivalente a {PWE_OFFER.annual.paidMonths} meses</p>
+                  <p className="mt-1 text-lg font-black">Utilize {PWE_OFFER.annual.months} meses + domínio como brinde</p>
                 </div>
                 <p className="mt-5 text-sm text-white/80">
                   Economia de <strong className="text-white">{formatPweCurrency(PWE_OFFER.annual.savings)}</strong> em relação aos 12 pagamentos mensais.
@@ -769,7 +769,7 @@ function PresencaWebEssencialPage() {
                 <ul className="mt-5 space-y-3 text-sm text-white/85">
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Os mesmos benefícios do pacote</li>
                   <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> Registro do domínio como brinde</li>
-                  <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> 12 meses de pacote</li>
+                  <li className="flex gap-2"><Check className="h-4 w-4 shrink-0" style={{ color: "var(--pwe-cyan)" }} /> {PWE_OFFER.annual.months} meses de pacote</li>
                 </ul>
                 <button
                   type="button"
@@ -881,7 +881,7 @@ function PresencaWebEssencialPage() {
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div>
               <p className="text-[10px] uppercase tracking-wider text-[var(--pwe-muted)]">Pacote essencial</p>
-              <p className="font-display text-lg font-bold" style={{ color: "var(--pwe-cyan)" }}>R$ 299,99/mês</p>
+              <p className="font-display text-lg font-bold" style={{ color: "var(--pwe-cyan)" }}>{formatPweCurrency(PWE_OFFER.monthly.installment)}/mês</p>
             </div>
             <button
               type="button"
@@ -1041,7 +1041,7 @@ function PresencaWebEssencialPage() {
           >
           <DialogHeader>
             <p className="text-xs font-bold uppercase tracking-[.18em]" style={{ color: "var(--pwe-copper)" }}>Antes de sair</p>
-            <DialogTitle className="font-display text-xl font-bold text-white">No anual à vista, você paga 10 meses e utiliza 12.</DialogTitle>
+            <DialogTitle className="font-display text-xl font-bold text-white">No anual à vista, você paga {PWE_OFFER.annual.paidMonths} meses e utiliza {PWE_OFFER.annual.months}.</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed text-slate-300">
               E ainda recebe o registro do domínio como brinde.
             </DialogDescription>

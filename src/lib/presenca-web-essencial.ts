@@ -1,17 +1,20 @@
+import offerConfig from "@/config/presenca-web-essencial.json";
+
 export const PRESENCA_WEB_PATH = "/presenca-web-essencial";
 
 export const PWE_OFFER = {
   monthly: {
-    installment: 299.99,
-    installments: 12,
-    total: 3599.88,
+    installment: offerConfig.monthlyInstallment,
+    installments: offerConfig.monthlyInstallments,
+    total: offerConfig.monthlyInstallment * offerConfig.monthlyInstallments,
   },
   annual: {
-    price: 2999.9,
-    months: 12,
-    paidMonths: 10,
-    savings: 599.98,
+    price: offerConfig.annualPrice,
+    months: offerConfig.annualMonths,
+    paidMonths: offerConfig.annualPaidMonths,
+    savings: offerConfig.monthlyInstallment * offerConfig.monthlyInstallments - offerConfig.annualPrice,
   },
+  boostMonthly: offerConfig.boostMonthly,
 } as const;
 
 export const PWE_MOMENT_VALUES = [
@@ -47,12 +50,12 @@ export const PWE_PLANS: { value: PwePlan; label: string; detail: string }[] = [
   {
     value: "mensal",
     label: "Plano mensal",
-    detail: "12 pagamentos de R$ 299,99.",
+    detail: "12 pagamentos de " + formatPweCurrency(PWE_OFFER.monthly.installment) + ".",
   },
   {
     value: "anual",
     label: "Anual à vista",
-    detail: "R$ 2.999,90 + registro do domínio como brinde.",
+    detail: formatPweCurrency(PWE_OFFER.annual.price) + " + registro do domínio como brinde.",
   },
   {
     value: "orientacao",
@@ -76,7 +79,7 @@ export const PWE_FAQ = [
   },
   {
     q: "Como funciona o impulsionamento de R$ 50?",
-    a: "O pacote contempla R$ 50 mensais em impulsionamento pago. A plataforma e a forma de veiculação são alinhadas antes da campanha.",
+    a: "O pacote contempla " + formatPweCurrency(PWE_OFFER.boostMonthly) + " mensais em impulsionamento pago. A plataforma e a forma de veiculação são alinhadas antes da campanha.",
   },
   {
     q: "Como funciona o domínio grátis?",
@@ -84,7 +87,7 @@ export const PWE_FAQ = [
   },
   {
     q: "Quais são as condições de pagamento e cancelamento?",
-    a: "O plano mensal está apresentado em 12 pagamentos de R$ 299,99. O anual à vista custa R$ 2.999,90. As condições de vigência e cancelamento são formalizadas na proposta antes da contratação.",
+    a: "O plano mensal está apresentado em " + PWE_OFFER.monthly.installments + " pagamentos de " + formatPweCurrency(PWE_OFFER.monthly.installment) + ". O anual à vista custa " + formatPweCurrency(PWE_OFFER.annual.price) + ". As condições de vigência e cancelamento são formalizadas na proposta antes da contratação.",
   },
 ] as const;
 
@@ -107,6 +110,11 @@ export function normalizePwePhone(value: string): string {
   return value.replace(/\D/g, "");
 }
 
+
+function cleanMessageField(value: string, maxLength = 180): string {
+  return value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
 export function buildPresencaWebMessage(input: {
   name: string;
   whatsapp: string;
@@ -119,15 +127,15 @@ export function buildPresencaWebMessage(input: {
   const lines = [
     "Olá! Quero saber mais sobre o Pacote Presença Web Essencial da 0WEB.",
     "",
-    "Nome: " + input.name,
-    "Meu WhatsApp: " + input.whatsapp,
-    "E-mail: " + input.email,
+    "Nome: " + cleanMessageField(input.name, 100),
+    "Meu WhatsApp: " + cleanMessageField(input.whatsapp, 20),
+    "E-mail: " + cleanMessageField(input.email, 254),
     "Momento atual: " + getPweMomentLabel(input.moment),
     "Plano de interesse: " + getPwePlanLabel(input.plan),
   ];
 
-  if (input.utmSource) lines.push("Origem: " + input.utmSource);
-  if (input.utmCampaign) lines.push("Campanha: " + input.utmCampaign);
+  if (input.utmSource) lines.push("Origem: " + cleanMessageField(input.utmSource, 120));
+  if (input.utmCampaign) lines.push("Campanha: " + cleanMessageField(input.utmCampaign, 120));
 
   lines.push("", "Gostaria de conversar sobre os próximos passos.");
   return lines.join("\n");
