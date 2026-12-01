@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import type { PrototypeSite } from "./sites.$vertical";
+import { PrototypeSite } from "./sites.$vertical";
 
 
 
@@ -25,7 +25,10 @@ import { bookingIntent } from "@/lib/portfolio-funnel-context";
 
 /** Metadados dos projetos criados pelo painel: 100% derivados dos dados salvos. */
 async function managedHead(project: ManagedProject) {
-  const { absUrl } = await import("@/lib/seo");
+  const [{ absUrl }, { breadcrumbNode, graph, organizationNode }] = await Promise.all([
+    import("@/lib/seo"),
+    import("@/lib/portfolio-seo"),
+  ]);
   const isInfinitoSpa = project.slug === "infinito-spa";
   const url = project.canonicalUrl;
   const social = project.socialImage
