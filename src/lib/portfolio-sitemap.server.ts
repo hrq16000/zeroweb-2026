@@ -50,7 +50,7 @@ export function normalizePortfolioSitemapOverride(
 /** Projetos autorais indexáveis da 0WEB que NÃO se passam por clientes oficiais.
  * Separados do catálogo comercial para preservar governança de clientes.
  */
-const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center"] as const;
+const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center", "vidracaria-california"] as const;
 
 const knownSlugs = new Set([
   ...(portfolioCatalog as CatalogItem[]).map((item) => item.slug),

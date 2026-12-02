@@ -17,5 +17,30 @@
     "fallbackImage": "/og-default.jpg",
     "metrics": "Projeto demonstrativo",
     "summary": "Projeto demonstrativo de site para o São Francisco Pet Center no Bom Jesus, São José dos Pinhais. Não é o site oficial do estabelecimento; a foto do card é ilustrativa."
+  },
+  {
+    "slug": "vidracaria-california",
+    "clientKey": "vidracaria-california",
+    "title": "Vidraçaria Califórnia",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "vidraçaria",
+      "box",
+      "vidros",
+      "espelhos",
+      "bairro alto"
+    ],
+    "subtitle": "Simulador de orçamento para uma vidraçaria no Bairro Alto",
+    "location": "Bairro Alto · Curitiba — PR",
+    "badge": "Demonstração 0WEB",
+    "image": "/images/vidracaria-california/capa-demonstracao.jpg",
+    "fallbackImage": "/og-default.jpg",
+    "metrics": "Projeto demonstrativo",
+    "summary": "Estudo independente da 0WEB para a Vidraçaria Califórnia, no Bairro Alto. Experimente um fluxo de orçamento para box, vidro e espelho sem enviar dados à loja."
   }
 ]

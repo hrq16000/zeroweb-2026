@@ -1,27 +1,31 @@
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-
 const read = (path) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 const slug = "vidracaria-california";
 
-test("the demo route can only load in Vite development and stays noindex", () => {
-  const route = read("src/routes/portfolio.$slug.tsx");
-  assert.match(route, /if \(params\.slug === vidracariaDraftSlug\) \{\s*if \(!import\.meta\.env\.DEV\) throw notFound\(\);/);
-  assert.match(route, /if \(import\.meta\.env\.DEV && loaderData\?\.slug === vidracariaDraftSlug\)/);
-  assert.match(route, /name: "robots", content: "noindex, nofollow"/);
+test("the standalone editorial card resolves to the dedicated demo and its cover", () => {
+  const catalog = JSON.parse(read("src/config/portfolio-catalog-standalone.json"));
+  const cards = catalog.filter((item) => item.slug === slug);
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].badge, "Demonstração 0WEB");
+  assert.equal(cards[0].status, "published");
+  assert.equal(cards[0].live, true);
+  const route = read("src/routes/portfolio.vidracaria-california.tsx");
+  assert.match(route, /createFileRoute\("\/portfolio\/vidracaria-california"\)/);
+  assert.match(route, /rel: "canonical", href: url/);
+  assert.ok(route.includes(cards[0].image));
+  assert.ok(read("src/routeTree.gen.ts").includes(`/portfolio/${slug}`));
+  assert.ok(read("src/lib/portfolio-sitemap.server.ts").includes(`"${slug}"`));
+  assert.ok(!read("src/config/portfolio-catalog.json").includes(`"${slug}"`));
 });
 
-test("the study does not add a public catalog or sitemap listing", () => {
-  for (const file of ["src/config/portfolio-catalog.json", "src/config/portfolio-catalog-standalone.json", "src/lib/portfolio-site-registry.ts"]) {
-    assert.ok(!read(file).includes(`"${slug}"`), file);
-  }
-});
-
-test("the draft asks for no contact data and has no submission or tracking", () => {
-  const page = read("src/components/site/VidracariaCaliforniaDraftPage.tsx");
+test("the public demo keeps service context and explicitly ends without submission", () => {
+  const page = read("src/components/site/VidracariaCaliforniaDemoPage.tsx");
   assert.doesNotMatch(page, /<form\b|fetch\s*\(|localStorage|sessionStorage|wa\.me|submitPublicLead|trackEvent/i);
+  assert.match(page, /Não é o site oficial da loja/);
   assert.match(page, /setApplication\(id\)/);
   assert.match(page, /setStep\(2\)/);
-  assert.match(page, /Nenhum orçamento é solicitado à loja/);
+  assert.match(page, /setStep\(3\)/);
+  assert.match(page, /Nada foi enviado, salvo ou encaminhado à loja/);
 });

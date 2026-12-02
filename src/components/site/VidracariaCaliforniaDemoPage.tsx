@@ -9,10 +9,11 @@ const applications = [
 type Application = (typeof applications)[number]["id"];
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200";
 
-export function VidracariaCaliforniaDraftPage() {
-  const [step, setStep] = useState<0 | 1 | 2>(0);
+export function VidracariaCaliforniaDemoPage() {
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
   const [application, setApplication] = useState<Application | null>(null);
-  const [measure, setMeasure] = useState("");
+  const [width, setWidth] = useState("");
+  const [height, setHeight] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const selected = applications.find((item) => item.id === application);
 
@@ -21,7 +22,7 @@ export function VidracariaCaliforniaDraftPage() {
   }, [step]);
 
   function select(id: Application) {
-    if (application !== id) setMeasure("");
+    if (application !== id) { setWidth(""); setHeight(""); }
     setApplication(id);
     if (step === 1) heading.current?.focus();
     setStep(1);
@@ -31,7 +32,7 @@ export function VidracariaCaliforniaDraftPage() {
     <div className="min-h-dvh bg-[#101b16] text-[#e8f2e9]">
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9 sm:py-12">
         <p className="mb-6 border-b border-[#5c7666] pb-4 text-sm text-[#bdd3c1]">
-          0WEB / Estudo independente · Não é o site oficial
+          Demonstração 0WEB · Não é o site oficial da loja
         </p>
         <section className="grid items-center gap-7 pb-10 md:grid-cols-[1.1fr_1fr] md:gap-12" aria-labelledby="vidra-title">
           <div>
@@ -62,19 +63,31 @@ export function VidracariaCaliforniaDraftPage() {
             </ul>
           </section>
           <section id="vidra-demo" aria-labelledby="vidra-step" className="rounded-2xl border border-[#5c7666] bg-[#1b3026] p-5 sm:p-6">
-            <p className="mb-2 text-sm font-semibold text-[#c0d9c2]">Etapa {step + 1} de 3 · Simulação sem envio</p>
+            <p className="mb-2 text-sm font-semibold text-[#c0d9c2]">Etapa {step + 1} de 4 · Simulação sem envio</p>
             <h2 id="vidra-step" ref={heading} tabIndex={-1} className={`mb-3 font-serif text-2xl ${focusClass}`}>
-              {step === 0 ? "Escolha uma aplicação" : step === 1 ? "Descreva o projeto" : "Revise o resumo"}
+              {step === 0 ? "Escolha uma aplicação" : step === 1 ? "Descreva o projeto" : step === 2 ? "Revise o resumo" : "Simulação concluída"}
             </h2>
             {step === 0 && <p>Use uma opção da lista para começar. Nada será salvo ou encaminhado.</p>}
             {step === 1 && selected && (
               <>
                 <p className="mb-3">Aplicação: <strong>{selected.label}</strong></p>
-                <label htmlFor="vidra-measure" className="block font-semibold">Medidas aproximadas (opcional)</label>
-                <input id="vidra-measure" value={measure} onChange={(event) => setMeasure(event.target.value)} maxLength={40}
-                  aria-describedby="vidra-privacy" placeholder="Ex.: 120 cm × 180 cm"
-                  className={`my-2 block w-full rounded-lg border border-[#88a694] bg-[#101b16] px-3 py-2 text-[#e8f2e9] placeholder:text-[#a6b9ad] ${focusClass}`} />
-                <p id="vidra-privacy" className="text-sm text-[#cadacd]">Use um exemplo. Não informe nome, telefone ou endereço pessoal.</p>
+                <fieldset>
+                  <legend className="font-semibold">Medidas aproximadas em centímetros (opcional)</legend>
+                  <div className="mt-2 grid min-w-0 grid-cols-2 gap-3">
+                    {([
+                      { id: "width", label: "Largura", value: width, setValue: setWidth },
+                      { id: "height", label: "Altura", value: height, setValue: setHeight },
+                    ] as const).map((field) => (
+                      <label key={field.id} className="block min-w-0" htmlFor={`vidra-${field.id}`}>
+                        <span className="block text-sm">{field.label} (cm)</span>
+                        <input id={`vidra-${field.id}`} type="text" inputMode="numeric" pattern="[0-9]*" maxLength={4}
+                          value={field.value} onChange={(event) => field.setValue(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
+                          className={`mt-1 block w-full min-w-0 rounded-lg border border-[#88a694] bg-[#101b16] px-3 py-2 text-[#e8f2e9] ${focusClass}`} />
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <p className="mt-2 text-sm text-[#cadacd]">Use medidas de exemplo ou deixe em branco.</p>
                 <button type="button" onClick={() => setStep(2)} className={`mt-4 rounded-lg bg-lime-200 px-4 py-3 font-semibold text-[#142518] ${focusClass}`}>Revisar simulação</button>
               </>
             )}
@@ -82,10 +95,18 @@ export function VidracariaCaliforniaDraftPage() {
               <>
                 <dl className="mb-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
                   <dt>Aplicação</dt><dd className="break-words font-semibold">{selected.label}</dd>
-                  <dt>Medidas</dt><dd className="min-w-0 break-words">{measure.trim() || "Não informadas"}</dd>
+                  <dt>Medidas</dt><dd className="min-w-0 break-words">{width || height ? [width && `Largura: ${width} cm`, height && `Altura: ${height} cm`].filter(Boolean).join(" · ") : "Não informadas"}</dd>
                 </dl>
                 <p className="text-sm text-[#cadacd]">Este resumo é local. Nenhum orçamento é solicitado à loja.</p>
                 <button type="button" onClick={() => setStep(1)} className={`mt-4 rounded-lg border border-[#88a694] px-4 py-3 ${focusClass}`}>Editar detalhes</button>
+                <button type="button" onClick={() => setStep(3)} className={`ml-0 mt-3 rounded-lg bg-lime-200 px-4 py-3 font-semibold text-[#142518] sm:ml-3 ${focusClass}`}>Confirmar simulação</button>
+              </>
+            )}
+            {step === 3 && (
+              <>
+                <p role="status">Você completou o exemplo. Nada foi enviado, salvo ou encaminhado à loja.</p>
+                <button type="button" onClick={() => { setApplication(null); setWidth(""); setHeight(""); setStep(0); requestAnimationFrame(() => heading.current?.focus()); }}
+                  className={`mt-4 rounded-lg border border-[#88a694] px-4 py-3 ${focusClass}`}>Começar de novo</button>
               </>
             )}
           </section>
@@ -95,6 +116,7 @@ export function VidracariaCaliforniaDraftPage() {
           <h2 id="vidra-location" className="mb-1 font-serif text-xl">Referência de localização</h2>
           <p className="text-[#cadacd]">Rua Alberico Flores Bueno, 691, loja 4 · Bairro Alto, Curitiba/PR.</p>
         </section>
+        <footer className="mt-6 text-sm text-[#cadacd]"><a href="/portfolio" className={`underline underline-offset-4 ${focusClass}`}>Voltar à vitrine da 0WEB</a></footer>
       </main>
     </div>
   );

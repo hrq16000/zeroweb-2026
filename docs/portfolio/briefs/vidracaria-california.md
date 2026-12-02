@@ -1,11 +1,11 @@
 # Vidraçaria Califórnia · estudo 0WEB · R1
 
-Estado: **prévia de desenvolvimento**, fora do catálogo e sitemap. Não é site oficial, não recebe pedidos e não tem autorização presumida da loja.
+Escopo autorizado na R2: **demonstração editorial da 0WEB** para apresentação à loja. O catálogo independente e o sitemap editorial entram apenas após validação e publicação. Não é site oficial, não recebe pedidos e não tem autorização presumida da loja.
 
 ## Evidências e limites
 
 - Identidade e localização: placa nas fotos recebidas e duas listagens públicas concordam com Rua Alberico Flores Bueno, 691, loja 4, Bairro Alto, Curitiba/PR. [Mapa/listagem](https://avaliacoesbrasil.com/vidracaria/curitiba/vidracaria-california/) · [cadastro empresarial](https://cnpj.biz/09422022000114). Omitir CEP divergente.
-- [Diretório setorial](https://ondefica.com.br/box-vidros-e-espelhos/curitiba-pr) sustenta as categorias amplas caixa/box, vidros e espelhos. São exemplos de intenção no simulador, não promessa de oferta, instalação, prazo, preço ou garantia.
+- [Diretório setorial](https://ondefica.com.br/box-vidros-e-espelhos/curitiba-pr) sustenta as categorias amplas box, vidros e espelhos. São exemplos de intenção no simulador, não promessa de oferta, instalação, prazo, preço ou garantia.
 - Não foi identificado site ou perfil social oficial que confirme catálogo e WhatsApp de orçamento. Fotos recebidas serviram à identificação; não entram no Git, pois enquadram a rua e veículos. Não usar avaliações como prova de serviço nem copiar mídia de terceiros.
 
 ## Direções consideradas
@@ -27,9 +27,9 @@ ANTI_COPY_MATRIX: sem reutilização de layout/hero de Garagem & Girassol nem de
 
 Stack consultado: 0web-skill-router, 0web-portfolio-art-direction, 0web-experience-design-max, lifecycle, SEO individual, Git-first e composição por referências. SVG/CSS locais mantêm o rascunho sem dependências novas. Galeria social, previews hospedados, mapas incorporados e bibliotecas de motion foram descartados nesta etapa por falta de fonte oficial ou benefício proporcional.
 
-## Travas para abrir ao público
+## Travas para ativar atendimento comercial real
 
 1. Aval da loja, serviços atuais, canal comercial de destino e direitos de mídia.
 2. Cadastro gerenciado, manifesto, card/capas/editoria/SEO e funil real por cliente. Na etapa real, preservar contexto da página, atribuição autorizada e serviço já selecionado; salvar lead com consentimento, revisar e encaminhar apenas ao destino validado.
 3. Teste ponta a ponta sintético, QA de teclado e 390/768/1440, gates de publicação e smoke no host efetivo. Sem mexer em DNS, Home ou outras PRs.
-4. Neste rascunho, a rota só abre com servidor Vite em desenvolvimento. Produção devolve 404; não adiciona ficha pública, schema comercial, link externo, analytics próprio ou captação.
+4. A demonstração usa o catálogo editorial separado, seguindo o precedente São Francisco Pet Center. Não se configura cliente comercial, schema de oferta, publicidade de disponibilidade, número de telefone ou captação. O visitante pode concluir o fluxo local; medidas opcionais não saem da página.
