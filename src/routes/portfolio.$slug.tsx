@@ -27,6 +27,13 @@ import {
   resolvePortfolioSeoDescriptor,
 } from "@/lib/portfolio-seo-network";
 
+const vidracariaDraftSlug = "vidracaria-california";
+const VidracariaCaliforniaDraftPage = lazy(() =>
+  import("@/components/site/VidracariaCaliforniaDraftPage").then((module) => ({
+    default: module.VidracariaCaliforniaDraftPage,
+  })),
+);
+
 /** Metadados dos projetos criados pelo painel: 100% derivados dos dados salvos. */
 function managedHead(project: ManagedProject) {
   const isInfinitoSpa = project.slug === "infinito-spa";
@@ -476,6 +483,10 @@ const CarecasInfotecPage = lazy(() =>
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
+    if (params.slug === vidracariaDraftSlug) {
+      if (!import.meta.env.DEV) throw notFound();
+      return { vertical: undefined, slug: params.slug, overrides: null, managed: null, visualFixture: false };
+    }
     const site = findPortfolioPrototype(params.slug);
     // Dona Garimpeira tem atendimento client-side independente do banco.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -512,6 +523,15 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
   head: ({ loaderData }) => {
+    if (import.meta.env.DEV && loaderData?.slug === vidracariaDraftSlug) {
+      return {
+        meta: [
+          { title: "Vidraçaria Califórnia | Estudo 0WEB" },
+          { name: "description", content: "Prévia demonstrativa sem envio de orçamento." },
+          { name: "robots", content: "noindex, nofollow" },
+        ],
+      };
+    }
     // O loader confirmou a rota registrada. Funil offline concluído no WhatsApp do cliente.
     if (loaderData?.slug === "dona-garimpeira-brecho") {
       return createDonaGarimpeiraSeo({
@@ -1463,6 +1483,13 @@ export const Route = createFileRoute("/portfolio/$slug")({
 
 function PortfolioPrototypePage() {
   const { vertical, slug, overrides, managed } = Route.useLoaderData();
+  if (import.meta.env.DEV && slug === vidracariaDraftSlug) {
+    return (
+      <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+        <VidracariaCaliforniaDraftPage />
+      </Suspense>
+    );
+  }
   const effective = applyPortfolioRuntime(
     { slug, title: "", description: "", canonicalUrl: `https://0web.com.br/portfolio/${slug}`, socialImage: "" },
     overrides,
