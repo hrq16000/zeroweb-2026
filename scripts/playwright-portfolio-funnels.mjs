@@ -113,6 +113,10 @@ function extractClientKey(body) {
 }
 
 async function runTarget(target, viewport) {
+  if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
+    if (viewport.name === "desktop") viewport = { name: "desktop", width: 1440, height: 900 };
+    if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
+  }
   const id = `${target.slug} [${viewport.name}]`;
   const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
   const page = await context.newPage();
@@ -185,7 +189,7 @@ async function runTarget(target, viewport) {
     };
     await dismissOverlays();
 
-    if (target.funnelVariant === "local_demo") {
+    if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
       // Demonstrations are functional locally, not lead-only or hosted forms.
       // Exercise the real scoped dialog, without any personal data or network submission.
       const image = page.locator('img[src="/images/relopar/social-og.svg"]');
@@ -468,11 +472,11 @@ async function runTarget(target, viewport) {
 }
 
 const queue = [];
-for (const target of TARGETS) {
-  const viewports = target.funnelVariant === "local_demo"
-    ? [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet", width: 768, height: 1024 }, { name: "mobile", width: 390, height: 844 }]
-    : VIEWPORTS;
-  for (const viewport of viewports) queue.push([target, viewport]);
+for (const target of TARGETS) for (const viewport of VIEWPORTS) queue.push([target, viewport]);
+// Relopar retains the standard desktop/mobile coverage and additionally tests
+// its tablet layout. Use exact 390/768/1440 dimensions only for this demo.
+for (const target of TARGETS.filter(t => t.slug === "relopar" && t.funnelVariant === "local_demo")) {
+  queue.push([target, { name: "tablet", width: 768, height: 1024 }]);
 }
 
 const CONCURRENCY = Number(process.env.E2E_CONCURRENCY || 1);
