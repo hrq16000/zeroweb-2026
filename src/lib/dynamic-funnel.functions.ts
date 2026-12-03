@@ -5,6 +5,7 @@ import { PORTFOLIO_CLIENT_KEYS, isPortfolioClientKey } from "@/lib/portfolio-cli
 import { PORTFOLIO_FUNNEL_INTENTS } from "@/lib/portfolio-funnel-context";
 import { DONA_GARIMPEIRA_CLIENT_KEY } from "@/lib/dona-garimpeira-funnel-guard";
 import { isPortfolioInformationOnly, portfolioFormOwner, portfolioSubmissionAllowed } from "@/lib/portfolio-funnel-authorization";
+import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
 import { scoreLead } from "./lead-scoring";
 
 // ============ Types (also used by the client UI) ============
@@ -168,6 +169,9 @@ const submitSchema = z.object({
       gclid: z.string().max(255).optional(),
       fbclid: z.string().max(255).optional(),
       started_at: z.string().max(50).optional(),
+      cta_id: z.string().max(160).optional(),
+      funnel_intent: z.string().max(80).optional(),
+      review_confirmed: z.boolean().optional(),
       session_id: z.string().min(4).max(120).optional(),
       // Chave do cliente de portfólio: isola o lead e o destino pelo clientKey.
       client_key: portfolioRoutingKeySchema.optional(),
@@ -259,6 +263,9 @@ export const submitFunnel = createServerFn({ method: "POST" })
     if (data.client_metadata?.client_key && !(await resolvePortfolioRoutingKind(supabaseAdmin, data.client_metadata.client_key))) {
       throw new Error("Projeto de portfólio não registrado.");
     }
+    if (data.client_metadata?.client_key && data.client_metadata.review_confirmed !== true) {
+      throw new Error("Revise e confirme a solicitação antes de continuar.");
+    }
     if (form.slug === "portfolio-infinito-spa" || form.slug === "funnel-infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
@@ -303,6 +310,11 @@ export const submitFunnel = createServerFn({ method: "POST" })
       options: Array.isArray(q.options_json) ? (q.options_json as unknown as FunnelOption[]) : [],
     }));
 
+    const portfolioOrigin = data.client_metadata?.client_key
+      ? portfolioConversionOrigin(data.client_metadata.page_url, data.client_metadata.cta_id,
+          data.client_metadata.funnel_intent, { ...(data.client_metadata.utm ?? {}), gclid: data.client_metadata.gclid, fbclid: data.client_metadata.fbclid })
+      : null;
+
     // ---- metadata ----
     let ip: string | null = null;
     try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no req ctx */ }
@@ -322,11 +334,13 @@ export const submitFunnel = createServerFn({ method: "POST" })
     const geo = await lookupGeo(ip);
     const metadata: Record<string, unknown> = {
       ip, user_agent,
-      referrer: data.client_metadata?.referrer ?? referrer,
-      page_url: data.client_metadata?.page_url,
-      utm: data.client_metadata?.utm ?? {},
-      gclid: data.client_metadata?.gclid,
-      fbclid: data.client_metadata?.fbclid,
+      referrer: portfolioOrigin ? portfolioConversionOrigin(data.client_metadata?.referrer ?? referrer, null, null).pageUrl : data.client_metadata?.referrer ?? referrer,
+      page_url: portfolioOrigin ? portfolioOrigin.pageUrl : data.client_metadata?.page_url,
+      utm: portfolioOrigin ? portfolioOrigin.attribution : data.client_metadata?.utm ?? {},
+      gclid: portfolioOrigin ? portfolioOrigin.attribution.gclid : data.client_metadata?.gclid,
+      fbclid: portfolioOrigin ? portfolioOrigin.attribution.fbclid : data.client_metadata?.fbclid,
+      ...(portfolioOrigin ? { cta_id: portfolioOrigin.ctaId, funnel_intent: portfolioOrigin.intent,
+        review_confirmed: data.client_metadata?.review_confirmed === true } : {}),
       started_at: data.client_metadata?.started_at,
       // Identificador técnico da sessão de telemetria (sem PII), quando o
       // cliente o envia: é o que liga o lead à origem já medida.
@@ -606,6 +620,9 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     funnelIntent: z.enum(PORTFOLIO_FUNNEL_INTENTS).optional(),
     locale: z.enum(["pt-BR", "es-CL"]).optional(),
     pageUrl: z.string().url().max(500).optional(),
+    ctaId: z.string().max(160).optional(),
+    attribution: z.record(z.string(), z.string().max(255)).optional(),
+    reviewConfirmed: z.boolean().optional(),
     sessionId: z.string().min(4).max(120).optional(),
     visitorId: z.string().min(4).max(120).optional(),
     orderContext: z.object({
@@ -637,6 +654,10 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     if (data.clientKey === DONA_GARIMPEIRA_CLIENT_KEY) {
       throw new Error("Use o formulário próprio da Dona Garimpeira.");
     }
+
+    // JK uses its own explicit order review (documented assisted-order exception).
+    const assistedOrder = data.clientKey === "jk-delicias-gourmet" && data.funnelIntent === "pedido" && Boolean(data.orderContext?.order_items);
+    if (data.reviewConfirmed !== true && !assistedOrder) throw new Error("Revise e confirme a solicitação antes de continuar.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const routingKind = await resolvePortfolioRoutingKind(supabaseAdmin as any, data.clientKey);
@@ -723,6 +744,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       throw new Error("Ingresa un WhatsApp chileno válido para registrar la consulta.");
     }
 
+    const origin = portfolioConversionOrigin(data.pageUrl ?? pageUrl, data.ctaId ?? `portfolio_quiz:${data.clientKey}`, data.funnelIntent ?? data.mode, data.attribution);
     const quizMetadata: Record<string, unknown> = {
       source: "portfolio_client",
       client_key: data.clientKey,
@@ -735,7 +757,12 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       ...(data.locale ? { locale: data.locale } : {}),
       ...(hasOrderContext ? { order_context: orderContext } : {}),
       completed_at: new Date().toISOString(),
-      page_url: data.pageUrl ?? pageUrl,
+      page_url: origin.pageUrl,
+      cta_id: origin.ctaId,
+      utm: origin.attribution,
+      gclid: origin.attribution.gclid,
+      fbclid: origin.attribution.fbclid,
+      ...(data.reviewConfirmed === true ? { review_confirmed: true } : {}),
       ...(data.previewLocation ? { preview_location: data.previewLocation } : {}),
       ...(data.sessionId ? { session_id: data.sessionId } : {}),
       ...(data.visitorId ? { visitor_id: data.visitorId } : {}),
