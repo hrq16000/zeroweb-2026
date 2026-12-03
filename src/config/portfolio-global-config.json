@@ -1609,6 +1609,11 @@
         "recipientName": "JK Delícias Gourmet",
         "mode": "proposal"
       }
+    },
+    "relopar": {
+      "footer": {
+        "variant": "dark"
+      }
     }
   }
 }

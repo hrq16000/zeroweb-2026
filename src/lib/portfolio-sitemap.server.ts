@@ -1,15 +1,15 @@
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import { PORTFOLIO_PROTOTYPES } from "@/lib/portfolio-site-registry";
 import type { SitemapEntry } from "@/lib/sitemap-utils";
-import { isPublicPortfolioCatalogItem } from "@/lib/portfolio-public-catalog";
+import { isPublicPortfolioCatalogItem, isPublicPortfolioDemo } from "@/lib/portfolio-public-catalog";
 
 /**
  * Fonte única das URLs de clientes que podem entrar no sitemap de portfólio.
  *
- * O catálogo versionado representa a aprovação editorial (`approved` ou
- * `published`) e a política de descoberta (`live` e `indexable`). Um override
- * runtime pode retirar uma URL aprovada, mas não promover rascunho ou noindex.
- * Assim, despublicar no painel remove a URL sem editar XML.
+ * O catálogo separa aprovação comercial de descoberta editorial. Demonstrações
+ * explicitamente live=true, indexable=true permanecem descobríveis enquanto o
+ * funil está em draft. Overrides comerciais não despublicam a demonstração
+ * versionada; projetos gerenciados/privados mantêm o gate de publicação.
  */
 export type PortfolioSitemapOverride = {
   slug: string;
@@ -72,6 +72,8 @@ export function buildApprovedPortfolioEntries(
     const site = PORTFOLIO_PROTOTYPES.find((candidate) => candidate.slug === slug);
     const override = runtime.get(slug);
     if (!item && !site) return Boolean(override?.published);
+    // Autorização editorial explícita não depende do estado comercial do banco.
+    if (item && isPublicPortfolioDemo(item)) return true;
     const approved = item
       ? isPublicPortfolioCatalogItem(item)
       : Boolean(site?.indexable);
@@ -81,6 +83,8 @@ export function buildApprovedPortfolioEntries(
   return [
     { path: "/portfolio", changefreq: "daily", priority: "1.0" },
     { path: "/portfolio-em", changefreq: "weekly", priority: "0.8" },
+    // Conceito editorial existente com canonical próprio e sem rota comercial duplicada.
+    { path: "/portfolio-preview/leticia-reiche", changefreq: "monthly", priority: "0.5" },
     // Demonstrações editoriais são páginas públicas da 0WEB, não clientes
     // cadastrados. O sitemap permite a descoberta sem falsear o catálogo.
     ...INDEXABLE_0WEB_DEMOS

@@ -56,8 +56,8 @@ export const Route = createFileRoute("/portfolio/salgados-da-fran")({
   head: () => ({
     meta: [
       { title }, { name: "description", content: description },
-      // Demonstrativo em revisão: somente promover a indexação após readiness e QA.
-      { name: "robots", content: "noindex,follow" },
+      // Descoberta da demonstração autorizada; aprovação comercial permanece pendente.
+      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { property: "og:url", content: url },
       { property: "og:locale", content: "pt_BR" }, { property: "og:site_name", content: "Salgados da Fran | Demonstração 0WEB" },

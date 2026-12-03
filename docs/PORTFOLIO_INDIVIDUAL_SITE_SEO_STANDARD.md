@@ -1,5 +1,7 @@
 # 0WEB — Portfolio as Individual Site + Aggressive SEO Standard
 
+**Diretriz de descoberta pública (03/12/2026 — operador):** toda página canônica de conteúdo público e todo portfólio publicamente acessível deve usar `index,follow`, canonical próprio e constar no sitemap correspondente. Demonstrações editoriais podem manter `status=draft` comercial com `live=true,indexable=true` explícitos; aviso não oficial, sem ativação de captação/canais não verificados nem dados inventados. A aprovação comercial, o estado do funil e a indexação efetiva pelo Google continuam separados. Administração, autenticação, dados privados, tokens, checkout/pedido, páginas de erro, filtros/duplicatas e previews não canônicos permanecem protegidos/fora do sitemap; não indexar páginas vazias ou gerar URLs doorway artificiais.
+
 Status: **normativo, global e obrigatório**  
 Escopo: **todos os `/portfolio/:slug` atuais e futuros, seus derivados, hubs locais/temáticos, preview, social/OG, publicação e promoção para domínio próprio.**
 

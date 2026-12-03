@@ -113,6 +113,10 @@ function extractClientKey(body) {
 }
 
 async function runTarget(target, viewport) {
+  if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
+    if (viewport.name === "desktop") viewport = { name: "desktop", width: 1440, height: 900 };
+    if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
+  }
   const id = `${target.slug} [${viewport.name}]`;
   const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
   const page = await context.newPage();
@@ -184,6 +188,45 @@ async function runTarget(target, viewport) {
       }
     };
     await dismissOverlays();
+
+    if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
+      // Demonstrations are functional locally, not lead-only or hosted forms.
+      // Exercise the real scoped dialog, without any personal data or network submission.
+      const image = page.locator('img[src="/images/relopar/social-og.svg"]');
+      const service = page.locator("#solucoes article").filter({ has: page.getByRole("heading", { name: "Assistência técnica", exact: true }) });
+      const trigger = service.getByRole("button", { name: "Consultar" });
+      const dialog = page.locator('[role="dialog"][data-funnel-provider="local_demo"][data-client-key="' + target.clientKey + '"]');
+      await trigger.click({ timeout: 8000 });
+      await dialog.waitFor({ state: "visible" });
+      const subject = dialog.getByLabel("Qual assunto?");
+      const purpose = dialog.getByLabel("Qual sua necessidade?");
+      if (await subject.inputValue() !== "Assistência técnica") throw new Error("assunto contextual incorreto");
+      await purpose.selectOption("Consultar manutenção");
+      await dialog.getByRole("button", { name: "Revisar consulta" }).click();
+      const summary = await dialog.innerText();
+      if (!summary.includes("Assistência técnica") || !summary.includes("Consultar manutenção")) throw new Error("resumo da consulta incorreto");
+      const bounds = await dialog.boundingBox();
+      if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > viewport.width + 1 || bounds.y + bounds.height > viewport.height + 1) throw new Error("modal fora da viewport");
+      await dialog.getByRole("button", { name: "Editar" }).click();
+      if (await purpose.inputValue() !== "Consultar manutenção") throw new Error("edição perdeu a seleção");
+      await dialog.getByRole("button", { name: "Revisar consulta" }).click();
+      await dialog.getByRole("button", { name: "Concluir simulação" }).click();
+      await dialog.getByRole("heading", { name: "Simulação concluída" }).waitFor();
+      if (await dialog.locator("form,iframe,input,textarea,a[href]").count() || submittedKeys.length || redirect) throw new Error("simulação tentou expor captação ou encaminhamento");
+      await dialog.getByRole("button", { name: "Simular novamente" }).click();
+      if (await purpose.inputValue() !== "Pesquisar equipamento") throw new Error("reinício não limpou a seleção");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) throw new Error("overflow horizontal da página");
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(el => el.decode());
+      const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+      if (!robots?.includes("noindex")) throw new Error("demonstração sem noindex");
+      if (serverErrors.length) throw new Error("erros HTTP 5xx durante demonstração");
+      dryRunOk.push(id);
+      console.log(`✓ ${id} → ${viewport.width}px: CTA contextual, revisão, edição, reinício, Escape, imagem, noindex e ausência de captação`);
+      return;
+    }
 
     if (target.funnelVariant === "hosted_form") {
       const form = target.hostedForm;
@@ -432,6 +475,11 @@ async function runTarget(target, viewport) {
 
 const queue = [];
 for (const target of TARGETS) for (const viewport of VIEWPORTS) queue.push([target, viewport]);
+// Relopar retains the standard desktop/mobile coverage and additionally tests
+// its tablet layout. Use exact 390/768/1440 dimensions only for this demo.
+for (const target of TARGETS.filter(t => t.slug === "relopar" && t.funnelVariant === "local_demo")) {
+  queue.push([target, { name: "tablet", width: 768, height: 1024 }]);
+}
 
 const CONCURRENCY = Number(process.env.E2E_CONCURRENCY || 1);
 let cursor = 0;

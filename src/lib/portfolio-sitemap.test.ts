@@ -59,9 +59,9 @@ test("sitemap e meta robots concordam mesmo com published=true em rascunho/impor
     .not.toContain("/portfolio/managed-qa-lifecycle");
 });
 
-test("Dona Garimpeira permanece fora do sitemap enquanto o registro for draft", () => {
+test("Dona Garimpeira integra o sitemap como apresentação editorial autorizada", () => {
   const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
-  expect(paths).not.toContain("/portfolio/dona-garimpeira-brecho");
+  expect(paths).toContain("/portfolio/dona-garimpeira-brecho");
   expect(new Set(paths).size).toBe(paths.length);
 });
 
@@ -74,27 +74,23 @@ test("noindex explícito prevalece sobre publicação de catálogo e override ru
   expect(buildApprovedPortfolioEntries([], [{ ...catalog[0], indexable: true }]).map((entry) => entry.path)).toContain(path);
 });
 
-test("F1 — os sete drafts permanecem fora e JK permanece indexável", () => {
-  const drafts = [
-    "dona-garimpeira-brecho",
-    "salgados-da-fran",
-    "panificadora-doce-coracao-santo-antonio",
-    "infinito-spa",
-    "espaco-marli-nails-guaratuba",
-    "bpl-locacoes-de-brinquedos",
-    "toop-assados",
-  ];
-  const overrides = drafts.map((slug) => ({ slug, published: true }));
+test("F1 — todo catálogo público consta uma vez no sitemap, inclusive demos", () => {
+  const drafts = portfolioCatalog.filter((item) => item.status === "draft");
+  expect(drafts.map(({slug}) => slug)).toContain("relopar");
+  expect(drafts.map(({slug}) => slug)).toContain("dona-garimpeira-brecho");
+  const overrides = drafts.map(({slug}) => normalizePortfolioSitemapOverride({ slug, published: false, lifecycle_status: "draft" }));
   const paths = buildApprovedPortfolioEntries(overrides).map((entry) => entry.path);
-  for (const slug of drafts) {
-    expect(paths).not.toContain(`/portfolio/${slug}`);
-    expect(portfolioCatalog.find((item) => item.slug === slug)?.status).toBe("draft");
-    expect(portfolioCatalog.find((item) => item.slug === slug)?.indexable).toBe(false);
-    expect(PORTFOLIO_PROTOTYPES.find((item) => item.slug === slug)?.indexable).toBe(false);
+  for (const item of portfolioCatalog) {
+    expect(paths.filter((path) => path === `/portfolio/${item.slug}`)).toHaveLength(1);
+    expect(item.indexable).toBe(true);
   }
-  expect(paths.filter((path) => path === "/portfolio/jk-delicias-gourmet")).toHaveLength(1);
-  expect(portfolioCatalog.find((item) => item.slug === "jk-delicias-gourmet")?.status).toBe("published");
-  expect(PORTFOLIO_PROTOTYPES.find((item) => item.slug === "jk-delicias-gourmet")?.indexable).toBe(true);
+  for (const item of drafts) expect(item.live).toBe(true);
+  expect(PORTFOLIO_PROTOTYPES.every(site => site.indexable)).toBe(true);
+  expect(paths).toContain("/portfolio-preview/leticia-reiche");
+  expect(paths).not.toContain("/portfolio-preview/agropet-filt");
+  expect(paths).not.toContain("/portfolio-preview/dona-garimpeira-brecho");
+  expect(paths).not.toContain("/app");
+  expect(new Set(paths).size).toBe(paths.length);
 });
 
 test("allowlist editorial não sobrepõe veto explícito do catálogo", () => {

@@ -3,32 +3,32 @@ import { existsSync, readFileSync } from "node:fs";
 import { isPublicPortfolioCatalogItem } from "@/lib/portfolio-public-catalog";
 const read = (path: string) => readFileSync(path, "utf8");
 describe("Letícia Reiche — demonstração pública não oficial", () => {
-  it("permite acesso direto à demonstração canônica e noindex", () => {
+  it("permite acesso direto à demonstração canônica indexável", () => {
     const route = read("src/routes/portfolio-preview.leticia-reiche.tsx");
     const routeTree = read("src/routeTree.gen.ts");
     expect(route).toContain('createFileRoute("/portfolio-preview/leticia-reiche")');
     expect(route).not.toContain("isPreviewEnvironment");
     expect(route).not.toContain("throw notFound()");
     expect(route).toContain('rel: "canonical"');
-    expect(route).toContain("noindex,nofollow,noarchive,noimageindex");
+    expect(route).toContain("index,follow,max-image-preview:large,max-snippet:-1");
     expect(routeTree).toContain("portfolio-preview/leticia-reiche");
     expect(routeTree.split("    | '/portfolio-preview/leticia-reiche'").length - 1).toBe(3);
     expect(existsSync("src/routes/portfolio.leticia-reiche.tsx")).toBe(false);
   });
-  it("não permite descoberta ou indexação comercial", () => {
+  it("permite descoberta editorial sem aprovação comercial", () => {
     const item = JSON.parse(read("src/config/portfolio-catalog.json")).find((x: any) => x.slug === "leticia-reiche");
     const managed = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects;
     const manifest = JSON.parse(read("docs/portfolio/drafts/leticia-reiche-manifest.json"));
     expect(managed["leticia-reiche"]).toBeUndefined();
     expect(item).toBeUndefined();
     const draft = JSON.parse(read("docs/portfolio/drafts/leticia-reiche-catalog.json"));
-    expect(draft.status).toBe("draft"); expect(draft.live).toBe(true); expect(draft.indexable).toBe(false);
-    expect(isPublicPortfolioCatalogItem(draft)).toBe(false);
+    expect(draft.status).toBe("draft"); expect(draft.live).toBe(true); expect(draft.indexable).toBe(true);
+    expect(isPublicPortfolioCatalogItem(draft)).toBe(true);
     expect(manifest.slug).toBe("leticia-reiche");
     expect(manifest.stage).toBe("design"); expect(manifest.decision).toBe("PUBLIC_DEMO_AUTHORIZED_COMMERCIAL_PENDING");
-    expect(manifest.publicationException.mode).toBe("public-demo-noindex");
+    expect(manifest.publicationException.mode).toBe("public-editorial-indexable");
     expect(manifest.publicationException.authorizedPublicPresentation).toBe(true);
-    expect(manifest.publicationException.indexable).toBe(false);
+    expect(manifest.publicationException.indexable).toBe(true);
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("QA_PENDING"))).toBe(false);
     expect(manifest.blockers.some((blocker: string) => blocker.startsWith("CLIENT_APPROVAL_PENDING"))).toBe(true);
   });

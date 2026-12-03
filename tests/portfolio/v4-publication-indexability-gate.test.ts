@@ -35,6 +35,14 @@ describe("publicacao e indexabilidade coerentes dos novos portfolio-sites", () =
     expect(checkNewPortfolioPublication(slug, manifest("ready"), null, registry)).toEqual([]);
   });
 
+  test("editorial draft indexável não burla aprovação comercial e exige registry coerente", () => {
+    const editorial = { status: "draft", live: true, indexable: true };
+    expect(checkNewPortfolioPublication(slug, manifest("draft"), editorial, registry)).toEqual([]);
+    expect(checkNewPortfolioPublication(slug, manifest("draft"), editorial, registry.replace("indexable: true,\n  },", "indexable: false,\n  },")).length).toBeGreaterThan(0);
+    expect(checkNewPortfolioPublication(slug, manifest(), editorial, registry).length).toBeGreaterThan(0);
+    expect(buildApprovedPortfolioEntries([], [{ slug, ...editorial }]).map((item) => item.path)).toContain(`/portfolio/${slug}`);
+  });
+
   test("manifesto published exige catalogo publicavel e live ativo", () => {
     for (const item of [null, { status: "draft" }, { status: "published", live: false }]) {
       expect(checkNewPortfolioPublication(slug, manifest(), item, registry).join(" "))

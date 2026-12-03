@@ -64,11 +64,18 @@ export function PortfolioConversionNarrative({ slug, locale }: { slug: string; l
               </li>
             ))}
           </ul>
-          {slug === "infinito-spa" || slug === "jk-delicias-gourmet" ? (
+          {slug === "infinito-spa" ? (
             <a
-              href={slug === "jk-delicias-gourmet" ? "#cardapio" : "#consulta"}
-              data-cta-location={slug === "jk-delicias-gourmet" ? "about-project" : undefined}
-              data-wa-funnel={slug === "jk-delicias-gourmet" ? "required" : undefined}
+              href="#consulta"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg border border-current px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {narrative.cta}
+            </a>
+          ) : slug === "jk-delicias-gourmet" ? (
+            <a
+              href="#cardapio"
+              data-cta-location="about-project"
+              data-wa-funnel="required"
               className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg border border-current px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {narrative.cta}
