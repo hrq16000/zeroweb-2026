@@ -27,6 +27,7 @@ const ALLOWLIST = [
   /\.functions\.ts$/,
   /^src\/lib\/whatsapp-redirect/,
   /^src\/routes\/r\.whatsapp/,
+  /^src\/routes\/r\.presenca-web-essencial/,
   /^src\/routes\/api\//,
   /^src\/routes\/_authenticated\//,
   /^src\/data\/skill-registry\.ts$/,

@@ -1085,8 +1085,13 @@
       "hasOwnDescription": false,
       "hasClientEntry": true,
       "gallery": [
+        "/images/dona-lucy-salgados/hero-1440.webp",
+        "/images/dona-lucy-salgados/hero-480.webp",
+        "/images/dona-lucy-salgados/hero-960.webp",
         "/images/dona-lucy-salgados/hero.png",
+        "/images/dona-lucy-salgados/hero.webp",
         "/images/dona-lucy-salgados/logo.png",
+        "/images/dona-lucy-salgados/logo.webp",
         "/images/dona-lucy-salgados/social-og.jpg",
         "/images/dona-lucy-salgados/social.png"
       ],

@@ -1,3 +1,21 @@
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação e reconciliação final
+
+- **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
+- **PR/base:** PR #582; base atual da main na reconciliação: bbd5cc867318137b07aa2ff61c1be354e6939090. Branch feat/home-agencia-integrada-r1-20261201 reconciliada com a main sem reescrever histórico.
+- **HEAD anterior homologado:** f6171d66d9e2d478d5ecf16f1596180604a56e9c; cinco workflows SUCCESS. Lighthouse attempt 2 PASS: Home 0,90; Serviços 0,94; Portfólio 0,93; Mapa 0,96. Typecheck, unit tests, validadores, build, SSR/hidratação, axe-core, indexabilidade e regressão visual PASS.
+- **Conciliação da main:** preservados os commits 3cbadeac7c298d97b68936362f7f7649b56dbb00 e bbd5cc867318137b07aa2ff61c1be354e6939090. Alterações exclusivas em src/integrations/supabase/previewAuthStorage.ts (fallback seguro quando localStorage está bloqueado) e src/config/portfolio-admin-seed.json (mídias adicionais de Dona Lucy Salgados). Nenhum caminho sobreposto com a Home R1; os dois deltas foram incorporados à branch como segundo pai de um merge commit, sem sobrescrita.
+- **CI da main consultado:** build-validate, hidratação, Lighthouse, SEO/JSON-LD e New Portfolio Publication Gate SUCCESS. Portfolio-gates run 46655481753 estava em execução durante a reconciliação. RLS Security Gate run 46655482481 falhou no preflight por ausência da credencial obrigatória; as etapas reais de RLS foram SKIPPED, portanto não houve teste RLS executado nem finding de política.
+- **Próximo gate:** executar validação completa do HEAD reconciliado, com resolvedor visual em escopo global por incluir a alteração compartilhada previewAuthStorage. Não afrouxar thresholds, não regravar baselines e não reexecutar testes de forma redundante. Integrar PR #582 somente após os gates aplicáveis do HEAD combinado estarem verdes ou bloqueios ambientais estarem explicitamente classificados e aceitos.
+- **Revisão da Home:** diff restrito à experiência da Home, rota, scripts de escopo, testes e documentação. Preservados Header/Footer, rotas, catálogo/preços dinâmicos, projetos reais, CTA/funil canônico, analytics, consentimento, schemas e integrações. Sem alteração de banco ou dependências.
+- **Revisão visual:** capturas de referência inspecionadas em 1280×900, 834×1112 e 393×852 no run 46594686714, artifact 15461850006; hashes exatos aprovados para a Home. Baselines binárias e limite global de 2% preservados.
+- **Revisões automáticas:** Codex Review não concluiu por limite de uso; CodeRabbit não iniciou por regra de elegibilidade do repositório. Revisão manual sem findings P0/P1 e sem threads inline pendentes.
+- **Publicação separada — NÃO REALIZADA:** vercel.json mantém git.deploymentEnabled: false. Production READY consultado: dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1 e às alterações recentes da main. Projeto Vercel live=false. Vercel informa 0web.com.br como domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o apex está configurado no projeto para redirecionar 308 a www, enquanto o canonical da aplicação permanece no apex. A Home pública consultada ainda não corresponde à R1.
+- **Release:** nenhuma alteração de DNS, deployment ou alias nesta rodada. A publicação exige alinhamento de origem/DNS/canonical, confirmação do host oficial, rollback e autorização específica.
+
+---
+
+
+
 # 0WEB — Continuidade de execução
 
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)
@@ -71,3 +89,32 @@
 - **#568 Dona Garimpeira:** não integrada. No HEAD anterior `eba5409c`, Lighthouse falhou no Moreira (corrigido pela #575) e regressão visual global falhou com 31 diferenças; requer reexecução de CI sobre a main pós-#575 e classificação individual dos deltas, sem atualizar baselines em lote. O redirect de domínio continua bloqueando promoção.
 - **#573 contratos comerciais:** permanece HOLD. Artifact `15347458437` aponta 35 diferenças visuais, 27 localidades dinâmicas ausentes apenas no preview sem regressão dura comprovada, 6 páginas noindex a confirmar e preview isolado sem `SUPABASE_SERVICE_ROLE_KEY`; não flexibilizar gates nem alterar dados.
 - **Próxima sequência:** revalidar #568/#573 contra a main pós-#575; separar visual debt existente de regressão real; só integrar quando checks exigidos estiverem verdes. Resolver em paralelo a configuração do redirect Vercel via painel autorizado; não usar DNS/Cloudflare como atalho. Sem Vercel manual deploy enquanto `live=false`, sem Lovable/Max e sem alteração de banco.
+
+
+## Reconciliação atual de #568/#573 — 30/11/2026
+
+### Base confirmada
+- `main` consultada: `5c1eebbfc76d95b118f8f1026d7fe58515481eee`.
+- #574 e #575 continuam integradas; ambas passaram seus gates no SHA de integração. Isso não significa promoção a Production.
+- A última evidência de Production registrada continua sendo READY `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3` no SHA `38188f1df853e658f0bdc67f30f13c8f66e042f3`. O projeto Vercel estava `live=false`; o redirect 308 do apex para www permanece incompatível com o canonical apex do site. Não executar deploy manual, alterar DNS/alias ou promover enquanto a divergência do host não for resolvida pelo fluxo autorizado.
+
+### PRs abertas e CI dos HEADs atuais
+- **#568** — HEAD `4e9973b4daada55ee98d6f38fb664d20fb850b2b`, 18 commits à frente de main e nenhum atrás. Pré-voo, Publication Gate, build e hidratação SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660645), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660639).
+- **#573** — HEAD `5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4`, 4 commits à frente e nenhum atrás. Build, hidratação e Publication Gate SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992413), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992373).
+- A regressão visual do run #573 identifica `eletro-solucoes-eficazes-mobile.png` com 79,49% de pixels alterados, acima do limite de 2%. Não atualizar baseline em lote, não relaxar o gate e não atribuir a divergência a Dona Garimpeira sem prova individual.
+- Nos previews isolados dos gates aparece `SUPABASE_SERVICE_ROLE_KEY` ausente; o runtime de preview registra falha de ingestão e encerramento `SIGTERM`. Isso não prova falha da produção nem autoriza expor/adicionar segredo ao PR. Manter a distinção entre falha de ambiente de preview e regressão visual.
+- Os resultados Lighthouse continuam reprovados nos HEADs atuais. Corrigir somente rotas/ativos comprovadamente abaixo do orçamento, preservando os thresholds e os demais portfólios.
+
+### Próxima ação / GO
+1. Resolver a diferença visual mobile de Eletro Soluções Eficazes por evidência da rota e viewport, sem regravar snapshots aprovados.
+2. Isolar as medições Lighthouse que reprovam nos SHAs atuais e corrigir apenas os elementos LCP/JS/imagens demonstrados.
+3. Reexecutar os gates no HEAD final de cada PR; integrar #568/#573 somente quando todos os gates aplicáveis estiverem SUCCESS.
+4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
+
+**Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
+
+## 2026-12-01 — Home (/): motion e 3D (pedido explícito do proprietário)
+
+- **Feito (implementado e validado no preview, não publicado):** camada isolada `HomeAgencyMotion.tsx` + `home-agency-motion.css` — cena 3D em CSS no topo (cartão do ecossistema inclina com ponteiro/rolagem, pilares em órbita), linha de progresso, brilho no ponteiro, faixa ligada à rolagem, entradas em sequência, linha do processo e parallax no bloco final. Textos, CTAs, SEO e funil inalterados; /home2 e /home3 intocadas.
+- **Validação:** Playwright 1280/768/390 + reduced-motion, zero overflow lateral.
+- **Pendente:** reaprovar os hashes visuais da Home no CI (a aparência mudou de propósito); medir Lighthouse da Home após publicar.
