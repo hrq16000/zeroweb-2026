@@ -41,6 +41,8 @@ type Props = {
   seoNetworkEnabled?: boolean;
   /** Independent demos must not expose the default commercial intake. */
   conversionNarrativeEnabled?: boolean;
+  /** A dedicated local demo may own its floating CTA without opening a commercial intake. */
+  contactFloatingEnabled?: boolean;
 };
 
 /**
@@ -66,6 +68,7 @@ export function PortfolioStandardShell({
   localeOverride,
   seoNetworkEnabled = true,
   conversionNarrativeEnabled = true,
+  contactFloatingEnabled = true,
 }: Props) {
   // Older dedicated routes still pass this flag. Footer ownership is now
   // centralized so the client footer can never appear above the About block.
@@ -128,7 +131,7 @@ export function PortfolioStandardShell({
 
       ) : null}
 
-      {standards.contactFloating.enabled && clientKey ? (
+      {contactFloatingEnabled && standards.contactFloating.enabled && clientKey ? (
         <PortfolioContactFloating
           clientKey={clientKey}
           studioName={standards.contactFloating.studioName}

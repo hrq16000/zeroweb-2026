@@ -15,6 +15,7 @@ describe("Relopar public demonstration", () => {
     expect(page).not.toMatch(/<iframe|fetch\(|localStorage|sessionStorage|submitPublicLead|wa\.me/);
     expect(route).toContain('noindex,nofollow,noarchive,noimageindex');
     expect(route).toContain('conversionNarrativeEnabled={false}');
+    expect(route).toContain('contactFloatingEnabled={false}');
     expect(contacts[slug].whatsapp).toBeNull();
     expect(form.publicIntake).toBe(false);
   });

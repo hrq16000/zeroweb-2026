@@ -1611,9 +1611,6 @@
       }
     },
     "relopar": {
-      "contactFloating": {
-        "enabled": false
-      },
       "footer": {
         "variant": "dark"
       }

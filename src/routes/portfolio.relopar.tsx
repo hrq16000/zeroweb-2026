@@ -65,4 +65,4 @@ export const Route=createFileRoute("/portfolio/relopar")({
  }),
  component:ReloparPortfolio
 });
-function ReloparPortfolio(){return <PortfolioStandardShell conversionNarrativeEnabled={false} slug={slug} clientKeyOverride="relopar" siteNameOverride="Relopar — Relógios de Ponto" contactLabelOverride="Consultar serviços" seoContextOverride={{city:"Curitiba",state:"PR",neighborhood:"Centro"}}><PortfolioCompositionRoot composition={composition}><ReloparPage/></PortfolioCompositionRoot></PortfolioStandardShell>}
+function ReloparPortfolio(){return <PortfolioStandardShell conversionNarrativeEnabled={false} contactFloatingEnabled={false} slug={slug} clientKeyOverride="relopar" siteNameOverride="Relopar — Relógios de Ponto" contactLabelOverride="Consultar serviços" seoContextOverride={{city:"Curitiba",state:"PR",neighborhood:"Centro"}}><PortfolioCompositionRoot composition={composition}><ReloparPage/></PortfolioCompositionRoot></PortfolioStandardShell>}

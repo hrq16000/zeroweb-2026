@@ -88,3 +88,5 @@ experienceEngineRejected: loja virtual/checkout, avaliações fictícias, estoqu
 - Mantida a composição autoral e os vetores existentes. Fotos originais não localizadas; substituição editorial explicitamente rotulada, sem simulação documental.
 - A consulta abre simulação local com revisão e edição, sem envio, persistência ou coleta pessoal. Formulário hospedado histórico permanece desativado até verificação e autorização comercial. Catálogo draft e rota pública noindex.
 - Pesquisa e 14 commits da branch original preservados; não mergear PR #497 de pesquisa.
+
+- CI inicial: preflight e gate de publicação passaram; quatro falhas de sincronização estática corrigidas por registro de capa não aprovada, data de evidência real (`31e00c1`), visualQa BLOCKED_ENVIRONMENT e supressão do CTA da casca por prop exclusiva. Teste React em DOM isolado: SSR, seleção contextual, revisão, edição, concluir, reiniciar, Escape e ausência de captação passaram; isso não é QA de layout.
