@@ -205,6 +205,8 @@ async function runTarget(target, viewport) {
       await dialog.getByRole("button", { name: "Revisar consulta" }).click();
       const summary = await dialog.innerText();
       if (!summary.includes("Assistência técnica") || !summary.includes("Consultar manutenção")) throw new Error("resumo da consulta incorreto");
+      const bounds = await dialog.boundingBox();
+      if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > viewport.width + 1 || bounds.y + bounds.height > viewport.height + 1) throw new Error("modal fora da viewport");
       await dialog.getByRole("button", { name: "Editar" }).click();
       if (await purpose.inputValue() !== "Consultar manutenção") throw new Error("edição perdeu a seleção");
       await dialog.getByRole("button", { name: "Revisar consulta" }).click();

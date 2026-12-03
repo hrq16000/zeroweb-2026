@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Clock3, ClipboardList, Cpu, MapPin, Monitor, ShieldCheck, Wrench } from "lucide-react";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 
@@ -31,10 +32,11 @@ function Consultar({children,className="",topic}:{children:ReactNode;className?:
   window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-open"));
   return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow=overflow;window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-close"));previous?.focus();};
  },[open]);
+ useEffect(()=>{if(open)closeRef.current?.focus();},[open,step]);
  function start(){setSubject(topic ?? topics[0]);setPurpose("Pesquisar equipamento");setStep(1);setOpen(true);}
  return <>
   <button type="button" data-client-key={reloparDemoContext.clientKey} className={className} onClick={start}>{children}</button>
-  {open&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1725]/85 p-3 backdrop-blur-sm" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
+  {open&&createPortal(<div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1725]/85 p-3 backdrop-blur-sm" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Consulta técnica demonstrativa Relopar" data-funnel-provider="local_demo" data-client-key="relopar" className="max-h-[93dvh] w-full max-w-lg overflow-y-auto rounded-lg bg-white text-[#102133] shadow-2xl">
     <header className="flex items-start justify-between gap-3 border-b border-[#dfe5e8] px-5 py-4">
      <div><p className="text-xs font-extrabold uppercase tracking-widest text-[#74570a]">Amostra · Etapa {step} de 3</p><h2 className="mt-1 text-xl font-black">Consulta técnica Relopar</h2><p className="mt-1 text-sm text-[#506273]">Simulação local da 0WEB. Não é um canal oficial da Relopar. Nenhum dado será enviado ou armazenado.</p></div>
@@ -46,7 +48,7 @@ function Consultar({children,className="",topic}:{children:ReactNode;className?:
      <button type="button" className="min-h-12 w-full rounded bg-[#f2c72f] p-3 font-black" onClick={()=>setStep(2)}>Revisar consulta</button></>:step===2?<><h3 className="text-lg font-black">Revise sua seleção</h3><dl className="space-y-2 rounded bg-[#f4f6f7] p-4"><dt className="text-xs uppercase font-bold">Assunto</dt><dd>{subject}</dd><dt className="text-xs uppercase font-bold">Necessidade</dt><dd>{purpose}</dd><dt className="text-xs uppercase font-bold">Localidade de referência</dt><dd>Centro de Curitiba · PR</dd></dl><p className="text-sm text-[#506273]">Ao concluir, você finaliza apenas uma simulação. Nenhuma consulta será entregue à empresa.</p><div className="flex flex-wrap gap-2"><button type="button" className="min-h-12 rounded border px-4 font-bold" onClick={()=>setStep(1)}>Editar</button><button type="button" className="min-h-12 flex-1 rounded bg-[#f2c72f] px-4 font-black" onClick={()=>setStep(3)}>Concluir simulação</button></div></>:<div role="status"><h3 className="text-lg font-black">Simulação concluída</h3><p className="mt-2 text-sm text-[#506273]">Seu resumo foi montado apenas nesta tela. Nenhuma mensagem, orçamento, protocolo ou pedido foi enviado.</p><button type="button" className="mt-5 min-h-12 w-full rounded bg-[#f2c72f] p-3 font-black" onClick={()=>setOpen(false)}>Voltar à página</button><button type="button" className="mt-2 min-h-12 w-full rounded border p-3 font-bold" onClick={start}>Simular novamente</button></div>}
     </div>
    </div>
-  </div>}
+  </div>,document.body)}
  </>;
 }
 const pathways = [
