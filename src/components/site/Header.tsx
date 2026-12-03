@@ -1,7 +1,8 @@
+import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
 import { subscribeScroll } from "@/lib/scroll-bus";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Search, ShoppingCart, LogIn, ChevronDown, ArrowRight } from "lucide-react";
+import { Facebook, Instagram, Menu, X, Search, ShoppingCart, LogIn, ChevronDown, ArrowRight } from "lucide-react";
 import { cartCount, openCart } from "@/lib/cart";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -227,6 +228,14 @@ export function Header() {
 
 
         <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden 2xl:flex items-center" aria-label="Redes sociais oficiais">{OFFICIAL_SOCIAL_LINKS.map(({ href, label }) => {
+            const Icon = label === "Facebook" ? Facebook : Instagram;
+            return (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} da 0WEB (abre em nova aba)`} className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </a>
+            );
+          })}</div>
           <button
             type="button"
             onClick={() => {
@@ -420,6 +429,14 @@ export function Header() {
                 >
                   <LogIn className="w-4 h-4" /> Conectar
                 </Link>
+                <div className="flex justify-center gap-3" aria-label="Redes sociais oficiais">{OFFICIAL_SOCIAL_LINKS.map(({ href, label }) => {
+            const Icon = label === "Facebook" ? Facebook : Instagram;
+            return (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} da 0WEB (abre em nova aba)`} className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </a>
+            );
+          })}</div>
                 {!isLojaArea && (
                   <FunnelCTAButton
                     intent={{ purpose: "diagnosis", source: "mobile_menu", pagePath: "/", placement: "header" }}
