@@ -1322,7 +1322,8 @@
         "description": "Selecione sabores e quantidades para solicitar seu pedido.",
         "ctaLabel": "Ver cardápio",
         "ctaHref": "#cardapio"
-      }
+      },
+      "socialVersion": "9095f1aa"
     }
   }
 }

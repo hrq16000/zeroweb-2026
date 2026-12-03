@@ -21,3 +21,9 @@
 - Playwright local: 23 itens, busca sem acento, quantidades, subtotal, persistência da cesta, entrega, revisão, consentimento, destino interceptado; sem overflow horizontal 390/768/1440. Quatro testes unitários (18 asserções) incluindo preços e API.
 - Rota nativa /portfolio/jk-delicias-gourmet ainda em design/noindex até build e QA integrado com persistência central. A publicação assistida isolada recalcula preços no servidor e não armazena dados de pedido; a mensagem revisada deve ser enviada pelo comprador no WhatsApp. A JK confirma disponibilidade, frete, prazo e pagamento. Não é checkout transacional.
 - Número do perfil comercial fornecido preservado exatamente; verificação da titularidade/recepção da conta WhatsApp não executada. Sem inventar nono dígito, horários ou taxas.
+
+### Evidência técnica final nesta rodada
+
+- Versão pública final: deployment Vercel dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG, READY; HTTP 200 no HTML e OG JPG; endpoint 200 / subtotal 3250; 400 sem consentimento e 400 para endereço incompleto.
+- Suite integral Bun: 1355 pass, 6 skip de testes operacionais/RLS sem ambiente, 0 fail; 9548 assertions. TypeScript remoto aprovado. Validadores de catálogo, fronteiras, identidade, privacidade, funil, imagens e scaffold aprovados. QA nativa com persistência real não foi homologada.
+- Fonte reproduzível: executar `bun deploy/jk-delicias-gourmet/build.ts` na raiz; artefatos no caminho JK_OUT (padrão /tmp/jk-static). A API server-side valida a comanda e gera o handoff, sem armazenar dados. O código nativo mantém o transporte de lead compartilhado isolado do transporte standalone.

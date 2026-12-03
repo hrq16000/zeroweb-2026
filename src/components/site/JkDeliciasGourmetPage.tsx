@@ -371,6 +371,8 @@ export function JkDeliciasGourmetPage({
           <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
             <img
               src="/images/jk-delicias-gourmet/logo.webp"
+              loading="lazy"
+              decoding="async"
               width={64}
               height={64}
               alt="JK Delícias Gourmet"
@@ -423,6 +425,8 @@ export function JkDeliciasGourmetPage({
               <img
                 src={images + "/pao-rosca.webp"}
                 fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 width={750}
                 height={1000}
                 alt="Pães dourados com sementes — foto fornecida pela JK"
@@ -556,6 +560,7 @@ export function JkDeliciasGourmetPage({
               src={images + "/pao-recheado.webp"}
               alt="Pães recheados com queijo, foto fornecida pela JK"
               loading="lazy"
+              decoding="async"
               width={640}
               height={640}
             />
