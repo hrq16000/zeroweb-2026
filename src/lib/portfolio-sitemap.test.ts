@@ -56,3 +56,9 @@ test("sitemap e meta robots concordam mesmo com published=true em rascunho/impor
   expect(buildApprovedPortfolioEntries([managed]).map((entry) => entry.path))
     .not.toContain("/portfolio/managed-qa-lifecycle");
 });
+
+test("Dona Garimpeira permanece fora do sitemap enquanto o registro for draft", () => {
+  const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
+  expect(paths).not.toContain("/portfolio/dona-garimpeira-brecho");
+  expect(new Set(paths).size).toBe(paths.length);
+});

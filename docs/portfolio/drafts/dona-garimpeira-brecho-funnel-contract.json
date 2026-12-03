@@ -14,7 +14,7 @@
     "enabled": false
   },
   "sourceOfTruth": "src/config/portfolio-whatsapp.json",
-  "flow": "lead first -> dynamic_form_leads persisted -> token /r/whatsapp/... -> clientKey exact -> 5541998379642",
+  "flow": "DRAFT: no lead collection, token or WhatsApp redirect until the owner verifies the exclusive destination and the five-question funnel is published and tested end-to-end.",
   "questions": [
     {
       "key": "interesse",
@@ -85,13 +85,14 @@
     "QA de mobile e acessibilidade em rota final"
   ],
   "pending": [
-    "Confirmar diretamente no backend o ID, status e cinco questões quando acesso autorizado estiver disponível (sem recriar formulário)",
-    "Revisar com Luiza a redação das perguntas e o aviso de privacidade",
-    "Registrar clientKey, catálogo, rota e destino canônico ao mesmo tempo, após requisitos de mídia e prontidão",
-    "Executar teste real que comprove persistência em dynamic_form_leads antes do token e destino da Dona Garimpeira",
-    "Manter draft/no redirect até CI, mídia oficial e segurança efetiva aprovados"
+    "Confirm directly in the backend the form ID, draft status and five questions when authorized access is available (do not recreate the form)",
+    "Reconcile the exact WhatsApp destination with the owner; current contact record is configured but unverified",
+    "Review question wording and privacy notice with Luiza",
+    "Register clientKey, catalog, route and canonical destination together only after media and readiness gates",
+    "Prove dynamic_form_leads persistence before token creation and exact clientKey destination through authorized E2E",
+    "Keep draft/no redirect until CI, official media and security are approved"
   ],
-  "lastUpdatedAt": "2026-11-02",
+  "lastUpdatedAt": "2026-11-29",
   "backendReport": {
     "formId": "05aff8a3-0358-43a4-ab3f-55f271688796",
     "projectId": "lxajhxocyqzwwbcfahya",
