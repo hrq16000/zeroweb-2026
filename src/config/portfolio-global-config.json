@@ -1599,7 +1599,7 @@
       "shareButton": {
         "position": "top-right",
         "variant": "light",
-        "label": "Compartilhar cardápio"
+        "label": "Copiar divulgação"
       },
       "contactFloating": {
         "enabled": false,

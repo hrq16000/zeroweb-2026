@@ -6,6 +6,7 @@ import {
   normalizeJkCart,
   jkSearch,
   jkOrigin,
+  jkOrderOrigin,
 } from "../../src/lib/jk-order";
 test("all 23 variants, seven categories and exact supplied prices", () => {
   expect(jkMenu.length).toBe(23);
@@ -57,4 +58,16 @@ test("direct handoff recalculates prices, requires consent and complete delivery
   expect(() => buildJkHandoff({ ...data, consent: false })).toThrow();
   expect(() => buildJkHandoff({ ...data, address: { street: "Rua" } })).toThrow();
   expect(() => buildJkHandoff({ ...data, cart: {} })).toThrow();
+});
+
+test("handoff carries only canonical attribution, without unrelated query or URL credentials", () => {
+  const source = "https://user:pass@preview.example/any?utm_source=instagram&utm_campaign=cardapio&email=private@example.com&cta=floating-cart";
+  const canonical = "https://0web.com.br/portfolio/jk-delicias-gourmet?utm_source=instagram&utm_campaign=cardapio&cta=floating-cart";
+  expect(jkOrderOrigin(source)).toBe(canonical);
+  expect(jkOrderOrigin("not a URL")).toBe("https://0web.com.br/portfolio/jk-delicias-gourmet");
+  const result = buildJkHandoff({ cart: { "pao-tradicional": 1 }, name: "Teste", mode: "retirada", consent: true, pageUrl: source });
+  const message = new URL(result.redirect).searchParams.get("text")!;
+  expect(message).toContain("Origem: " + canonical);
+  expect(message).not.toContain("private@example.com");
+  expect(message).not.toContain("user:pass");
 });

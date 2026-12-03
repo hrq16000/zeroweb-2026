@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { buildApprovedPortfolioEntries } from "../../src/lib/portfolio-sitemap.server";
 // @ts-expect-error — script do build em JavaScript puro
 import { checkNewPortfolioPublication, prototypeEntries } from "../../scripts/lib/portfolio-v4-publication-gate.mjs";
 
@@ -80,9 +81,13 @@ describe("publicacao e indexabilidade coerentes dos novos portfolio-sites", () =
 
   test("o validador obrigatório executa o gate e o sitemap permite approved/published", () => {
     const validator = readFileSync("scripts/validate-portfolio-scaffold.mjs", "utf8");
-    const sitemap = readFileSync("src/lib/portfolio-sitemap.server.ts", "utf8");
     expect(validator).toContain("checkNewPortfolioPublication");
-    expect(sitemap).toContain('const APPROVED_STATUSES = new Set(["approved", "published"])');
+    const path = `/portfolio/${slug}`;
+    for (const status of ["approved", "published"]) {
+      expect(buildApprovedPortfolioEntries([], [{ slug, status, live: true }]).map((item) => item.path)).toContain(path);
+      expect(buildApprovedPortfolioEntries([], [{ slug, status, live: true, indexable: false }]).map((item) => item.path)).not.toContain(path);
+    }
+    expect(buildApprovedPortfolioEntries([], [{ slug, status: "draft", live: true }]).map((item) => item.path)).not.toContain(path);
     expect(prototypeEntries(registry)?.get(slug)?.indexable).toBe(true);
   });
 });
