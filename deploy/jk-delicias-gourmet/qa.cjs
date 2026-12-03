@@ -70,8 +70,18 @@ const assert=require('node:assert/strict');
  await p.getByRole('button',{name:'Voltar ao topo'}).click();
  await p.waitForFunction(()=>window.scrollY===0);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'horizontal overflow '+name);
+ if(name==='desktop'){
+   const menuAdd=p.getByRole('button',{name:'Adicionar Pães caseiros Caseiro tradicional',exact:true});
+   const cartRemove=p.getByRole('button',{name:'Remover uma unidade de Pães caseiros Caseiro tradicional na cesta',exact:true});
+   assert.equal(await menuAdd.count(),1);
+   assert.equal(await cartRemove.count(),1);
+   await menuAdd.click(); await menuAdd.click();
+   assert.match(await p.locator('.jk-floater').innerText(),/8 itens.*52,50/);
+   await cartRemove.click(); await cartRemove.click();
+   assert.match(await p.locator('.jk-floater').innerText(),/6 itens.*32,50/);
+ }
 
  }
- console.log('PASS copy text, FAQ, 3 related links, sticky header and back-to-top; 23 menu items, search, quantity, subtotal, reload, delivery/review/consent, intercepted handoff, 390/768/1440 without horizontal overflow');
+ console.log('PASS copy text, FAQ, 3 related links, sticky header and back-to-top, desktop menu/cart unique controls; 23 menu items, search, quantity, subtotal, reload, delivery/review/consent, intercepted handoff, 390/768/1440 without horizontal overflow');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

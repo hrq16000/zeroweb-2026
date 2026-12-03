@@ -361,11 +361,11 @@ export function JkDeliciasGourmetPage({
       <ArrowRight size={18} aria-hidden="true" />
     </button>
   );
-  const controls = (id: string, product: string) => (
+  const controls = (id: string, product: string, inCart = false) => (
     <div className="jk-qty">
       <button
         type="button"
-        aria-label={"Remover uma unidade de " + product}
+        aria-label={"Remover uma unidade de " + product + (inCart ? " na cesta" : "")}
         onClick={() => quantity(id, -1)}
         disabled={!cart[id]}
       >
@@ -374,7 +374,7 @@ export function JkDeliciasGourmetPage({
       <span aria-label="Quantidade">{cart[id] || 0}</span>
       <button
         type="button"
-        aria-label={"Adicionar " + product}
+        aria-label={"Adicionar " + product + (inCart ? " na cesta" : "")}
         onClick={() => quantity(id, 1)}
         disabled={(cart[id] || 0) >= 999}
       >
@@ -392,7 +392,7 @@ export function JkDeliciasGourmetPage({
               <strong>{p.name}</strong>
               <span>{jkMoney(p.subtotal)}</span>
             </div>
-            {controls(p.id, p.category + " " + p.name)}
+            {controls(p.id, p.category + " " + p.name, true)}
           </li>
         ))}
       </ul>
