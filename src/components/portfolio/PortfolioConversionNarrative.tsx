@@ -26,6 +26,8 @@ export function PortfolioConversionNarrative({ slug, locale }: { slug: string; l
   // Estrutura padronizada, mensagem e ação próprias de cada negócio.
   const funnel = resolvePortfolioFunnelContext(slug);
   const standards = resolvePortfolioStandards(slug);
+  // A apresentação do cliente permanece informativa; o popup institucional da 0WEB é independente.
+  if (standards.staticPresentation) return null;
   const recipientName = standards.contactFloating.recipientName || item.title;
   const narrative = {
     title: funnel.nextStepTitle,

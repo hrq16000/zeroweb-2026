@@ -11,7 +11,7 @@ assert.ok(entry, "projeto no catálogo");
 const demo = entry.status === "draft";
 const indexable = (demo && entry.live === true && entry.indexable === true) ||
   (entry.status === "published" && entry.live === true && entry.indexable !== false);
-assert.ok((demo && (entry.live === false || indexable)) ||
+assert.ok((demo && (entry.indexable !== true || entry.live === true)) ||
   (entry.status === "published" && entry.live === true), "estado comercial e editorial coerente");
 mkdirSync(dest, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
@@ -47,7 +47,7 @@ try {
         .toLowerCase().split(",").map(x => x.trim());
       if (!indexable) {
         assert.ok(robots.includes("noindex") && !robots.includes("index"),
-          "revisão sem autorização de descoberta deve preservar noindex");
+          "revisão sem autorização editorial deve preservar noindex");
       } else {
         assert.ok(robots.includes("index") && robots.includes("follow") && !robots.includes("noindex") && !robots.includes("nofollow"),
           "portfólio público deve ser indexável, inclusive demonstração editorial");
@@ -72,30 +72,31 @@ try {
       const overflow = await page.evaluate(() => Math.max(0,document.documentElement.scrollWidth-innerWidth));
       assert.ok(overflow <= 2, "overflow horizontal " + overflow);
       await page.screenshot({ path: dest + "/" + width + ".png", fullPage: true, animations: "disabled" });
-      const triggers = page.locator('[data-testid="doce-coracao-consulta-trigger"]');
-      assert.equal(await triggers.count(), 4, "quatro CTAs registrados");
+      const links = page.locator('[data-portfolio-conversion="static-info"] [data-static-info-link]');
+      assert.equal(await links.count(), 4, "quatro CTAs informativos");
       for (let i=0;i<4;i++) {
-        await triggers.nth(i).click();
-        const dialog = page.getByRole("dialog", { name: /Consulta demonstrativa/ });
-        await dialog.waitFor({ state: "visible" });
-        const iframe = dialog.locator('iframe[data-funnel-provider="jotform"]');
-        assert.equal(await iframe.getAttribute("src"), "https://form.jotform.com/263264367955065");
-        // Não basta o src correto: confirmar que o formulário de terceiros renderizou.
-        if(i===0) {
-          await page.frameLocator('iframe[data-funnel-provider="jotform"]')
-            .locator("form").first().waitFor({state:"visible",timeout:25000});
-        }
-        assert.equal(await dialog.getByRole("link", { name: "Abrir formulário em outra aba" }).getAttribute("href"),
-          "https://form.jotform.com/263264367955065");
-        assert.match(await dialog.innerText(), /não são enviadas à padaria/i);
-        if(i===0)await page.screenshot({path:dest+"/"+width+"-modal.png", animations:"disabled"});
-        if(i%2===0)await page.keyboard.press("Escape");
-        else await dialog.getByRole("button",{name:"Fechar formulário"}).click();
-        await dialog.waitFor({state:"hidden"});
+        const link = links.nth(i);
+        const target = await link.getAttribute("href");
+        assert.match(target, /^#(?:localizacao|perguntas)$/);
+        await link.click();
+        assert.equal(await page.locator(target).count(), 1, "seção de destino presente");
       }
+      // Repete o contrato de mídia do E2E geral depois da navegação pelos CTAs.
+      const images = await page.locator('[data-portfolio-conversion="static-info"] img').all();
+      assert.equal(images.length, 4, "quatro imagens editoriais previstas");
+      for (const image of images) {
+        const source = await image.getAttribute("src");
+        await image.scrollIntoViewIfNeeded();
+        try {
+          const handle = await image.elementHandle();
+          await page.waitForFunction(el => el.complete && el.naturalWidth > 0, handle, { timeout: 10000 });
+          await image.evaluate(el => el.decode());
+        } catch (error) { throw new Error("imagem não carregada/decodificada: " + source + " — " + error); }
+      }
+      assert.equal(await page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger], iframe[data-funnel-provider="jotform"]').count(), 0, "sem captação comercial ou Jotform");
       assert.deepEqual(errors, [], "erros JavaScript");
       ok = true;
-      console.log("[doce-coracao] PASS "+width+": preview SEO, 4 CTAs, modal, overflow, JS");
+      console.log("[doce-coracao] PASS "+width+": preview SEO, 4 CTAs informativos, ausência de captação, 4 imagens carregadas/decodificadas, overflow, JS");
     } catch(e) {
       failures++;
       console.error("[doce-coracao] FAIL "+width+": "+e);

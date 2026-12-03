@@ -47,6 +47,7 @@ const catalogProjects = (() => {
   const c = JSON.parse(read("src/config/portfolio-catalog.json") || "[]");
   return c.projects ?? c;
 })();
+const staticOverrides = JSON.parse(read("src/config/portfolio-global-config.json") || "{}").overrides ?? {};
 const catalogBySlug = new Map(catalogProjects.map((p) => [p.slug, p]));
 const segmentBySlug = new Map(catalogProjects.map((p) => [p.slug, p.segment]));
 const routeSource = read("src/routes/portfolio.$slug.tsx");
@@ -167,7 +168,14 @@ for (const client of clients) {
     /(PortfolioCTAQuiz|FunnelCTAButton|BeautyBookingQuiz|ProductActionGate|FunnelModalWrapper|InfinitoSpaLeadForm|submitPublicLead|submitPortfolioQuiz|data-funnel-provider|data-portfolio-external-cta)/.test(
       componentSource,
     );
-  if (!hasClientCta) {
+  const staticDemo = staticOverrides[client.clientKey]?.staticPresentation === true;
+  const hasStaticContract = catalogProject?.status === "draft" && (catalogProject.indexable !== true || catalogProject.live === true) &&
+    staticOverrides[client.clientKey]?.contactFloating?.enabled === false &&
+    componentSource.includes(`data-client-key="${client.clientKey}"`) &&
+    componentSource.includes('data-portfolio-conversion="static-info"') && !hasClientCta &&
+    !/<(?:form|iframe)\b|data-funnel-cta|form\.jotform\.com|wa\.me|api\.whatsapp\.com/.test(componentSource);
+  if (staticDemo && !hasStaticContract) errors.push(`${label} contrato estático inválido (draft comercial, descoberta editorial coerente, sem captação, identidade própria)`);
+  if (!staticDemo && !hasClientCta) {
     errors.push(`${label} nenhum CTA de funil próprio no componente do cliente`);
   }
 
@@ -179,7 +187,7 @@ for (const client of clients) {
       errors.push(`${label} usa funil universal da 0WEB (${slug})`);
     }
   }
-  if (!/clientKey=["'`]/.test(componentSource) && !/clientKey:\s*["'`]/.test(componentSource) && !/data-funnel-provider=["'`]jotform["'`]/.test(componentSource) && !/data-portfolio-external-cta=["'`]/.test(componentSource)) {
+  if (!staticDemo && !/clientKey=["'`]/.test(componentSource) && !/clientKey:\s*["'`]/.test(componentSource) && !/data-funnel-provider=["'`]jotform["'`]/.test(componentSource) && !/data-portfolio-external-cta=["'`]/.test(componentSource)) {
     errors.push(`${label} CTA sem clientKey (roteamento privado de WhatsApp)`);
   }
 
