@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowRight,
@@ -132,7 +132,8 @@ export function JkDeliciasGourmetPage({
   assistedHandoff,
   shareText = jkShareText,
   onShare,
-}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string>; shareText?: string; onShare?: () => void } = {}) {
+  shareControls,
+}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string>; shareText?: string; onShare?: () => void; shareControls?: ReactNode } = {}) {
   const standalone = !!standaloneHandoff;
   const handoff = standaloneHandoff ?? assistedHandoff;
   const [cart, setCart] = useState<JkCart>({});
@@ -486,23 +487,27 @@ export function JkDeliciasGourmetPage({
                 >
                   Montar meu pedido <ArrowRight size={20} />
                 </a>
-                <button className="jk-outline jk-share" type="button" onClick={copyDisclosure}>
-                  {shareStatus === "copied" ? (
-                    <Check size={18} aria-hidden="true" />
-                  ) : (
-                    <Copy size={18} aria-hidden="true" />
-                  )}
-                  Copiar divulgação
-                </button>
+                {shareControls ?? (
+                  <button className="jk-outline jk-share" type="button" onClick={copyDisclosure}>
+                    {shareStatus === "copied" ? (
+                      <Check size={18} aria-hidden="true" />
+                    ) : (
+                      <Copy size={18} aria-hidden="true" />
+                    )}
+                    Copiar divulgação
+                  </button>
+                )}
               </div>
-              <span className="jk-share-status" role="status">
-                {shareStatus === "copied"
-                  ? "Divulgação copiada! Pronta para colar e compartilhar."
-                  : shareStatus === "manual"
-                    ? "Selecione e copie o texto abaixo."
-                    : ""}
-              </span>
-              {shareStatus === "manual" && (
+              {!shareControls && (
+                <span className="jk-share-status" role="status">
+                  {shareStatus === "copied"
+                    ? "Divulgação copiada! Pronta para colar e compartilhar."
+                    : shareStatus === "manual"
+                      ? "Selecione e copie o texto abaixo."
+                      : ""}
+                </span>
+              )}
+              {!shareControls && shareStatus === "manual" && (
                 <textarea
                   className="jk-share-fallback"
                   aria-label="Texto de divulgação"
