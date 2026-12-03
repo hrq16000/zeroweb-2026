@@ -280,8 +280,9 @@ async function capture(context, route, viewport) {
       if (navigation?.status() !== 200) throw new Error(`prévia retornou HTTP ${navigation?.status() ?? "sem resposta"}`);
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
       if (!robots?.includes("noindex")) throw new Error("prévia sem noindex");
-      const content = (await page.locator("main").innerText()).toLowerCase();
-      if (!content.includes("não oficial")) throw new Error("prévia não informa caráter não oficial");
+      // O aviso pode estar antes do main ou no rodapé; innerText lê o texto renderizado.
+      const content = await page.locator("body").innerText();
+      if (!/não (?:é (?:o )?site )?oficial/i.test(content)) throw new Error("prévia não informa caráter não oficial");
     }
     await page.addStyleTag({ content: FREEZE_CSS }).catch(() => {});
     // Estabiliza a captura: imagens decodificadas + fontes prontas, com teto de tempo.
@@ -319,6 +320,34 @@ async function capture(context, route, viewport) {
       );
       if (!managedImages.length || managedImages.some((image) => !image.src || !image.loaded)) {
         throw new Error("imagem administrada ausente na Production: " + route.name);
+      }
+    }
+    if (route.name === "preview-leticia-reiche") {
+      const root = page.locator('[data-page-mode="preview-only"]');
+      if (await root.count() !== 1) throw new Error("prévia Letícia ausente");
+      if (await root.locator('form, iframe, a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"], a[href*="whatsapp.com"]').count()) {
+        throw new Error("prévia Letícia expõe coleta ou contato ativo");
+      }
+      const pedicure = root.getByRole("button", { name: /Pedicure/i });
+      const manicure = root.getByRole("button", { name: /Manicure/i });
+      // Espera a hidratação e exige estado interativo real; não basta renderizar HTML.
+      await pedicure.click();
+      await page.waitForFunction(() => document.querySelector(".lr-care-summary")?.textContent?.includes("Pedicure"));
+      if (await pedicure.getAttribute("aria-pressed") !== "true") throw new Error("seleção Pedicure não atualizada");
+      const disabled = root.getByRole("button", { name: /Agendamento indisponível/ });
+      if (!(await disabled.isDisabled())) throw new Error("agendamento ativo sem autorização");
+      for (const id of ["cuidados", "processo", "solicitar"]) {
+        if (await root.locator("#" + id).count() !== 1) throw new Error("âncora ausente: " + id);
+      }
+      await manicure.click();
+      await page.waitForFunction(() => document.querySelector(".lr-care-summary")?.textContent?.includes("Manicure"));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) {
+        throw new Error("overflow horizontal na prévia Letícia");
+      }
+      console.log("[visual] Letícia " + viewport.width + "px: navegação, seleção responsiva e bloqueio comercial OK");
+      if (update && process.env.VISUAL_BASELINE_DIR === "seo-reports/visual-r13-candidate") {
+        await page.screenshot({ path: join(outDir, route.name + "-" + viewport.name + "-full.png"), fullPage: true, animations: "disabled", timeout: routeTimeout });
       }
     }
     await page.waitForTimeout(settleMs);

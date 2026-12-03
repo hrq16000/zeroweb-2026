@@ -2,14 +2,11 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   ExternalLink,
   MessageCircle,
-  Quote,
   Sparkles,
   Target,
-  Trophy,
   Wrench,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -25,26 +22,39 @@ export const Route = createFileRoute("/cases/$slug")({
   loader: ({ params }) => {
     const c = getCase(params.slug);
     if (!c) throw notFound();
-    return { case: c };
+    return {
+      case: {
+        slug: c.slug,
+        brand: c.brand,
+        category: c.category,
+        cover: c.cover,
+        color: c.color,
+        domain: c.domain,
+        url: c.url,
+        challenges: c.challenges,
+        solutions: c.solutions,
+      },
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const c = loaderData.case;
     const url = `https://0web.com.br/cases/${c.slug}`;
     const image = c.cover?.startsWith("http") ? c.cover : `https://0web.com.br${c.cover ?? ""}`;
+    const title = `${c.brand} · Referência editorial · 0WEB`;
+    const description = `Registro editorial sobre ${c.brand} no segmento ${c.category}. Conheça possibilidades de solução digital; resultados e contratação não verificados nesta página.`;
     return {
       meta: [
-        { title: c.seo.title },
-        { name: "description", content: c.seo.description },
-        { name: "keywords", content: c.seo.keywords },
-        { property: "og:title", content: c.seo.title },
-        { property: "og:description", content: c.seo.description },
-        { property: "og:type", content: "article" },
+        { title: title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
         { property: "og:url", content: url },
         { property: "og:image", content: image },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: c.seo.title },
-        { name: "twitter:description", content: c.seo.description },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
         { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -55,27 +65,31 @@ export const Route = createFileRoute("/cases/$slug")({
             "@context": "https://schema.org",
             "@graph": [
               {
-                "@type": "Article",
-                headline: c.seo.title,
-                description: c.seo.description,
+                "@type": "WebPage",
+                name: title,
+                url,
+                inLanguage: "pt-BR",
+                description: description,
                 image,
-                author: { "@type": "Organization", name: "0WEB", url: "https://0web.com.br" },
                 publisher: { "@type": "Organization", name: "0WEB", url: "https://0web.com.br" },
-                mainEntityOfPage: url,
               },
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Início", item: "https://0web.com.br/" },
-                  { "@type": "ListItem", position: 2, name: "Cases", item: "https://0web.com.br/#cases" },
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Início",
+                    item: "https://0web.com.br/",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Cases",
+                    item: "https://0web.com.br/cases",
+                  },
                   { "@type": "ListItem", position: 3, name: c.brand, item: url },
                 ],
-              },
-              {
-                "@type": "Organization",
-                name: c.brand,
-                url: c.url,
-                areaServed: c.city,
               },
             ],
           }),
@@ -87,7 +101,7 @@ export const Route = createFileRoute("/cases/$slug")({
 });
 
 function CasePage() {
-  const { case: c } = Route.useLoaderData() as { case: import("@/lib/cases-data").CaseStudy };
+  const { case: c } = Route.useLoaderData();
   const { open: openFunnel } = useWaFunnel();
 
   return (
@@ -115,13 +129,19 @@ function CasePage() {
                 <ArrowLeft className="w-4 h-4" /> Voltar para 0WEB
               </Link>
               <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs font-medium">
-                <Sparkles className="w-3.5 h-3.5" /> {c.category} · {c.city}
+                <Sparkles className="w-3.5 h-3.5" /> {c.category} · Registro editorial
               </div>
               <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
                 {c.brand}
               </h1>
-              <p className="mt-3 text-lg sm:text-xl text-white/90 max-w-2xl">{c.tagline}</p>
-              <p className="mt-5 text-white/80 max-w-2xl">{c.intro}</p>
+              <p className="mt-3 text-lg sm:text-xl text-white/90 max-w-2xl">
+                Referência editorial de solução digital
+              </p>
+              <p className="mt-5 text-white/90 max-w-2xl">
+                Este registro histórico reúne possibilidades de aplicação no segmento. Não há fonte
+                pública associada nesta página para comprovar contratação, implementação,
+                indicadores ou depoimentos; por isso, não os apresentamos como resultados.
+              </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
@@ -158,7 +178,7 @@ function CasePage() {
                 <div className="absolute -inset-4 bg-white/10 blur-3xl rounded-full" />
                 <img
                   src={c.cover}
-                  alt={`Mockup do projeto ${c.brand}`}
+                  alt={`Imagem ilustrativa do registro editorial ${c.brand}`}
                   width={1280}
                   height={800}
                   loading="eager"
@@ -169,77 +189,36 @@ function CasePage() {
           </div>
         </section>
 
-        {/* Métricas */}
-        <section className="mx-auto max-w-7xl px-5 lg:px-8 -mt-12 relative z-10">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {c.metrics.map((m, i) => (
-              <motion.div
-                key={m.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="rounded-2xl bg-card border border-border p-5 shadow-elegant"
-              >
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                  {m.label}
-                </div>
-                <div className="mt-1 text-3xl font-bold font-display text-gradient">{m.value}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{m.sub}</div>
-              </motion.div>
-            ))}
+        <section
+          className="mx-auto max-w-7xl px-5 lg:px-8 mt-12"
+          aria-labelledby="possiveis-aplicacoes"
+        >
+          <h2 id="possiveis-aplicacoes" className="text-2xl font-bold">
+            Possíveis aplicações no segmento
+          </h2>
+          <p className="mt-3 max-w-3xl text-muted-foreground">
+            Os tópicos abaixo são hipóteses de projeto extraídas do registro editorial, não uma
+            comprovação de recursos entregues ou de desempenho.
+          </p>
+          <div className="mt-5 grid lg:grid-cols-2 gap-6">
+            <Block
+              icon={<Target className="w-5 h-5" />}
+              title="Necessidades a avaliar"
+              tone="primary"
+              items={c.challenges}
+            />
+            <Block
+              icon={<Wrench className="w-5 h-5" />}
+              title="Abordagens possíveis"
+              tone="accent"
+              items={c.solutions}
+            />
           </div>
-        </section>
-
-        {/* Desafio / Solução / Resultado */}
-        <section className="mx-auto max-w-7xl px-5 lg:px-8 mt-20 grid lg:grid-cols-3 gap-6">
-          <Block
-            icon={<Target className="w-5 h-5" />}
-            title="Desafio"
-            tone="primary"
-            items={c.challenges}
-          />
-          <Block
-            icon={<Wrench className="w-5 h-5" />}
-            title="Solução"
-            tone="accent"
-            items={c.solutions}
-          />
-          <Block
-            icon={<Trophy className="w-5 h-5" />}
-            title="Resultado"
-            tone="emerald"
-            items={c.results}
-          />
-        </section>
-
-        {/* Stack */}
-        <section className="mx-auto max-w-7xl px-5 lg:px-8 mt-16">
-          <h2 className="text-2xl font-bold font-display">Stack & integrações</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {c.stack.map((s) => (
-              <span
-                key={s}
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-medium"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> {s}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* Depoimento */}
-        <section className="mx-auto max-w-5xl px-5 lg:px-8 mt-20">
-          <div className="rounded-3xl border border-border bg-gradient-to-br from-background to-muted p-8 sm:p-12 shadow-elegant">
-            <Quote className="w-8 h-8 text-primary" />
-            <p className="mt-4 text-xl sm:text-2xl font-display leading-snug">
-              “{c.testimonial.quote}”
-            </p>
-            <div className="mt-6 text-sm text-muted-foreground">
-              <strong className="text-foreground">{c.testimonial.author}</strong> ·{" "}
-              {c.testimonial.role}
-            </div>
-          </div>
+          <p className="mt-5">
+            <Link to="/cases" className="font-semibold text-primary underline underline-offset-4">
+              Ver aplicações documentadas no portfólio
+            </Link>
+          </p>
         </section>
 
         {/* CTA */}
@@ -247,24 +226,13 @@ function CasePage() {
           <div className="rounded-3xl bg-foreground text-background p-8 sm:p-12 grid lg:grid-cols-2 gap-8 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold font-display">
-                Quer um resultado <span className="text-accent">como este</span>?
+                Quer avaliar uma <span className="text-accent">solução digital</span>?
               </h2>
               <p className="mt-3 text-background/80">
-                Solicite um diagnóstico gratuito e descubra o plano de crescimento ideal para o seu
-                negócio.
+                Descreva o contexto do seu negócio e avalie o escopo de uma solução.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link
-                to="/"
-                hash="diagnostico"
-                onClick={() =>
-                  trackEvent("cta_click", { label: "diagnostico", location: `case_${c.slug}` })
-                }
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-primary text-primary-foreground font-semibold px-6 py-3.5 shadow-glow-primary"
-              >
-                Solicitar Diagnóstico <ArrowRight className="w-4 h-4" />
-              </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -281,7 +249,7 @@ function CasePage() {
 
         {/* Outros cases */}
         <section className="mx-auto max-w-7xl px-5 lg:px-8 mt-20">
-          <h2 className="text-2xl font-bold font-display">Outros cases</h2>
+          <h2 className="text-2xl font-bold font-display">Outras referências editoriais</h2>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {cases
               .filter((o) => o.slug !== c.slug)

@@ -93,3 +93,19 @@ Princípios:
 
 A publicação automática existe apenas como ação administrativa explícita
 “Criar e publicar”; a alternativa segura “Criar rascunho” permanece disponível.
+
+
+## R1 — entrega única funcional (2026-12-02)
+
+- Entrega de lançamento: URL pública visitável e funil real, com dispositivo móvel como prioridade; meta de 45 minutos. Pesquisa, implementação, testes e publicação são etapas internas da mesma rodada. Não exigir novas imagens para começar.
+- Catálogo de alimentação: itens e preços fiéis, quantidades, cesta, subtotal em centavos, modo retirada/entrega, endereço se aplicável, observações, revisão explícita e contato exclusivo do comerciante. Sem inventar horário, frete, disponibilidade, pagamento, confirmação ou SLA.
+- Pedido assistido: registrar lead antes do redirecionamento quando a infraestrutura compartilhada estiver disponível. Uma publicação isolada pode fazer encaminhamento direto da comanda revisada, sem persistência central, se a integração bloquear a URL; nesse caso informar a limitação, não anunciar registro nem confirmação e preservar o projeto Git-first. O cliente ainda envia a mensagem e o comerciante confirma. Não simular cobrança, despacho, rastreamento ou pedido transacional sem os respectivos componentes.
+- Verificar seleção, remoção, cálculo, persistência da cesta, campos condicionais, revisão, destino e abertura pública. Não enviar pedido fictício ao comerciante. Evidências reais distinguem testes locais, deployment e fluxo externo.
+- Rodadas posteriores exclusivamente de refinamento; nunca marcar gates como PASS sem evidência.
+
+### Paridade de utilitários na primeira entrega
+
+- Publicações isoladas (fora do shell nativo) também devem oferecer navegação persistente/aderente ao rolar quando a página for longa, retorno ao topo que não obstrua a cesta e "Copiar divulgação" com o **endereço público efetivamente validado**, texto específico do negócio e hashtags pertinentes.
+- FAQ é um auxílio de decisão contextual: incluir dúvidas reais que removam atrito do funil (ex.: pedido, entrega, retirada, confirmação, pagamento), sem criar ofertas ou condições não verificadas.
+- Incluir "Explore também" quando houver portfólios publicados relacionados, priorizando bairro, cidade e afinidade. Verificar URLs reais, não apontar para rascunhos; links da publicação isolada devem ser absolutos e não interromper o pedido. No shell nativo, reutilizar os utilitários compartilhados, sem controles duplicados.
+- Testar esses recursos junto com o funil na mesma rodada, inclusive mobile, sem enviar mensagem de teste ao comerciante.

@@ -7,9 +7,18 @@ import {
   resolvePortfolioStandards,
 } from "./portfolio-global-config";
 
-const directLeadFormKeys = new Set(
+const staticNoContactSlugs = new Set([
+  "bpl-locacoes-de-brinquedos",
+  "espaco-marli-nails-guaratuba",
+  "infinito-spa",
+  "panificadora-doce-coracao-santo-antonio",
+  "salgados-da-fran",
+  "toop-assados"
+]);
+
+const dedicatedFunnelKeys = new Set(
   (portfolioClients as Array<{ clientKey: string; funnelVariant?: string }>)
-    .filter((client) => client.funnelVariant === "direct_lead_form")
+    .filter((client) => ["direct_lead_form", "assisted_order"].includes(client.funnelVariant ?? ""))
     .map((client) => client.clientKey),
 );
 
@@ -20,11 +29,14 @@ describe("padrões globais de /portfolio/:slug", () => {
       expect(standards.shareButton.enabled).toBe(true);
       // Formulários hospedados verificados e formulários diretos próprios
       // substituem o CTA flutuante genérico, sem desligar a captação da página.
-      const hosted = (hostedFormRegistry.forms as Record<string, { status: string } | undefined>)[client.clientKey];
-      const usesDedicatedLeadForm = directLeadFormKeys.has(client.clientKey);
+      const hosted = (hostedFormRegistry.forms as Record<string, { status: string } | undefined>)[
+        client.clientKey
+      ];
+      const usesDedicatedLeadForm = dedicatedFunnelKeys.has(client.clientKey);
       expect(standards.contactFloating.enabled).toBe(
-        hosted?.status === "verified" || usesDedicatedLeadForm ? false : true,
+        hosted?.status === "verified" || usesDedicatedLeadForm || staticNoContactSlugs.has(client.clientKey) || client.clientKey === "dona-garimpeira-brecho" ? false : true,
       );
+      expect(standards.staticPresentation).toBe(staticNoContactSlugs.has(client.clientKey));
       expect(standards.contactFloating.behavior).toBe("funnel-modal");
       expect(standards.footer.enabled).toBe(true);
       expect(standards.footer.hostCredit).toBe(true);
@@ -32,6 +44,18 @@ describe("padrões globais de /portfolio/:slug", () => {
       expect(standards.seo.canonicalRequired).toBe(true);
       expect(resolvePortfolioClientKey(client.slug)).toBe(client.clientKey);
     }
+  });
+
+  it("mantém o contato flutuante desativado para Dona Garimpeira enquanto o destino não é verificado", () => {
+    const standards = resolvePortfolioStandards("dona-garimpeira-brecho");
+    expect(standards.contactFloating.enabled).toBe(false);
+    // A camada institucional de hospedagem permanece independente do funil do cliente.
+    expect(standards.hostCapturePopup.enabled).toBe(true);
+  });
+
+  it("preserva a cesta de pedido da JK como CTA dedicado", () => {
+    expect(dedicatedFunnelKeys.has("jk-delicias-gourmet")).toBe(true);
+    expect(resolvePortfolioStandards("jk-delicias-gourmet").contactFloating.enabled).toBe(false);
   });
 
   it("resolve pelo slug ou pela clientKey", () => {

@@ -1,3 +1,15 @@
+## 03/12/2026 — C1 catálogo e release
+
+- PR #592 integrada, merge `547276a601ff6275b0bf278bc832966035c0fb72`; QA funcional Doce Coração PASS, diferença estética de tablet preexistente registrada. PR #586 em reconciliação aditiva; card editorial Letícia e Vidraçaria sem ativação comercial. Evidências e pendências de publicação em [GROWTH_C1_CATALOGO_RELEASE_STATUS.md](GROWTH_C1_CATALOGO_RELEASE_STATUS.md).
+
+## 03/12/2026 — Growth Engine F1 | descoberta universal de portfólios
+
+- **Código:** `0WEB-GROWTH-F1-CATALOGO-SEO-20261202`; PR #592, branch exclusiva. Nova diretriz expressa do operador substitui noindex dos portfólios públicos. MAIN de reconciliação `395b32d9cd93d6553095f6f61b8886a93ff5099b` inclui Relopar, correções JK, F2 estática e F6 autoridade. 108 registros: 100 published, 8 draft comerciais; todos explicitamente indexable=true; oito demos live=true.
+- Dona Garimpeira, Fran, Doce Coração, Infinito, Marli, BPL, Toop e Relopar: apresentação editorial indexável; F2 preservada com seis páginas estáticas sem captação, Relopar simulação local e Dona revisão sem canal; validação de SEO independente dos gates comerciais. JK permanece pedido assistido; não afirmar checkout, persistência, cobrança ou entrega. Letícia Reiche: canonical editorial existente /portfolio-preview/leticia-reiche autorizado, sem criar duplicata. São Francisco permanece editorial.
+- Sitemap deriva da política explícita, oito drafts comerciais independentes do override comercial; managed privado/arquivado não entra. Canonical apex preservado pela verificação anterior (www 301 → apex). Sem DNS, Max ou deploy redundante. Admin, autenticação, tokens, transações e previews duplicados protegidos.
+- Implementação candidata: tests de catálogo/robots/sitemap/manifestos, auditoria e gates atualizados; CI funcional anterior build, hidratação e 1.365 testes PASS; revalidação do SHA reconciliado e Production ainda necessárias. Não declarar indexação Google nem autorização comercial a partir de metadados.
+- Correções anteriores F1 preservadas quanto à segurança/verdade e reconciliação; decisão antiga de noindex para demos públicas substituída.
+
 ## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação e reconciliação final
 
 - **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
@@ -75,6 +87,13 @@
 - **Próxima sequência:** reconsultar #568/#573 contra a main pós-#574; corrigir apenas bloqueios demonstrados; revalidar gates no SHA final; confirmar host público e rollback; só então uma publicação Production coordenada. Sem Lovable/Max, sem mudança DNS/DB e sem regravar baselines em lote.
 
 
+### 30/11/2026 — continuidade #568 após #574 / ECO-20261130-0WEB568-CONCILIADA
+- **Feito:** #574 integrada em `5da03efb95d6809430e1c4f2cac9afb3b753fe99`, HEAD `21f8932fd72fbf51505b5c95d6302bbe0e39af30` com 5/5 workflows SUCCESS (Lighthouse [46359477457](https://github.com/hrq16000/zeroweb-2026/actions/runs/46359477457), portfolio-gates [46359477369](https://github.com/hrq16000/zeroweb-2026/actions/runs/46359477369), build, hydration, publication). Main atual `b6c931a32200b1a3e2d2f0bd5f86817e98085bab`. Conciliada #568, HEAD anterior `c93331e60b9cd2bac634ad570aa4b08f87fe6a02`, por merge não forçado sem conflito. Árvore local do merge antes do checkpoint `816a715694d7781376c85c7a62815583c3841ef3`; **14/14 blobs próprios idênticos ao HEAD anterior**, 29 caminhos da main (incluindo 15 baselines originais homologadas, mídia WebP, motion e docs) preservados. O único delta adicional é este registro. #573 `561adb1f8612efba65bebdd8f6fae304d7636fff` segue aberta com escopo comercial independente, zero arquivos sobrepostos aos 14 da #568; não foi aplicada nem alterada nesta intervenção.
+- **Validação dirigida:** Node 24 executou módulo SEO real em 96 combinações de estado, imagem, aprovação e funil; sete invariantes adicionais confirmaram catálogo draft/indexable=false, funil draft/publicationAllowed=false, CTA flutuante desabilitado, ausência de formulário/submit/wa.me no aviso, canonical apex. Nenhum lead, contato ou dado gravado. Bun não disponível localmente, testes completos/build/UI devem ser confirmados no CI do novo SHA. Nenhuma alteração de design, bootstrap, baseline, limiar, catálogo alheio ou regra comercial. Skill router + contrato de execução + política Git-first/SEO + constituição aditiva + SEO individual consultados; design/discovery externo não aplicáveis à conciliação de árvore, sem nova composição.
+- **Em andamento:** novo CI após integração do pré-requisito #574. As falhas anteriores Lighthouse/portfolio-gates são histórico; não presumir resultado do SHA conciliado nem criar novo PR. Validar todos os workflows e eventuais regressões reais; preservar #573 e demais trabalhos concorrentes. Alias Vercel reconsultado READY `38188f1df853e658f0bdc67f30f13c8f66e042f3` / `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3`; estado do domínio apex continua distinto do alias Vercel conforme evidência do checkpoint anterior. Sem publicação, DNS, infra, fila Lovable, Max ou custo adicional solicitado.
+- **Pendente:** após CI verde no novo SHA e main estável, merge controlado por PR; confirmar host público apex, smoke HTTP da rota/revisão, sitemap/noindex e rollback. Rascunho Dona não equivale a oferta/indexação pública autorizada. Se houver nova falha reproduzível, corrigir somente o delta real em coordenação com #573, sem reduzir gates.
+
+
 ## 30/11/2026 — merge #575 e bloqueios remanescentes
 - **Integrado à main:** PR #575, commit `e7f1f3ec55349ae16900383014005285f29bc647`; otimização focal do hero Moreira Auto Mecânica: mesmo original, saída WebP 960×720 quality 84, sem alterar arte, crop, alt, prioridade, motion ou funil. Gerador e teste focal atualizados; documentação de evidência em `docs/portfolio/performance/MOREIRA_LCP_IMAGE_DELIVERY_2026-11-30.md`.
 - **CI #575:** 5/5 SUCCESS — build-validate, hydration, Lighthouse CI, New Portfolio Publication Gate e portfolio-gates visual/a11y. Lighthouse do Moreira registrou duas amostras: performance 0,85 e 0,91; LCP 2.221 ms e 1.624 ms (antes 2.326 ms e 1.839 ms). Não houve redução de thresholds nem alteração de baselines. A gate passou, mas a amostra 0,85 indica variabilidade; acompanhar na próxima execução em vez de afirmar que todas as amostras superaram 0,90.
@@ -111,3 +130,10 @@
 - **Feito (implementado e validado no preview, não publicado):** camada isolada `HomeAgencyMotion.tsx` + `home-agency-motion.css` — cena 3D em CSS no topo (cartão do ecossistema inclina com ponteiro/rolagem, pilares em órbita), linha de progresso, brilho no ponteiro, faixa ligada à rolagem, entradas em sequência, linha do processo e parallax no bloco final. Textos, CTAs, SEO e funil inalterados; /home2 e /home3 intocadas.
 - **Validação:** Playwright 1280/768/390 + reduced-motion, zero overflow lateral.
 - **Pendente:** reaprovar os hashes visuais da Home no CI (a aparência mudou de propósito); medir Lighthouse da Home após publicar.
+
+
+## 02/12/2026 — JK Delícias Gourmet (R1: cardápio + pedido assistido)
+
+- Entrega pública em https://jk-delicias-gourmet-0web.vercel.app/ com 23 itens, cesta, revisão e handoff ao WhatsApp exclusivo da JK. HTTP 200, revisão ao vivo e POST de teste com valor e destino corretos; Playwright local PASS 390/768/1440. Sem mensagem real de teste.
+- Padrão R1 funcional/URL pública até 45 minutos registrado em AGENTS.md e PORTFOLIO_FUNNELS.md. Rodadas extras apenas para refinamento.
+- Publicação isolada sem checkout/pagamento automático nem persistência central. Integração nativa em preparação no Git; domínio principal preservado até build e QA aplicáveis.

@@ -10,6 +10,12 @@ describe("public portfolio catalog", () => {
     })).toBe(false);
   });
 
+  it("discovers only explicitly public editorial drafts without approving them commercially", () => {
+    expect(isPublicPortfolioCatalogItem({ status: "draft", live: true, indexable: true })).toBe(true);
+    expect(isPublicPortfolioCatalogItem({ status: "draft", live: true })).toBe(false);
+    expect(isPublicPortfolioCatalogItem({ status: "draft", live: false, indexable: true })).toBe(false);
+  });
+
   it("includes explicitly published and approved entries", () => {
     expect(isPublicPortfolioCatalogItem({
       status: "published",

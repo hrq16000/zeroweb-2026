@@ -29,3 +29,18 @@ test("the public demo keeps service context and explicitly ends without submissi
   assert.match(page, /setStep\(3\)/);
   assert.match(page, /Nada foi enviado, salvo ou encaminhado à loja/);
 });
+
+test("as duas novas apresentações editoriais têm caminho e descoberta coerentes", () => {
+  const catalog = JSON.parse(read("src/config/portfolio-catalog-standalone.json"));
+  const vidra = catalog.find((item) => item.slug === slug);
+  const leticia = catalog.find((item) => item.slug === "leticia-reiche");
+  assert.equal(vidra.indexable, true);
+  assert.equal(leticia.status, "draft");
+  assert.equal(leticia.live, true);
+  assert.equal(leticia.indexable, true);
+  assert.equal(leticia.canonicalPath, "/portfolio-preview/leticia-reiche");
+  const page = read("src/routes/portfolio.index.tsx");
+  assert.ok(page.includes("item.canonicalPath ??"));
+  assert.ok(page.includes("[...PUBLIC_PORTFOLIO_ITEMS, ...PUBLIC_STANDALONE_ITEMS].map"));
+  assert.match(read("src/routes/portfolio-preview.leticia-reiche.tsx"), /index,follow/);
+});

@@ -26,6 +26,8 @@ export function PortfolioConversionNarrative({ slug, locale }: { slug: string; l
   // Estrutura padronizada, mensagem e ação próprias de cada negócio.
   const funnel = resolvePortfolioFunnelContext(slug);
   const standards = resolvePortfolioStandards(slug);
+  // A apresentação do cliente permanece informativa; o popup institucional da 0WEB é independente.
+  if (standards.staticPresentation) return null;
   const recipientName = standards.contactFloating.recipientName || item.title;
   const narrative = {
     title: funnel.nextStepTitle,
@@ -67,6 +69,15 @@ export function PortfolioConversionNarrative({ slug, locale }: { slug: string; l
           {slug === "infinito-spa" ? (
             <a
               href="#consulta"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg border border-current px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {narrative.cta}
+            </a>
+          ) : slug === "jk-delicias-gourmet" ? (
+            <a
+              href="#cardapio"
+              data-cta-location="about-project"
+              data-wa-funnel="required"
               className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg border border-current px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {narrative.cta}

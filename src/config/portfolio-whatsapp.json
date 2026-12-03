@@ -319,6 +319,12 @@
     },
     "garagem-girassol": {
       "whatsapp": "env:PORTFOLIO_WHATSAPP_GARAGEM_GIRASSOL"
+    },
+    "jk-delicias-gourmet": {
+      "whatsapp": "554198798191"
+    },
+    "relopar": {
+      "whatsapp": null
     }
   }
 }

@@ -41,9 +41,20 @@ describe("Dona Garimpeira — SEO preparado, sem indexação prematura", () => {
       expect(seo.meta).toContainEqual({
         name: "robots", content: "noindex,nofollow,noarchive",
       });
-      expect(seo.links).toEqual([]);
+      expect(seo.links).toEqual([{ rel: "canonical", href: DONA_GARIMPEIRA_SEO.canonical }]);
       expect(seo.scripts).toEqual([]);
     }
+  });
+
+  test("autorização editorial ativa robots e WebPage sem fingir aprovação comercial", () => {
+    const seo = createDonaGarimpeiraSeo({ ...draft, editorialIndexable: true });
+    expect(seo.ready).toBe(false);
+    expect(seo.meta).toContainEqual({ name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" });
+    expect(seo.links).toContainEqual({ rel: "canonical", href: DONA_GARIMPEIRA_SEO.canonical });
+    const schema = JSON.parse(String(seo.scripts[0].children));
+    expect(schema["@type"]).toBe("WebPage");
+    expect(schema).not.toHaveProperty("telephone");
+    expect(schema).not.toHaveProperty("offers");
   });
 
   test("SEO pode ser aprovado sem Instagram ou imagem, mediante dispensa explícita", () => {
@@ -98,7 +109,7 @@ describe("Dona Garimpeira — SEO preparado, sem indexação prematura", () => {
     expect(store).not.toHaveProperty("offers");
   });
 
-  test("composição indexável usa funil offline sem bloquear rota pelo Cloud", () => {
+  test("composição permanece acessível e indexável editorialmente enquanto falta aprovação comercial", () => {
     const visual = read("src/components/portfolio/composition/registry.ts");
     const server = read("src/config/portfolio-authorial-compositions.ts");
     expect(visual).toContain('"dona-garimpeira-brecho": lazy(');
@@ -110,7 +121,8 @@ describe("Dona Garimpeira — SEO preparado, sem indexação prematura", () => {
     expect(loader).toContain('if (params.slug === "dona-garimpeira-brecho")');
     expect(loader).toContain('if (loaderData?.slug === "dona-garimpeira-brecho")');
     expect(loader).toContain("return createDonaGarimpeiraSeo({");
-    expect(loader).toContain("approvedWithoutSocialImage: true");
+    expect(loader).toContain("approvedWithoutSocialImage: false");
+    expect(loader).toContain("editorialIndexable,");
     expect(loader).not.toContain('if (!available) throw notFound()');
     expect(loader).not.toContain('getPublicFunnel({ data: { slug: "funnel-dona-garimpeira-brecho" } })');
     expect(loader).toContain('return { vertical, slug: params.slug, overrides: null, managed: null, visualFixture: false }');
