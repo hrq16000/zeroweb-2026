@@ -25,6 +25,8 @@ export function PortfolioShareButton({
   position?: SharePosition; variant?: SurfaceVariant; label?: string;
   slug?: string; siteName?: string; placement?: Placement; className?: string; shareClassName?: string; locale?: "es-CL";
 } = {}) {
+  // SSR renders the controls, but they cannot perform clipboard/share until mounted.
+  const [ready, setReady] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState<"promotion" | "link" | null>(null);
   const [manual, setManual] = useState<string | null>(null);
@@ -37,6 +39,7 @@ export function PortfolioShareButton({
   const runtime = usePortfolioRuntime();
   const name = siteName ?? (spanish ? "este proyecto" : "este projeto");
 
+  useEffect(() => { setReady(true); }, []);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => {
     if (manual === null) return;
@@ -46,7 +49,7 @@ export function PortfolioShareButton({
   }, [manual]);
 
   const execute = async (action: "promotion" | "share") => {
-    if (busy.current) return;
+    if (!ready || busy.current) return;
     const override = runtime?.slug === slug ? runtime?.shareCopy : undefined;
     const payload = buildPortfolioSharePayload(slug ?? "portfolio", siteName, override, window.location.search);
     if (!payload) {
@@ -84,17 +87,17 @@ export function PortfolioShareButton({
   };
 
   const placementClass = placement === "floating" ? `fixed z-40 ${POSITION[position]}` : "";
-  const base = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-safe:transition-colors ${VARIANT[variant]}`;
+  const base = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-safe:transition-colors disabled:cursor-wait ${VARIANT[variant]}`;
   const shareLabel = spanish ? "Compartir enlace" : "Compartilhar link";
   return (
     <div data-portfolio-share-controls className={`inline-flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-1.5 ${placementClass}`}>
-      <button type="button" onClick={() => void execute("promotion")}
+      <button type="button" disabled={!ready} onClick={() => void execute("promotion")}
         aria-label={spanish ? `Copiar propuesta de ${name}` : `Copiar divulgação de ${name}`}
         className={`${base} ${placement === "floating" ? "shadow-lg" : ""} ${className}`}>
         {copied === "promotion" ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
         {copied === "promotion" ? (spanish ? "Propuesta copiada" : "Divulgação copiada") : label}
       </button>
-      <button type="button" onClick={() => void execute("share")}
+      <button type="button" disabled={!ready} onClick={() => void execute("share")}
         aria-label={`${shareLabel}: ${name}`} title={shareLabel}
         className={`${base} min-w-11 ${placement === "floating" ? "shadow-lg" : ""} ${shareClassName}`}>
         {copied === "link" ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}

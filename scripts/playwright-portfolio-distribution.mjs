@@ -10,6 +10,23 @@ const slug = "catharine-lima-studio";
 for (const width of [390, 768, 1440]) {
   const browser = await chromium.launch(launchOptions);
   try {
+    // The visible SSR buttons must not accept a click until their handlers are mounted.
+    // Test without JS to prove the initial HTML does not advertise a working action.
+    if (width === 390) {
+      const ssr = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+      try {
+        const initial = await ssr.newPage();
+        const initialResponse = await initial.goto(`${base}/portfolio/${slug}?0web_overlays_off=1`, { waitUntil: "domcontentloaded" });
+        assert.equal(initialResponse?.status(), 200);
+        for (const name of [/Copiar divulgação de Catharine Lima Studio/i, /Compartilhar link: Catharine Lima Studio/i]) {
+          const action = initial.getByRole("button", { name }).first();
+          await action.waitFor({ state: "visible" });
+          assert.equal(await action.isDisabled(), true, "Share action enabled before hydration");
+        }
+      } finally {
+        await ssr.close();
+      }
+    }
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     const errors = [];
@@ -43,6 +60,7 @@ for (const width of [390, 768, 1440]) {
     const copy = page.getByRole("button", { name: /Copiar divulgação de Catharine Lima Studio/i }).first();
     const share = page.getByRole("button", { name: /Compartilhar link: Catharine Lima Studio/i }).first();
     await copy.waitFor({ state: "visible", timeout: 30000 });
+    // Playwright waits for the disabled SSR control to become enabled; click exactly once.
     await copy.click();
     await page.waitForFunction(() => window.__promotion.includes("Molde F1"));
     const promo = await page.evaluate(() => window.__promotion);
