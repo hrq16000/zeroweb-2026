@@ -37,6 +37,7 @@ const shardCount = Math.max(1, Number(process.env.E2E_SHARD_COUNT || 1));
 const shardIndex = Math.max(0, Number(process.env.E2E_SHARD_INDEX || 0));
 
 const clients = JSON.parse(readFileSync("src/config/portfolio-clients.json", "utf8"));
+const catalog = JSON.parse(readFileSync("src/config/portfolio-catalog.json", "utf8"));
 const whatsappRegistry = JSON.parse(readFileSync("src/config/portfolio-whatsapp.json", "utf8"));
 const hostedForms = JSON.parse(readFileSync("src/config/portfolio-hosted-form-registry.json", "utf8")).forms ?? {};
 const DRY_RUN = process.env.E2E_DRY_RUN === "1";
@@ -221,10 +222,20 @@ async function runTarget(target, viewport) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(el => el.decode());
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-      if (!robots?.includes("noindex")) throw new Error("demonstração sem noindex");
+      const entry = catalog.find(item => item.slug === target.slug);
+      if (!entry || entry.status !== "draft") throw new Error("simulação local deve preservar estado comercial draft");
+      const editorial = entry.live === true && entry.indexable === true;
+      const directives = (robots ?? "").toLowerCase().split(",").map(value => value.trim());
+      if (editorial ? (!directives.includes("index") || !directives.includes("follow") || directives.includes("noindex") || directives.includes("nofollow")) : !directives.includes("noindex")) {
+        throw new Error("robots divergente da autorização editorial");
+      }
+      const sitemap = await page.request.get(baseUrl.replace(/\/$/, "") + "/sitemap-portfolio.xml");
+      if (!sitemap.ok() || (await sitemap.text()).includes("<loc>https://0web.com.br/portfolio/" + target.slug + "</loc>") !== editorial) {
+        throw new Error("sitemap divergente da autorização editorial");
+      }
       if (serverErrors.length) throw new Error("erros HTTP 5xx durante demonstração");
       dryRunOk.push(id);
-      console.log(`✓ ${id} → ${viewport.width}px: CTA contextual, revisão, edição, reinício, Escape, imagem, noindex e ausência de captação`);
+      console.log(`✓ ${id} → ${viewport.width}px: CTA contextual, revisão, edição, reinício, Escape, imagem, SEO editorial e ausência de captação`);
       return;
     }
 
