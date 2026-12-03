@@ -18,7 +18,7 @@ WhatsApp de portfolio **não é segredo**. Para portfólios versionados, não us
 
 **Contato comercial de portfólio (30/11/2026):** telefone/WhatsApp comercial confirmado é dado comum, não segredo. Cadastrar por `clientKey` em `src/config/portfolio-whatsapp.json` (número ou `null`); não exigir cofre/secret/env para o destino dos portfólios versionados. Projetos Managed dinâmicos preservam seu cadastro administrativo comum existente, sem criar cofre ou fonte paralela. Mostrar número completo no painel administrativo autorizado. Referências `env:` existentes são apenas compatibilidade legada; migrar quando houver número comercial comprovado. Na landing, telefone confirmado pode aparecer como texto/JSON-LD, mas nunca como atalho clicável `tel:`, `wa.me` ou botão que burle a triagem. CTA abre funil curto, contextual, sem perguntas redundantes; persistir lead antes de abrir WhatsApp do mesmo cliente, sem fallback entre projetos. Endereço comercial, mapa, horário e links oficiais de Instagram/Facebook com galerias recentes reais são desejáveis. Não confundir dados comerciais com credenciais, PII de visitantes ou contatos privados de outros projetos. O funil comprova valor para o comerciante fechar serviço com a 0WEB; o popup institucional Quero meu site continua separado.
 
-A interpretação original foi reafirmada pelo proprietário na [Issue #469](https://github.com/hrq16000/zeroweb-2026/issues/469#issuecomment-7267729806); prevalece sobre regras conflitantes de agentes. Não impor fotos obrigatórias, cobrança técnica ou perguntas irrelevantes ao comércio; sem destino legítimo, manter lead-only. A amostra promocional pode ser indexável conforme a política vigente sem fingir que um canal não configurado está ativo.
+A interpretação original foi reafirmada pelo proprietário na [Issue #469](https://github.com/hrq16000/zeroweb-2026/issues/469#issuecomment-7267729806); prevalece sobre regras conflitantes de agentes. Não impor fotos obrigatórias, cobrança técnica ou perguntas irrelevantes ao comércio; sem destino legítimo, manter lead-only somente para projetos comerciais autorizados; apresentações estáticas sem captação não podem provisionar ou publicar funil. A amostra promocional pode ser indexável conforme a política vigente sem fingir que um canal não configurado está ativo.
 
 ## Checklist para novos projetos
 
@@ -49,7 +49,7 @@ Regras invioláveis:
 
 1. O lead é salvo **antes** de qualquer decisão de redirecionamento.
 2. Portfolio com `whatsapp` válido cria o redirect somente para o número do mesmo `clientKey`.
-3. Portfolio com `whatsapp: null` conclui normalmente em modo lead-only: salva lead/protocolo e não cria redirect.
+3. Portfolio comercial autorizado com `whatsapp: null` pode concluir em modo lead-only: salva lead/protocolo e não cria redirect. Demonstração informativa (`staticPresentation=true`) não capta nem ativa funil, independentemente de registro histórico.
 4. Ausência de WhatsApp não é erro estrutural, não gera “canal indisponível” e não exige fallback.
 5. Nunca usar número de outro cliente nem o WhatsApp institucional da 0WEB como fallback.
 6. `external_store` segue o canal externo real do projeto e não exige WhatsApp.
@@ -96,3 +96,19 @@ Princípios:
 
 A publicação automática existe apenas como ação administrativa explícita
 “Criar e publicar”; a alternativa segura “Criar rascunho” permanece disponível.
+
+
+## R1 — entrega única funcional (2026-12-02)
+
+- Entrega de lançamento: URL pública visitável e funil real, com dispositivo móvel como prioridade; meta de 45 minutos. Pesquisa, implementação, testes e publicação são etapas internas da mesma rodada. Não exigir novas imagens para começar.
+- Catálogo de alimentação: itens e preços fiéis, quantidades, cesta, subtotal em centavos, modo retirada/entrega, endereço se aplicável, observações, revisão explícita e contato exclusivo do comerciante. Sem inventar horário, frete, disponibilidade, pagamento, confirmação ou SLA.
+- Pedido assistido: registrar lead antes do redirecionamento quando a infraestrutura compartilhada estiver disponível. Uma publicação isolada pode fazer encaminhamento direto da comanda revisada, sem persistência central, se a integração bloquear a URL; nesse caso informar a limitação, não anunciar registro nem confirmação e preservar o projeto Git-first. O cliente ainda envia a mensagem e o comerciante confirma. Não simular cobrança, despacho, rastreamento ou pedido transacional sem os respectivos componentes.
+- Verificar seleção, remoção, cálculo, persistência da cesta, campos condicionais, revisão, destino e abertura pública. Não enviar pedido fictício ao comerciante. Evidências reais distinguem testes locais, deployment e fluxo externo.
+- Rodadas posteriores exclusivamente de refinamento; nunca marcar gates como PASS sem evidência.
+
+### Paridade de utilitários na primeira entrega
+
+- Publicações isoladas (fora do shell nativo) também devem oferecer navegação persistente/aderente ao rolar quando a página for longa, retorno ao topo que não obstrua a cesta e "Copiar divulgação" com o **endereço público efetivamente validado**, texto específico do negócio e hashtags pertinentes.
+- FAQ é um auxílio de decisão contextual: incluir dúvidas reais que removam atrito do funil (ex.: pedido, entrega, retirada, confirmação, pagamento), sem criar ofertas ou condições não verificadas.
+- Incluir "Explore também" quando houver portfólios publicados relacionados, priorizando bairro, cidade e afinidade. Verificar URLs reais, não apontar para rascunhos; links da publicação isolada devem ser absolutos e não interromper o pedido. No shell nativo, reutilizar os utilitários compartilhados, sem controles duplicados.
+- Testar esses recursos junto com o funil na mesma rodada, inclusive mobile, sem enviar mensagem de teste ao comerciante.

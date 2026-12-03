@@ -28,7 +28,7 @@ function PoliticaPage() {
         <article className="mx-auto max-w-3xl px-5 lg:px-8 prose-like">
           <p className="text-xs uppercase tracking-wider text-primary font-semibold">Legal</p>
           <h1 className="mt-3 text-4xl font-bold font-display">Política de Privacidade</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Última atualização: 4 de junho de 2026.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Última atualização: 1º de dezembro de 2026.</p>
 
           <div className="mt-8 space-y-6 text-foreground/85 leading-relaxed">
             <section>
@@ -40,6 +40,7 @@ function PoliticaPage() {
               <h2 className="text-xl font-bold font-display">2. Dados que coletamos</h2>
               <ul className="list-disc pl-5 space-y-1">
                 <li><strong>Dados de contato</strong>: nome, e-mail, telefone e empresa enviados via formulários e funis de atendimento.</li>
+                <li><strong>Dados da campanha Presença Web Essencial</strong>: momento atual, plano de interesse e parâmetros de origem (UTMs) enviados junto ao formulário.</li>
                 <li><strong>Dados de navegação</strong>: páginas visitadas, origem (UTMs), dispositivo e tempo de leitura, via GA4 e GTM.</li>
                 <li><strong>Identificador de visitante</strong>: um código anônimo (<em>visitor_id</em>) gerado no seu navegador para ligar as etapas do atendimento a uma mesma solicitação. Não identifica você isoladamente.</li>
                 <li><strong>Localidade estimada</strong>: cidade e estado aproximados obtidos a partir do seu endereço IP, de forma automática e em segundo plano, apenas para direcionar o atendimento à sua região. É uma estimativa, não uma localização precisa, e não usamos GPS sem que você autorize expressamente.</li>
@@ -57,7 +58,7 @@ function PoliticaPage() {
 
             <section>
               <h2 className="text-xl font-bold font-display">4. Compartilhamento</h2>
-              <p>Não vendemos seus dados. Compartilhamos apenas com prestadores essenciais (ex.: Google Analytics, hospedagem, e-mail) sob obrigação contratual de sigilo.</p>
+              <p>Não vendemos seus dados. Compartilhamos apenas com prestadores essenciais (ex.: Google Analytics, hospedagem e e-mail) para operar o site e atender solicitações, com acesso restrito e deveres de confidencialidade. Quando você opta por continuar o atendimento pelo WhatsApp, as informações incluídas na mensagem são encaminhadas a esse canal.</p>
             </section>
 
             <section>
@@ -67,7 +68,7 @@ function PoliticaPage() {
 
             <section>
               <h2 className="text-xl font-bold font-display">6. Segurança</h2>
-              <p>Aplicamos medidas técnicas e organizacionais (HTTPS, controle de acesso, criptografia em trânsito) para proteger seus dados contra acessos não autorizados.</p>
+              <p>Aplicamos medidas técnicas e organizacionais (HTTPS e controle de acesso) para proteger seus dados contra acessos não autorizados.</p>
             </section>
 
             <section>

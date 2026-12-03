@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { isPortfolioClientKey } from "@/lib/portfolio-client-keys";
+import { sanitizeManagedProject } from "@/lib/portfolio-managed";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type ClientSettings = {
@@ -121,7 +123,7 @@ function toPublic(row: any): ClientSettings {
           : JSON.stringify(row.seo_schema, null, 2),
     funnel_recipient_masked: maskRecipient(recipient),
     funnel_recipient_commercial: recipient.replace(/\D/g, ""),
-    managed_recipient_active: row.project_kind === "managed" && row.lifecycle_status === "published" && row.published === true && Boolean(row.funnel_enabled) && /^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/.test(row.client_key) && /^\d{10,15}$/.test(recipient.replace(/\D/g, "")),
+    managed_recipient_active: !isPortfolioClientKey(row.client_key) && sanitizeManagedProject(row)?.funnelDeliveryMode === "whatsapp" && row.project_kind === "managed" && row.lifecycle_status === "published" && row.published === true && Boolean(row.funnel_enabled) && /^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/.test(row.client_key) && /^\d{10,15}$/.test(recipient.replace(/\D/g, "")),
     funnel_configured: recipient.replace(/\D/g, "").length >= 10,
     funnel_enabled: Boolean(row.funnel_enabled),
     published: Boolean(row.published),

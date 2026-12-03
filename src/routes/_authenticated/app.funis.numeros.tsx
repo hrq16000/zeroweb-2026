@@ -176,10 +176,10 @@ function FunnelNumbersPage() {
             {canonicalRows.map((r) => {
               const legacy = legacyRows.get(r.clientKey);
               return (
-                <tr key={r.clientKey} className="border-t border-border">
+                <tr key={r.slug} className="border-t border-border">
                   <td className="py-2 font-medium">{r.title}<br /><span className="text-xs text-muted-foreground">{r.clientKey}</span></td>
                   <td className="py-2 tabular-nums">{r.destinationNumber ?? "—"}</td>
-                  <td className="py-2">{r.destinationStatus === "configured" ? "destino cadastrado" : "lead-only"}</td>
+                  <td className="py-2">{r.destinationStatus === "information_only" ? "Demonstração · sem captação" : r.destinationStatus === "configured" ? "destino cadastrado" : "lead-only"}</td>
                   <td className="py-2">{legacy ? new Date(legacy.updated_at).toLocaleString("pt-BR") : "—"}</td>
                 </tr>
               );

@@ -111,6 +111,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/presenca-web-essencial" className="text-background/90 hover:text-accent transition">
+                  Presença Web Essencial
+                </Link>
+              </li>
+              <li>
                 <Link to="/servicos" className="text-background/75 hover:text-accent transition text-xs uppercase tracking-wider">
                   Ver todos →
                 </Link>

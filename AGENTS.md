@@ -1,7 +1,21 @@
 # AGENTS.md — router do 0WEB
 
-Este arquivo é um roteador. Antes de qualquer tarefa não trivial, abra
-`.agents/skills/0web-skill-router/SKILL.md` e monte o skill stack.
+**Diretriz de descoberta pública (03/12/2026 — operador):** toda página canônica de conteúdo público e todo portfólio publicamente acessível deve usar `index,follow`, canonical próprio e constar no sitemap correspondente. Demonstrações editoriais podem manter `status=draft` comercial com `live=true,indexable=true` explícitos; aviso não oficial, sem ativação de captação/canais não verificados nem dados inventados. A aprovação comercial, o estado do funil e a indexação efetiva pelo Google continuam separados. Administração, autenticação, dados privados, tokens, checkout/pedido, páginas de erro, filtros/duplicatas e previews não canônicos permanecem protegidos/fora do sitemap; não indexar páginas vazias ou gerar URLs doorway artificiais.
+
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, indexável quando explicitamente autorizada para apresentação pública, e sem captação/contatos não verificados pode ser publicada com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
+## Padrão obrigatório de lançamento de portfólio: R1 funcional
+
+A primeira e única rodada deve entregar URL pública testada e jornada de conversão utilizável; não encerrar na pesquisa, layout ou preview. Trabalhar Git-first, usando os dados e imagens disponíveis (sem esperar material complementar), preenchendo lacunas com comunicação honesta e alternativas reversíveis. Meta operacional: até 45 minutos; ciclos internos de validação fazem parte da mesma rodada. Rodadas seguintes reservadas exclusivamente a refinamento. Para comércio, cardápio/catálogo, seleção, quantidades, subtotal, dados mínimos, revisão e encaminhamento ao contato próprio do cliente; nunca inventar frete, estoque ou formas de cobrança. A entrega R1 termina somente após a URL canônica **no host efetivo** responder e o card aparecer na busca do catálogo público `/portfolio` (nome e slug), com funil funcional e consentimento. A URL isolada pode ser contingência imediata, nunca substitui a integração oficial; não declarar publicação concluída apenas por merge, preview, alias configurado ou deployment READY. Confirmar a versão servida no domínio e a descoberta no catálogo; registrar falhas de sincronização do host sem alterar DNS ou produção alheia. Não chamar pedido assistido de checkout transacional. Ver `docs/PORTFOLIO_FUNNELS.md`.
+
+Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme o escopo; a política enxuta acima tem precedência.
 
 | Preciso de | Leia |
 |---|---|

@@ -18,6 +18,7 @@ export function TelemetryPageView() {
 
   useEffect(() => {
     const path = normalizePath(pathname);
+    if (path === "/presenca-web-essencial") return;
     if (lastPath.current === path) return;
     lastPath.current = path;
     transition.current += 1;

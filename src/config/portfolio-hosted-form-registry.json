@@ -72,6 +72,19 @@
       "deliveryMode": "PROVIDER_INBOX",
       "notes": "Amostra não oficial. Teste sintético único gravado e relido em 23/11/2026; nenhum contato oficial do restaurante ou pedido real. Não coletar dados pessoais de visitantes até autorização.",
       "noSupabaseServiceRole": true
+    },
+    "relopar": {
+      "provider": "jotform",
+      "url": "https://form.jotform.com/263097813049059",
+      "status": "pending_verification",
+      "dataHost": "Jotform",
+      "publicIntake": false,
+      "testSubmissionVerified": false,
+      "consentRequired": true,
+      "clientKey": "relopar",
+      "deliveryMode": "PROVIDER_INBOX",
+      "notes": "Registro histórico do formulário antigo não verificado. Não incorporado nem ativado na demonstração pública; nenhuma coleta ou encaminhamento.",
+      "noSupabaseServiceRole": true
     }
   }
 }

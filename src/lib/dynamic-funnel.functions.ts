@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PORTFOLIO_CLIENT_KEYS, isPortfolioClientKey } from "@/lib/portfolio-client-keys";
 import { PORTFOLIO_FUNNEL_INTENTS } from "@/lib/portfolio-funnel-context";
 import { DONA_GARIMPEIRA_CLIENT_KEY } from "@/lib/dona-garimpeira-funnel-guard";
+import { isPortfolioInformationOnly, portfolioFormOwner, portfolioSubmissionAllowed } from "@/lib/portfolio-funnel-authorization";
 import { scoreLead } from "./lead-scoring";
 
 // ============ Types (also used by the client UI) ============
@@ -79,7 +80,7 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
       .eq("status", "published")
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!form) return null;
+    if (!form || !portfolioSubmissionAllowed(form.slug)) return null;
     // Apenas este portfolio exige prova de uma versão realmente publicada.
     // Um UPDATE isolado de status não pode expor o funil em estado incompleto.
     if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id) return null;
@@ -248,6 +249,11 @@ export const submitFunnel = createServerFn({ method: "POST" })
       .maybeSingle();
     if (fErr) throw new Error(fErr.message);
     if (!form || form.status !== "published") throw new Error("Funil não disponível");
+    if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key)) {
+      throw new Error("Funil não disponível para este projeto.");
+    }
+    const formOwner = portfolioFormOwner(form.slug);
+    if (formOwner) data.client_metadata = { ...data.client_metadata, client_key: formOwner };
     if (form.slug === "portfolio-infinito-spa" || form.slug === "funnel-infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
@@ -355,7 +361,7 @@ export const submitFunnel = createServerFn({ method: "POST" })
     // WhatsApp institucional; o único destino futuro é o clientKey próprio,
     // resolvido após a gravação pela rotina de token.
     const operationalAlert =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !data.client_metadata?.client_key
         ? resolveOperationalWhatsAppContact()
         : null;
     const answersText = fmtAnswers(data.answers, questions);
@@ -617,6 +623,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
   }).parse(data))
 
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly(data.clientKey)) throw new Error("Demonstração informativa: captação não autorizada.");
     // Clientes com formulário dedicado não podem cair no funil legado.
     if (data.clientKey === "infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");

@@ -152,7 +152,7 @@ export function buildRecords(root) {
     const matrix = fs.existsSync(path.join(root, matrixPath)) ? readJson(matrixPath) : null;
     if (matrix?.technicalPass === false) issues.push(CODES.TECHNICAL);
     // An explicit draft with live=true is a review URL, not commercial approval.
-    if (item.status === "draft" && item.live === true && item.indexable === false) {
+    if (item.status === "draft" && item.live === true) {
       issues.push(CODES.APPROVAL);
     }
     const blocking = issues.filter((i) => BLOCKING.has(i));

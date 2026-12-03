@@ -109,7 +109,6 @@ function PlacePage() {
       <main className="container mx-auto max-w-5xl px-4 pb-20">
         <Breadcrumbs
           items={[
-            { name: "Início", path: "/" },
             { name: "Portfólio", path: "/portfolio" },
             { name: "Por cidade e bairro", path: "/portfolio-em" },
             { name: hub.label, path: portfolioPlacePath(hub.slug) },
@@ -134,6 +133,12 @@ function PlacePage() {
         ) : (
           <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{generatedIntro}</p>
         )}
+
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          A localidade é a registrada para o negócio no catálogo; não indica uma filial da 0WEB.
+          As páginas são projetos ou demonstrações de presença digital, não comprovantes de contratação.
+          Compare também as <Link to="/cases" className="font-semibold text-primary underline underline-offset-4">aplicações por modalidade de solução</Link> e os <Link to="/sites" className="font-semibold text-primary underline underline-offset-4">sites por segmento</Link>.
+        </p>
 
         <section className="mt-10 rounded-3xl border border-border bg-muted/20 p-5 sm:p-7" aria-labelledby="categorias-locais">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-primary">Guia comercial local</p>

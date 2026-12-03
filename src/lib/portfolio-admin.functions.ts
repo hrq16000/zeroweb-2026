@@ -8,6 +8,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { COMMERCIAL_HISTORY_FIELD, COMMERCIAL_STAGES } from "@/lib/portfolio-commercial-intelligence";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   ADMIN_EDITABLE_FIELDS,
@@ -128,8 +129,14 @@ export const listPortfolioAdminProjects = createServerFn({ method: "GET" })
     const projects = [...registryProjects, ...managedProjects].sort((a, b) =>
       a.displayName.localeCompare(b.displayName, "pt-BR"),
     );
+    const { enrichCommercialIntelligence } = await import("@/lib/portfolio-commercial-intelligence.server");
+    const { intelligence, sources } = await enrichCommercialIntelligence(admin, projects, rows);
     return {
-      projects,
+      projects: projects.map((project) => ({
+        ...project,
+        intelligence: intelligence.get(project.slug)!,
+      })),
+      intelligenceSources: sources,
       summary: {
         total: projects.length,
         complete: projects.filter((p) => p.conformance.status === "COMPLETE").length,
@@ -139,6 +146,49 @@ export const listPortfolioAdminProjects = createServerFn({ method: "GET" })
         archived: projects.filter((p) => p.lifecycleStatus === "archived").length,
       },
     };
+  });
+
+/**
+ * Registro explícito do operador no histórico privado existente.
+ * Não altera publicação, conteúdo, destino ou CRM de leads.
+ */
+export const recordPortfolioCommercialStage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    slug: z.string().min(1).max(120).regex(/^[a-z0-9_-]+$/),
+    stage: z.enum(COMMERCIAL_STAGES),
+    expectedEventId: z.string().uuid().nullable(),
+  }).parse(input))
+  .handler(async ({ context, data }) => {
+    const admin = await assertAdmin(context.userId);
+    const rows = await loadRows(admin);
+    const seed = seedBySlug(data.slug);
+    const raw = rows.get(data.slug);
+    const managed = !seed && (raw as (AdminOverrides & { project_kind?: string }) | undefined)?.project_kind === "managed"
+      ? sanitizeManagedProject(raw) : null;
+    const clientKey = seed?.clientKey ?? managed?.clientKey;
+    if (!clientKey) throw new Error("Projeto não encontrado.");
+    const registryMatches = SEED_PROJECTS.filter((p) => p.clientKey === clientKey);
+    const managedMatches = [...rows.values()].filter((row) =>
+      (row as AdminOverrides & { project_kind?: string }).project_kind === "managed" &&
+      row.client_key === clientKey && !seedBySlug(row.slug ?? ""));
+    if (registryMatches.length + managedMatches.length !== 1) {
+      throw new Error("Vínculo comercial ambíguo. Nenhum registro foi gravado.");
+    }
+    const { data: latest, error: readError } = await admin.from("portfolio_client_settings_history")
+      .select("id,new_value").eq("client_key", clientKey).eq("field", COMMERCIAL_HISTORY_FIELD)
+      .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(1).maybeSingle();
+    if (readError) throw new Error("Histórico comercial indisponível.");
+    if ((latest?.id ?? null) !== data.expectedEventId) {
+      throw new Error("O registro comercial mudou. Atualize o painel antes de gravar.");
+    }
+    if (latest?.new_value === data.stage) return { ok: true as const };
+    const { data: saved, error } = await admin.from("portfolio_client_settings_history").insert({
+      client_key: clientKey, field: COMMERCIAL_HISTORY_FIELD,
+      old_value: latest?.new_value ?? null, new_value: data.stage, actor: context.userId,
+    }).select("id").single();
+    if (error || !saved?.id) throw new Error("Não foi possível confirmar a gravação do registro comercial.");
+    return { ok: true as const };
   });
 
 /** Detalhe de um projeto + histórico auditável. */

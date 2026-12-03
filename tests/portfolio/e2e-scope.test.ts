@@ -12,6 +12,11 @@ describe("escopo E2E de portfólios no CI", () => {
     expect(workflow).toContain("E2E_ONLY_SLUGS:");
   });
 
+  test("navegação institucional pula somente os E2E de funil específicos de portfólio", () => {
+    expect(workflow).toContain('echo "nav_only=$NAVIGATION_ONLY"');
+    expect(workflow).toContain("if: steps.e2e-scope.outputs.nav_only != 'true'");
+  });
+
   test("push em main preserva escopo global", () => {
     expect(workflow).toContain('if [ "${{ github.event_name }}" = "pull_request" ]');
     expect(workflow).toContain('echo "escopo E2E: ${ONLY:-global}"');
