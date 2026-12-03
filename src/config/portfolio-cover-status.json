@@ -4,9 +4,9 @@
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
   "generatedAt": "2026-12-03",
   "summary": {
-    "total": 107,
+    "total": 108,
     "valid": 52,
-    "pending": 55,
+    "pending": 56,
     "byStatus": {
       "VALID": 52,
       "NEEDS_CROP": 0,
@@ -14,7 +14,7 @@
       "PROMOTIONAL_MATERIAL": 2,
       "LOGO_ONLY": 10,
       "NO_REAL_ASSET": 14,
-      "UNCERTAIN_ORIGIN": 22
+      "UNCERTAIN_ORIGIN": 23
     },
     "balanced": true
   },
@@ -1162,6 +1162,19 @@
       "cardValid": true,
       "businessName": "Refrigeração Maresia",
       "segment": "servicos"
+    },
+    {
+      "slug": "relopar",
+      "asset": "/images/relopar/social-og.svg",
+      "catalogImage": "/images/relopar/social-og.svg",
+      "catalogImageRole": "SOCIAL",
+      "origin": "CATALOG",
+      "reviewedAt": null,
+      "status": "UNCERTAIN_ORIGIN",
+      "reason": "Sem julgamento humano registrado para a capa.",
+      "cardValid": false,
+      "businessName": "Relopar — Relógios de Ponto",
+      "segment": "comercios"
     },
     {
       "slug": "renata-beauty",

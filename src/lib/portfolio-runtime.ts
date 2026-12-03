@@ -98,6 +98,8 @@ export type PortfolioRuntimeBase = {
   lifecycle?: PortfolioLifecycle;
   published?: boolean;
   indexable?: boolean;
+  /** Descoberta editorial versionada, independente de aprovação comercial. */
+  editorialIndexable?: boolean;
 };
 
 export type PortfolioRuntimeEffective = PortfolioRuntimeBase & {
@@ -281,7 +283,7 @@ export function applyPortfolioRuntime(
   const lifecycle = overrides?.lifecycle ?? base.lifecycle ?? "published";
   const published = overrides ? overrides.published : (base.published ?? true);
   // Sem linha no banco, respeita o estado de publicação definido pelo registry/rota.
-  const indexable = base.indexable !== false && lifecycle === "published" && published;
+  const indexable = base.indexable !== false && (base.editorialIndexable === true || (lifecycle === "published" && published));
 
   const socialVersion = overrides?.socialVersion;
   let socialImage = take("socialImage", overrides?.socialImageUrl, base.socialImage);
@@ -305,7 +307,7 @@ export function applyPortfolioRuntime(
     title: fitSeoText(resolvedTitle, 65),
     description: fitSeoText(resolvedDescription, 165),
     keywords: take("keywords", overrides?.seoKeywords, base.keywords),
-    canonicalUrl: overrides?.canonicalUrl ?? base.canonicalUrl,
+    canonicalUrl: base.editorialIndexable ? base.canonicalUrl : (overrides?.canonicalUrl ?? base.canonicalUrl),
     socialImage,
     logoUrl: take("logo", overrides?.logoUrl, base.logoUrl),
     heroImageUrl: take("hero", overrides?.heroImageUrl, base.heroImageUrl),

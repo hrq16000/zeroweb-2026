@@ -1,6 +1,19 @@
 # 0WEB — Presença Web Essencial
 ## Registro de execução e publicação
 
+## C4 — encerramento definitivo (03/12/2026)
+
+**Código:** `0WEB-C4-PWE-FINAL-RELEASE-20261203`. Autorização integral para integrar e publicar. A ordem C4 prevalece sobre requisitos históricos conflitantes de backup obrigatório; PR #585 e branch existentes, oferta congelada e Home R1 preservadas.
+
+- Base candidata `892b6bab3a362594443e5a9ef84b3f60912c6a76`; MAIN reconciliada `ea72d755efc3c61803844c1bebca6e05cb204c8a`. Comparação com `e268876c110f17f1630f52738af45f3c34cd662d`: 44 arquivos da candidata, 93 da MAIN. Sobreposição única no runtime compartilhado `src/routes/portfolio.$slug.tsx`: conciliação explícita dos três hunks F1 de descoberta editorial (mesmos valores e condições, imports sob demanda como na candidata PWE); não alterar páginas individuais ou dados do catálogo. Commit de dois pais, sem rebase/force-push.
+- Logs reprovados: [build](https://github.com/hrq16000/zeroweb-2026/actions/runs/47044016879), [E2E](https://github.com/hrq16000/zeroweb-2026/actions/runs/47044017001) e [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/47044016978) falharam no mesmo prebuild `source-privacy` (host de redirecionamento em `src/routes/portfolio.jk-delicias-gourmet.tsx:111`); [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/47044016859) TypeScript PASS, 1383 unitários PASS/6 skips/1 FAIL (âncora #consulta no Infinito Spa). Falhas herdadas, corrigidas na origem por `fd03855d9a5b3fb329a8843ac18a2dad807ed61b` na MAIN via F3 #591/F2 #569. Não editar JK/Infinito nem desativar gates. Lighthouse anterior não gerou nova medição.
+- Defeito funcional evitado na candidata: `SUPPORT_WHATSAPP_NUMBER` ausente nos metadados de ambiente Production do Vercel (valores não consultados; zero variáveis ocultas). Tornar o contato dependente exclusivamente dessa variável quebraria o encaminhamento com HTTP 503 e outros funis institucionais. **Preservar exatamente os blobs da MAIN** `src/lib/contact.server.ts` e `src/lib/operational-contact.test.ts` (destino institucional confirmado já vigente, exclusivamente server-side; nenhum número alterado). Não criar nova configuração manual nem modificar destino de portfólios; revisão da infraestrutura compartilhada pertence à C5.
+- Preços e conteúdo comercial preservados: 12 × R$ 299,99; anual R$ 2.999,90 com domínio gratuito; site/hospedagem, uma manutenção/mês, quatro posts/mês e R$ 50 de impulsionamento conforme condições. Breadcrumb, menu, links recíprocos, revisão e consentimento permanecem.
+- Backup Sheets/Apps Script **opcional** na ordem C4: HTTPS, allowlist, segredo server-side, consentimento, UUID, idempotência, até duas tentativas de 2s, não logar PII e responder 303 mesmo em backup_pending (sem prometer fila durável). Credenciais privadas não acessíveis, não afirmar gravação real ou exigir configuração para liberar o funil. Planilha original preservada. Lovable get_project voltou erro interno (-32603); nenhuma fila ou crédito consumido.
+- Três cenários: (1) E2E mobile, volta/edição, revisão, consentimento, UUID e UTMs, handoff interceptado; unitário confirma retorno do mesmo lead_id; (2) retry mesmo UUID e duplicate; (3) configuração ausente/indisponibilidade retorna backup_pending sem impedir encaminhamento. CI do HEAD reconciliado deve confirmar; sem submissão fictícia em produção nem envio WhatsApp. Backup real autenticado não comprovado.
+- Release: executar build, E2E, privacidade, testes e gates pertinentes; Lighthouse mantém oito rotas e budgets originais. Confirmar versão servida no domínio (breadcrumb visual, menu, links, oferta e funil), não alterar DNS nem criar deployment redundante. Evidência terminal será registrada na PR #585; estado atual: reconciliação em execução.
+
+
 
 
 ## R5 — performance compartilhada e acessibilidade (01/12/2026)

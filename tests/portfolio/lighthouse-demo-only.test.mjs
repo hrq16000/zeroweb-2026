@@ -15,9 +15,9 @@ function lighthouseAssertions(scope, only) {
   return JSON.parse(output.toString("utf8"));
 }
 
-test("portfólio draft registrado e noindex recebe exceção apenas no score agregado de SEO", () => {
+test("demonstração pública indexável mantém SEO bloqueante", () => {
   const assertions = lighthouseAssertions("portfolio", "salgados-da-fran");
-  assert.equal(assertions["categories:seo"][0], "warn");
+  assert.equal(assertions["categories:seo"][0], "error");
   assert.deepEqual(assertions["categories:performance"], ["error", { minScore: 0.9 }]);
   assert.deepEqual(assertions["categories:accessibility"], ["error", { minScore: 0.95 }]);
   assert.equal(assertions["meta-description"], "error");

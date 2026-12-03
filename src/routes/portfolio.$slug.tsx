@@ -518,11 +518,18 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
   head: async ({ loaderData }) => {
-    // Rota de revisão acessível, mas sem autorização comercial e funil verificado.
+    const [{ default: portfolioCatalog }, { isPublicPortfolioDemo }] = await Promise.all([
+      import("@/config/portfolio-catalog.json"),
+      import("@/lib/portfolio-public-catalog"),
+    ]);
+    const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
+    const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
+    // Descoberta editorial autorizada; sem promover o funil ou a aprovação comercial.
     if (loaderData?.slug === "dona-garimpeira-brecho") {
       const { createDonaGarimpeiraSeo } = await import("@/lib/dona-garimpeira-seo");
       return createDonaGarimpeiraSeo({
         published: false,
+        editorialIndexable,
         funnelVerified: false,
         ownerApproved: false,
         mediaApproved: false,
@@ -856,9 +863,10 @@ export const Route = createFileRoute("/portfolio/$slug")({
         canonicalUrl: url,
         socialImage,
         logoUrl: icon,
-        lifecycle: prototype?.indexable === false ? "draft" : "published",
-        published: prototype?.indexable !== false,
+        lifecycle: editorialIndexable || prototype?.indexable === false ? "draft" : "published",
+        published: !editorialIndexable && prototype?.indexable !== false,
         indexable: prototype?.indexable !== false,
+        editorialIndexable,
       },
       loaderData?.overrides ?? null,
     );

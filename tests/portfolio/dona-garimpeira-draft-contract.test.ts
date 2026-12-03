@@ -29,6 +29,8 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     const catalog = Array.isArray(raw) ? raw : raw.projects;
     const project = catalog.find((item: { slug: string }) => item.slug === slug);
     expect(project?.status).toBe("draft");
+    expect(project?.live).toBe(true);
+    expect(project?.indexable).toBe(true);
     expect(project?.clientKey).toBe(slug);
     // O loader exige apenas o registro da rota; indexable controla robots e sitemap, não a disponibilidade HTTP.
     const authorial = read("src/config/portfolio-authorial-compositions.ts");
@@ -38,7 +40,7 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     const prototypes = read("src/lib/portfolio-site-registry.ts");
     expect(prototypes).toContain(`slug: "${slug}"`);
     expect(prototypes).toContain(`slug: "${slug}", vertical: "comercios"`);
-    expect(prototypes).toMatch(new RegExp(`slug: "${slug}"[^\\n]*indexable: false`));
+    expect(prototypes).toMatch(new RegExp(`slug: "${slug}"[^\\n]*indexable: true`));
     const route = read("src/routes/portfolio.$slug.tsx");
     expect(route).toContain('if (params.slug === "dona-garimpeira-brecho" && !site) throw notFound()');
     expect(route).toContain('if (params.slug === "dona-garimpeira-brecho") {');

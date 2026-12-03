@@ -30,13 +30,13 @@ function lighthouseConfig(scope, slug) {
   return JSON.parse(result.stdout);
 }
 
-test("noindex draft demo keeps SEO aggregate non-blocking without weakening other gates", () => {
+test("public editorial demo retains strict SEO aggregate", () => {
   const config = lighthouseConfig("portfolio", draftSlug);
 
   assert.deepEqual(config.urls, [
     `https://example.test/portfolio/${draftSlug}`,
   ]);
-  assert.equal(config.assertions["categories:seo"][0], "warn");
+  assert.equal(config.assertions["categories:seo"][0], "error");
   assert.equal(config.assertions["categories:performance"][0], "error");
   assert.equal(config.assertions["categories:accessibility"][0], "error");
   for (const rule of [
