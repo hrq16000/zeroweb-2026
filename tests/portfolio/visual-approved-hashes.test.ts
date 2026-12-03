@@ -85,6 +85,20 @@ describe("aprovação visual criptográfica", () => {
     expect(source).toContain("Number(approval.height) === png.height");
   });
 
+  test("Doce Coração aprova somente o tablet editorial revisado, sem trocar baseline", () => {
+    const approved = approvals["panificadora-doce-coracao-santo-antonio"];
+    expect(approved.evidence.runId).toBe(47050434364);
+    expect(approved.evidence.artifactId).toBe(15693136306);
+    expect(approved.evidence.artifactDigest).toBe("sha256:e0af5da3cc2e48494c82f6190c98ef25cd6cca0cd6f604989681f70b0933b6ca");
+    expect(approved.evidence.headSha).toBe("c6233cf65c94c8a7975b27b66e6ec772aee46178");
+    expect(Object.keys(approved.viewports)).toEqual(["tablet"]);
+    expect(approved.viewports.tablet).toEqual({
+      width: 834,
+      height: 1112,
+      pixelSha256: "6fcc9921c821f1a63dec2f79ae44ff38a8781b0e17a4f5adabe5d163c1299b21",
+    });
+  });
+
   test("capturas sem baseline são inventariadas sem aprovação e máscaras mantêm teste independente", () => {
     expect(source).toContain("missingReferences.push");
     expect(source).toContain("SEM REFERÊNCIA HISTÓRICA");

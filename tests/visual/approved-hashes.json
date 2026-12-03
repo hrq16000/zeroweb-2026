@@ -967,5 +967,22 @@
         "pixelSha256": "fd3bcb95f2c6fa7bbe2ad9dc1767d2c6eb0182edf17dd9f5d656eab92d9f480b"
       }
     }
+  },
+  "panificadora-doce-coracao-santo-antonio": {
+    "reason": "C1/F2 substituiu a consulta demonstrativa por localização editorial; a CTA mais curta e a redistribuição da linha reduziram a altura do hero no tablet, sem perda de marca, texto, imagem ou navegação. C5 revisou a captura exata 834×1112 ao lado da baseline e do diff. Desktop e mobile ficaram abaixo de 2%; não foram aprovados novos hashes nesses viewports.",
+    "reviewedAt": "2026-12-03",
+    "evidence": {
+      "runId": 47050434364,
+      "artifactId": 15693136306,
+      "artifactDigest": "sha256:e0af5da3cc2e48494c82f6190c98ef25cd6cca0cd6f604989681f70b0933b6ca",
+      "headSha": "c6233cf65c94c8a7975b27b66e6ec772aee46178"
+    },
+    "viewports": {
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "6fcc9921c821f1a63dec2f79ae44ff38a8781b0e17a4f5adabe5d163c1299b21"
+      }
+    }
   }
 }
