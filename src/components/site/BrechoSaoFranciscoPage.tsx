@@ -3,7 +3,7 @@ import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioUpsellPopup } from "@/components/site/PortfolioUpsellPopup";
-import { MotionReveal, MotionScope } from "@/components/motion";
+import { MotionFirstPaint, MotionReveal, MotionScope } from "@/components/motion";
 
 /**
  * Site exclusivo de Brechó São Francisco (/portfolio/brecho-sao-francisco).
@@ -60,7 +60,8 @@ export function BrechoSaoFranciscoPage() {
       <main className="mx-auto w-[min(94%,72rem)] py-10 md:py-16">
         <div className="grid gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16">
           {/* coluna fixa: assinatura do projeto */}
-          <div className="md:sticky md:top-10 md:self-start">
+          <MotionFirstPaint>
+            <div className="md:sticky md:top-10 md:self-start">
             <MotionReveal variant="fade">
               <p className="text-[0.68rem] uppercase tracking-[0.42em] text-[var(--sf-terra)]">
                 Brechó São Francisco · Curitiba
@@ -102,15 +103,20 @@ export function BrechoSaoFranciscoPage() {
               Conte o tipo de peça, o tamanho e o estilo que procura para receber
               o que está disponível na vitrine.
             </p>
-          </div>
+            </div>
+          </MotionFirstPaint>
 
           {/* coluna de leitura: retrato + araras numeradas */}
           <div className="min-w-0">
             <figure className="max-w-md">
               <PortfolioImage
-                src="/images/brecho-sao-francisco/capa.png"
+                src="/images/_generated/brecho-sao-francisco/capa.webp"
+                widths={[480, 960, 1440]}
+                sizes="(min-width: 1024px) 448px, 100vw"
                 alt="Brechó São Francisco"
-                priority
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 width={1200}
                 height={1500}
                 className="w-full rounded-sm object-cover"
@@ -121,27 +127,30 @@ export function BrechoSaoFranciscoPage() {
               </figcaption>
             </figure>
 
-            <ol className="mt-12 divide-y divide-[var(--sf-gold)]/40 border-y border-[var(--sf-gold)]/40">
-              {araras.map((item, i) => (
-                <MotionReveal
-                  as="li"
-                  key={item.numero}
-                  variant="right"
-                  delay={i * 120}
-                  className="group block py-7"
-                >
-                  <p className="text-[0.66rem] uppercase tracking-[0.34em] text-[var(--sf-terra)] transition-transform duration-200 group-hover:translate-x-1">
-                    {item.numero}
-                  </p>
-                  <h2 className="mt-2 font-display text-xl font-semibold transition-colors duration-200 group-hover:text-[var(--sf-terra)] md:text-2xl">
-                    {item.titulo}
-                  </h2>
-                  <p className="mt-2 max-w-[58ch] leading-[1.85] text-[var(--sf-ink)]/75">
-                    {item.texto}
-                  </p>
-                </MotionReveal>
-              ))}
-            </ol>
+            {/* The short list shares LCP candidates at different viewport heights.
+                Keep all four text rows visible from the first paint; hover motion remains. */}
+            <MotionFirstPaint>
+              <ol className="mt-12 divide-y divide-[var(--sf-gold)]/40 border-y border-[var(--sf-gold)]/40">
+                {araras.map((item) => (
+                    <MotionReveal
+                      key={item.numero}
+                      as="li"
+                      variant="right"
+                      className="group block py-7"
+                    >
+                      <p className="text-[0.66rem] uppercase tracking-[0.34em] text-[var(--sf-terra)] transition-transform duration-200 group-hover:translate-x-1">
+                        {item.numero}
+                      </p>
+                      <h2 className="mt-2 font-display text-xl font-semibold transition-colors duration-200 group-hover:text-[var(--sf-terra)] md:text-2xl">
+                        {item.titulo}
+                      </h2>
+                      <p className="mt-2 max-w-[58ch] leading-[1.85] text-[var(--sf-ink)]/75">
+                        {item.texto}
+                      </p>
+                    </MotionReveal>
+                ))}
+              </ol>
+            </MotionFirstPaint>
 
             <aside id="garimpo-orientado" className="mt-10 border-l border-[var(--sf-gold)]/60 pl-5" aria-labelledby="garimpo-title">
               <h2 id="garimpo-title" className="max-w-[24ch] font-display text-2xl font-semibold">

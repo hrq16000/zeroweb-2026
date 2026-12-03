@@ -17,10 +17,18 @@ describe("portfolio WhatsApp data", () => {
     expect(resolveVersionedPortfolioWhatsApp("agropet-filt")).toBeNull();
   });
 
-  it("preserva os 70 destinos antigos e acrescenta só o destino da Dona Garimpeira", () => {
+  it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
-    expect(keys).toHaveLength(71);
-    expect(keys.filter((key) => key !== "dona-garimpeira-brecho")).toHaveLength(70);
+    expect(keys).toHaveLength(72);
+    expect(
+      keys.filter((key) => key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
+    ).toHaveLength(70);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
+    expect(keys).not.toContain("salgados-da-fran");
+    expect(resolveVersionedPortfolioWhatsApp("panificadora-doce-coracao-santo-antonio")).toBeNull();
+    expect(keys).not.toContain("panificadora-doce-coracao-santo-antonio");
+    expect(resolveVersionedPortfolioWhatsApp("jk-delicias-gourmet")).toBe("554198798191");
     expect(resolveVersionedPortfolioWhatsApp("dona-garimpeira-brecho")).toBe("5541995523363");
     expect(resolveVersionedPortfolioWhatsApp("cliente-inexistente")).toBeNull();
     expect(resolveVersionedPortfolioWhatsApp("carecas-infotec")).toBe("5541995072700");

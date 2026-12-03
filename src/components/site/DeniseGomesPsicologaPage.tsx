@@ -108,15 +108,18 @@ export function DeniseGomesPsicologaPage() {
       <header className="sticky top-0 z-20 border-b border-[var(--denise-primary)]/10 bg-[var(--denise-bg)]/95 px-5 py-3 backdrop-blur lg:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <a href="#inicio" aria-label="Denise Gomes · Psicóloga" className="shrink-0">
-            <PortfolioImage managedField="logoUrl"
-              src="/images/denise-gomes-psicologa/logo.png"
+            <PortfolioImage
+              managedField="logoUrl"
+              src="/images/_generated/denise-gomes-psicologa/logo.webp"
+              widths={[100, 200, 300]}
+              sizes="100px"
+              loading="eager"
+              fetchPriority="low"
               alt="Denise Gomes · Psicóloga"
               width={1672}
               height={941}
-             
               decoding="async"
-             
-              className="h-14 w-auto max-w-[190px] object-contain object-left sm:max-w-[245px]"
+              className="h-14 w-[100px] object-contain object-left"
             />
           </a>
           <nav
@@ -180,14 +183,16 @@ export function DeniseGomesPsicologaPage() {
             <figure className="relative mx-auto w-full max-w-xl">
               <div className="absolute -inset-3 rounded-[2rem] bg-[var(--denise-lavender)]/55 blur-xl" />
               <PortfolioImage
-                src="/images/denise-gomes-psicologa/hero.png"
+                src="/images/_generated/denise-gomes-psicologa/hero.webp"
+                widths={[480, 768, 1024]}
+                sizes="(min-width: 616px) 576px, calc(100vw - 40px)"
                 alt="Material de atendimento e avaliação psicológica de Denise Gomes"
                 priority
                 width={1024}
                 height={1120}
                 className="relative aspect-[.91/1] w-full rounded-[2rem] object-cover object-top shadow-2xl shadow-[var(--denise-primary)]/15"
-            managedField="heroImageUrl"
-          />
+                managedField="heroImageUrl"
+              />
               <figcaption className="relative mt-3 text-sm text-[var(--denise-muted)]">
                 Atendimento psicológico para adultos em São José dos Pinhais.
               </figcaption>

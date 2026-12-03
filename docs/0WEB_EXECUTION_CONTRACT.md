@@ -1,5 +1,14 @@
 # Contrato de execução contínua do 0WEB
 
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
 Este documento é obrigatório para qualquer pessoa, agente ou ferramenta que
 altere o portal ou qualquer `/portfolio/<slug>` — Lovable, ChatGPT/Codex,
 Claude Code, Cursor ou outra ferramenta.
@@ -7,8 +16,10 @@ Claude Code, Cursor ou outra ferramenta.
 ## Leitura obrigatória
 
 Antes de agir, ler `AGENTS.md`, este contrato, os padrões de portfólio
-relevantes e as skills roteadas. A execução deve continuar a partir do estado
-real do Git, nunca de memória ou de uma cópia externa.
+relevantes e as skills roteadas. **Toda tarefa de desenvolvimento, release ou
+SEO também deve seguir `docs/0WEB_GIT_FIRST_RELEASE_AND_SEO_POLICY.md`.**
+A execução deve continuar a partir do estado real do Git, nunca de memória
+ou de uma cópia externa.
 
 O Git remoto `origin/main` é a única fonte operacional de verdade. Cada ciclo
 começa com `git fetch origin --prune` e atualização fast-forward; cada ciclo
@@ -18,8 +29,8 @@ publicação.
 
 ## Padrão de qualidade
 
-Cada `/portfolio/<slug>` é um mini-site comercial independente e o `/portfolio`
-é um catálogo premium. Novos projetos e revisões devem usar o máximo de skills
+Cada `/portfolio/<slug>` comercial é um mini-site independente e o `/portfolio`
+é um catálogo premium. Novos projetos e revisões devem usar apenas as skills
 relevantes do repositório, incluindo direção de arte, design system, semântica,
 responsividade, motion com redução de movimento, acessibilidade, performance,
 segurança, conversão/WhatsApp, SEO local e legibilidade por mecanismos de busca
@@ -62,11 +73,16 @@ agentes de IA, sem conteúdo fabricado ou duplicado.
 
 ## Publicação obrigatória
 
-Toda atualização concluída deve ser validada, registrada no changelog/relatório,
-publicada imediatamente no repositório oficial
-`https://github.com/hrq16000/zeroweb-2026.git` e integrada em `main` por PR.
+Toda atualização concluída deve ser validada, registrada no changelog/relatório
+e enviada ao repositório oficial `https://github.com/hrq16000/zeroweb-2026.git`
+em branch de trabalho. **Integração em `main` por PR apenas depois dos gates
+aplicáveis e aprovação; versão finalizada é o único artefato destinado à
+publicação em Vercel e ao host oficial.** Não disparar deploy para cada commit
+de pesquisa, documentação, experimento ou correção ainda não validada.
 Não deixar alterações apenas locais, em Lovable, em `chatgpt.site` ou em outra
 hospedagem. Ao final, confirmar branch, commit, build, gates e working tree.
+O host `0web.com.br` e a Vercel são verificados separadamente enquanto o DNS
+não for migrado; `READY` na Vercel não comprova publicação no domínio oficial.
 
 ### Revalidação imediatamente antes do merge
 

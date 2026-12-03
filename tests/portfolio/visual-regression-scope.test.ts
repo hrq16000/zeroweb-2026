@@ -151,6 +151,59 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("mídias administradas usam baseline Production com validação de carregamento", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    const capture = workflow.split("Capturar baseline visual Production")[1]?.split("Regressão visual (Production")[0] ?? "";
+    const routesLine = workflow.match(/VISUAL_PRODUCTION_ROUTES: ([^\r\n]+)/)?.[1] ?? "";
+    const productionRoutes = routesLine.split(",").map((slug) => slug.trim());
+    for (const slug of ["refrigeracao-maresia", "studio-de-cilios", "lk-alvenaria", "paulo-mestre-de-obras"]) {
+      expect(capture).toContain(slug);
+      expect(productionRoutes).toContain(slug);
+    }
+    expect(capture).toContain('VISUAL_READ_ONLY: "1"');
+    expect(workflow).toContain('VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual');
+  });
+
+  test("reformulação editorial isolada da Home usa escopo Home + índice e não dispara funis de portfólio", () => {
+    const homeFiles = [
+      "src/routes/index.tsx",
+      "src/components/site/HomeAgencyExperienceR1.tsx",
+      "docs/STATUS_EXECUCAO.md",
+      "docs/skills/CHANGELOG.md",
+      "docs/reports/HOME_AGENCIA_INTEGRADA_R1_2026-12-01.md",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(homeFiles, clients)).toEqual(["home", "portfolio-index"]);
+    expect(resolveVisualRegressionScope(
+      [...homeFiles, "src/components/site/Header.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
+  test("navegação institucional mede somente Home e índice do portfólio", () => {
+    const navFiles = [
+      "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+      "src/components/site/Header.tsx",
+      "src/components/site/Footer.tsx",
+      "src/config/brand-integrity.json",
+      "src/routes/index.tsx",
+      "src/routes/mapa-do-site.tsx",
+      ".github/workflows/lighthouse.yml",
+      ".github/workflows/portfolio-gates.yml",
+      ".lighthouserc.cjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/portfolio/lighthouse-scope.test.ts",
+      "tests/portfolio/e2e-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(navFiles, clients)).toEqual(["home", "portfolio-index"]);
+    expect(resolveVisualRegressionScope(
+      [...navFiles, "src/components/portfolio/PortfolioStandardShell.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
   test("mantém escopo global para componente compartilhado", () => {
     expect(
       resolveVisualRegressionScope(
@@ -181,7 +234,9 @@ describe("escopo seguro da regressão visual", () => {
     }
     expect(generator).toContain("for (const width of [480, upperWidth])");
     expect(generator).toContain('["acao-semaforo", "entrega-residencial", "bandeira-centro"].includes(imageName) ? 640 : 800');
-    expect(page).toContain("const upperWidth = imageName");
+    expect(page).toContain("const upperWidth =");
+    expect(page).toContain('imageName && ["acao-semaforo", "entrega-residencial", "bandeira-centro"].includes(imageName)');
+    expect(page).toContain("${imageName}-${upperWidth}.webp ${upperWidth}w");
     expect(generator).toContain("converted[0] >= converted[1]");
     expect(page).toContain("srcSet={srcSet}");
     expect(page).toContain("detail: { src, alt }");
@@ -199,4 +254,88 @@ describe("escopo seguro da regressão visual", () => {
     const size = statSync("public/images/dyzpromo/logo-dyz-promo-touch.png").size;
     expect(size).toBeLessThan(40_000);
   });
+
+  test("nova página autoral com rota e registry estritamente aditivos usa o próprio slug", () => {
+    const slug = "salgados-da-fran";
+    const route = "src/routes/portfolio." + slug + ".tsx";
+    const component = "src/components/site/SalgadosDaFranPage.tsx";
+    const registrationFiles = [
+      route,
+      component,
+      "src/components/portfolio/composition/registry.ts",
+      "src/routeTree.gen.ts",
+      "src/config/portfolio-clients.json",
+      "src/config/portfolio-catalog.json",
+      "public/images/salgados-da-fran/marca.svg",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "scripts/resolve-visual-regression-scope.mjs",
+    ];
+    const registrationClients = [
+      ...clients,
+      { slug, componentFile: component },
+    ];
+    const options = {
+      addedFiles: new Set([route, component]),
+      compositionRegistryDiff: [
+        "diff --git a/src/components/portfolio/composition/registry.ts b/src/components/portfolio/composition/registry.ts",
+        '+  "salgados-da-fran": lazy(() => import("@/components/site/SalgadosDaFranPage").then((m) => ({ default: m.SalgadosDaFranPage }))),',
+        "",
+      ].join("\n"),
+      routeTreeDiff: [
+        "diff --git a/src/routeTree.gen.ts b/src/routeTree.gen.ts",
+        "+  '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute",
+        "",
+      ].join("\n"),
+    };
+    expect(resolveVisualRegressionScope(registrationFiles, registrationClients, options)).toEqual([slug]);
+  });
+
+  test("registro não aditivo ou alteração de componente compartilhado mantém gate global", () => {
+    const slug = "salgados-da-fran";
+    const route = "src/routes/portfolio." + slug + ".tsx";
+    const component = "src/components/site/SalgadosDaFranPage.tsx";
+    const registrationClients = [...clients, { slug, componentFile: component }];
+    const options = {
+      addedFiles: new Set([route, component]),
+      compositionRegistryDiff: [
+        "diff --git a/src/components/portfolio/composition/registry.ts b/src/components/portfolio/composition/registry.ts",
+        '-  "cliente-existente": lazy(() => import("@/components/site/ExistingPage")),',
+        '+  "salgados-da-fran": lazy(() => import("@/components/site/SalgadosDaFranPage")),',
+        "",
+      ].join("\n"),
+      routeTreeDiff: [
+        "diff --git a/src/routeTree.gen.ts b/src/routeTree.gen.ts",
+        "+  '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute",
+        "",
+      ].join("\n"),
+    };
+    expect(resolveVisualRegressionScope([
+      route,
+      component,
+      "src/components/portfolio/composition/registry.ts",
+      "src/routeTree.gen.ts",
+    ], registrationClients, options)).toEqual([]);
+    options.compositionRegistryDiff = [
+      "diff --git a/src/components/portfolio/composition/registry.ts b/src/components/portfolio/composition/registry.ts",
+      '+  "salgados-da-fran": lazy(() => import("@/components/site/SalgadosDaFranPage")),',
+      "",
+    ].join("\n");
+    expect(resolveVisualRegressionScope([
+      route,
+      component,
+      "src/components/portfolio/composition/registry.ts",
+      "src/routeTree.gen.ts",
+      "src/components/portfolio/PortfolioStandardShell.tsx",
+    ], registrationClients, options)).toEqual([]);
+  });
+
+  test("CLI resolve os diffs reais do PR e falha fechado sem evidência", () => {
+    const resolver = readFileSync("scripts/resolve-visual-regression-scope.mjs", "utf8");
+    expect(resolver).toContain("process.env.PR_BASE_SHA");
+    expect(resolver).toContain("process.env.PR_HEAD_SHA");
+    expect(resolver).toContain('"--diff-filter=A"');
+    expect(resolver).toContain('"src/components/portfolio/composition/registry.ts"');
+    expect(resolver).toContain('"src/routeTree.gen.ts"');
+  });
+
 });

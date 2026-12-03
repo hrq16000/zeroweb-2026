@@ -11,12 +11,20 @@
  */
 export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
   "relopar",
+  "jk-delicias-gourmet",
+  "garagem-girassol",
+  "salgados-da-fran",
+  "panificadora-doce-coracao-santo-antonio",
   "cantinho-da-tia-mari",
   "agropet-filt",
   "arildo-madeiras",
   "dona-garimpeira-brecho",
   "autoescola-aptos",
   "adhonep-curitiba",
+  "infinito-spa",
+  "espaco-marli-nails-guaratuba",
+  "bpl-locacoes-de-brinquedos",
+  "toop-assados",
 ] as const;
 
 const AUTHORIAL_SET = new Set<string>(PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS);

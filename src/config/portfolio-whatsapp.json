@@ -299,6 +299,30 @@
     "cantinho-da-tia-mari": {
       "whatsapp": null
     },
+    "salgados-da-fran": {
+      "whatsapp": null
+    },
+    "panificadora-doce-coracao-santo-antonio": {
+      "whatsapp": null
+    },
+    "infinito-spa": {
+      "whatsapp": "env:PORTFOLIO_WHATSAPP_INFINITO_SPA"
+    },
+    "espaco-marli-nails-guaratuba": {
+      "whatsapp": null
+    },
+    "bpl-locacoes-de-brinquedos": {
+      "whatsapp": null
+    },
+    "toop-assados": {
+      "whatsapp": null
+    },
+    "garagem-girassol": {
+      "whatsapp": "env:PORTFOLIO_WHATSAPP_GARAGEM_GIRASSOL"
+    },
+    "jk-delicias-gourmet": {
+      "whatsapp": "554198798191"
+    },
     "relopar": {
       "whatsapp": null
     }

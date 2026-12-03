@@ -187,17 +187,17 @@ export const blueprint: PortfolioBlueprint = {
       variant: "asymmetric",
       order: 10,
       id: "inicio-oficina",
-      motion: { intensity: "BALANCED", reveal: "up", stagger: 80, parallax: 26 },
+      motion: { intensity: "BALANCED", reveal: "up", stagger: 80, parallax: 26, firstPaint: true },
       content: {
         eyebrow: "Mecânica para carros · São José dos Pinhais — PR",
         headline: "A oficina do bairro que o cliente indica para o vizinho.",
         subheadline:
           "A Moreira Auto Mecânica atende no Cidade Jardim, em São José dos Pinhais, e tem 4,8 de nota pública no Google em 105 avaliações — 93 delas de cinco estrelas. Descreva pelo formulário o que o carro está apresentando e escolha o período para levar.",
         image: {
-          src: "/images/_generated/moreira-auto-mecanica/hero-1200.webp",
+          src: "/images/_generated/moreira-auto-mecanica/hero-960.webp",
           alt: "Galpão coberto da Moreira Auto Mecânica com vários carros em manutenção e um veículo sobre o elevador",
-          width: 1200,
-          height: 900,
+          width: 960,
+          height: 720,
           priority: true,
         },
         highlights: ["Cidade Jardim · SJP", "Segunda a sexta, 08h–18h30", "Atendimento presencial na oficina"],
@@ -558,6 +558,15 @@ export function MoreiraAutoMecanicaPage() {
           Lighthouse confirmou render delay no elemento de LCP da Moreira.
           Escopo deliberadamente local, sem alterar motion de outros portfólios. */}
       <style>{`
+        [data-blueprint="moreira-auto-mecanica"] main {
+          animation: none !important;
+        }
+        [data-blueprint="moreira-auto-mecanica"] #inicio-oficina [data-motion="reveal"] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+          will-change: auto !important;
+        }
         [data-blueprint="moreira-auto-mecanica"] #inicio-oficina h1[data-motion="reveal"],
         [data-blueprint="moreira-auto-mecanica"] #inicio-oficina p[data-motion="reveal"] {
           opacity: 1 !important;
