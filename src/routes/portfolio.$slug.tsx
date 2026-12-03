@@ -1,36 +1,34 @@
 import { lazy, Suspense } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { PrototypeSite, VERTICALS } from "./sites.$vertical";
-import { absUrl } from "@/lib/seo";
-import { findPortfolioPrototype } from "@/lib/portfolio-site-registry";
-import portfolioCatalog from "@/config/portfolio-catalog.json";
-import { isPublicPortfolioDemo } from "@/lib/portfolio-public-catalog";
-import { breadcrumbNode, graph, organizationNode, serviceNode } from "@/lib/portfolio-seo";
-import { MARIDO_ALUGUEL_FAQ } from "@/components/site/marido-de-aluguel-faq";
-import { PAULO_MESTRE_FAQ } from "@/components/site/paulo-mestre-de-obras-faq";
+import { PrototypeSite } from "./sites.$vertical";
+
+
+
+
+
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
-import { resolvePortfolioAssets, withSocialVersion } from "@/lib/portfolio-assets";
+
 import {
   applyPortfolioRuntime,
   type PortfolioRuntimeOverrides,
 } from "@/lib/portfolio-runtime";
-import { getPortfolioRuntimeOverrides } from "@/lib/portfolio-runtime.functions";
+
 import { PortfolioRuntimeProvider } from "@/components/portfolio/PortfolioRuntimeContext";
-import { getManagedProject } from "@/lib/portfolio-managed.functions";
+
 import type { ManagedProject } from "@/lib/portfolio-managed";
 import { PortfolioManagedView } from "@/components/portfolio/PortfolioManagedView";
 import { getBlueprintPage } from "@/components/portfolio/blueprint/registry";
 import { getCompositionPage } from "@/components/portfolio/composition/registry";
 import { bookingIntent } from "@/lib/portfolio-funnel-context";
-import { createDonaGarimpeiraSeo } from "@/lib/dona-garimpeira-seo";
-import {
-  portfolioUniversalKeywords,
-  portfolioUniversalSeoTitle,
-  resolvePortfolioSeoDescriptor,
-} from "@/lib/portfolio-seo-network";
+
+
 
 /** Metadados dos projetos criados pelo painel: 100% derivados dos dados salvos. */
-function managedHead(project: ManagedProject) {
+async function managedHead(project: ManagedProject) {
+  const [{ absUrl }, { breadcrumbNode, graph, organizationNode }] = await Promise.all([
+    import("@/lib/seo"),
+    import("@/lib/portfolio-seo"),
+  ]);
   const isInfinitoSpa = project.slug === "infinito-spa";
   const url = project.canonicalUrl;
   const social = project.socialImage
@@ -478,6 +476,10 @@ const CarecasInfotecPage = lazy(() =>
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
+    const [{ findPortfolioPrototype }, { VERTICALS }] = await Promise.all([
+      import("@/lib/portfolio-site-registry"),
+      import("./sites.$vertical"),
+    ]);
     const site = findPortfolioPrototype(params.slug);
     // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -489,6 +491,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
       // entrada no registry. Só é público quando está PUBLISHED.
       let managed: ManagedProject | null = null;
       try {
+        const { getManagedProject } = await import("@/lib/portfolio-managed.functions");
         managed = await getManagedProject({ data: { slug: params.slug } });
       } catch {
         managed = null;
@@ -507,17 +510,23 @@ export const Route = createFileRoute("/portfolio/$slug")({
       new URLSearchParams(location.searchStr ?? "").get("0web_visual_fixture") === "v1";
     let overrides: PortfolioRuntimeOverrides | null = null;
     try {
+      const { getPortfolioRuntimeOverrides } = await import("@/lib/portfolio-runtime.functions");
       overrides = await getPortfolioRuntimeOverrides({ data: { slug: params.slug, visualFixture: visualFixtureRequested } });
     } catch {
       overrides = null;
     }
     return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
-  head: ({ loaderData }) => {
+  head: async ({ loaderData }) => {
+    const [{ default: portfolioCatalog }, { isPublicPortfolioDemo }] = await Promise.all([
+      import("@/config/portfolio-catalog.json"),
+      import("@/lib/portfolio-public-catalog"),
+    ]);
     const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
     const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
     // Descoberta editorial autorizada; sem promover o funil ou a aprovação comercial.
     if (loaderData?.slug === "dona-garimpeira-brecho") {
+      const { createDonaGarimpeiraSeo } = await import("@/lib/dona-garimpeira-seo");
       return createDonaGarimpeiraSeo({
         published: false,
         editorialIndexable,
@@ -530,6 +539,23 @@ export const Route = createFileRoute("/portfolio/$slug")({
     }
     const managedProject = loaderData?.managed ?? null;
     if (managedProject) return managedHead(managedProject);
+    const [
+      { absUrl },
+      { findPortfolioPrototype },
+      { breadcrumbNode, graph, organizationNode, serviceNode },
+      { MARIDO_ALUGUEL_FAQ },
+      { PAULO_MESTRE_FAQ },
+      { resolvePortfolioAssets, withSocialVersion },
+      { portfolioUniversalKeywords, portfolioUniversalSeoTitle, resolvePortfolioSeoDescriptor },
+    ] = await Promise.all([
+      import("@/lib/seo"),
+      import("@/lib/portfolio-site-registry"),
+      import("@/lib/portfolio-seo"),
+      import("@/components/site/marido-de-aluguel-faq"),
+      import("@/components/site/paulo-mestre-de-obras-faq"),
+      import("@/lib/portfolio-assets"),
+      import("@/lib/portfolio-seo-network"),
+    ]);
     const prototype = loaderData?.slug ? findPortfolioPrototype(loaderData.slug) : undefined;
     const catalogSeo = loaderData?.slug
       ? resolvePortfolioSeoDescriptor(loaderData.slug)

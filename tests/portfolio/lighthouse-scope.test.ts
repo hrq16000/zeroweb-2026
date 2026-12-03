@@ -41,9 +41,27 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("SHARDS='[0]'");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "navigation"');
     expect(config).toContain('`${TARGET_URL}/mapa-do-site`');
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || PWE_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
     expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+  });
+
+  test("PWE mede campanha e serviços em mobile com budgets estritos e sem noindex local", () => {
+    expect(workflow).toContain("PWE_ONLY=true");
+    expect(workflow).toContain("MODE=pwe");
+    expect(workflow).toContain("LHCI_ALLOW_INDEXABLE_LOCAL");
+    expect(config).toContain('LIGHTHOUSE_SCOPE === "pwe"');
+    expect(config).toContain('`${TARGET_URL}/presenca-web-essencial`');
+    expect(config).toContain('`${TARGET_URL}/servicos/automacao-com-ia`');
+    expect(config).toContain('formFactor: "mobile"');
+    expect(config).toContain('throttlingMethod: "devtools"');
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
+    expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');
+    expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 150 }]');
+    expect(config).toContain("assertMatrix");
+    expect(config).toContain("assertions: baselineAssertions");
   });
 
   test("push em main mede o próprio commit e não disputa com o deploy", () => {
@@ -70,4 +88,30 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("@type.*WebPage");
     expect(workflow).toContain("isPartOf:");
   });
+});
+
+
+test("R5 service performance changes remain in the strict PWE scope", () => {
+  const workflow = readFileSync(".github/workflows/lighthouse.yml", "utf8");
+  const allowlist = workflow.split("\n").find((line) => line.includes(") PWE_CODE_CHANGED=true ;;"));
+  expect(allowlist).toBeDefined();
+  const scopedPaths = allowlist!.trim().split(") PWE_CODE_CHANGED=true ;;")[0].split("|");
+  expect(scopedPaths).toContain("src/components/site/RedesSimulator.tsx");
+  expect(scopedPaths).toContain("src/components/site/ServicesWebMcpRegistration.tsx");
+  expect(scopedPaths).toContain("src/styles/services.css");
+  expect(scopedPaths).toContain("src/lib/hydration-guard.ts");
+  expect(scopedPaths).toContain("tests/performance/services-critical-css.test.ts");
+  expect(scopedPaths).not.toContain("src/styles.css");
+  expect(scopedPaths).not.toContain("src/routes/index.tsx");
+});
+
+test("mixed campaign and shared changes preserve global desktop and add the complete mobile PWE gate", () => {
+  const workflow = readFileSync(".github/workflows/lighthouse.yml", "utf8");
+  expect(workflow).toContain("PWE_CAMPAIGN_CHANGED=true");
+  expect(workflow).toContain('elif [ "$PWE_CAMPAIGN_CHANGED" = true ]; then');
+  expect(workflow).toContain("SHARDS='[0,1,2,3,4]'");
+  expect(workflow).toContain("matrix.shard == 4 && 'pwe'");
+  expect(workflow).toContain("matrix.shard == 4 && '0'");
+  expect(workflow).toContain("needs.scope.outputs.mode == 'pwe' || matrix.shard == 4");
+  expect(workflow).toContain("LHCI_SHARD_COUNT: 4");
 });
