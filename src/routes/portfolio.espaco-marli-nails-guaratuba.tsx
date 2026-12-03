@@ -8,7 +8,7 @@ import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
 const slug = "espaco-marli-nails-guaratuba";
 const url = "https://0web.com.br/portfolio/espaco-marli-nails-guaratuba";
 const title = "Espaço Marli Nails Designer | Manicure em Guaratuba – PR";
-const description = "Conheça o Espaço Marli Nails Designer, em Coroados, Guaratuba (PR). Veja a localização e solicite informações sobre manicure, pedicure e horários disponíveis.";
+const description = "Portfólio demonstrativo 0WEB do Espaço Marli Nails Designer em Coroados, Guaratuba. Localização e serviços de manicure e pedicure; não é o canal oficial.";
 const social = "https://0web.com.br/images/espaco-marli-nails-guaratuba/social-source-og.jpg";
 
 /** Composição inédita. Infraestrutura compartilhada; ritmo e arte próprios. */
@@ -63,8 +63,8 @@ export const Route = createFileRoute("/portfolio/espaco-marli-nails-guaratuba")(
     meta: [
       { title },
       { name: "description", content: description },
-      // Draft. Promover a indexable somente depois de gates e autorização.
-      { name: "robots", content: "noindex,nofollow,max-image-preview:large" },
+      // Demonstração pública indexável; sem aprovação comercial.
+      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },

@@ -1,3 +1,29 @@
+## 03/12/2026 — Growth Engine F1 | descoberta universal de portfólios
+
+- **Código:** `0WEB-GROWTH-F1-CATALOGO-SEO-20261202`; PR #592, branch exclusiva. Nova diretriz expressa do operador substitui noindex dos portfólios públicos. MAIN de reconciliação `395b32d9cd93d6553095f6f61b8886a93ff5099b` inclui Relopar, correções JK, F2 estática e F6 autoridade. 108 registros: 100 published, 8 draft comerciais; todos explicitamente indexable=true; oito demos live=true.
+- Dona Garimpeira, Fran, Doce Coração, Infinito, Marli, BPL, Toop e Relopar: apresentação editorial indexável; F2 preservada com seis páginas estáticas sem captação, Relopar simulação local e Dona revisão sem canal; validação de SEO independente dos gates comerciais. JK permanece pedido assistido; não afirmar checkout, persistência, cobrança ou entrega. Letícia Reiche: canonical editorial existente /portfolio-preview/leticia-reiche autorizado, sem criar duplicata. São Francisco permanece editorial.
+- Sitemap deriva da política explícita, oito drafts comerciais independentes do override comercial; managed privado/arquivado não entra. Canonical apex preservado pela verificação anterior (www 301 → apex). Sem DNS, Max ou deploy redundante. Admin, autenticação, tokens, transações e previews duplicados protegidos.
+- Implementação candidata: tests de catálogo/robots/sitemap/manifestos, auditoria e gates atualizados; CI funcional anterior build, hidratação e 1.365 testes PASS; revalidação do SHA reconciliado e Production ainda necessárias. Não declarar indexação Google nem autorização comercial a partir de metadados.
+- Correções anteriores F1 preservadas quanto à segurança/verdade e reconciliação; decisão antiga de noindex para demos públicas substituída.
+
+## 01/12/2026 — Home 0WEB: Agência Digital Integrada (R1) — homologação e reconciliação final
+
+- **Objetivo:** reformular exclusivamente a Home para pequenas empresas, MEIs e negócios locais, com posicionamento “Agência Digital Integrada” e conceito “Do Zero ao Digital”.
+- **PR/base:** PR #582; base atual da main na reconciliação: bbd5cc867318137b07aa2ff61c1be354e6939090. Branch feat/home-agencia-integrada-r1-20261201 reconciliada com a main sem reescrever histórico.
+- **HEAD anterior homologado:** f6171d66d9e2d478d5ecf16f1596180604a56e9c; cinco workflows SUCCESS. Lighthouse attempt 2 PASS: Home 0,90; Serviços 0,94; Portfólio 0,93; Mapa 0,96. Typecheck, unit tests, validadores, build, SSR/hidratação, axe-core, indexabilidade e regressão visual PASS.
+- **Conciliação da main:** preservados os commits 3cbadeac7c298d97b68936362f7f7649b56dbb00 e bbd5cc867318137b07aa2ff61c1be354e6939090. Alterações exclusivas em src/integrations/supabase/previewAuthStorage.ts (fallback seguro quando localStorage está bloqueado) e src/config/portfolio-admin-seed.json (mídias adicionais de Dona Lucy Salgados). Nenhum caminho sobreposto com a Home R1; os dois deltas foram incorporados à branch como segundo pai de um merge commit, sem sobrescrita.
+- **CI da main consultado:** build-validate, hidratação, Lighthouse, SEO/JSON-LD e New Portfolio Publication Gate SUCCESS. Portfolio-gates run 46655481753 estava em execução durante a reconciliação. RLS Security Gate run 46655482481 falhou no preflight por ausência da credencial obrigatória; as etapas reais de RLS foram SKIPPED, portanto não houve teste RLS executado nem finding de política.
+- **Próximo gate:** executar validação completa do HEAD reconciliado, com resolvedor visual em escopo global por incluir a alteração compartilhada previewAuthStorage. Não afrouxar thresholds, não regravar baselines e não reexecutar testes de forma redundante. Integrar PR #582 somente após os gates aplicáveis do HEAD combinado estarem verdes ou bloqueios ambientais estarem explicitamente classificados e aceitos.
+- **Revisão da Home:** diff restrito à experiência da Home, rota, scripts de escopo, testes e documentação. Preservados Header/Footer, rotas, catálogo/preços dinâmicos, projetos reais, CTA/funil canônico, analytics, consentimento, schemas e integrações. Sem alteração de banco ou dependências.
+- **Revisão visual:** capturas de referência inspecionadas em 1280×900, 834×1112 e 393×852 no run 46594686714, artifact 15461850006; hashes exatos aprovados para a Home. Baselines binárias e limite global de 2% preservados.
+- **Revisões automáticas:** Codex Review não concluiu por limite de uso; CodeRabbit não iniciou por regra de elegibilidade do repositório. Revisão manual sem findings P0/P1 e sem threads inline pendentes.
+- **Publicação separada — NÃO REALIZADA:** vercel.json mantém git.deploymentEnabled: false. Production READY consultado: dpl_EVmXrpk5FJa9398pdpBbtS7mTZQD, SHA 32df6148290c0acf1d7d69ae46833f386eaaf585, anterior à R1 e às alterações recentes da main. Projeto Vercel live=false. Vercel informa 0web.com.br como domínio externo/misconfigured, nameservers Cloudflare, A 185.158.133.1; o apex está configurado no projeto para redirecionar 308 a www, enquanto o canonical da aplicação permanece no apex. A Home pública consultada ainda não corresponde à R1.
+- **Release:** nenhuma alteração de DNS, deployment ou alias nesta rodada. A publicação exige alinhamento de origem/DNS/canonical, confirmação do host oficial, rollback e autorização específica.
+
+---
+
+
+
 # 0WEB — Continuidade de execução
 
 ## 29/11/2026 — reconciliação da #568 (Dona Garimpeira)
@@ -57,6 +83,13 @@
 - **Próxima sequência:** reconsultar #568/#573 contra a main pós-#574; corrigir apenas bloqueios demonstrados; revalidar gates no SHA final; confirmar host público e rollback; só então uma publicação Production coordenada. Sem Lovable/Max, sem mudança DNS/DB e sem regravar baselines em lote.
 
 
+### 30/11/2026 — continuidade #568 após #574 / ECO-20261130-0WEB568-CONCILIADA
+- **Feito:** #574 integrada em `5da03efb95d6809430e1c4f2cac9afb3b753fe99`, HEAD `21f8932fd72fbf51505b5c95d6302bbe0e39af30` com 5/5 workflows SUCCESS (Lighthouse [46359477457](https://github.com/hrq16000/zeroweb-2026/actions/runs/46359477457), portfolio-gates [46359477369](https://github.com/hrq16000/zeroweb-2026/actions/runs/46359477369), build, hydration, publication). Main atual `b6c931a32200b1a3e2d2f0bd5f86817e98085bab`. Conciliada #568, HEAD anterior `c93331e60b9cd2bac634ad570aa4b08f87fe6a02`, por merge não forçado sem conflito. Árvore local do merge antes do checkpoint `816a715694d7781376c85c7a62815583c3841ef3`; **14/14 blobs próprios idênticos ao HEAD anterior**, 29 caminhos da main (incluindo 15 baselines originais homologadas, mídia WebP, motion e docs) preservados. O único delta adicional é este registro. #573 `561adb1f8612efba65bebdd8f6fae304d7636fff` segue aberta com escopo comercial independente, zero arquivos sobrepostos aos 14 da #568; não foi aplicada nem alterada nesta intervenção.
+- **Validação dirigida:** Node 24 executou módulo SEO real em 96 combinações de estado, imagem, aprovação e funil; sete invariantes adicionais confirmaram catálogo draft/indexable=false, funil draft/publicationAllowed=false, CTA flutuante desabilitado, ausência de formulário/submit/wa.me no aviso, canonical apex. Nenhum lead, contato ou dado gravado. Bun não disponível localmente, testes completos/build/UI devem ser confirmados no CI do novo SHA. Nenhuma alteração de design, bootstrap, baseline, limiar, catálogo alheio ou regra comercial. Skill router + contrato de execução + política Git-first/SEO + constituição aditiva + SEO individual consultados; design/discovery externo não aplicáveis à conciliação de árvore, sem nova composição.
+- **Em andamento:** novo CI após integração do pré-requisito #574. As falhas anteriores Lighthouse/portfolio-gates são histórico; não presumir resultado do SHA conciliado nem criar novo PR. Validar todos os workflows e eventuais regressões reais; preservar #573 e demais trabalhos concorrentes. Alias Vercel reconsultado READY `38188f1df853e658f0bdc67f30f13c8f66e042f3` / `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3`; estado do domínio apex continua distinto do alias Vercel conforme evidência do checkpoint anterior. Sem publicação, DNS, infra, fila Lovable, Max ou custo adicional solicitado.
+- **Pendente:** após CI verde no novo SHA e main estável, merge controlado por PR; confirmar host público apex, smoke HTTP da rota/revisão, sitemap/noindex e rollback. Rascunho Dona não equivale a oferta/indexação pública autorizada. Se houver nova falha reproduzível, corrigir somente o delta real em coordenação com #573, sem reduzir gates.
+
+
 ## 30/11/2026 — merge #575 e bloqueios remanescentes
 - **Integrado à main:** PR #575, commit `e7f1f3ec55349ae16900383014005285f29bc647`; otimização focal do hero Moreira Auto Mecânica: mesmo original, saída WebP 960×720 quality 84, sem alterar arte, crop, alt, prioridade, motion ou funil. Gerador e teste focal atualizados; documentação de evidência em `docs/portfolio/performance/MOREIRA_LCP_IMAGE_DELIVERY_2026-11-30.md`.
 - **CI #575:** 5/5 SUCCESS — build-validate, hydration, Lighthouse CI, New Portfolio Publication Gate e portfolio-gates visual/a11y. Lighthouse do Moreira registrou duas amostras: performance 0,85 e 0,91; LCP 2.221 ms e 1.624 ms (antes 2.326 ms e 1.839 ms). Não houve redução de thresholds nem alteração de baselines. A gate passou, mas a amostra 0,85 indica variabilidade; acompanhar na próxima execução em vez de afirmar que todas as amostras superaram 0,90.
@@ -66,37 +99,37 @@
 - **Próxima sequência:** revalidar #568/#573 contra a main pós-#575; separar visual debt existente de regressão real; só integrar quando checks exigidos estiverem verdes. Resolver em paralelo a configuração do redirect Vercel via painel autorizado; não usar DNS/Cloudflare como atalho. Sem Vercel manual deploy enquanto `live=false`, sem Lovable/Max e sem alteração de banco.
 
 
-## 30/11/2026 — correção de LCP e first paint em portfólios
+## Reconciliação atual de #568/#573 — 30/11/2026
 
-### Evidência do Lighthouse (HEAD conciliado pós-#575)
-- Runs de referência: [#568 Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660645) e [#573 Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992413). Ambos falharam somente em scores de performance abaixo de 0,90 nas rotas legadas abaixo; build e Publication Gate passaram.
-- `/portfolio/carecas-infotec`: performance 0,87/0,89; LCP era o logo do header com `loading=lazy` e `fetchpriority=auto`; o load delay consumia 69% do LCP (1.432 ms).
-- `/portfolio/sscons`: performance 0,89; LCP era o primeiro item da lista de sinais no hero; render delay de 1.666 ms (92%), com `MotionReveal delay=640`.
-- `/portfolio/premium-envelopamentos`: performance 0,89; LCP era a imagem do hero dentro de `MotionImageReveal`; load time de 1.054 ms e render delay de 584 ms.
-- `/portfolio/auto-socorro-dentinho`: performance 0,89; LCP era o hero com prioridade alta, mas `decoding=sync`; load time de 699 ms e render delay de 855 ms.
-- As diferenças visuais históricas e os warnings de formatos responsivos foram mantidos separados desses quatro erros de score. Nenhum threshold foi reduzido e nenhum baseline foi atualizado.
+### Base confirmada
+- `main` consultada: `5c1eebbfc76d95b118f8f1026d7fe58515481eee`.
+- #574 e #575 continuam integradas; ambas passaram seus gates no SHA de integração. Isso não significa promoção a Production.
+- A última evidência de Production registrada continua sendo READY `dpl_AAdsTbQxemUpmde2W9PJ5JQkLKH3` no SHA `38188f1df853e658f0bdc67f30f13c8f66e042f3`. O projeto Vercel estava `live=false`; o redirect 308 do apex para www permanece incompatível com o canonical apex do site. Não executar deploy manual, alterar DNS/alias ou promover enquanto a divergência do host não for resolvida pelo fluxo autorizado.
 
-### Implementado nesta micro-rodada
-- Blueprint: logo persistente do header recebe `priority`, evitando lazy load para um elemento sempre visível no primeiro paint.
-- S&S: a lista de sinais do hero passa a `MotionFirstPaint`; conteúdo crítico deixa de esperar 640 ms, enquanto as demais seções mantêm sua gramática de motion.
-- Premium Envelopamentos: imagem LCP do hero recebe `MotionFirstPaint`; `MotionImageReveal` permanece como primitive, mas não oculta/recorta a mídia crítica na primeira dobra. A imagem também usa decodificação assíncrona.
-- Auto Socorro Dentinho: hero LCP mantém eager + fetchpriority high, com `decoding="async"` explícito.
-- `PortfolioImage`: o prop `decoding` explícito passa a prevalecer sobre o default de `priority`; imagens prioritárias continuam eager/high, mas podem optar por decodificação assíncrona quando forem grandes.
-- Originais, crops, dimensões, alt, conteúdo, CTA, funis, identidade e motion das demais seções permanecem.
+### PRs abertas e CI dos HEADs atuais
+- **#568** — HEAD `4e9973b4daada55ee98d6f38fb664d20fb850b2b`, 18 commits à frente de main e nenhum atrás. Pré-voo, Publication Gate, build e hidratação SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660645), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371660639).
+- **#573** — HEAD `5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4`, 4 commits à frente e nenhum atrás. Build, hidratação e Publication Gate SUCCESS; Lighthouse CI e portfolio-gates FAILURE. Runs: [Lighthouse](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992413), [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46371992373).
+- A regressão visual do run #573 identifica `eletro-solucoes-eficazes-mobile.png` com 79,49% de pixels alterados, acima do limite de 2%. Não atualizar baseline em lote, não relaxar o gate e não atribuir a divergência a Dona Garimpeira sem prova individual.
+- Nos previews isolados dos gates aparece `SUPABASE_SERVICE_ROLE_KEY` ausente; o runtime de preview registra falha de ingestão e encerramento `SIGTERM`. Isso não prova falha da produção nem autoriza expor/adicionar segredo ao PR. Manter a distinção entre falha de ambiente de preview e regressão visual.
+- Os resultados Lighthouse continuam reprovados nos HEADs atuais. Corrigir somente rotas/ativos comprovadamente abaixo do orçamento, preservando os thresholds e os demais portfólios.
 
-### Skills e padrões aplicados
-- `0web-skill-router`, `0web-skill-discovery`, `0web-ui-quality-gates`; `PortfolioImage` e `MotionFirstPaint`.
-- `docs/design/MOTION.md`, `docs/LANDING_PAGE_MOTION_EVIDENCE_STANDARD.md`, `docs/PORTFOLIO_LANDING_MOTION_ADDENDUM.md`, `docs/PORTFOLIO_TECH_STACK_PARAMETRIZATION.md` e `docs/PORTFOLIO_RESOURCE_UTILIZATION_STANDARD.md`.
-- Princípio: conteúdo crítico aparece imediatamente; motion continua nas regiões não críticas. Sem novas dependências.
+### Próxima ação / GO
+1. Resolver a diferença visual mobile de Eletro Soluções Eficazes por evidência da rota e viewport, sem regravar snapshots aprovados.
+2. Isolar as medições Lighthouse que reprovam nos SHAs atuais e corrigir apenas os elementos LCP/JS/imagens demonstrados.
+3. Reexecutar os gates no HEAD final de cada PR; integrar #568/#573 somente quando todos os gates aplicáveis estiverem SUCCESS.
+4. Tratar separadamente o conflito de canonical/redirect do host e a indisponibilidade do projeto Vercel. Sem alteração DNS, deploy manual, Lovable/Max ou custos nesta rodada.
 
-### Correção de contrato de teste após CI
-- O segundo CI confirmou que typecheck e validadores de blueprint passaram, mas a suíte estática `tests/performance/portfolio-lazy.test.ts` ainda exigia a expressão antiga de `decoding`. Atualizada a asserção para o contrato novo: `priority` mantém eager/high e o chamador pode sobrescrever a decodificação para `async`.
+**Estado:** #568/#573 implementadas e abertas; CI parcial; não integradas; não publicadas. #574/#575 integradas, mas Production ainda não atualizada. Próximo checkpoint deve conferir novamente main, PR HEADs, CI e estado do host antes de qualquer merge.
 
-### Correção de sintaxe após CI inicial
-- O primeiro CI da #576 apontou sintaxe JSX inválida no comentário inserido junto ao ternário do logo Blueprint (`Expected ")" but found "priority"`). O comentário foi removido; o prop `priority` permanece no componente. Nenhuma lógica adicional foi alterada.
+## 2026-12-01 — Home (/): motion e 3D (pedido explícito do proprietário)
 
-### Escopo, validação e publicação
-- Arquivos: `PortfolioBlueprintRenderer.tsx`, `SsConsPage.tsx`, `PremiumEnvelopamentosPage.tsx`, `AutoSocorroDentinhoPage.tsx`, `PortfolioImage.tsx` e este documento.
-- CI desta branch deve confirmar build, Lighthouse e regressão visual; avaliar os quatro slugs no SHA exato. Não considerar aprovação por amostras históricas.
-- **Não publicado:** Vercel permanece `live=false` e o conflito de canonical apex/www ainda exige correção autorizada no painel. Sem DNS, redirect, alias ou deploy manual.
-- PR independente das #568/#573; não toca seus arquivos. Não altera `src/styles.css` institucional congelado.
+- **Feito (implementado e validado no preview, não publicado):** camada isolada `HomeAgencyMotion.tsx` + `home-agency-motion.css` — cena 3D em CSS no topo (cartão do ecossistema inclina com ponteiro/rolagem, pilares em órbita), linha de progresso, brilho no ponteiro, faixa ligada à rolagem, entradas em sequência, linha do processo e parallax no bloco final. Textos, CTAs, SEO e funil inalterados; /home2 e /home3 intocadas.
+- **Validação:** Playwright 1280/768/390 + reduced-motion, zero overflow lateral.
+- **Pendente:** reaprovar os hashes visuais da Home no CI (a aparência mudou de propósito); medir Lighthouse da Home após publicar.
+
+
+## 02/12/2026 — JK Delícias Gourmet (R1: cardápio + pedido assistido)
+
+- Entrega pública em https://jk-delicias-gourmet-0web.vercel.app/ com 23 itens, cesta, revisão e handoff ao WhatsApp exclusivo da JK. HTTP 200, revisão ao vivo e POST de teste com valor e destino corretos; Playwright local PASS 390/768/1440. Sem mensagem real de teste.
+- Padrão R1 funcional/URL pública até 45 minutos registrado em AGENTS.md e PORTFOLIO_FUNNELS.md. Rodadas extras apenas para refinamento.
+- Publicação isolada sem checkout/pagamento automático nem persistência central. Integração nativa em preparação no Git; domínio principal preservado até build e QA aplicáveis.

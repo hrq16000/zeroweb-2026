@@ -38,10 +38,17 @@ export function checkNewPortfolioPublication(slug, manifest, catalogItem, regist
   const catalogExposes = PUBLIC_SITEMAP_STATES.has(catalogItem?.status) && catalogItem?.live !== false;
   const catalogApproved = PUBLIC_SITEMAP_STATES.has(catalogItem?.status);
 
-  // O catálogo usa status=approved/published como sinal para o sitemap,
-  // mesmo quando a entrada no registry declara indexable=false.
+  // Aprovação comercial continua exigindo manifesto published. Um draft pode
+  // ter descoberta editorial explícita sem se tornar site comercial aprovado.
+  const editorial = catalogItem?.status === "draft" && catalogItem?.live === true && catalogItem?.indexable === true;
   if (catalogExposes && !stagePublished) {
     errors.push(`${label}: catálogo permite sitemap mas manifesto ainda nao esta published`);
+  }
+  if (editorial && !stagePublished && sharedRoute) {
+    const entry = prototypeEntries(registrySource)?.get(slug);
+    if (!entry || entry.ambiguous || !entry.declared || !entry.indexable) {
+      errors.push(`${label}: demonstração editorial pública exige registro único indexable=true`);
+    }
   }
   if (!stagePublished) return errors;
 

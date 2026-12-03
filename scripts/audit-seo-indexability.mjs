@@ -181,9 +181,8 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
     ...JSON.parse(fs.readFileSync("src/config/portfolio-catalog.json", "utf8")),
     ...JSON.parse(fs.readFileSync("src/config/portfolio-catalog-standalone.json", "utf8")),
   ];
-  const manifests = JSON.parse(fs.readFileSync("src/config/portfolio-project-manifests.json", "utf8")).projects;
   const draftRoutes = new Set(catalog
-    .filter((item) => isUnpublishedDraftPortfolio(item) || (item.status === "draft" && ["draft", "design"].includes(manifests[item.slug]?.stage)))
+    .filter(isUnpublishedDraftPortfolio)
     .map((item) => `/portfolio/${item.slug}`));
   const inventoryPaths = (snapshot) => new Set(snapshot.sitemap.urls.map((url) => {
     try { return new URL(url).pathname.replace(/\/$/, "") || "/"; } catch { return url; }

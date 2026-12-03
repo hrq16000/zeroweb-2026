@@ -9,6 +9,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      visual_only:
+        description: "Capturas iniciais: preview-leticia-reiche ou preview-dona-garimpeira-brecho"
+        required: false
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
@@ -155,19 +160,31 @@ jobs:
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
           fi
+          NAVIGATION_ONLY=false
+          if [ "$ONLY" = "home,portfolio-index" ]; then
+            NAVIGATION_ONLY=true
+            ONLY=""
+          fi
           echo "only=$ONLY" >> "$GITHUB_OUTPUT"
+          echo "nav_only=$NAVIGATION_ONLY" >> "$GITHUB_OUTPUT"
           echo "services_only=$SERVICE_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
           echo "admin_images_only=$ADMIN_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
-          echo "escopo E2E: ${ONLY:-global}"
+          if [ "$NAVIGATION_ONLY" = true ]; then
+            echo "escopo E2E: institutional-navigation (portfolio popup/funnels skipped)"
+          else
+            echo "escopo E2E: ${ONLY:-global}"
+          fi
           echo "exclusivo imagens-servicos=$SERVICE_IMAGES_ONLY"
 
       - name: Pop-up único em /portfolio/$slug
+        if: steps.e2e-scope.outputs.nav_only != 'true'
         env:
           POPUP_CONCURRENCY: 4
           POPUP_SLUGS: ${{ steps.e2e-scope.outputs.only }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-popup
 
       - name: Funis individuais de portfólio
+        if: steps.e2e-scope.outputs.nav_only != 'true'
         env:
           E2E_ONLY_SLUGS: ${{ steps.e2e-scope.outputs.only }}
           # Dois contextos independentes; o gate de PR nunca grava leads externos.
@@ -367,4 +384,59 @@ jobs:
             seo-reports/portfolio-funnels-e2e.html
             public/audit
             seo-reports/client-privacy-report.json
+          if-no-files-found: ignore
+
+  targeted-visual-qa:
+    name: "Capturas iniciais da prévia (sem aprovação de baseline)"
+    if: (github.event_name == 'workflow_dispatch' && inputs.visual_only != '') || (github.event_name == 'pull_request' && github.head_ref == 'feat/portfolio-leticia-reiche-r1')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Executar contratos específicos do portfólio
+        env:
+          VISUAL_ONLY: ${{ inputs.visual_only || 'preview-leticia-reiche' }}
+        run: |
+          case "$VISUAL_ONLY" in
+            preview-leticia-reiche)
+              bun test tests/portfolio/leticia-reiche-seo-route.test.ts tests/portfolio/leticia-reiche-hosted-form.test.ts
+              ;;
+            preview-dona-garimpeira-brecho)
+              bun test tests/portfolio/dona-garimpeira-draft-contract.test.ts tests/portfolio/dona-garimpeira-funnel-onboarding.test.ts
+              ;;
+            *)
+              echo "Escopo visual não permitido: $VISUAL_ONLY"
+              exit 1
+              ;;
+          esac
+      - name: Build local de Preview (sem deployment)
+        env:
+          VERCEL: "1"
+          VERCEL_ENV: "preview"
+        run: bun run build
+      - name: Capturar candidato em 390, 768 e 1440 px (não compara baseline)
+        env:
+          VERCEL_ENV: "preview"
+          VISUAL_ONLY: ${{ inputs.visual_only || 'preview-leticia-reiche' }}
+          VISUAL_VIEWPORTS: "desktop:1440x900,tablet:768x1024,mobile:390x844"
+          VISUAL_BASELINE_DIR: "seo-reports/visual-r13-candidate"
+        run: node scripts/ci-with-prod-preview.mjs -- bun run test:visual:update
+      - name: Anexar evidências visuais
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-r13-candidate-${{ inputs.visual_only || 'preview-leticia-reiche' }}
+          path: |
+            seo-reports/visual-r13-candidate/**
+            seo-reports/visual/**
+            playwright-report/**
           if-no-files-found: ignore

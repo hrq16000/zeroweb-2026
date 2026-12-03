@@ -59,7 +59,8 @@ function listedUrls(xml) {
 }
 
 async function verify(slug, sitemapUrls) {
-  const url = PORTFOLIO_ROOT + slug;
+  const path = slug === "leticia-reiche" ? "/portfolio-preview/leticia-reiche" : "/portfolio/" + slug;
+  const url = ORIGIN + path;
   const reasons = [];
   try {
     const page = await get(url);
@@ -70,7 +71,7 @@ async function verify(slug, sitemapUrls) {
 
     if (page.status !== 200) reasons.push("HTTP " + page.status);
     if (new URL(page.url).origin !== ORIGIN) reasons.push("host final diferente do domínio oficial: " + page.url);
-    if (new URL(page.url).pathname.replace(/\/$/, "") !== "/portfolio/" + slug) reasons.push("redireciona para " + page.url);
+    if (new URL(page.url).pathname.replace(/\/$/, "") !== path) reasons.push("redireciona para " + page.url);
     if (!/(^|[,;\s])index([,;\s]|$)/.test(robot) || /noindex/.test(robot)) reasons.push("meta robots não indexável: " + (robot || "ausente"));
     if (/(^|[,;\s])noindex([,;\s]|$)/i.test(xRobot)) reasons.push("X-Robots-Tag impede indexação");
     if (canon !== url) reasons.push("canonical incorreta: " + (canon || "ausente"));
@@ -96,10 +97,10 @@ const catalogSlugs = [...sitemapUrls]
 // desaparece do mapa continua na auditoria e reprova a descoberta.
 const catalog = JSON.parse(readFileSync(new URL("../src/config/portfolio-catalog.json", import.meta.url), "utf8"));
 const publishedInCatalog = catalog
-  .filter((item) => ["published", "approved"].includes(item.status) && item.live !== false)
+  .filter((item) => (["published", "approved"].includes(item.status) && item.live !== false && item.indexable !== false) || (item.status === "draft" && item.live === true && item.indexable === true))
   .map((item) => item.slug)
   .filter(Boolean);
-const selected = ALL ? [...new Set([...publishedInCatalog, ...catalogSlugs])] : slugs;
+const selected = ALL ? [...new Set([...publishedInCatalog, ...catalogSlugs, "leticia-reiche", "sao-francisco-pet-center"])] : slugs;
 if (!selected.length) throw new Error("Nenhum slug informado ou encontrado no sitemap");
 if (new Set(selected).size !== selected.length) throw new Error("Lista de slugs duplicados");
 
