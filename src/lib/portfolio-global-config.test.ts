@@ -7,9 +7,9 @@ import {
   resolvePortfolioStandards,
 } from "./portfolio-global-config";
 
-const directLeadFormKeys = new Set(
+const dedicatedFunnelKeys = new Set(
   (portfolioClients as Array<{ clientKey: string; funnelVariant?: string }>)
-    .filter((client) => client.funnelVariant === "direct_lead_form")
+    .filter((client) => ["direct_lead_form", "assisted_order"].includes(client.funnelVariant ?? ""))
     .map((client) => client.clientKey),
 );
 
@@ -20,8 +20,10 @@ describe("padrões globais de /portfolio/:slug", () => {
       expect(standards.shareButton.enabled).toBe(true);
       // Formulários hospedados verificados e formulários diretos próprios
       // substituem o CTA flutuante genérico, sem desligar a captação da página.
-      const hosted = (hostedFormRegistry.forms as Record<string, { status: string } | undefined>)[client.clientKey];
-      const usesDedicatedLeadForm = directLeadFormKeys.has(client.clientKey);
+      const hosted = (hostedFormRegistry.forms as Record<string, { status: string } | undefined>)[
+        client.clientKey
+      ];
+      const usesDedicatedLeadForm = dedicatedFunnelKeys.has(client.clientKey);
       expect(standards.contactFloating.enabled).toBe(
         hosted?.status === "verified" || usesDedicatedLeadForm ? false : true,
       );
@@ -39,6 +41,11 @@ describe("padrões globais de /portfolio/:slug", () => {
     expect(standards.contactFloating.enabled).toBe(false);
     // A camada institucional de hospedagem permanece independente do funil do cliente.
     expect(standards.hostCapturePopup.enabled).toBe(true);
+  });
+
+  it("preserva a cesta de pedido da JK como CTA dedicado", () => {
+    expect(dedicatedFunnelKeys.has("jk-delicias-gourmet")).toBe(true);
+    expect(resolvePortfolioStandards("jk-delicias-gourmet").contactFloating.enabled).toBe(false);
   });
 
   it("resolve pelo slug ou pela clientKey", () => {

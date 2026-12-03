@@ -362,7 +362,11 @@ export function JkDeliciasGourmetPage({
     );
   return (
     <PortfolioCompositionRoot composition={composition}>
-      <div className="jk-shop" data-client-key="jk-delicias-gourmet">
+      <div
+        className="jk-shop"
+        data-client-key="jk-delicias-gourmet"
+        data-funnel-variant="assisted_order"
+      >
         <header className="jk-header jk-wrap">
           <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
             <img

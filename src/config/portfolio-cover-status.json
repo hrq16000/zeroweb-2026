@@ -2,13 +2,13 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-12-03",
   "summary": {
-    "total": 106,
-    "valid": 51,
+    "total": 107,
+    "valid": 52,
     "pending": 55,
     "byStatus": {
-      "VALID": 51,
+      "VALID": 52,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
@@ -733,6 +733,19 @@
       "cardValid": false,
       "businessName": "JC Revestimentos",
       "segment": "construcao"
+    },
+    {
+      "slug": "jk-delicias-gourmet",
+      "asset": "public/images/jk-delicias-gourmet/cover.webp",
+      "catalogImage": "/images/jk-delicias-gourmet/cover.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "reviewedAt": "2026-12-02",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "JK Delícias Gourmet",
+      "segment": "restaurantes"
     },
     {
       "slug": "jkl-decor",

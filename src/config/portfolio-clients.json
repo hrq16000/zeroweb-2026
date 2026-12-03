@@ -1508,6 +1508,7 @@
       "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
       "source": "Cardápio, perfil comercial, logo e fotos fornecidos em 02/12/2026",
       "reference": "docs/portfolio/enrichment/jk-delicias-gourmet.json"
-    }
+    },
+    "funnelVariant": "assisted_order"
   }
 ]

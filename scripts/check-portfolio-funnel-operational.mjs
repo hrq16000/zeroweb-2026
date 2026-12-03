@@ -23,6 +23,7 @@ const contacts = contactConfig?.contacts ?? {};
 const ledger = JSON.parse(readFileSync("src/config/portfolio-funnel-destinations.json", "utf8")).entries ?? {};
 
 const VARIANTS = [
+  ["assisted_order", /data-funnel-variant=["']assisted_order["']/],
   ["portfolio_quiz", /BeautyBookingQuiz|PortfolioCTAQuiz|submitPortfolioQuiz/],
   ["dynamic_funnel", /FunnelCTAButton|FunnelModalWrapper|FloatingFunnelCTA/],
   ["direct_lead_form", /InfinitoSpaLeadForm|submitInfinitoSpaPublicLead/],
