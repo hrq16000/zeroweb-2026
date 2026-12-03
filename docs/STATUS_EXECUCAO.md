@@ -1,6 +1,7 @@
 ## 03/12/2026 — C1 catálogo e release
 
 - PR #592 integrada, merge `547276a601ff6275b0bf278bc832966035c0fb72`; QA funcional Doce Coração PASS, diferença estética de tablet preexistente registrada. PR #586 em reconciliação aditiva; card editorial Letícia e Vidraçaria sem ativação comercial. Evidências e pendências de publicação em [GROWTH_C1_CATALOGO_RELEASE_STATUS.md](GROWTH_C1_CATALOGO_RELEASE_STATUS.md).
+- **Encerramento:** #586 integrada `1471481237eceedc0861c4583c970f413ca7a113`; 1378 testes PASS / 0 fail, hidratação, build, Publication Gate PASS. Production Vercel READY `dpl_2bymWxiUcRT3JJKFgDcujFv48Zm3`. Sincronização oficial confirmada: 11/11 HTTP 200, sitemap/canonical/index/follow/OG/JSON-LD/cards; busca real por nome/slug e simulador local Vidra PASS; zero formulários. Estados comerciais preservados. Limitação visual: CSS 389/391/768/1440, repetição final indisponível. Registro completo no arquivo C1.
 
 ## 03/12/2026 — Growth Engine F1 | descoberta universal de portfólios
 
