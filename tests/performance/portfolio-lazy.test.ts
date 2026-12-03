@@ -36,8 +36,10 @@ describe("code splitting da rota /portfolio/$slug", () => {
     expect(route).toContain("fallback=");
   });
 
-  test("SEO da rota não depende do componente pesado do cliente", () => {
-    expect(route).toContain('from "@/components/site/marido-de-aluguel-faq"');
+  test("SEO da rota carrega FAQs somente quando a rota de portfólio é acessada", () => {
+    expect(route).not.toContain('from "@/components/site/marido-de-aluguel-faq"');
+    expect(route).toContain('import("@/components/site/marido-de-aluguel-faq")');
+    expect(route).toContain('import("@/components/site/paulo-mestre-de-obras-faq")');
     expect(existsSync(resolve(root, "src/components/site/marido-de-aluguel-faq.ts"))).toBe(true);
   });
 });
