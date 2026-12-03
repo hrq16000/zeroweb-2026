@@ -762,5 +762,12 @@
     "reviewedAt": "2026-11-26T03:18:31.010Z",
     "notes": "Arte tipográfico original creado por 0WEB y revisado visualmente; no representa logotipo oficial ni fotografía del establecimiento. Capa JPG gerada a partir do SVG e conferida em 26/11.",
     "coverApprovedReason": "Arte tipográfico original creado por 0WEB y revisado visualmente; no representa logotipo oficial ni fotografía del establecimiento."
+  },
+  "jk-delicias-gourmet": {
+    "coverSource": "public/images/jk-delicias-gourmet/cover.webp",
+    "reviewedAt": "2026-12-02",
+    "notes": "Capa deriva do logo e fotografia fornecidos; não contém imagem genérica nem alegação de produto desconhecido.",
+    "coverReview": "APPROVED",
+    "coverOrigin": "OWNER_SUPPLIED_PUBLIC_EVIDENCE"
   }
 }

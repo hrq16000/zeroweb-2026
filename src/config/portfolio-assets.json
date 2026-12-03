@@ -1310,6 +1310,10 @@
         "ctaHref": "#sabores"
       },
       "socialVersion": "1726f91d"
+    },
+    "jk-delicias-gourmet": {
+      "icon": "/images/jk-delicias-gourmet/logo.webp",
+      "socialImage": "/images/jk-delicias-gourmet/social-og.jpg"
     }
   }
 }

@@ -142,6 +142,7 @@ import { Route as PortfolioCantinhoDaTiaMariRouteImport } from './routes/portfol
 import { Route as PortfolioDyzpromoRouteImport } from './routes/portfolio.dyzpromo'
 import { Route as PortfolioEspacoMarliNailsGuaratubaRouteImport } from './routes/portfolio.espaco-marli-nails-guaratuba'
 import { Route as PortfolioGaragemGirassolRouteImport } from './routes/portfolio.garagem-girassol'
+import { Route as PortfolioJkDeliciasGourmetRouteImport } from './routes/portfolio.jk-delicias-gourmet'
 import { Route as PortfolioPanificadoraDoceCoracaoSantoAntonioRouteImport } from './routes/portfolio.panificadora-doce-coracao-santo-antonio'
 import { Route as PortfolioR_beautyRouteImport } from './routes/portfolio.r_beauty'
 import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.renata-beauty'
@@ -967,6 +968,12 @@ const PortfolioGaragemGirassolRoute =
   PortfolioGaragemGirassolRouteImport.update({
     id: '/portfolio/garagem-girassol',
     path: '/portfolio/garagem-girassol',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioJkDeliciasGourmetRoute =
+  PortfolioJkDeliciasGourmetRouteImport.update({
+    id: '/portfolio/jk-delicias-gourmet',
+    path: '/portfolio/jk-delicias-gourmet',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioPanificadoraDoceCoracaoSantoAntonioRoute =
@@ -1898,6 +1905,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2171,6 +2179,7 @@ export interface FileRoutesByTo {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2448,6 +2457,7 @@ export interface FileRoutesById {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2726,6 +2736,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -2999,6 +3010,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -3275,6 +3287,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -3548,6 +3561,7 @@ export interface RootRouteChildren {
   PortfolioDyzpromoRoute: typeof PortfolioDyzpromoRoute
   PortfolioEspacoMarliNailsGuaratubaRoute: typeof PortfolioEspacoMarliNailsGuaratubaRoute
   PortfolioGaragemGirassolRoute: typeof PortfolioGaragemGirassolRoute
+  PortfolioJkDeliciasGourmetRoute: typeof PortfolioJkDeliciasGourmetRoute
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute: typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   PortfolioR_beautyRoute: typeof PortfolioR_beautyRoute
   PortfolioRenataBeautyRoute: typeof PortfolioRenataBeautyRoute
@@ -4530,6 +4544,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/garagem-girassol'
       fullPath: '/portfolio/garagem-girassol'
       preLoaderRoute: typeof PortfolioGaragemGirassolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/jk-delicias-gourmet': {
+      id: '/portfolio/jk-delicias-gourmet'
+      path: '/portfolio/jk-delicias-gourmet'
+      fullPath: '/portfolio/jk-delicias-gourmet'
+      preLoaderRoute: typeof PortfolioJkDeliciasGourmetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/panificadora-doce-coracao-santo-antonio': {
@@ -6014,6 +6035,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioEspacoMarliNailsGuaratubaRoute:
     PortfolioEspacoMarliNailsGuaratubaRoute,
   PortfolioGaragemGirassolRoute: PortfolioGaragemGirassolRoute,
+  PortfolioJkDeliciasGourmetRoute: PortfolioJkDeliciasGourmetRoute,
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute:
     PortfolioPanificadoraDoceCoracaoSantoAntonioRoute,
   PortfolioR_beautyRoute: PortfolioR_beautyRoute,
@@ -6072,13 +6094,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -2280,6 +2280,109 @@
         "enrichment": "docs/portfolio/enrichment/garagem-girassol.json",
         "mediaPlan": "docs/portfolio/media-plans/garagem-girassol.json"
       }
+    },
+    "jk-delicias-gourmet": {
+      "slug": "jk-delicias-gourmet",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "in_progress",
+        "publish": "in_progress"
+      },
+      "compositionContract": 2,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Dedicated route, authorial JSX and standalone order page"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/jk-delicias-gourmet.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Address from commercial profile and Google Maps link"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "Owner-supplied logo and food images; no fictitious evidence"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "Catalog, discovery, route and registry"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Official route deliberately noindex until native QA; separate shareable delivery"
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.jk-delicias-gourmet.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/jk-delicias-gourmet.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/jk-delicias-gourmet.json",
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "23 variants and prices from operator menu",
+          "Store name and address from owner-shared commercial profile",
+          "Photographs and logo supplied"
+        ],
+        "sources": [
+          "Intake 2026-12-02"
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "JK Delícias Gourmet",
+          "expect": "must_not_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Pães caseiros São José dos Pinhais",
+          "expect": "must_not_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Cardápio JK",
+          "expect": "must_not_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Colônia Rio Grande",
+          "expect": "must_not_find",
+          "slug": "jk-delicias-gourmet"
+        }
+      ],
+      "visualQa": {
+        "status": "NOT_EXECUTED",
+        "notes": "Native SSR QA pending; standalone has separate QA."
+      },
+      "blockers": [
+        "Native app build and browser QA not yet confirmed"
+      ],
+      "warnings": [
+        "Freight, stock, payment and operating hours to confirm; no automatic payment."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-02"
     }
   }
 }

@@ -1,0 +1,106 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { JkDeliciasGourmetPage } from "@/components/site/JkDeliciasGourmetPage";
+import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
+import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
+import { jkMenu, jkCategories } from "@/lib/jk-order";
+
+const slug = "jk-delicias-gourmet";
+const url = "https://0web.com.br/portfolio/jk-delicias-gourmet";
+const title = "JK Delícias Gourmet | Cardápio em São José dos Pinhais";
+const description =
+  "Pães caseiros, salgados, hambúrguer artesanal, mini pizzas e doces da JK Delícias Gourmet, na Colônia Rio Grande. Monte seu pedido e envie à JK.";
+const social = "https://0web.com.br/images/jk-delicias-gourmet/social-og.jpg";
+const icon = "/images/jk-delicias-gourmet/logo.webp";
+export const Route = createFileRoute("/portfolio/jk-delicias-gourmet")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { name: "robots", content: "noindex,follow" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: "JK Delícias Gourmet" },
+      { property: "og:image", content: social },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "JK Delícias Gourmet e pães assados" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: social },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      { rel: "alternate", hrefLang: "pt-BR", href: url },
+      { rel: "icon", type: "image/webp", href: icon },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: graph([
+          organizationNode(),
+          {
+            "@type": "FoodEstablishment",
+            "@id": url + "#business",
+            name: "JK Delícias Gourmet",
+            url,
+            description,
+            image: social,
+            logo: "https://0web.com.br" + icon,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Avenida Rui Barbosa, 12069, Colônia Rio Grande",
+              addressLocality: "São José dos Pinhais",
+              addressRegion: "PR",
+              postalCode: "83025-613",
+              addressCountry: "BR",
+            },
+            hasMenu: {
+              "@type": "Menu",
+              name: "Cardápio do dia",
+              hasMenuSection: jkCategories.map((category) => ({
+                "@type": "MenuSection",
+                name: category,
+                hasMenuItem: jkMenu
+                  .filter((p) => p.category === category)
+                  .map((p) => ({
+                    "@type": "MenuItem",
+                    name: p.name,
+                    offers: {
+                      "@type": "Offer",
+                      priceCurrency: "BRL",
+                      price: (p.cents / 100).toFixed(2),
+                    },
+                  })),
+              })),
+            },
+          },
+          breadcrumbNode([
+            { name: "Início", path: "/" },
+            { name: "Portfólio", path: "/portfolio" },
+            { name: "JK Delícias Gourmet", path: "/portfolio/jk-delicias-gourmet" },
+          ]),
+        ]),
+      },
+    ],
+  }),
+  component: JkPortfolio,
+});
+function JkPortfolio() {
+  return (
+    <PortfolioStandardShell
+      slug={slug}
+      siteNameOverride="JK Delícias Gourmet"
+      seoContextOverride={{
+        city: "São José dos Pinhais",
+        state: "PR",
+        neighborhood: "Colônia Rio Grande",
+      }}
+    >
+      <JkDeliciasGourmetPage />
+    </PortfolioStandardShell>
+  );
+}

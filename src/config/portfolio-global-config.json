@@ -1589,6 +1589,21 @@
       "footer": {
         "variant": "dark"
       }
+    },
+    "jk-delicias-gourmet": {
+      "shareButton": {
+        "position": "top-right",
+        "variant": "light",
+        "label": "Compartilhar cardápio"
+      },
+      "contactFloating": {
+        "enabled": false,
+        "label": "Ver cesta",
+        "theme": "gold",
+        "studioName": "JK Delícias Gourmet",
+        "recipientName": "JK Delícias Gourmet",
+        "mode": "proposal"
+      }
     }
   }
 }

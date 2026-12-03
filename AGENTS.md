@@ -1,5 +1,9 @@
 # AGENTS.md — router do 0WEB
 
+## Padrão obrigatório de lançamento de portfólio: R1 funcional
+
+A primeira e única rodada deve entregar URL pública testada e jornada de conversão utilizável; não encerrar na pesquisa, layout ou preview. Trabalhar Git-first, usando os dados e imagens disponíveis (sem esperar material complementar), preenchendo lacunas com comunicação honesta e alternativas reversíveis. Meta operacional: até 45 minutos; ciclos internos de validação fazem parte da mesma rodada. Rodadas seguintes reservadas exclusivamente a refinamento. Para comércio, cardápio/catálogo, seleção, quantidades, subtotal, dados mínimos, revisão e encaminhamento ao contato próprio do cliente; nunca inventar frete, estoque ou formas de cobrança. Se necessário, publicar uma entrada isolada e versionada, sem alterar DNS ou produção existente, deixando explícito o escopo e mantendo a integração oficial rastreável. Não chamar pedido assistido de checkout transacional. Ver `docs/PORTFOLIO_FUNNELS.md`.
+
 Este arquivo é um roteador. Antes de qualquer tarefa não trivial, abra
 `.agents/skills/0web-skill-router/SKILL.md` e monte o skill stack.
 

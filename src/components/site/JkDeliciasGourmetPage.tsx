@@ -1,0 +1,875 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  MapPin,
+  Minus,
+  Plus,
+  Search,
+  ShoppingBag,
+  X,
+} from "lucide-react";
+import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
+import { submitPortfolioQuiz } from "@/lib/dynamic-funnel.functions";
+import { getSessionId, getVisitorId } from "@/lib/visitor";
+import {
+  jkMenu,
+  jkCategories,
+  jkMoney,
+  jkOrder,
+  jkSearch,
+  jkOrigin,
+  normalizeJkCart,
+  type JkCart,
+} from "@/lib/jk-order";
+import "./jk-delicias-gourmet.css";
+import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
+import type { PortfolioComposition } from "@/lib/portfolio-composition";
+export const composition: PortfolioComposition = {
+  slug: "jk-delicias-gourmet",
+  motionIntensity: "SUBTLE",
+  renderCta: ({ children, className, placement }) => (
+    <a
+      href="#cardapio"
+      className={className}
+      data-cta-location={placement}
+      data-wa-funnel="required"
+    >
+      {children}
+    </a>
+  ),
+  brief: {
+    businessPersonality: "Artesanal, calorosa, direta e apetitosa",
+    creativeConcept: "Balcão de fornadas e comanda de papel",
+    visualMetaphor: "Arco de forno, fotografia dourada e papel creme",
+    spatialLanguage: "Vitrine compacta e prateleiras por categoria com comanda lateral",
+    heroConcept: "Headline serifada e foto de fornada recortada em arco",
+    navigationConcept: "Marca, âncoras curtas, busca e cesta",
+    contentRhythm: "Fornada → categorias → sabores → comanda → endereço",
+    mediaNarrative: "Fotos fornecidas e logo real; ícones apenas quando não há foto específica",
+    proofNarrative: "Cardápio e identidade fornecidos; sem provas inventadas",
+    conversionNarrative: "Cesta, dados mínimos, revisão, persistência e handoff exclusivo da JK",
+    motionNarrative: "Feedback de quantidade e transição curta; reduced-motion",
+    signatureMoments: ["Fotografia em arco de forno", "Prateleiras de sabores", "Comanda móvel"],
+    compositionFingerprint: {
+      heroGeometry: "asymmetric bakery headline and oven arch food crop",
+      headerTreatment: "cream compact bakery label with cart counter",
+      sectionGraph:
+        "oven-arch→warm assurance strip→category shelves and receipt→photo-collage→location",
+      contentOrder: ["fornada", "busca", "categorias", "sabores", "comanda", "localidade"],
+      gridTopology:
+        "horizontal category image shelf with compact product rows; sticky receipt on desktop",
+      mediaDistribution: "arched supplied bread hero, category thumbnails, secondary bread photo",
+      backgroundRhythm: "cream→biscuit strip→white shelves→kraft editorial panel",
+      proofPlacement: "source-based product menu and physical address",
+      ctaDistribution:
+        "hero menu anchor, per-product quantities, cart header, receipt, floating cart",
+      navigationPattern: "category filtering and accent-insensitive search; cart dialog",
+      motionSignature: "quantity feedback and brief button transition only",
+      closingStructure:
+        "secondary supplied bread photo next to local ordering explanation and address",
+      roleGraph: [
+        "orientation:fornada",
+        "selection:category filters",
+        "selection:product shelves",
+        "decision:receipt",
+        "conversion:review dialog",
+        "local:address",
+      ],
+      mediaCadence: ["bread hero", "category photos", "typographic rows", "bread detail"],
+      interactionLoci: [
+        "search",
+        "category filters",
+        "quantity controls",
+        "cart review",
+        "delivery address",
+        "explicit handoff",
+      ],
+      decisionAidPlacement: [
+        "price each item",
+        "live subtotal",
+        "delivery fee pending",
+        "review before send",
+      ],
+      densityRhythm: ["editorial", "compact", "dense but legible", "calm"],
+      mobileCompositionStrategy:
+        "Single column product rows; scrollable categories; fixed cart; native bottom sheet review",
+    },
+  },
+};
+
+const images = "/images/jk-delicias-gourmet";
+const storageKey = "0web:jk-delicias-gourmet:cart:v1";
+const photos: Record<string, { file: string; alt: string }> = {
+  "Pães caseiros": { file: "pao-caseiro", alt: "Pão caseiro dourado" },
+  "Salgados grandes": { file: "salgados-grandes", alt: "Salgados assados dourados" },
+  "Mini salgadinhos": { file: "mini-salgados", alt: "Bandeja de mini salgadinhos assados" },
+  Chinéque: { file: "chineque", alt: "Chinéques com farofa doce" },
+  "Gostinho bom": { file: "gostinho-bom", alt: "Delícias em formato de bolinha" },
+};
+const categoryIcons: Record<string, string> = { Hambúrguer: "🍔", "Mini pizzas": "🍕" };
+const address =
+  "Avenida Rui Barbosa, 12069, Colônia Rio Grande, São José dos Pinhais – PR, 83025-613";
+
+export function JkDeliciasGourmetPage({ standalone = false }: { standalone?: boolean } = {}) {
+  const [cart, setCart] = useState<JkCart>({});
+  const [loaded, setLoaded] = useState(false);
+  const [category, setCategory] = useState("Todos");
+  const [search, setSearch] = useState("");
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [mode, setMode] = useState<"retirada" | "entrega" | "">("");
+  const [street, setStreet] = useState("");
+  const [number, setNumber] = useState("");
+  const [district, setDistrict] = useState("");
+  const [city, setCity] = useState("");
+  const [extra, setExtra] = useState("");
+  const [payment, setPayment] = useState("Combinar com a loja");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [protocol, setProtocol] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const origin = useRef("");
+  const submissionLock = useRef(false);
+  const submit = useServerFn(submitPortfolioQuiz);
+  const order = jkOrder(cart);
+
+  useEffect(() => {
+    try {
+      setCart(normalizeJkCart(JSON.parse(localStorage.getItem(storageKey) || "{}")));
+    } catch {
+      /* storage unavailable */
+    }
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cart));
+    } catch {
+      /* storage optional */
+    }
+  }, [cart, loaded]);
+  useEffect(() => {
+    const d = dialog.current;
+    if (open && d && !d.open) d.showModal();
+    if (!open && d?.open) d.close();
+  }, [open]);
+
+  function quantity(id: string, delta: number) {
+    setCart((current) => {
+      const next = { ...current };
+      const n = Math.max(0, Math.min(999, (next[id] || 0) + delta));
+      if (n) next[id] = n;
+      else delete next[id];
+      return next;
+    });
+    setConfirmed(false);
+    setProtocol("");
+  }
+  function showCart() {
+    if (!order.count) {
+      document.getElementById("cardapio")?.scrollIntoView({ behavior: "auto" });
+      return;
+    }
+    opener.current = document.activeElement as HTMLElement;
+    const source = new URL(jkOrigin(window.location.href));
+    const placement = opener.current?.dataset.ctaLocation;
+    if (placement && /^[a-z-]{1,48}$/.test(placement)) source.searchParams.set("cta", placement);
+    origin.current = source.toString().slice(0, 500);
+    setStep(1);
+    setError("");
+    setConfirmed(false);
+    setOpen(true);
+  }
+  function closeCart() {
+    if (submissionLock.current) return;
+    setOpen(false);
+    opener.current?.focus();
+  }
+  function chooseDetails(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (
+      !mode ||
+      !name.trim() ||
+      (mode === "entrega" && ![street, number, district, city].every((s) => s.trim()))
+    ) {
+      setError("Preencha seu nome, modalidade e os dados necessários para entrega.");
+      return;
+    }
+    setError("");
+    setConfirmed(false);
+    setStep(3);
+  }
+  const destination =
+    mode === "entrega"
+      ? [street.trim() + ", " + number.trim(), district.trim(), city.trim(), extra.trim()]
+          .filter(Boolean)
+          .join(" · ")
+      : address;
+  const fulfillment =
+    mode === "entrega"
+      ? "Solicitar entrega (frete, área e prazo a confirmar)"
+      : "Solicitar retirada no local (horário a confirmar)";
+  const summary = order.lines.join("\n") + "\nSubtotal dos produtos: " + jkMoney(order.cents);
+  const customerNote =
+    (mode === "entrega" ? "Endereço de entrega: " + destination : "Retirada: " + destination) +
+    (note.trim() ? "\nObservação: " + note.trim() : "");
+  async function finish() {
+    if (submissionLock.current || !confirmed || !order.count || !mode || step !== 3 || protocol)
+      return;
+    submissionLock.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      if (standalone) {
+        const res = await fetch("/api/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cart,
+            name: name.trim(),
+            mode,
+            address: mode === "entrega" ? { street, number, district, city, extra } : undefined,
+            payment,
+            note: note.trim(),
+            consent: confirmed,
+          }),
+        });
+        if (!res.ok) throw new Error("handoff");
+        const result = await res.json();
+        if (typeof result.redirect !== "string" || !result.redirect.startsWith("https://wa.me/"))
+          throw new Error("handoff");
+        window.location.assign(result.redirect);
+        return;
+      }
+      const result = await submit({
+        data: {
+          clientKey: "jk-delicias-gourmet",
+          studioName: "JK Delícias Gourmet",
+          recipientName: "JK Delícias Gourmet",
+          mode: "proposal",
+          proposalKind: "service",
+          funnelIntent: "pedido",
+          contactName: name.trim(),
+          pageUrl: origin.current || jkOrigin(window.location.href),
+          sessionId: getSessionId(),
+          visitorId: getVisitorId(),
+          answers: {
+            service: summary,
+            experience: fulfillment,
+            period: payment,
+            timing: "Confirmar disponibilidade e previsão com a loja",
+            note: customerNote,
+          },
+          orderContext: {
+            order_items: order.lines.join("\n"),
+            order_total: jkMoney(order.cents),
+            fulfillment,
+            customer_note: customerNote,
+          },
+        },
+      });
+      if (result.redirectPath && result.redirectPath.startsWith("/r/whatsapp/")) {
+        window.location.assign(result.redirectPath);
+      } else {
+        setProtocol(result.protocol || "registrada");
+        setError(
+          "A solicitação foi registrada, mas não foi possível abrir o WhatsApp. O pedido ainda não foi confirmado pela JK.",
+        );
+      }
+    } catch {
+      setError(
+        standalone
+          ? "Não foi possível preparar seu pedido. Sua cesta continua aqui. Tente novamente."
+          : "Não foi possível registrar sua solicitação. Seu carrinho continua aqui. Tente novamente.",
+      );
+    } finally {
+      setBusy(false);
+      submissionLock.current = false;
+    }
+  }
+  const matching = jkMenu.filter(
+    (p) =>
+      (category === "Todos" || p.category === category) &&
+      jkSearch(p.category + " " + p.name).includes(jkSearch(search)),
+  );
+  const categories = jkCategories.filter((c) => matching.some((p) => p.category === c));
+  const renderCta = (label: string, placement: string, secondary = false) => (
+    <button
+      type="button"
+      className={secondary ? "jk-outline" : "jk-primary"}
+      onClick={showCart}
+      data-cta-location={placement}
+      data-wa-funnel="required"
+    >
+      {label}
+      <ArrowRight size={18} aria-hidden="true" />
+    </button>
+  );
+  const controls = (id: string, product: string) => (
+    <div className="jk-qty">
+      <button
+        type="button"
+        aria-label={"Remover uma unidade de " + product}
+        onClick={() => quantity(id, -1)}
+        disabled={!cart[id]}
+      >
+        <Minus size={17} />
+      </button>
+      <span aria-label="Quantidade">{cart[id] || 0}</span>
+      <button
+        type="button"
+        aria-label={"Adicionar " + product}
+        onClick={() => quantity(id, 1)}
+        disabled={(cart[id] || 0) >= 999}
+      >
+        <Plus size={17} />
+      </button>
+    </div>
+  );
+  const cartList = () =>
+    order.rows.length ? (
+      <ul className="jk-order-lines">
+        {order.rows.map((p) => (
+          <li key={p.id}>
+            <div>
+              <small>{p.category}</small>
+              <strong>{p.name}</strong>
+              <span>{jkMoney(p.subtotal)}</span>
+            </div>
+            {controls(p.id, p.category + " " + p.name)}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p className="jk-muted">Sua cesta está vazia. Escolha as delícias que você quer receber.</p>
+    );
+  return (
+    <PortfolioCompositionRoot composition={composition}>
+      <div className="jk-shop" data-client-key="jk-delicias-gourmet">
+        <header className="jk-header jk-wrap">
+          <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
+            <img
+              src="/images/jk-delicias-gourmet/logo.webp"
+              width={64}
+              height={64}
+              alt="JK Delícias Gourmet"
+            />
+            <span>
+              JK <strong>Delícias Gourmet</strong>
+              <small>Colônia Rio Grande · SJP</small>
+            </span>
+          </a>
+          <nav aria-label="Navegação JK">
+            <a href="#cardapio">Cardápio</a>
+            <a href="#localizacao">Localização</a>
+          </nav>
+          <button
+            className="jk-cart-header"
+            onClick={showCart}
+            data-cta-location="header"
+            data-wa-funnel="required"
+          >
+            <ShoppingBag size={21} />
+            <span>Cesta ({order.count})</span>
+          </button>
+        </header>
+        <main id="inicio">
+          <section className="jk-hero jk-wrap">
+            <div className="jk-hero-copy">
+              <p className="jk-kicker">CARDÁPIO DO DIA · JK DELÍCIAS GOURMET</p>
+              <h1>
+                Fresquinho.
+                <br />
+                Feito com <em>carinho.</em>
+              </h1>
+              <p>
+                Da fornada à sua mesa: pães caseiros, salgados, mini pizzas e gostinhos que deixam o
+                dia mais especial.
+              </p>
+              <a
+                className="jk-primary"
+                href="#cardapio"
+                data-cta-location="hero"
+                data-wa-funnel="required"
+              >
+                Montar meu pedido <ArrowRight size={20} />
+              </a>
+              <div className="jk-hero-note">
+                <Check size={17} /> Escolha os sabores · Revise · Envie à JK
+              </div>
+            </div>
+            <div className="jk-hero-media">
+              <img
+                src={images + "/pao-rosca.webp"}
+                fetchPriority="high"
+                width={750}
+                height={1000}
+                alt="Pães dourados com sementes — foto fornecida pela JK"
+              />
+              <div className="jk-photo-caption">
+                Sabor de casa. <span>♡</span>
+              </div>
+            </div>
+          </section>
+          <section className="jk-strip">
+            <div className="jk-wrap">
+              <span>♥ Preparado com carinho</span>
+              <span>Pedidos direto para a JK</span>
+              <span>Retirada ou entrega a combinar</span>
+            </div>
+          </section>
+          <section id="cardapio" className="jk-wrap jk-menu">
+            <div className="jk-menu-title">
+              <div>
+                <p className="jk-kicker">ESCOLHA O QUE ESTÁ COM VONTADE</p>
+                <h2>Nosso cardápio</h2>
+                <p>
+                  Todos os sabores e valores por unidade. Adicione à cesta quantas delícias quiser.
+                </p>
+              </div>
+              <label className="jk-search">
+                <Search size={20} />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Buscar no cardápio..."
+                  aria-label="Buscar no cardápio"
+                />
+              </label>
+            </div>
+            <nav className="jk-categories" aria-label="Categorias do cardápio">
+              {["Todos", ...jkCategories].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={category === c}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </nav>
+            <div className="jk-menu-layout">
+              <div className="jk-shelves">
+                {!categories.length && (
+                  <div className="jk-empty">
+                    <p>Nenhum item encontrado.</p>
+                    <button
+                      className="jk-outline"
+                      onClick={() => {
+                        setSearch("");
+                        setCategory("Todos");
+                      }}
+                    >
+                      Ver cardápio completo
+                    </button>
+                  </div>
+                )}
+                {categories.map((c) => (
+                  <section key={c} className="jk-shelf">
+                    <div className="jk-shelf-picture">
+                      {photos[c] ? (
+                        <img
+                          src={images + "/" + photos[c].file + ".webp"}
+                          alt={photos[c].alt}
+                          loading="lazy"
+                          decoding="async"
+                          width={480}
+                          height={640}
+                        />
+                      ) : (
+                        <div className="jk-placeholder" aria-hidden="true">
+                          {categoryIcons[c]}
+                        </div>
+                      )}
+                      <div className="jk-shelf-label">
+                        <h3>{c}</h3>
+                        <span>
+                          A partir de{" "}
+                          {jkMoney(
+                            Math.min(...jkMenu.filter((p) => p.category === c).map((p) => p.cents)),
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="jk-products">
+                      {matching
+                        .filter((p) => p.category === c)
+                        .map((p) => (
+                          <article className="jk-product" key={p.id}>
+                            <div>
+                              <h4>{p.name}</h4>
+                              <strong>
+                                {jkMoney(p.cents)} <small>/ un.</small>
+                              </strong>
+                            </div>
+                            {controls(p.id, p.category + " " + p.name)}
+                          </article>
+                        ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+              <aside className="jk-ticket" aria-label="Sua cesta">
+                <p className="jk-kicker">A SUA COMANDA</p>
+                <h2>
+                  <ShoppingBag size={26} /> Minha cesta
+                </h2>
+                {cartList()}
+                <div className="jk-total">
+                  <span>Subtotal</span>
+                  <strong>{jkMoney(order.cents)}</strong>
+                </div>
+                <p className="jk-muted">Entrega, prazo e disponibilidade confirmados pela JK.</p>
+                {order.count ? (
+                  renderCta("Revisar pedido", "cart-desktop")
+                ) : (
+                  <p className="jk-muted">Adicione itens para continuar.</p>
+                )}
+              </aside>
+            </div>
+          </section>
+          <section className="jk-wrap jk-more" aria-label="Fotos da JK">
+            <img
+              src={images + "/pao-recheado.webp"}
+              alt="Pães recheados com queijo, foto fornecida pela JK"
+              loading="lazy"
+              width={640}
+              height={640}
+            />
+            <div>
+              <p className="jk-kicker">GOSTINHO DE QUERO MAIS</p>
+              <h2>Seu próximo lanche começa aqui.</h2>
+              <p>
+                Monte sua cesta, escolha como quer receber e envie tudo de uma vez. A JK confirma o
+                pedido com você pelo WhatsApp.
+              </p>
+              <a className="jk-outline" href="#cardapio">
+                Escolher delícias <ArrowRight size={18} />
+              </a>
+            </div>
+          </section>
+          <section id="localizacao" className="jk-wrap jk-location">
+            <MapPin size={28} />
+            <div>
+              <p className="jk-kicker">ENCONTRE A JK</p>
+              <h2>Colônia Rio Grande</h2>
+              <p>{address}, Brasil.</p>
+              <p>
+                Combine a retirada, área de entrega, disponibilidade e horário diretamente no
+                pedido.
+              </p>
+              <a
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address)
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                Abrir localização no mapa ↗
+              </a>
+            </div>
+          </section>
+        </main>
+        <div className="jk-floater" aria-live="polite">
+          <button
+            className="jk-primary"
+            onClick={showCart}
+            data-funnel-cta="portfolio"
+            data-funnel-client="jk-delicias-gourmet"
+            data-cta-location="floating-cart"
+            data-wa-funnel="required"
+          >
+            <ShoppingBag size={22} />
+            <span>
+              {order.count ? order.count + " itens · " + jkMoney(order.cents) : "Montar meu pedido"}
+            </span>
+            <strong>
+              {order.count ? "Ver cesta" : "Cardápio"} <ArrowRight size={17} />
+            </strong>
+          </button>
+        </div>
+        <dialog
+          ref={dialog}
+          className="jk-dialog"
+          aria-labelledby="jk-dialog-title"
+          onCancel={(e) => {
+            e.preventDefault();
+            closeCart();
+          }}
+          onClose={() => {
+            setOpen(false);
+            opener.current?.focus();
+          }}
+        >
+          <div className="jk-dialog-head">
+            <div>
+              <p className="jk-kicker">PEDIDO JK · ETAPA {step} DE 3</p>
+              <h2 id="jk-dialog-title">
+                {step === 1
+                  ? "Confira sua cesta"
+                  : step === 2
+                    ? "Como deseja receber?"
+                    : "Revise e envie"}
+              </h2>
+            </div>
+            <button
+              className="jk-close"
+              onClick={closeCart}
+              disabled={busy}
+              aria-label="Fechar pedido"
+            >
+              <X size={24} />
+            </button>
+          </div>
+          <div className="jk-steps" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={n <= step ? "active" : ""} />
+            ))}
+          </div>
+          <div className="jk-dialog-body">
+            {step === 1 && (
+              <>
+                {cartList()}
+                <div className="jk-total">
+                  <span>Subtotal dos produtos</span>
+                  <strong>{jkMoney(order.cents)}</strong>
+                </div>
+                <p className="jk-muted">Nenhum pagamento será cobrado pelo site.</p>
+                <button
+                  className="jk-primary jk-full"
+                  disabled={!order.count}
+                  onClick={() => {
+                    setStep(2);
+                    setError("");
+                  }}
+                >
+                  Continuar <ArrowRight size={18} />
+                </button>
+                <button className="jk-text-button" onClick={closeCart}>
+                  Continuar escolhendo
+                </button>
+              </>
+            )}
+            {step === 2 && (
+              <form onSubmit={chooseDetails} className="jk-form">
+                <label>
+                  Seu nome{" "}
+                  <input
+                    autoComplete="given-name"
+                    required
+                    maxLength={120}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Como podemos chamar você?"
+                  />
+                </label>
+                <fieldset>
+                  <legend>Como deseja receber?</legend>
+                  <label className="jk-radio">
+                    <input
+                      type="radio"
+                      name="jk-mode"
+                      required
+                      checked={mode === "retirada"}
+                      onChange={() => setMode("retirada")}
+                    />{" "}
+                    Retirar no local
+                  </label>
+                  <label className="jk-radio">
+                    <input
+                      type="radio"
+                      name="jk-mode"
+                      required
+                      checked={mode === "entrega"}
+                      onChange={() => setMode("entrega")}
+                    />{" "}
+                    Consultar entrega
+                  </label>
+                </fieldset>
+                {mode === "retirada" && (
+                  <p className="jk-info">Retirada solicitada em {address}.</p>
+                )}
+                {mode === "entrega" && (
+                  <div className="jk-address">
+                    <label>
+                      Rua / avenida
+                      <input
+                        required
+                        maxLength={140}
+                        autoComplete="address-line1"
+                        value={street}
+                        onChange={(e) => setStreet(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Número
+                      <input
+                        required
+                        maxLength={30}
+                        value={number}
+                        onChange={(e) => setNumber(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Bairro
+                      <input
+                        required
+                        maxLength={90}
+                        value={district}
+                        onChange={(e) => setDistrict(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Cidade
+                      <input
+                        required
+                        maxLength={90}
+                        autoComplete="address-level2"
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                      />
+                    </label>
+                    <label className="wide">
+                      Complemento ou referência (opcional)
+                      <input
+                        maxLength={180}
+                        autoComplete="address-line2"
+                        value={extra}
+                        onChange={(e) => setExtra(e.target.value)}
+                      />
+                    </label>
+                    <p className="jk-info wide">
+                      A JK confirma se entrega no seu endereço, valor do frete e previsão antes do
+                      pagamento.
+                    </p>
+                  </div>
+                )}
+                <label>
+                  Preferência de pagamento
+                  <select value={payment} onChange={(e) => setPayment(e.target.value)}>
+                    {[
+                      "Combinar com a loja",
+                      "Prefiro Pix (confirmar)",
+                      "Prefiro dinheiro (confirmar)",
+                      "Prefiro cartão (confirmar)",
+                    ].map((p) => (
+                      <option key={p}>{p}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Observações (opcional)
+                  <textarea
+                    maxLength={500}
+                    rows={3}
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder="Algum detalhe do pedido?"
+                  />
+                </label>
+                {error && (
+                  <p role="alert" className="jk-error">
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className="jk-primary jk-full">
+                  Revisar pedido <ArrowRight size={18} />
+                </button>
+                <button type="button" className="jk-text-button" onClick={() => setStep(1)}>
+                  <ChevronLeft size={16} /> Voltar à cesta
+                </button>
+              </form>
+            )}
+            {step === 3 && (
+              <div className="jk-form">
+                <ul className="jk-order-lines">
+                  {order.rows.map((p) => (
+                    <li key={p.id}>
+                      <div>
+                        <small>{p.category}</small>
+                        <strong>
+                          {p.qty}× {p.name}
+                        </strong>
+                      </div>
+                      <strong>{jkMoney(p.subtotal)}</strong>
+                    </li>
+                  ))}
+                </ul>
+                <div className="jk-total">
+                  <span>Subtotal dos produtos</span>
+                  <strong>{jkMoney(order.cents)}</strong>
+                </div>
+                <div className="jk-info">
+                  <strong>{name}</strong>
+                  <p>{fulfillment}</p>
+                  <p>{destination}</p>
+                  <p>Pagamento: {payment}</p>
+                  {note.trim() && <p>Observação: {note}</p>}
+                </div>
+                <p className="jk-muted">
+                  Confira os itens e o endereço. Os preços são do cardápio informado; frete,
+                  disponibilidade, prazo e pagamento final serão confirmados pela JK. Esta
+                  solicitação não é uma compra confirmada.
+                </p>
+                <label className="jk-radio jk-consent">
+                  <input
+                    type="checkbox"
+                    checked={confirmed}
+                    onChange={(e) => setConfirmed(e.target.checked)}
+                    disabled={busy || !!protocol}
+                  />{" "}
+                  {standalone
+                    ? "Revisei a solicitação e autorizo encaminhar os dados do pedido à JK pelo WhatsApp."
+                    : "Revisei a solicitação e autorizo o registro e o envio dos dados do pedido à JK pelo WhatsApp."}
+                </label>
+                {error && (
+                  <p role="alert" className="jk-error">
+                    {error} {protocol && "Protocolo: " + protocol}
+                  </p>
+                )}
+                <button
+                  className="jk-primary jk-full"
+                  disabled={!confirmed || busy || !!protocol}
+                  onClick={finish}
+                  data-cta-location="checkout-review"
+                  data-wa-funnel="required"
+                >
+                  {busy
+                    ? standalone
+                      ? "Preparando…"
+                      : "Registrando…"
+                    : protocol
+                      ? "Solicitação registrada"
+                      : "Enviar pedido pelo WhatsApp"}{" "}
+                  <ArrowRight size={18} />
+                </button>
+                <button
+                  className="jk-text-button"
+                  disabled={busy || !!protocol}
+                  onClick={() => {
+                    setStep(2);
+                    setConfirmed(false);
+                    setError("");
+                  }}
+                >
+                  <ChevronLeft size={16} /> Editar dados
+                </button>
+              </div>
+            )}
+          </div>
+        </dialog>
+        <PortfolioHostCredit />
+      </div>
+    </PortfolioCompositionRoot>
+  );
+}

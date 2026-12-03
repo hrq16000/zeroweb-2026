@@ -1,0 +1,15 @@
+# JK Delícias Gourmet — direção autoral R1
+- Verdade: cardápio diário com 23 variações e preços fornecidos; marca e fotos fornecidas pelo operador; endereço na Colônia Rio Grande.
+- Público: moradores de São José dos Pinhais que recebem o link pelo WhatsApp e querem pedir sem ficar trocando mensagens.
+- Objetivo único: montar, revisar e encaminhar uma solicitação de pedido detalhada à JK.
+- Personalidade: artesanal, calorosa, direta e apetitosa. Metáfora: balcão de fornadas com comanda de papel.
+- Topologia: vitrine editorial compacta com logo e fotografia de pão; índice rolável de categorias; prateleiras horizontais de sabores com controles de quantidade; comanda lateral e diálogo de fechamento.
+- Tipografia: serifada editorial nos títulos; sans-serif legível no cardápio. Paleta creme, chocolate, terracota e verde discreto.
+- Mídia: somente as fotos e logotipo fornecidos; sem imagem inventada de hambúrguer ou mini pizza nem pressuposição de sabor fotografado. Capa/OG derivados da foto e marca.
+- Navegação: busca com acentos tolerados, categorias, cesta persistente e link de localização; nenhum WhatsApp genérico.
+- Ritmo: fotografia de abertura → escolha rápida → comanda → endereço. Em mobile, barra compacta de cesta; revisão em diálogo próprio.
+- Interação/motion: alteração de quantidade com feedback imediato, transição curta de botão e abertura do diálogo; reduced-motion desativa transições. Sem 3D/parallax/marquee/loop/blur/reveal que atrase o pedido.
+- Conversão: escolha → modalidade solicitada → dados indispensáveis → revisão → persistência de lead e handoff tokenizado. Não promete estoque, frete, entrega, horário, pagamento ou confirmação automática.
+- Evidência: cardápio, imagem comercial e logo do briefing. Sem avaliações inventadas.
+- Diferencial estrutural: comanda visível com prateleiras por categoria, distinto de cartaz de encomendas da Fran e landing de Toop Assados; engenharia de funil reutilizada, composição não.
+- Recursos: catálogo, busca, Grid/Flex, CSS local, HTML semântico, server function, media WebP/OG, URL canonical e QA. Rejeitados biblioteca adicional, geração de imagens não necessárias, cobrança online, análise de estoque e integração de entregadores não contratadas. Referências internas de UX/arte/Emil aplicadas sem instalação externa; pesquisa adicional não deve bloquear o material fornecido.

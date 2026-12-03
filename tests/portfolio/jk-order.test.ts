@@ -1,0 +1,34 @@
+import { test, expect } from "bun:test";
+import {
+  jkMenu,
+  jkCategories,
+  jkOrder,
+  normalizeJkCart,
+  jkSearch,
+  jkOrigin,
+} from "../../src/lib/jk-order";
+test("all 23 variants, seven categories and exact supplied prices", () => {
+  expect(jkMenu.length).toBe(23);
+  expect(jkCategories.length).toBe(7);
+  expect(new Set(jkMenu.map((p) => p.id)).size).toBe(23);
+  expect(jkMenu.map((p) => p.cents)).toEqual([
+    1000, 1200, 1200, 900, 900, 900, 900, 900, 1400, 300, 300, 300, 300, 100, 100, 100, 100, 100,
+    350, 350, 350, 100, 200,
+  ]);
+});
+test("cart quantity and integer cents", () => {
+  expect(jkOrder({ "pao-tradicional": 2, "mp-carne": 3, "ch-amendoim": 1 }).cents).toBe(3250);
+  expect(jkOrder({ "pao-tradicional": 2, "mp-carne": 3, "ch-amendoim": 1 }).count).toBe(6);
+  expect(
+    normalizeJkCart({ "pao-tradicional": -1, "mp-carne": 1.5, "ch-amendoim": 10000, unknown: 10 }),
+  ).toEqual({ "ch-amendoim": 999 });
+  expect(jkOrder({}).cents).toBe(0);
+});
+test("search and sanitized attribution", () => {
+  expect(jkSearch(" Chinéque ")).toBe("chineque");
+  expect(
+    jkOrigin(
+      "https://0web.com.br/portfolio/jk-delicias-gourmet?utm_source=instagram&email=private@example.com",
+    ),
+  ).toBe("https://0web.com.br/portfolio/jk-delicias-gourmet?utm_source=instagram");
+});
