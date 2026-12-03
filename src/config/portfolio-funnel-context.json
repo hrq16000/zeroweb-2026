@@ -786,5 +786,15 @@
     "whatsappPrompt": "Olá, Garagem & Girassol! Gostaria de consultar as opções do cardápio.",
     "whatsappSubject": "consulta de espetinhos, crepe suíço ou sobremesas",
     "proposalKind": "service"
+  },
+  "jk-delicias-gourmet": {
+    "intent": "pedido",
+    "nextStepTitle": "Confirme seu pedido com a JK",
+    "nextStepBody": "Confirme disponibilidade, valor do frete quando aplicável, prazo e pagamento diretamente com a JK.",
+    "primaryCtaLabel": "Montar pedido",
+    "theme": "gold",
+    "whatsappPrompt": "Por favor, confirme disponibilidade, frete quando aplicável, prazo e pagamento.",
+    "whatsappSubject": "o pedido do cardápio JK",
+    "proposalKind": "service"
   }
 }

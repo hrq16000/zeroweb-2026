@@ -1,7 +1,19 @@
 # AGENTS.md — router do 0WEB
 
-Este arquivo é um roteador. Antes de qualquer tarefa não trivial, abra
-`.agents/skills/0web-skill-router/SKILL.md` e monte o skill stack.
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
+## Padrão obrigatório de lançamento de portfólio: R1 funcional
+
+A primeira e única rodada deve entregar URL pública testada e jornada de conversão utilizável; não encerrar na pesquisa, layout ou preview. Trabalhar Git-first, usando os dados e imagens disponíveis (sem esperar material complementar), preenchendo lacunas com comunicação honesta e alternativas reversíveis. Meta operacional: até 45 minutos; ciclos internos de validação fazem parte da mesma rodada. Rodadas seguintes reservadas exclusivamente a refinamento. Para comércio, cardápio/catálogo, seleção, quantidades, subtotal, dados mínimos, revisão e encaminhamento ao contato próprio do cliente; nunca inventar frete, estoque ou formas de cobrança. A entrega R1 termina somente após a URL canônica **no host efetivo** responder e o card aparecer na busca do catálogo público `/portfolio` (nome e slug), com funil funcional e consentimento. A URL isolada pode ser contingência imediata, nunca substitui a integração oficial; não declarar publicação concluída apenas por merge, preview, alias configurado ou deployment READY. Confirmar a versão servida no domínio e a descoberta no catálogo; registrar falhas de sincronização do host sem alterar DNS ou produção alheia. Não chamar pedido assistido de checkout transacional. Ver `docs/PORTFOLIO_FUNNELS.md`.
+
+Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme o escopo; a política enxuta acima tem precedência.
 
 | Preciso de | Leia |
 |---|---|
@@ -242,3 +254,18 @@ Antes de adotar recursos externos de motion, React, QA mobile, acessibilidade ou
 - **Contexto e dados:** prioridade = escolha explícita do visitante > contexto inequívoco da página/gatilho > defaults seguros; nunca sobrescrever edição ou inferir cidade/especialidade desconhecida. Origem imutável da abertura, UTM/atribuição sanitizadas; não incluir respostas, endereço, e-mail, telefone, dados privados, tokens ou texto livre em URL, analytics ou logs. Não armazenar ou enviar automaticamente; preservar as regras locais existentes de persistência autorizada, preços, revisão, consentimento e canal oficial.
 - **QA/GO:** 390/768/1440 + teclado, reduced-motion, texto longo, lista de 100+ itens, pesquisa com/sem acento, vazio, seleção/auto-preenchimento explícito, edição/retorno, abrir/fechar na origem, contexto de serviço/cidade/problema e quatro intenções aplicáveis; nenhum envio real em QA. Preservar SSR, canonical, sitemap, SEO, LCP, acessibilidade, segurança, regras comerciais e isolamento por marca.
 - **Execução:** norma permanente, não implementação estrutural automática. Inventariar os seletores/CTAs existentes, reutilizar a triagem/modal/combobox realmente compatível, integrar em micro-PR própria por projeto na futura rodada dedicada e publicar só com gates locais e confirmação. Não instalar dependências nem rodar agente/fila/Max do Lovable para esta documentação.
+
+## Contrato de evolução do motor de atendimento e CRM (28/11/2026)
+
+- Norma permanente e plano pós-ciclo visual: [docs/CONTRATO_MOTOR_ATENDIMENTO_E_CRM.md](docs/CONTRATO_MOTOR_ATENDIMENTO_E_CRM.md). Regras de cidade/bairro/UF contextual, classificação de modalidade, evidência necessária, persistência privada antes do WhatsApp, Google Sheets/CRM e CTA acessível. Respeitar o perfil local e os contratos vigentes. Registro documental; execução somente após concluir o ciclo visual atual.
+
+## Contrato de SEO, descoberta por IA e inteligência comercial — Rodadas 21–30 (28/11/2026)
+
+- Norma permanente: [docs/CONTRATO_SEO_CONHECIMENTO_IA.md](docs/CONTRATO_SEO_CONHECIMENTO_IA.md). Executar em micro-rodadas, começando por imagens sociais/metadata; depois Schema.org com auditoria, SEO técnico, conhecimento, preços reais, recomendações, simulador, analytics, autoridade temática e consolidação. Respeitar a aderência local, privacidade, dados reais, gates atuais e autorização específica de custos. Documentação não equivale a alteração funcional, merge, deploy, indexação ou recomendação por IA.
+
+## Continuidade operacional — feito, em andamento e pendente (29/11/2026)
+
+- Regra permanente: antes de cada intervenção, conferir AGENTS.md, documentação/roadmap local, HEAD da branch oficial, PRs/commits/checks e estado de publicação, conciliando as frentes paralelas. Respeitar escopo reservado, particularidades e infraestrutura deste projeto; não misturar dados, código ou credenciais de outros projetos.
+- Atualizar o registro de evolução existente ao iniciar, durante mudanças de estado, ao pausar e ao finalizar cada micro-rodada: **feito** (evidências), **em andamento** (frente/responsável quando identificado, base/branch/PR, escopo/arquivos e próxima validação), **pendente** (prioridade e próxima ação), **bloqueado** (causa e pré-requisito). Se não houver registro equivalente, adotar `docs/STATUS_EXECUCAO.md`. Preservar histórico e decisões; não duplicar roadmaps ou criar painéis paralelos.
+- Separar planejado, implementado, validado, integrado à branch oficial, sincronizado quando aplicável, publicado e homologado. Registrar SHA/PR, gates e resultados, evidência de produção, rollback seguro, pendências e contagem real de rodadas; não presumir sucesso nem inventar evidência. Ao retomar, usar esse checkpoint e atualizar somente o delta.
+- Não repetir auditorias/implementações homologadas, não interromper trabalho alheio nem sobrescrever arquivos de outra frente; reconciliar diffs e contratos antes de merge. Micro-rodadas e QA proporcional; publication gate vigente e host autorizado de cada projeto. Documentação não equivale a release; sem credenciais/PII e sem fila/Max Mode Lovable ou gasto adicional presumido.

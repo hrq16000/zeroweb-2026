@@ -26,10 +26,10 @@ function FirePlateIllustration() {
   );
 }
 
-export function ToopAssadosPreviewPage() {
+export function ToopAssadosPreviewPage(_props: { mode?: "preview" | "live" } = {}) {
   return (
-    <main className="min-h-screen bg-[#211b18] text-[#fff6e8]">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+    <main data-client-key="toop-assados" data-portfolio-conversion="static-info" className="min-h-screen bg-[#211b18] text-[#fff6e8]">
+      <header className="sticky top-0 z-20 mx-auto flex bg-[#211b18] max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <a href="#inicio" className="text-sm font-black uppercase tracking-[0.28em] text-[#f5c27c]">TOOP ASSADOS</a>
         <nav className="hidden items-center gap-7 text-sm text-[#e6d6c4] sm:flex">
           <a href="#sobre" className="transition hover:text-[#f5c27c]">Sobre</a>
@@ -42,7 +42,7 @@ export function ToopAssadosPreviewPage() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_30%,rgba(192,94,45,.24),transparent_38%),linear-gradient(120deg,#211b18,#30221b_55%,#1a1715)]" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.05fr_.95fr] md:py-24">
           <div>
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#f5c27c]">Apresentação estática · Xaxim, Curitiba</p>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#f5c27c]">Demonstração 0WEB · Não oficial · Xaxim, Curitiba</p>
             <h1 className="max-w-2xl text-5xl font-black leading-[.98] tracking-tight sm:text-6xl">Toop Assados</h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-[#e6d6c4]">Uma página de apresentação baseada no material recebido. Cardápio, preços, horários e disponibilidade não estão confirmados nesta publicação.</p>
             <div className="mt-9 flex flex-wrap gap-3">

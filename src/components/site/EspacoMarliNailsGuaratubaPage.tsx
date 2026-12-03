@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, ChevronRight, MapPin, Navigation, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronRight, MapPin, Navigation, Sparkles } from "lucide-react";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { MotionReveal } from "@/components/motion";
@@ -22,7 +22,7 @@ const faq = [
 ];
 
 export function EspacoMarliNailsGuaratubaPage() {
-  return <div className="min-h-dvh overflow-x-clip bg-[#fffaf4] text-[#542638]">
+  return <div data-client-key="espaco-marli-nails-guaratuba" data-portfolio-conversion="static-info" className="min-h-dvh overflow-x-clip bg-[#fffaf4] text-[#542638]">
     <div className="bg-[#542638] px-4 py-2 text-center text-xs leading-5 text-white">Proposta demonstrativa independente da 0WEB · Não é o site oficial do estabelecimento.</div>
     <header className="sticky top-0 z-30 border-b border-[#542638]/10 bg-[#fffaf4]/95 px-5 py-3 backdrop-blur-md md:px-10">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
@@ -70,10 +70,10 @@ export function EspacoMarliNailsGuaratubaPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 grid gap-5 lg:grid-cols-[.7fr_1.3fr]">
             <p className="text-xs font-bold uppercase tracking-[.25em] text-[#efc4d1]">01 / Como podemos orientar</p>
-            <h2 id="marli-atendimento" className="font-serif text-4xl leading-tight sm:text-6xl">Escolha o assunto da <em className="font-normal text-[#eac3d2]">sua consulta.</em></h2>
+            <h2 id="marli-atendimento" className="font-serif text-4xl leading-tight sm:text-6xl">Conheça os <em className="font-normal text-[#eac3d2]">cuidados informados.</em></h2>
           </div>
-          <p className="mb-7 max-w-2xl text-sm leading-7 text-[#f2d7e0]">As opções organizam sua solicitação. Elas não constituem tabela oficial de técnicas, preços ou disponibilidade.</p>
-          <div className="grid gap-3 md:grid-cols-3">
+          <p className="mb-7 max-w-2xl text-sm leading-7 text-[#f2d7e0]">Os cartões apresentam os serviços identificados na ficha pública, sem tabela oficial de técnicas, preços ou disponibilidade.</p>
+          <div className="grid gap-3 md:grid-cols-2">
             {options.map((option, i) => (
               <article key={option.label} className="min-h-44 rounded-[1.75rem] border border-[#d7c9b7] bg-white p-5 shadow-sm">
                 <span className="text-xs font-bold tracking-[.2em] text-[#9b8066]">0{i + 1}</span>
@@ -83,8 +83,8 @@ export function EspacoMarliNailsGuaratubaPage() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-white/20 bg-[#3f1d2c] p-6">
-            <p className="max-w-lg text-sm leading-6">Informação importante: <strong>Manicure e pedicure aparecem na ficha pública; detalhes e disponibilidade precisam ser confirmados.</strong>. No formulário da 0WEB, confirme essa preferência. Nenhum horário é reservado automaticamente.</p>
-            <CTA>Consultar esta opção <ArrowRight size={17} aria-hidden="true"/></CTA>
+            <p className="max-w-lg text-sm leading-6">Informação importante: <strong>Manicure e pedicure aparecem na ficha pública; detalhes e disponibilidade precisam ser confirmados.</strong> Esta demonstração não recebe solicitações nem agenda horários.</p>
+            <CTA>Ver localização <ArrowRight size={17} aria-hidden="true"/></CTA>
           </div>
         </div>
       </section>
@@ -148,11 +148,11 @@ export function EspacoMarliNailsGuaratubaPage() {
       <section id="consulta" className="scroll-mt-24 bg-[#542638] px-5 py-20 text-white md:px-10" aria-labelledby="marli-consulta">
         <div className="mx-auto grid max-w-7xl items-end gap-8 lg:grid-cols-[1.2fr_.8fr]">
           <div>
-            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-[#f0c6d6]"><CalendarDays size={15} aria-hidden="true"/> Solicitação sem reserva automática</p>
+            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-[#f0c6d6]"><CalendarDays size={15} aria-hidden="true"/> Informações de atendimento</p>
             <h2 id="marli-consulta" className="font-serif text-4xl leading-tight sm:text-6xl">Seu próximo cuidado começa com uma <em className="font-normal text-[#edc4d3]">conversa.</em></h2>
-            <p className="mt-6 max-w-xl leading-7 text-[#efd6e1]">Envie sua consulta demonstrativa à 0WEB. Ela fica registrada no nosso formulário, sem envio ao estabelecimento e sem confirmação de horário.</p>
+            <p className="mt-6 max-w-xl leading-7 text-[#efd6e1]">Esta página é apenas informativa: não recebe consultas nem encaminha dados à profissional. Confirme os serviços e a agenda por um canal oficial do estabelecimento.</p>
           </div>
-          <div className="lg:justify-self-end"><CTA>Fazer solicitação <ArrowRight size={17} aria-hidden="true"/></CTA></div>
+          <div className="lg:justify-self-end"><CTA>Ver localização <ArrowRight size={17} aria-hidden="true"/></CTA></div>
         </div>
         <p className="mx-auto mt-12 max-w-7xl border-t border-white/20 pt-6 text-xs leading-6 text-[#e3c0cf]">Portfólio demonstrativo independente da 0WEB. Não substitui a confirmação de serviços, valores e agenda com a profissional.</p>
       </section>

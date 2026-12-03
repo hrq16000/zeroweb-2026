@@ -17,11 +17,11 @@ function InfoLink({ children, className = "" }: { children: ReactNode; className
 
 export function BplLocacoesBrinquedosPage() {
   return (
-    <div lang="pt-BR" className="min-h-screen overflow-x-clip bg-[#fffdf6] text-[#102d68] selection:bg-[#ffdd51]">
+    <div data-client-key="bpl-locacoes-de-brinquedos" data-portfolio-conversion="static-info" lang="pt-BR" className="min-h-screen overflow-x-clip bg-[#fffdf6] text-[#102d68] selection:bg-[#ffdd51]">
       <div className="bg-[#071a56] px-4 py-2 text-center text-xs font-semibold tracking-wide text-white">
         PORTFÓLIO DEMONSTRATIVO 0WEB · NÃO É O SITE OFICIAL DA BPL
       </div>
-      <header className="relative z-20 border-b-4 border-[#ffce28] bg-white">
+      <header className="sticky top-0 z-20 border-b-4 border-[#ffce28] bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-10">
           <a href="#inicio" className="inline-flex min-h-12 items-center gap-2" aria-label="BPL Locações de Brinquedos — início">
             <img src={IMAGES + "logo.svg"} alt="Marca editorial BPL Locações de Brinquedos" loading="lazy" decoding="async" width={176} height={78} className="h-16 w-auto" />

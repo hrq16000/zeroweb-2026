@@ -13,11 +13,11 @@ function CTA({ children, variant = "gold" }: { children: React.ReactNode; varian
 
 export function SalgadosDaFranPage() {
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[#fff9e9] text-[#20252b]" lang="pt-BR" data-portfolio-client="salgados-da-fran">
+    <div className="min-h-dvh overflow-x-clip bg-[#fff9e9] text-[#20252b]" lang="pt-BR" data-portfolio-client="salgados-da-fran" data-client-key="salgados-da-fran" data-portfolio-conversion="static-info">
       <p className="bg-[#f6e52b] px-4 py-2 text-center text-xs font-bold leading-5 text-[#20252b]">
         PROPOSTA DE SITE DEMONSTRATIVO DA 0WEB · NÃO É O SITE OFICIAL DO ESTABELECIMENTO
       </p>
-      <header className="bg-[#20252b] px-5 py-5 text-white">
+      <header className="sticky top-0 z-20 bg-[#20252b] px-5 py-5 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5">
           <a href="#inicio" aria-label="Salgados da Fran, voltar ao início" className="flex min-h-12 items-center gap-3">
             <img src="/images/salgados-da-fran/marca.svg" alt="" width="50" height="50" loading="lazy" decoding="async" className="h-12 w-12" />
@@ -45,8 +45,7 @@ export function SalgadosDaFranPage() {
               O seu momento. <span className="block text-[#f6e52b]">Os salgados da Fran.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-pretty text-base leading-8 text-white/80 sm:text-xl">
-              Quer organizar uma encomenda? Conte a ocasião, a quantidade e a data desejada.
-              Os sabores, valores e condições são confirmados no atendimento.
+              Saiba quais informações é importante confirmar com a Fran antes de encomendar. Esta demonstração não recebe pedidos; os canais de atendimento ainda não foram validados.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <CTA>Ver localização</CTA>
@@ -108,7 +107,7 @@ export function SalgadosDaFranPage() {
         <section className="bg-[#f6e52b] px-5 py-20 text-[#20252b] sm:py-24">
           <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
             <p className="text-sm font-extrabold uppercase tracking-[0.24em]">Salgados da Fran</p>
-            <h2 className="mt-4 max-w-4xl text-balance text-4xl font-black leading-tight tracking-tight sm:text-6xl">Vai ter um momento especial? Comece pela encomenda.</h2>
+            <h2 className="mt-4 max-w-4xl text-balance text-4xl font-black leading-tight tracking-tight sm:text-6xl">Vai ter um momento especial? Saiba o que confirmar.</h2>
             <p className="mt-5 max-w-2xl text-base leading-7">Esta página é uma apresentação estática. Não recebe pedidos, não simula encomendas e não encaminha dados à Fran.</p>
             <div className="mt-8"><CTA variant="outline">Ver localização</CTA></div>
           </div>

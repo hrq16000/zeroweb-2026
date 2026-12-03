@@ -1,4 +1,43 @@
+## 2026-12-01 — Reconciliação da Home R1 com a main concorrente
+
+- **Preservação de histórico:** branch R1 reconciliada com main bbd5cc867318137b07aa2ff61c1be354e6939090 por merge commit de dois pais, sem reescrever histórico.
+- **Deltas da main:** 3cbadeac adicionou fallback seguro quando localStorage está bloqueado; bbd5cc8 atualizou a galeria de imagens de Dona Lucy Salgados. Nenhum arquivo sobreposto com a Home R1.
+- **CI R1 anterior:** 5/5 workflows SUCCESS no HEAD f6171d66; Lighthouse attempt 2 PASS (Home 0,90, Serviços 0,94, Portfólio 0,93, Mapa 0,96).
+- **CI da main:** build, hidratação, Lighthouse, SEO/JSON-LD e Publication Gate SUCCESS; portfolio-gates ainda em execução no checkpoint. RLS Security Gate não conseguiu validar a credencial e pulou os testes reais; não houve finding de política.
+- **Próximo passo:** CI global do HEAD combinado e merge da PR #582 somente após gates aplicáveis verdes. Nenhuma publicação, alteração DNS ou deploy.
+
+## 2026-12-01 — Fechamento da Home 0WEB Agência Digital Integrada (R1)
+
+- **Resultado:** revisão manual do diff da PR #582 concluída; nove arquivos no escopo aprovado, sem findings P0/P1 e sem threads inline pendentes.
+- **CI no HEAD 4f45f7ecd00310bc2394075bd0be2b19f66ee0e7:** 5/5 workflows SUCCESS (build, hidratação, Lighthouse, portfolio-gates e publication gate). Typecheck, unit tests, validadores, axe-core, indexabilidade, ícones e regressão visual PASS.
+- **Evidência visual:** Home desktop/tablet/mobile com hashes aprovados; run 46594686714, artifact 15461850006; baselines binárias e threshold de 2% preservados.
+- **SKIPs:** somente fluxos E2E de portfólios individuais não alterados e jobs de publicação de novos portfólios não aplicáveis à Home.
+- **Revisão automatizada:** Codex não concluiu por quota; CodeRabbit não iniciou por elegibilidade do repositório. Nenhum finding inline registrado.
+- **Release:** nenhuma publicação executada. git.deploymentEnabled=false; Production READY atual ainda aponta para SHA da main pós-#581. Vercel informa domínio externo/misconfigured e redirect apex→www incompatível com canonical apex. Alinhamento de origem/DNS/canonical e autorização de release permanecem fora desta rodada.
+
+### 2026-12-01 — Home 0WEB: Agência Digital Integrada (R1) — registro de implementação inicial
+
+- **Tarefa:** reformulação da Home para pequenas empresas, MEIs e negócios locais; posicionamento “Agência Digital Integrada”.
+- **Stack selecionado:** `0web-skill-router`, `0web-skill-discovery`, `0web-experience-design-max`, `0web-portfolio-art-direction`, `0web-landing-page-premium`, `0web-landing-experience`, `0web-design-system`, `0web-ui-quality-gates`, `web-design-guidelines` (princípios) e `react-best-practices` (princípios). Apple HIG usado como revisão de interação; layout híbrido Grid/Flexbox.
+- **Decisões:** preservar a identidade 0WEB e o conceito “Do Zero ao Digital”; substituir linguagem técnica por caminhos orientados à necessidade; não criar estatísticas, depoimentos ou garantias; manter catálogo dinâmico, projetos/capas reais, FAQ e CTA/funil canônico. Reutilizar `MotionScope`/`MotionChoreo`; nenhuma dependência, CLI ou script externo instalado/executado.
+- **Discovery/rejeições:** catálogo local e registry consultados; nenhuma skill CRO externa selecionada por redundância com as skills de landing existentes. Parallax, marquee, float e efeitos de mídia pesada classificados como `NOT_APPLICABLE` para esta Home; manter conteúdo fail-open e reduced-motion.
+- **Conciliação:** PR #581 integrada à main (merge `32df6148`); PR #582 retargetada para main e branch atualizada com merge commit. PR #561 não integrada devido à divergência de 44 commits e falhas Lighthouse/portfolio-gates no último SHA conhecido.
+- **Eficiência de CI:** adicionado escopo estrito para mudanças apenas da Home (Home + índice do portfólio), preservando os thresholds Lighthouse e os gates visuais/acessibilidade; E2E de pop-up/funil de portfólios é omitido somente quando nenhuma superfície de cliente foi alterada. Teste fail-closed cobre fallback ao escopo global.
+- **Aprovação visual R1:** capturas Home desktop 1280x900, tablet 834x1112 e mobile 393x852 inspecionadas; hashes exatos registrados em `tests/visual/approved-hashes.json` com run 46594686714/artifact 15461850006. Apenas a Home recebe aprovação explícita; baselines binárias e threshold global de 2% não foram alterados. Reexecução do visual gate pendente.
+- **Correção do gate unitário:** atualizada a asserção da aprovação visual da Home para os hashes R1 desktop/tablet/mobile. O primeiro rerun apontou apenas a expectativa antiga vinculada à evidência da PR #581; nenhum código de runtime foi alterado nesta correção.
+- **Validação:** CI/QA vinculados ao HEAD reconciliado; estado `PENDING` até conclusão dos workflows. Não alegar build, visual QA, performance, merge ou publicação sem evidência.
+
 # Skill changelog / usage log
+
+## 2026-11-29 — Reconciliação da PR #559
+
+- Preservados 17 commits posteriores da main `38188f1d`; apenas os seis arquivos da candidata de inteligência de marketing. Piloto offline reexecutado: 7/7 testes Node e demo sintética PASS; CI integral do novo HEAD pendente. Sem UI, dados, anúncios, rede, dependências, Lovable ou deploy.
+
+## 2026-11-26 — Inteligência de marketing: curadoria e piloto offline
+
+- Inspecionados dez upstreams por README, licença e SHA; Marketing Skills/Claude Ads/Paid Media Agent adotados como princípios, não executáveis. Playbook e limites registrados em `docs/skills/MARKETING_INTELLIGENCE_ADOPTION_2026-11-26.md`.
+- Piloto autoral de relatório pago em JSON agregado, janelas fechadas e dados ausentes explícitos; 7 testes Node locais PASS, demonstração sintética executada. Sem pacotes, credenciais, rede, alteração de campanhas, banco, UI, funil ou runtime.
+- Aplicação condicional dos demais serviços; nenhuma integração externa instalada, nenhuma conta publicitária conectada e nenhuma publicação Production exigida para este piloto local.
 
 ## 2026-11-24 — Lighthouse assinado, CRM atômico e painel de recebimentos
 
@@ -1792,3 +1831,9 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - **Preservado:** página pública e funil da Dona Garimpeira, deduplicação, ledger, thresholds Lighthouse, zona institucional, demais portfólios. Sem migração e sem dependência nova.
 - **Validação:** testes de regra em `tests/leads/dona-garimpeira-leads.test.ts`; fluxo real com conta administradora (cadastro, interação, status, WhatsApp, histórico) e limpeza do cadastro de verificação; painel Lighthouse lido com 11.534 medições reais; celular 390 px sem overflow.
 - **Rejeitado:** ligar o formulário público ao banco sem autorização; corrigir os seis testes já tratados pela PR #561.
+
+## 2026-12-01 — Home (/) motion + 3D
+
+- Tarefa: levar as mecânicas de motion da /home3 para a Home e incluir 3D, mantendo as homes isoladas.
+- Skills: 0web-experience-design-max, 0web-design-system, layout/motion standards. Three.js/R3F avaliado e REJEITADO (peso; CSS 3D resolve). Matriz: progress-line, parallax, stagger-up, fade-up REQUIRED; marquee em loop NOT_APPLICABLE (substituído por faixa ligada à rolagem); 1 loop (órbita).
+- Validação: Playwright 390/768/1280 + reduced-motion; `bun test tests/seo/home-contact-intent.test.ts`.

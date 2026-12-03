@@ -20,3 +20,9 @@ As seis páginas permanecem como apresentações estáticas, acessíveis tecnica
 - As seis páginas não devem aparecer no sitemap enquanto Draft/noindex.
 - Os formulários externos e seus registros históricos foram preservados; apenas a apresentação pública foi removida.
 - QA 390/768/1440 deve ser concluído nos workflows automáticos antes do merge e do deploy consolidado.
+
+## Continuidade F2 — 03/12/2026 (0WEB-GROWTH-F2-PORTFOLIOS-20261202)
+- #569 permanece a PR única; #557 já integrada (00acdd6d), persistência e destino não homologados; preservar código do formulário e histórico, com entrada pública estática em espanhol. #573 não incorporada.
+- Corrigir os três erros de tipos (CalendarDays, composição Doce Coração, API de modo Toop) e o acesso ao quiz pela narrativa compartilhada. Opt-in staticPresentation somente nos seis overrides: CTA de contato flutuante e narrativa de conversão ficam desativados; popup institucional, compartilhamento, crédito e retorno ao topo permanecem independentes.
+- Atualizar gates de funil para verificar explicitamente demonstração sem captação e draft/noindex, em vez de exigir presença de formulário inoperante. Teste 390/768/1440 de navegação, imagens, overflow, ausência de captura/redirect. Os testes dos funis ativos não são relaxados. Sem env, banco ou envio de dados nas rotas estáticas.
+- Sem catálogo, sitemap, política canonical, Home, PWE, Relopar, DNS nem alterações do motor #573. Configurações e testes compartilhados somente no delta indispensável à supressão de captação dos seis. CI/publicação ainda precisam de evidência do novo SHA.

@@ -40,13 +40,14 @@ const clients = JSON.parse(readFileSync("src/config/portfolio-clients.json", "ut
 const whatsappRegistry = JSON.parse(readFileSync("src/config/portfolio-whatsapp.json", "utf8"));
 const hostedForms = JSON.parse(readFileSync("src/config/portfolio-hosted-form-registry.json", "utf8")).forms ?? {};
 const DRY_RUN = process.env.E2E_DRY_RUN === "1";
+const staticOverrides = JSON.parse(readFileSync("src/config/portfolio-global-config.json", "utf8")).overrides ?? {};
 const TARGETS = clients
   .filter((client, index) => (onlySlugs.length === 0 || onlySlugs.includes(client.slug)) && index % shardCount === shardIndex)
   .map((client) => ({
     slug: client.slug,
     clientKey: client.clientKey,
     siteName: client.siteName,
-    funnelVariant: client.funnelVariant ?? null,
+    funnelVariant: staticOverrides[client.clientKey]?.staticPresentation === true ? "static_info" : client.funnelVariant ?? null,
     hostedForm: hostedForms[client.clientKey] ?? null,
     // A fonte canônica é o cadastro versionado por clientKey. Metadados legados
     // em portfolio-clients.json não decidem mais o destino operacional.
@@ -82,6 +83,7 @@ const failures = [];
 const leadOnly = [];
 const dryRunOk = [];
 const hostedDryRunOk = [];
+const staticInfoOk = [];
 const ok = [];
 
 const VALID_DESTINATION = /^https:\/\/(api\.whatsapp\.com|wa\.me|web\.whatsapp\.com)\//;
@@ -118,6 +120,8 @@ async function runTarget(target, viewport) {
   const page = await context.newPage();
   const serverErrors = [];
   const submittedKeys = [];
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   let redirect = null;
 
   page.on("response", (response) => {
@@ -185,6 +189,43 @@ async function runTarget(target, viewport) {
     };
     await dismissOverlays();
 
+    if (target.funnelVariant === "static_info") {
+      // A static demo is not a successful funnel: exercise the information
+      // journey at all required widths and assert the absence of commercial capture.
+      const root = page.locator('[data-client-key="' + target.clientKey + '"][data-portfolio-conversion="static-info"]');
+      await root.waitFor({ state: "visible", timeout: 15000 });
+      const robots = (await page.locator('meta[name="robots"]').first().getAttribute("content") ?? "").toLowerCase();
+      const bad = page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger="jotform"], iframe[data-funnel-provider="jotform"], a[href*="wa.me/"], a[href*="api.whatsapp.com"], a[href^="tel:"], form[data-client-key="' + target.clientKey + '"]');
+      if (!robots.includes("noindex") || await root.locator("h1").count() !== 1 || await bad.count() || await root.locator("form, iframe").count()) {
+        failures.push(`${id}: demonstração sem noindex/H1 ou com captação comercial ativa`);
+        return;
+      }
+      const anchors = await root.locator('a[href^="#"]').evaluateAll((nodes) => nodes.map(n => n.getAttribute("href")).filter(Boolean));
+      const missing = await page.evaluate((links) => links.filter(h => !document.getElementById(h.slice(1))), anchors);
+      const link = root.locator('a[href^="#"]').filter({ hasText: /Ver informa|Ver localiza|Ver informações|Ver localização|Ver información|Conhecer|Onde fica/i }).first();
+      if (!anchors.length || missing.length || !(await link.count())) {
+        failures.push(`${id}: navegação informativa ausente ou âncoras inválidas ${missing.join(",")}`);
+        return;
+      }
+      await link.scrollIntoViewIfNeeded();
+      await link.click({ timeout: 8000 });
+      const imageErrors = [];
+      for (const image of await root.locator("img").all()) {
+        await image.scrollIntoViewIfNeeded();
+        try {
+          await image.evaluate((element) => element.decode());
+        } catch { imageErrors.push(await image.getAttribute("src")); }
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (overflow > 2 || imageErrors.length || pageErrors.length || submittedKeys.length || redirect) {
+        failures.push(`${id}: overflow=${overflow}; imagens=${imageErrors.length}; JS=${pageErrors.length}; envio/redirect=${submittedKeys.length || Boolean(redirect)}`);
+        return;
+      }
+      staticInfoOk.push(id);
+      console.log(`✓ ${id} → demonstração noindex: navegação, mídia, ausência de captação e layout validados`);
+      return;
+    }
+
     if (target.funnelVariant === "hosted_form") {
       const form = target.hostedForm;
       const triggers = page.locator('[data-funnel-provider-trigger="jotform"]');
@@ -239,6 +280,40 @@ async function runTarget(target, viewport) {
       dryRunOk.push(id);
       hostedDryRunOk.push(id);
       console.log(`✓ ${id} → CTA, modal, iframe, destino e fechamento hospedados validados (dry-run sem envio)`);
+      return;
+    }
+
+    if (target.funnelVariant === "assisted_order") {
+      // Pedidos assistidos têm uma jornada própria (cesta, dados, revisão),
+      // não as cinco perguntas do quiz genérico. Nunca enviar pedido fictício.
+      const shop = page.locator(`[data-client-key="${target.clientKey}"][data-funnel-variant="assisted_order"]`);
+      await shop.waitFor({ state: "visible" });
+      const add = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
+      await add.click();
+      await add.click();
+      await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').click();
+      const order = shop.getByRole("dialog");
+      await order.waitFor({ state: "visible" });
+      if (!/20,00/.test(await order.innerText())) {
+        failures.push(`${id}: subtotal da cesta incorreto`);
+        return;
+      }
+      await order.getByRole("button", { name: "Continuar", exact: true }).click();
+      await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
+      await order.getByLabel("Retirar no local").check();
+      await order.getByRole("button", { name: "Revisar pedido", exact: true }).click();
+      const send = order.getByRole("button", { name: "Enviar pedido pelo WhatsApp" });
+      if (!(await send.isDisabled()) || !/20,00/.test(await order.innerText())) {
+        failures.push(`${id}: revisão ou consentimento de pedido inválido`);
+        return;
+      }
+      await order.getByRole("checkbox").check();
+      if (!(await send.isEnabled()) || submittedKeys.length || redirect) {
+        failures.push(`${id}: consentimento não habilitou ou envio indevido`);
+        return;
+      }
+      dryRunOk.push(id);
+      console.log(`✓ ${id} → cesta, subtotal, retirada, revisão e consentimento (dry-run sem envio)`);
       return;
     }
 
@@ -397,7 +472,8 @@ async function runTarget(target, viewport) {
 }
 
 const queue = [];
-for (const target of TARGETS) for (const viewport of VIEWPORTS) queue.push([target, viewport]);
+const STATIC_VIEWPORTS = [{ name: "mobile-390", width: 390, height: 844 }, { name: "tablet-768", width: 768, height: 1000 }, { name: "desktop-1440", width: 1440, height: 900 }];
+for (const target of TARGETS) for (const viewport of target.funnelVariant === "static_info" ? STATIC_VIEWPORTS : VIEWPORTS) queue.push([target, viewport]);
 
 const CONCURRENCY = Number(process.env.E2E_CONCURRENCY || 1);
 let cursor = 0;
@@ -424,8 +500,9 @@ const report = {
   leadOnly: leadOnly.length,
   dryRunOk: dryRunOk.length,
   hostedDryRunOk: hostedDryRunOk.length,
+  staticInfoOk: staticInfoOk.length,
   failed: failures.length,
-  details: { ok, leadOnly, dryRunOk, hostedDryRunOk, failures },
+  details: { ok, leadOnly, dryRunOk, hostedDryRunOk, staticInfoOk, failures },
 };
 try {
   const { mkdirSync, writeFileSync } = await import("node:fs");
@@ -442,7 +519,7 @@ try {
       `<h2>Lead-only</h2><ul>${li(leadOnly)}</ul>` +
       `<h2>Dry-run OK</h2><ul>${li(dryRunOk)}</ul>` +
       `<h2>Hospedados (sem envio, subconjunto de dry-run)</h2><ul>${li(hostedDryRunOk)}</ul>` +
-      `<h2>Falhas</h2><ul>${li(failures)}</ul>`,
+      `<h2>Demonstrações estáticas (sem captação)</h2><ul>${li(staticInfoOk)}</ul><h2>Falhas</h2><ul>${li(failures)}</ul>`,
   );
 } catch (error) {
   console.error(`Aviso: não foi possível gravar o relatório (${String(error).slice(0, 120)})`);

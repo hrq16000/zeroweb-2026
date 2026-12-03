@@ -66,15 +66,58 @@ const questions = [
 
 
 
-/** Formulário 0WEB hospedado; nenhum dado é enviado automaticamente à padaria. */
-function StaticInfoLink({ children, className }: { children: ReactNode; className?: string }) {
-  return <a href="#localizacao" className={className}>{children}</a>;
+/** Navegação informativa; não recebe dados nem solicitações. */
+function StaticInfoLink({ children, className, href = "#localizacao" }: { children: ReactNode; className?: string; href?: string }) {
+  return <a data-static-info-link href={href} className={className}>{children}</a>;
 }
+
+export const composition: PortfolioComposition = {
+  slug,
+  motionIntensity: "BALANCED",
+  renderCta: ({ children, className }: CtaRenderOptions) => (
+    <StaticInfoLink className={className}>{children}</StaticInfoLink>
+  ),
+  afterContent: <PortfolioHostCredit />,
+  brief: {
+    businessPersonality: "Calorosa, direta, de bairro, afetiva e objetiva.",
+    creativeConcept: "Do forno para o caminho de casa: caderno editorial de padaria de bairro.",
+    visualMetaphor: "Papel de embrulho e carimbo circular, com coração contínuo e ilustrações editoriais de panificação.",
+    spatialLanguage: "Colunas editoriais assimétricas, círculos de marca e etiquetas de prateleira.",
+    heroConcept: "Capa de jornal creme com grande título vinho e ilustração original à direita.",
+    navigationConcept: "Masthead compacta, navegação por âncoras e mapa externo.",
+    contentRhythm: "Capa → fita cinética → momentos do dia → categorias → endereço → redes e prova de origem → perguntas → fechamento editorial.",
+    mediaNarrative: "Logo, capa e OG autorais com ilustrações vetoriais conceituais; sem fotografias falsamente documentais.",
+    proofNarrative: "Localização e categorias informadas com fonte e data, sem depoimentos ou avaliações inventadas.",
+    conversionNarrative: "Rota como ação informativa principal; sem formulário ou captação comercial enquanto não houver destino operacional confirmado.",
+    motionNarrative: "Carimbo com micro movimento e links expressivos, sempre respeitando movimento reduzido.",
+    signatureMoments: ["Carimbo editorial de bairro", "Navegação por três ocasiões", "Etiqueta de endereço em alto contraste"],
+    compositionFingerprint: {
+      heroGeometry: "oversized editorial masthead illustration seal offset right",
+      headerTreatment: "tiny neighborhood newspaper masthead",
+      sectionGraph: "paper cover→bread ticker→moment selector→food typology→burgundy address ticket→social source card→FAQ→editorial close",
+      contentOrder: ["orientação", "ritmo", "ocasião", "categorias", "localização", "redes", "dúvidas", "contato"],
+      gridTopology: "asymmetric cover, horizontal moments, typographic categories, full-width locator",
+      mediaDistribution: "custom SVG cover, graphic category icons, map directions, own social poster",
+      backgroundRhythm: "cream→burgundy ticker→mustard→paper→burgundy→cream social→rose→cream",
+      proofPlacement: "address adjacent to map with research date",
+      ctaDistribution: "hero route plus location, locator directions, Instagram reference, closing directions",
+      navigationPattern: "local sticky anchors and maps, no institutional header",
+      motionSignature: "short stamp + icon micro-lift / reduced motion static",
+      closingStructure: "typographic note with demonstrative disclosure",
+      roleGraph: ["entity orientation", "occasion guidance", "category discovery", "wayfinding", "FAQ", "local information"],
+      mediaCadence: ["editorial illustration", "kinetic ticker", "graphic menu", "map direction", "social art", "text FAQ"],
+      interactionLoci: ["moment anchors", "map", "Instagram", "FAQ", "local information"],
+      decisionAidPlacement: ["occasion strip", "hours caveat near address"],
+      densityRhythm: ["airy", "compact", "medium", "high contrast", "quiet"],
+      mobileCompositionStrategy: "text precedes art, moment controls wrap, map ticket full width",
+    },
+  },
+};
 
 export function PanificadoraDoceCoracaoSantoAntonioPage() {
   return (
     <PortfolioCompositionRoot composition={composition}>
-      <div className="dc-site" id="inicio">
+      <div data-client-key="panificadora-doce-coracao-santo-antonio" data-portfolio-conversion="static-info" className="dc-site" id="inicio">
         <a className="dc-skip" href="#conteudo">Pular para o conteúdo</a>
         <header className="dc-header">
           <a className="dc-mark" href="#inicio" aria-label="Doce Coração, voltar ao início">
@@ -154,8 +197,8 @@ export function PanificadoraDoceCoracaoSantoAntonioPage() {
               <span className="dc-address-label"><MapPin size={19} aria-hidden="true" /> Endereço identificado na ficha pública</span>
               <address>Rua Desembargador<br />James Portugal Macedo, <strong>290</strong><span>Santo Antônio · São José dos Pinhais — PR<br />CEP 83020-620</span></address>
               <a href={mapUrl} className="dc-directions" target="_blank" rel="noopener noreferrer">Abrir localização no Google Maps <ArrowUpRight size={18} aria-hidden="true" /></a>
-              <StaticInfoLink className="dc-button-outline dc-button-warm">
-                <MessageCircle size={18} aria-hidden="true" /> Consultar produtos na 0WEB
+              <StaticInfoLink href="#perguntas" className="dc-button-outline dc-button-warm">
+                <MessageCircle size={18} aria-hidden="true" /> Informações antes de visitar
               </StaticInfoLink>
               <p className="dc-location-caveat">Consulte o horário de abertura atualizado antes de sair, especialmente aos domingos e feriados.</p>
             </div>

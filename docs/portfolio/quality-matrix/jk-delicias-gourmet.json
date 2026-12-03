@@ -1,0 +1,239 @@
+{
+  "slug": "jk-delicias-gourmet",
+  "contractVersion": 4,
+  "evaluatedAt": "2026-12-03",
+  "technicalPass": true,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Nome, fotos, logo e endereço fornecidos pelo operador."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "23 produtos do cardápio e preços fornecidos; sem promessas inventadas."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "Fotos reais fornecidas; categorias sem foto usam ícones."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "PASS",
+      "notes": "Composição de balcão e comanda; standalone verificado em três larguras."
+    },
+    "ORIGINALITY": {
+      "status": "WARNING",
+      "notes": "Componente próprio e composição autoral; revisão humana no-brand pendente."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Catálogo, tags e aliases factuais; busca por nome, produtos e bairro."
+    },
+    "SEO": {
+      "status": "WARNING",
+      "notes": "Canonical, schema e OG declarados; validar host oficial após deploy."
+    },
+    "CONVERSION": {
+      "status": "PASS",
+      "notes": "Fluxo assistido testado no standalone; servidor recompõe subtotal e exige consentimento."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Somente fatos, endereço e fotos fornecidos; sem avaliações fictícias."
+    },
+    "RESPONSIVENESS": {
+      "status": "PASS",
+      "notes": "Standalone QA 390/768/1440. Captura do shell nativo pendente."
+    },
+    "PERFORMANCE": {
+      "status": "WARNING",
+      "notes": "WebP e imagens otimizadas; Lighthouse do release nativo pendente."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Cesta dialog, labels e interação testados no standalone; axe do shell pendente."
+    },
+    "QA": {
+      "status": "WARNING",
+      "notes": "Standalone com E2E executado; baseline humana do shell não realizada."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Cardápio, FAQ, localização e instruções de pedido."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Hero fotográfico, prateleiras de categorias e comanda."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Fotos de pães e salgados do material fornecido."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Prateleiras, cesta, seção de localização e FAQ."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Arco de forno, comanda e foto de produto."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Fontes fornecidas, nenhum depoimento inventado."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "PASS",
+      "notes": "Seleção, subtotal, dados, revisão e comanda pronta via WhatsApp."
+    },
+    "MOTION_DESIGN": {
+      "status": "WARNING",
+      "notes": "Transições CSS e prefer-reduced-motion; revisão do shell pendente."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Foto fornecida, headline e CTA para cardápio."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Capa e OG com identidade e foto fornecidas."
+  },
+  "coverage": [
+    {
+      "section": "hero",
+      "mediaDecision": "foto real em arco",
+      "status": "PASS"
+    },
+    {
+      "section": "cardapio",
+      "mediaDecision": "fotos por categoria e ícones onde não há foto",
+      "status": "PASS"
+    },
+    {
+      "section": "cesta",
+      "mediaDecision": "comanda tipográfica",
+      "status": "PASS"
+    },
+    {
+      "section": "localizacao",
+      "mediaDecision": "foto real de pão e endereço",
+      "status": "PASS"
+    },
+    {
+      "section": "faq",
+      "mediaDecision": "texto funcional",
+      "status": "PASS"
+    }
+  ],
+  "deadZones": [],
+  "p0": [],
+  "motion": {
+    "profile": {
+      "intensity": "SUBTLE",
+      "personality": "Balcão artesanal",
+      "entrance": "Sem entrada que oculte conteúdo",
+      "scroll": "Navegação por âncoras",
+      "hover": "Feedback de botões",
+      "typography": "Hierarquia serifada estática",
+      "media": "Fotos estáticas",
+      "transitions": "Transições CSS curtas",
+      "signatureEffects": [
+        "feedback de quantidade"
+      ],
+      "reducedMotionStrategy": "Respeita prefers-reduced-motion"
+    },
+    "gate": {
+      "motionProfileDefined": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "effectsMatchBrand": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "entranceNotRepetitive": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "contextualMicrointeraction": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "signatureMotion": {
+        "status": "WARNING",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "ctaFeedback": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "mobileAdapted": {
+        "status": "WARNING",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "reducedMotionCovered": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "contentAccessibleWithoutMotion": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "noTransformOverflow": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "noHeavyDependency": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "noPerformanceRegression": {
+        "status": "WARNING",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      },
+      "noAggressiveLoop": {
+        "status": "PASS",
+        "notes": "Inspeção do componente e QA standalone; métricas do shell pendentes."
+      }
+    },
+    "qualityProfile": {
+      "motionIntensity": "SUBTLE",
+      "motionPurpose": "Feedback",
+      "interactionDensity": "Funcional",
+      "scrollExperience": "Âncoras",
+      "microinteractionQuality": "Quantidade e cesta",
+      "reducedMotionCoverage": "CSS",
+      "motionPerformance": "Sem biblioteca pesada adicional"
+    }
+  },
+  "autonomy": {
+    "identity": {
+      "decision": "REAL_LOGO",
+      "asset": "/images/jk-delicias-gourmet/logo.webp",
+      "provenance": "OWNER_SUPPLIED_PUBLIC_EVIDENCE"
+    },
+    "aboveTheFold": {
+      "status": "PASS",
+      "notes": "Hero e CTA testados standalone"
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "jk-delicias-gourmet.css",
+        "feedback de quantidade e transições"
+      ]
+    },
+    "floatingConversion": {
+      "mode": "disabled",
+      "reason": "CTA genérico substituído pela cesta fixa específica de pedidos."
+    },
+    "embed": {
+      "status": "WARNING",
+      "notes": "Rota dedicada e item publicado; confirmar no host efetivo."
+    }
+  },
+  "warnings": [
+    "QA automatizado do standalone; sem homologação humana da baseline do shell nativo.",
+    "Pedido assistido, sem cobrança e sem persistência central."
+  ]
+}

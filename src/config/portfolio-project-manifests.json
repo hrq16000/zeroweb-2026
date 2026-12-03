@@ -1306,7 +1306,7 @@
           "slug": "salgados-da-fran"
         }
       ],
-      "lastUpdatedAt": "2026-11-28"
+      "lastUpdatedAt": "2026-12-03"
     },
     "panificadora-doce-coracao-santo-antonio": {
       "slug": "panificadora-doce-coracao-santo-antonio",
@@ -1501,7 +1501,7 @@
         "enrichment": "docs/portfolio/enrichment/panificadora-doce-coracao-santo-antonio.json",
         "mediaPlan": "docs/portfolio/media-plans/panificadora-doce-coracao-santo-antonio.json"
       },
-      "lastUpdatedAt": "2026-11-28"
+      "lastUpdatedAt": "2026-12-03"
     },
     "infinito-spa": {
       "slug": "infinito-spa",
@@ -1628,7 +1628,7 @@
           "slug": "infinito-spa"
         }
       ],
-      "lastUpdatedAt": "2026-11-28",
+      "lastUpdatedAt": "2026-12-03",
       "qaPreparation": {
         "targetCompositionContract": 2,
         "completed": false,
@@ -1739,7 +1739,7 @@
           }
         }
       ],
-      "lastUpdatedAt": "2026-11-28",
+      "lastUpdatedAt": "2026-12-03",
       "visualQa": {
         "status": "NOT_EXECUTED",
         "notes": "Browser, funil real e revisão de responsive pendentes; não presumir PASS.",
@@ -1865,7 +1865,7 @@
         "enrichment": "docs/portfolio/enrichment/bpl-locacoes-de-brinquedos.json",
         "mediaPlan": "docs/portfolio/media-plans/bpl-locacoes-de-brinquedos.json"
       },
-      "lastUpdatedAt": "2026-11-28",
+      "lastUpdatedAt": "2026-12-03",
       "visualQa": {
         "status": "PASS",
         "notes": "QA automatizado do draft: run 45434035986 / job 138586849775 / artifact 14940177606, 390/768/1440 SSR, assets, abertura/fechamento de modal, reduced motion e overflow. Não comprova entrega real do lead nem revisão perceptual independente do novo artifact."
@@ -2140,7 +2140,7 @@
         "mediaPlan": "docs/portfolio/media-plans/toop-assados.json",
         "funnel": "Formulário Jotform demonstrativo com teste sintético único em 23/11/2026; não é encomenda oficial."
       },
-      "lastUpdatedAt": "2026-11-28",
+      "lastUpdatedAt": "2026-12-03",
       "perceptualReview": {
         "screenshots": {
           "390": "run:45133834586 artifact:toop-assados-real-390-768-1440-no-brand file:seo-reports/toop-assados-visual/toop-390.png",
@@ -2259,6 +2259,127 @@
       "notes": {
         "enrichment": "docs/portfolio/enrichment/garagem-girassol.json",
         "mediaPlan": "docs/portfolio/media-plans/garagem-girassol.json"
+      }
+    },
+    "jk-delicias-gourmet": {
+      "slug": "jk-delicias-gourmet",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "published",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
+      },
+      "compositionContract": 0,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Dedicated route, authorial JSX and standalone order page"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/jk-delicias-gourmet.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Address from commercial profile and Google Maps link"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "Owner-supplied logo and food images; no fictitious evidence"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "Catalog, discovery, route and registry"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical route indexable; catalog publication requested by owner; deployment verification tracked separately"
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.jk-delicias-gourmet.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/jk-delicias-gourmet.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/jk-delicias-gourmet.json",
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "23 variants and prices from operator menu",
+          "Store name and address from owner-shared commercial profile",
+          "Photographs and logo supplied"
+        ],
+        "sources": [
+          "Intake 2026-12-02"
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "JK Delícias Gourmet",
+          "expect": "must_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Pães caseiros São José dos Pinhais",
+          "expect": "must_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Cardápio JK",
+          "expect": "must_find",
+          "slug": "jk-delicias-gourmet"
+        },
+        {
+          "query": "Colônia Rio Grande",
+          "expect": "must_find",
+          "slug": "jk-delicias-gourmet"
+        }
+      ],
+      "visualQa": {
+        "status": "BLOCKED_ENVIRONMENT",
+        "notes": "Standalone visual/interaction QA passed; native viewport baseline is not yet captured. No human baseline claimed."
+      },
+      "blockers": [],
+      "warnings": [
+        "Native visual baseline pending (nonblocking per 0WEB execution contract)",
+        "Freight, stock, payment and operating hours to confirm; no automatic payment."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-03",
+      "assistedRelease": {
+        "status": "PUBLISHED",
+        "url": "https://jk-delicias-gourmet-0web.vercel.app/",
+        "deployment": "dpl_GJ9u2SiqMh8ZgZYpsnQeSdTbeNGW",
+        "evidence": [
+          "Public HTTP 200 and live browser review",
+          "Public POST /api/order returned 200, canonical subtotal 3250 cents and exact recipient",
+          "Local Playwright PASS 390/768/1440, intercepted handoff; no commercial message sent"
+        ],
+        "limitations": [
+          "Assisted order only (no central persistence); official domain deployment must be verified",
+          "Merchant confirms freight, availability, timing and payment; no transactional checkout"
+        ]
+      },
+      "qaPreparation": {
+        "targetCompositionContract": 2,
+        "completed": false,
+        "evidence": "Authorial component implemented and visual QA passed for standalone; native shell/no-brand QA not executed."
       }
     }
   }

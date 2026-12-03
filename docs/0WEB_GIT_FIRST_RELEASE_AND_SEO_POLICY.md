@@ -1,6 +1,15 @@
 # 0WEB — Git-first, releases econômicas e SEO verificável
 
-Status: **política operacional obrigatória**, vigente para Codex, ChatGPT, agentes e fluxos de produção e evolução da 0WEB. Completa `docs/0WEB_EXECUTION_CONTRACT.md` e `docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md`. Não substitui nenhum gate, termo comercial, regra de privacidade ou regra de funil.
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
+Status: **política operacional obrigatória**, vigente para Codex, ChatGPT, agentes e fluxos de produção e evolução da 0WEB. Completa `docs/0WEB_EXECUTION_CONTRACT.md` e `docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md`. A política enxuta acima tem precedência nos gates não críticos, preservando termos comerciais, privacidade e integridade de funil.
 
 ## 1. Responsabilidade por fase
 
@@ -8,14 +17,14 @@ Status: **política operacional obrigatória**, vigente para Codex, ChatGPT, age
 | --- | --- | --- |
 | Pesquisa, planejamento e prototipação | Codex + GitHub, documentação e fixtures | Não instalar ferramentas ou abrir deployments só para investigar |
 | Código e correções | Codex/Git em branch isolada | Commit pequeno, preservando `AGENTS.md`, isolamento por `clientKey` e dados factuais |
-| Teste | CI do GitHub e testes locais | Rodar testes por escopo, depois gates exigidos para release; sem afrouxar limites |
+| Teste | CI do GitHub e testes locais | Rodar testes por escopo; diagnósticos globais não críticos são consultivos |
 | Revisão | PR e relatório de evidências | Sem merge cego de branch divergente ou substituição de correção mais nova |
 | Release | `main` validada → Vercel (e origem oficial efetiva) | Uma versão **finalizada** por ciclo; sem publicação para cada experimento |
 | Pós-release | Host oficial + logs + Google Search Console | Comprovar HTTP/canonical/robots/sitemap/CTA/funil e registrar progresso |
 
 **Codex/GitHub é a via padrão para desenvolvimento.** Lovable é exceção para preview visual, sincronização e publicação do host oficial enquanto seu DNS continuar lá; evitar Max mode ou operações de alto custo sem autorização. Vercel não é ambiente de experimentação contínua.
 
-Cada commit de feature não precisa gerar uma nova versão na Vercel. A aprovação da PR não basta quando há gate reprovado ou bloqueio de destino de lead.
+Cada commit de feature não precisa gerar uma nova versão na Vercel. A aprovação da PR não basta quando há falha crítica no escopo ou bloqueio de destino de lead ativo.
 
 ## 2. Controle de quota Vercel
 
