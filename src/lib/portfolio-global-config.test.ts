@@ -7,6 +7,15 @@ import {
   resolvePortfolioStandards,
 } from "./portfolio-global-config";
 
+const staticNoContactSlugs = new Set([
+  "bpl-locacoes-de-brinquedos",
+  "espaco-marli-nails-guaratuba",
+  "infinito-spa",
+  "panificadora-doce-coracao-santo-antonio",
+  "salgados-da-fran",
+  "toop-assados"
+]);
+
 const dedicatedFunnelKeys = new Set(
   (portfolioClients as Array<{ clientKey: string; funnelVariant?: string }>)
     .filter((client) => ["direct_lead_form", "assisted_order"].includes(client.funnelVariant ?? ""))
@@ -25,8 +34,9 @@ describe("padrões globais de /portfolio/:slug", () => {
       ];
       const usesDedicatedLeadForm = dedicatedFunnelKeys.has(client.clientKey);
       expect(standards.contactFloating.enabled).toBe(
-        hosted?.status === "verified" || usesDedicatedLeadForm ? false : true,
+        hosted?.status === "verified" || usesDedicatedLeadForm || staticNoContactSlugs.has(client.clientKey) || client.clientKey === "dona-garimpeira-brecho" ? false : true,
       );
+      expect(standards.staticPresentation).toBe(staticNoContactSlugs.has(client.clientKey));
       expect(standards.contactFloating.behavior).toBe("funnel-modal");
       expect(standards.footer.enabled).toBe(true);
       expect(standards.footer.hostCredit).toBe(true);
