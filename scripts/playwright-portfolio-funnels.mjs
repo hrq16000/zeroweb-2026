@@ -202,7 +202,7 @@ async function runTarget(target, viewport) {
       }
       const anchors = await root.locator('a[href^="#"]').evaluateAll((nodes) => nodes.map(n => n.getAttribute("href")).filter(Boolean));
       const missing = await page.evaluate((links) => links.filter(h => !document.getElementById(h.slice(1))), anchors);
-      const link = root.locator('a[href^="#"]').filter({ hasText: /Ver informa|Ver localiza|Ver informações|Ver localização|Ver información|Conhecer|Onde fica/i }).first();
+      const link = root.locator('a[href^="#"]:visible').filter({ hasText: /Ver informa|Ver localiza|Ver informações|Ver localização|Ver información|Conhecer|Onde fica/i }).first();
       if (!anchors.length || missing.length || !(await link.count())) {
         failures.push(`${id}: navegação informativa ausente ou âncoras inválidas ${missing.join(",")}`);
         return;
