@@ -1,0 +1,21 @@
+{
+  "slug": "relopar",
+  "cover": {
+    "asset": "public/images/relopar/social-og.svg",
+    "approved": false,
+    "status": "editorial_demo"
+  },
+  "sections": [
+    {
+      "role": "reference",
+      "asset": "public/images/relopar/social-og.svg",
+      "status": "complete",
+      "resolution": "Arte editorial autoral existente, não é fotografia."
+    },
+    {
+      "role": "business_photos",
+      "status": "blocked",
+      "resolution": "Fotografias originais referenciadas na pesquisa não localizadas nos arquivos da branch; não publicar mídia inventada."
+    }
+  ]
+}

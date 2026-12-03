@@ -796,5 +796,15 @@
     "whatsappPrompt": "Por favor, confirme disponibilidade, frete quando aplicável, prazo e pagamento.",
     "whatsappSubject": "o pedido do cardápio JK",
     "proposalKind": "service"
+  },
+  "relopar": {
+    "intent": "orcamento",
+    "nextStepTitle": "Qual equipamento de ponto precisa consultar?",
+    "nextStepBody": "Simule uma consulta técnica com assunto e necessidade, revise a seleção e conclua sem enviar dados à empresa.",
+    "primaryCtaLabel": "Simular consulta",
+    "theme": "gold",
+    "whatsappPrompt": "",
+    "whatsappSubject": "relógios de ponto e controle de acesso",
+    "proposalKind": "service"
   }
 }

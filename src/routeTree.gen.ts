@@ -146,6 +146,7 @@ import { Route as PortfolioGaragemGirassolRouteImport } from './routes/portfolio
 import { Route as PortfolioJkDeliciasGourmetRouteImport } from './routes/portfolio.jk-delicias-gourmet'
 import { Route as PortfolioPanificadoraDoceCoracaoSantoAntonioRouteImport } from './routes/portfolio.panificadora-doce-coracao-santo-antonio'
 import { Route as PortfolioR_beautyRouteImport } from './routes/portfolio.r_beauty'
+import { Route as PortfolioReloparRouteImport } from './routes/portfolio.relopar'
 import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.renata-beauty'
 import { Route as PortfolioSalgadosDaFranRouteImport } from './routes/portfolio.salgados-da-fran'
 import { Route as PortfolioSaoFranciscoPetCenterRouteImport } from './routes/portfolio.sao-francisco-pet-center'
@@ -992,6 +993,11 @@ const PortfolioPanificadoraDoceCoracaoSantoAntonioRoute =
 const PortfolioR_beautyRoute = PortfolioR_beautyRouteImport.update({
   id: '/portfolio/r_beauty',
   path: '/portfolio/r_beauty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioReloparRoute = PortfolioReloparRouteImport.update({
+  id: '/portfolio/relopar',
+  path: '/portfolio/relopar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRenataBeautyRoute = PortfolioRenataBeautyRouteImport.update({
@@ -1916,6 +1922,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
@@ -2191,6 +2198,7 @@ export interface FileRoutesByTo {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
@@ -2470,6 +2478,7 @@ export interface FileRoutesById {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
@@ -2750,6 +2759,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
@@ -3025,6 +3035,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
@@ -3303,6 +3314,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
@@ -3578,6 +3590,7 @@ export interface RootRouteChildren {
   PortfolioJkDeliciasGourmetRoute: typeof PortfolioJkDeliciasGourmetRoute
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute: typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   PortfolioR_beautyRoute: typeof PortfolioR_beautyRoute
+  PortfolioReloparRoute: typeof PortfolioReloparRoute
   PortfolioRenataBeautyRoute: typeof PortfolioRenataBeautyRoute
   PortfolioSalgadosDaFranRoute: typeof PortfolioSalgadosDaFranRoute
   PortfolioSaoFranciscoPetCenterRoute: typeof PortfolioSaoFranciscoPetCenterRoute
@@ -4586,6 +4599,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/r_beauty'
       fullPath: '/portfolio/r_beauty'
       preLoaderRoute: typeof PortfolioR_beautyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/relopar': {
+      id: '/portfolio/relopar'
+      path: '/portfolio/relopar'
+      fullPath: '/portfolio/relopar'
+      preLoaderRoute: typeof PortfolioReloparRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/renata-beauty': {
@@ -6062,6 +6082,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute:
     PortfolioPanificadoraDoceCoracaoSantoAntonioRoute,
   PortfolioR_beautyRoute: PortfolioR_beautyRoute,
+  PortfolioReloparRoute: PortfolioReloparRoute,
   PortfolioRenataBeautyRoute: PortfolioRenataBeautyRoute,
   PortfolioSalgadosDaFranRoute: PortfolioSalgadosDaFranRoute,
   PortfolioSaoFranciscoPetCenterRoute: PortfolioSaoFranciscoPetCenterRoute,

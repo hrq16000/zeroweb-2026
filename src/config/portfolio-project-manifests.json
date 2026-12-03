@@ -2401,6 +2401,67 @@
         "completed": false,
         "evidence": "Authorial component implemented and visual QA passed for standalone; native shell/no-brand QA not executed."
       }
+    },
+    "relopar": {
+      "slug": "relopar",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 0,
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "in_progress",
+        "evidence": "complete",
+        "media": "in_progress",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "in_progress",
+        "funnel": "in_progress",
+        "cover": "complete",
+        "qa": "not_started",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "in_progress",
+          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
+          "PORTFOLIO_INDEXABILITY_GATE": "not_started"
+        },
+        "evidence": {}
+      },
+      "blockers": [
+        "Aprovação comercial e canal oficial não confirmados; formulário antigo não ativado.",
+        "Fotografias reais ainda não disponíveis para incorporar.",
+        "Homologação visual e de indexabilidade comercial pendentes."
+      ],
+      "warnings": [
+        "Demonstração pública por link autorizado; noindex, sem captação ou envio.",
+        "Simulação local não constitui lead nem atendimento."
+      ],
+      "ownerRequired": [
+        "Confirmar canal oficial, identidade comercial e autorizar captação/indexação",
+        "Disponibilizar fotos originais"
+      ],
+      "searchQa": [],
+      "lastUpdatedAt": "2026-12-03",
+      "visualQa": {
+        "status": "BLOCKED_ENVIRONMENT",
+        "notes": "Cloud browser e Chromium local indisponíveis. SSR e simulação React DOM aprovados, sem layout visual confirmado."
+      },
+      "notes": "Recuperação da branch original com 14 commits preservados. Contrato de composição ainda não promovido até QA perceptual.",
+      "publicationException": {
+        "scope": "Demonstração pública não oficial; noindex; sem captação",
+        "authorizedBy": "Operador 0WEB",
+        "date": "2026-12-03"
+      }
     }
   }
 }
