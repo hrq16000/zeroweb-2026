@@ -1,14 +1,15 @@
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import { PORTFOLIO_PROTOTYPES } from "@/lib/portfolio-site-registry";
 import type { SitemapEntry } from "@/lib/sitemap-utils";
+import { isPublicPortfolioCatalogItem } from "@/lib/portfolio-public-catalog";
 
 /**
  * Fonte única das URLs de clientes que podem entrar no sitemap de portfólio.
  *
  * O catálogo versionado representa a aprovação editorial (`approved` ou
- * `published`). A tabela de configurações pode substituir esse estado em
- * runtime: quando existe uma linha para o slug, somente `published = true`
- * fica indexável. Assim, despublicar no painel remove a URL sem editar XML.
+ * `published`) e a política de descoberta (`live` e `indexable`). Um override
+ * runtime pode retirar uma URL aprovada, mas não promover rascunho ou noindex.
+ * Assim, despublicar no painel remove a URL sem editar XML.
  */
 export type PortfolioSitemapOverride = {
   slug: string;
@@ -22,9 +23,8 @@ type CatalogItem = {
   slug: string;
   status?: string;
   live?: boolean;
+  indexable?: boolean;
 };
-
-const APPROVED_STATUSES = new Set(["approved", "published"]);
 
 /**
  * Igualar a inclusão no sitemap à regra indexable do runtime:
@@ -52,16 +52,13 @@ export function normalizePortfolioSitemapOverride(
  */
 const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center"] as const;
 
-const knownSlugs = new Set([
-  ...(portfolioCatalog as CatalogItem[]).map((item) => item.slug),
-  ...PORTFOLIO_PROTOTYPES.map((site) => site.slug),
-]);
-
 /** Constrói a lista sem I/O; usada pela rota, pelos hooks e pelos testes. */
 export function buildApprovedPortfolioEntries(
   overrides: readonly PortfolioSitemapOverride[] = [],
+  catalogItems: readonly CatalogItem[] = portfolioCatalog,
 ): SitemapEntry[] {
-  const catalog = new Map((portfolioCatalog as CatalogItem[]).map((item) => [item.slug, item]));
+  const catalog = new Map(catalogItems.map((item) => [item.slug, item]));
+  const knownSlugs = new Set([...catalog.keys(), ...PORTFOLIO_PROTOTYPES.map((site) => site.slug)]);
   const runtime = new Map(overrides.map((item) => [item.slug, item]));
 
   // Projetos criados pelo painel não existem no catálogo versionado: entram no
@@ -76,7 +73,7 @@ export function buildApprovedPortfolioEntries(
     const override = runtime.get(slug);
     if (!item && !site) return Boolean(override?.published);
     const approved = item
-      ? APPROVED_STATUSES.has(item.status ?? "") && item.live !== false
+      ? isPublicPortfolioCatalogItem(item)
       : Boolean(site?.indexable);
     return approved && (!override || override.published);
   });
@@ -87,7 +84,7 @@ export function buildApprovedPortfolioEntries(
     // Demonstrações editoriais são páginas públicas da 0WEB, não clientes
     // cadastrados. O sitemap permite a descoberta sem falsear o catálogo.
     ...INDEXABLE_0WEB_DEMOS
-      .filter((slug) => !slugs.includes(slug))
+      .filter((slug) => !slugs.includes(slug) && !catalog.has(slug))
       .filter((slug) => runtime.get(slug)?.published !== false)
       .map((slug) => ({
         path: `/portfolio/${slug}`,

@@ -2274,9 +2274,9 @@
     ],
     "subtitle": "Brechó de roupas e acessórios · compre, venda ou doe",
     "location": "Rua Loanda, 60 · Boneca do Iguaçu · São José dos Pinhais — PR",
-    "badge": "Projeto real",
+    "badge": "Projeto real · página de revisão",
     "metrics": "Segunda a domingo · 9h às 18h",
-    "summary": "Dona Garimpeira é um brechó de roupas e acessórios femininos, masculinos e infantis em São José dos Pinhais. Conheça a proposta e acompanhe as informações públicas da loja.",
+    "summary": "Dona Garimpeira é um brechó de roupas e acessórios femininos, masculinos e infantis em São José dos Pinhais. Conheça a proposta e acompanhe as informações públicas da loja. Página de revisão, sem atendimento digital habilitado.",
     "live": true,
     "indexable": false
   },
@@ -2344,6 +2344,7 @@
     "projectType": "landing",
     "status": "draft",
     "live": false,
+    "indexable": false,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2368,6 +2369,7 @@
     "projectType": "landing",
     "status": "draft",
     "live": false,
+    "indexable": false,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2534,6 +2536,7 @@
     "projectType": "landing",
     "status": "published",
     "live": true,
+    "indexable": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [

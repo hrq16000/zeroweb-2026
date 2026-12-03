@@ -3,6 +3,8 @@ import {
   buildApprovedPortfolioEntries,
   normalizePortfolioSitemapOverride,
 } from "./portfolio-sitemap.server";
+import { PORTFOLIO_PROTOTYPES } from "./portfolio-site-registry";
+import portfolioCatalog from "@/config/portfolio-catalog.json";
 
 test("sitemap do portfólio é derivado do catálogo aprovado", () => {
   const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
@@ -61,4 +63,43 @@ test("Dona Garimpeira permanece fora do sitemap enquanto o registro for draft", 
   const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
   expect(paths).not.toContain("/portfolio/dona-garimpeira-brecho");
   expect(new Set(paths).size).toBe(paths.length);
+});
+
+test("noindex explícito prevalece sobre publicação de catálogo e override runtime", () => {
+  const slug = "manu-pasteis";
+  const path = `/portfolio/${slug}`;
+  const catalog = [{ slug, status: "published", live: true, indexable: false }];
+  expect(buildApprovedPortfolioEntries([], catalog).map((entry) => entry.path)).not.toContain(path);
+  expect(buildApprovedPortfolioEntries([{ slug, published: true }], catalog).map((entry) => entry.path)).not.toContain(path);
+  expect(buildApprovedPortfolioEntries([], [{ ...catalog[0], indexable: true }]).map((entry) => entry.path)).toContain(path);
+});
+
+test("F1 — os sete drafts permanecem fora e JK permanece indexável", () => {
+  const drafts = [
+    "dona-garimpeira-brecho",
+    "salgados-da-fran",
+    "panificadora-doce-coracao-santo-antonio",
+    "infinito-spa",
+    "espaco-marli-nails-guaratuba",
+    "bpl-locacoes-de-brinquedos",
+    "toop-assados",
+  ];
+  const overrides = drafts.map((slug) => ({ slug, published: true }));
+  const paths = buildApprovedPortfolioEntries(overrides).map((entry) => entry.path);
+  for (const slug of drafts) {
+    expect(paths).not.toContain(`/portfolio/${slug}`);
+    expect(portfolioCatalog.find((item) => item.slug === slug)?.status).toBe("draft");
+    expect(portfolioCatalog.find((item) => item.slug === slug)?.indexable).toBe(false);
+    expect(PORTFOLIO_PROTOTYPES.find((item) => item.slug === slug)?.indexable).toBe(false);
+  }
+  expect(paths.filter((path) => path === "/portfolio/jk-delicias-gourmet")).toHaveLength(1);
+  expect(portfolioCatalog.find((item) => item.slug === "jk-delicias-gourmet")?.status).toBe("published");
+  expect(PORTFOLIO_PROTOTYPES.find((item) => item.slug === "jk-delicias-gourmet")?.indexable).toBe(true);
+});
+
+test("allowlist editorial não sobrepõe veto explícito do catálogo", () => {
+  const slug = "sao-francisco-pet-center";
+  const catalog = [{ slug, status: "draft", live: true, indexable: false }];
+  const entries = buildApprovedPortfolioEntries([{ slug, published: true }], catalog);
+  expect(entries.map((entry) => entry.path)).not.toContain(`/portfolio/${slug}`);
 });
