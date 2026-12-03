@@ -41,7 +41,7 @@
         "docs/portfolio/enrichment/leticia-reiche.json — fontes e verifiedAt registrados; telefone withheld"
       ],
       "PORTFOLIO_LOCAL_SEO_GATE": [
-        "canonical preview + noindex; localidade não publicada como fato confirmado"
+        "Canonical da demonstração editorial; localidade não publicada como fato confirmado."
       ],
       "PORTFOLIO_MEDIA_RICHNESS_GATE": [
         "SVGs autorais; galeria omitida por ausência de mídia autorizada"
@@ -50,7 +50,7 @@
         "desativado até autorização comercial"
       ],
       "PORTFOLIO_INDEXABILITY_GATE": [
-        "Demonstração pública por link direto, noindex; registro draft fora do catálogo e descoberta comercial."
+        "Indexação da demonstração editorial autorizada em 03/12; robots e sitemap implementados. Não equivale a aprovação comercial ou indexação Google."
       ]
     }
   },
@@ -81,7 +81,7 @@
     "notes": "Capturas 390/768/1440 e seleção interativa verificadas no candidato; novo acesso público autorizado pelo operador."
   },
   "blockers": [
-    "CLIENT_APPROVAL_PENDING: somente para promoção comercial oficial, indexação e ativação de canais de contato."
+    "CLIENT_APPROVAL_PENDING: somente para promoção comercial oficial e ativação de canais de contato."
   ],
   "warnings": [
     "Demonstração autoral 0WEB; não é site oficial nem marca aprovada.",
@@ -105,20 +105,20 @@
     }
   ],
   "publicationException": {
-    "date": "2026-12-02",
-    "mode": "public-demo-noindex",
+    "date": "2026-12-03",
+    "mode": "public-editorial-indexable",
     "ownerDirective": true,
     "authorizedPublicPresentation": true,
-    "indexable": false,
-    "followUp": "Publicar por link direto, sem contato, coleta, cadastro público ou associação oficial. Aprovação comercial separada."
+    "indexable": true,
+    "followUp": "Canonical editorial único por link direto e sitemap; sem contato, coleta ou associação oficial. Aprovação comercial separada."
   },
-  "lastUpdatedAt": "2026-12-02",
+  "lastUpdatedAt": "2026-12-03",
   "routeFile": "src/routes/portfolio-preview.leticia-reiche.tsx",
   "creativeBriefFile": "docs/portfolio/briefs/leticia-reiche.md",
   "notes": {
     "enrichment": "docs/portfolio/enrichment/leticia-reiche.json",
     "mediaPlan": "docs/portfolio/media-plans/leticia-reiche.json",
-    "decision": "Demonstração pública autorizada; validação do host na implantação. Comercial e indexação pendentes."
+    "decision": "Demonstração editorial indexável autorizada; validação Production pendente; comercial pendente."
   },
   "decision": "PUBLIC_DEMO_AUTHORIZED_COMMERCIAL_PENDING"
 }

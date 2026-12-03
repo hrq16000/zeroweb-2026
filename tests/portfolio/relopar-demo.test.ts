@@ -13,7 +13,7 @@ describe("Relopar public demonstration", () => {
     expect(page).toContain('Concluir simulação');
     expect(page).toContain('topic={title}');
     expect(page).not.toMatch(/<iframe|fetch\(|localStorage|sessionStorage|submitPublicLead|wa\.me/);
-    expect(route).toContain('noindex,nofollow,noarchive,noimageindex');
+    expect(route).toContain('index,follow,max-image-preview:large,max-snippet:-1');
     expect(route).toContain('conversionNarrativeEnabled={false}');
     expect(route).toContain('contactFloatingEnabled={false}');
     expect(contacts[slug].whatsapp).toBeNull();
@@ -23,8 +23,8 @@ describe("Relopar public demonstration", () => {
     const catalog = JSON.parse(read("src/config/portfolio-catalog.json"));
     const entry = catalog.find((item: {slug: string}) => item.slug === slug);
     expect(entry.status).toBe("draft");
-    expect(entry.indexable).toBe(false);
-    expect(read("src/lib/portfolio-site-registry.ts")).toMatch(/slug: "relopar"[^\n]+indexable: false/);
+    expect(entry.indexable).toBe(true);
+    expect(read("src/lib/portfolio-site-registry.ts")).toMatch(/slug: "relopar"[^\n]+indexable: true/);
     expect(read("src/routeTree.gen.ts")).toContain("./routes/portfolio.relopar");
     expect(read("public/images/relopar/logo.svg")).toContain("<svg");
     expect(read("public/images/relopar/social-og.svg")).toContain("<svg");

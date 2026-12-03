@@ -62,13 +62,13 @@ for (const c of clients) {
   const directContact = DIRECT_CONTACT.test(src);
   if (staticOverrides[c.clientKey]?.staticPresentation === true) {
     const item = catalog.find((entry) => entry.slug === c.slug);
-    // Explicitly authorized demo only: no conversion, no collect/redirect UI, not indexed.
+    // Explicitly authorized demo only: no conversion or collect/redirect UI; editorial indexing is independent.
     // Keep the backend/legacy registered destinations unchanged for future validation.
     const declaredStatic = src.includes(`data-client-key="${c.clientKey}"`) && src.includes('data-portfolio-conversion="static-info"');
     const noCapture = found.length === 0 && !/<(?:form|iframe)\b|data-funnel-cta|form\.jotform\.com/.test(src);
     rows.push({ slug: c.slug, clientKey: c.clientKey, variant: "static_info", directContact,
       contactEntry: Object.prototype.hasOwnProperty.call(contacts, c.clientKey), delivery: "INFORMATION_ONLY",
-      ok: declaredStatic && noCapture && !directContact && staticOverrides[c.clientKey]?.contactFloating?.enabled === false && item?.status === "draft" && item.indexable !== true });
+      ok: declaredStatic && noCapture && !directContact && staticOverrides[c.clientKey]?.contactFloating?.enabled === false && item?.status === "draft" && (item.indexable !== true || item.live === true) });
     continue;
   }
   const contactEntry = Object.prototype.hasOwnProperty.call(contacts, c.clientKey);

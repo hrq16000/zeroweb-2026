@@ -169,12 +169,12 @@ for (const client of clients) {
       componentSource,
     );
   const staticDemo = staticOverrides[client.clientKey]?.staticPresentation === true;
-  const hasStaticContract = catalogProject?.status === "draft" && catalogProject?.indexable !== true &&
+  const hasStaticContract = catalogProject?.status === "draft" && (catalogProject.indexable !== true || catalogProject.live === true) &&
     staticOverrides[client.clientKey]?.contactFloating?.enabled === false &&
     componentSource.includes(`data-client-key="${client.clientKey}"`) &&
     componentSource.includes('data-portfolio-conversion="static-info"') && !hasClientCta &&
     !/<(?:form|iframe)\b|data-funnel-cta|form\.jotform\.com|wa\.me|api\.whatsapp\.com/.test(componentSource);
-  if (staticDemo && !hasStaticContract) errors.push(`${label} contrato estático inválido (draft/noindex, sem captação, identidade própria)`);
+  if (staticDemo && !hasStaticContract) errors.push(`${label} contrato estático inválido (draft comercial, descoberta editorial coerente, sem captação, identidade própria)`);
   if (!staticDemo && !hasClientCta) {
     errors.push(`${label} nenhum CTA de funil próprio no componente do cliente`);
   }

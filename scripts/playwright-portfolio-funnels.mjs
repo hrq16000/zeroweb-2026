@@ -37,6 +37,7 @@ const shardCount = Math.max(1, Number(process.env.E2E_SHARD_COUNT || 1));
 const shardIndex = Math.max(0, Number(process.env.E2E_SHARD_INDEX || 0));
 
 const clients = JSON.parse(readFileSync("src/config/portfolio-clients.json", "utf8"));
+const catalog = JSON.parse(readFileSync("src/config/portfolio-catalog.json", "utf8"));
 const whatsappRegistry = JSON.parse(readFileSync("src/config/portfolio-whatsapp.json", "utf8"));
 const hostedForms = JSON.parse(readFileSync("src/config/portfolio-hosted-form-registry.json", "utf8")).forms ?? {};
 const DRY_RUN = process.env.E2E_DRY_RUN === "1";
@@ -112,6 +113,20 @@ function extractClientKey(body) {
     for (const value of Object.values(node)) stack.push(value);
   }
   return undefined;
+}
+
+async function validateDemoSeo(page, slug, robots) {
+  const entry = catalog.find(item => item.slug === slug);
+  if (!entry || entry.status !== "draft") throw new Error("demonstração deve preservar estado comercial draft");
+  const editorial = entry.live === true && entry.indexable === true;
+  const directives = (robots ?? "").toLowerCase().split(",").map(value => value.trim());
+  if (editorial ? (!directives.includes("index") || !directives.includes("follow") || directives.includes("noindex") || directives.includes("nofollow")) : !directives.includes("noindex")) {
+    throw new Error("robots divergente da autorização editorial");
+  }
+  const sitemap = await page.request.get(baseUrl.replace(/\/$/, "") + "/sitemap-portfolio.xml");
+  if (!sitemap.ok() || (await sitemap.text()).includes("<loc>https://0web.com.br/portfolio/" + slug + "</loc>") !== editorial) {
+    throw new Error("sitemap divergente da autorização editorial");
+  }
 }
 
 async function runTarget(target, viewport) {
@@ -200,8 +215,9 @@ async function runTarget(target, viewport) {
       await root.waitFor({ state: "visible", timeout: 15000 });
       const robots = (await page.locator('meta[name="robots"]').first().getAttribute("content") ?? "").toLowerCase();
       const bad = page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger="jotform"], iframe[data-funnel-provider="jotform"], a[href*="wa.me/"], a[href*="api.whatsapp.com"], a[href^="tel:"], form[data-client-key="' + target.clientKey + '"]');
-      if (!robots.includes("noindex") || await root.locator("h1").count() !== 1 || await bad.count() || await root.locator("form, iframe").count()) {
-        failures.push(`${id}: demonstração sem noindex/H1 ou com captação comercial ativa`);
+      await validateDemoSeo(page, target.slug, robots);
+      if (await root.locator("h1").count() !== 1 || await bad.count() || await root.locator("form, iframe").count()) {
+        failures.push(`${id}: demonstração sem H1 ou com captação comercial ativa`);
         return;
       }
       const anchors = await root.locator('a[href^="#"]').evaluateAll((nodes) => nodes.map(n => n.getAttribute("href")).filter(Boolean));
@@ -230,7 +246,7 @@ async function runTarget(target, viewport) {
         return;
       }
       staticInfoOk.push(id);
-      console.log(`✓ ${id} → demonstração noindex: navegação, mídia, ausência de captação e layout validados`);
+      console.log(`✓ ${id} → demonstração editorial: SEO, navegação, mídia, ausência de captação e layout validados`);
       return;
     }
 
@@ -266,10 +282,10 @@ async function runTarget(target, viewport) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(el => el.decode());
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-      if (!robots?.includes("noindex")) throw new Error("demonstração sem noindex");
+      await validateDemoSeo(page, target.slug, robots);
       if (serverErrors.length) throw new Error("erros HTTP 5xx durante demonstração");
       dryRunOk.push(id);
-      console.log(`✓ ${id} → ${viewport.width}px: CTA contextual, revisão, edição, reinício, Escape, imagem, noindex e ausência de captação`);
+      console.log(`✓ ${id} → ${viewport.width}px: CTA contextual, revisão, edição, reinício, Escape, imagem, SEO editorial e ausência de captação`);
       return;
     }
 

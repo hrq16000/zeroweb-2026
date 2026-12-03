@@ -72,7 +72,10 @@ export function authorityApplications(
     const project = entries.find((entry) => entry.slug === application.slug);
     const prototype = PORTFOLIO_PROTOTYPES.find((entry) => entry.slug === application.slug);
     const runtime = states[application.slug];
-    if (!project || !isPublicPortfolioCatalogItem(project) || prototype?.indexable === false)
+    // A vitrine pública também contém demonstrações; estes exemplos de aplicação
+    // têm uma seleção comercial própria mais estrita, sem promover um draft.
+    if (!project || String(project.status ?? "").trim().toLowerCase() === "draft" ||
+      !isPublicPortfolioCatalogItem(project) || prototype?.indexable === false)
       return [];
     if (runtime && (!runtime.published || runtime.lifecycle !== "published")) return [];
     return [

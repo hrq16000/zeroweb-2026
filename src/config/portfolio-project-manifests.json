@@ -1182,7 +1182,7 @@
             "src/lib/portfolio-site-registry.ts"
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "robots noindex until readiness and real QA"
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
           ]
         }
       },
@@ -1288,7 +1288,7 @@
       "blockers": [
         "Quiz de consulta removido; esta página não recebe pedidos nem simula encomendas.",
         "Cardápio, preços, disponibilidade e canal oficial de pedidos não confirmados.",
-        "Vínculo comercial e aprovação para indexação pendentes."
+        "Vínculo e aprovação comercial pendentes; descoberta editorial autorizada."
       ],
       "ownerRequired": [
         "Confirmar canal de pedidos, cardápio, preços, disponibilidade e condições de entrega/retirada.",
@@ -1306,7 +1306,15 @@
           "slug": "salgados-da-fran"
         }
       ],
-      "lastUpdatedAt": "2026-12-03"
+      "lastUpdatedAt": "2026-12-03",
+      "publicationException": {
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação.",
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
+      }
     },
     "panificadora-doce-coracao-santo-antonio": {
       "slug": "panificadora-doce-coracao-santo-antonio",
@@ -1340,7 +1348,7 @@
             "src/config/portfolio-discovery.json: aliases, categorias, produtos, localização completa; rota contém Google Maps Place ID, Instagram e Bakery schema."
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "Estado deliberado de demonstração: catálogo draft/live=false, robots noindex,nofollow e fora do sitemap até aprovação comercial explícita e confirmação dos canais oficiais. Canonical próprio preservado; indexação Google não afirmada."
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
           ]
         }
       },
@@ -1459,7 +1467,7 @@
       "blockers": [
         "Jotform recebe submissão sintética na conta 0WEB, mas não encaminha dados à padaria; removido da página pública.",
         "Destino operacional de pedidos, identidade oficial e aprovação comercial ainda não confirmados.",
-        "Manter página estática/noindex até validar o canal de atendimento."
+        "Manter página estática indexável editorialmente, sem captação, até validar o canal oficial de atendimento."
       ],
       "ownerRequired": [
         "Definir e testar o destino real das encomendas; confirmar quem recebe as submissões.",
@@ -1501,7 +1509,15 @@
         "enrichment": "docs/portfolio/enrichment/panificadora-doce-coracao-santo-antonio.json",
         "mediaPlan": "docs/portfolio/media-plans/panificadora-doce-coracao-santo-antonio.json"
       },
-      "lastUpdatedAt": "2026-12-03"
+      "lastUpdatedAt": "2026-12-03",
+      "publicationException": {
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação.",
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
+      }
     },
     "infinito-spa": {
       "slug": "infinito-spa",
@@ -1552,7 +1568,7 @@
             "Catalog, discovery aliases and site registry"
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "Unique canonical; intentional noindex until client approval"
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
           ]
         },
         "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md"
@@ -1595,7 +1611,7 @@
       "blockers": [
         "Persistência em public.lead_submissions não foi confirmada no banco Production; a migration e o código existem, mas a conexão Supabase 0WEB não está disponível para leitura.",
         "Handoff WhatsApp retorna HTTP 503; nenhum canal de atendimento foi validado.",
-        "Revisão e aprovação comercial de Roze pendentes; manter página estática e noindex."
+        "Revisão e aprovação comercial de Roze pendentes; manter página estática e indexável editorialmente, sem captação."
       ],
       "warnings": [
         "Formulário em espanhol removido da página pública até confirmação de persistência.",
@@ -1635,7 +1651,15 @@
         "evidence": "La promoción exige capturas reales, no-brand test y revisión visual."
       },
       "routeFile": "src/routes/portfolio.$slug.tsx",
-      "creativeBriefFile": "docs/portfolio/briefs/infinito-spa.md"
+      "creativeBriefFile": "docs/portfolio/briefs/infinito-spa.md",
+      "publicationException": {
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação.",
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
+      }
     },
     "espaco-marli-nails-guaratuba": {
       "slug": "espaco-marli-nails-guaratuba",
@@ -1673,6 +1697,9 @@
         "evidence": {
           "PORTFOLIO_ENTITY_GATE": [
             "docs/portfolio/enrichment/espaco-marli-nails-guaratuba.json: Place ID, endereço e homônimo desambiguado"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
           ]
         }
       },
@@ -1751,11 +1778,12 @@
         "brief": "docs/portfolio/briefs/espaco-marli-nails-guaratuba.md"
       },
       "publicationException": {
-        "date": "2026-11-26",
-        "mode": "public-demonstrative-landing",
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
         "ownerDirective": true,
-        "indexable": false,
-        "followUp": "Parametrize the client funnel and re-evaluate content, authorization, and indexability."
+        "indexable": true,
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google.",
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação."
       }
     },
     "bpl-locacoes-de-brinquedos": {
@@ -1784,7 +1812,7 @@
       "blockers": [
         "Pesquisa pública não encontrou fonte independente verificável da BPL; a informação disponível permanece restrita ao panfleto fornecido.",
         "Contato oficial, vínculo comercial, fotos reais e condições de locação não confirmados.",
-        "Manter página estática/noindex; não publicar formulário, preço ou disponibilidade."
+        "Manter página estática indexável editorialmente; não publicar formulário, preço ou disponibilidade."
       ],
       "ownerRequired": [
         "Fornecer fonte oficial verificável, contato comercial, endereço e condições atuais.",
@@ -1856,7 +1884,7 @@
             "src/config/portfolio-discovery.json"
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "Pendente validação antes de promover catálogo/robots/sitemap"
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
           ]
         }
       },
@@ -1949,11 +1977,12 @@
         "notes": "Revisão das capturas reais NO-BRAND de 390/1440 da execução 45132954644: composição distinta de Cantinho e Agropet na hierarquia, grades, topologia, narrativa e encerramento. Sobreposição de FAB mobile constatada nas capturas; corrigida nesta alteração, exigindo QA nova antes de READY."
       },
       "publicationException": {
-        "date": "2026-11-26",
-        "mode": "public-demonstrative-landing",
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
         "ownerDirective": true,
-        "indexable": false,
-        "followUp": "Parametrize the client funnel and re-evaluate content, authorization, and indexability."
+        "indexable": true,
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google.",
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação."
       }
     },
     "toop-assados": {
@@ -1989,7 +2018,11 @@
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
           "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
         },
-        "evidence": {}
+        "evidence": {
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
+          ]
+        }
       },
       "blockers": [
         "Formulário/simulador de pedidos removido; nenhuma encomenda é recebida nesta página.",
@@ -2159,11 +2192,12 @@
         "notes": "Revisão real das capturas 390/768/1440 e das duas capturas NO-BRAND. Toop mantém painel editorial claro, prato ilustrado, dois ledgers de escolha, simulador escuro e encerramento local; Your Brutus permanece com hero escuro, bloco de mídia próprio, seção de catálogo e grade de cards. Removidos nome, texto, imagens e saturação, as silhuetas, a geometria e o ritmo continuam claramente distintos. Nenhuma baseline foi alterada."
       },
       "publicationException": {
-        "date": "2026-11-26",
-        "mode": "public-demonstrative-landing",
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
         "ownerDirective": true,
-        "indexable": false,
-        "followUp": "Parametrize the client funnel and re-evaluate content, authorization, and indexability."
+        "indexable": true,
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google.",
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação."
       }
     },
     "garagem-girassol": {
@@ -2415,7 +2449,11 @@
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
           "PORTFOLIO_INDEXABILITY_GATE": "not_started"
         },
-        "evidence": {}
+        "evidence": {
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Diretriz explícita 03/12: indexação editorial autorizada; canonical próprio, robots index,follow e inclusão no sitemap implementados; validação Production pendente."
+          ]
+        }
       },
       "blockers": [
         "Aprovação comercial e canal oficial não confirmados; formulário antigo não ativado.",
@@ -2423,7 +2461,7 @@
         "Homologação visual e de indexabilidade comercial pendentes."
       ],
       "warnings": [
-        "Demonstração pública por link autorizado; noindex, sem captação ou envio.",
+        "Demonstração pública editorial indexável autorizada; sem captação ou envio.",
         "Simulação local não constitui lead nem atendimento."
       ],
       "ownerRequired": [
@@ -2438,9 +2476,13 @@
       },
       "notes": "Recuperação da branch original com 14 commits preservados. Contrato de composição ainda não promovido até QA perceptual.",
       "publicationException": {
-        "scope": "Demonstração pública não oficial; noindex; sem captação",
+        "scope": "Demonstração editorial 0WEB indexável, sem aprovação comercial nem ativação adicional de captação.",
         "authorizedBy": "Operador 0WEB",
-        "date": "2026-12-03"
+        "date": "2026-12-03",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
       }
     }
   }

@@ -30,3 +30,7 @@ As seis páginas permanecem como apresentações estáticas, acessíveis tecnica
 - CI do SHA 1e51c133: 200 jornadas dry-run ativas e 15/18 demonstrações passaram. Doce Coração falhou exclusivamente na decodificação de uma imagem em 390/768/1440; SVGs versionados foram conferidos e os três usos repetidos da pequena marca deixaram de adiar o carregamento. QA específico agora exige carregamento e decode das quatro imagens depois de navegar pelos CTAs, sem substituir baselines.
 - Reconciliação com main f554a713 (F3/JK): preservar os novos registros e caminhos de QA de outros projetos, aplicar somente as seis entradas e manter bloqueios de persistência legados de Infinito; teste atualizado para o fallback público vigente. Nenhuma alteração em JK, Relopar ou catálogo.
 - O gate de LCP proíbe marcar logotipos repetidos como eager. Mantido carregamento lazy da composição; ambos os QA aguardam `complete && naturalWidth > 0` (timeout 10s) e decode real após scroll, sem sucesso sintético. Imagem hero mantém prioridade única.
+
+
+## Atualização editorial F1 — 03/12/2026
+A decisão posterior do operador autoriza descoberta pública de todos os portfólios canônicos, inclusive estas seis apresentações. A política de noindex e exclusão do sitemap registrada neste histórico foi substituída por `live:true`, `indexable:true`, robots `index,follow` e sitemap. O status comercial Draft e a implementação estática sem captação, pedidos ou reservas permanecem íntegros. Esta autorização não implica aprovação comercial nem indexação efetiva pelo Google.

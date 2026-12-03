@@ -8,8 +8,11 @@ const slug = "panificadora-doce-coracao-santo-antonio";
 const dest = "seo-reports/doce-coracao-visual";
 const entry = JSON.parse(readFileSync("src/config/portfolio-catalog.json", "utf8")).find(c => c.slug === slug);
 assert.ok(entry, "projeto no catálogo");
-const demo = entry.status === "draft" && entry.indexable !== true;
-assert.ok(demo || (entry.status === "published" && entry.live === true), "estado comercial coerente");
+const demo = entry.status === "draft";
+const indexable = (demo && entry.live === true && entry.indexable === true) ||
+  (entry.status === "published" && entry.live === true && entry.indexable !== false);
+assert.ok((demo && (entry.indexable !== true || entry.live === true)) ||
+  (entry.status === "published" && entry.live === true), "estado comercial e editorial coerente");
 mkdirSync(dest, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const report = { checks: [], noBrand: { status: "REVIEW_REQUIRED", captures: [] } };
@@ -42,18 +45,18 @@ try {
       assert.match(await page.locator("h1").first().innerText(), /pão.*pausa.*coração/is);
       const robots = ((await page.locator('meta[name="robots"]').getAttribute("content")) || "")
         .toLowerCase().split(",").map(x => x.trim());
-      if (demo) {
-        assert.ok(robots.includes("noindex") && robots.includes("nofollow") && !robots.includes("index"),
-          "demonstração draft deve preservar noindex,nofollow");
+      if (!indexable) {
+        assert.ok(robots.includes("noindex") && !robots.includes("index"),
+          "revisão sem autorização editorial deve preservar noindex");
       } else {
         assert.ok(robots.includes("index") && robots.includes("follow") && !robots.includes("noindex") && !robots.includes("nofollow"),
-          "candidate publicado deve ser indexável");
+          "portfólio público deve ser indexável, inclusive demonstração editorial");
       }
       const sitemap = await context.request.get(base + "/sitemap-portfolio.xml");
       assert.equal(sitemap.status(), 200, "sitemap de portfólios disponível");
       const ownUrl = "https://0web.com.br/portfolio/" + slug;
-      assert.equal((await sitemap.text()).includes("<loc>" + ownUrl + "</loc>"), !demo,
-        "sitemap deve refletir exatamente o estado comercial");
+      assert.equal((await sitemap.text()).includes("<loc>" + ownUrl + "</loc>"), indexable,
+        "sitemap deve refletir a autorização de descoberta editorial");
       assert.equal(await page.locator('link[rel="canonical"]').first().getAttribute("href"),
         "https://0web.com.br/portfolio/" + slug);
       assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content") || "").includes(slug));

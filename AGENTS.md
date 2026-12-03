@@ -1,12 +1,14 @@
 # AGENTS.md — router do 0WEB
 
+**Diretriz de descoberta pública (03/12/2026 — operador):** toda página canônica de conteúdo público e todo portfólio publicamente acessível deve usar `index,follow`, canonical próprio e constar no sitemap correspondente. Demonstrações editoriais podem manter `status=draft` comercial com `live=true,indexable=true` explícitos; aviso não oficial, sem ativação de captação/canais não verificados nem dados inventados. A aprovação comercial, o estado do funil e a indexação efetiva pelo Google continuam separados. Administração, autenticação, dados privados, tokens, checkout/pedido, páginas de erro, filtros/duplicatas e previews não canônicos permanecem protegidos/fora do sitemap; não indexar páginas vazias ou gerar URLs doorway artificiais.
+
 ## Política enxuta de entrega e publicação — precedência (02/12/2026)
 
 Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
 
 - Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
 - Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
-- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Demonstração autoral com aviso inequívoco de não oficial, indexável quando explicitamente autorizada para apresentação pública, e sem captação/contatos não verificados pode ser publicada com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
 - Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
 
 ## Padrão obrigatório de lançamento de portfólio: R1 funcional

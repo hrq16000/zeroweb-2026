@@ -21,14 +21,18 @@ const REQUESTED_SLUG = process.argv[4] || process.env.PORTFOLIO_AUDIT_SLUG || ""
 
 const clients = JSON.parse(await readFile("src/config/portfolio-clients.json", "utf8"));
 const manifests = JSON.parse(await readFile("src/config/portfolio-project-manifests.json", "utf8")).projects ?? {};
+const catalog = JSON.parse(await readFile("src/config/portfolio-catalog.json", "utf8"));
+const publicDemo = (item) => item?.status === "draft" && item?.live === true && item?.indexable === true;
+const publicDemoSlugs = new Set(catalog.filter(publicDemo).map((item) => item.slug));
 const draftV4Slugs = new Set(
   Object.entries(manifests)
-    .filter(([, m]) => Number(m?.contractVersion ?? 0) >= 4 && m?.stage !== "published")
+    .filter(([slug, m]) => Number(m?.contractVersion ?? 0) >= 4 && m?.stage !== "published" && !publicDemoSlugs.has(slug))
     .map(([slug]) => slug),
 );
 // Novo projeto em draft nao pode ser tratado como URL publicada no monitor
 // HTTP; mesmo assim, seu eventual vazamento no sitemap ainda e falha P0.
-const auditedClients = clients.filter((client) => !draftV4Slugs.has(client.slug));
+const auditedClients = [...new Map([...clients, ...catalog.filter(publicDemo)].map((client) => [client.slug, client])).values()]
+  .filter((client) => !draftV4Slugs.has(client.slug));
 
 function decodeEntities(value = "") {
   return value
@@ -89,8 +93,9 @@ async function fetchText(url) {
 }
 
 async function auditClient(client, sitemapUrls) {
-  const url = `${FETCH_BASE}/portfolio/${client.slug}`;
-  const expectedCanonical = `${CANONICAL_BASE}/portfolio/${client.slug}`;
+  const path = client.path ?? `/portfolio/${client.slug}`;
+  const url = `${FETCH_BASE}${path}`;
+  const expectedCanonical = `${CANONICAL_BASE}${path}`;
   const expectedFetchUrl = url.replace(/\/$/, "");
   const failures = [];
   const warnings = [];
@@ -120,7 +125,7 @@ async function auditClient(client, sitemapUrls) {
     if (ogUrl && ogUrl !== expectedCanonical) failures.push(`og:url inválida: ${ogUrl}`);
     if (ogImage && !/^https:\/\//.test(ogImage)) failures.push(`og:image não absoluta: ${ogImage}`);
     if (!icon) failures.push("ícone próprio ausente (somente ícones globais encontrados)");
-    if (/Portfólio 0WEB/i.test(title)) failures.push("title herdou a marca 0WEB");
+    if (/Portfólio 0WEB/i.test(title) && !publicDemoSlugs.has(client.slug) && !client.editorial) failures.push("title herdou a marca 0WEB");
     if (!schema) failures.push("JSON-LD ausente ou inválido");
     if (!sitemapUrls.has(expectedCanonical)) failures.push("ausente do sitemap-portfolio.xml");
     if (title.length > 65) warnings.push(`title longo (${title.length})`);
@@ -179,6 +184,7 @@ const runtimeTargets = selectPortfolioRuntimeAuditTargets({
 const alreadyAudited = new Set(auditedClients.map((client) => client.slug));
 const auditTargets = [
   ...auditedClients,
+  ...(REQUESTED_SLUG ? [] : [{ slug: "leticia-reiche", path: "/portfolio-preview/leticia-reiche", editorial: true }]),
   ...[...runtimeTargets.runtimeSlugs, ...runtimeTargets.requestedExtraSlugs]
     .filter((slug) => !alreadyAudited.has(slug))
     .map((slug) => ({ slug })),

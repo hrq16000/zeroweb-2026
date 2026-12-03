@@ -21,7 +21,8 @@
     "image": "/images/sos-presentes-cosmeticos/cesta-lilas.png",
     "fallbackImage": "/images/sos-presentes-cosmeticos/cestas-feliz-aniversario.png",
     "metrics": "Pronta entrega e personalizados",
-    "summary": "Cestas, presentes, cosméticos, acessórios e canecas personalizadas para datas especiais em São José dos Pinhais."
+    "summary": "Cestas, presentes, cosméticos, acessórios e canecas personalizadas para datas especiais em São José dos Pinhais.",
+    "indexable": true
   },
   {
     "slug": "marido-de-aluguel",
@@ -43,7 +44,8 @@
     "image": "/images/mestre-dos-servicos-logo.jpg",
     "fallbackImage": "/images/mestre-dos-servicos-logo.jpg",
     "metrics": "Atendimento sob avaliação",
-    "summary": "Reparos, montagens e manutenção residencial com orientação clara para começar cada solicitação."
+    "summary": "Reparos, montagens e manutenção residencial com orientação clara para começar cada solicitação.",
+    "indexable": true
   },
   {
     "slug": "dyzpromo",
@@ -64,7 +66,8 @@
     "image": "/images/dyzpromo/acao-semaforo.jpeg",
     "fallbackImage": "/images/dyzpromo/logo-dyz-promo.webp",
     "metrics": "Planejamento por campanha",
-    "summary": "Ações promocionais presenciais com equipes, distribuição e planejamento para campanhas locais."
+    "summary": "Ações promocionais presenciais com equipes, distribuição e planejamento para campanhas locais.",
+    "indexable": true
   },
   {
     "slug": "emporio-lelecute",
@@ -85,7 +88,8 @@
     "image": "/images/emporio-lelecute/capa.webp",
     "fallbackImage": "/images/emporio-lelecute-og.webp",
     "metrics": "Personalização por ocasião",
-    "summary": "Lembrancinhas artesanais e presentes personalizados para transformar celebrações em memórias."
+    "summary": "Lembrancinhas artesanais e presentes personalizados para transformar celebrações em memórias.",
+    "indexable": true
   },
   {
     "slug": "rm-fretes",
@@ -106,7 +110,8 @@
     "image": "/images/rm-fretes-hero.webp",
     "fallbackImage": "/images/rm-fretes/anuncio-oficial.png",
     "metrics": "Orçamento por trajeto",
-    "summary": "Fretes, carretos e mudanças com coleta de informações para organizar cada trajeto."
+    "summary": "Fretes, carretos e mudanças com coleta de informações para organizar cada trajeto.",
+    "indexable": true
   },
   {
     "slug": "rj-servicos-drywall",
@@ -131,7 +136,8 @@
     "image": "/images/rj-servicos-drywall/acabamento-sala.webp",
     "fallbackImage": "/images/rj-servicos-drywall/hero-drywall.webp",
     "metrics": "Orçamento online",
-    "summary": "Site local para instalação, personalização e reparos em drywall, com funil de orçamento e experiência mobile-first."
+    "summary": "Site local para instalação, personalização e reparos em drywall, com funil de orçamento e experiência mobile-first.",
+    "indexable": true
   },
   {
     "slug": "paraiso-do-hot-dog",
@@ -152,7 +158,8 @@
     "image": "/images/paraiso-do-hot-dog/capa.webp",
     "fallbackImage": "/images/paraiso-do-hot-dog/capa-card.jpg",
     "metrics": "Combinações e adicionais",
-    "summary": "Cardápio de hot dogs com combinações, adicionais e opções para pedir em São José dos Pinhais."
+    "summary": "Cardápio de hot dogs com combinações, adicionais e opções para pedir em São José dos Pinhais.",
+    "indexable": true
   },
   {
     "slug": "renata-beauty",
@@ -173,7 +180,8 @@
     "image": "/images/renata-beauty-promo.webp",
     "fallbackImage": "/images/renata-beauty-icon.webp",
     "metrics": "Procedimentos por agendamento",
-    "summary": "Studio de beleza para cílios, unhas e procedimentos de autocuidado com atendimento sob agendamento."
+    "summary": "Studio de beleza para cílios, unhas e procedimentos de autocuidado com atendimento sob agendamento.",
+    "indexable": true
   },
   {
     "slug": "r_beauty",
@@ -194,7 +202,8 @@
     "image": "/images/r-beauty-cilios.jpg",
     "fallbackImage": "/images/r-beauty-icon.webp",
     "metrics": "Atendimento sob agendamento",
-    "summary": "Studio e spa para estética e autocuidado, com uma experiência pensada para cada momento."
+    "summary": "Studio e spa para estética e autocuidado, com uma experiência pensada para cada momento.",
+    "indexable": true
   },
   {
     "slug": "clinica-integrada",
@@ -215,7 +224,8 @@
     "image": "/images/clinica-integrada/hero-og.jpg",
     "fallbackImage": "/images/clinica-integrada/logo.svg",
     "metrics": "Atendimento integrado em saúde",
-    "summary": "Presença digital de Clínica Integrada de Saúde: uma clínica integrada, com informações de especialidades e jornada de atendimento."
+    "summary": "Presença digital de Clínica Integrada de Saúde: uma clínica integrada, com informações de especialidades e jornada de atendimento.",
+    "indexable": true
   },
   {
     "slug": "almeida-torres",
@@ -236,7 +246,8 @@
     "image": "/images/almeida-torres/hero-og.jpg",
     "fallbackImage": "/images/almeida-torres/logo.svg",
     "metrics": "Orientação jurídica e consultoria",
-    "summary": "Presença digital de Almeida Torres Advocacia: advocacia, com áreas de atuação e orientação inicial apresentadas de forma clara."
+    "summary": "Presença digital de Almeida Torres Advocacia: advocacia, com áreas de atuação e orientação inicial apresentadas de forma clara.",
+    "indexable": true
   },
   {
     "slug": "casa-nativa",
@@ -257,7 +268,8 @@
     "image": "/images/casa-nativa/hero-og.jpg",
     "fallbackImage": "/images/casa-nativa/logo.svg",
     "metrics": "Experiência gastronômica e reservas",
-    "summary": "Presença digital de Casa Nativa Bistrô: bistrô, com ambiente, experiência gastronômica e reserva como próximos passos."
+    "summary": "Presença digital de Casa Nativa Bistrô: bistrô, com ambiente, experiência gastronômica e reserva como próximos passos.",
+    "indexable": true
   },
   {
     "slug": "confeitaria-chyrley",
@@ -282,7 +294,8 @@
     "image": "/images/confeitaria-chyrley/capa.webp",
     "fallbackImage": "/images/confeitaria-chyrley/bolos.webp",
     "metrics": "Encomendas",
-    "summary": "Confeitaria artesanal da Chyrley para bolos, salgados, kits festa, docinhos e Copo da Felicidade em Rio Bonito."
+    "summary": "Confeitaria artesanal da Chyrley para bolos, salgados, kits festa, docinhos e Copo da Felicidade em Rio Bonito.",
+    "indexable": true
   },
   {
     "slug": "mp-festas-eventos",
@@ -307,7 +320,8 @@
     "image": "/images/mp-festas-eventos/capa.webp",
     "fallbackImage": "/images/mp-festas-eventos/galeria.webp",
     "metrics": "Agenda limitada",
-    "summary": "Decoração de festas na mesa, clássica e premium para aniversários, casamentos e eventos em Araucária e região."
+    "summary": "Decoração de festas na mesa, clássica e premium para aniversários, casamentos e eventos em Araucária e região.",
+    "indexable": true
   },
   {
     "slug": "studio-de-cilios",
@@ -331,7 +345,8 @@
     "image": "/images/studio-de-cilios/portfolio-1.webp",
     "fallbackImage": "/images/studio-de-cilios/portfolio-2.webp",
     "metrics": "Agendamento online",
-    "summary": "Studio especializado em Mega Brasileiro, Mega Egípcio, Mega Fox Eyes e Fio a Fio, com atendimento personalizado."
+    "summary": "Studio especializado em Mega Brasileiro, Mega Egípcio, Mega Fox Eyes e Fio a Fio, com atendimento personalizado.",
+    "indexable": true
   },
   {
     "slug": "refrigeracao-maresia",
@@ -355,7 +370,8 @@
     "image": "/images/refrigeracao-maresia/capa-card.jpg",
     "fallbackImage": "/images/refrigeracao-maresia/hero.png",
     "metrics": "Orçamento sob consulta",
-    "summary": "Presença digital da Refrigeração Maresia para atendimento de geladeiras e freezers, com peças originais, garantia de serviço e resposta rápida pelo WhatsApp."
+    "summary": "Presença digital da Refrigeração Maresia para atendimento de geladeiras e freezers, com peças originais, garantia de serviço e resposta rápida pelo WhatsApp.",
+    "indexable": true
   },
   {
     "slug": "ag-electrical-services",
@@ -380,7 +396,8 @@
     "image": "/images/ag-electrical-services/capa-card.jpg",
     "fallbackImage": "/images/ag-electrical-services/capa-marca.jpg",
     "metrics": "Orçamento técnico",
-    "summary": "Soluções integradas em elétrica geral, cabeamento UTP, CFTV, implantação de redes e organização de racks."
+    "summary": "Soluções integradas em elétrica geral, cabeamento UTP, CFTV, implantação de redes e organização de racks.",
+    "indexable": true
   },
   {
     "slug": "vila-da-capivara",
@@ -405,7 +422,8 @@
     "image": "/images/vila-da-capivara/capa.webp",
     "fallbackImage": "/images/vila-da-capivara/editorial.webp",
     "metrics": "Kits para 10 a 100 pessoas",
-    "summary": "Bolos personalizados, brigadeiros gourmet, salgados e kits festa da Vila da Capivara em Campo Comprido, Curitiba."
+    "summary": "Bolos personalizados, brigadeiros gourmet, salgados e kits festa da Vila da Capivara em Campo Comprido, Curitiba.",
+    "indexable": true
   },
   {
     "slug": "lk-alvenaria",
@@ -430,7 +448,8 @@
     "image": "/images/lk-alvenaria/portfolio.webp",
     "fallbackImage": "/images/lk-alvenaria/perfil.webp",
     "metrics": "Contrato e garantia",
-    "summary": "Empreiteiro de obra civil para fundação, alvenaria, concretagem, revestimentos, drywall, calçadas e reformas."
+    "summary": "Empreiteiro de obra civil para fundação, alvenaria, concretagem, revestimentos, drywall, calçadas e reformas.",
+    "indexable": true
   },
   {
     "slug": "lucas-arruma-maquina-lavar",
@@ -454,7 +473,8 @@
     "image": "/images/lucas-arruma-maquina-lavar/capa-card.jpg",
     "fallbackImage": "/images/lucas-arruma-maquina-lavar/vitrine.png",
     "metrics": "Atendimento com garantia",
-    "summary": "Lucas resolve problemas de máquinas de lavar com diagnóstico, manutenção e atendimento com garantia."
+    "summary": "Lucas resolve problemas de máquinas de lavar com diagnóstico, manutenção e atendimento com garantia.",
+    "indexable": true
   },
   {
     "slug": "paulo-mestre-de-obras",
@@ -481,7 +501,8 @@
     "image": "/images/paulo-mestre-de-obras/hero-v2.png",
     "fallbackImage": "/images/paulo-mestre-de-obras/logo.webp",
     "metrics": "Orçamento personalizado",
-    "summary": "Serviços de pedreiro e azulejista para elétrica, hidráulica, pisos, revestimentos, portas, janelas e pequenas reformas."
+    "summary": "Serviços de pedreiro e azulejista para elétrica, hidráulica, pisos, revestimentos, portas, janelas e pequenas reformas.",
+    "indexable": true
   },
   {
     "slug": "ecommerce-on",
@@ -507,7 +528,8 @@
     "image": "/images/ecommerce-on/servicos.webp",
     "fallbackImage": "/images/ecommerce-on/logo.webp",
     "metrics": "Estratégia desde 2015",
-    "summary": "Agência digital para SEO, lojas virtuais, redes sociais, tráfego pago, conteúdo, automação e estratégia de comunicação."
+    "summary": "Agência digital para SEO, lojas virtuais, redes sociais, tráfego pago, conteúdo, automação e estratégia de comunicação.",
+    "indexable": true
   },
   {
     "slug": "no-brilho-higienizacao",
@@ -532,7 +554,8 @@
     "image": "/images/no-brilho-higienizacao/capa-card.jpg",
     "fallbackImage": "/images/no-brilho-higienizacao/vitrine.png",
     "metrics": "Atendimento a domicílio",
-    "summary": "Higienização profissional de sofás, colchões, cadeiras, poltronas, tapetes, carpetes e bancos automotivos."
+    "summary": "Higienização profissional de sofás, colchões, cadeiras, poltronas, tapetes, carpetes e bancos automotivos.",
+    "indexable": true
   },
   {
     "slug": "salao-da-marcia",
@@ -557,7 +580,8 @@
     "image": "/images/salao-da-marcia/capa-card.jpg",
     "fallbackImage": "/images/salao-da-marcia/capa-marca.jpg",
     "metrics": "Agendamento de horários",
-    "summary": "Salão da Marcia com depilação com cera, progressiva, cortes, hidratação, mechas, pé e mão."
+    "summary": "Salão da Marcia com depilação com cera, progressiva, cortes, hidratação, mechas, pé e mão.",
+    "indexable": true
   },
   {
     "slug": "espaco-cih-luh",
@@ -582,7 +606,8 @@
     "image": "/images/espaco-cih-luh/promocao.webp",
     "fallbackImage": "/images/espaco-cih-luh/promocao.webp",
     "metrics": "10% OFF nas 10 primeiras vagas",
-    "summary": "Espaço CIH & LUH com alongamento em gel, reconstruções, pedicure tradicional, pedicure em gel e cuidados podológicos."
+    "summary": "Espaço CIH & LUH com alongamento em gel, reconstruções, pedicure tradicional, pedicure em gel e cuidados podológicos.",
+    "indexable": true
   },
   {
     "slug": "diego-montador-moveis",
@@ -606,7 +631,8 @@
     "image": "/images/diego-montador-moveis/capa.webp",
     "fallbackImage": "/images/diego-montador-moveis/capa.webp",
     "metrics": "Atendimento sob agendamento",
-    "summary": "Montagem e desmontagem de móveis, consertos, adaptações, instalações de TV, persianas, varões, tomadas, chuveiros e torneiras."
+    "summary": "Montagem e desmontagem de móveis, consertos, adaptações, instalações de TV, persianas, varões, tomadas, chuveiros e torneiras.",
+    "indexable": true
   },
   {
     "slug": "aguia-sul-sinalizacao",
@@ -630,7 +656,8 @@
     "image": "/images/aguia-sul-sinalizacao/logo.webp",
     "fallbackImage": "/images/aguia-sul-sinalizacao/logo.webp",
     "metrics": "Orçamento sem compromisso",
-    "summary": "Pintura de estacionamentos, demarcação de vagas, faixas, setas, carga e descarga, pintura imobiliária e estruturas industriais."
+    "summary": "Pintura de estacionamentos, demarcação de vagas, faixas, setas, carga e descarga, pintura imobiliária e estruturas industriais.",
+    "indexable": true
   },
   {
     "slug": "eletrovale-eletromecanica",
@@ -655,7 +682,8 @@
     "image": "/images/eletrovale-eletromecanica/equipamentos.webp",
     "fallbackImage": "/images/eletrovale-eletromecanica/equipamentos.webp",
     "metrics": "Atendimento técnico",
-    "summary": "Manutenção e rebobinamento de bombas, motores, motoredutores, motofreios e equipamentos eletromecânicos."
+    "summary": "Manutenção e rebobinamento de bombas, motores, motoredutores, motofreios e equipamentos eletromecânicos.",
+    "indexable": true
   },
   {
     "slug": "eletro-solucoes-eficazes",
@@ -679,7 +707,8 @@
     "image": "/images/eletro-solucoes-eficazes/servicos.webp",
     "fallbackImage": "/images/eletro-solucoes-eficazes/servicos.webp",
     "metrics": "Atendimento rápido",
-    "summary": "Instalações, iluminação, manutenção elétrica, automação residencial, predial e industrial, consultoria e projetos."
+    "summary": "Instalações, iluminação, manutenção elétrica, automação residencial, predial e industrial, consultoria e projetos.",
+    "indexable": true
   },
   {
     "slug": "eisenfer-tubos-acos",
@@ -704,7 +733,8 @@
     "image": "/images/eisenfer-tubos-acos/capa-card.jpg",
     "fallbackImage": "/images/eisenfer-tubos-acos/tubos.webp",
     "metrics": "Cotação especializada",
-    "summary": "Venda de tubos quadrados, retangulares, redondos, perfis, chapas lisas e frisadas e telhas TP40 simples e sanduíche."
+    "summary": "Venda de tubos quadrados, retangulares, redondos, perfis, chapas lisas e frisadas e telhas TP40 simples e sanduíche.",
+    "indexable": true
   },
   {
     "slug": "mary-diarista",
@@ -728,7 +758,8 @@
     "image": "/images/mary-diarista/servicos.webp",
     "fallbackImage": "/images/mary-diarista/servicos.webp",
     "metrics": "Quintas-feiras disponíveis",
-    "summary": "Diárias de até 4, 6 ou 8 horas, pós-obra, pós-mudança e personal organizer com agenda semanal, quinzenal ou esporádica."
+    "summary": "Diárias de até 4, 6 ou 8 horas, pós-obra, pós-mudança e personal organizer com agenda semanal, quinzenal ou esporádica.",
+    "indexable": true
   },
   {
     "slug": "acai-total-araucaria",
@@ -752,7 +783,8 @@
     "image": "/images/acai-total-araucaria/acai.webp",
     "fallbackImage": "/images/acai-total-araucaria/logo.webp",
     "metrics": "Cardápio digital",
-    "summary": "Açaí caprichado com frutas, cremes e complementos para pedir agora e receber no conforto de casa."
+    "summary": "Açaí caprichado com frutas, cremes e complementos para pedir agora e receber no conforto de casa.",
+    "indexable": true
   },
   {
     "slug": "santos-montador-de-moveis",
@@ -777,7 +809,8 @@
     "image": "/images/santos-montador-de-moveis/hero.webp",
     "fallbackImage": "/images/santos-montador-de-moveis/hero.webp",
     "metrics": "Orçamento sem compromisso",
-    "summary": "Montagem e desmontagem de móveis, pintura interna, pequenos reparos elétricos, limpeza de caixa d'água e instalação de cortinas e persianas."
+    "summary": "Montagem e desmontagem de móveis, pintura interna, pequenos reparos elétricos, limpeza de caixa d'água e instalação de cortinas e persianas.",
+    "indexable": true
   },
   {
     "slug": "marmitaria-dom-diego",
@@ -797,7 +830,8 @@
     "location": "Jardim Itália · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Marmitas e almoço para a rotina",
-    "summary": "Marmitaria Dom Diego em São José dos Pinhais — PR: marmitas e almoço do dia preparados para a rotina, com cardápio prático e pedidos combinados diretamente com a casa."
+    "summary": "Marmitaria Dom Diego em São José dos Pinhais — PR: marmitas e almoço do dia preparados para a rotina, com cardápio prático e pedidos combinados diretamente com a casa.",
+    "indexable": true
   },
   {
     "slug": "beto-pasteis",
@@ -817,7 +851,8 @@
     "location": "Jardim Itália · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Pastéis com tradição no bairro",
-    "summary": "Beto Pastéis em São José dos Pinhais — PR: pastéis com tradição no bairro, massa crocante e recheios preparados na hora para lanche, jantar ou encomenda."
+    "summary": "Beto Pastéis em São José dos Pinhais — PR: pastéis com tradição no bairro, massa crocante e recheios preparados na hora para lanche, jantar ou encomenda.",
+    "indexable": true
   },
   {
     "slug": "woodhouse-hamburgueres",
@@ -837,7 +872,8 @@
     "location": "Jardim Itália · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Hambúrgueres grelhados e petiscos",
-    "summary": "Woodhouse Hambúrgueres em São José dos Pinhais — PR: hambúrgueres grelhados, petiscos e combos preparados na hora para pedidos no local ou entrega combinada."
+    "summary": "Woodhouse Hambúrgueres em São José dos Pinhais — PR: hambúrgueres grelhados, petiscos e combos preparados na hora para pedidos no local ou entrega combinada.",
+    "indexable": true
   },
   {
     "slug": "dlara-pizzaria",
@@ -858,7 +894,8 @@
     "location": "Jardim Itália · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Pizzas, esfihas e lanches para pedir",
-    "summary": "Presença digital de D’Lara Pizzaria, Esfiharia e Hamburgueria: Pizzas, esfihas e lanches para pedir."
+    "summary": "Presença digital de D’Lara Pizzaria, Esfiharia e Hamburgueria: Pizzas, esfihas e lanches para pedir.",
+    "indexable": true
   },
   {
     "slug": "toquinho-de-gente-brecho",
@@ -878,7 +915,8 @@
     "location": "Sítio Cercado · Curitiba — PR",
     "badge": "Projeto real",
     "metrics": "Moda circular para adultos e crianças",
-    "summary": "Presença digital de Toquinho de Gente Brechó Adulto e Infantil: vitrine digital para moda circular adulta e infantil no Sítio Cercado."
+    "summary": "Presença digital de Toquinho de Gente Brechó Adulto e Infantil: vitrine digital para moda circular adulta e infantil no Sítio Cercado.",
+    "indexable": true
   },
   {
     "slug": "reuse-house-brecho",
@@ -898,7 +936,8 @@
     "location": "Jardim das Américas · Curitiba — PR",
     "badge": "Projeto real",
     "metrics": "Garimpo consciente no Jardim das Américas",
-    "summary": "Presença digital de REuse House Brechó: presença digital para brechó de moda sustentável no Jardim das Américas."
+    "summary": "Presença digital de REuse House Brechó: presença digital para brechó de moda sustentável no Jardim das Américas.",
+    "indexable": true
   },
   {
     "slug": "brecho-sao-francisco",
@@ -918,7 +957,8 @@
     "location": "São Francisco · Curitiba — PR",
     "badge": "Projeto real",
     "metrics": "Roupas e acessórios com história",
-    "summary": "Presença digital de Brechó São Francisco: catálogo digital para roupas, acessórios e peças de segunda mão no bairro São Francisco."
+    "summary": "Presença digital de Brechó São Francisco: catálogo digital para roupas, acessórios e peças de segunda mão no bairro São Francisco.",
+    "indexable": true
   },
   {
     "slug": "angel-mix-brecho",
@@ -938,7 +978,8 @@
     "location": "Novo Mundo · Curitiba — PR",
     "badge": "Projeto real",
     "metrics": "Garimpo de moda no Novo Mundo",
-    "summary": "Presença digital de Angel Mix Brechó: vitrine digital para um pequeno brechó de moda no Novo Mundo."
+    "summary": "Presença digital de Angel Mix Brechó: vitrine digital para um pequeno brechó de moda no Novo Mundo.",
+    "indexable": true
   },
   {
     "slug": "guaratuba-sabores-da-baia",
@@ -958,7 +999,8 @@
     "location": "Centro · Guaratuba — PR",
     "badge": "Projeto real",
     "metrics": "Cozinha caiçara para a rotina e a temporada",
-    "summary": "Presença digital de Sabores da Baía: cardápio e presença digital para um pequeno restaurante de Guaratuba."
+    "summary": "Presença digital de Sabores da Baía: cardápio e presença digital para um pequeno restaurante de Guaratuba.",
+    "indexable": true
   },
   {
     "slug": "guaratuba-oficina-nautica",
@@ -978,7 +1020,8 @@
     "location": "Piçarras · Guaratuba — PR",
     "badge": "Projeto real",
     "metrics": "Manutenção e cuidado para embarcações",
-    "summary": "Presença digital de Oficina Náutica Guaratuba: landing page para um prestador náutico local."
+    "summary": "Presença digital de Oficina Náutica Guaratuba: landing page para um prestador náutico local.",
+    "indexable": true
   },
   {
     "slug": "guaratuba-atelie-presentes",
@@ -998,7 +1041,8 @@
     "location": "Cohapar · Guaratuba — PR",
     "badge": "Projeto real",
     "metrics": "Presentes artesanais com identidade local",
-    "summary": "Presença digital de Ateliê Encanto da Baía: catálogo para presentes e artesanato de bairro em Guaratuba."
+    "summary": "Presença digital de Ateliê Encanto da Baía: catálogo para presentes e artesanato de bairro em Guaratuba.",
+    "indexable": true
   },
   {
     "slug": "guaratuba-reparos-residenciais",
@@ -1018,7 +1062,8 @@
     "location": "Brejatuba · Guaratuba — PR",
     "badge": "Projeto real",
     "metrics": "Pequenos reparos para casas e comércios",
-    "summary": "Presença digital de Reparos do Litoral: serviço local para reparos residenciais e comerciais em Guaratuba."
+    "summary": "Presença digital de Reparos do Litoral: serviço local para reparos residenciais e comerciais em Guaratuba.",
+    "indexable": true
   },
   {
     "slug": "mirassol-delicias-caseiras",
@@ -1038,7 +1083,8 @@
     "location": "Centro · Mirassol — SP",
     "badge": "Projeto real",
     "metrics": "Bolos e salgados para celebrar",
-    "summary": "Presença digital de Delícias Caseiras Mirassol: catálogo para uma produção caseira de bolos e salgados em Mirassol."
+    "summary": "Presença digital de Delícias Caseiras Mirassol: catálogo para uma produção caseira de bolos e salgados em Mirassol.",
+    "indexable": true
   },
   {
     "slug": "mirassol-conserta-celular",
@@ -1058,7 +1104,8 @@
     "location": "São Bernardo · Mirassol — SP",
     "badge": "Projeto real",
     "metrics": "Assistência técnica clara e próxima",
-    "summary": "Presença digital de Conserta Mirassol: landing page para assistência técnica de bairro em Mirassol."
+    "summary": "Presença digital de Conserta Mirassol: landing page para assistência técnica de bairro em Mirassol.",
+    "indexable": true
   },
   {
     "slug": "bh-barreiro-marmitas",
@@ -1078,7 +1125,8 @@
     "location": "Barreiro · Belo Horizonte — MG",
     "badge": "Projeto real",
     "metrics": "Almoço caseiro para a semana",
-    "summary": "Presença digital de Marmitas do Barreiro: cardápio para uma marmitaria de bairro em Belo Horizonte."
+    "summary": "Presença digital de Marmitas do Barreiro: cardápio para uma marmitaria de bairro em Belo Horizonte.",
+    "indexable": true
   },
   {
     "slug": "uberlandia-eletrica-residencial",
@@ -1098,7 +1146,8 @@
     "location": "Bairro Brasil · Uberlândia — MG",
     "badge": "Projeto real",
     "metrics": "Instalações e manutenção elétrica",
-    "summary": "Presença digital de Elétrica Bairro Brasil: página de serviço para eletricista de bairro em Uberlândia."
+    "summary": "Presença digital de Elétrica Bairro Brasil: página de serviço para eletricista de bairro em Uberlândia.",
+    "indexable": true
   },
   {
     "slug": "lolipa-arte-em-festas",
@@ -1119,7 +1168,8 @@
     "location": "Curitiba — PR",
     "badge": "Projeto real",
     "metrics": "Portfólio da marca",
-    "summary": "Presença digital da Lolipa Arte em Festas Decor, com galeria de decorações, serviços sob medida e mimos exclusivos informados pela marca."
+    "summary": "Presença digital da Lolipa Arte em Festas Decor, com galeria de decorações, serviços sob medida e mimos exclusivos informados pela marca.",
+    "indexable": true
   },
   {
     "slug": "confeitaria-sabor-da-realeza",
@@ -1140,7 +1190,8 @@
     "location": "Uberaba — MG",
     "badge": "Projeto real",
     "metrics": "Encomendas para festas e eventos",
-    "summary": "Presença digital da Confeitaria Sabor da Realeza, com bolos, doces, salgados e encomendas para festas e eventos."
+    "summary": "Presença digital da Confeitaria Sabor da Realeza, com bolos, doces, salgados e encomendas para festas e eventos.",
+    "indexable": true
   },
   {
     "slug": "premium-envelopamentos",
@@ -1161,7 +1212,8 @@
     "location": "Curitiba e região — PR",
     "badge": "Projeto real",
     "metrics": "Orçamento sob medida",
-    "summary": "Presença digital da Premium Envelopamentos para plotagem de móveis, envelopamento de geladeiras e soluções de comunicação visual em Curitiba e região."
+    "summary": "Presença digital da Premium Envelopamentos para plotagem de móveis, envelopamento de geladeiras e soluções de comunicação visual em Curitiba e região.",
+    "indexable": true
   },
   {
     "slug": "miro-tech",
@@ -1183,7 +1235,8 @@
     "location": "Bairro Academia · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Atendimento sob medida",
-    "summary": "Presença digital da MIRO TECH para manutenção de TVs, computadores, micro-ondas e recuperação de dados de HD em São José dos Pinhais."
+    "summary": "Presença digital da MIRO TECH para manutenção de TVs, computadores, micro-ondas e recuperação de dados de HD em São José dos Pinhais.",
+    "indexable": true
   },
   {
     "slug": "galileu-locacao-brinquedos",
@@ -1207,7 +1260,8 @@
     "image": "/images/galileu-locacao-brinquedos/capa-card.jpg",
     "fallbackImage": "/images/galileu-locacao-brinquedos/logo.png",
     "metrics": "Orçamento para eventos",
-    "summary": "Presença digital da Galileu Locação de Brinquedos para festas e eventos, com tobogã inflável, cama elástica, piscina de bolinhas e outras atrações."
+    "summary": "Presença digital da Galileu Locação de Brinquedos para festas e eventos, com tobogã inflável, cama elástica, piscina de bolinhas e outras atrações.",
+    "indexable": true
   },
   {
     "slug": "lj-cleaning",
@@ -1230,7 +1284,8 @@
     "metrics": "Orçamento sob medida",
     "summary": "Presença digital da L&J Cleaning para higienização de sofás, cadeiras, colchões, tapetes, carpetes, puffs e interiores automotivos.",
     "image": "/images/lj-cleaning/capa-card.jpg",
-    "fallbackImage": "/images/lj-cleaning/logo.png"
+    "fallbackImage": "/images/lj-cleaning/logo.png",
+    "indexable": true
   },
   {
     "slug": "manu-pasteis",
@@ -1251,7 +1306,8 @@
     "location": "São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Cardápio online",
-    "summary": "Presença digital da Manu Pastéis, com cardápio online, horários de funcionamento e formas de pagamento para pedidos de pastéis."
+    "summary": "Presença digital da Manu Pastéis, com cardápio online, horários de funcionamento e formas de pagamento para pedidos de pastéis.",
+    "indexable": true
   },
   {
     "slug": "liz-moraes-nail-designer",
@@ -1273,7 +1329,8 @@
     "location": "Centro · São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Agendamento pelo WhatsApp",
-    "summary": "Presença digital da Liz Moraes Nail Designer no Centro de São José dos Pinhais, com manicure, pedicure, spa dos pés, esmaltação em gel e alongamento molde F1."
+    "summary": "Presença digital da Liz Moraes Nail Designer no Centro de São José dos Pinhais, com manicure, pedicure, spa dos pés, esmaltação em gel e alongamento molde F1.",
+    "indexable": true
   },
   {
     "slug": "assistencia-microondas-santos",
@@ -1295,7 +1352,8 @@
     "location": "São José dos Pinhais — PR",
     "badge": "Projeto real",
     "metrics": "Atendimento sob avaliação",
-    "summary": "Presença digital da Assistência Técnica Microondas Santos para conserto a domicílio, restauração contra ferrugem e venda de modelos revisados de micro-ondas."
+    "summary": "Presença digital da Assistência Técnica Microondas Santos para conserto a domicílio, restauração contra ferrugem e venda de modelos revisados de micro-ondas.",
+    "indexable": true
   },
   {
     "slug": "artesanatos-darleia-oliveira",
@@ -1318,7 +1376,8 @@
     "badge": "Projeto real",
     "metrics": "Pedidos sob consulta",
     "summary": "Presença digital da Artesanatos Darléia Oliveira para coadores de café 100% algodão, reutilizáveis e feitos à mão.",
-    "image": "/images/artesanatos-darleia-oliveira/capa-card.jpg"
+    "image": "/images/artesanatos-darleia-oliveira/capa-card.jpg",
+    "indexable": true
   },
   {
     "slug": "thays-camilla",
@@ -1340,7 +1399,8 @@
     "badge": "Projeto real",
     "metrics": "Kit promocional R$ 59,90",
     "summary": "Presença digital da Thays Camilla para canecas e azulejos personalizados, com kit promocional de caneca + azulejo 15x15 cm.",
-    "image": "/images/thays-camilla/capa-card.jpg"
+    "image": "/images/thays-camilla/capa-card.jpg",
+    "indexable": true
   },
   {
     "slug": "fernanda-amaral-drywall",
@@ -1363,7 +1423,8 @@
     "location": "Curitiba e região — PR",
     "badge": "Projeto real",
     "metrics": "Orçamento por demanda",
-    "summary": "Presença digital da Fernanda & Amaral para instalação de drywall, pinturas, reformas em geral, móveis e madeira, corte de grama e pequenos fretes."
+    "summary": "Presença digital da Fernanda & Amaral para instalação de drywall, pinturas, reformas em geral, móveis e madeira, corte de grama e pequenos fretes.",
+    "indexable": true
   },
   {
     "slug": "denise-gomes-psicologa",
@@ -1387,7 +1448,8 @@
     "image": "/images/denise-gomes-psicologa/hero-og.jpg",
     "fallbackImage": "/images/denise-gomes-psicologa/logo.png",
     "metrics": "Agendamento de avaliação",
-    "summary": "Atendimento e avaliação psicológica com Denise Gomes, CRP 08/22352, para adultos em São José dos Pinhais, com acolhimento para questões como ansiedade, burnout e relacionamentos."
+    "summary": "Atendimento e avaliação psicológica com Denise Gomes, CRP 08/22352, para adultos em São José dos Pinhais, com acolhimento para questões como ansiedade, burnout e relacionamentos.",
+    "indexable": true
   },
   {
     "slug": "ton-e-cor",
@@ -1411,7 +1473,8 @@
     "image": "/images/ton-e-cor/hero-og.jpg",
     "fallbackImage": "/images/ton-e-cor/logo.png",
     "metrics": "Orçamento por demanda",
-    "summary": "Presença digital da Ton & Cor para pintura em geral, pequenos serviços de alvenaria e hidráulica, limpeza de telhado e reparos em geral."
+    "summary": "Presença digital da Ton & Cor para pintura em geral, pequenos serviços de alvenaria e hidráulica, limpeza de telhado e reparos em geral.",
+    "indexable": true
   },
   {
     "slug": "raphael-construcoes",
@@ -1438,7 +1501,8 @@
     "image": "/images/raphael-construcoes/hero-og.jpg",
     "fallbackImage": "/images/raphael-construcoes/logo.png",
     "metrics": "Orçamento por demanda",
-    "summary": "Raphael Construções apresenta soluções para construção, engenharia, impermeabilização, reformas, instalações, demolição, pintura e acabamentos."
+    "summary": "Raphael Construções apresenta soluções para construção, engenharia, impermeabilização, reformas, instalações, demolição, pintura e acabamentos.",
+    "indexable": true
   },
   {
     "slug": "jc-revestimentos",
@@ -1464,7 +1528,8 @@
     "image": "/images/jc-revestimentos/hero-v2.png",
     "fallbackImage": "/images/jc-revestimentos/hero-v2.png",
     "metrics": "Orçamento por demanda",
-    "summary": "JC Revestimentos fornece textura projetada, grafiato, textura lisa, massa corrida, massa acrílica e massa niveladora em Uberaba, Curitiba."
+    "summary": "JC Revestimentos fornece textura projetada, grafiato, textura lisa, massa corrida, massa acrílica e massa niveladora em Uberaba, Curitiba.",
+    "indexable": true
   },
   {
     "slug": "hbk-iluminacao-led",
@@ -1488,7 +1553,8 @@
     "image": "/images/hbk-iluminacao-led/hero-og.jpg",
     "fallbackImage": "/images/hbk-iluminacao-led/logo.png",
     "metrics": "Orçamento por demanda",
-    "summary": "HBK Iluminação LED Atacadão oferece produtos LED, orientação técnica e condições especiais para clientes finais em construção e reforma."
+    "summary": "HBK Iluminação LED Atacadão oferece produtos LED, orientação técnica e condições especiais para clientes finais em construção e reforma.",
+    "indexable": true
   },
   {
     "slug": "heloa-gas",
@@ -1512,7 +1578,8 @@
     "image": "/images/heloa-gas/hero-og.jpg",
     "fallbackImage": "/images/heloa-gas/logo.png",
     "metrics": "Pedido pelo atendimento",
-    "summary": "Heloá Gás entrega botijão de gás 13kg e água mineral de 20 litros em Vila Vicente Macedo e região, em Piraquara — PR."
+    "summary": "Heloá Gás entrega botijão de gás 13kg e água mineral de 20 litros em Vila Vicente Macedo e região, em Piraquara — PR.",
+    "indexable": true
   },
   {
     "slug": "sscons",
@@ -1539,7 +1606,8 @@
     "image": "/images/sscons/capa-card.jpg",
     "fallbackImage": "/images/sscons/social.jpg",
     "metrics": "Orçamento personalizado",
-    "summary": "Carpintaria, obras, alvenaria, pintura, reforma e azulejo — da fundação ao acabamento, em Curitiba e Região Metropolitana."
+    "summary": "Carpintaria, obras, alvenaria, pintura, reforma e azulejo — da fundação ao acabamento, em Curitiba e Região Metropolitana.",
+    "indexable": true
   },
   {
     "slug": "mimo-salgados-doces",
@@ -1563,7 +1631,8 @@
     "image": "/images/mimo-salgados-doces/hero-food.png",
     "fallbackImage": "/images/mimo-salgados-doces/brand-poster.png",
     "metrics": "Copo da felicidade · R$ 22,00",
-    "summary": "Salgados artesanais, doces e copo da felicidade para encomendas na Costeira, em São José dos Pinhais — PR."
+    "summary": "Salgados artesanais, doces e copo da felicidade para encomendas na Costeira, em São José dos Pinhais — PR.",
+    "indexable": true
   },
   {
     "slug": "popys-conservacao-limpeza",
@@ -1588,7 +1657,8 @@
     "image": "/images/popys-conservacao-limpeza/hero-cleaning.png",
     "fallbackImage": "/images/popys-conservacao-limpeza/hero-cleaning.png",
     "metrics": "Atendimento personalizado",
-    "summary": "Limpeza e conservação profissional para empresas, escritórios, pós-obra, vidros, pisos e fachadas em Curitiba e Região."
+    "summary": "Limpeza e conservação profissional para empresas, escritórios, pós-obra, vidros, pisos e fachadas em Curitiba e Região.",
+    "indexable": true
   },
   {
     "slug": "bruna-diarista",
@@ -1612,7 +1682,8 @@
     "image": "/images/bruna-diarista/hero.png",
     "fallbackImage": "/images/bruna-diarista/hero.png",
     "metrics": "4, 6 ou 8 horas",
-    "summary": "Diárias profissionais, limpeza pesada, pós-obra e personal organizer para casas, apartamentos e escritórios em Curitiba e Região."
+    "summary": "Diárias profissionais, limpeza pesada, pós-obra e personal organizer para casas, apartamentos e escritórios em Curitiba e Região.",
+    "indexable": true
   },
   {
     "slug": "btb-construcao",
@@ -1638,7 +1709,8 @@
     "image": "/images/btb-construcao/capa-card.jpg",
     "fallbackImage": "/images/btb-construcao/capa-marca.jpg",
     "metrics": "Garantia de 90 dias",
-    "summary": "BTB Construção realiza reformas internas em Curitiba e região: pintura, elétrica, hidráulica, pisos, drywall, acabamentos e iluminação LED."
+    "summary": "BTB Construção realiza reformas internas em Curitiba e região: pintura, elétrica, hidráulica, pisos, drywall, acabamentos e iluminação LED.",
+    "indexable": true
   },
   {
     "slug": "easy-clean",
@@ -1663,7 +1735,8 @@
     "image": "/images/easy-clean/capa-card.jpg",
     "fallbackImage": "/images/easy-clean/capa-marca.jpg",
     "metrics": "Atendimento em domicílio",
-    "summary": "Easy Clean realiza lavagem a seco, higienização e impermeabilização de estofados, colchões, poltronas, cadeiras e interiores de carro."
+    "summary": "Easy Clean realiza lavagem a seco, higienização e impermeabilização de estofados, colchões, poltronas, cadeiras e interiores de carro.",
+    "indexable": true
   },
   {
     "slug": "js-eletrica-manutencao",
@@ -1690,7 +1763,8 @@
     "image": "/images/js-eletrica-manutencao/hero.png",
     "fallbackImage": "/images/js-eletrica-manutencao/js-eletrica-marca.jpeg",
     "metrics": "Orçamento técnico",
-    "summary": "JS Elétrica e Manutenção para serviços residenciais, comerciais, prediais e industriais, padrão Copel, fotovoltaico, ar-condicionado, motores, bombas e iluminação."
+    "summary": "JS Elétrica e Manutenção para serviços residenciais, comerciais, prediais e industriais, padrão Copel, fotovoltaico, ar-condicionado, motores, bombas e iluminação.",
+    "indexable": true
   },
   {
     "slug": "papelemi-personalizados",
@@ -1715,7 +1789,8 @@
     "image": "/images/papelemi-personalizados/hero.png",
     "fallbackImage": "/images/papelemi-personalizados/logo.png",
     "metrics": "Loja online",
-    "summary": "PapeLemi transforma papel em memórias afetivas com encadernação pessoal, cadernetas, agendas, blocos, planners e brindes corporativos."
+    "summary": "PapeLemi transforma papel em memórias afetivas com encadernação pessoal, cadernetas, agendas, blocos, planners e brindes corporativos.",
+    "indexable": true
   },
   {
     "slug": "maximos-cabeleireiros",
@@ -1741,7 +1816,8 @@
     "image": "/images/maximos-cabeleireiros/hero.png",
     "fallbackImage": "/images/maximos-cabeleireiros/logo.png",
     "metrics": "Agendamento por WhatsApp",
-    "summary": "Maximos Cabeleireiros no Jardim Itália, em São José dos Pinhais: cortes, coloração, tratamentos e finalizações para diferentes momentos e rotinas."
+    "summary": "Maximos Cabeleireiros no Jardim Itália, em São José dos Pinhais: cortes, coloração, tratamentos e finalizações para diferentes momentos e rotinas.",
+    "indexable": true
   },
   {
     "slug": "embalar-embalagens",
@@ -1767,7 +1843,8 @@
     "image": "/images/embalar-embalagens/hero.png",
     "fallbackImage": "/images/embalar-embalagens/logo.png",
     "metrics": "Atendimento por WhatsApp",
-    "summary": "Embalar Embalagens reúne embalagens, descartáveis, produtos de limpeza, higiene e utilidades para casas, festas, comércios e revenda."
+    "summary": "Embalar Embalagens reúne embalagens, descartáveis, produtos de limpeza, higiene e utilidades para casas, festas, comércios e revenda.",
+    "indexable": true
   },
   {
     "slug": "simone-lacerda-vaz",
@@ -1792,7 +1869,8 @@
     "image": "/images/simone-lacerda-vaz/hero.png",
     "fallbackImage": "/images/simone-lacerda-vaz/hero.png",
     "metrics": "Agendamento por WhatsApp",
-    "summary": "Atendimento nutricional, bioimpedância, plano alimentar, acompanhamento pré e pós-bariátrica e consultoria em amamentação."
+    "summary": "Atendimento nutricional, bioimpedância, plano alimentar, acompanhamento pré e pós-bariátrica e consultoria em amamentação.",
+    "indexable": true
   },
   {
     "slug": "kitutes-na-mesa",
@@ -1817,7 +1895,8 @@
     "image": "/images/kitutes-na-mesa/hero.png",
     "fallbackImage": "/images/kitutes-na-mesa/social.png",
     "metrics": "Orçamento por WhatsApp",
-    "summary": "Salgados, mini lanches, doces, bolos caseiros e porções para festas, coffee breaks, empresas e encontros sob encomenda."
+    "summary": "Salgados, mini lanches, doces, bolos caseiros e porções para festas, coffee breaks, empresas e encontros sob encomenda.",
+    "indexable": true
   },
   {
     "slug": "enoel-portas",
@@ -1843,7 +1922,8 @@
     "image": "/images/enoel-portas/hero.png",
     "fallbackImage": "/images/enoel-portas/social-og.jpg",
     "metrics": "Orçamento por WhatsApp",
-    "summary": "Enoel Portas oferece colocação de portas de madeira, regulagem, vistas e caxilhos em geral para casas, apartamentos e obras em Curitiba e região."
+    "summary": "Enoel Portas oferece colocação de portas de madeira, regulagem, vistas e caxilhos em geral para casas, apartamentos e obras em Curitiba e região.",
+    "indexable": true
   },
   {
     "slug": "mania-de-limpeza",
@@ -1868,7 +1948,8 @@
     "image": "/images/mania-de-limpeza/hero.png",
     "fallbackImage": "/images/mania-de-limpeza/social-og.jpg",
     "metrics": "Combo a partir de 3 itens",
-    "summary": "Mania de Limpeza Higienização oferece limpeza profissional de sofás, colchões, tapetes e estofados com combo família."
+    "summary": "Mania de Limpeza Higienização oferece limpeza profissional de sofás, colchões, tapetes e estofados com combo família.",
+    "indexable": true
   },
   {
     "slug": "dona-lucy-salgados",
@@ -1893,7 +1974,8 @@
     "image": "/images/dona-lucy-salgados/hero.png",
     "fallbackImage": "/images/dona-lucy-salgados/social-og.jpg",
     "metrics": "Combos a partir de R$ 11,99",
-    "summary": "Dona Lucy Salgados prepara salgados fritos e churros de doce de leite para delivery e encomendas em Araucária."
+    "summary": "Dona Lucy Salgados prepara salgados fritos e churros de doce de leite para delivery e encomendas em Araucária.",
+    "indexable": true
   },
   {
     "slug": "centro-mega",
@@ -1922,7 +2004,8 @@
     "image": "/images/centro-mega/hero.png",
     "fallbackImage": "/images/centro-mega/social-og.jpg",
     "metrics": "10 produtos com mídia + social commerce",
-    "summary": "Loja virtual da Centro Mega em São José dos Pinhais, com celulares, acessórios, moda e outlet, produtos com mídia real, conteúdo social oficial, seleção de itens e funil próprio de pedido."
+    "summary": "Loja virtual da Centro Mega em São José dos Pinhais, com celulares, acessórios, moda e outlet, produtos com mídia real, conteúdo social oficial, seleção de itens e funil próprio de pedido.",
+    "indexable": true
   },
   {
     "slug": "pastelaria-route-66",
@@ -1948,7 +2031,8 @@
     "image": "/images/pastelaria-route-66/capa-card.jpg",
     "fallbackImage": "/images/pastelaria-route-66/capa-marca.jpg",
     "metrics": "Atendimento no local, retirada e entrega",
-    "summary": "Presença digital da Pastelaria e Lanchonete Route 66, com informações de horário, endereço e formas de atendimento no Prado Velho."
+    "summary": "Presença digital da Pastelaria e Lanchonete Route 66, com informações de horário, endereço e formas de atendimento no Prado Velho.",
+    "indexable": true
   },
   {
     "slug": "your-brutus-burguer",
@@ -1972,7 +2056,8 @@
     "image": "/images/your-brutus-burguer/hero-og.png",
     "fallbackImage": "/images/your-brutus-burguer/logo.svg",
     "metrics": "Cardápio oficial online",
-    "summary": "Your Brutus Burguer é uma hamburgueria artesanal em São José dos Pinhais, com cardápio oficial, burgers, combos e porções."
+    "summary": "Your Brutus Burguer é uma hamburgueria artesanal em São José dos Pinhais, com cardápio oficial, burgers, combos e porções.",
+    "indexable": true
   },
   {
     "slug": "auto-socorro-dentinho",
@@ -1997,7 +2082,8 @@
     "image": "/images/auto-socorro-dentinho/hero-v2.png",
     "fallbackImage": "/images/auto-socorro-dentinho/logo.svg",
     "metrics": "Atendimento por orçamento",
-    "summary": "Auto Socorro Dentinho oferece manutenção mecânica, elétrica automotiva, diagnóstico e socorro em Quatro Barras e região."
+    "summary": "Auto Socorro Dentinho oferece manutenção mecânica, elétrica automotiva, diagnóstico e socorro em Quatro Barras e região.",
+    "indexable": true
   },
   {
     "slug": "pinturas-nunes",
@@ -2022,7 +2108,8 @@
     "image": "/images/pinturas-nunes/capa-card.jpg",
     "fallbackImage": "/images/pinturas-nunes/capa-marca.jpg",
     "metrics": "Atendimento por orçamento",
-    "summary": "Pinturas Nunes oferece pintura residencial e predial, grafiato, texturas, acabamentos decorativos, telhados, calhas, grades e portões."
+    "summary": "Pinturas Nunes oferece pintura residencial e predial, grafiato, texturas, acabamentos decorativos, telhados, calhas, grades e portões.",
+    "indexable": true
   },
   {
     "slug": "estrutura-nacional",
@@ -2047,7 +2134,8 @@
     "image": "/images/estrutura-nacional/capa-card.jpg",
     "fallbackImage": "/images/estrutura-nacional/sede.webp",
     "metrics": "Solicitação por escopo",
-    "summary": "EN — Estrutura Nacional atua com fabricação e montagem de estruturas metálicas, abrasivos e arames para solda, perfis estruturais e soluções em aço em São José dos Pinhais."
+    "summary": "EN — Estrutura Nacional atua com fabricação e montagem de estruturas metálicas, abrasivos e arames para solda, perfis estruturais e soluções em aço em São José dos Pinhais.",
+    "indexable": true
   },
   {
     "slug": "moreira-auto-mecanica",
@@ -2072,7 +2160,8 @@
     "fallbackImage": "/images/moreira-auto-mecanica/google-fachada.jpg",
     "metrics": "Agendamento pelo formulário",
     "summary": "Moreira Auto Mecânica é uma oficina de mecânica para carros no bairro Cidade Jardim, em São José dos Pinhais — PR, com avaliação presencial do veículo e agendamento pelo formulário do site.",
-    "live": true
+    "live": true,
+    "indexable": true
   },
   {
     "slug": "carecas-infotec",
@@ -2097,7 +2186,8 @@
     "image": "/images/carecas-infotec/capa.jpg",
     "fallbackImage": "/images/carecas-infotec/logo.png",
     "metrics": "Atendimento pelo formulário",
-    "summary": "Careca's Infotec faz assistência técnica especializada em celular, computador, notebook, impressora, monitor, tablet e videogame em São José dos Pinhais — PR."
+    "summary": "Careca's Infotec faz assistência técnica especializada em celular, computador, notebook, impressora, monitor, tablet e videogame em São José dos Pinhais — PR.",
+    "indexable": true
   },
   {
     "slug": "jkl-decor",
@@ -2122,7 +2212,8 @@
     "image": "/images/jkl-decor/capa.jpg",
     "fallbackImage": "/images/jkl-decor/google-cozinha-marmore.jpg",
     "metrics": "Nota 5,0 no Google",
-    "summary": "JKL Decor é uma marcenaria de São José dos Pinhais que projeta, fabrica e instala móveis planejados sob medida em MDF para cozinha, dormitório, banheiro, home office e ambientes em geral, atendendo Curitiba e região."
+    "summary": "JKL Decor é uma marcenaria de São José dos Pinhais que projeta, fabrica e instala móveis planejados sob medida em MDF para cozinha, dormitório, banheiro, home office e ambientes em geral, atendendo Curitiba e região.",
+    "indexable": true
   },
   {
     "slug": "adhonep-curitiba",
@@ -2146,7 +2237,8 @@
     "image": "/images/adhonep-curitiba/capa.jpg",
     "fallbackImage": "/images/adhonep-curitiba/hero-abstrato.jpg",
     "metrics": "Confirmação pelo formulário",
-    "summary": "Página de convite da reunião semanal aberta da ADHONEP em Curitiba, com pauta da noite, local e confirmação de presença pelo formulário do projeto."
+    "summary": "Página de convite da reunião semanal aberta da ADHONEP em Curitiba, com pauta da noite, local e confirmação de presença pelo formulário do projeto.",
+    "indexable": true
   },
   {
     "slug": "catharine-lima-studio",
@@ -2173,7 +2265,8 @@
     "image": "/images/catharine-lima-studio/capa-card.svg",
     "fallbackImage": "/images/catharine-lima-studio/hero.svg",
     "metrics": "Agendamento pelo funil",
-    "summary": "Catharine Lima Studio reúne serviços de alongamento, Molde F1, banho em gel, pé em gel, volume brasileiro e progressiva, com atendimento por agendamento."
+    "summary": "Catharine Lima Studio reúne serviços de alongamento, Molde F1, banho em gel, pé em gel, volume brasileiro e progressiva, com atendimento por agendamento.",
+    "indexable": true
   },
   {
     "slug": "cris-presentes-colonia-rio-grande",
@@ -2199,7 +2292,8 @@
     "image": "/images/cris-presentes-colonia-rio-grande/capa-card.svg",
     "fallbackImage": "/images/cris-presentes-colonia-rio-grande/hero.svg",
     "metrics": "Consulta pelo funil",
-    "summary": "Cris Presentes Filial 2 no Colônia Rio Grande, em São José dos Pinhais: brinquedos, papelaria e outras categorias de presentes com consulta pelo funil."
+    "summary": "Cris Presentes Filial 2 no Colônia Rio Grande, em São José dos Pinhais: brinquedos, papelaria e outras categorias de presentes com consulta pelo funil.",
+    "indexable": true
   },
   {
     "slug": "autoescola-aptos",
@@ -2225,7 +2319,8 @@
     "image": "/images/autoescola-aptos/capa-og.jpg",
     "fallbackImage": "/images/autoescola-aptos/carro-aptos.webp",
     "metrics": "Agendamento pelo funil",
-    "summary": "Autoescola APTOS em São José dos Pinhais: primeira habilitação, categorias A, B e AB, carro e moto automáticos, reteste, renovação, reciclagem e curso online."
+    "summary": "Autoescola APTOS em São José dos Pinhais: primeira habilitação, categorias A, B e AB, carro e moto automáticos, reteste, renovação, reciclagem e curso online.",
+    "indexable": true
   },
   {
     "slug": "arildo-madeiras",
@@ -2255,7 +2350,8 @@
     "fallbackImage": "/images/arildo-madeiras/capa-og.svg",
     "imageFocalPoint": "center",
     "metrics": "Orçamento pelo funil",
-    "summary": "Arildo Madeiras em Pinhais: atacado e varejo de madeiras brutas e beneficiadas, portas, janelas, forros, móveis rústicos e Madeira de Cambará."
+    "summary": "Arildo Madeiras em Pinhais: atacado e varejo de madeiras brutas e beneficiadas, portas, janelas, forros, móveis rústicos e Madeira de Cambará.",
+    "indexable": true
   },
   {
     "slug": "dona-garimpeira-brecho",
@@ -2274,11 +2370,11 @@
     ],
     "subtitle": "Brechó de roupas e acessórios · compre, venda ou doe",
     "location": "Rua Loanda, 60 · Boneca do Iguaçu · São José dos Pinhais — PR",
-    "badge": "Projeto real",
+    "badge": "Projeto real · página de revisão",
     "metrics": "Segunda a domingo · 9h às 18h",
-    "summary": "Dona Garimpeira é um brechó de roupas e acessórios femininos, masculinos e infantis em São José dos Pinhais. Conheça a proposta e acompanhe as informações públicas da loja.",
+    "summary": "Dona Garimpeira é um brechó de roupas e acessórios em São José dos Pinhais. Apresentação editorial da 0WEB, em revisão e sem atendimento digital habilitado.",
     "live": true,
-    "indexable": false
+    "indexable": true
   },
   {
     "slug": "agropet-filt",
@@ -2308,7 +2404,8 @@
     "fallbackImage": "/images/agropet-filt/social-og.svg",
     "imageFocalPoint": "center",
     "metrics": "Consulta real, salva no sistema de formulários",
-    "summary": "Aviário Agropet Filt em Vargem Grande, Pinhais: rações, acessórios, artigos para pássaros, pesca, jardinagem e referência pública a banho e tosa. Solicite informações por um formulário com protocolo."
+    "summary": "Aviário Agropet Filt em Vargem Grande, Pinhais: rações, acessórios, artigos para pássaros, pesca, jardinagem e referência pública a banho e tosa. Solicite informações por um formulário com protocolo.",
+    "indexable": true
   },
   {
     "slug": "cantinho-da-tia-mari",
@@ -2334,7 +2431,8 @@
     "fallbackImage": "/images/cantinho-da-tia-mari/social-og.svg",
     "imageFocalPoint": "center",
     "metrics": "Consulta de informações via formulário",
-    "summary": "Proposta demonstrativa 0WEB para Cantinho da Tia Mari em São José dos Pinhais: berçário, horários e leva e busca anunciados no panfleto, com fotos reais do material e formulário para consulta não oficial."
+    "summary": "Proposta demonstrativa 0WEB para Cantinho da Tia Mari em São José dos Pinhais: berçário, horários e leva e busca anunciados no panfleto, com fotos reais do material e formulário para consulta não oficial.",
+    "indexable": true
   },
   {
     "slug": "salgados-da-fran",
@@ -2343,7 +2441,7 @@
     "segment": "restaurantes",
     "projectType": "landing",
     "status": "draft",
-    "live": false,
+    "live": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2358,7 +2456,8 @@
     "image": "/images/salgados-da-fran/social-og.svg",
     "fallbackImage": "/images/salgados-da-fran/marca.svg",
     "metrics": "Consulta de encomenda pelo funil",
-    "summary": "Demonstração de presença digital para Salgados da Fran, com informações do cartão público, referência local e formulário de consulta; não é canal oficial."
+    "summary": "Demonstração de presença digital para Salgados da Fran, com informações do cartão público, referência local e formulário de consulta; não é canal oficial.",
+    "indexable": true
   },
   {
     "slug": "panificadora-doce-coracao-santo-antonio",
@@ -2367,7 +2466,7 @@
     "segment": "comercios",
     "projectType": "landing",
     "status": "draft",
-    "live": false,
+    "live": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2387,7 +2486,8 @@
     "fallbackImage": "/images/panificadora-doce-coracao-santo-antonio/social-og.png",
     "imageFocalPoint": "center",
     "metrics": "Endereço confirmado, rotas e página autoral otimizada",
-    "summary": "Conceito de site demonstrativo 0WEB para a Panificadora Doce Coração do Santo Antônio, em São José dos Pinhais. Conteúdo original sobre pães, salgados, bolos e doces, endereço verificado, FAQ, ilustrações editoriais e dados estruturados. Sem vínculo oficial confirmado."
+    "summary": "Conceito de site demonstrativo 0WEB para a Panificadora Doce Coração do Santo Antônio, em São José dos Pinhais. Conteúdo original sobre pães, salgados, bolos e doces, endereço verificado, FAQ, ilustrações editoriais e dados estruturados. Sem vínculo oficial confirmado.",
+    "indexable": true
   },
   {
     "slug": "infinito-spa",
@@ -2408,14 +2508,14 @@
     "live": true,
     "subtitle": "Masajes y masoterapia · Santiago, Chile",
     "location": "Santiago — Chile",
-    "badge": "Atención con coordinación previa",
+    "badge": "Presentación editorial · revisión comercial",
     "image": "/images/infinito-spa/capa-card.svg",
     "fallbackImage": "/images/infinito-spa/social.svg",
     "metrics": "Consulta de modalidades y disponibilidad",
-    "summary": "Infinito Spa ofrece masajes y masoterapia en Santiago, Chile. Consulta directamente con Roze las modalidades, duración y disponibilidad antes de coordinar tu sesión.",
+    "summary": "Presentación editorial de Infinito Spa, masajes y masoterapia en Santiago, Chile. Modalidades y disponibilidad sujetas a confirmación; la aprobación comercial permanece pendiente.",
     "country": "CL",
     "locale": "es-CL",
-    "indexable": false
+    "indexable": true
   },
   {
     "slug": "espaco-marli-nails-guaratuba",
@@ -2424,7 +2524,7 @@
     "segment": "beleza",
     "projectType": "landing",
     "status": "draft",
-    "live": false,
+    "live": true,
     "city": "Guaratuba",
     "state": "PR",
     "tags": [
@@ -2442,7 +2542,7 @@
     "imageFocalPoint": "center",
     "metrics": "Consulta sem reserva automática",
     "summary": "Proposta demonstrativa independente da 0WEB para o Espaço Marli Nails Designer, em Coroados, Guaratuba. Apresentação de localização e consulta sobre manicure e pedicure, sem inventar preços, técnicas, horários ou fotos. Proposta demonstrativa independente da 0WEB; não é o canal oficial do estabelecimento.",
-    "indexable": false
+    "indexable": true
   },
   {
     "slug": "bpl-locacoes-de-brinquedos",
@@ -2451,7 +2551,7 @@
     "segment": "comercios",
     "projectType": "landing",
     "status": "draft",
-    "live": false,
+    "live": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -2467,7 +2567,7 @@
     "fallbackImage": "/images/bpl-locacoes-de-brinquedos/trampoline.svg",
     "metrics": "Consulte informações e condições",
     "summary": "Proposta demonstrativa de presença digital para BPL Locações de Brinquedos: cama elástica e piscina de bolinhas divulgadas para São José dos Pinhais e região, sem alegar disponibilidade ou preço. Proposta demonstrativa independente da 0WEB; não é o canal oficial da empresa.",
-    "indexable": false
+    "indexable": true
   },
   {
     "slug": "toop-assados",
@@ -2486,7 +2586,7 @@
       "curitiba",
       "almoço"
     ],
-    "live": false,
+    "live": true,
     "subtitle": "Costela na brasa e frango recheado — estudo demonstrativo",
     "location": "Xaxim · Curitiba — PR",
     "badge": "Demonstração 0WEB · parametrização pendente",
@@ -2495,7 +2595,7 @@
     "imageFocalPoint": "center",
     "metrics": "Pratos anunciados em panfleto; preços sujeitos a confirmação",
     "summary": "Estudo de presença digital para Toop Assados, com referência ao panfleto de costela e frango recheado no bairro Xaxim, Curitiba. Proposta independente da 0WEB, sem encomendas oficiais. Proposta demonstrativa independente da 0WEB; não é o canal oficial do restaurante.",
-    "indexable": false
+    "indexable": true
   },
   {
     "slug": "garagem-girassol",
@@ -2524,7 +2624,8 @@
     "imageFocalPoint": "center",
     "metrics": "Consulta de cardápio",
     "summary": "Garagem & Girassol em São José dos Pinhais — espetinhos, crepe suíço, morango com nata e uva com nata anunciados nas placas reais. Conheça as opções, consulte o cardápio e encontre a Rua Quirino Zagonel, 988. Apresentação demonstrativa 0WEB.",
-    "publishedAt": "2026-11-26"
+    "publishedAt": "2026-11-26",
+    "indexable": true
   },
   {
     "slug": "jk-delicias-gourmet",
@@ -2554,7 +2655,8 @@
     "image": "/images/jk-delicias-gourmet/cover.webp",
     "fallbackImage": "/images/jk-delicias-gourmet/logo.webp",
     "metrics": "Pedido direto à JK",
-    "summary": "JK Delícias Gourmet, na Colônia Rio Grande, São José dos Pinhais — PR: pães caseiros, salgados grandes, hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom. Escolha sabores e quantidades pelo cardápio online e envie a solicitação de pedido à JK para confirmação de retirada ou entrega."
+    "summary": "JK Delícias Gourmet, na Colônia Rio Grande, São José dos Pinhais — PR: pães caseiros, salgados grandes, hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom. Escolha sabores e quantidades pelo cardápio online e envie a solicitação de pedido à JK para confirmação de retirada ou entrega.",
+    "indexable": true
   },
   {
     "slug": "relopar",
@@ -2580,6 +2682,6 @@
     "fallbackImage": "/images/relopar/logo.svg",
     "metrics": "Consulta demonstrativa",
     "summary": "Demonstração editorial independente da 0WEB sobre relógios de ponto no Centro de Curitiba, com consulta simulada. Não é site oficial; não há captação nem encaminhamento.",
-    "indexable": false
+    "indexable": true
   }
 ]
