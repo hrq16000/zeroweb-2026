@@ -2,7 +2,9 @@
 
 Código: `0WEB-GROWTH-F4-DISTRIBUTION-20261203`
 Branch: `feat/growth-f4-distribution`
-Base inspecionada: `f554a713ac158a24186c5680ee9b507124761170`
+Base inicial inspecionada: `f554a713ac158a24186c5680ee9b507124761170`
+Base reconciliada: `cf6d3a81770ec9f20409726dd24d8327d43a4b4f` (F6, sem interseção de arquivos com F4).
+PR: #596.
 Data: 03/12/2026 · Uma rodada de implementação (validação e publicação são gates da mesma rodada).
 
 ## Feito
