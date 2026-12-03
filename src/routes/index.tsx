@@ -1,3 +1,4 @@
+import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
@@ -93,7 +94,7 @@ export const Route = createFileRoute("/")({
               slogan: "Tecnologia que gera crescimento",
               taxID: "41.723.708/0001-58",
               foundingDate: "2006",
-              sameAs: [],
+              sameAs: OFFICIAL_SOCIAL_LINKS.map(({ href }) => href),
             },
             {
               "@type": "WebSite",
@@ -277,6 +278,14 @@ function Index() {
               <HomeAgencyFinalCTA />
             </MotionChoreo>
           ) : null}
+          <section aria-labelledby="home-social-title" className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
+            <h2 id="home-social-title" className="text-xl font-bold">Acompanhe a 0WEB</h2>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {OFFICIAL_SOCIAL_LINKS.map(({ href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-border px-5 py-2 text-sm font-semibold hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{label} <span className="sr-only">da 0WEB (abre em nova aba)</span></a>
+              ))}
+            </div>
+          </section>
         </main>
       </MotionScope>
 
