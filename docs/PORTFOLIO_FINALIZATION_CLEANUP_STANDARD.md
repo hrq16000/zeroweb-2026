@@ -1,29 +1,28 @@
 # PORTFOLIO FINALIZATION & CLEANUP STANDARD
 
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
 Status: **normativo** para encerramento de frentes de `/portfolio/:slug` e manutenção correlata.
 
 Objetivo: garantir que uma frente só seja considerada encerrada quando estiver realmente concluída e que a limpeza de Git/Vercel só aconteça depois, sem apagar evidência, rollback útil ou trabalho ainda ativo.
 
 ## 1. Regra de encerramento
 
-Uma frente só pode ser marcada como `FINALIZED` quando todos os critérios aplicáveis estiverem satisfeitos:
+Uma frente pode ser marcada como `FINALIZED` no escopo entregue quando:
 
-- branch final integrada em `main`;
-- PR final mergeada;
-- `build-validate = success`;
-- `E2E · Hidratação = success`;
-- `Lighthouse CI = success` quando aplicável;
-- `portfolio-gates = success`;
-- Vercel com deployment `READY`, target `production`, para o SHA atual de `main`;
-- Lovable sincronizado no mesmo SHA de `main`;
-- rota publicada respondendo sem erro;
-- zero erro runtime específico da rota na janela de validação;
-- funil/WhatsApp do cliente preservados;
-- nenhum blocker editorial ou técnico aberto no manifesto/ledger;
-- quando houver Instagram público ativo, `PORTFOLIO_SOCIAL_LATEST_SIX_STANDARD.md` satisfeito;
-- quando houver loja/catálogo, mídia/produtos e demais blockers de commerce resolvidos.
+- a alteração foi integrada ao Git e o build da versão implantada passou;
+- o host efetivo serve a rota sem erro crítico, com as interações previstas e a privacidade preservadas;
+- a publicação comercial, quando fizer parte do escopo, tem identidade e funil verificados;
+- problemas não críticos e escopos comerciais ainda não autorizados são registrados separadamente.
 
-Se qualquer item acima estiver pendente, o estado correto é `NOT_FINALIZED`.
+Lighthouse, capturas, conteúdo adicional, sincronização de host não utilizado e revisões administrativas não bloqueiam a entrega funcional demonstrativa. Não confundir falha crítica com recomendação.
 
 ## 2. Regra de limpeza
 
