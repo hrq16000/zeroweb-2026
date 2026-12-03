@@ -414,16 +414,16 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = portfolioCatalog.map((canonical) => {
   } as PortfolioItem;
 });
 
-// Rotas de revisão continuam acessíveis diretamente, mas não entram na vitrine pública.
+// Apenas revisões privadas ficam fora da vitrine; demos editoriais autorizadas entram.
 const PUBLIC_PORTFOLIO_ITEMS = PORTFOLIO_ITEMS.filter(isPublicPortfolioCatalogItem);
 
 // Projetos com rota própria publicada que ainda não constam no catálogo
 // canônico. Entram na vitrine e na busca sem alterar o registro canônico.
-const STANDALONE_ITEMS = (portfolioCatalogStandalone as unknown as CatalogItem[])
+const STANDALONE_ITEMS = (portfolioCatalogStandalone as unknown as (CatalogItem & { canonicalPath?: string })[])
   .filter((item) => !portfolioCatalog.some((canonical) => canonical.slug === item.slug))
   .map(
     (item) =>
-      ({ ...item, id: item.slug, slug: `/portfolio/${item.slug}`, category: item.segment }) as PortfolioItem,
+      ({ ...item, id: item.slug, slug: item.canonicalPath ?? `/portfolio/${item.slug}`, category: item.segment }) as PortfolioItem,
   );
 const PUBLIC_STANDALONE_ITEMS = STANDALONE_ITEMS.filter(isPublicPortfolioCatalogItem);
 
@@ -503,7 +503,7 @@ export const Route = createFileRoute("/portfolio/")({
           itemListNode(
             `${URL}#projetos`,
             "Projetos publicados pela 0WEB",
-            PUBLIC_PORTFOLIO_ITEMS.map((i) => ({ url: `https://0web.com.br${i.slug}`, name: i.title })),
+            [...PUBLIC_PORTFOLIO_ITEMS, ...PUBLIC_STANDALONE_ITEMS].map((i) => ({ url: `https://0web.com.br${i.slug}`, name: i.title })),
           ),
           breadcrumbNode([
             { name: "Início", path: "/" },

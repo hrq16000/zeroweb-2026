@@ -151,6 +151,7 @@ import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.re
 import { Route as PortfolioSalgadosDaFranRouteImport } from './routes/portfolio.salgados-da-fran'
 import { Route as PortfolioSaoFranciscoPetCenterRouteImport } from './routes/portfolio.sao-francisco-pet-center'
 import { Route as PortfolioToopAssadosRouteImport } from './routes/portfolio.toop-assados'
+import { Route as PortfolioVidracariaCaliforniaRouteImport } from './routes/portfolio.vidracaria-california'
 import { Route as ProfissionalSlugRouteImport } from './routes/profissional.$slug'
 import { Route as RCodeRouteImport } from './routes/r.$code'
 import { Route as RPresencaWebEssencialRouteImport } from './routes/r.presenca-web-essencial'
@@ -1021,6 +1022,12 @@ const PortfolioToopAssadosRoute = PortfolioToopAssadosRouteImport.update({
   path: '/portfolio/toop-assados',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioVidracariaCaliforniaRoute =
+  PortfolioVidracariaCaliforniaRouteImport.update({
+    id: '/portfolio/vidracaria-california',
+    path: '/portfolio/vidracaria-california',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProfissionalSlugRoute = ProfissionalSlugRouteImport.update({
   id: '/profissional/$slug',
   path: '/profissional/$slug',
@@ -1927,6 +1934,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
+  '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
   '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
@@ -2203,6 +2211,7 @@ export interface FileRoutesByTo {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
+  '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
   '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
@@ -2483,6 +2492,7 @@ export interface FileRoutesById {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
+  '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
   '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
@@ -2764,6 +2774,7 @@ export interface FileRouteTypes {
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
     | '/portfolio/toop-assados'
+    | '/portfolio/vidracaria-california'
     | '/profissional/$slug'
     | '/r/$code'
     | '/r/presenca-web-essencial'
@@ -3040,6 +3051,7 @@ export interface FileRouteTypes {
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
     | '/portfolio/toop-assados'
+    | '/portfolio/vidracaria-california'
     | '/profissional/$slug'
     | '/r/$code'
     | '/r/presenca-web-essencial'
@@ -3319,6 +3331,7 @@ export interface FileRouteTypes {
     | '/portfolio/salgados-da-fran'
     | '/portfolio/sao-francisco-pet-center'
     | '/portfolio/toop-assados'
+    | '/portfolio/vidracaria-california'
     | '/profissional/$slug'
     | '/r/$code'
     | '/r/presenca-web-essencial'
@@ -3595,6 +3608,7 @@ export interface RootRouteChildren {
   PortfolioSalgadosDaFranRoute: typeof PortfolioSalgadosDaFranRoute
   PortfolioSaoFranciscoPetCenterRoute: typeof PortfolioSaoFranciscoPetCenterRoute
   PortfolioToopAssadosRoute: typeof PortfolioToopAssadosRoute
+  PortfolioVidracariaCaliforniaRoute: typeof PortfolioVidracariaCaliforniaRoute
   ProfissionalSlugRoute: typeof ProfissionalSlugRoute
   RCodeRoute: typeof RCodeRoute
   RPresencaWebEssencialRoute: typeof RPresencaWebEssencialRoute
@@ -4634,6 +4648,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/toop-assados'
       fullPath: '/portfolio/toop-assados'
       preLoaderRoute: typeof PortfolioToopAssadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/vidracaria-california': {
+      id: '/portfolio/vidracaria-california'
+      path: '/portfolio/vidracaria-california'
+      fullPath: '/portfolio/vidracaria-california'
+      preLoaderRoute: typeof PortfolioVidracariaCaliforniaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profissional/$slug': {
@@ -6087,6 +6108,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioSalgadosDaFranRoute: PortfolioSalgadosDaFranRoute,
   PortfolioSaoFranciscoPetCenterRoute: PortfolioSaoFranciscoPetCenterRoute,
   PortfolioToopAssadosRoute: PortfolioToopAssadosRoute,
+  PortfolioVidracariaCaliforniaRoute: PortfolioVidracariaCaliforniaRoute,
   ProfissionalSlugRoute: ProfissionalSlugRoute,
   RCodeRoute: RCodeRoute,
   RPresencaWebEssencialRoute: RPresencaWebEssencialRoute,
