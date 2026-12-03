@@ -1,4 +1,4 @@
-import { jkOrder, normalizeJkCart, jkMoney } from "./jk-order";
+import { jkOrder, normalizeJkCart, jkMoney, jkOrderOrigin } from "./jk-order";
 const recipient = "554198798191"; // supplied public business WhatsApp; server only
 const storeAddress =
   "Avenida Rui Barbosa, 12069, Colônia Rio Grande, São José dos Pinhais – PR, 83025-613";
@@ -43,6 +43,7 @@ export function buildJkHandoff(body: any) {
       : "Modalidade: retirada a confirmar\nLocal: " + storeAddress,
     "Preferência de pagamento: " + payment,
     ...(note ? ["Observações: " + note] : []),
+    "Origem: " + jkOrderOrigin(body.pageUrl),
     "",
     "Por favor, confirme disponibilidade, prazo, frete (se aplicável) e valor final. Obrigado(a)!",
   ];

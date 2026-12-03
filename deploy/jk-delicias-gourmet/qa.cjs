@@ -24,6 +24,7 @@ const assert=require('node:assert/strict');
   'https://0web.com.br/portfolio/mimo-salgados-doces',
   'https://0web.com.br/portfolio/catharine-lima-studio',
  ]);
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  await page.getByRole('button',{name:'Voltar ao topo'}).waitFor();
  assert(Math.abs((await page.locator('.jk-header-shell').boundingBox()).y)<2,'sticky header');
  await page.getByRole('button',{name:'Voltar ao topo'}).click();
@@ -56,7 +57,7 @@ const assert=require('node:assert/strict');
    await send.click(); await page.waitForURL('https://wa.me/**');
    assert(handoff); const parsed=new URL(handoff);
    assert.equal(parsed.pathname,'/554198798191'); const msg=parsed.searchParams.get('text');
-   assert.match(msg,/32,50/); assert.match(msg,/Rua de teste/); assert.match(msg,/3× Mini pizzas/);
+   assert.match(msg,/32,50/); assert.match(msg,/Rua de teste/); assert.match(msg,/3× Mini pizzas/); assert.match(msg,/Origem: https:\/\/0web\.com\.br\/portfolio\/jk-delicias-gourmet/);
  }
  assert.deepEqual(pageErrors,[]);
  for(const [name,width,height] of [['mobile',390,844],['tablet',768,1024],['desktop',1440,900]]){
