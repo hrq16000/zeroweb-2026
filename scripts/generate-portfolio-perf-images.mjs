@@ -143,6 +143,100 @@ await mkdir(dirname(dyzLogoAlias), { recursive: true });
 await copyFile(resolve("public/images/dyzpromo/logo-dyz-promo.webp"), dyzLogoAlias);
 
 const responsiveTargets = [
+  // Denise e Microondas Santos: originais preservados, variantes dimensionadas
+  // para o slot real. LHCI #46274231778 mostrou desperdício de PNGs e LCP.
+  {
+    source: "public/images/denise-gomes-psicologa/logo.png",
+    width: 100,
+    output: "public/images/_generated/denise-gomes-psicologa/logo-100.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/logo.png",
+    width: 200,
+    output: "public/images/_generated/denise-gomes-psicologa/logo-200.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/logo.png",
+    width: 300,
+    output: "public/images/_generated/denise-gomes-psicologa/logo-300.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/logo.png",
+    width: 300,
+    output: "public/images/_generated/denise-gomes-psicologa/logo.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/hero.png",
+    width: 480,
+    quality: 96,
+    output: "public/images/_generated/denise-gomes-psicologa/hero-480.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/hero.png",
+    width: 768,
+    quality: 96,
+    output: "public/images/_generated/denise-gomes-psicologa/hero-768.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/hero.png",
+    width: 1024,
+    quality: 96,
+    output: "public/images/_generated/denise-gomes-psicologa/hero-1024.webp",
+  },
+  {
+    source: "public/images/denise-gomes-psicologa/hero.png",
+    width: 1024,
+    quality: 96,
+    output: "public/images/_generated/denise-gomes-psicologa/hero.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/hero.png",
+    width: 480,
+    quality: 94,
+    output: "public/images/_generated/assistencia-microondas-santos/hero-480.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/hero.png",
+    width: 768,
+    quality: 94,
+    output: "public/images/_generated/assistencia-microondas-santos/hero-768.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/hero.png",
+    width: 1200,
+    quality: 94,
+    output: "public/images/_generated/assistencia-microondas-santos/hero-1200.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/hero.png",
+    width: 1200,
+    quality: 94,
+    output: "public/images/_generated/assistencia-microondas-santos/hero.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/flyer.png",
+    width: 480,
+    quality: 96,
+    output: "public/images/_generated/assistencia-microondas-santos/flyer-480.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/flyer.png",
+    width: 768,
+    quality: 96,
+    output: "public/images/_generated/assistencia-microondas-santos/flyer-768.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/flyer.png",
+    width: 1040,
+    quality: 96,
+    output: "public/images/_generated/assistencia-microondas-santos/flyer-1040.webp",
+  },
+  {
+    source: "public/images/assistencia-microondas-santos/flyer.png",
+    width: 1040,
+    quality: 96,
+    output: "public/images/_generated/assistencia-microondas-santos/flyer.webp",
+  },
   // Thays Camilla: LHCI shard 0 comprovou desperdício no PNG do hero e logo.
   {
     source: "public/images/thays-camilla/logo.png",
@@ -652,8 +746,9 @@ const moreiraTargets = [
   },
   {
     source: "public/images/moreira-auto-mecanica/google-oficina-coberta.jpg",
-    output: "public/images/_generated/moreira-auto-mecanica/hero-1200.webp",
-    width: 1200,
+    output: "public/images/_generated/moreira-auto-mecanica/hero-960.webp",
+    width: 960,
+    quality: 84,
     lossless: false,
   },
 ];
@@ -666,7 +761,7 @@ for (const target of moreiraTargets) {
   const pipeline = sharp(input).resize({ width: target.width, withoutEnlargement: true });
   await (target.lossless
     ? pipeline.webp({ lossless: true, effort: 6 })
-    : pipeline.webp({ quality: 92, effort: 6 })
+    : pipeline.webp({ quality: target.quality ?? 92, effort: 6 })
   ).toFile(output);
   const metadata = await sharp(output).metadata();
   if (metadata.width !== target.width) {

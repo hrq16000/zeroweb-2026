@@ -28,6 +28,7 @@ const shardCount = Math.max(1, Number(process.env.LHCI_SHARD_COUNT || 1));
 const shardIndex = Math.max(0, Number(process.env.LHCI_SHARD_INDEX || 0));
 const LIGHTHOUSE_SCOPE = process.env.LHCI_SCOPE || "full";
 const PREVIEW_ONLY = LIGHTHOUSE_SCOPE === "preview";
+const NAVIGATION_ONLY = LIGHTHOUSE_SCOPE === "navigation";
 const LIGHTHOUSE_ONLY = (process.env.LHCI_ONLY || "")
   .split(",")
   .map((slug) => slug.trim())
@@ -40,11 +41,9 @@ const DEMO_ONLY =
   LIGHTHOUSE_SCOPE === "portfolio" &&
   LIGHTHOUSE_ONLY.length > 0 &&
   LIGHTHOUSE_ONLY.every((slug) => /^[a-z0-9-]+$/.test(slug) && draftPortfolioSlugs.has(slug));
-const INCLUDE_SCOPED_HOME =
-  LIGHTHOUSE_SCOPE === "portfolio" && LIGHTHOUSE_ONLY.includes("home");
-const selectedPortfolioSlugs = LIGHTHOUSE_ONLY
-  .filter((slug) => slug !== "home")
-  .filter((slug) => DEMO_ONLY || !draftPortfolioSlugs.has(slug));
+const selectedPortfolioSlugs = LIGHTHOUSE_ONLY.filter(
+  (slug) => DEMO_ONLY || !draftPortfolioSlugs.has(slug),
+);
 
 const regionalUrls =
   LIGHTHOUSE_SCOPE === "regional" && shardIndex === 0
@@ -64,16 +63,21 @@ const serviceUrls = LIGHTHOUSE_SCOPE === "services" && shardIndex === 0
       `${TARGET_URL}/servicos/seo`,
     ]
   : [];
+const navigationUrls = NAVIGATION_ONLY && shardIndex === 0
+  ? [
+      `${TARGET_URL}/`,
+      `${TARGET_URL}/servicos`,
+      `${TARGET_URL}/portfolio`,
+      `${TARGET_URL}/mapa-do-site`,
+    ]
+  : [];
 const previewUrls = PREVIEW_ONLY && shardIndex === 0
   ? LIGHTHOUSE_ONLY.filter((name) => /^preview-[a-z0-9-]+$/.test(name))
       .map((name) => `${TARGET_URL}/portfolio-preview/${name.slice(8)}`)
   : [];
-const scopedHomeUrls = INCLUDE_SCOPED_HOME && shardIndex === 0
-  ? [`${TARGET_URL}/`]
-  : [];
 const portfolioIndexOnly = LIGHTHOUSE_ONLY.includes("portfolio-index");
 const individualPortfolioOnly = selectedPortfolioSlugs.filter((slug) => slug !== "portfolio-index");
-const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] : individualPortfolioOnly.length
+const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY ? [] : individualPortfolioOnly.length
   ? individualPortfolioOnly.map((slug) => `${TARGET_URL}/portfolio/${slug}`)
   : LIGHTHOUSE_ONLY.length
     ? []
@@ -83,7 +87,7 @@ const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] : ind
           .filter(({ slug }, index) => !draftPortfolioSlugs.has(slug) && index % shardCount === shardIndex)
           .map(({ slug }) => `${TARGET_URL}/portfolio/${slug}`);
 const commonUrls =
-  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY ? [] :
+  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY ? [] :
   portfolioIndexOnly && shardIndex === 0
     ? [`${TARGET_URL}/portfolio`]
     : LIGHTHOUSE_ONLY.length === 0 && LIGHTHOUSE_SCOPE !== "regional" && shardIndex === 0
@@ -100,7 +104,7 @@ const commonUrls =
 module.exports = {
   ci: {
     collect: {
-      url: [...previewUrls, ...regionalUrls, ...serviceUrls, ...scopedHomeUrls, ...commonUrls, ...portfolioUrls],
+      url: [...navigationUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
@@ -112,7 +116,7 @@ module.exports = {
             startServerReadyTimeout: 180000,
           }
         : {}),
-      numberOfRuns: 2,
+      numberOfRuns: NAVIGATION_ONLY ? 1 : 2,
       settings: {
         preset: "desktop",
         chromeFlags: "--no-sandbox --headless=new",

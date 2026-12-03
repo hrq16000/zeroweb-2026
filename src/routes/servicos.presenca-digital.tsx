@@ -404,6 +404,18 @@ function PresencaDigitalPage() {
         only={["/servicos/seo", "/servicos/gestao-redes-sociais", "/servicos/google-meu-negocio"]}
       />
 
+      <section className="border-y border-border bg-surface py-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Outra opção de entrada</p>
+            <h2 className="mt-2 text-xl font-bold">Procurando um pacote essencial para começar?</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Conheça o Pacote Presença Web Essencial, com escopo e condições próprios.</p>
+          </div>
+          <Link to="/presenca-web-essencial" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold transition hover:border-primary hover:text-primary">
+            Conhecer o pacote de entrada <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
       <Footer />
 </div>
   );

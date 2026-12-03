@@ -29,7 +29,7 @@ try {
         const overflow = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
         const isFran = slug === "salgados-da-fran";
         const ownRoot = await page.locator('[data-portfolio-client="salgados-da-fran"]').count();
-        const cta = isFran ? await page.locator("button, a").filter({ hasText: /Consultar uma encomenda|Consultar opções e valores|Quero consultar a Fran/i }).count() : null;
+        const cta = isFran ? await page.locator('[data-portfolio-conversion="static-info"] a[href="#local"]').filter({ hasText: /Ver localização/i }).count() : null;
         const health = { slug, width, status: htmlStatus, h1: h1?.trim() ?? "", overflow, ownRoot, cta, errors: errors.slice(0, 15) };
         const branded = join(dest, `${slug}-${width}.png`);
         await page.screenshot({ path: branded, fullPage: true, animations: "disabled" });
@@ -68,7 +68,8 @@ try {
         if (!h1?.trim()) report.failures.push(`${slug} ${width}: h1 ausente`);
         if (overflow.scroll > overflow.client + 2) report.failures.push(`${slug} ${width}: overflow ${overflow.scroll} > ${overflow.client}`);
         if (isFran && ownRoot !== 1) report.failures.push(`${slug} ${width}: root da Fran ausente`);
-        if (isFran && !cta) report.failures.push(`${slug} ${width}: CTA de encomenda ausente`);
+        if (isFran && !cta) report.failures.push(`${slug} ${width}: CTA informativo de localização ausente`);
+        if (isFran && await page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger], form[data-client-key="salgados-da-fran"]').count()) report.failures.push(`${slug} ${width}: captação comercial indevida`);
         if (isFran && !h1?.includes("Fran")) report.failures.push(`${slug} ${width}: h1 inesperado: ${h1}`);
         // Erros JS locais são evidência; falha se houver erro da página da Fran.
         if (isFran && errors.length > 0) report.failures.push(`${slug} ${width}: console/pageerror: ${errors[0]}`);

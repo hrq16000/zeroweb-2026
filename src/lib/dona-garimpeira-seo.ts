@@ -1,8 +1,8 @@
 /**
  * SEO individual planejado para Dona Garimpeira.
  *
- * Falha de forma segura: indexação e schema somente quando os gates de
- * publicação, funil e autorização estiverem aprovados.
+ * Publicação editorial indexável e prontidão comercial são estados distintos.
+ * O schema comercial exige gates de funil, identidade e autorização.
  * Imagens são opcionais; não inventar horários, mídia nem dados comerciais.
  */
 export const DONA_GARIMPEIRA_SEO = {
@@ -23,6 +23,8 @@ export const DONA_GARIMPEIRA_SEO = {
 
 export type DonaGarimpeiraSeoState = Readonly<{
   published: boolean;
+  /** Autorização explícita da apresentação editorial no catálogo. */
+  editorialIndexable?: boolean;
   /** Caminho local existente e aprovado. Não usar foto de terceiros. */
   approvedSocialImage?: string | null;
   mediaApproved: boolean;
@@ -48,22 +50,44 @@ export function donaGarimpeiraSeoReady(
 }
 
 /**
- * Gera apenas os dados; o registro no head da rota exige gate aprovado.
- * Ausência de qualquer requisito devolve noindex/no social image por padrão.
+ * Prontidão comercial e autorização editorial são avaliadas separadamente.
+ * Sem nenhuma delas, o fallback continua noindex e sem imagem social.
  */
 export function createDonaGarimpeiraSeo(state: DonaGarimpeiraSeoState) {
   const s = DONA_GARIMPEIRA_SEO;
   const ready = donaGarimpeiraSeoReady(state);
-  const robots = ready
+  const editorial = state.editorialIndexable === true && !ready;
+  const robots = ready || editorial
     ? "index,follow,max-image-preview:large,max-snippet:-1"
     : "noindex,nofollow,noarchive";
+  const description = editorial
+    ? "Dona Garimpeira, brechó de roupas e acessórios em São José dos Pinhais. Apresentação editorial 0WEB em revisão, sem atendimento digital habilitado."
+    : s.description;
   const baseMeta = [
     { title: s.title },
-    { name: "description", content: s.description },
+    { name: "description", content: description },
     { name: "robots", content: robots },
   ];
+  if (editorial) {
+    return {
+      ready: false as const,
+      meta: [...baseMeta, { property: "og:type", content: "website" },
+        { property: "og:title", content: s.title }, { property: "og:description", content: description },
+        { property: "og:url", content: s.canonical }, { property: "og:site_name", content: "0WEB" },
+        { property: "og:image", content: "https://0web.com.br/images/dona-garimpeira-brecho/hero-og.jpg" },
+        { property: "og:image:alt", content: "Arte editorial 0WEB, não é fotografia da loja nem identidade oficial" },
+        { name: "twitter:card", content: "summary_large_image" }],
+      links: [{ rel: "canonical", href: s.canonical }, { rel: "icon", type: "image/svg+xml", href: "https://0web.com.br/images/dona-garimpeira-brecho/logo.svg" }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebPage", "@id": s.canonical + "#webpage",
+        url: s.canonical, name: s.title, description, inLanguage: "pt-BR",
+        genre: "Apresentação editorial 0WEB em revisão",
+        publisher: { "@type": "Organization", name: "0WEB", url: "https://0web.com.br" },
+      }) }],
+    };
+  }
   if (!ready) {
-    return { ready: false as const, meta: baseMeta, links: [], scripts: [] };
+    return { ready: false as const, meta: baseMeta, links: [{ rel: "canonical", href: s.canonical }], scripts: [] };
   }
 
   // Sem imagens oficiais, não produzir OG:image nem afirmar mídia inexistente.

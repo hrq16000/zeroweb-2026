@@ -10,6 +10,7 @@ export type HomeProject = {
   state?: string;
   status?: string;
   live?: boolean;
+  indexable?: boolean;
   image?: string;
   fallbackImage?: string;
 };
@@ -30,7 +31,7 @@ const FEATURED_SLUGS = [
 export function orderHomeProjects(catalog: readonly HomeProject[]): HomeProject[] {
   const live = new Map<string, HomeProject>();
   for (const item of catalog) {
-    if (item.status === "published" && item.live !== false && item.slug && !live.has(item.slug)) {
+    if (item.status === "published" && item.live !== false && item.indexable !== false && item.slug && !live.has(item.slug)) {
       live.set(item.slug, item);
     }
   }
@@ -48,15 +49,4 @@ export function orderHomeProjects(catalog: readonly HomeProject[]): HomeProject[
 export function homeProjectPage(items: readonly HomeProject[], page: number): HomeProject[] {
   const start = page * HOME_SHOWCASE_SIZE;
   return items.slice(start, start + HOME_SHOWCASE_SIZE);
-}
-
-
-type CoverRecord = { slug: string; asset?: string | null; status: string; cardValid: boolean };
-
-/** Approved editorial cover only; never fall back to a social/promotional asset. */
-export function approvedHomeCover(slug: string, records: readonly CoverRecord[]): string | null {
-  const row = records.find((entry) => entry.slug === slug);
-  if (!row || row.status !== "VALID" || !row.cardValid || !row.asset) return null;
-  const path = row.asset.replace(/^public\//, "/");
-  return path.startsWith("/images/") ? path : null;
 }

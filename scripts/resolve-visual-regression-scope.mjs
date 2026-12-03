@@ -101,6 +101,62 @@ function portfolioIndexScope(files) {
     : null;
 }
 
+const INSTITUTIONAL_NAV_REQUIRED_FILES = [
+  "src/components/site/Header.tsx",
+  "src/components/site/Footer.tsx",
+  "src/config/brand-integrity.json",
+  "src/routes/index.tsx",
+  "src/routes/mapa-do-site.tsx",
+];
+const INSTITUTIONAL_NAV_ALLOWED_FILES = new Set([
+  ...INSTITUTIONAL_NAV_REQUIRED_FILES,
+  "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+  ".github/workflows/lighthouse.yml",
+  ".github/workflows/portfolio-gates.yml",
+  ".lighthouserc.cjs",
+]);
+
+// A navegação institucional usa Header/Footer compartilhados somente nas
+// superfícies institucionais. Portfólios individuais usam PortfolioStandardShell.
+function institutionalNavigationScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+
+  if (!relevant.length || !relevant.every((file) => INSTITUTIONAL_NAV_ALLOWED_FILES.has(file))) {
+    return null;
+  }
+  if (!INSTITUTIONAL_NAV_REQUIRED_FILES.every((file) => relevant.includes(file))) return null;
+  return ["home", "portfolio-index"];
+}
+
+const HOME_EDITORIAL_ALLOWED_FILES = new Set([
+  "src/routes/index.tsx",
+  "src/components/site/HomeAgencyExperienceR1.tsx",
+  "docs/STATUS_EXECUCAO.md",
+  "docs/skills/CHANGELOG.md",
+  "docs/reports/HOME_AGENCIA_INTEGRADA_R1_2026-12-01.md",
+]);
+
+// Uma mudança editorial isolada da Home mantém os gates visuais/SEO da
+// superfície institucional, sem reexecutar E2E de pop-up e funis de clientes.
+// Qualquer arquivo de runtime fora desta allowlist volta ao escopo global.
+function homeEditorialScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+
+  const required = [
+    "src/routes/index.tsx",
+    "src/components/site/HomeAgencyExperienceR1.tsx",
+  ];
+  if (!required.every((file) => relevant.includes(file))) return null;
+  if (!relevant.every((file) => HOME_EDITORIAL_ALLOWED_FILES.has(file))) return null;
+  return ["home", "portfolio-index"];
+}
+
 function localDirectoryRepresentativeScope(files) {
   const relevant = files
     .map(normalize)
@@ -166,7 +222,6 @@ export function previewOnlyScope(files) {
     ".lighthouserc.cjs",
     ".github/workflows/lighthouse.yml",
     ".github/workflows/portfolio-gates.yml",
-  ".github/workflows/lighthouse.yml",
     "tests/portfolio/preview-route-scope.test.mjs",
   ]);
   if (!names.every((name) => permitted.has(name))) return null;
@@ -187,83 +242,6 @@ function diffChangeLines(diff) {
   return String(diff ?? "")
     .split(/\r?\n/)
     .filter((line) => /^[+-]/.test(line) && !/^(---|\+\+\+)/.test(line));
-}
-
-const PREMIUM_HOME_PORTFOLIO_SCOPE_FILES = new Set([
-  "docs/portfolio/drafts/dona-garimpeira-brecho-manifest-v4.json",
-  "docs/reports/CROSS_PROJECT_PREMIUM_EXPERIENCE_R3_2026-11-27.md",
-  "scripts/playwright-portfolio-funnels.mjs",
-  "scripts/resolve-visual-regression-scope.mjs",
-  "src/components/site/AngelMixBrechoPage.tsx",
-  "src/components/site/DonaGarimpeiraBrechoPage.tsx",
-  "src/components/site/FeaturedServices.tsx",
-  "src/components/site/HomeExperienceV2.css",
-  "src/components/site/HomeExperienceV2.tsx",
-  "src/components/site/ProjetosNoAr.tsx",
-  "src/config/portfolio-cover-status.json",
-  "src/config/portfolio-project-dates.json",
-  "src/lib/home-project-selection.ts",
-  "src/lib/portfolio-admin.ts",
-  "src/routes/index.tsx",
-  "src/routes/portfolio.$slug.tsx",
-  "tests/home/home-showcase.test.ts",
-  "tests/portfolio/dona-garimpeira-draft-contract.test.ts",
-  "tests/portfolio/dona-garimpeira-seo-prepublish.test.ts",
-  "tests/portfolio/preview-route-scope.test.mjs",
-  ".lighthouserc.cjs",
-  ".github/workflows/portfolio-gates.yml",
-]);
-
-/**
- * The premium-home PR touches the homepage and two explicitly mapped portfolio
- * pages. The dynamic route diff is accepted only when it changes the four
- * Dona-specific SEO/funnel flags; any unrelated shared change stays global.
- */
-function premiumHomePortfolioScope(files, options = {}) {
-  const names = files.map(normalize).filter(Boolean);
-  const nameSet = new Set(names);
-  const required = [
-    "src/routes/index.tsx",
-    "src/routes/portfolio.$slug.tsx",
-    "src/components/site/AngelMixBrechoPage.tsx",
-    "src/components/site/DonaGarimpeiraBrechoPage.tsx",
-    "src/components/site/FeaturedServices.tsx",
-    "src/components/site/HomeExperienceV2.tsx",
-    "src/components/site/HomeExperienceV2.css",
-    "src/components/site/ProjetosNoAr.tsx",
-    "src/lib/home-project-selection.ts",
-  ];
-  if (!required.every((file) => nameSet.has(file))) return null;
-  if (!names.every((file) => PREMIUM_HOME_PORTFOLIO_SCOPE_FILES.has(file))) return null;
-
-  const routeDiff = String(options.dynamicPortfolioRouteDiff ?? "");
-  if (!routeDiff.includes('loaderData?.slug === "dona-garimpeira-brecho"')) return null;
-  const changedLines = diffChangeLines(routeDiff);
-  if (
-    changedLines.length !== 8 ||
-    changedLines.some((line) =>
-      !/^[+-]\s*(?:published|funnelVerified|ownerApproved|approvedWithoutSocialImage):/.test(line),
-    )
-  ) return null;
-
-  try {
-    const routeSource = readFileSync(
-      resolve(process.cwd(), "src/routes/portfolio.$slug.tsx"),
-      "utf8",
-    );
-    const homeSource = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
-    if (
-      !routeSource.includes("AngelMixBrechoPage") ||
-      !routeSource.includes("DonaGarimpeiraBrechoPage") ||
-      !homeSource.includes("HomeHeroV2") ||
-      !homeSource.includes("FeaturedServices") ||
-      !homeSource.includes("ProjetosNoAr")
-    ) return null;
-  } catch {
-    return null;
-  }
-
-  return ["home", "angel-mix-brecho", "dona-garimpeira-brecho"];
 }
 
 /**
@@ -360,11 +338,14 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
 
+  const homeScope = homeEditorialScope(files);
+  if (homeScope) return homeScope;
+
+  const navigationScope = institutionalNavigationScope(files);
+  if (navigationScope) return navigationScope;
+
   const localDirectoryScope = localDirectoryRepresentativeScope(files);
   if (localDirectoryScope) return localDirectoryScope;
-
-  const premiumHomeScope = premiumHomePortfolioScope(files, options);
-  if (premiumHomeScope) return premiumHomeScope;
 
   const byComponent = new Map();
   const stylesheetOwners = new Map();
@@ -504,9 +485,6 @@ if (invokedAsScript) {
       );
       options.routeTreeDiff = gitDiff(
         "diff", "--unified=0", base, head, "--", "src/routeTree.gen.ts",
-      );
-      options.dynamicPortfolioRouteDiff = process.env.DYNAMIC_PORTFOLIO_ROUTE_DIFF || gitDiff(
-        "diff", "--unified=3", base, head, "--", "src/routes/portfolio.$slug.tsx",
       );
     } catch {
       // Falha fechada: sem evidência Git completa, o resolvedor mantém o gate global.
