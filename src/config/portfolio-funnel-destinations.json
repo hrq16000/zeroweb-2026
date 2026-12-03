@@ -343,6 +343,14 @@
         "PORTFOLIO_WHATSAPP_GARAGEM_GIRASSOL — número comercial visível no material fotográfico, configuração Vercel confirmada; não enviado teste real."
       ],
       "updatedAt": "2026-11-26"
+    },
+    "jk-delicias-gourmet": {
+      "status": "CONFIGURED_UNVERIFIED",
+      "source": "CLIENT_SUPPLIED",
+      "verifiedAt": null,
+      "evidence": [
+        "Número informado pelo operador e corroborado pela captura de tela do perfil comercial. Mantido exatamente como fornecido, sem acrescentar dígito. Não houve mensagem real de teste."
+      ]
     }
   }
 }

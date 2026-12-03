@@ -1551,6 +1551,23 @@
       "desktopBehavior": "Moldura real de placa em par com título serifado e cartões desiguais",
       "tabletBehavior": "Grid empilhado e cartões flexíveis",
       "mobileBehavior": "Título, CTA e foto em coluna; hover protegido por motion-safe"
+    },
+    "jk-delicias-gourmet": {
+      "intensity": "SUBTLE",
+      "preset": "EDITORIAL",
+      "heroMotion": "none",
+      "sectionReveal": "none",
+      "imageReveal": "none",
+      "textReveal": "none",
+      "iconMotion": "none",
+      "hoverBehavior": "lift",
+      "depthBehavior": "flat",
+      "scrollBehavior": "native",
+      "staggerPattern": "none",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Prateleiras e comanda aderente, feedback de controles",
+      "tabletBehavior": "Prateleiras em coluna única e cesta flutuante",
+      "mobileBehavior": "Categorias roláveis, comanda móvel sem deslocamento obrigatório"
     }
   },
   "decisions": {

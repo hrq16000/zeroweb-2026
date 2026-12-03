@@ -1873,3 +1873,9 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - **Mudança:** stylesheet isolada para rotas de serviços sem alterar `src/styles.css`; preload/ativação não bloqueante de fontes; WebMCP, recomendações de IA, carrossel e simulador adiados; imagem hero responsiva; correções de contraste e associação de labels.
 - **Preservado:** CSS/landing PWE, Home R1, identidade, preços, conteúdo, funil, SEO, Header/Footer e histórico da PR #585.
 - **Validação:** teste de escopo CSS e módulos adiados adicionado; CI/Lighthouse e regressão visual pendentes antes de qualquer merge.
+
+## 2026-12-01 — Home (/) motion + 3D
+
+- Tarefa: levar as mecânicas de motion da /home3 para a Home e incluir 3D, mantendo as homes isoladas.
+- Skills: 0web-experience-design-max, 0web-design-system, layout/motion standards. Three.js/R3F avaliado e REJEITADO (peso; CSS 3D resolve). Matriz: progress-line, parallax, stagger-up, fade-up REQUIRED; marquee em loop NOT_APPLICABLE (substituído por faixa ligada à rolagem); 1 loop (órbita).
+- Validação: Playwright 390/768/1280 + reduced-motion; `bun test tests/seo/home-contact-intent.test.ts`.

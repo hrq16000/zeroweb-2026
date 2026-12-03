@@ -481,9 +481,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
       import("./sites.$vertical"),
     ]);
     const site = findPortfolioPrototype(params.slug);
-    // Dona Garimpeira tem atendimento client-side independente do banco.
+    // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
-    if (params.slug === "dona-garimpeira-brecho" && !site?.indexable) throw notFound();
+    if (params.slug === "dona-garimpeira-brecho" && !site) throw notFound();
     const verticalSlug = site?.vertical;
     const vertical = verticalSlug ? VERTICALS[verticalSlug] : undefined;
     if (!vertical) {
@@ -518,15 +518,15 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
   head: async ({ loaderData }) => {
-    // O loader confirmou a rota registrada. Funil offline concluído no WhatsApp do cliente.
+    // Rota de revisão acessível, mas sem autorização comercial e funil verificado.
     if (loaderData?.slug === "dona-garimpeira-brecho") {
       const { createDonaGarimpeiraSeo } = await import("@/lib/dona-garimpeira-seo");
       return createDonaGarimpeiraSeo({
-        published: true,
-        funnelVerified: true,
-        ownerApproved: true,
+        published: false,
+        funnelVerified: false,
+        ownerApproved: false,
         mediaApproved: false,
-        approvedWithoutSocialImage: true,
+        approvedWithoutSocialImage: false,
         approvedSocialImage: null,
       });
     }

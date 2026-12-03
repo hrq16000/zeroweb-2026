@@ -314,3 +314,57 @@ Próxima ação operacional única no projeto Lovable existente: clicar em **Atu
 - O workflow do HEAD `46828bb` classificou o diff como global devido ao guard de hidratação compartilhado. O escopo global desktop não inclui todas as oito rotas e não aplica a meta mobile/TBT 150 ms da campanha.
 - Correção exclusiva de CI: diffs mistos que incluem a campanha mantêm os quatro shards globais e ganham um shard adicional exclusivamente PWE, com as oito URLs mobile, a exceção indexável local já existente e todos os budgets originais. Diffs exclusivos PWE continuam com um único shard; outros escopos permanecem inalterados.
 - Sem alteração de código da landing, Home R1, conteúdo, design, fluxo, hospedagem ou segredos. A aprovação explícita do proprietário para integrar/publicar foi registrada nesta rodada, condicionada aos gates e à homologação real; o Apps Script continua sem conexão autenticada e o conector Lovable retorna erro interno. Não houve merge nem publicação.
+
+## R6 — controle final executivo — 03/12/2026
+
+**Continuidade:** `0WEB-PWE-CONTROLE-FINAL` · PR #585 (mantida em draft). A instrução atual exige aprovação antes de integrar a PR em main. Sem PR substituta, merge da PR, deploy manual, DNS, ambiente Vercel ou fila Lovable.
+
+### Última evidência remota anterior à R6
+
+HEAD `03c8955a112885877f9cc0d758a1b6e3c03f9a9c`:
+
+| Gate | Evidência | Estado |
+|---|---|---|
+| Build | [46727377553](https://github.com/hrq16000/zeroweb-2026/actions/runs/46727377553) | PASS |
+| SSR/hidratação/E2E | [46727378431](https://github.com/hrq16000/zeroweb-2026/actions/runs/46727378431) | PASS |
+| Publication gate técnico | [46727377745](https://github.com/hrq16000/zeroweb-2026/actions/runs/46727377745) | PASS (não comprova publicação) |
+| Portfolio gates | [46727377527](https://github.com/hrq16000/zeroweb-2026/actions/runs/46727377527) | FAIL na comparação visual ampla (31 diferenças); demais etapas concluídas |
+| Lighthouse | [46727377441](https://github.com/hrq16000/zeroweb-2026/actions/runs/46727377441) | FAIL: seis de oito URLs mobile passaram; faltam CLS social e TBT PWE; desktop global também falhou |
+
+A antiga aprovação da landing (0,96 performance; 1 SEO; 0,96 a11y; LCP 1.715 ms; TBT 138 ms; CLS 0,07) permanece registrada e não foi refeita como intervenção visual. No run mais recente, PWE registrou 0,93/1/0,96; LCP 2.033 ms, TBT 196,93 ms (limite específico 150), CLS 0,07. Não declarar PASS atual. Gestão de Redes Sociais: 0,90/1/0,96; LCP 1.965 ms; TBT 64,37 ms; CLS 0,1744. As seis demais URLs atingiram os budgets.
+
+### Correção focal e reconciliação
+
+- O [LHR social da R5](https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796153923520-47778.report.html) atribui CLS 0,1744 à imagem hero já dimensionada/eager. A filmstrip mostra CTAs em duas linhas antes da fonte carregar e em uma depois; a R6 fixa a grade mobile de duas colunas, reduzindo o padding lateral somente em mobile e mantendo os dois destinos, ícones e estilos. O teste de contrato cobre essa reserva.
+- Integração da main `a2828ad56fd6a5d4857c833f6110e9f3305c4b48` (64 commits paralelos) **na branch da PR**, seguida de `e268876c110f17f1630f52738af45f3c34cd662d` (JK). Dois conflitos resolvidos: changelog mantém ambos os históricos e rota de portfólio mantém a decisão mais recente da main, Dona Garimpeira em revisão/noindex, sem autorização comercial ou funil verificado, com imports adiados existentes na #585. Não houve alteração na Home R1, PWE ou CSS institucional por esta R6.
+- O arquivo de guard de hidratação já modificado na R5 é reconhecido pela allowlist exata da campanha; corrigida a separação de linhas do classificador de portfolio-gates. O escopo PWE mantém as oito URLs mobile, os mesmos budgets, build, unitários, privacidade, E2E SSR/hidratação e canários visuais Home/índice do portfólio. Caminhos fora da allowlist continuam acionando o gate geral e a regra mista. Não atualizar screenshots automaticamente nem ocultar falhas.
+- Validação local inicial: 59 testes dirigidos PASS, zero falhas, incluindo escopo, CSS e contratos de não publicação da Dona Garimpeira. Build e typecheck locais interrompidos pelo ambiente (processo morto/SIGKILL; build exit 137), sem diagnóstico de erro de compilação; **não são PASS**. A confirmação de CI verde no novo HEAD é pendente, depende de runner GitHub. O resultado de CLS deve ser comprovado em execução real, não inferido do ajuste de código. O TBT PWE será medido pelo gate das oito rotas, sem reotimizar a landing aprovada nesta micro-rodada.
+
+### Domínio oficial — leitura, 03/12/2026 02:33 BRT
+
+- `curl -L https://0web.com.br/presenca-web-essencial`: HTTP 200, HTML com 66.239 caracteres, canonical e OG URL oficiais, robots `index,follow,max-image-preview:large`, BreadcrumbList presente, identificação de deployment pelo header (não equivale ao SHA Git).
+- `curl -L https://0web.com.br/servicos`: HTTP 200, um link HTML direto para `/presenca-web-essencial`. Caminho oficial **Serviços → Presença Web Essencial** confirmado sem inserir item no Header congelado. Não se afirma que todas as páginas de serviço já possuem links recíprocos na versão servida.
+- A rota anterior está pública; **a R6 não está comprovadamente publicada**. A resolução DNS por `getaddrinfo` local falhou, e o browser remoto expirou; o HTTP 200 por meio do acesso disponível é a evidência verificável. Nenhuma ação de hospedagem ou DNS foi feita.
+
+### Configuração autenticada do backup (proprietário)
+
+Seguir [apps-script/pwe-leads/README.md](../apps-script/pwe-leads/README.md) com a planilha privada existente **0WEB — Leads | Presença Web Essencial**, sem compartilhar URL/segredos nem ler leads reais. A aba Leads deve conter os 14 cabeçalhos ratificados anteriormente; `lead_id` será acrescentado pelo script e `source` fica vazio. Em Google Sheets → Extensões → Apps Script, copiar `Code.gs` e `appsscript.json`; configurar Script Properties `PWE_SPREADSHEET_ID`, `PWE_SHARED_SECRET` (32 bytes aleatórios no mínimo) e `PWE_FIELD_CONTRACT_CONFIRMED=yes`; executar `authorizeSpreadsheetAccess()` e autorizar com a conta proprietária. Implantar Web App como Minha conta, acesso Qualquer pessoa com autenticação do segredo compartilhado, copiar a URL HTTPS `/exec`. Após autorização de go-live, configurar **somente no ambiente server-side do host oficial existente** `PRESENCA_WEB_APPS_SCRIPT_URL`, `PRESENCA_WEB_APPS_SCRIPT_SECRET`, `PRESENCA_WEB_FIELD_CONTRACT_CONFIRMED=yes` e `SUPPORT_WHATSAPP_NUMBER=5541997452053`. Não configurar Vercel, não publicar segredos, não criar planilha substituta. Se houver bloqueio de acesso, proprietário decide expressamente WhatsApp-only ou aguardar; sem decisão não publicar o candidato.
+
+### Homologação real — três cenários preparados (todos pendentes)
+
+| Cenário | Procedimento / evidência mínima | Aceite obrigatório |
+|---|---|---|
+| 1 — Fluxo saudável | Em 375×667 e 390×844, preencher três etapas com dados sintéticos identificados como TESTE e UTMs de QA; voltar e editar, confirmar consentimento, submeter um UUID novo. Conferir 303, mensagem contextualizada, linha privada com mesmo lead_id e os campos autorizados. Só enviar WhatsApp de teste com o proprietário coordenando a recepção. | Dados preservados; uma linha, confirmação autenticada do mesmo ID, WhatsApp correto e UTMs. |
+| 2 — Retry/idempotência | Repetir o mesmo payload/UUID de teste pelo endpoint autenticado em ambiente autorizado; simular resposta ambígua somente em execução isolada, sem interromper leads reais. | Mesmo lead_id; máximo uma linha, resposta de sucesso idempotente e 303; sem duplicar dados. |
+| 3 — Falha de backup | Simular timeout ou segredo inválido somente no ambiente de teste; não desativar o backup de produção. Medir handoff, conferir log sem PII e estado não confirmado. | Duas tentativas de até 2s, 303 ao WhatsApp sem bloqueio permanente, `backup_pending`; não declarar gravação, não fingir fila durável. |
+
+Após evidência, expurgar **somente** os registros sintéticos TESTE, com proprietário, e anotar hora/resultado sem PII/segredos no documento. Smoke final inclui exit-intent 1×/24h, sitemap, canonical, OG, navegação e confirmação do SHA efetivamente servido. Nenhum lead real foi criado ou enviado nesta R6.
+
+### Gates restantes antes do fechamento
+
+1. CI do HEAD reconciliado, inclusive Lighthouse mobile e visual afetado (sem auditoria geral e sem PASS fabricado); confirmar diff sem regressão e submeter à aprovação.
+2. Ativação autenticada Sheets/Apps Script e variáveis do host existente; registrar somente a confirmação, não os valores secretos.
+3. Aprovação explícita para integrar a #585 e publicar via sincronização Git no host autorizado, jamais deployment manual/DNS; executar a homologação real coordenada dos três cenários e registrar evidência.
+4. Verificar diretamente a versão publicada no domínio oficial e o smoke/homologação, expurgar registros TESTE e fechar a campanha com tabela de gates e evidências.
+
+Estado: **em andamento; não encerrado**. A existência da URL pública e os PASS de outro SHA não autorizam merge ou go-live deste candidato.

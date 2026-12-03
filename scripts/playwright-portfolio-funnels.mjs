@@ -242,6 +242,40 @@ async function runTarget(target, viewport) {
       return;
     }
 
+    if (target.funnelVariant === "assisted_order") {
+      // Pedidos assistidos têm uma jornada própria (cesta, dados, revisão),
+      // não as cinco perguntas do quiz genérico. Nunca enviar pedido fictício.
+      const shop = page.locator(`[data-client-key="${target.clientKey}"][data-funnel-variant="assisted_order"]`);
+      await shop.waitFor({ state: "visible" });
+      const add = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
+      await add.click();
+      await add.click();
+      await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').click();
+      const order = shop.getByRole("dialog");
+      await order.waitFor({ state: "visible" });
+      if (!/20,00/.test(await order.innerText())) {
+        failures.push(`${id}: subtotal da cesta incorreto`);
+        return;
+      }
+      await order.getByRole("button", { name: "Continuar", exact: true }).click();
+      await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
+      await order.getByLabel("Retirar no local").check();
+      await order.getByRole("button", { name: "Revisar pedido", exact: true }).click();
+      const send = order.getByRole("button", { name: "Enviar pedido pelo WhatsApp" });
+      if (!(await send.isDisabled()) || !/20,00/.test(await order.innerText())) {
+        failures.push(`${id}: revisão ou consentimento de pedido inválido`);
+        return;
+      }
+      await order.getByRole("checkbox").check();
+      if (!(await send.isEnabled()) || submittedKeys.length || redirect) {
+        failures.push(`${id}: consentimento não habilitou ou envio indevido`);
+        return;
+      }
+      dryRunOk.push(id);
+      console.log(`✓ ${id} → cesta, subtotal, retirada, revisão e consentimento (dry-run sem envio)`);
+      return;
+    }
+
     if (target.funnelVariant === "direct_lead_form") {
       if (!DRY_RUN) {
         failures.push(`${id}: formulário direto exige E2E_DRY_RUN; envio real bloqueado neste gate`);

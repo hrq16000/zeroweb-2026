@@ -1589,6 +1589,26 @@
       "footer": {
         "variant": "dark"
       }
+    },
+    "dona-garimpeira-brecho": {
+      "contactFloating": {
+        "enabled": false
+      }
+    },
+    "jk-delicias-gourmet": {
+      "shareButton": {
+        "position": "top-right",
+        "variant": "light",
+        "label": "Copiar divulgação"
+      },
+      "contactFloating": {
+        "enabled": false,
+        "label": "Ver cesta",
+        "theme": "gold",
+        "studioName": "JK Delícias Gourmet",
+        "recipientName": "JK Delícias Gourmet",
+        "mode": "proposal"
+      }
     }
   }
 }

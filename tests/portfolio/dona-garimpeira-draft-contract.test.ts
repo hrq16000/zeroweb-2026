@@ -30,7 +30,7 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     const project = catalog.find((item: { slug: string }) => item.slug === slug);
     expect(project?.status).toBe("draft");
     expect(project?.clientKey).toBe(slug);
-    // O loader exige registro indexável, mas não consulta dynamic_forms.
+    // O loader exige apenas o registro da rota; indexable controla robots e sitemap, não a disponibilidade HTTP.
     const authorial = read("src/config/portfolio-authorial-compositions.ts");
     expect(authorial).toContain(`"${slug}"`);
     const registry = read("src/components/portfolio/composition/registry.ts");
@@ -38,9 +38,9 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     const prototypes = read("src/lib/portfolio-site-registry.ts");
     expect(prototypes).toContain(`slug: "${slug}"`);
     expect(prototypes).toContain(`slug: "${slug}", vertical: "comercios"`);
-    expect(prototypes).toMatch(new RegExp(`slug: "${slug}"[^\\n]*indexable: true`));
+    expect(prototypes).toMatch(new RegExp(`slug: "${slug}"[^\\n]*indexable: false`));
     const route = read("src/routes/portfolio.$slug.tsx");
-    expect(route).toContain('if (params.slug === "dona-garimpeira-brecho" && !site?.indexable) throw notFound()');
+    expect(route).toContain('if (params.slug === "dona-garimpeira-brecho" && !site) throw notFound()');
     expect(route).toContain('if (params.slug === "dona-garimpeira-brecho") {');
     expect(route).toContain("return { vertical, slug: params.slug, overrides: null, managed: null, visualFixture: false }");
     expect(route).not.toContain('getPublicFunnel({ data: { slug: "funnel-dona-garimpeira-brecho" } })');
@@ -60,6 +60,33 @@ describe("Dona Garimpeira draft lifecycle — fail closed", () => {
     expect(component).not.toContain("wa.me/");
     expect(component).not.toContain("tel:");
     expect(component).not.toContain("mailto:");
+  });
+
+  test("contact stays fail-closed while WhatsApp and funnel remain unverified", () => {
+    const contact = parse(`docs/portfolio/drafts/${slug}-contact.json`);
+    expect(contact.provenance.status).toBe("CONFIGURED_UNVERIFIED");
+    expect(contact.provenance.verifiedAt).toBeNull();
+    const funnel = parse(`docs/portfolio/drafts/${slug}-funnel-contract.json`);
+    expect(funnel.status).toBe("draft");
+    expect(funnel.publicationAllowed).toBe(false);
+
+    const page = read("src/components/site/DonaGarimpeiraBrechoPage.tsx");
+    expect(page).toContain("DonaGarimpeiraContactNotice");
+    const notice = read("src/components/site/DonaGarimpeiraOfflineFunnel.tsx");
+    expect(notice).toContain("export function DonaGarimpeiraContactNotice");
+    expect(notice).toContain("Atendimento em preparação");
+    expect(notice).not.toContain("useServerFn");
+    expect(notice).not.toContain("dynamic-funnel.functions");
+    expect(notice).not.toContain("sessionStorage");
+    expect(notice).not.toContain("submitFunnel");
+    expect(notice).not.toContain("<form");
+    expect(notice).not.toContain("<input");
+    expect(notice).not.toContain("wa.me/");
+  });
+
+  test("the universal floating contact CTA is disabled until the owner's channel is verified", () => {
+    const config = parse("src/config/portfolio-global-config.json");
+    expect(config.overrides[slug].contactFloating.enabled).toBe(false);
   });
 
   test("funnel SQL stays inert until real database schema is verified", () => {

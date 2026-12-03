@@ -99,6 +99,7 @@ test("R5 service performance changes remain in the strict PWE scope", () => {
   expect(scopedPaths).toContain("src/components/site/RedesSimulator.tsx");
   expect(scopedPaths).toContain("src/components/site/ServicesWebMcpRegistration.tsx");
   expect(scopedPaths).toContain("src/styles/services.css");
+  expect(scopedPaths).toContain("src/lib/hydration-guard.ts");
   expect(scopedPaths).toContain("tests/performance/services-critical-css.test.ts");
   expect(scopedPaths).not.toContain("src/styles.css");
   expect(scopedPaths).not.toContain("src/routes/index.tsx");

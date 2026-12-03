@@ -39,6 +39,8 @@ type Props = {
   seoContextOverride?: PortfolioSeoContextOverride;
   localeOverride?: "es-CL";
   seoNetworkEnabled?: boolean;
+  /** A composição pode posicionar seu próprio controle de divulgação (sem duplicar o flutuante). */
+  shareButtonInClientContent?: boolean;
 };
 
 /**
@@ -63,6 +65,7 @@ export function PortfolioStandardShell({
   seoContextOverride,
   localeOverride,
   seoNetworkEnabled = true,
+  shareButtonInClientContent = false,
 }: Props) {
   // Older dedicated routes still pass this flag. Footer ownership is now
   // centralized so the client footer can never appear above the About block.
@@ -78,7 +81,7 @@ export function PortfolioStandardShell({
     <div className="portfolio-standard-shell overflow-x-clip" data-portfolio-slug={slug}>
       <PortfolioVitals slug={slug} />
       <PortfolioView slug={slug} />
-      {standards.shareButton.enabled ? (
+      {standards.shareButton.enabled && !shareButtonInClientContent ? (
         <PortfolioShareButton
           locale={localeOverride}
           position={standards.shareButton.position}

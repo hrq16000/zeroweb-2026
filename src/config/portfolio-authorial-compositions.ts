@@ -10,6 +10,7 @@
  * aqui NO MESMO PR que registra a página no registry de composições.
  */
 export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
+  "jk-delicias-gourmet",
   "garagem-girassol",
   "salgados-da-fran",
   "panificadora-doce-coracao-santo-antonio",

@@ -1488,5 +1488,27 @@
       "source": "Três fotografias de sinalização comercial e endereço fornecidos pelo operador em 26/11/2026.",
       "reference": "docs/portfolio/enrichment/garagem-girassol.json"
     }
+  },
+  {
+    "clientKey": "jk-delicias-gourmet",
+    "slug": "jk-delicias-gourmet",
+    "siteName": "JK Delícias Gourmet",
+    "routeFile": "src/routes/portfolio.jk-delicias-gourmet.tsx",
+    "componentFile": "src/components/site/JkDeliciasGourmetPage.tsx",
+    "assetsDir": "public/images/jk-delicias-gourmet",
+    "ctaMode": "proposal",
+    "funnelType": "pedido",
+    "contactMode": "funnelOnly",
+    "socialProofRequired": false,
+    "hostCaptureRequired": true,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/jk-delicias-gourmet.md",
+    "provenance": {
+      "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Cardápio, perfil comercial, logo e fotos fornecidos em 02/12/2026",
+      "reference": "docs/portfolio/enrichment/jk-delicias-gourmet.json"
+    },
+    "funnelVariant": "assisted_order"
   }
 ]

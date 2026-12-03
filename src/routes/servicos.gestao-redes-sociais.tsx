@@ -296,17 +296,18 @@ function GestaoRedesSociaisPage() {
               <span className="text-xs text-white/60 uppercase tracking-wider">Instagram · Facebook · TikTok · LinkedIn</span>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            {/* Reserve the same two CTA columns before and after web fonts load. */}
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap" data-social-hero-actions>
               <a
                 href="#planos"
-                className="inline-flex items-center gap-2 rounded-full bg-fuchsia-400 text-slate-900 font-bold px-6 py-3.5 shadow-glow-primary hover:scale-[1.02] transition"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-fuchsia-400 text-slate-900 font-bold px-2 sm:px-6 py-3.5 text-center shadow-glow-primary hover:scale-[1.02] transition"
               >
-                Escolher plano <ArrowRight className="w-4 h-4" />
+                Escolher plano <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
               <a
                 href="#planos"
                 onClick={() => trackEvent("cta_click", { label: "Ver planos", location: "redes_hero" })}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 text-white font-semibold px-6 py-3.5 hover:bg-white/10 transition"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-white/30 text-white font-semibold px-2 sm:px-6 py-3.5 text-center hover:bg-white/10 transition"
               >
                 Ver os 4 planos
               </a>

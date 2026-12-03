@@ -51,6 +51,12 @@ const PASSTHROUGH = {
   LHCI_ALLOW_INDEXABLE_LOCAL: process.env.LHCI_ALLOW_INDEXABLE_LOCAL === "1" ? "1" : undefined,
 };
 
+// Apenas o servidor de QA local (127.0.0.1) recebe o modo explicitamente
+// solicitado. Não modifica o artefato de produção nem abre a rota em produção.
+if (process.env.VERCEL_ENV === "preview") {
+  PASSTHROUGH.VERCEL_ENV = "preview";
+}
+
 // Opcional: só existe quando o ambiente realmente fornece a credencial.
 if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
   PASSTHROUGH.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;

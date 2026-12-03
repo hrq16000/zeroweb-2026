@@ -134,6 +134,7 @@ import { Route as PortfolioEmIndexRouteImport } from './routes/portfolio-em.inde
 import { Route as PortfolioEmLocalRouteImport } from './routes/portfolio-em.$local'
 import { Route as PortfolioPreviewAgropetFiltRouteImport } from './routes/portfolio-preview.agropet-filt'
 import { Route as PortfolioPreviewDonaGarimpeiraBrechoRouteImport } from './routes/portfolio-preview.dona-garimpeira-brecho'
+import { Route as PortfolioPreviewLeticiaReicheRouteImport } from './routes/portfolio-preview.leticia-reiche'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 import { Route as PortfolioAgropetFiltRouteImport } from './routes/portfolio.agropet-filt'
@@ -142,6 +143,7 @@ import { Route as PortfolioCantinhoDaTiaMariRouteImport } from './routes/portfol
 import { Route as PortfolioDyzpromoRouteImport } from './routes/portfolio.dyzpromo'
 import { Route as PortfolioEspacoMarliNailsGuaratubaRouteImport } from './routes/portfolio.espaco-marli-nails-guaratuba'
 import { Route as PortfolioGaragemGirassolRouteImport } from './routes/portfolio.garagem-girassol'
+import { Route as PortfolioJkDeliciasGourmetRouteImport } from './routes/portfolio.jk-delicias-gourmet'
 import { Route as PortfolioPanificadoraDoceCoracaoSantoAntonioRouteImport } from './routes/portfolio.panificadora-doce-coracao-santo-antonio'
 import { Route as PortfolioR_beautyRouteImport } from './routes/portfolio.r_beauty'
 import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.renata-beauty'
@@ -925,6 +927,12 @@ const PortfolioPreviewDonaGarimpeiraBrechoRoute =
     path: '/portfolio-preview/dona-garimpeira-brecho',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PortfolioPreviewLeticiaReicheRoute =
+  PortfolioPreviewLeticiaReicheRouteImport.update({
+    id: '/portfolio-preview/leticia-reiche',
+    path: '/portfolio-preview/leticia-reiche',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
   id: '/portfolio/',
   path: '/portfolio/',
@@ -967,6 +975,12 @@ const PortfolioGaragemGirassolRoute =
   PortfolioGaragemGirassolRouteImport.update({
     id: '/portfolio/garagem-girassol',
     path: '/portfolio/garagem-girassol',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioJkDeliciasGourmetRoute =
+  PortfolioJkDeliciasGourmetRouteImport.update({
+    id: '/portfolio/jk-delicias-gourmet',
+    path: '/portfolio/jk-delicias-gourmet',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioPanificadoraDoceCoracaoSantoAntonioRoute =
@@ -1891,6 +1905,7 @@ export interface FileRoutesByFullPath {
   '/portfolio-em/$local': typeof PortfolioEmLocalRoute
   '/portfolio-preview/agropet-filt': typeof PortfolioPreviewAgropetFiltRoute
   '/portfolio-preview/dona-garimpeira-brecho': typeof PortfolioPreviewDonaGarimpeiraBrechoRoute
+  '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
@@ -1898,6 +1913,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2164,6 +2180,7 @@ export interface FileRoutesByTo {
   '/portfolio-em/$local': typeof PortfolioEmLocalRoute
   '/portfolio-preview/agropet-filt': typeof PortfolioPreviewAgropetFiltRoute
   '/portfolio-preview/dona-garimpeira-brecho': typeof PortfolioPreviewDonaGarimpeiraBrechoRoute
+  '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
@@ -2171,6 +2188,7 @@ export interface FileRoutesByTo {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2441,6 +2459,7 @@ export interface FileRoutesById {
   '/portfolio-em/$local': typeof PortfolioEmLocalRoute
   '/portfolio-preview/agropet-filt': typeof PortfolioPreviewAgropetFiltRoute
   '/portfolio-preview/dona-garimpeira-brecho': typeof PortfolioPreviewDonaGarimpeiraBrechoRoute
+  '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
@@ -2448,6 +2467,7 @@ export interface FileRoutesById {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
@@ -2719,6 +2739,7 @@ export interface FileRouteTypes {
     | '/portfolio-em/$local'
     | '/portfolio-preview/agropet-filt'
     | '/portfolio-preview/dona-garimpeira-brecho'
+    | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
@@ -2726,6 +2747,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -2992,6 +3014,7 @@ export interface FileRouteTypes {
     | '/portfolio-em/$local'
     | '/portfolio-preview/agropet-filt'
     | '/portfolio-preview/dona-garimpeira-brecho'
+    | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
@@ -2999,6 +3022,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -3268,6 +3292,7 @@ export interface FileRouteTypes {
     | '/portfolio-em/$local'
     | '/portfolio-preview/agropet-filt'
     | '/portfolio-preview/dona-garimpeira-brecho'
+    | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
@@ -3275,6 +3300,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
     | '/portfolio/renata-beauty'
@@ -3541,6 +3567,7 @@ export interface RootRouteChildren {
   PortfolioEmLocalRoute: typeof PortfolioEmLocalRoute
   PortfolioPreviewAgropetFiltRoute: typeof PortfolioPreviewAgropetFiltRoute
   PortfolioPreviewDonaGarimpeiraBrechoRoute: typeof PortfolioPreviewDonaGarimpeiraBrechoRoute
+  PortfolioPreviewLeticiaReicheRoute: typeof PortfolioPreviewLeticiaReicheRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   PortfolioAgropetFiltRoute: typeof PortfolioAgropetFiltRoute
   PortfolioBplLocacoesDeBrinquedosRoute: typeof PortfolioBplLocacoesDeBrinquedosRoute
@@ -3548,6 +3575,7 @@ export interface RootRouteChildren {
   PortfolioDyzpromoRoute: typeof PortfolioDyzpromoRoute
   PortfolioEspacoMarliNailsGuaratubaRoute: typeof PortfolioEspacoMarliNailsGuaratubaRoute
   PortfolioGaragemGirassolRoute: typeof PortfolioGaragemGirassolRoute
+  PortfolioJkDeliciasGourmetRoute: typeof PortfolioJkDeliciasGourmetRoute
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute: typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   PortfolioR_beautyRoute: typeof PortfolioR_beautyRoute
   PortfolioRenataBeautyRoute: typeof PortfolioRenataBeautyRoute
@@ -4476,6 +4504,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioPreviewDonaGarimpeiraBrechoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio-preview/leticia-reiche': {
+      id: '/portfolio-preview/leticia-reiche'
+      path: '/portfolio-preview/leticia-reiche'
+      fullPath: '/portfolio-preview/leticia-reiche'
+      preLoaderRoute: typeof PortfolioPreviewLeticiaReicheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolio/': {
       id: '/portfolio/'
       path: '/portfolio'
@@ -4530,6 +4565,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/garagem-girassol'
       fullPath: '/portfolio/garagem-girassol'
       preLoaderRoute: typeof PortfolioGaragemGirassolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/jk-delicias-gourmet': {
+      id: '/portfolio/jk-delicias-gourmet'
+      path: '/portfolio/jk-delicias-gourmet'
+      fullPath: '/portfolio/jk-delicias-gourmet'
+      preLoaderRoute: typeof PortfolioJkDeliciasGourmetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/panificadora-doce-coracao-santo-antonio': {
@@ -6006,6 +6048,8 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioPreviewAgropetFiltRoute: PortfolioPreviewAgropetFiltRoute,
   PortfolioPreviewDonaGarimpeiraBrechoRoute:
     PortfolioPreviewDonaGarimpeiraBrechoRoute,
+  PortfolioPreviewLeticiaReicheRoute:
+    PortfolioPreviewLeticiaReicheRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   PortfolioAgropetFiltRoute: PortfolioAgropetFiltRoute,
   PortfolioBplLocacoesDeBrinquedosRoute: PortfolioBplLocacoesDeBrinquedosRoute,
@@ -6014,6 +6058,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioEspacoMarliNailsGuaratubaRoute:
     PortfolioEspacoMarliNailsGuaratubaRoute,
   PortfolioGaragemGirassolRoute: PortfolioGaragemGirassolRoute,
+  PortfolioJkDeliciasGourmetRoute: PortfolioJkDeliciasGourmetRoute,
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute:
     PortfolioPanificadoraDoceCoracaoSantoAntonioRoute,
   PortfolioR_beautyRoute: PortfolioR_beautyRoute,

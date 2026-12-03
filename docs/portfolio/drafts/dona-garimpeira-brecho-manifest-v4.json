@@ -39,7 +39,7 @@
       "seoPrepublishTests": "tests/portfolio/dona-garimpeira-seo-prepublish.test.ts",
       "mediaProvenance": "docs/portfolio/media-plans/dona-garimpeira-brecho.json"
     },
-    "notes": "DRAFT: composição e metadados SEO individual preparados mas não publicados; gates de mídia, rota, funil e indexação não aprovados."
+    "notes": "DRAFT: rota de revisão acessível com canonical e noindex fail-closed; gates de mídia, contato, funil e indexabilidade continuam não aprovados."
   },
   "contentFacts": {
     "ownSourcedContent": true,
@@ -50,10 +50,11 @@
     "claimsAttribution": "Dados fornecidos pelo responsável e atribuídos à proprietária; GBP ainda em verificação e telefone em análise; mídia Instagram não ingerida sem permalink."
   },
   "blockers": [
-    "PRIVATE_FUNNEL_NOT_READY: persistência do lead e destino server-only precisam de configuração e teste",
-    "AUTHORIAL_REGISTERED_BUT_URL_NOT_PUBLISHED: sem clientKey/catalog/prototype, rota mantém 404",
+    "CONTACT_NOT_VERIFIED: WhatsApp informado está CONFIGURED_UNVERIFIED e não pode ser usado até confirmação direta da responsável",
+    "PRIVATE_FUNNEL_NOT_READY: contrato do formulário permanece draft/publicationAllowed=false; persistência e destino próprios exigem configuração e E2E autorizado",
+    "AUTHORIAL_MEDIA_NOT_READY: galeria vazia e capa oficial ainda não aprovada; não inventar peças, fotos ou preços",
     "MANAGED_EDITOR_RBAC_NOT_READY: Google OAuth/tenant/auditoria ainda não construídos",
-    "SEO_DRAFT_NOT_WIRED_TO_HEAD: candidato com noindex fail-closed, mídia/capa e readiness ainda bloqueados"
+    "SEO_DRAFT_FAIL_CLOSED: canonical e noindex estão ligados ao head; indexação e Schema.org comercial só serão liberados após todos os gates"
   ],
   "warnings": [
     "Google Business Profile informado como criado mas não visível, verificação em processamento",
@@ -90,5 +91,5 @@
     "brief": "docs/portfolio/briefs/dona-garimpeira-brecho.md",
     "qualityMatrix": "docs/portfolio/quality-matrix/dona-garimpeira-brecho.json"
   },
-  "lastUpdatedAt": "2026-11-02"
+  "lastUpdatedAt": "2026-11-29"
 }

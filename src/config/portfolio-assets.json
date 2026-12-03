@@ -1310,6 +1310,20 @@
         "ctaHref": "#sabores"
       },
       "socialVersion": "1726f91d"
+    },
+    "jk-delicias-gourmet": {
+      "icon": "/images/jk-delicias-gourmet/logo.webp",
+      "socialImage": "/images/jk-delicias-gourmet/social-og.jpg",
+      "heroImage": "/images/jk-delicias-gourmet/pao-rosca.webp",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "JK Delícias Gourmet · São José dos Pinhais",
+        "title": "Cardápio do dia",
+        "description": "Selecione sabores e quantidades para solicitar seu pedido.",
+        "ctaLabel": "Ver cardápio",
+        "ctaHref": "#cardapio"
+      },
+      "socialVersion": "9095f1aa"
     }
   }
 }

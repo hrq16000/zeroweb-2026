@@ -37,3 +37,11 @@ test("only the explicit service index and target details get the scoped styleshe
   expect(rootRoute).toContain('routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais"');
   expect(serviceCss).toContain('@source "../routes/servicos.tsx";');
 });
+
+
+test("social hero reserves two CTA columns on mobile during the font swap", () => {
+  const socialRoute = readFileSync("src/routes/servicos.gestao-redes-sociais.tsx", "utf8");
+  expect(socialRoute).toContain('className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap" data-social-hero-actions');
+  expect(socialRoute).toContain('px-2 sm:px-6 py-3.5 text-center');
+  expect(socialRoute).toContain('Escolher plano <ArrowRight className="w-4 h-4 shrink-0"');
+});
