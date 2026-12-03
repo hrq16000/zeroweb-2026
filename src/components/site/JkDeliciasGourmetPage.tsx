@@ -113,7 +113,19 @@ const categoryIcons: Record<string, string> = { Hambúrguer: "🍔", "Mini pizza
 const address =
   "Avenida Rui Barbosa, 12069, Colônia Rio Grande, São José dos Pinhais – PR, 83025-613";
 
-export function JkDeliciasGourmetPage({ standalone = false }: { standalone?: boolean } = {}) {
+export type JkHandoffInput = {
+  cart: JkCart;
+  name: string;
+  mode: "retirada" | "entrega";
+  address?: { street: string; number: string; district: string; city: string; extra: string };
+  payment: string;
+  note: string;
+  consent: boolean;
+};
+export function JkDeliciasGourmetPage({
+  standaloneHandoff,
+}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string> } = {}) {
+  const standalone = !!standaloneHandoff;
   const [cart, setCart] = useState<JkCart>({});
   const [loaded, setLoaded] = useState(false);
   const [category, setCategory] = useState("Todos");
@@ -233,25 +245,17 @@ export function JkDeliciasGourmetPage({ standalone = false }: { standalone?: boo
     setBusy(true);
     setError("");
     try {
-      if (standalone) {
-        const res = await fetch("/api/order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            cart,
-            name: name.trim(),
-            mode,
-            address: mode === "entrega" ? { street, number, district, city, extra } : undefined,
-            payment,
-            note: note.trim(),
-            consent: confirmed,
-          }),
+      if (standaloneHandoff) {
+        const redirect = await standaloneHandoff({
+          cart,
+          name: name.trim(),
+          mode,
+          address: mode === "entrega" ? { street, number, district, city, extra } : undefined,
+          payment,
+          note: note.trim(),
+          consent: confirmed,
         });
-        if (!res.ok) throw new Error("handoff");
-        const result = await res.json();
-        if (typeof result.redirect !== "string" || !result.redirect.startsWith("https://wa.me/"))
-          throw new Error("handoff");
-        window.location.assign(result.redirect);
+        window.location.assign(redirect);
         return;
       }
       const result = await submit({

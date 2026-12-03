@@ -2302,7 +2302,7 @@
         "qa": "in_progress",
         "publish": "in_progress"
       },
-      "compositionContract": 2,
+      "compositionContract": 0,
       "individualSiteContract": {
         "version": 1,
         "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
@@ -2386,7 +2386,7 @@
       "assistedRelease": {
         "status": "PUBLISHED",
         "url": "https://jk-delicias-gourmet-0web.vercel.app/",
-        "deployment": "dpl_7Xj9zHGTeHZxCm77vqtiyoyvTTVG",
+        "deployment": "dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG",
         "evidence": [
           "Public HTTP 200 and live browser review",
           "Public POST /api/order returned 200, canonical subtotal 3250 cents and exact recipient",
@@ -2396,6 +2396,11 @@
           "Native persistence and official domain not yet validated",
           "Merchant confirms freight, availability, timing and payment; no transactional checkout"
         ]
+      },
+      "qaPreparation": {
+        "targetCompositionContract": 2,
+        "completed": false,
+        "evidence": "Authorial component implemented and visual QA passed for standalone; native shell/no-brand QA not executed."
       }
     }
   }
