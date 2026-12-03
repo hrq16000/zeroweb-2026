@@ -55,13 +55,33 @@
     }
   },
   "ecommerce-on": {
-    "reason": "A onda 3 removeu motion do hero e aprofundou a orientação editorial da Ecommerce On. As capturas desktop, tablet e mobile foram inspecionadas no artefato do portfolio-gates; a composição, CTAs, texto e mídia estão corretos. A aprovação fixa exatamente esses pixels e não altera o limite global de 2%.",
-    "reviewedAt": "2026-09-29",
+    "reason": "A revisão de 30/11 confirma a nova captura mobile após evolução da composição do hero; texto, CTAs, hierarquia, imagem e recorte responsivo estão corretos. Desktop/tablet mantêm as aprovações anteriores. Hash exato aprovado; limiar global de 2% inalterado.",
+    "reviewedAt": "2026-11-30",
     "evidence": {
-      "runId": 36660404819,
-      "artifactId": 11073892716,
-      "artifactDigest": "sha256:eafdd144073fd14944f3069e3e575beff39f49d55573c30550cc01f63ef7b5fd",
-      "headSha": "d55edb2af5a75df64905ab6232227996fac9aed7"
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
     },
     "viewports": {
       "desktop": {
@@ -77,7 +97,7 @@
       "mobile": {
         "width": 393,
         "height": 852,
-        "pixelSha256": "c8a4039767cd3e84e754d629967ddce0a7c9cac01bc87ed58c6682b085ed7a77"
+        "pixelSha256": "37de33f5da1c8ac424357f7bdf45b13346e7b2c97430e714470f4543d568b664"
       }
     }
   },
@@ -432,33 +452,49 @@
     }
   },
   "refrigeracao-maresia": {
-    "reason": "A baseline binária histórica da Refrigeração Maresia corresponde a um layout antigo. A sonda neutra #396 reproduziu 40,98% / 47,38% / 31,31% contra essa baseline sem alterar runtime. A otimização #408 foi inspecionada em desktop, tablet e mobile e, comparada à sonda neutra, variou 0,000% / 0,018% / 0,000%. A composição, conteúdo, CTAs e mídia permanecem íntegros. Esta aprovação fixa somente os três pixels revisados; o limite global continua 2%.",
-    "reviewedAt": "2026-10-09",
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
     "evidence": {
-      "neutralRunId": 37645100217,
-      "neutralArtifactId": 11494448007,
-      "neutralArtifactDigest": "sha256:cd6b8fc173804eab13e5d7401b25510c66778ff2c8f9410fa1bfb96d1c82a798",
-      "neutralHeadSha": "03a3a091199f48b684b498b60fa1f72e9647e09c",
-      "runId": 37888154709,
-      "artifactId": 11596544523,
-      "artifactDigest": "sha256:edc1a94d79ac72debec764e85740ff5451e7f5a80c9669e301ff3e951d10fce8",
-      "headSha": "00f265ac068071628dcdda72ea3cb74bb1c88e68"
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
     },
     "viewports": {
       "desktop": {
         "width": 1280,
         "height": 900,
-        "pixelSha256": "32ec3f0bf9d4c7b51b499c1427019a76e6fb7be996368b6feee56a8d8b0c1c2f"
+        "pixelSha256": "f77e5458bbc8022c74e292b5a3b5bfb50432c48cd4413c4a8a97367f9b06b54c"
       },
       "tablet": {
         "width": 834,
         "height": 1112,
-        "pixelSha256": "8550a9e1a4649a290eb240298370661773f8e224014d50f5476e8e3c78e5fc75"
+        "pixelSha256": "1416e7903f9ab5ac089599a831cd4ac0c8669845286ff28072974974599fd388"
       },
       "mobile": {
         "width": 393,
         "height": 852,
-        "pixelSha256": "63fdb3192dbb1a1994fd17fdb44b68056a18938fdca83a81990d2c7b07fb1231"
+        "pixelSha256": "ca7c209c5f6344be609ae517c2ebd6e5f73cd38b58ef2b5907248e5eafad1070"
       }
     }
   },
@@ -511,6 +547,441 @@
         "width": 393,
         "height": 852,
         "pixelSha256": "3cf326a76754e12fc67c97dcda95f41fe84f597e0ce75c8130d6ea3d50fbc664"
+      }
+    }
+  },
+  "dyzpromo": {
+    "reason": "D.Y.Z Promo revisada na PR #577 e novamente em 01/12 na main fa3d6148. Frente ao artefato #576, somente 7 de 1.152.000 pixels excederam soma RGB >30 (0,00061%). Aceitam-se exclusivamente os quatro hashes exatos observados; limiar global 2% inalterado.",
+    "reviewedAt": "2026-12-01",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256s": [
+          "8911066af8bd02305dbda41f78c3b951355a5494f48c175999943d4f62b2ef1e",
+          "fae4212006260203ecd8926ddeda899230536b6b7afe4d3277f1e040d2efa0e5",
+          "58f829d0e659738e2403d1c9c9d2e9d25823a25317ad09734effc36068aa18d3",
+          "c0ec62d7ab05231ced4391b943106d1d4faabba9d2f08561ce3bb8ab98bbcc34"
+        ]
+      }
+    }
+  },
+  "studio-de-cilios": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "1296297b96632db33bb0d6dd2e8c02ce3e988fc72b0272257722b3eb17045cb8"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "894b6e8d71c67f706940b420b4fc706bd2c43cb7f5c47b4d011c7438b6b6a148"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "aa00ad124e82a715d3584ef0f43d3573a67a543df1351d0f594864ff83a4ac33"
+      }
+    }
+  },
+  "lk-alvenaria": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "15429723624ef80bc74a37e524f438ade804d40c6299fd9d763b68680b798b13"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "26cfe5004a066789ddf9476108a3e6c6d442297f643329cbedde6d710a1f9fbd"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "f47672dad2b75775daf44178219af4841cd9a40762b891d120316d976773b764"
+      }
+    }
+  },
+  "lucas-arruma-maquina-lavar": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "531fd94612770be9e7a99fe00c8d2aeadd08d9ff76feb5e227742a222344871e"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "4c56166ee894fba6c756c80ed7cd4e8335996e1b966bf638f8cd78e9bf742ca1"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "6b90dedb57338fefa7c1ba430ff84d5b35e6fe0a8fcb28a8532607370ead147f"
+      }
+    }
+  },
+  "espaco-cih-luh": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "97599f9422e680b4e71c4ed11b186f81fd148406b9e1306165a104049ea22d6b"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "ee6104ca93a99247ab1b6ea3db7d1cf6f3c4f51d16ddc1e77fe2da29a6b75de8"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "377ed4019977932556572f4318bbf4b66988e7e559f0b52e237cf8880db4fcda"
+      }
+    }
+  },
+  "diego-montador-moveis": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "2c2f5fd9d4b8735496787c97e9b807971e7845f31d118ea0557f432c6931027b"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "987a9a56e6202bc40707bc593de63705ff56aa3f5d079850699dabb7aff0d3e7"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "5e5e8e8da48749a337569ae97526daf9c5d224926baa61b8ad7e5426580846dd"
+      }
+    }
+  },
+  "eletrovale-eletromecanica": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "24dbc9ec17d58bf10107d5ef050e7f17031b76d41bed129b8470401a6b3dd44a"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "cf85188a1ed19e14f9191cd26dd5932d5f9d041db6e7f5e11caf93cc9185918a"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "a564aaad8c0d064ea9c4c579b8d814b5af7baca8840c1bf6d6c08e7aa6a79254"
+      }
+    }
+  },
+  "eletro-solucoes-eficazes": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "eaa0804176d99ac2db93808e3928196fb09b53b28c16e47e42fc73b52f0e56d7"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "070e5335c8e3bdf7d3ba8f8befa4c28c1f5c8fb5a8cba60556cb86145078062f"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "aa7a4055e2ea383cf90030bdf5388f6edce3beee49f4fa310d9a3c4e6729f1b4"
+      }
+    }
+  },
+  "paulo-mestre-de-obras": {
+    "reason": "A baseline histórica desta rota não representa a composição atual. As capturas desktop/tablet/mobile do candidato foram revisadas no artefato #576; as 27 capturas dos nove portfólios afetados são pixel-idênticas entre as PRs #568, #573 e #576. Copy, hierarquia, CTA, mídia disponível e responsividade estão coerentes. O harness remove camadas sticky/fixed somente no screenshot para evitar artefatos de compositor; em studio-de-cilios, refrigeracao-maresia, lk-alvenaria e paulo-mestre-de-obras, imagens administradas são mascaradas preservando o espaço e o contrato de fixtures permanece separado. Esta aprovação fixa hashes exatos e não altera o limiar global de 2%.",
+    "reviewedAt": "2026-11-30",
+    "evidence": {
+      "runId": 46477490147,
+      "artifactId": 15407303522,
+      "artifactDigest": "sha256:7843cefdc1c70f532aa4023c5ca5c1d7bebe74d792a33e84761ffc1b6882f365",
+      "headSha": "3495ae7613cd415567ad319797e517d4240e0af8",
+      "corroboratingRuns": [
+        {
+          "runId": 46371660639,
+          "artifactId": 15355613617,
+          "artifactDigest": "sha256:c0db497c622a0ba2dd71a32381cd8f2503ebedd3d47629e8ff7d9cc9f2c8606a",
+          "headSha": "4e9973b4daada55ee98d6f38fb664d20fb850b2b"
+        },
+        {
+          "runId": 46371992373,
+          "artifactId": 15356546975,
+          "artifactDigest": "sha256:5b5fdf2822154e91ff035cc6839fc6e2e128847a68a09b234bfbfdfeae8fb8ed",
+          "headSha": "5df398addcb5ef3f27c801f56b1d15e6a9c2c2a4"
+        },
+        {
+          "runId": 46658440110,
+          "artifactId": 15496101957,
+          "artifactDigest": "sha256:f3ec1eedcde31ffbf160c4d298146ddcda7428ff21036314b7f573254d4bb31c",
+          "headSha": "fa3d61486d2c50af60a98d65e62a1b8088041175"
+        }
+      ]
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "3a0fb26c13283dae2b376950a767cacc184fb5955efd4ac757b7fd9ab81a4c87"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "decc2ccbd76cb3c517b85aeb7c5b10bc8f759705fd11d1356c468fea2969eaf1"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "fd3bcb95f2c6fa7bbe2ad9dc1767d2c6eb0182edf17dd9f5d656eab92d9f480b"
+      }
+    }
+  },
+  "panificadora-doce-coracao-santo-antonio": {
+    "reason": "C1/F2 substituiu a consulta demonstrativa por localização editorial; a CTA mais curta e a redistribuição da linha reduziram a altura do hero no tablet, sem perda de marca, texto, imagem ou navegação. C5 revisou a captura exata 834×1112 ao lado da baseline e do diff. Desktop e mobile ficaram abaixo de 2%; não foram aprovados novos hashes nesses viewports.",
+    "reviewedAt": "2026-12-03",
+    "evidence": {
+      "runId": 47050434364,
+      "artifactId": 15693136306,
+      "artifactDigest": "sha256:e0af5da3cc2e48494c82f6190c98ef25cd6cca0cd6f604989681f70b0933b6ca",
+      "headSha": "c6233cf65c94c8a7975b27b66e6ec772aee46178"
+    },
+    "viewports": {
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "6fcc9921c821f1a63dec2f79ae44ff38a8781b0e17a4f5adabe5d163c1299b21"
       }
     }
   }
