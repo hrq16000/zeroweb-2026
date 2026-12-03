@@ -41,9 +41,16 @@ describe("Contato comercial: painel autorizado e triagem pública preservada", (
     expect(portfolioFormOwner("funnel-dona-garimpeira-brecho")).toBe("dona-garimpeira-brecho");
     expect(portfolioSubmissionAllowed("funnel-dona-garimpeira-brecho", "relopar")).toBe(false);
     expect(portfolioSubmissionAllowed("funnel-service")).toBe(true);
+    // Synthetic keys exercise only the pure policy; no lead or database write.
+    const managed = { portfolio_managed: true, client_key: "managed-example" };
+    expect(portfolioFormOwner("portfolio-managed-example", managed)).toBe("managed-example");
+    expect(portfolioSubmissionAllowed("portfolio-managed-example", "managed-example", managed)).toBe(true);
+    expect(portfolioSubmissionAllowed("portfolio-managed-example", "relopar", managed)).toBe(false);
+    expect(portfolioSubmissionAllowed("portfolio-managed-other", null, managed)).toBe(false);
+    expect(portfolioSubmissionAllowed("funnel-service", "managed-example")).toBe(false);
     expect(portfolioSubmissionAllowed("funnel-dona-garimpeira-brecho", "dona-garimpeira-brecho")).toBe(true);
     const funnel = read("src/lib/dynamic-funnel.functions.ts");
-    expect(funnel.indexOf("if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key))")).toBeLessThan(funnel.indexOf('.from("dynamic_form_leads")'));
+    expect(funnel.indexOf("if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key, form.config_json))")).toBeLessThan(funnel.indexOf('.from("dynamic_form_leads")'));
     expect(funnel).toContain("if (isPortfolioInformationOnly(data.clientKey))");
     expect(read("src/lib/lead-intake.functions.ts")).toContain('if (isPortfolioInformationOnly("infinito-spa"))');
   });

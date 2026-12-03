@@ -80,7 +80,9 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
       .eq("status", "published")
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!form || !portfolioSubmissionAllowed(form.slug)) return null;
+    if (!form || !portfolioSubmissionAllowed(form.slug, null, form.config_json)) return null;
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
+    if (formOwner && !(await resolvePortfolioRoutingKind(supabaseAdmin, formOwner))) return null;
     // Apenas este portfolio exige prova de uma versão realmente publicada.
     // Um UPDATE isolado de status não pode expor o funil em estado incompleto.
     if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id) return null;
@@ -121,7 +123,7 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
     // O campo whatsapp_enabled representa alerta institucional, nunca o
     // destino privado do funil do cliente. Evitar sinalização enganosa.
     const operationalWhatsApp =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !formOwner
         ? resolveOperationalWhatsAppContact()
         : null;
     return {
@@ -168,7 +170,7 @@ const submitSchema = z.object({
       started_at: z.string().max(50).optional(),
       session_id: z.string().min(4).max(120).optional(),
       // Chave do cliente de portfólio: isola o lead e o destino pelo clientKey.
-      client_key: z.enum(PORTFOLIO_CLIENT_KEYS).optional(),
+      client_key: portfolioRoutingKeySchema.optional(),
       // Contexto de carrinho/pedido preservado em todas as transições.
       order_context: z
         .object({
@@ -244,16 +246,19 @@ export const submitFunnel = createServerFn({ method: "POST" })
 
     const { data: form, error: fErr } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, name, slug, status, published_version_id, whatsapp_config")
+      .select("id, name, slug, status, published_version_id, whatsapp_config, config_json")
       .eq("id", data.form_id)
       .maybeSingle();
     if (fErr) throw new Error(fErr.message);
     if (!form || form.status !== "published") throw new Error("Funil não disponível");
-    if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key)) {
+    if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key, form.config_json)) {
       throw new Error("Funil não disponível para este projeto.");
     }
-    const formOwner = portfolioFormOwner(form.slug);
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
     if (formOwner) data.client_metadata = { ...data.client_metadata, client_key: formOwner };
+    if (data.client_metadata?.client_key && !(await resolvePortfolioRoutingKind(supabaseAdmin, data.client_metadata.client_key))) {
+      throw new Error("Projeto de portfólio não registrado.");
+    }
     if (form.slug === "portfolio-infinito-spa" || form.slug === "funnel-infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
@@ -652,7 +657,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
         : [clientFunnelSlug, clientFunnelSlugAlt, "funnel-service"];
     const { data: forms, error: formError } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, slug")
+      .select("id, slug, config_json")
       .in("slug", funnelSlugs)
       .eq("status", "published");
     if (formError) throw new Error("Funil de atendimento indisponível");
@@ -687,12 +692,12 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
             },
             { onConflict: "slug" },
           )
-          .select("id, slug")
+          .select("id, slug, config_json")
           .maybeSingle();
         if (provisioned) form = provisioned;
       }
     }
-    if (!form) throw new Error("Funil de atendimento indisponível");
+    if (!form || !portfolioSubmissionAllowed(form.slug, data.clientKey, form.config_json)) throw new Error("Funil de atendimento indisponível");
 
     let ip: string | null = null;
     let pageUrl = "";
