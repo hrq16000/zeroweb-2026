@@ -59,3 +59,32 @@ A R1 não cria cadastro em produção e não autoriza captação.
   sitemap, reação a falha do envio e layout nos três tamanhos usuais. Reverter o
   gerenciado a rascunho pelo ciclo de vida oficial se necessário, desativando seu
   funil e restaurando a prévia. Não excluir pedidos nem trocar o endereço público.
+
+### Caixa de solicitações isolada para o lojista
+
+A URL autenticada de homologação é `/app/leads/por-portfolio?vista=vidracaria`.
+Ela é somente leitura. Não usa a API do painel administrativo. Retorna protocolo,
+data, serviço e observação, não telefone, nome, outros clientes ou destinos.
+A migration não atribui nenhum acesso. O responsável precisa ter conta verificada;
+o operador autoriza só essa conta para a Vidraçaria, sem papel global de admin.
+O menu global não muda. Revogar o acesso de leitura não apaga pedidos.
+
+Antes do go-live, aplicar a migration apenas em homologação isolada; validar a
+conta real com pedido sintético, negar uma segunda conta e retirar a concessão
+de teste. Validar com a loja como o pedido por protocolo será atendido; sem
+canal de retorno autorizado não prometer retorno ativo. Não aplicar migration
+ou conceder produção enquanto não houver aval para o atendimento.
+
+Testes locais PostgreSQL isolado (sem dependências novas na aplicação, sem WhatsApp):
+
+```sh
+sandbox="$(mktemp -d)"
+npm install --prefix "$sandbox" --ignore-scripts --save-exact @electric-sql/pglite@0.3.14 zod@3.24.2
+NODE_PATH="$sandbox/node_modules" node tests/rls/vidracaria-inbox.pglite.mjs
+NODE_PATH="$sandbox/node_modules" node tests/rls/vidracaria-submit.pglite.mjs
+```
+
+O primeiro teste verifica permissões de chamada, acesso por cliente/formulário e
+revogação. O segundo chama o handler canônico com adaptadores locais de transporte
+e registra um pedido em PostgreSQL; compara o protocolo devolvido com o da caixa.
+Isso não substitui a homologação pelo navegador com autenticação e ambiente reais.
