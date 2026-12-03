@@ -17,7 +17,7 @@ import {
 const URL = `${SITE_URL}/portfolio-em`;
 const TITLE = "Projetos do portfólio por cidade e bairro · 0WEB";
 const DESCRIPTION =
-  "Veja os sites publicados pela 0WEB organizados por cidade e bairro: Curitiba, São José dos Pinhais, Araucária, Guaratuba, Belo Horizonte e mais. Cada página lista os projetos reais daquele local.";
+  "Explore projetos e demonstrações do portfólio 0WEB por cidade e bairro, a partir da localidade registrada para cada negócio.";
 
 export const Route = createFileRoute("/portfolio-em/")({
   loader: async () => {
@@ -77,7 +77,6 @@ function PlacesIndex() {
       <main className="container mx-auto max-w-5xl px-4 pb-20">
         <Breadcrumbs
           items={[
-            { name: "Início", path: "/" },
             { name: "Portfólio", path: "/portfolio" },
             { name: "Por cidade e bairro", path: "/portfolio-em" },
           ]}
@@ -86,6 +85,14 @@ function PlacesIndex() {
           Projetos do portfólio por cidade e bairro
         </h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">{DESCRIPTION}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Os totais indicam páginas do portfólio, não quantidade de clientes contratados nem sedes da 0WEB.
+          Para entender o tipo de solução, consulte as aplicações ou explore os segmentos.
+        </p>
+        <nav aria-label="Outras formas de explorar o portfólio" className="mt-5 flex flex-wrap gap-4 text-sm">
+          <Link to="/cases" className="font-semibold text-primary underline underline-offset-4">Por aplicação digital</Link>
+          <Link to="/sites" className="font-semibold text-primary underline underline-offset-4">Por segmento</Link>
+        </nav>
 
         <section className="mt-10" aria-labelledby="cidades">
           <h2 id="cidades" className="text-xl font-semibold">
