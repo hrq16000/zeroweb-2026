@@ -34,7 +34,7 @@ import { portfolioCityHubs } from "@/lib/portfolio-places";
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import portfolioCatalogStandalone from "@/config/portfolio-catalog-standalone.json";
 import portfolioCoverPlan from "@/config/portfolio-cover-plan.json";
-import { listPublishedManagedProjects } from "@/lib/portfolio-managed.functions";
+
 import type { ManagedProject } from "@/lib/portfolio-managed";
 import { resolvePortfolioAssets } from "@/lib/portfolio-assets";
 import { getProjectManifest } from "@/lib/portfolio-project-lifecycle";
@@ -440,6 +440,7 @@ export const Route = createFileRoute("/portfolio/")({
   // Projetos criados pelo painel entram no catálogo sem edição de JSON.
   loader: async () => {
     try {
+      const { listPublishedManagedProjects } = await import("@/lib/portfolio-managed.functions");
       const managed = await listPublishedManagedProjects();
       return { managed };
     } catch {
