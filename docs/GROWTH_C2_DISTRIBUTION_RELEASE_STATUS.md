@@ -11,7 +11,11 @@ PR editorial: [#578](https://github.com/hrq16000/zeroweb-2026/pull/578), integra
 - Cópia promocional individualizada, URL oficial/UTMs estritas, Web Share com URL separada, cancelamento sem cópia, fallback clipboard moderno/legado/manual acessível, descoberta cruzada e aviso não modal 0WEB.
 - CTA institucional usa o funil canônico existente; prioridade do funil do cliente preservada. Nenhum contato, preço, promoção, avaliação, resultado ou contratação inventados. Nenhuma publicação social, anúncio ou contratação.
 - O briefing oficial `docs/marketing/BRIEFING_OFICIAL_0WEB_SOCIAL_MEDIA_12_MESES.md` é referência editorial (Do Zero ao Digital, identidade e CTA ao site oficial, informações comprovadas, autorização de uso).
-- Sem alteração de catálogo, sitemap, canonical (C1), painel (C3), landing (C4), baseline/performance globais (C5), rotas individuais ou funil central. Nenhuma dependência nova, Max mode ou alteração de DNS.
+- Sem alteração de catálogo, sitemap, canonical (C1), painel (C3), landing (C4), baseline/performance globais (C5) ou funil central. A única adaptação individual é a conexão da JK ao componente compartilhado no slot já existente; mantém CTA, visual local, cesta, revisão, destino e versão standalone isolada. Nenhuma dependência nova, Max mode ou alteração de DNS.
+
+## Adaptação necessária da JK
+
+A rota JK usa `shareButtonInClientContent` e implementava uma cópia privada, fora do motor universal. Foi injetado `PortfolioShareButton` no slot existente, em posição inline e com as classes locais JK, sem duplicar botão nem substituir lógica de pedido. A variante standalone continua com seu fallback existente; o domínio 0WEB passa a usar o mesmo payload/UTM/clipboard/share dos demais portfólios. O código compartilhado aceita classe opcional para o botão de share, não muda os demais clientes.
 
 ## Evidências
 

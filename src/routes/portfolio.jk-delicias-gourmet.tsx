@@ -6,8 +6,7 @@ import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandard
 import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
 import { jkMenu, jkCategories } from "@/lib/jk-order";
 import { jkFaq } from "@/lib/jk-portfolio-experience";
-import { buildPortfolioShareMessage } from "@/lib/portfolio-share";
-import { trackEvent } from "@/lib/analytics";
+import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 
 const slug = "jk-delicias-gourmet";
 const url = "https://0web.com.br/portfolio/jk-delicias-gourmet";
@@ -124,8 +123,15 @@ function JkPortfolio() {
     >
       <JkDeliciasGourmetPage
         assistedHandoff={assistedHandoff}
-        shareText={buildPortfolioShareMessage(slug, "JK Delícias Gourmet")}
-        onShare={() => trackEvent("portfolio_share_click", { portfolio_slug: slug, page_type: "portfolio_client", method: "clipboard" })}
+        shareControls={
+          <PortfolioShareButton
+            slug={slug}
+            siteName="JK Delícias Gourmet"
+            placement="inline"
+            className="jk-outline jk-share"
+            shareClassName="jk-outline jk-share"
+          />
+        }
       />
     </PortfolioStandardShell>
   );

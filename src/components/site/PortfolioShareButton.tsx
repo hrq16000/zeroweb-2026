@@ -20,10 +20,10 @@ const VARIANT: Record<SurfaceVariant, string> = {
 
 export function PortfolioShareButton({
   position = "top-right", variant = "light", label = "Copiar divulgação",
-  slug, siteName, placement = "floating", className = "", locale,
+  slug, siteName, placement = "floating", className = "", shareClassName = "", locale,
 }: {
   position?: SharePosition; variant?: SurfaceVariant; label?: string;
-  slug?: string; siteName?: string; placement?: Placement; className?: string; locale?: "es-CL";
+  slug?: string; siteName?: string; placement?: Placement; className?: string; shareClassName?: string; locale?: "es-CL";
 } = {}) {
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState<"promotion" | "link" | null>(null);
@@ -96,7 +96,7 @@ export function PortfolioShareButton({
       </button>
       <button type="button" onClick={() => void execute("share")}
         aria-label={`${shareLabel}: ${name}`} title={shareLabel}
-        className={`${base} min-w-11 ${placement === "floating" ? "shadow-lg" : ""}`}>
+        className={`${base} min-w-11 ${placement === "floating" ? "shadow-lg" : ""} ${shareClassName}`}>
         {copied === "link" ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
         {copied === "link" ? (spanish ? "Enlace copiado" : "Link copiado") : <span className="sr-only">{shareLabel}</span>}
       </button>
