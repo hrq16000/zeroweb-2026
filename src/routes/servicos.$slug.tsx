@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link, redirect } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, XCircle, HelpCircle, MapPin, Timer, BadgeCheck } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -9,20 +9,28 @@ import { ProductActionGate } from "@/components/site/ProductActionGate";
 import { absUrl, ORIGIN, DEFAULT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
 import { GEO_SERVICE_SLUGS, SERVICES, relatedServices } from "@/lib/services-data";
 import { CITIES } from "@/lib/geo-data";
-import { getServicePublic, type PublicServiceFull, type GalleryItem } from "@/lib/services-public.functions";
+import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.functions";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
-import { RelatedServicesCarousel } from "@/components/site/RelatedServicesCarousel";
-import { getAiRecommendations } from "@/lib/ai-recommendations.functions";
-import { listServicesStorefront } from "@/lib/services-public.functions";
 import { ProductGallery } from "@/components/site/ProductGallery";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const RelatedServicesCarousel = lazy(() =>
+  import("@/components/site/RelatedServicesCarousel").then(({ RelatedServicesCarousel }) => ({ default: RelatedServicesCarousel })),
+);
 
-const GEO_SET = new Set(GEO_SERVICE_SLUGS);
+
+const PWE_RELATED_SERVICE_SLUGS = new Set([
+  "criacao-de-sites",
+  "landing-pages",
+  "seo",
+  "marketing-digital",
+  "gestao-redes-sociais",
+  "automacao-com-ia",
+]);
 
 // Garante que toda Offer emitida no JSON-LD tenha priceValidUntil + seller,
 // evitando erros intermitentes no Schema Validator caso algum bloco extra
@@ -65,6 +73,7 @@ export const Route = createFileRoute("/servicos/$slug")({
     }
   },
   loader: async ({ params }) => {
+    const { getServicePublic } = await import("@/lib/services-public.functions");
     const { service } = await getServicePublic({ data: { slug: params.slug } });
     if (!service) throw notFound();
     return service;
@@ -206,30 +215,66 @@ export const Route = createFileRoute("/servicos/$slug")({
 function ServicePage() {
   const data = Route.useLoaderData() as PublicServiceFull;
   const { slug } = Route.useParams();
-  type AiItem = Awaited<ReturnType<typeof listServicesStorefront>>["services"][number];
+  const geoSet = new Set(GEO_SERVICE_SLUGS);
+  const showPweCrossLink = PWE_RELATED_SERVICE_SLUGS.has(slug);
+  type AiItem = Awaited<ReturnType<typeof import("@/lib/services-public.functions").listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
+  const relatedRef = useRef<HTMLDivElement | null>(null);
+  const [relatedReady, setRelatedReady] = useState(false);
   useEffect(() => {
     let alive = true;
     setAiItems(null);
-    Promise.all([getAiRecommendations({ data: { slug } }), listServicesStorefront()])
-      .then(([r, store]) => {
-        if (!alive || !r) return;
-        const bySlug = new Map(store.services.map((s) => [s.slug, s]));
-        const picked = r.slugs.map((s) => bySlug.get(s)).filter((s): s is AiItem => Boolean(s));
-        if (picked.length >= 3) setAiItems(picked);
-      })
-      .catch(() => {});
-    return () => { alive = false; };
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const [aiModule, servicesModule] = await Promise.all([
+            import("@/lib/ai-recommendations.functions"),
+            import("@/lib/services-public.functions"),
+          ]);
+          const [r, store] = await Promise.all([
+            aiModule.getAiRecommendations({ data: { slug } }),
+            servicesModule.listServicesStorefront(),
+          ]);
+          if (!alive || !r) return;
+          const bySlug = new Map(store.services.map((s) => [s.slug, s]));
+          const picked = r.slugs.map((s) => bySlug.get(s)).filter((s): s is AiItem => Boolean(s));
+          if (picked.length >= 3) setAiItems(picked);
+        } catch {
+          // O catálogo local de relacionados continua disponível como fallback.
+        }
+      })();
+    }, 900);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
   }, [slug]);
   // Padrão por categoria no primeiro render; troca pela escolha da IA quando chega.
   const otherSvcs = aiItems
     ? aiItems.map((s) => ({ ...(SERVICES[s.slug] ?? {}), ...s }) as unknown as ReturnType<typeof relatedServices>[number] & { price: number; imageUrl: string })
     : relatedServices(slug, 6);
-  const hasGeo = GEO_SET.has(slug);
+  const hasGeo = geoSet.has(slug);
   const funnels = data.funnels ?? {};
   const isTrafegoPago = slug === "trafego-pago";
   const [failedImageUrls, setFailedImageUrls] = useState<string[]>([]);
   useEffect(() => setFailedImageUrls([]), [slug]);
+  useEffect(() => {
+    setRelatedReady(false);
+    const target = relatedRef.current;
+    if (!target) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setRelatedReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setRelatedReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "480px 0px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [slug]);
   const institutionalCover = serviceCoverFallback(slug, data.category);
   const imageHref = (url: string | null | undefined) =>
     [url, institutionalCover].find((candidate): candidate is string =>
@@ -585,7 +630,27 @@ function ServicePage() {
                 </p>
               </div>
             </div>
-            <RelatedServicesCarousel items={otherSvcs} />
+            <div ref={relatedRef} className="min-h-[18rem]">
+              {relatedReady ? (
+                <Suspense fallback={<div className="min-h-[18rem]" aria-hidden="true" />}>
+                  <RelatedServicesCarousel items={otherSvcs} />
+                </Suspense>
+              ) : (
+                <div className="min-h-[18rem]" aria-hidden="true" />
+              )}
+            </div>
+            {showPweCrossLink ? (
+              <aside className="mt-8 flex flex-col gap-4 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Pacote complementar</p>
+                  <h3 className="mt-2 text-xl font-bold">Presença Web Essencial</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Conheça uma opção integrada da 0WEB para estruturar site, conteúdo e presença digital.</p>
+                </div>
+                <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/30 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  Conhecer pacote <ArrowRight className="h-4 w-4" />
+                </Link>
+              </aside>
+            ) : null}
             <div className="mt-10 flex justify-center">
               {isProduct ? (
                 <ProductActionGate

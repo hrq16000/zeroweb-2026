@@ -5,6 +5,7 @@ import {
   classifyTraffic,
   mergeFirstTouch,
   normalizePath,
+  resolvePageViewTransition,
   pickAllowedParams,
   sanitizeAnalyticsParams,
   shouldEmitPageView,
@@ -77,6 +78,24 @@ describe("page_view", () => {
   it("query irrelevante não fragmenta a página", () => {
     expect(normalizePath("/portfolio/x?foo=1")).toBe(normalizePath("/portfolio/x?foo=2"));
     expect(normalizePath("https://0web.com.br/Servicos/")).toBe("/servicos");
+  });
+
+  it("ignora a campanha sem perder a próxima navegação SPA", () => {
+    const campaign = resolvePageViewTransition("/presenca-web-essencial", null);
+    expect(campaign).toEqual({
+      path: "/presenca-web-essencial",
+      changed: true,
+      shouldTrack: false,
+    });
+
+    const next = resolvePageViewTransition("/servicos", campaign.path);
+    expect(next).toEqual({
+      path: "/servicos",
+      changed: true,
+      shouldTrack: true,
+    });
+
+    expect(resolvePageViewTransition("/servicos", next.path).changed).toBe(false);
   });
 
   it("só persiste parâmetros analíticos permitidos", () => {

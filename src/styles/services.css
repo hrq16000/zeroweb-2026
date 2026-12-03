@@ -1,0 +1,229 @@
+/* CSS isolado para /servicos e páginas relacionadas; src/styles.css permanece inalterado. */
+
+@import "tailwindcss" source(none);
+@source "../routes/__root.tsx";
+@source "../routes/servicos.tsx";
+@source "../routes/servicos.index.tsx";
+@source "../routes/servicos.$slug.tsx";
+@source "../routes/servicos.gestao-redes-sociais.tsx";
+@source "../components/site/Header.tsx";
+@source "../components/site/Footer.tsx";
+@source "../components/site/CTA.tsx";
+@source "../components/site/ServiceCTA.tsx";
+@source "../components/site/ProductActionGate.tsx";
+@source "../components/site/AddToCartButton.tsx";
+@source "../components/site/ServicePurchasePanel.tsx";
+@source "../components/site/ProductGallery.tsx";
+@source "../components/site/ServiceCoverImage.tsx";
+@source "../components/site/ServiceImageFallback.tsx";
+@source "../components/site/WorkProcess.tsx";
+@source "../components/site/SmartServiceSearch.tsx";
+@source "../components/site/ServicosBreadcrumbs.tsx";
+@source "../components/site/Breadcrumbs.tsx";
+@source "../components/site/ServicesWebMcpRegistration.tsx";
+@source "../components/site/RelatedServicesCarousel.tsx";
+@source "../components/site/RedesSimulator.tsx";
+@source "../components/site/GlobalAppShell.tsx";
+@source "../components/site/WaFunnelModal.tsx";
+@source "../components/site/CartDrawerGate.tsx";
+@source "../components/site/CartDrawer.tsx";
+@source "../components/site/RouteLoader.tsx";
+@source "../components/site/BrandLogo.tsx";
+@source "../components/site/TelemetryPageView.tsx";
+@source "../components/site/AnalyticsBootstrap.tsx";
+@source "../components/site/GlobalSearch.tsx";
+@source "../components/site/AuthErrorGuard.tsx";
+@source "../components/site/SpacingDebugOverlay.tsx";
+@source "../components/funnel";
+@source "../components/ui";
+@import "tw-animate-css";
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-soft: 0 10px 40px -12px color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+:root {
+  --radius: 0.875rem;
+  --scrollbar-thumb: oklch(0.58 0.24 262);
+  --scrollbar-thumb-hover: oklch(0.48 0.22 262);
+  --scrollbar-track: oklch(0.96 0.008 248);
+  --background: oklch(1 0 0);
+  --surface: oklch(0.984 0.005 248);
+  --foreground: oklch(0.20 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.04 260);
+  --primary: oklch(0.48 0.22 262);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.80 0.14 220);
+  --secondary-foreground: oklch(0.20 0.04 260);
+  --accent: oklch(0.83 0.17 170);
+  --accent-foreground: oklch(0.20 0.04 260);
+  --muted: oklch(0.97 0.008 248);
+  --muted-foreground: oklch(0.45 0.03 257);
+  --destructive: oklch(0.60 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.012 255);
+  --input: oklch(0.92 0.012 255);
+  --ring: oklch(0.58 0.24 262);
+  --gradient-primary: linear-gradient(135deg, oklch(0.58 0.24 262), oklch(0.78 0.14 220));
+  --gradient-hero: radial-gradient(ellipse at top, color-mix(in oklab, oklch(0.58 0.24 262) 18%, transparent), transparent 60%), radial-gradient(ellipse at bottom right, color-mix(in oklab, oklch(0.83 0.17 170) 20%, transparent), transparent 55%);
+  --gradient-mesh: conic-gradient(from 180deg at 50% 50%, oklch(0.58 0.24 262 / 0.15), oklch(0.78 0.14 220 / 0.15), oklch(0.83 0.17 170 / 0.15), oklch(0.58 0.24 262 / 0.15));
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  :where(a, button, input, select, textarea, [role="button"]):focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--color-ring) 78%, white);
+    outline-offset: 3px;
+  }
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 96px;
+    overflow-anchor: auto;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Scrollbar 0WEB preservada sem o CSS global completo. */
+html { scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); scrollbar-width: thin; }
+html::-webkit-scrollbar { width: 11px; height: 11px; }
+html::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+html::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border: 3px solid var(--scrollbar-track); border-radius: 999px; }
+html::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+/* Sem animação de entrada no <main> destas rotas: conteúdo elegível para LCP desde o primeiro paint. */
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-mesh {
+  background-image: var(--gradient-mesh);
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 70%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid color-mix(in oklab, white 60%, transparent);
+}
+
+@utility glass-dark {
+  background: color-mix(in oklab, oklch(0.20 0.04 260) 80%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in oklab, white 10%, transparent);
+}
+
+@utility shadow-elegant {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-glow-primary {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility pt-page {
+  padding-top: 6rem; /* 96px - mobile */
+}
+
+@utility pt-page-tight {
+  padding-top: 4.5rem; /* 72px */
+}
+
+@utility pt-section {
+  padding-top: 3rem; /* 48px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rich SEO HTML — gerado por seo-importer e renderizado em /servicos/$slug */
+.prose .rich-intro .lead { font-size: 1.125rem; font-weight: 500; }
+.prose .grid-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+@media (min-width: 640px) { .prose .grid-list { grid-template-columns: 1fr 1fr; } }
+.prose .grid-list > li {
+  padding: 0.75rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+  margin: 0;
+}
+.prose .process-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+@media (min-width: 768px) { .prose .process-list { grid-template-columns: 1fr 1fr; } }
+.prose .process-list > li {
+  padding: 1rem 1.25rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card));
+}
+.prose .process-list .step-num {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: hsl(var(--primary));
+}
+.prose .process-list h3 { margin: 0.25rem 0 0.25rem; font-size: 1.05rem; }
+.prose .rich-guarantee { padding: 1rem 1.25rem; border-left: 4px solid hsl(var(--primary)); background: color-mix(in oklab, hsl(var(--primary)) 6%, transparent); border-radius: 0.5rem; }
+.prose .rich-conditions { font-size: 0.85rem; color: hsl(var(--muted-foreground)); }

@@ -6,8 +6,8 @@ import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { BlogPostFunnelCTA } from "@/components/funnel/BlogPostFunnelCTA";
 import { CTA } from "@/components/site/CTA";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { getPost, posts, inlineImages } from "@/lib/blog-data";
-import { getBlogSeoOverride } from "@/lib/blog-seo.functions";
+
+
 import { coverForCategory } from "@/components/site/Blog";
 import { Picture } from "@/components/site/Picture";
 import { AuthorBio } from "@/components/site/AuthorBio";
@@ -18,12 +18,18 @@ import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
+    const [{ getPost, posts, inlineImages }, { getBlogSeoOverride }] = await Promise.all([
+      import("@/lib/blog-data"),
+      import("@/lib/blog-seo.functions"),
+    ]);
     const post = getPost(params.slug);
     if (!post) throw notFound();
     // Ajuste editável em /app/seo. Leitura pública; falha vira null e a página
     // continua servindo o conteúdo versionado.
     const override = await getBlogSeoOverride({ data: { slug: params.slug } }).catch(() => null);
-    return { post, override };
+    const relatedPosts = posts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
+    const inlineImage = inlineImages[post.slug as keyof typeof inlineImages] ?? null;
+    return { post, override, relatedPosts, inlineImage };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Artigo não encontrado · 0WEB" }] };
@@ -136,8 +142,8 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function PostPage() {
-  const { post } = Route.useLoaderData();
-  const related = posts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
+  const { post, relatedPosts, inlineImage } = Route.useLoaderData();
+  const related = relatedPosts;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -183,10 +189,10 @@ function PostPage() {
 
           <BlogContent content={post.content} postSlug={post.slug} pagePath={`/blog/${post.slug}`} />
 
-          {inlineImages[post.slug as keyof typeof inlineImages] && (
+          {inlineImage && (
             <figure className="mt-10">
               <Picture
-                src={inlineImages[post.slug as keyof typeof inlineImages]}
+                src={inlineImage}
                 alt={`Ilustração complementar: ${post.title}`}
                 width={1280}
                 height={720}

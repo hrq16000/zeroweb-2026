@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { trackEvent } from "@/lib/analytics";
-import { normalizePath, shouldEmitPageView } from "@/lib/telemetry-v2";
+import { resolvePageViewTransition, shouldEmitPageView } from "@/lib/telemetry-v2";
 
 /**
  * Evento canônico `page_view` (MEASUREMENT_TRUTH V2).
@@ -17,12 +17,15 @@ export function TelemetryPageView() {
   const transition = useRef(0);
 
   useEffect(() => {
-    const path = normalizePath(pathname);
-    if (path === "/presenca-web-essencial") return;
-    if (lastPath.current === path) return;
-    lastPath.current = path;
+    const next = resolvePageViewTransition(pathname, lastPath.current);
+    if (!next.changed) return;
+    // Atualiza antes da regra de ignore da campanha: a próxima rota não fica
+    // comparada a um lastPath antigo.
+    lastPath.current = next.path;
     transition.current += 1;
-    if (!shouldEmitPageView(path, transition.current)) return;
+    if (!next.shouldTrack) return;
+    if (!shouldEmitPageView(next.path, transition.current)) return;
+    const path = next.path;
 
     const slug = /^\/portfolio\/([^/]+)$/.exec(path)?.[1];
     const service = /^\/servicos\/([^/]+)$/.exec(path)?.[1];

@@ -1,3 +1,20 @@
+## 2026-12-01 — Presença Web Essencial R4: continuidade Git-first
+
+- Stack local: 0web-skill-router, 0web-experience-design-max, 0web-ui-quality-gates; padrões Motion/A11y e Landing Motion Evidence. Direção visual, fatos, layout e marca existentes preservados; discovery externo, novos pacotes e redesign rejeitados por redundância/escopo.
+- Diálogos sob demanda (feedback de carregamento e foco), entrada hero abaixo de 500 ms, progress transform e motion-safe; hero da rota social relacionada visível antes de JS. Proteção contra fórmula em Sheets; nenhuma alteração de preço, logo, Header/Footer, fontes ou CSS global.
+- Gates: 1.359 testes locais PASS, 6 skips condicionais, build local concluído na candidata experimental; índice de blog revertido por ausência de redução mensurável do entry. Lighthouse, evidência temporal/visual e E2E real precisam ser homologados pelo CI do novo HEAD; CUA não autorizou editor do proprietário, navegador local indisponível. Sem Max mode, fila, deployment, DNS, secrets ou novas dependências runtime.
+
+## 2026-12-01 — 0WEB Presença Web Essencial R3 (branch-only)
+
+- Tarefa: correção pontual do funil mobile, preservação de estado, transição de telemetria, transporte Apps Script fail-open e noindex SSR de staging.
+- Stack local efetivamente aplicado: 0web-skill-router + 0web-skill-discovery (catálogo local) + 0web-experience-design-max + 0web-ui-quality-gates; standards de responsividade, acessibilidade, layout e execução Git-first.
+- Correções: modal com header/footer fixos e scroll interno/safe-area; estado controlado para nome/WhatsApp/e-mail/consentimento; UUID v4 preservado em ida-volta-ida; telemetria atualiza lastPath antes de ignorar a rota da campanha.
+- Backup: Apps Script versionado com segredo em Script Properties, lock, deduplicação por lead_id, allowlist derivada dos cabeçalhos já existentes e endpoint HTTPS com duas tentativas de 2s. Deployment manual do proprietário permanece pendente; sem URL/segredo não há persistência nem fila durável.
+- SEO: X-Robots-Tag noindex/nofollow via SSR em hosts não oficiais; canonical oficial preservado.
+- QA previsto no PR: unitários direcionados, build, SSR/hidratação, E2E mobile 375/390, Event Timing ≤200ms, screenshots e Lighthouse 4 shards. Nenhum deployment Vercel, nenhuma alteração DNS, nenhuma sincronização/ação na fila Lovable.
+- Discovery externo NOT_APPLICABLE: bugfix delimitado sem nova dependência; catálogo local cobriu a competência necessária. Nenhuma skill externa/CLI/pacote instalado.
+- Evidência de runtime e gates será anexada após os workflows do PR; não declarar PASS antes dos resultados reais.
+
 ## 2026-12-01 — Reconciliação da Home R1 com a main concorrente
 
 - **Preservação de histórico:** branch R1 reconciliada com main bbd5cc867318137b07aa2ff61c1be354e6939090 por merge commit de dois pais, sem reescrever histórico.
@@ -1831,6 +1848,31 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - **Preservado:** página pública e funil da Dona Garimpeira, deduplicação, ledger, thresholds Lighthouse, zona institucional, demais portfólios. Sem migração e sem dependência nova.
 - **Validação:** testes de regra em `tests/leads/dona-garimpeira-leads.test.ts`; fluxo real com conta administradora (cadastro, interação, status, WhatsApp, histórico) e limpeza do cadastro de verificação; painel Lighthouse lido com 11.534 medições reais; celular 390 px sem overflow.
 - **Rejeitado:** ligar o formulário público ao banco sem autorização; corrigir os seis testes já tratados pela PR #561.
+
+
+## 2026-12-01 — 0WEB Presença Web Essencial R1 performance remediation (branch-only)
+
+- Reconciliação feita a partir da main pós-PR #581, sem rebase/force-push da branch paralela #580.
+- Diagnóstico LHCI baseado nos relatórios LHR: CSS global 523 KB raw/74.5 KB transferidos; H1 com render delay de 1.9–2.1 s; main bundle 1.92 MB raw com 800 KB não utilizados no treemap; TBT 215–457 ms.
+- Otimização isolada da campanha: folha Tailwind crítica gerada somente para a rota PWE e dependências visuais diretas; o restante do portal continua usando styles.css.
+- Shell global (React Query, funnel institucional, cart e toaster) separado em chunk sob demanda; a rota PWE usa o próprio funil e não baixa esses módulos no primeiro carregamento.
+- Lighthouse local recebe uma exceção explícita e restrita ao loopback para auditar os metadados indexáveis da campanha; hosts preview/staging continuam recebendo X-Robots-Tag noindex/nofollow. Nenhum threshold foi reduzido.
+- Skills/políticas aplicadas: 0web-skill-router, 0WEB execution contract e Git-first release/SEO policy; sem dependências ou CLIs novas.
+
+
+### Complemento — CI proporcional e responsividade PWE (01/12/2026)
+
+- Portfolio gates PWE-only: pula testes de pop-up/funil de portfólios sem relação com a campanha; preserva acessibilidade e indexabilidade; compara apenas Home/índice do portfólio para verificar o shell compartilhado.
+- E2E dedicado agora percorre 375×667, 390×844, 768×1024 e 1440×900.
+- Lighthouse mantém 8 rotas mobile, um shard e thresholds inalterados; a allowlist falha fechado para qualquer arquivo fora do escopo.
+
+
+## 2026-12-01 — 0WEB R5 performance das páginas de serviços
+
+- **Skills aplicadas:** Vercel React Best Practices e Web Interface Guidelines, em escopo restrito a carregamento, imagens, contraste e labels.
+- **Mudança:** stylesheet isolada para rotas de serviços sem alterar `src/styles.css`; preload/ativação não bloqueante de fontes; WebMCP, recomendações de IA, carrossel e simulador adiados; imagem hero responsiva; correções de contraste e associação de labels.
+- **Preservado:** CSS/landing PWE, Home R1, identidade, preços, conteúdo, funil, SEO, Header/Footer e histórico da PR #585.
+- **Validação:** teste de escopo CSS e módulos adiados adicionado; CI/Lighthouse e regressão visual pendentes antes de qualquer merge.
 
 ## 2026-12-01 — Home (/) motion + 3D
 

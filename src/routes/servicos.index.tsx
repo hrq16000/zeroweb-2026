@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, useTransition } from "react";
 import { ArrowRight, Sparkles, Search, AlertCircle } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -9,8 +9,10 @@ import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
-import { useWebMCP } from "use-webmcp-tool";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
+
+const ServicesWebMcpRegistration = lazy(() =>
+  import("@/components/site/ServicesWebMcpRegistration").then(({ ServicesWebMcpRegistration }) => ({ default: ServicesWebMcpRegistration })),
+);
 
 /** Produtos com mais de uma opção comercial real exigem escolha do plano. */
 const MULTI_VARIANT_SERVICE_SLUGS = new Set([
@@ -195,23 +197,21 @@ function ServicosHub() {
   };
   // Index global (na lista filtrada) para badge "Novo" nos 3 primeiros.
   const newSet = new Set(filtered.slice(0, 3).map((s) => s.slug));
+  const [webMcpReady, setWebMcpReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWebMcpReady(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-  useWebMCP({
-    name: "list_visible_products",
-    description: "Consulte somente os produtos visíveis na página atual, respeitando os filtros e a paginação.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, untrustedContentHint: true },
-    execute: () => runWebMCPTool("list_visible_products", () => {
-      if (isPending) return "Catálogo carregando.";
-      if (!paginated.length) return "Nenhum produto nesta página.";
-      return paginated.map(s => `${s.slug}: ${s.name} — R$ ${Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}${s.pricePeriod ? `/${s.pricePeriod}` : ""} — ${s.description}`).join("\n");
-    }),
-  });
+
 
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <Suspense fallback={null}>
+        {webMcpReady ? <ServicesWebMcpRegistration isPending={isPending} services={paginated} /> : null}
+      </Suspense>
       <main>
         <section className="border-b border-border bg-card/60">
           <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
@@ -226,7 +226,20 @@ function ServicosHub() {
           </div>
         </section>
 
-
+        <section className="py-6 sm:py-8" aria-labelledby="pwe-featured-title">
+          <div className="mx-auto max-w-6xl px-5 lg:px-8">
+            <div className="flex flex-col gap-5 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Pacote em destaque</p>
+                <h2 id="pwe-featured-title" className="mt-2 text-2xl font-bold tracking-tight">Presença Web Essencial</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Uma opção integrada da 0WEB para organizar site, conteúdo e presença digital da sua empresa.</p>
+              </div>
+              <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                Conhecer o pacote <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
         <section className="py-10 sm:py-12" id="catalogo" aria-labelledby="catalogo-title">
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
