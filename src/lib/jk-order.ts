@@ -94,3 +94,19 @@ export function jkOrigin(href: string) {
   }
   return url.toString().slice(0, 500);
 }
+
+/** Only the canonical page and approved campaign/CTA parameters enter the comanda. */
+export function jkOrderOrigin(pageUrl: unknown) {
+  const canonical = new URL("https://0web.com.br/portfolio/jk-delicias-gourmet");
+  if (typeof pageUrl !== "string") return canonical.href;
+  try {
+    const raw = new URL(pageUrl);
+    const sanitized = new URL(jkOrigin(raw.href));
+    sanitized.searchParams.forEach((value, key) => canonical.searchParams.set(key, value));
+    const cta = raw.searchParams.get("cta");
+    if (cta && /^[a-z-]{1,48}$/.test(cta)) canonical.searchParams.set("cta", cta);
+  } catch {
+    // A missing or malformed origin never blocks the customer's order.
+  }
+  return canonical.href;
+}

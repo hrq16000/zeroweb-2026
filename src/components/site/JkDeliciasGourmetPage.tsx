@@ -125,11 +125,14 @@ export type JkHandoffInput = {
   payment: string;
   note: string;
   consent: boolean;
+  pageUrl?: string;
 };
 export function JkDeliciasGourmetPage({
   standaloneHandoff,
   assistedHandoff,
-}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string> } = {}) {
+  shareText = jkShareText,
+  onShare,
+}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string>; shareText?: string; onShare?: () => void } = {}) {
   const standalone = !!standaloneHandoff;
   const handoff = standaloneHandoff ?? assistedHandoff;
   const [cart, setCart] = useState<JkCart>({});
@@ -154,6 +157,7 @@ export function JkDeliciasGourmetPage({
   const [protocol, setProtocol] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const origin = useRef("");
   const submissionLock = useRef(false);
@@ -195,16 +199,35 @@ export function JkDeliciasGourmetPage({
     return () => window.removeEventListener("scroll", onScroll);
   }, [standalone]);
 
+  useEffect(() => {
+    if (!open) return;
+    const detail = { clientKey: "jk-delicias-gourmet" };
+    window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-open", { detail }));
+    return () => {
+      window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-close", { detail }));
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const node = header.current;
+    const shop = node?.closest<HTMLElement>(".jk-shop");
+    if (!node || !shop || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => shop.style.setProperty("--jk-header-offset", `${node.offsetHeight}px`));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   async function copyDisclosure() {
+    onShare?.();
     try {
-      await navigator.clipboard.writeText(jkShareText);
+      await navigator.clipboard.writeText(shareText);
       setShareStatus("copied");
       return;
     } catch {
       // Some browsers restrict the Clipboard API. Try the legacy user-initiated copy.
       const previous = document.activeElement as HTMLElement | null;
       const field = document.createElement("textarea");
-      field.value = jkShareText;
+      field.value = shareText;
       field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
       field.setAttribute("readonly", "");
       document.body.appendChild(field);
@@ -295,6 +318,7 @@ export function JkDeliciasGourmetPage({
           payment,
           note: note.trim(),
           consent: confirmed,
+          pageUrl: origin.current || jkOrigin(window.location.href),
         });
         window.location.assign(redirect);
         return;
@@ -408,7 +432,7 @@ export function JkDeliciasGourmetPage({
         data-client-key="jk-delicias-gourmet"
         data-funnel-variant="assisted_order"
       >
-        <header className="jk-header-shell">
+        <header ref={header} className="jk-header-shell">
           <div className="jk-header jk-wrap">
             <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
               <img
@@ -462,36 +486,30 @@ export function JkDeliciasGourmetPage({
                 >
                   Montar meu pedido <ArrowRight size={20} />
                 </a>
-                {standalone && (
-                  <button className="jk-outline jk-share" type="button" onClick={copyDisclosure}>
-                    {shareStatus === "copied" ? (
-                      <Check size={18} aria-hidden="true" />
-                    ) : (
-                      <Copy size={18} aria-hidden="true" />
-                    )}
-                    Copiar divulgação
-                  </button>
-                )}
-              </div>
-              {standalone && (
-                <>
-                  <span className="jk-share-status" role="status">
-                    {shareStatus === "copied"
-                      ? "Divulgação copiada! Pronta para colar e compartilhar."
-                      : shareStatus === "manual"
-                        ? "Selecione e copie o texto abaixo."
-                        : ""}
-                  </span>
-                  {shareStatus === "manual" && (
-                    <textarea
-                      className="jk-share-fallback"
-                      aria-label="Texto de divulgação"
-                      readOnly
-                      value={jkShareText}
-                      onFocus={(e) => e.target.select()}
-                    />
+                <button className="jk-outline jk-share" type="button" onClick={copyDisclosure}>
+                  {shareStatus === "copied" ? (
+                    <Check size={18} aria-hidden="true" />
+                  ) : (
+                    <Copy size={18} aria-hidden="true" />
                   )}
-                </>
+                  Copiar divulgação
+                </button>
+              </div>
+              <span className="jk-share-status" role="status">
+                {shareStatus === "copied"
+                  ? "Divulgação copiada! Pronta para colar e compartilhar."
+                  : shareStatus === "manual"
+                    ? "Selecione e copie o texto abaixo."
+                    : ""}
+              </span>
+              {shareStatus === "manual" && (
+                <textarea
+                  className="jk-share-fallback"
+                  aria-label="Texto de divulgação"
+                  readOnly
+                  value={shareText}
+                  onFocus={(e) => e.target.select()}
+                />
               )}
               <div className="jk-hero-note">
                 <Check size={17} /> Escolha os sabores · Revise · Envie à JK

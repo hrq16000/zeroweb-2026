@@ -39,6 +39,8 @@ type Props = {
   seoContextOverride?: PortfolioSeoContextOverride;
   localeOverride?: "es-CL";
   seoNetworkEnabled?: boolean;
+  /** A composição pode posicionar seu próprio controle de divulgação (sem duplicar o flutuante). */
+  shareButtonInClientContent?: boolean;
   /** Independent demos must not expose the default commercial intake. */
   conversionNarrativeEnabled?: boolean;
   /** A dedicated local demo may own its floating CTA without opening a commercial intake. */
@@ -67,6 +69,7 @@ export function PortfolioStandardShell({
   seoContextOverride,
   localeOverride,
   seoNetworkEnabled = true,
+  shareButtonInClientContent = false,
   conversionNarrativeEnabled = true,
   contactFloatingEnabled = true,
 }: Props) {
@@ -84,7 +87,7 @@ export function PortfolioStandardShell({
     <div className="portfolio-standard-shell overflow-x-clip" data-portfolio-slug={slug}>
       <PortfolioVitals slug={slug} />
       <PortfolioView slug={slug} />
-      {standards.shareButton.enabled ? (
+      {standards.shareButton.enabled && !shareButtonInClientContent ? (
         <PortfolioShareButton
           locale={localeOverride}
           position={standards.shareButton.position}

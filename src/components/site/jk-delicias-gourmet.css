@@ -865,13 +865,14 @@
   }
 }
 
-/* R1 refinement: keep navigation and cart above the catalog; never cover anchors. */
+/* R1: reserve header space and keep the cart visible through the entire portfolio. */
 .jk-shop {
   --jk-header-offset: 96px;
+  padding-top: var(--jk-header-offset);
 }
 .jk-header-shell {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 50;
   background: var(--jk-cream);
   border-bottom: 1px solid var(--jk-line);
@@ -1076,4 +1077,9 @@
     bottom: calc(max(9px, env(safe-area-inset-bottom)) + 68px);
     right: 12px;
   }
+}
+
+/* The persistent basket must leave the 0WEB footer links reachable. */
+.portfolio-standard-shell[data-portfolio-slug="jk-delicias-gourmet"] {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
