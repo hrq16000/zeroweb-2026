@@ -8,7 +8,7 @@ function isUnpublishedDraftPortfolio(item) {
   return Boolean(
     item &&
     item.status === "draft" &&
-    (item.live === false || item.indexable === false)
+    !(item.live === true && item.indexable === true)
   );
 }
 

@@ -2,34 +2,44 @@
 
 > Agência de marketing digital, criação de sites, SEO, tráfego pago, IA e automação para empresas brasileiras.
 
-A 0WEB constrói máquinas previsíveis de aquisição: sites de alta conversão, SEO programático, campanhas de tráfego pago e automações com IA. Atuamos em todo o Brasil a partir de Curitiba/PR.
+A 0WEB oferece desenvolvimento de sites, presença digital, marketing, SEO e automação. As páginas de portfólio apresentam projetos e demonstrações de empresas e prestadores; as respectivas marcas e atividades pertencem a cada negócio. Publicação não comprova contrato comercial, resultado financeiro, posição no Google ou recomendação por inteligência artificial.
 
 ## Páginas principais
 
-- [Início](/): Visão geral da 0WEB, serviços e cases.
-- [Serviços](/servicos): Catálogo de serviços de marketing digital e tecnologia.
-- [Sobre](/sobre): Quem somos, metodologia e diferenciais.
-- [Contato](/contato): WhatsApp, e-mail e formulário de contato.
-- [Solicitar orçamento](/solicitar-orcamento): Pedido de proposta comercial.
+- [Início](https://0web.com.br/): Visão geral da 0WEB, serviços e cases.
+- [Serviços](https://0web.com.br/servicos): Catálogo de serviços de marketing digital e tecnologia.
+- [Sobre](https://0web.com.br/sobre): Quem somos, metodologia e diferenciais.
+- [Contato](https://0web.com.br/contato): WhatsApp, e-mail e formulário de contato.
+- [Solicitar orçamento](https://0web.com.br/solicitar-orcamento): Pedido de proposta comercial.
 
 ## Serviços
 
-- [Criação de sites](/criacao-sites): Sites institucionais e landing pages de alta conversão.
-- [SEO](/seo): SEO técnico, conteúdo estratégico e link building.
-- [Tráfego pago](/trafego-pago): Google Ads e Meta Ads com tracking ponta a ponta.
-- [Google Meu Negócio](/google-meu-negocio): Setup e otimização do perfil local.
-- [Automação](/automacao): Automações de marketing, vendas e atendimento.
-- [Inteligência Artificial](/ia): IA aplicada ao atendimento e qualificação de leads.
-- [Desenvolvimento web](/desenvolvimento): Sistemas web sob medida.
-- [Consultoria](/consultoria): Diagnóstico e plano de crescimento digital.
+- [Criação de sites](https://0web.com.br/criacao-sites): Sites institucionais e landing pages de alta conversão.
+- [SEO](https://0web.com.br/seo): SEO técnico, conteúdo estratégico e link building.
+- [Tráfego pago](https://0web.com.br/trafego-pago): Google Ads e Meta Ads com tracking ponta a ponta.
+- [Google Meu Negócio](https://0web.com.br/google-meu-negocio): Setup e otimização do perfil local.
+- [Automação](https://0web.com.br/automacao): Automações de marketing, vendas e atendimento.
+- [Inteligência Artificial](https://0web.com.br/ia): IA aplicada ao atendimento e qualificação de leads.
+- [Desenvolvimento web](https://0web.com.br/desenvolvimento): Sistemas web sob medida.
+- [Consultoria](https://0web.com.br/consultoria): Diagnóstico e plano de crescimento digital.
+
+## Descoberta de projetos e aplicações
+
+- [Portfólio](https://0web.com.br/portfolio): Projetos e demonstrações publicados, com identidade e contexto de cada negócio.
+- [Projetos por localidade](https://0web.com.br/portfolio-em): Diretório por cidade e bairro com base nas localidades registradas no catálogo.
+- [Sites por segmento](https://0web.com.br/sites): Abordagens digitais para diferentes segmentos.
+- [Aplicações de presença digital](https://0web.com.br/cases): Exemplos documentados de presença institucional, catálogo, agendamento, pedido assistido e atendimento contextual, com links para a página do projeto.
+- [Criação de sites robustos](https://0web.com.br/sites-robustos): Guia de arquitetura, desempenho, conversão e integrações.
+
+Este arquivo é um índice editorial complementar; não altera regras de rastreamento ou indexação. Consulte a página original para verificar a natureza de cada projeto e a informação atual.
 
 ## Conteúdo
 
-- [Blog](/blog): Artigos sobre marketing digital, SEO, IA e tecnologia.
-- [Mapa de conteúdo](/blog/mapa): Árvore temática completa de artigos.
-- [Cidades atendidas](/cidades): Atuação por cidade no Brasil.
+- [Blog](https://0web.com.br/blog): Artigos sobre marketing digital, SEO, IA e tecnologia.
+- [Mapa de conteúdo](https://0web.com.br/blog/mapa): Árvore temática completa de artigos.
+- [Cidades atendidas](https://0web.com.br/cidades): Atuação por cidade no Brasil.
 
 ## Optional
 
-- [Política de privacidade](/politica-privacidade)
-- [Termos de uso](/termos)
+- [Política de privacidade](https://0web.com.br/politica-privacidade)
+- [Termos de uso](https://0web.com.br/termos)

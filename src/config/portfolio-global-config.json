@@ -1464,7 +1464,8 @@
     "panificadora-doce-coracao-santo-antonio": {
       "contactFloating": {
         "enabled": false
-      }
+      },
+      "staticPresentation": true
     },
     "infinito-spa": {
       "shareButton": {
@@ -1527,7 +1528,8 @@
         "hostCredit": true,
         "showYear": true,
         "variant": "dark"
-      }
+      },
+      "staticPresentation": true
     },
     "espaco-marli-nails-guaratuba": {
       "contactFloating": {
@@ -1536,7 +1538,8 @@
         "label": "Consulta 0WEB",
         "recipientName": "0WEB",
         "studioName": "Espaço Marli Nails Designer"
-      }
+      },
+      "staticPresentation": true
     },
     "bpl-locacoes-de-brinquedos": {
       "contactFloating": {
@@ -1576,11 +1579,13 @@
             "timing": "Para quando precisa?"
           },
           "notePlaceholder": "Ex.: data do evento, cidade, espaço disponível e idade das crianças."
-        }
+        },
+        "enabled": false
       },
       "footer": {
         "variant": "dark"
-      }
+      },
+      "staticPresentation": true
     },
     "toop-assados": {
       "contactFloating": {
@@ -1588,6 +1593,38 @@
       },
       "footer": {
         "variant": "dark"
+      },
+      "staticPresentation": true
+    },
+    "dona-garimpeira-brecho": {
+      "contactFloating": {
+        "enabled": false
+      }
+    },
+    "jk-delicias-gourmet": {
+      "shareButton": {
+        "position": "top-right",
+        "variant": "light",
+        "label": "Copiar divulgação"
+      },
+      "contactFloating": {
+        "enabled": false,
+        "label": "Ver cesta",
+        "theme": "gold",
+        "studioName": "JK Delícias Gourmet",
+        "recipientName": "JK Delícias Gourmet",
+        "mode": "proposal"
+      }
+    },
+    "relopar": {
+      "footer": {
+        "variant": "dark"
+      }
+    },
+    "salgados-da-fran": {
+      "staticPresentation": true,
+      "contactFloating": {
+        "enabled": false
       }
     }
   }

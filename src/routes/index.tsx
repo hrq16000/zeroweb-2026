@@ -10,6 +10,7 @@ import {
   HomeAgencyProcess,
   HomeAgencySolutions,
 } from "@/components/site/HomeAgencyExperienceR1";
+import { HomeAgencyPageProgress } from "@/components/site/HomeAgencyMotion";
 import { getPageSections } from "@/lib/site-sections.functions";
 import { servicesNavQuery } from "@/lib/services-nav-query";
 
@@ -211,6 +212,7 @@ function Index() {
         <ScrollTracker />
       </Suspense>
       <Header />
+      <HomeAgencyPageProgress />
 
       <MotionScope intensity="BALANCED">
         <main>

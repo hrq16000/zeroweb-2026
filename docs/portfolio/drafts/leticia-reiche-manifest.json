@@ -1,0 +1,124 @@
+{
+  "slug": "leticia-reiche",
+  "lifecycleContract": 1,
+  "contractVersion": 4,
+  "stage": "design",
+  "lifecycle": {
+    "intake": "complete",
+    "entityDiscovery": "complete",
+    "entityResolution": "in_progress",
+    "evidence": "complete",
+    "media": "complete",
+    "mediaPlan": "complete",
+    "content": "complete",
+    "discovery": "not_started",
+    "blueprint": "complete",
+    "composition": "complete",
+    "seo": "complete",
+    "funnel": "complete",
+    "cover": "complete",
+    "qa": "complete",
+    "publish": "in_progress"
+  },
+  "compositionContract": 0,
+  "individualSiteContract": {
+    "version": 1,
+    "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+    "gates": {
+      "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+      "PORTFOLIO_ENTITY_GATE": "in_progress",
+      "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+      "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+      "PORTFOLIO_DISCOVERY_GRAPH_GATE": "not_started",
+      "PORTFOLIO_INDEXABILITY_GATE": "blocked_client_approval"
+    },
+    "evidence": {
+      "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+        "src/routes/portfolio-preview.leticia-reiche.tsx",
+        "src/components/site/LeticiaReichePreviewPage.tsx"
+      ],
+      "PORTFOLIO_ENTITY_GATE": [
+        "docs/portfolio/enrichment/leticia-reiche.json — fontes e verifiedAt registrados; telefone withheld"
+      ],
+      "PORTFOLIO_LOCAL_SEO_GATE": [
+        "Canonical da demonstração editorial; localidade não publicada como fato confirmado."
+      ],
+      "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+        "SVGs autorais; galeria omitida por ausência de mídia autorizada"
+      ],
+      "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+        "desativado até autorização comercial"
+      ],
+      "PORTFOLIO_INDEXABILITY_GATE": [
+        "Indexação da demonstração editorial autorizada em 03/12; robots e sitemap implementados. Não equivale a aprovação comercial ou indexação Google."
+      ]
+    }
+  },
+  "contentFacts": {
+    "ownSourcedContent": true,
+    "facts": [
+      "Nome, categorias e localidade são referências recebidas no briefing e não foram verificadas independentemente.",
+      "Nenhum preço, horário, endereço, campanha, disponibilidade ou canal oficial é divulgado.",
+      "Nenhum formulário, WhatsApp ou coleta de dados está ativo."
+    ],
+    "sources": [
+      "docs/portfolio/briefs/leticia-reiche.md",
+      "docs/portfolio/enrichment/leticia-reiche.json"
+    ]
+  },
+  "visualQa": {
+    "status": "CANDIDATE_CAPTURE_AND_INTERACTION_PASS",
+    "checkedAt": "2026-12-02",
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "evidence": "Run 47016946905 do HEAD a733a9763af495aacc58018f872aa145caeab28b; captura e interação aprovadas antes da mudança de acesso. Smoke público confirma a versão implantada separadamente."
+  },
+  "perceptualReview": {
+    "status": "CANDIDATE_CAPTURE_PASS",
+    "notes": "Capturas 390/768/1440 e seleção interativa verificadas no candidato; novo acesso público autorizado pelo operador."
+  },
+  "blockers": [
+    "CLIENT_APPROVAL_PENDING: somente para promoção comercial oficial e ativação de canais de contato."
+  ],
+  "warnings": [
+    "Demonstração autoral 0WEB; não é site oficial nem marca aprovada.",
+    "Telefone removido/withheld; WhatsApp e encaminhamento desativados.",
+    "Jotform, iframe, agenda, preços, disponibilidade, reserva e pagamento não estão ativos.",
+    "Referência sazonal de Natal/2026 não é publicada sem confirmação atual."
+  ],
+  "ownerRequired": [
+    "A profissional deve aprovar a identidade e informações antes de promover a demonstração a site comercial oficial."
+  ],
+  "searchQa": [
+    {
+      "query": "Letícia Reiche manicure Belford Roxo",
+      "expect": "must_not_find",
+      "slug": "leticia-reiche"
+    },
+    {
+      "query": "manicure e pedicure Belford Roxo",
+      "expect": "must_not_find",
+      "slug": "leticia-reiche"
+    }
+  ],
+  "publicationException": {
+    "date": "2026-12-03",
+    "mode": "public-editorial-indexable",
+    "ownerDirective": true,
+    "authorizedPublicPresentation": true,
+    "indexable": true,
+    "followUp": "Canonical editorial único por link direto e sitemap; sem contato, coleta ou associação oficial. Aprovação comercial separada."
+  },
+  "lastUpdatedAt": "2026-12-03",
+  "routeFile": "src/routes/portfolio-preview.leticia-reiche.tsx",
+  "creativeBriefFile": "docs/portfolio/briefs/leticia-reiche.md",
+  "notes": {
+    "enrichment": "docs/portfolio/enrichment/leticia-reiche.json",
+    "mediaPlan": "docs/portfolio/media-plans/leticia-reiche.json",
+    "decision": "Demonstração editorial indexável autorizada; validação Production pendente; comercial pendente."
+  },
+  "decision": "PUBLIC_DEMO_AUTHORIZED_COMMERCIAL_PENDING"
+}

@@ -1831,3 +1831,9 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - **Preservado:** página pública e funil da Dona Garimpeira, deduplicação, ledger, thresholds Lighthouse, zona institucional, demais portfólios. Sem migração e sem dependência nova.
 - **Validação:** testes de regra em `tests/leads/dona-garimpeira-leads.test.ts`; fluxo real com conta administradora (cadastro, interação, status, WhatsApp, histórico) e limpeza do cadastro de verificação; painel Lighthouse lido com 11.534 medições reais; celular 390 px sem overflow.
 - **Rejeitado:** ligar o formulário público ao banco sem autorização; corrigir os seis testes já tratados pela PR #561.
+
+## 2026-12-01 — Home (/) motion + 3D
+
+- Tarefa: levar as mecânicas de motion da /home3 para a Home e incluir 3D, mantendo as homes isoladas.
+- Skills: 0web-experience-design-max, 0web-design-system, layout/motion standards. Three.js/R3F avaliado e REJEITADO (peso; CSS 3D resolve). Matriz: progress-line, parallax, stagger-up, fade-up REQUIRED; marquee em loop NOT_APPLICABLE (substituído por faixa ligada à rolagem); 1 loop (órbita).
+- Validação: Playwright 390/768/1280 + reduced-motion; `bun test tests/seo/home-contact-intent.test.ts`.

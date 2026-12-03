@@ -1,0 +1,19 @@
+# 0WEB C5 — qualidade e release consolidada
+
+Código: `0WEB-C5-QUALITY-FINAL-RELEASE-20261203` · 03/12/2026.
+
+## Conciliação direcionada (base atual 547276a601ff6275b0bf278bc832966035c0fb72)
+
+- #592/C1 integrada após #569 e #595; preservadas #591, #582, #593. MAIN de referência inicial 395b32d9 não é mais a ponta.
+- #576 HEAD histórico 3495ae7613cd415567ad319797e517d4240e0af8: build, hidratação, publicação e Lighthouse [PASS](https://github.com/hrq16000/zeroweb-2026/actions/runs/46477490033); [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/46477490147) estático, funis, pop-ups e acessibilidade PASS; falha exclusivamente na regressão visual (step 19, job 142056216260). A comparação Git mostrou os seis arquivos de performance/teste ainda idênticos ao estado anterior à correção na MAIN. Reaproveitar as mudanças comprovadas: priority do logo blueprint (Careca's), MotionFirstPaint dos sinais S&S e imagem Premium, decoding explícito do Premium/Dentinho e respeito ao override no PortfolioImage. Não alterar outras páginas, orçamentos, conteúdo, CTA, motion abaixo da dobra.
+- #577 HEAD 1ba18140f882ec8b02f44c73db0672f572bc9226: todos 5 workflows PASS (build 46713611605, Lighthouse 46713611445, hidratação 46713611494, gate publicação 46713611625 e portfolio-gates 46713611746). Reconciliação de quatro arquivos sobre MAIN preservando capturas Letícia e hashes Home R1, sem alterações PNG. 31 aprovações revisadas em artifacts; variantes DYZ exatas apenas. Compatibilidade com fixture de mídia administrada e relatório de cobertura (ausência de referência histórica não equivale a aprovação). Limiar de 2% inalterado; não ampliar máscaras.
+- #561 HEAD b9591af8224b55258900cd7a34483009aa0b9b0b: build, publicação e hidratação PASS históricos, Lighthouse FAIL (46103616819). Home R1 aprovada já substituiu a jornada/hero/posicionamento: NÃO recuperar route index, CSS, FeaturedServices, datasets, administração ou páginas individuais antigas. Delta útil confirmado: vitrine hoje embaralha após hydration. Aproveitar ordenação estável, seis projetos elegíveis e ação explícita de paginação com status acessível, mantendo PortfolioCover, grade, marca, SEO da Home e CTA de catálogo. Não confundir demonstrações com contratação. Teste determinístico e exclusão de draft/offline/noindex; referência canonizada de capas permanece existente.
+
+## Gates e release
+
+- CI novo dos HEADs reconciliados obrigatório; resultados históricos não certificam a MAIN atual. Não alterar budgets, não aceitar nova diferença visual por hash não revisado, não regravar baseline PNG.
+- C2 #596, C3 #594/#573 e C4 #585 em execução/pendentes na inspeção; não duplicar código ou executar leads. Acompanhar SHA atual e executar homologação consolidada somente depois das integrações. A #592 trouxe autorização editorial para indexação pública sem ativação comercial; não restaurar a política antiga.
+- F6 verificou deployment Vercel READY dpl_4N6jKMGqxACQfcVtYM5TESCMh928, SHA cf6d3a81770ec9f20409726dd24d8327d43a4b4f, porém DNS externo para apex/www e Lovable "Build malsucedido", prévia antiga. Revalidar host, não assumir READY como publicação oficial. Não alterar DNS, não usar Max, não publicar versão antiga nem criar deploy redundante. Checkpoint anterior de rollback Vercel dpl_3CRJzGiFuCbMjkoNrs1MTcNhbKMD.
+- Homologação final pendente até SHA consolidado: Home, serviços, PWE, catálogo, exemplos F2/Relopar/JK, divulgação F4, descoberta F6, admin somente autorizado, funis sem envio, HTML SSR/SEO e console, 390/768/1440. Registrar falhas da frente proprietária por PR, SHA, workflow, arquivo e causa; não corrigir fora do escopo.
+
+Competências consultadas: AGENTS, contrato de execução e política Git-first, UI Quality Gates; revisão de UI e performance proporcional, sem regeneração de assets/snapshots ou mudança de política editorial. Este documento é o checkpoint, não uma afirmação de release.

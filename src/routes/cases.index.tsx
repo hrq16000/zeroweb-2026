@@ -4,46 +4,40 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { FloatingFunnelCTA } from "@/components/funnel/FloatingFunnelCTA";
-import { ArrowRight, TrendingUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { authorityApplications, AUTHORITY_FAQ } from "@/lib/portfolio-authority";
+import { getPortfolioRuntimeOverrides } from "@/lib/portfolio-runtime.functions";
+import {
+  SITE_URL,
+  breadcrumbNode,
+  graph,
+  itemListNode,
+  organizationNode,
+} from "@/lib/portfolio-seo";
 
-const URL = "https://0web.com.br/cases";
-const TITLE = "Cases de Sucesso · Resultados Reais em SEO, Tráfego e IA · 0WEB";
+const URL = `${SITE_URL}/cases`;
+const TITLE = "Aplicações de presença digital · Projetos e exemplos · 0WEB";
 const DESC =
-  "Conheça cases reais de clientes 0WEB: crescimento de tráfego orgânico, redução de CPL, automação de vendas e implementação de IA. Resultados mensuráveis.";
-
-const cases = [
-  {
-    slug: "saas-b2b-seo",
-    title: "+412% de tráfego orgânico para SaaS B2B em 8 meses",
-    summary: "Reestruturação de SEO técnico, conteúdo programático e link building gerou crescimento orgânico recorrente.",
-    metric: "+412% sessões orgânicas",
-    segment: "SaaS B2B",
-  },
-  {
-    slug: "ecommerce-trafego-pago",
-    title: "ROAS 7,3 em e-commerce de moda no Meta Ads",
-    summary: "Reestruturação completa de campanhas, criativos UGC e funil de remarketing aumentaram o retorno em 3x.",
-    metric: "ROAS 7,3",
-    segment: "E-commerce moda",
-  },
-  {
-    slug: "clinica-google-meu-negocio",
-    title: "Clínica passa de 12 para 187 contatos/mês via Google",
-    summary: "Otimização de Google Meu Negócio, SEO local e landing pages para bairros aumentaram o volume de pacientes.",
-    metric: "+1.458% leads locais",
-    segment: "Saúde",
-  },
-  {
-    slug: "automacao-ia-whatsapp",
-    title: "Atendimento 24/7 com IA reduz custo em 62%",
-    summary: "Chatbot com IA generativa qualifica leads no WhatsApp, integra com CRM e libera time comercial.",
-    metric: "-62% custo de atendimento",
-    segment: "Serviços",
-  },
-];
+  "Entenda como presença digital, catálogo, agendamento, pedido assistido e atendimento contextual são aplicados em projetos do portfólio 0WEB.";
+const TRAIL = [{ name: "Cases e aplicações", path: "/cases" }];
 
 export const Route = createFileRoute("/cases/")({
-  head: () => ({
+  loader: async () => {
+    const states = Object.fromEntries(
+      await Promise.all(
+        authorityApplications().map(
+          async ({ slug }) =>
+            [
+              slug,
+              await getPortfolioRuntimeOverrides({ data: { slug } }).catch(() => null),
+            ] as const,
+        ),
+      ),
+    );
+    // Only the whitelisted, public editorial fields are serialized to the client.
+    return { applications: authorityApplications(undefined, states) };
+  },
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
@@ -57,28 +51,28 @@ export const Route = createFileRoute("/cases/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Cases de Sucesso 0WEB",
-          itemListElement: cases.map((c, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            url: `https://0web.com.br/cases/${c.slug}`,
-            name: c.title,
-          })),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Início", item: "https://0web.com.br/" },
-            { "@type": "ListItem", position: 2, name: "Cases", item: URL },
-          ],
-        }),
+        children: graph([
+          organizationNode(),
+          {
+            "@type": "CollectionPage",
+            "@id": `${URL}#page`,
+            url: URL,
+            name: TITLE,
+            description: DESC,
+            inLanguage: "pt-BR",
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            mainEntity: { "@id": `${URL}#aplicacoes` },
+          },
+          itemListNode(
+            `${URL}#aplicacoes`,
+            "Aplicações de presença digital",
+            (loaderData?.applications ?? []).map((item) => ({
+              url: `${SITE_URL}/portfolio/${item.slug}`,
+              name: item.projectName,
+            })),
+          ),
+          breadcrumbNode([{ name: "Início", path: "/" }, ...TRAIL]),
+        ]),
       },
     ],
   }),
@@ -86,44 +80,133 @@ export const Route = createFileRoute("/cases/")({
 });
 
 function CasesPage() {
+  const { applications } = Route.useLoaderData();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <Breadcrumbs items={[{ name: "Cases", path: "/cases" }]} />
-      <main>
-        <section className="pt-6 pb-12 px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-6">
-            <TrendingUp className="w-3.5 h-3.5" /> Resultados reais
-          </div>
-          <h1 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mx-auto">
-            Cases de sucesso de clientes que <span className="text-gradient">cresceram com a 0WEB</span>
-          </h1>
-          <p className="mt-6 text-muted-foreground max-w-2xl mx-auto">
-            Resultados mensuráveis em SEO, tráfego pago, automação com IA e desenvolvimento web.
+      <main className="mx-auto max-w-6xl px-5 lg:px-8 pb-20">
+        <Breadcrumbs items={TRAIL} />
+        <header className="max-w-3xl pt-8 pb-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+            Conhecimento aplicado
           </p>
-        </section>
-
-        <section className="pb-24 px-6">
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
-            {cases.map((c) => (
-              <Link
-                key={c.slug}
-                to="/cases/$slug"
-                params={{ slug: c.slug }}
-                className="rounded-2xl border border-border bg-card p-8 hover:shadow-glow-primary hover:border-primary/40 transition group"
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            Presença digital na prática
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{DESC}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            As referências abaixo mostram como uma solução pode atender a uma necessidade de
+            negócio. São páginas do portfólio, inclusive demonstrações, não provas de contratação,
+            faturamento ou ranking.
+          </p>
+          <nav aria-label="Formas de explorar" className="mt-6 flex flex-wrap gap-3 text-sm">
+            <Link
+              to="/portfolio"
+              className="rounded-xl border border-border px-4 py-3 font-medium hover:border-primary focus-visible:outline-primary"
+            >
+              Ver portfólio
+            </Link>
+            <Link
+              to="/portfolio-em"
+              className="rounded-xl border border-border px-4 py-3 font-medium hover:border-primary focus-visible:outline-primary"
+            >
+              Por cidade e bairro
+            </Link>
+            <Link
+              to="/sites"
+              className="rounded-xl border border-border px-4 py-3 font-medium hover:border-primary focus-visible:outline-primary"
+            >
+              Por segmento
+            </Link>
+          </nav>
+        </header>
+        <section id="aplicacoes" aria-labelledby="aplicacoes-title">
+          <h2 id="aplicacoes-title" className="text-2xl font-bold">
+            O que cada solução faz
+          </h2>
+          <ul className="mt-5 grid gap-5 md:grid-cols-2">
+            {applications.map((item) => (
+              <li
+                key={item.id}
+                className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-7"
               >
-                <div className="text-xs text-muted-foreground uppercase tracking-wider">{c.segment}</div>
-                <h2 className="mt-2 text-2xl font-display font-bold">{c.title}</h2>
-                <p className="mt-3 text-muted-foreground">{c.summary}</p>
-                <div className="mt-6 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-primary font-semibold">
-                    {c.metric}
-                  </span>
-                  <ArrowRight className="w-5 h-5 text-primary group-hover:translate-x-1 transition" />
-                </div>
-              </Link>
+                <article aria-labelledby={`${item.id}-title`} className="h-full flex flex-col">
+                  <h3 id={`${item.id}-title`} className="text-xl font-bold">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.explanation}</p>
+                  <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
+                    <div>
+                      <dt className="font-semibold">Exemplo no portfólio</dt>
+                      <dd className="mt-1">{item.projectName}</dd>
+                    </div>
+                    {item.locality && (
+                      <div>
+                        <dt className="font-semibold">Localidade registrada</dt>
+                        <dd className="mt-1">{item.locality}</dd>
+                      </div>
+                    )}
+                    {item.segment && (
+                      <div>
+                        <dt className="font-semibold">Segmento registrado</dt>
+                        <dd className="mt-1 capitalize">{item.segment}</dd>
+                      </div>
+                    )}
+                    {item.projectSubtitle && (
+                      <div>
+                        <dt className="font-semibold">Atividade apresentada</dt>
+                        <dd className="mt-1">{item.projectSubtitle}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt className="font-semibold">Aplicação documentada</dt>
+                      <dd className="mt-1">{item.evidence}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold">Natureza da referência</dt>
+                      <dd className="mt-1">
+                        {item.demonstration
+                          ? "Demonstração de projeto"
+                          : "Referência de portfólio; contratação não inferida"}
+                      </dd>
+                    </div>
+                  </dl>
+                  <Link
+                    to="/portfolio/$slug"
+                    params={{ slug: item.slug }}
+                    className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-primary"
+                  >
+                    Conhecer {item.projectName}{" "}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ul>
+          {!applications.length && (
+            <p className="mt-4 text-muted-foreground">
+              Os exemplos públicos estão temporariamente indisponíveis. Consulte o portfólio.
+            </p>
+          )}
+        </section>
+        <section aria-labelledby="duvidas-aplicacoes" className="mt-12 max-w-3xl">
+          <h2 id="duvidas-aplicacoes" className="text-2xl font-bold">
+            Perguntas sobre projetos e soluções
+          </h2>
+          <div className="mt-5 space-y-5">
+            {AUTHORITY_FAQ.map(({ q, a }) => (
+              <article key={q}>
+                <h3 className="font-semibold">{q}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{a}</p>
+              </article>
             ))}
           </div>
+          <p className="mt-7 text-sm">
+            <Link to="/sites-robustos" className="text-primary underline underline-offset-4">
+              Leia o guia de criação de sites robustos
+            </Link>{" "}
+            para avaliar as etapas técnicas de um projeto.
+          </p>
         </section>
       </main>
       <Footer />

@@ -11,6 +11,14 @@ import {
   Workflow,
 } from "lucide-react";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
+import { MotionReveal } from "@/components/motion";
+import {
+  HomeAgencyDrift,
+  HomeAgencyPointerGlow,
+  HomeAgencyProcessLine,
+  HomeAgencyRail,
+  HomeAgencyScene3D,
+} from "@/components/site/HomeAgencyMotion";
 
 const pillars = [
   { label: "Site profissional", detail: "Apresenta o que sua empresa faz.", icon: Globe },
@@ -19,11 +27,15 @@ const pillars = [
   { label: "Atendimento e automação", detail: "Organiza o próximo contato.", icon: Workflow },
 ] as const;
 
+const pillarIcons = pillars.map((pillar) => pillar.icon);
+const railWords = pillars.map((pillar) => pillar.label);
+
 const needs = [
   {
     number: "01",
     title: "Ter um site profissional",
-    description: "Apresente seus serviços, diferenciais e formas de contato com clareza em qualquer tela.",
+    description:
+      "Apresente seus serviços, diferenciais e formas de contato com clareza em qualquer tela.",
     linkLabel: "Ver serviços",
     href: "/servicos",
     icon: Globe,
@@ -63,7 +75,8 @@ const steps = [
   {
     number: "02",
     title: "Definimos um caminho possível",
-    description: "Combinamos apenas as soluções que fazem sentido agora — sem empurrar um pacote completo.",
+    description:
+      "Combinamos apenas as soluções que fazem sentido agora — sem empurrar um pacote completo.",
   },
   {
     number: "03",
@@ -87,6 +100,7 @@ export function HomeAgencyHero() {
         className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-accent/10 blur-3xl"
         aria-hidden="true"
       />
+      <HomeAgencyPointerGlow />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-center lg:px-8">
         <div className="max-w-3xl">
@@ -99,8 +113,7 @@ export function HomeAgencyHero() {
             id="home-agency-title"
             className="mt-6 max-w-4xl text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-7xl"
           >
-            Seu negócio merece{" "}
-            <span className="text-gradient">mais do que estar na internet.</span>
+            Seu negócio merece <span className="text-gradient">mais do que estar na internet.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
@@ -143,8 +156,8 @@ export function HomeAgencyHero() {
           </p>
         </div>
 
-        <div className="relative">
-          <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-elegant">
+        <HomeAgencyScene3D icons={pillarIcons}>
+          <div className="ha-card border border-border bg-card shadow-elegant">
             <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-5 sm:px-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
@@ -159,22 +172,26 @@ export function HomeAgencyHero() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 p-4 sm:gap-4 sm:p-6">
+            <div className="ha-3d grid grid-cols-2 gap-3 p-4 sm:gap-4 sm:p-6">
               {pillars.map(({ label, detail, icon: Icon }) => (
                 <div
                   key={label}
-                  className="min-w-0 rounded-2xl border border-border bg-background/70 p-3 sm:p-4"
+                  className="ha-lift-1 min-w-0 rounded-2xl border border-border bg-background p-3 sm:p-4"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-3 text-sm font-semibold text-foreground sm:text-base">{label}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{detail}</p>
+                  <h3 className="mt-3 text-sm font-semibold text-foreground sm:text-base">
+                    {label}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {detail}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mx-4 mb-4 flex items-center gap-3 rounded-2xl bg-primary/10 p-4 sm:mx-6 sm:mb-6">
+            <div className="ha-lift-2 mx-4 mb-4 flex items-center gap-3 rounded-2xl border border-primary/20 bg-card p-4 sm:mx-6 sm:mb-6">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </span>
@@ -186,7 +203,11 @@ export function HomeAgencyHero() {
               </div>
             </div>
           </div>
-        </div>
+        </HomeAgencyScene3D>
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+        <HomeAgencyRail words={railWords} />
       </div>
     </section>
   );
@@ -220,29 +241,33 @@ export function HomeAgencySolutions() {
         </div>
 
         <div className="border-t border-border">
-          {needs.map(({ number, title, description, linkLabel, href, icon: Icon }) => (
-            <Link
-              key={number}
-              to={href}
-              className="group grid gap-4 border-b border-border py-5 transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:grid-cols-[48px_minmax(0,1fr)_auto] md:items-center md:px-3"
-            >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-xs font-bold tabular-nums text-primary">{number}</span>
-                  <h3 className="text-lg font-semibold text-foreground sm:text-xl">{title}</h3>
+          {needs.map(({ number, title, description, linkLabel, href, icon: Icon }, index) => (
+            <MotionReveal key={number} variant="up" delay={index * 80}>
+              <Link
+                to={href}
+                className="ha-row group grid gap-4 border-b border-border py-5 transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:grid-cols-[48px_minmax(0,1fr)_auto] md:items-center md:px-3"
+              >
+                <span className="ha-row-icon grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-xs font-bold tabular-nums text-primary">{number}</span>
+                    <h3 className="text-lg font-semibold text-foreground sm:text-xl">{title}</h3>
+                  </div>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
                 </div>
-                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  {description}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary md:pl-3">
-                {linkLabel}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary md:pl-3">
+                  {linkLabel}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </MotionReveal>
           ))}
         </div>
       </div>
@@ -274,18 +299,28 @@ export function HomeAgencyProcess() {
           </p>
         </div>
 
-        <ol className="grid gap-0 lg:col-span-8 lg:grid-cols-3">
-          {steps.map((step) => (
-            <li
-              key={step.number}
-              className="border-t border-border py-6 first:pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:first:border-l-0 lg:first:pl-0 lg:first:pt-0"
-            >
-              <span className="text-sm font-bold tabular-nums text-primary">{step.number}</span>
-              <h3 className="mt-4 text-xl font-semibold leading-snug text-foreground">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="lg:col-span-8">
+          <HomeAgencyProcessLine />
+          <ol className="grid gap-0 lg:grid-cols-3 lg:pt-8">
+            {steps.map((step, index) => (
+              <MotionReveal
+                as="li"
+                key={step.number}
+                variant="up"
+                delay={index * 120}
+                className="border-t border-border py-6 first:border-t-0 first:pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:py-0 lg:first:border-l-0 lg:first:pl-0"
+              >
+                <span className="text-sm font-bold tabular-nums text-primary">{step.number}</span>
+                <h3 className="mt-4 text-xl font-semibold leading-snug text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </MotionReveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -296,10 +331,8 @@ export function HomeAgencyFinalCTA() {
     <section className="py-20 lg:py-28" id="contato" aria-labelledby="home-agency-final-title">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-9 text-background sm:px-10 lg:px-14 lg:py-14">
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/40 blur-3xl"
-            aria-hidden="true"
-          />
+          <HomeAgencyDrift className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/40 blur-3xl" />
+          <HomeAgencyPointerGlow color="var(--accent)" />
           <div className="relative grid gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:items-center">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
@@ -328,12 +361,18 @@ export function HomeAgencyFinalCTA() {
               />
             </div>
 
-            <div className="rounded-2xl border border-background/15 bg-background/5 p-5 sm:p-6">
+            <MotionReveal
+              variant="up"
+              delay={160}
+              className="rounded-2xl border border-background/15 bg-background/5 p-5 sm:p-6"
+            >
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                 Dúvidas rápidas
               </p>
               <div className="mt-4 border-t border-background/15 pt-4">
-                <h3 className="font-semibold text-background">Como falar com a 0WEB pelo WhatsApp?</h3>
+                <h3 className="font-semibold text-background">
+                  Como falar com a 0WEB pelo WhatsApp?
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-background/70">
                   O atendimento comercial começa pelo funil da 0WEB. Ele registra o contexto da
                   solicitação e, quando aplicável, direciona para o WhatsApp correto.
@@ -348,7 +387,7 @@ export function HomeAgencyFinalCTA() {
                   necessidade antes da definição técnica.
                 </p>
               </div>
-            </div>
+            </MotionReveal>
           </div>
         </div>
       </div>
