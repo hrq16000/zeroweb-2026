@@ -864,3 +864,216 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* R1 refinement: keep navigation and cart above the catalog; never cover anchors. */
+.jk-shop {
+  --jk-header-offset: 96px;
+}
+.jk-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--jk-cream);
+  border-bottom: 1px solid var(--jk-line);
+  box-shadow: 0 3px 14px #3921160d;
+}
+.jk-shop :is(#inicio, #cardapio, #localizacao, #faq, #explore) {
+  scroll-margin-top: calc(var(--jk-header-offset) + 12px);
+}
+.jk-ticket {
+  top: calc(var(--jk-header-offset) + 16px);
+}
+.jk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.jk-share {
+  font-size: 0.88rem !important;
+}
+.jk-share-status {
+  display: block;
+  margin-top: 8px;
+  color: #49633b;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.jk-share-status:empty {
+  display: none;
+}
+.jk-share-fallback {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  margin: 8px 0;
+  border: 1px solid var(--jk-line);
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.83rem !important;
+}
+.jk-faq {
+  padding: 18px 0 46px;
+  border-top: 1px solid var(--jk-line);
+}
+.jk-section-intro {
+  max-width: 720px;
+  margin: 12px 0 24px;
+  color: var(--jk-muted);
+}
+.jk-faq-list {
+  display: grid;
+  gap: 8px;
+  max-width: 900px;
+}
+.jk-faq-item {
+  border: 1px solid var(--jk-line);
+  background: #fffdf9;
+  border-radius: 10px;
+}
+.jk-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.jk-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.jk-faq-item summary:focus-visible {
+  outline: 3px solid #477848;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.jk-faq-item summary svg {
+  flex-shrink: 0;
+  color: var(--jk-primary);
+}
+.jk-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+.jk-faq-item p {
+  color: var(--jk-muted);
+  margin: 0;
+  padding: 0 18px 16px;
+}
+.jk-explore {
+  border-top: 1px solid var(--jk-line);
+  padding: 34px 0 20px;
+}
+.jk-explore h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+}
+.jk-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.jk-related-grid li {
+  min-width: 0;
+}
+.jk-related-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--jk-line);
+  border-radius: 11px;
+  background: #fffdf9;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+.jk-related-grid a:hover {
+  border-color: var(--jk-primary);
+  background: #f5e7d5;
+}
+.jk-related-grid h3 {
+  font-size: 1.35rem;
+  line-height: 1.18;
+}
+.jk-related-grid p {
+  color: var(--jk-muted);
+  margin: 0;
+  font-size: 0.92rem;
+}
+.jk-related-grid small {
+  color: var(--jk-muted);
+  font-size: 0.76rem;
+}
+.jk-related-reason {
+  color: var(--jk-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.jk-related-link,
+.jk-explore-all {
+  color: var(--jk-primary) !important;
+  font-size: 0.87rem;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 7px;
+}
+.jk-explore-all {
+  text-decoration: underline !important;
+}
+.jk-back-top {
+  position: fixed;
+  z-index: 46;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(15px, env(safe-area-inset-bottom)) + 70px);
+  min-width: 56px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 7px 10px;
+  color: var(--jk-primary);
+  background: var(--jk-cream);
+  border: 1px solid var(--jk-primary);
+  border-radius: 10px;
+  box-shadow: 0 3px 14px #39211622;
+  font-size: 0.72rem !important;
+  font-weight: 750 !important;
+}
+.jk-back-top:hover {
+  background: #f2e3d1;
+}
+@media (max-width: 850px) {
+  .jk-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .jk-shop {
+    --jk-header-offset: 69px;
+  }
+  .jk-hero-actions .jk-primary,
+  .jk-hero-actions .jk-share {
+    padding: 10px 12px;
+    font-size: 0.82rem !important;
+    gap: 6px;
+  }
+  .jk-related-grid {
+    grid-template-columns: 1fr;
+  }
+  .jk-back-top {
+    bottom: calc(max(9px, env(safe-area-inset-bottom)) + 68px);
+    right: 12px;
+  }
+}

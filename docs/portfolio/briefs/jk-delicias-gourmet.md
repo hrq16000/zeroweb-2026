@@ -27,3 +27,14 @@
 - Versão pública final: deployment Vercel dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG, READY; HTTP 200 no HTML e OG JPG; endpoint 200 / subtotal 3250; 400 sem consentimento e 400 para endereço incompleto.
 - Suite integral Bun: 1355 pass, 6 skip de testes operacionais/RLS sem ambiente, 0 fail; 9548 assertions. TypeScript remoto aprovado. Validadores de catálogo, fronteiras, identidade, privacidade, funil, imagens e scaffold aprovados. QA nativa com persistência real não foi homologada.
 - Fonte reproduzível: executar `bun deploy/jk-delicias-gourmet/build.ts` na raiz; artefatos no caminho JK_OUT (padrão /tmp/jk-static). A API server-side valida a comanda e gera o handoff, sem armazenar dados. O código nativo mantém o transporte de lead compartilhado isolado do transporte standalone.
+
+## Refinamento R2 — 02/12/2026 (R1 permanece funcional)
+
+- Cabeçalho aderente ao topo em desktop, tablet e celular; âncoras e comanda desktop ajustadas à altura do cabeçalho.
+- Botão "Copiar divulgação" junto do CTA inicial: mensagem pronta para WhatsApp/redes, URL pública efetiva sem UTM, hashtags e retorno acessível de confirmação; fallback de cópia manual. Nenhum disparo externo.
+- Retorno ao topo independente da cesta, com respeito à preferência de movimento reduzido.
+- FAQ de seis dúvidas reais do funil: como pedir, entrega, retirada, pagamento, confirmação e ingredientes/alergênicos. Não presume frete, estoque, pagamento ou horários.
+- "Explore também": Cris Presentes (mesmo bairro), Mimo Salgados e Doces (afinidade) e Catharine Lima Studio (mesma cidade), todos status published/live no catálogo; HTTP 200, títulos e canonicals correspondentes confirmados no host 0web.com.br. Links externos abrem outra aba para preservar a cesta.
+- Publicação standalone mantém seus próprios utilitários; rota nativa mantém compartilhamento, retorno ao topo e malha do PortfolioStandardShell, sem duplicação. Mantidos os preços, 23 variações, 7 categorias, destinatário e backend de pedido assistido.
+- QA local com versões do lockfile: build standalone; 4 testes unitários / 18 asserções; Playwright em 390/768/1440 px (cópia real, FAQ expansível, links, cabeçalho aderente, retorno ao topo, 23 itens, busca, quantidade, subtotal R$ 32,50, reload, entrega, consentimento e handoff interceptado). Sem overflow horizontal ou erros de página. Nenhuma mensagem fictícia enviada.
+- Rollback: preservar deployment de produção anterior dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG. Publicação somente no projeto JK; não alterar DNS ou host central.

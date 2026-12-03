@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowRight,
+  ArrowUp,
+  Copy,
+  ChevronDown,
   Check,
   ChevronLeft,
   MapPin,
@@ -24,6 +27,7 @@ import {
   normalizeJkCart,
   type JkCart,
 } from "@/lib/jk-order";
+import { jkFaq, jkRelated, jkShareText } from "@/lib/jk-portfolio-experience";
 import "./jk-delicias-gourmet.css";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
@@ -128,6 +132,8 @@ export function JkDeliciasGourmetPage({
   const standalone = !!standaloneHandoff;
   const [cart, setCart] = useState<JkCart>({});
   const [loaded, setLoaded] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "manual">("idle");
   const [category, setCategory] = useState("Todos");
   const [search, setSearch] = useState("");
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -178,6 +184,39 @@ export function JkDeliciasGourmetPage({
     dialog.current.scrollTop = 0;
     dialog.current.querySelector<HTMLElement>("#jk-dialog-title")?.focus({ preventScroll: true });
   }, [open, step]);
+
+  useEffect(() => {
+    if (!standalone) return;
+    const onScroll = () => setShowTop(window.scrollY > 520);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [standalone]);
+
+  async function copyDisclosure() {
+    try {
+      await navigator.clipboard.writeText(jkShareText);
+      setShareStatus("copied");
+      return;
+    } catch {
+      // Some browsers restrict the Clipboard API. Try the legacy user-initiated copy.
+      const previous = document.activeElement as HTMLElement | null;
+      const field = document.createElement("textarea");
+      field.value = jkShareText;
+      field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      field.setAttribute("readonly", "");
+      document.body.appendChild(field);
+      field.select();
+      try {
+        setShareStatus(document.execCommand("copy") ? "copied" : "manual");
+      } catch {
+        setShareStatus("manual");
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
+      }
+    }
+  }
 
   function quantity(id: string, delta: number) {
     setCart((current) => {
@@ -367,34 +406,37 @@ export function JkDeliciasGourmetPage({
         data-client-key="jk-delicias-gourmet"
         data-funnel-variant="assisted_order"
       >
-        <header className="jk-header jk-wrap">
-          <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
-            <img
-              src="/images/jk-delicias-gourmet/logo.webp"
-              loading="lazy"
-              decoding="async"
-              width={64}
-              height={64}
-              alt="JK Delícias Gourmet"
-            />
-            <span>
-              JK <strong>Delícias Gourmet</strong>
-              <small>Colônia Rio Grande · SJP</small>
-            </span>
-          </a>
-          <nav aria-label="Navegação JK">
-            <a href="#cardapio">Cardápio</a>
-            <a href="#localizacao">Localização</a>
-          </nav>
-          <button
-            className="jk-cart-header"
-            onClick={showCart}
-            data-cta-location="header"
-            data-wa-funnel="required"
-          >
-            <ShoppingBag size={21} />
-            <span>Cesta ({order.count})</span>
-          </button>
+        <header className="jk-header-shell">
+          <div className="jk-header jk-wrap">
+            <a href="#inicio" aria-label="JK Delícias Gourmet — início" className="jk-brand">
+              <img
+                src="/images/jk-delicias-gourmet/logo.webp"
+                loading="lazy"
+                decoding="async"
+                width={64}
+                height={64}
+                alt="JK Delícias Gourmet"
+              />
+              <span>
+                JK <strong>Delícias Gourmet</strong>
+                <small>Colônia Rio Grande · SJP</small>
+              </span>
+            </a>
+            <nav aria-label="Navegação JK">
+              <a href="#cardapio">Cardápio</a>
+              <a href="#localizacao">Localização</a>
+              <a href="#faq">Perguntas frequentes</a>
+            </nav>
+            <button
+              className="jk-cart-header"
+              onClick={showCart}
+              data-cta-location="header"
+              data-wa-funnel="required"
+            >
+              <ShoppingBag size={21} />
+              <span>Cesta ({order.count})</span>
+            </button>
+          </div>
         </header>
         <main id="inicio">
           <section className="jk-hero jk-wrap">
@@ -409,14 +451,46 @@ export function JkDeliciasGourmetPage({
                 Da fornada à sua mesa: pães caseiros, salgados, mini pizzas e gostinhos que deixam o
                 dia mais especial.
               </p>
-              <a
-                className="jk-primary"
-                href="#cardapio"
-                data-cta-location="hero"
-                data-wa-funnel="required"
-              >
-                Montar meu pedido <ArrowRight size={20} />
-              </a>
+              <div className="jk-hero-actions">
+                <a
+                  className="jk-primary"
+                  href="#cardapio"
+                  data-cta-location="hero"
+                  data-wa-funnel="required"
+                >
+                  Montar meu pedido <ArrowRight size={20} />
+                </a>
+                {standalone && (
+                  <button className="jk-outline jk-share" type="button" onClick={copyDisclosure}>
+                    {shareStatus === "copied" ? (
+                      <Check size={18} aria-hidden="true" />
+                    ) : (
+                      <Copy size={18} aria-hidden="true" />
+                    )}
+                    Copiar divulgação
+                  </button>
+                )}
+              </div>
+              {standalone && (
+                <>
+                  <span className="jk-share-status" role="status">
+                    {shareStatus === "copied"
+                      ? "Divulgação copiada! Pronta para colar e compartilhar."
+                      : shareStatus === "manual"
+                        ? "Selecione e copie o texto abaixo."
+                        : ""}
+                  </span>
+                  {shareStatus === "manual" && (
+                    <textarea
+                      className="jk-share-fallback"
+                      aria-label="Texto de divulgação"
+                      readOnly
+                      value={jkShareText}
+                      onFocus={(e) => e.target.select()}
+                    />
+                  )}
+                </>
+              )}
               <div className="jk-hero-note">
                 <Check size={17} /> Escolha os sabores · Revise · Envie à JK
               </div>
@@ -597,7 +671,86 @@ export function JkDeliciasGourmetPage({
               </a>
             </div>
           </section>
+          <section id="faq" className="jk-wrap jk-faq" aria-labelledby="jk-faq-heading">
+            <p className="jk-kicker">ANTES DE FAZER SEU PEDIDO</p>
+            <h2 id="jk-faq-heading">Perguntas frequentes</h2>
+            <p className="jk-section-intro">
+              Saiba como funciona a cesta, a entrega e a finalização com a JK.
+            </p>
+            <div className="jk-faq-list">
+              {jkFaq.map(({ question, answer }) => (
+                <details className="jk-faq-item" key={question}>
+                  <summary>
+                    {question}
+                    <ChevronDown size={20} aria-hidden="true" />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+          {standalone && (
+            <section
+              id="explore"
+              className="jk-wrap jk-explore"
+              aria-labelledby="jk-explore-heading"
+            >
+              <p className="jk-kicker">EXPLORE TAMBÉM</p>
+              <h2 id="jk-explore-heading">Negócios e serviços em São José dos Pinhais</h2>
+              <p className="jk-section-intro">
+                Descubra outros prestadores e pequenos comércios publicados na 0WEB, priorizando
+                bairro, cidade e afinidade de serviços quando esses dados estão disponíveis.
+              </p>
+              <nav aria-label="Projetos relacionados">
+                <ul className="jk-related-grid">
+                  {jkRelated.map((item) => (
+                    <li key={item.slug}>
+                      <a
+                        href={"https://0web.com.br/portfolio/" + item.slug}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="jk-related-reason">{item.reason}</span>
+                        <h3>{item.title}</h3>
+                        <p>{item.description}</p>
+                        <small>{item.location}</small>
+                        <span className="jk-related-link">
+                          Conhecer <ArrowRight size={16} aria-hidden="true" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <a
+                className="jk-explore-all"
+                href="https://0web.com.br/portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver mais negócios na 0WEB <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </section>
+          )}
         </main>
+        {standalone && showTop && (
+          <button
+            className="jk-back-top"
+            type="button"
+            aria-label="Voltar ao topo"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              })
+            }
+          >
+            <ArrowUp size={21} aria-hidden="true" />
+            <span>Topo</span>
+          </button>
+        )}
         <div className="jk-floater" aria-live="polite">
           <button
             className="jk-primary"
