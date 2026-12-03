@@ -2525,5 +2525,35 @@
     "metrics": "Consulta de cardápio",
     "summary": "Garagem & Girassol em São José dos Pinhais — espetinhos, crepe suíço, morango com nata e uva com nata anunciados nas placas reais. Conheça as opções, consulte o cardápio e encontre a Rua Quirino Zagonel, 988. Apresentação demonstrativa 0WEB.",
     "publishedAt": "2026-11-26"
+  },
+  {
+    "slug": "jk-delicias-gourmet",
+    "clientKey": "jk-delicias-gourmet",
+    "title": "JK Delícias Gourmet",
+    "segment": "restaurantes",
+    "projectType": "landing",
+    "status": "draft",
+    "live": false,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "pães caseiros",
+      "salgados grandes",
+      "hambúrguer artesanal",
+      "mini pizzas",
+      "mini salgadinhos",
+      "chinéque",
+      "gostinho bom",
+      "cardápio online",
+      "pedido",
+      "Colônia Rio Grande"
+    ],
+    "subtitle": "Cardápio online e pedidos em São José dos Pinhais",
+    "location": "Colônia Rio Grande · São José dos Pinhais — PR",
+    "badge": "Cardápio e pedidos",
+    "image": "/images/jk-delicias-gourmet/cover.webp",
+    "fallbackImage": "/images/jk-delicias-gourmet/logo.webp",
+    "metrics": "Pedido direto à JK",
+    "summary": "JK Delícias Gourmet, na Colônia Rio Grande, São José dos Pinhais — PR: pães caseiros, salgados grandes, hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom. Escolha sabores e quantidades pelo cardápio online e envie a solicitação de pedido à JK para confirmação de retirada ou entrega."
   }
 ]

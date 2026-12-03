@@ -93,3 +93,12 @@ Princípios:
 
 A publicação automática existe apenas como ação administrativa explícita
 “Criar e publicar”; a alternativa segura “Criar rascunho” permanece disponível.
+
+
+## R1 — entrega única funcional (2026-12-02)
+
+- Entrega de lançamento: URL pública visitável e funil real, com dispositivo móvel como prioridade; meta de 45 minutos. Pesquisa, implementação, testes e publicação são etapas internas da mesma rodada. Não exigir novas imagens para começar.
+- Catálogo de alimentação: itens e preços fiéis, quantidades, cesta, subtotal em centavos, modo retirada/entrega, endereço se aplicável, observações, revisão explícita e contato exclusivo do comerciante. Sem inventar horário, frete, disponibilidade, pagamento, confirmação ou SLA.
+- Pedido assistido: registrar lead antes do redirecionamento quando a infraestrutura compartilhada estiver disponível. Uma publicação isolada pode fazer encaminhamento direto da comanda revisada, sem persistência central, se a integração bloquear a URL; nesse caso informar a limitação, não anunciar registro nem confirmação e preservar o projeto Git-first. O cliente ainda envia a mensagem e o comerciante confirma. Não simular cobrança, despacho, rastreamento ou pedido transacional sem os respectivos componentes.
+- Verificar seleção, remoção, cálculo, persistência da cesta, campos condicionais, revisão, destino e abertura pública. Não enviar pedido fictício ao comerciante. Evidências reais distinguem testes locais, deployment e fluxo externo.
+- Rodadas posteriores exclusivamente de refinamento; nunca marcar gates como PASS sem evidência.

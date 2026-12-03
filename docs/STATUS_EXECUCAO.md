@@ -118,3 +118,10 @@
 - **Feito (implementado e validado no preview, não publicado):** camada isolada `HomeAgencyMotion.tsx` + `home-agency-motion.css` — cena 3D em CSS no topo (cartão do ecossistema inclina com ponteiro/rolagem, pilares em órbita), linha de progresso, brilho no ponteiro, faixa ligada à rolagem, entradas em sequência, linha do processo e parallax no bloco final. Textos, CTAs, SEO e funil inalterados; /home2 e /home3 intocadas.
 - **Validação:** Playwright 1280/768/390 + reduced-motion, zero overflow lateral.
 - **Pendente:** reaprovar os hashes visuais da Home no CI (a aparência mudou de propósito); medir Lighthouse da Home após publicar.
+
+
+## 02/12/2026 — JK Delícias Gourmet (R1: cardápio + pedido assistido)
+
+- Entrega pública em https://jk-delicias-gourmet-0web.vercel.app/ com 23 itens, cesta, revisão e handoff ao WhatsApp exclusivo da JK. HTTP 200, revisão ao vivo e POST de teste com valor e destino corretos; Playwright local PASS 390/768/1440. Sem mensagem real de teste.
+- Padrão R1 funcional/URL pública até 45 minutos registrado em AGENTS.md e PORTFOLIO_FUNNELS.md. Rodadas extras apenas para refinamento.
+- Publicação isolada sem checkout/pagamento automático nem persistência central. Integração nativa em preparação no Git; domínio principal preservado até build e QA aplicáveis.

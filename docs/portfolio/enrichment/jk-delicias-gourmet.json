@@ -1,0 +1,101 @@
+{
+  "slug": "jk-delicias-gourmet",
+  "lastResearchAt": "2026-12-02",
+  "researchLedger": {
+    "googleEntity": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "website": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "instagram": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "facebook": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "otherSocial": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "directories": {
+      "searched": true,
+      "status": "NOT_RESOLVED",
+      "notes": "Pesquisa pública de nome, bairro, endereço, Instagram/Facebook sem resultado inequívoco; não inferido perfil."
+    },
+    "phone": {
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "notes": "Perfil comercial fotografado e briefing coincidem; não enviado teste."
+    },
+    "media": {
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "notes": "Oito arquivos visuais úteis, incluindo marca, fornecidos diretamente."
+    }
+  },
+  "entity": {
+    "resolutionStatus": "RESOLVED",
+    "source": "Nome, logotipo, endereço e cardápio fornecidos pelo operador; captura do perfil comercial coerente."
+  },
+  "identity": {
+    "businessName": {
+      "value": "JK Delícias Gourmet",
+      "source": "logo e briefing"
+    },
+    "location": {
+      "street": "Avenida Rui Barbosa",
+      "number": "12069",
+      "neighborhood": "Colônia Rio Grande",
+      "city": "São José dos Pinhais",
+      "state": "PR",
+      "postalCode": "83025-613",
+      "source": "briefing e captura de perfil"
+    },
+    "products": {
+      "value": [
+        "pães caseiros",
+        "salgados grandes",
+        "hambúrguer artesanal",
+        "mini pizzas",
+        "mini salgadinhos",
+        "chinéque",
+        "gostinho bom"
+      ],
+      "source": "cardápio fornecido"
+    }
+  },
+  "providerCalls": [
+    "Pesquisa pública nominal e endereço; sem correspondência inequívoca"
+  ],
+  "unconfirmed": [
+    "horários completos",
+    "estoque atual",
+    "área e valor de entrega",
+    "prazo",
+    "meios de pagamento",
+    "perfis sociais externos"
+  ],
+  "photos": {
+    "status": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+    "items": [
+      "chineque.webp",
+      "gostinho-bom.webp",
+      "logo.webp",
+      "mini-salgados.webp",
+      "pao-caseiro.webp",
+      "pao-recheado.webp",
+      "pao-rosca.webp",
+      "salgados-grandes.webp"
+    ]
+  }
+}

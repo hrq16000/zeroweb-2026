@@ -9,6 +9,10 @@ Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor e
 - Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
 - Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
 
+## Padrão obrigatório de lançamento de portfólio: R1 funcional
+
+A primeira e única rodada deve entregar URL pública testada e jornada de conversão utilizável; não encerrar na pesquisa, layout ou preview. Trabalhar Git-first, usando os dados e imagens disponíveis (sem esperar material complementar), preenchendo lacunas com comunicação honesta e alternativas reversíveis. Meta operacional: até 45 minutos; ciclos internos de validação fazem parte da mesma rodada. Rodadas seguintes reservadas exclusivamente a refinamento. Para comércio, cardápio/catálogo, seleção, quantidades, subtotal, dados mínimos, revisão e encaminhamento ao contato próprio do cliente; nunca inventar frete, estoque ou formas de cobrança. Se necessário, publicar uma entrada isolada e versionada, sem alterar DNS ou produção existente, deixando explícito o escopo e mantendo a integração oficial rastreável. Não chamar pedido assistido de checkout transacional. Ver `docs/PORTFOLIO_FUNNELS.md`.
+
 Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme o escopo; a política enxuta acima tem precedência.
 
 | Preciso de | Leia |

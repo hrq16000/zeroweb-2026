@@ -1,0 +1,68 @@
+{
+  "slug": "jk-delicias-gourmet",
+  "sections": [
+    {
+      "section": "pao-rosca",
+      "asset": "public/images/jk-delicias-gourmet/pao-rosca.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "pao-caseiro",
+      "asset": "public/images/jk-delicias-gourmet/pao-caseiro.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "salgados-grandes",
+      "asset": "public/images/jk-delicias-gourmet/salgados-grandes.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "mini-salgados",
+      "asset": "public/images/jk-delicias-gourmet/mini-salgados.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "gostinho-bom",
+      "asset": "public/images/jk-delicias-gourmet/gostinho-bom.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "chineque",
+      "asset": "public/images/jk-delicias-gourmet/chineque.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "pao-recheado",
+      "asset": "public/images/jk-delicias-gourmet/pao-recheado.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "logo",
+      "asset": "public/images/jk-delicias-gourmet/logo.webp",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "status": "COMPLETE"
+    },
+    {
+      "section": "hambúrguer e mini pizzas",
+      "resolution": "Ícones de categoria; sem fotos de produtos não fornecidas e sem simulação de evidência",
+      "status": "COMPLETE"
+    }
+  ],
+  "cover": {
+    "approved": true,
+    "strategy": "HYBRID",
+    "asset": "public/images/jk-delicias-gourmet/cover.webp",
+    "notes": "Capa e OG compostos com marca e foto fornecidas"
+  },
+  "heroMedia": {
+    "asset": "public/images/jk-delicias-gourmet/pao-rosca.webp",
+    "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE"
+  }
+}
