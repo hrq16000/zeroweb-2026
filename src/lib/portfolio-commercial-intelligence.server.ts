@@ -9,6 +9,8 @@ import dates from "@/config/portfolio-project-dates.json";
 import { findPortfolioPrototype } from "@/lib/portfolio-site-registry";
 import { getProjectManifest } from "@/lib/portfolio-project-lifecycle";
 import { resolveVersionedPortfolioWhatsApp } from "@/lib/portfolio-whatsapp-registry.server";
+import { resolvePortfolioStandards } from "@/lib/portfolio-global-config";
+import { isPublicPortfolioDemo } from "@/lib/portfolio-public-catalog";
 import { sanitizeManagedProject } from "@/lib/portfolio-managed";
 import type { AdminOverrides, MergedProject } from "@/lib/portfolio-admin";
 import {
@@ -102,7 +104,8 @@ export async function enrichCommercialIntelligence(admin: Admin, projects: Proje
     const contactConfirmed = Boolean(contact && (revision
       ? revision.new_status === "VERIFIED" && revisionMatches
       : p.projectKind === "registry" && sources.revisions && historic?.status === "VERIFIED"));
-    const destination: DestinationState = p.projectKind === "managed"
+    const staticPresentation = p.projectKind === "registry" && resolvePortfolioStandards(p.clientKey).staticPresentation;
+    const destination: DestinationState = staticPresentation ? "information_only" : p.projectKind === "managed"
       ? !managed ? "unknown"
         : managed.funnelDeliveryMode === "lead_only" ? "lead_only"
         : managed.hasFunnelDestination && contact && p.published && p.lifecycleStatus === "published" ? "whatsapp" : "inactive"
@@ -111,6 +114,7 @@ export async function enrichCommercialIntelligence(admin: Admin, projects: Proje
     const noindex = hasConfiguredNoindex({
       published: p.published, lifecycleStatus: p.lifecycleStatus,
       catalogIndexable: entry?.indexable, prototypeIndexable: findPortfolioPrototype(p.slug)?.indexable,
+      editorialIndexable: p.projectKind === "registry" && !!entry && isPublicPortfolioDemo(entry),
     }) || (managed !== null && !managed.indexable);
     const event = commercial.status === "fulfilled" ? commercial.value.get(p.clientKey) : undefined;
     const uniqueClient = projectKeys.get(p.clientKey) === 1;
@@ -123,7 +127,8 @@ export async function enrichCommercialIntelligence(admin: Admin, projects: Proje
     const issues = [
       ...p.conformance.issues,
       ...(manifest?.blockers ?? []),
-      ...(!contactConfirmed && !external ? ["Contato comercial sem confirmação registrada"] : []),
+      ...(!contactConfirmed && !external && !staticPresentation ? ["Contato comercial sem confirmação registrada"] : []),
+      ...(staticPresentation ? ["Demonstração informativa; captação não autorizada"] : []),
       ...(destination === "lead_only" || destination === "inactive" ? ["Sem redirecionamento operacional ao estabelecimento"] : []),
       ...(commercialStage === "pending_presentation" ? ["Apresentação comercial pendente registrada"] : []),
       ...(!commercialStage ? ["Situação comercial não registrada ou indisponível"] : []),

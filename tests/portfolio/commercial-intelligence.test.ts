@@ -16,6 +16,7 @@ const record = (patch: Partial<CommercialIntelligence> = {}): CommercialIntellig
 describe("operational intelligence, not synthetic business events", () => {
   test("publication independent of commercial status; a live draft is a registered demo", () => {
     expect(publicationState({ published: false, lifecycleStatus: "draft", catalogStatus: "draft", catalogLive: true })).toBe("demo_live");
+    expect(publicationState({ published: true, lifecycleStatus: "published", catalogStatus: "draft", catalogLive: true })).toBe("demo_live");
     expect(publicationState({ published: true, lifecycleStatus: "published" })).toBe("registered");
     expect(publicationState({ published: true, lifecycleStatus: "archived" })).toBe("archived");
     expect(commercialIndicators([record()]).activeCommercial).toBe(0);
@@ -45,6 +46,8 @@ describe("operational intelligence, not synthetic business events", () => {
   test("runtime publication overrides and registry noindex outrank stale indexed evidence", () => {
     const base = { published: true, lifecycleStatus: "published" };
     expect(hasConfiguredNoindex(base)).toBe(false);
+    expect(hasConfiguredNoindex({ ...base, published: false, lifecycleStatus: "draft", editorialIndexable: true, catalogIndexable: true })).toBe(false);
+    expect(hasConfiguredNoindex({ ...base, published: false, lifecycleStatus: "draft", editorialIndexable: true, prototypeIndexable: false })).toBe(true);
     expect(hasConfiguredNoindex({ ...base, published: false })).toBe(true);
     expect(hasConfiguredNoindex({ ...base, lifecycleStatus: "draft" })).toBe(true);
     expect(hasConfiguredNoindex({ ...base, lifecycleStatus: "archived" })).toBe(true);
@@ -65,6 +68,9 @@ describe("operational intelligence, not synthetic business events", () => {
     });
     const filters = { commercial: "pending_presentation", publication: "registered", index: "all", destination: "lead_only", contact: "unconfirmed" };
     expect([a, b, c].filter((row) => intelligenceMatches(row, filters))).toEqual([a]);
+    const demo = record({ destination: "information_only", publication: "demo_live" });
+    expect(commercialIndicators([demo]).contactUnconfirmed).toBe(0);
+    expect(commercialIndicators([demo]).noRedirect).toBe(0);
   });
   test("demonstration share is clear about non-contractual nature", () => {
     const message = demonstrationShare("Example", "https://0web.com.br/portfolio/example");

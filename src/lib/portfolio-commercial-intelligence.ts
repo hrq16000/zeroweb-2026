@@ -36,8 +36,8 @@ export function publicationState(input: {
   published: boolean; lifecycleStatus: string; catalogLive?: boolean; catalogStatus?: string;
 }): PublicationState {
   if (input.lifecycleStatus === "archived") return "archived";
-  if (input.published) return "registered";
   if (input.catalogLive === true && input.catalogStatus === "draft") return "demo_live";
+  if (input.published) return "registered";
   return "not_published";
 }
 export const PUBLICATION_LABELS: Record<PublicationState, string> = {
@@ -54,10 +54,10 @@ export type IndexRecord = {
 };
 /** Mirrors the runtime publication restriction: historic GSC evidence cannot override it. */
 export function hasConfiguredNoindex(input: {
-  published: boolean; lifecycleStatus: string; catalogIndexable?: boolean; prototypeIndexable?: boolean;
+  published: boolean; lifecycleStatus: string; catalogIndexable?: boolean; prototypeIndexable?: boolean; editorialIndexable?: boolean;
 }): boolean {
   return input.catalogIndexable === false || input.prototypeIndexable === false ||
-    !input.published || input.lifecycleStatus !== "published";
+    (input.editorialIndexable !== true && (!input.published || input.lifecycleStatus !== "published"));
 }
 export function indexState(noindex: boolean, record?: IndexRecord): IndexState {
   if (noindex) return "noindex_configured";
@@ -79,11 +79,12 @@ export function portfolioSlugFromWatchUrl(value: string): string | null {
   } catch { return null; }
 }
 
-export type DestinationState = "whatsapp" | "lead_only" | "external_store" | "inactive" | "unknown";
+export type DestinationState = "whatsapp" | "lead_only" | "external_store" | "information_only" | "inactive" | "unknown";
 export const DESTINATION_LABELS: Record<DestinationState, string> = {
   whatsapp: "WhatsApp próprio",
   lead_only: "Lead-only (sem redirecionamento)",
   external_store: "Loja externa",
+  information_only: "Demonstração · sem captação",
   inactive: "Sem destino ativo",
   unknown: "Destino não verificado",
 };
@@ -111,7 +112,7 @@ export function commercialIndicators(rows: CommercialIntelligence[]) {
   return {
     total: rows.length,
     publicationRegistered: rows.filter((r) => r.publication === "registered" || r.publication === "demo_live").length,
-    contactUnconfirmed: rows.filter((r) => !r.contactConfirmed && r.destination !== "external_store").length,
+    contactUnconfirmed: rows.filter((r) => !r.contactConfirmed && r.destination !== "external_store" && r.destination !== "information_only").length,
     noRedirect: rows.filter((r) => r.destination === "lead_only" || r.destination === "inactive").length,
     pendingPresentation: rows.filter((r) => r.commercialStage === "pending_presentation").length,
     unknownCommercial: rows.filter((r) => r.commercialStage === null).length,
@@ -127,7 +128,7 @@ export function intelligenceMatches(row: CommercialIntelligence, filters: {
     (filters.destination === "all" || row.destination === filters.destination) &&
     (filters.contact === "all" ||
       (filters.contact === "confirmed" && row.contactConfirmed) ||
-      (filters.contact === "unconfirmed" && !row.contactConfirmed && row.destination !== "external_store"));
+      (filters.contact === "unconfirmed" && !row.contactConfirmed && row.destination !== "external_store" && row.destination !== "information_only"));
 }
 
 /** Copy for uncontracted/unknown projects must not impersonate the establishment. */
