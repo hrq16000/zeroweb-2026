@@ -122,6 +122,9 @@ for (const width of [390, 768, 1440]) {
     await jk.waitForFunction(async url => (await navigator.clipboard.readText()) === url, jkUrl);
     assert.ok(await jk.getByRole("navigation", { name: "Projetos relacionados" }).first().locator("a").count() > 0);
     assert.equal(await jk.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
+    // Cesta vazia leva ao cardápio; selecionar um produto real antes de testar o modal.
+    await jk.getByRole("button", { name: /Adicionar Pães caseiros Caseiro tradicional/i }).first().click();
+    await jk.waitForFunction(() => JSON.parse(localStorage.getItem("0web:jk-delicias-gourmet:cart:v1") || "{}")["pao-tradicional"] === 1);
     await jk.goto(`${base}/portfolio/${jkSlug}?force_0web_popup_qa=1`, { waitUntil: "domcontentloaded" });
     const jkPopup = jk.getByTestId("portfolio-upsell").first();
     await jkPopup.waitFor({ state: "visible", timeout: 30000 });
