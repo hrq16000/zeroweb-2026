@@ -1,4 +1,5 @@
-import { Instagram, Linkedin, Youtube, Sparkles } from "lucide-react";
+import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
+import { Instagram, Facebook } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { BrandLogo } from "@/components/site/BrandLogo";
@@ -76,22 +77,18 @@ export function Footer() {
             )}
 
             <div className="mt-6 flex gap-3">
-              {[
-                { Icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
-                { Icon: Linkedin, href: "https://linkedin.com/", label: "LinkedIn" },
-                { Icon: Youtube, href: "https://youtube.com/", label: "YouTube" },
-              ].map(({ Icon, href, label }) => (
+              {OFFICIAL_SOCIAL_LINKS.map(({ href, label }) => { const Icon = label === "Facebook" ? Facebook : Instagram; return (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
-                  className="grid place-items-center w-10 h-10 rounded-full glass-dark hover:bg-background/10 transition"
+                  aria-label={`${label} da 0WEB (abre em nova aba)`}
+                  className="grid place-items-center w-10 h-10 rounded-full glass-dark hover:bg-background/10 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
-              ))}
+              ); })}
             </div>
           </div>
 
