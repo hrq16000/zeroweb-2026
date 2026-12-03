@@ -121,7 +121,7 @@ export function PanificadoraDoceCoracaoSantoAntonioPage() {
         <a className="dc-skip" href="#conteudo">Pular para o conteúdo</a>
         <header className="dc-header">
           <a className="dc-mark" href="#inicio" aria-label="Doce Coração, voltar ao início">
-            <img src={asset + "/logo.svg"} width="50" height="50" loading="lazy" decoding="async" alt="" />
+            <img src={asset + "/logo.svg"} width="50" height="50" loading="eager" decoding="async" alt="" />
             <span><strong>Doce Coração</strong><small>Panificadora · Santo Antônio</small></span>
           </a>
           <nav className="dc-nav" aria-label="Seções da apresentação">
@@ -215,7 +215,7 @@ export function PanificadoraDoceCoracaoSantoAntonioPage() {
             </div>
             <div className="dc-social-art">
               <div className="dc-social-card" aria-label="Arte editorial original ilustrativa, não publicação oficial da padaria">
-                <div className="dc-social-card-top"><img src={asset + "/logo.svg"} width="34" height="34" loading="lazy" decoding="async" alt="" /><span>Doce Coração</span><small>editorial / 0WEB</small></div>
+                <div className="dc-social-card-top"><img src={asset + "/logo.svg"} width="34" height="34" loading="eager" decoding="async" alt="" /><span>Doce Coração</span><small>editorial / 0WEB</small></div>
                 <div className="dc-social-card-center"><span>✳</span><strong>um intervalo<br /><em>com carinho.</em></strong><span>♡</span></div>
                 <div className="dc-social-card-bottom"><span>São José dos Pinhais · PR</span><Heart size={20} aria-hidden="true" /></div>
               </div>
@@ -247,7 +247,7 @@ export function PanificadoraDoceCoracaoSantoAntonioPage() {
           </section>
         </main>
         <footer className="dc-footer">
-          <a href="#inicio" className="dc-footer-wordmark"><img src={asset + "/logo.svg"} width="32" height="32" loading="lazy" decoding="async" alt="" /> Doce Coração <span>· conceito editorial</span></a>
+          <a href="#inicio" className="dc-footer-wordmark"><img src={asset + "/logo.svg"} width="32" height="32" loading="eager" decoding="async" alt="" /> Doce Coração <span>· conceito editorial</span></a>
           <a href="#inicio">Voltar ao início ↑</a>
         </footer>
       </div>

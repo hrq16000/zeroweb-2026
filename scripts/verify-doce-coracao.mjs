@@ -78,10 +78,20 @@ try {
         await link.click();
         assert.equal(await page.locator(target).count(), 1, "seção de destino presente");
       }
+      // Repete o contrato de mídia do E2E geral depois da navegação pelos CTAs.
+      const images = await page.locator('[data-portfolio-conversion="static-info"] img').all();
+      assert.equal(images.length, 4, "quatro imagens editoriais previstas");
+      for (const image of images) {
+        const source = await image.getAttribute("src");
+        await image.scrollIntoViewIfNeeded();
+        assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0),
+          "imagem não carregada: " + source);
+        await image.evaluate(el => el.decode());
+      }
       assert.equal(await page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger], iframe[data-funnel-provider="jotform"]').count(), 0, "sem captação comercial ou Jotform");
       assert.deepEqual(errors, [], "erros JavaScript");
       ok = true;
-      console.log("[doce-coracao] PASS "+width+": preview SEO, 4 CTAs informativos, ausência de captação, overflow, JS");
+      console.log("[doce-coracao] PASS "+width+": preview SEO, 4 CTAs informativos, ausência de captação, 4 imagens carregadas/decodificadas, overflow, JS");
     } catch(e) {
       failures++;
       console.error("[doce-coracao] FAIL "+width+": "+e);
