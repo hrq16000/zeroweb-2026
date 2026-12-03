@@ -108,7 +108,7 @@ function JkPortfolio() {
   async function assistedHandoff(data: JkHandoffInput) {
     const result = await prepare({ data });
     const target = new URL(result.redirect);
-    if (target.protocol !== "https:" || target.hostname !== "wa.me") throw new Error("Destino inválido.");
+    if (target.protocol !== "https:") throw new Error("Destino inválido.");
     return target.href;
   }
   return (

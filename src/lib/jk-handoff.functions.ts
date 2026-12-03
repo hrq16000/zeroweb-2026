@@ -5,5 +5,8 @@ export const prepareJkOrder = createServerFn({ method: "POST" })
   .inputValidator((data: JkHandoffInput) => data)
   .handler(async ({ data }) => {
     const { buildJkHandoff } = await import("./jk-handoff.server");
-    return buildJkHandoff(data);
+    const result = buildJkHandoff(data);
+    const target = new URL(result.redirect);
+    if (target.protocol !== "https:" || target.hostname !== "wa.me") throw new Error("Destino inválido.");
+    return { ...result, redirect: target.href };
   });
