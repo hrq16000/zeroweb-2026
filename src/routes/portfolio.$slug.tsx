@@ -3,6 +3,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PrototypeSite, VERTICALS } from "./sites.$vertical";
 import { absUrl } from "@/lib/seo";
 import { findPortfolioPrototype } from "@/lib/portfolio-site-registry";
+import portfolioCatalog from "@/config/portfolio-catalog.json";
+import { isPublicPortfolioDemo } from "@/lib/portfolio-public-catalog";
 import { breadcrumbNode, graph, organizationNode, serviceNode } from "@/lib/portfolio-seo";
 import { MARIDO_ALUGUEL_FAQ } from "@/components/site/marido-de-aluguel-faq";
 import { PAULO_MESTRE_FAQ } from "@/components/site/paulo-mestre-de-obras-faq";
@@ -512,10 +514,13 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
   head: ({ loaderData }) => {
-    // Rota de revisão acessível, mas sem autorização comercial e funil verificado.
+    const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
+    const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
+    // Descoberta editorial autorizada; sem promover o funil ou a aprovação comercial.
     if (loaderData?.slug === "dona-garimpeira-brecho") {
       return createDonaGarimpeiraSeo({
         published: false,
+        editorialIndexable,
         funnelVerified: false,
         ownerApproved: false,
         mediaApproved: false,
@@ -832,9 +837,10 @@ export const Route = createFileRoute("/portfolio/$slug")({
         canonicalUrl: url,
         socialImage,
         logoUrl: icon,
-        lifecycle: prototype?.indexable === false ? "draft" : "published",
-        published: prototype?.indexable !== false,
+        lifecycle: editorialIndexable || prototype?.indexable === false ? "draft" : "published",
+        published: !editorialIndexable && prototype?.indexable !== false,
         indexable: prototype?.indexable !== false,
+        editorialIndexable,
       },
       loaderData?.overrides ?? null,
     );

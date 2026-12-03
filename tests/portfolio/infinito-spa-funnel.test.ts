@@ -39,7 +39,14 @@ describe("Infinito Spa — funil chileno", () => {
     const narrative = readFileSync("src/components/portfolio/PortfolioConversionNarrative.tsx", "utf8");
     const legacy = readFileSync("src/lib/dynamic-funnel.functions.ts", "utf8");
     expect(narrative).toContain('slug === "infinito-spa"');
-    expect(narrative).toContain('href="#consulta"');
+    expect(narrative).toContain("if (standards.staticPresentation) return null;");
+    const config = JSON.parse(readFileSync("src/config/portfolio-global-config.json", "utf8"));
+    expect(config.overrides["infinito-spa"].staticPresentation).toBe(true);
+    expect(config.overrides["infinito-spa"].contactFloating.enabled).toBe(false);
+    const page = readFileSync("src/components/site/InfinitoSpaPage.tsx", "utf8");
+    expect(page).toContain('data-portfolio-conversion="static-info"');
+    expect(page).toContain('href="#contacto"');
+    expect(page).not.toMatch(/<form\b|data-funnel-cta|wa\.me\//);
     expect(legacy).toContain('if (data.clientKey === "infinito-spa")');
     expect(legacy).toContain('String(data.client_metadata?.client_key ?? "") === "infinito-spa"');
     expect(legacy).toContain('form.slug === "portfolio-infinito-spa"');

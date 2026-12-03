@@ -50,7 +50,7 @@ export const composition: PortfolioComposition = {
 export const Route=createFileRoute("/portfolio/relopar")({
  head:()=>({
   meta:[
-   {title},{name:"description",content:description},{name:"robots",content:"noindex,nofollow,noarchive,noimageindex"},
+   {title},{name:"description",content:description},{name:"robots",content:"index,follow,max-image-preview:large,max-snippet:-1"},
    {property:"og:title",content:title},{property:"og:description",content:description},{property:"og:type",content:"website"},
    {property:"og:url",content:url},{property:"og:locale",content:"pt_BR"},{property:"og:site_name",content:"Relopar — Portfólio demonstrativo"},
    {property:"og:image",content:social},{name:"twitter:card",content:"summary_large_image"},

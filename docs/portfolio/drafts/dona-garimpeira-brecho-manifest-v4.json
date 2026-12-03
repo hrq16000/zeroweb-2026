@@ -39,7 +39,7 @@
       "seoPrepublishTests": "tests/portfolio/dona-garimpeira-seo-prepublish.test.ts",
       "mediaProvenance": "docs/portfolio/media-plans/dona-garimpeira-brecho.json"
     },
-    "notes": "DRAFT: rota de revisão acessível com canonical e noindex fail-closed; gates de mídia, contato, funil e indexabilidade continuam não aprovados."
+    "notes": "DRAFT comercial; apresentação editorial pública e indexável autorizada em 03/12/2026. Gates de mídia, contato, funil e aprovação comercial continuam pendentes."
   },
   "contentFacts": {
     "ownSourcedContent": true,
@@ -54,7 +54,7 @@
     "PRIVATE_FUNNEL_NOT_READY: contrato do formulário permanece draft/publicationAllowed=false; persistência e destino próprios exigem configuração e E2E autorizado",
     "AUTHORIAL_MEDIA_NOT_READY: galeria vazia e capa oficial ainda não aprovada; não inventar peças, fotos ou preços",
     "MANAGED_EDITOR_RBAC_NOT_READY: Google OAuth/tenant/auditoria ainda não construídos",
-    "SEO_DRAFT_FAIL_CLOSED: canonical e noindex estão ligados ao head; indexação e Schema.org comercial só serão liberados após todos os gates"
+    "SEO_COMMERCIAL_PENDING: schema comercial só será liberado após todos os gates; WebPage editorial indexável autorizado pelo operador."
   ],
   "warnings": [
     "Google Business Profile informado como criado mas não visível, verificação em processamento",
@@ -83,7 +83,7 @@
   ],
   "visualQa": {
     "status": "NOT_EXECUTED",
-    "notes": "Sem rota publicada; validar mobile, desktop, E2E, a11y e anti-template após integração."
+    "notes": "Rota de revisão publicada por link direto (PR #568), HTTP 200, canonical apex e robots noindex,nofollow,noarchive confirmados em 03/12/2026. Fora do sitemap e do catálogo público; contato não habilitado. A QA visual deste manifesto não foi reexecutada."
   },
   "notes": {
     "enrichment": "docs/portfolio/enrichment/dona-garimpeira-brecho.json",
@@ -91,5 +91,12 @@
     "brief": "docs/portfolio/briefs/dona-garimpeira-brecho.md",
     "qualityMatrix": "docs/portfolio/quality-matrix/dona-garimpeira-brecho.json"
   },
-  "lastUpdatedAt": "2026-11-29"
+  "lastUpdatedAt": "2026-12-03",
+  "publicationException": {
+    "date": "2026-12-03",
+    "mode": "public-editorial-indexable",
+    "ownerDirective": true,
+    "indexable": true,
+    "scope": "Página editorial da 0WEB; sem captação, sem autorização comercial presumida."
+  }
 }

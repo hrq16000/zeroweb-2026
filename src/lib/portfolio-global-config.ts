@@ -20,6 +20,8 @@ export type ContactTheme = "pink" | "gold" | "navy";
 export type ContactMode = "booking" | "proposal";
 
 export type PortfolioStandards = {
+  /** Demonstrações sem destino comercial verificado; não montar captação do cliente. */
+  staticPresentation: boolean;
   shareButton: { enabled: boolean; position: SharePosition; variant: SurfaceVariant; label: string };
   contactFloating: {
     enabled: boolean;
@@ -84,6 +86,7 @@ export function resolvePortfolioStandards(slugOrKey: string): PortfolioStandards
   const ctaMode = client?.ctaMode === "booking" ? "booking" : "proposal";
 
   return {
+    staticPresentation: override.staticPresentation === true,
     shareButton: merge<PortfolioStandards["shareButton"]>("shareButton"),
     contactFloating: {
       ...contact,
