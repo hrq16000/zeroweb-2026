@@ -183,6 +183,10 @@ jobs:
           POPUP_SLUGS: ${{ steps.e2e-scope.outputs.only }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-popup
 
+      - name: Distribuição compartilhada — cópia, Web Share, fallback e pop-up
+        if: steps.e2e-scope.outputs.nav_only != 'true'
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-portfolio-distribution.mjs
+
       - name: Funis individuais de portfólio
         if: steps.e2e-scope.outputs.nav_only != 'true'
         env:

@@ -46,3 +46,51 @@ test("override de runtime inválido cai para a copy canônica", () => {
   expect(message).toContain("https://0web.com.br/portfolio/autoescola-aptos");
   expect(message.trimEnd().endsWith("#0WEB")).toBe(true);
 });
+
+import { buildPortfolioSharePayload, buildPortfolioShareUrl, portfolioShareKind } from "./portfolio-share";
+
+test("mantém Catharine individualizada e não duplica URL no compartilhamento nativo", () => {
+  const payload = buildPortfolioSharePayload("catharine-lima-studio", "Catharine Lima Studio")!;
+  expect(payload.promotion).toContain("Molde F1");
+  expect(payload.promotion).toContain("banho em gel");
+  expect(payload.text).not.toContain(payload.url);
+  expect(payload.promotion.match(/https:\/\//g)).toHaveLength(1);
+  expect(payload.url).toBe("https://0web.com.br/portfolio/catharine-lima-studio");
+});
+
+test("preserva apenas parâmetros de campanha explícitos e seguros", () => {
+  const payload = buildPortfolioSharePayload("catharine-lima-studio", undefined, undefined,
+    "?utm_source=instagram&utm_medium=social&utm_campaign=beleza_local&utm_content=card&gclid=abc&fbclid=abc&phone=123&0web_preview=1&utm_term=private")!;
+  expect(payload.url).toBe("https://0web.com.br/portfolio/catharine-lima-studio?utm_source=instagram&utm_medium=social&utm_campaign=beleza_local&utm_content=card");
+  expect(payload.promotion).toContain(payload.url);
+  expect(buildPortfolioShareUrl("marca", "?utm_source=a&utm_source=b&utm_content=private%40example.org&utm_campaign=123456789")).toBe("https://0web.com.br/portfolio/marca");
+  expect(buildPortfolioShareUrl("../admin", "?utm_source=x")).toBeNull();
+});
+
+test("demonstração não herda copy comercial nem assume vínculo oficial", () => {
+  const commercial = "Uma nova página comercial com atendimento oficial e ofertas incríveis para o seu negócio.\n\nhttps://0web.com.br/portfolio/espaco-marli-nails-guaratuba\n\n#Marli #0WEB";
+  const message = buildPortfolioShareMessage("espaco-marli-nails-guaratuba", undefined, commercial);
+  expect(portfolioShareKind("espaco-marli-nails-guaratuba")).toBe("demonstration");
+  expect(portfolioShareKind("cantinho-da-tia-mari")).toBe("demonstration");
+  expect(message).toMatch(/demonstração independente/i);
+  expect(message).not.toContain("ofertas incríveis");
+  expect(buildPortfolioShareMessage("infinito-spa")).toContain("Presentación de portafolio");
+  expect(buildPortfolioShareMessage("fixture-desconhecida", "Marca")).not.toContain("está de site novo");
+});
+
+test("rejeita telefone e email em override estruturalmente válido", () => {
+  const base = buildPortfolioShareMessage("catharine-lima-studio");
+  // Dados sintéticos, montados sem colocar contato operacional no bundle.
+  const contact = ["exemplo", "example.org"].join("@");
+  expect(isValidPortfolioShareMessage("catharine-lima-studio", base.replace("#0WEB", contact + " #0WEB"))).toBe(false);
+  expect(buildPortfolioShareMessage("catharine-lima-studio", undefined, base.replace("#0WEB", contact + " #0WEB"))).toBe(base);
+});
+
+test("cada mensagem pública efetiva tem sua URL própria e assinatura", () => {
+  for (const item of portfolioCatalog) {
+    const payload = buildPortfolioSharePayload(item.slug)!;
+    expect(payload.url, item.slug).toBe("https://0web.com.br/portfolio/" + item.slug);
+    expect(isValidPortfolioShareMessage(item.slug, payload.promotion), item.slug).toBe(true);
+    expect(payload.text, item.slug).not.toContain(payload.url);
+  }
+});

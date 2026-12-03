@@ -38,7 +38,7 @@ const instanceGuard: { owners: Set<string> } = ((globalThis as Record<string, un
  *    fallback de 25s quando a página não é rolável);
  *  - o container é pointer-events-none: só o card captura cliques, o conteúdo
  *    da página continua clicável no mobile;
- *  - acessível: role="dialog" + aria-modal, focus trap, ESC e restauração de foco.
+ *  - aviso não modal: não rouba foco nem captura Tab; ESC e fechamento disponíveis.
  */
 export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: string }) {
   const [visible, setVisible] = useState(false);
@@ -60,6 +60,12 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   // Chave por projeto: a casca e a página do cliente compartilham o mesmo
   // estado "já exibido", e cada projeto novo volta a exibir uma vez.
   const storageKey = `${STORAGE_KEY}:${slug || pageName}`;
+
+  useEffect(() => {
+    firedRef.current = false;
+    setVisible(false);
+    setFunnelOpen(false);
+  }, [slug]);
 
   // Override em runtime vindo do painel administrativo (sem deploy).
   useEffect(() => {
@@ -138,7 +144,14 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     if (alreadyShown) return release;
 
     const fire = (trigger: Trigger) => {
-      if (firedRef.current || funnelActiveRef.current) return;
+      if (firedRef.current || funnelActiveRef.current || document.hidden) return;
+      // Não interromper edição, cópia manual, menus ou outros diálogos.
+      const active = document.activeElement;
+      if (active?.matches("input,textarea,select,[contenteditable=true]") ||
+          document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [data-portfolio-funnel-open]')) return;
+      const footer = document.querySelector("[data-portfolio-canonical-footer]");
+      const footerRect = footer?.getBoundingClientRect();
+      if (footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0) return;
       firedRef.current = true;
       triggerRef.current = trigger;
       try {
@@ -156,6 +169,12 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     // Fallback: páginas curtas (sem scroll possível) ou leitura longa sem rolar.
     const fb = window.setTimeout(() => fire("fallback"), qaMode ? 1200 : fallbackMs);
     const unsub = subscribeScroll((s) => {
+      const footer = document.querySelector("[data-portfolio-canonical-footer]");
+      const r = footer?.getBoundingClientRect();
+      if (r && r.top < window.innerHeight && r.bottom > 0) {
+        setVisible(false);
+        return;
+      }
       if (s.pct >= scrollPct) fire("scroll");
     });
 
@@ -211,48 +230,23 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
       setVisible(false);
       if (reason === "dismiss") {
         track("popup_dismiss", { ...trackingBase, trigger: triggerRef.current });
-        lastFocusRef.current?.focus?.();
+        if (cardRef.current?.contains(document.activeElement)) lastFocusRef.current?.focus?.({ preventScroll: true });
       }
     },
     [trackingBase, track],
   );
 
-  // Acessibilidade: ESC + focus trap enquanto o card está visível.
+  // Aviso não modal: o visitante continua navegando/operando a página.
+  // Escape global não interfere em diálogos reais ou em edição de campos.
   useEffect(() => {
     if (!visible) return;
-    const node = cardRef.current;
-    const focusables = () =>
-      Array.from(
-        node?.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        ) ?? [],
-      ).filter((el) => !el.hasAttribute("disabled"));
-
-    focusables()[0]?.focus();
-
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        close("dismiss");
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const list = focusables();
-      if (list.length === 0) return;
-      const first = list[0];
-      const last = list[list.length - 1];
-      const active = document.activeElement as HTMLElement | null;
-      if (e.shiftKey && (active === first || !node?.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      if (e.key !== "Escape" || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+      if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
+      close("dismiss");
     };
-
-    document.addEventListener("keydown", onKey, true);
-    return () => document.removeEventListener("keydown", onKey, true);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [visible, close]);
 
   // Mede conversão do quiz/funil aberto a partir deste pop-up.
@@ -300,15 +294,15 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5 pointer-events-none">
+      <div className="fixed inset-x-0 bottom-[calc(14rem+env(safe-area-inset-bottom))] sm:bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 p-3 sm:p-5 pointer-events-none">
         <div
           ref={cardRef}
           data-testid="portfolio-upsell"
           role="dialog"
-          aria-modal="true"
+          aria-modal="false"
           aria-labelledby="portfolio-upsell-title"
           aria-describedby="portfolio-upsell-desc"
-          className="pointer-events-auto relative mx-auto w-full max-w-xl rounded-2xl border border-border bg-card/95 backdrop-blur-md shadow-2xl p-4 sm:p-5 animate-in slide-in-from-bottom-6 fade-in duration-300"
+          className="pointer-events-auto relative mx-auto max-h-[calc(100dvh-17rem)] sm:max-h-[calc(100dvh-9rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card/95 backdrop-blur-md shadow-2xl p-4 sm:p-5 motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-300"
         >
           <button
             type="button"
@@ -316,7 +310,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             aria-label={cfg.locale === "es-CL" ? "Cerrar aviso" : "Fechar aviso"}
             className="absolute right-3 top-3 grid place-items-center w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-muted text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none transition"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
 
           <div className="pr-12">
@@ -340,7 +334,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             <p id="portfolio-upsell-desc" className="mt-2 text-sm text-muted-foreground">
               {cfg.description}
             </p>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-muted-foreground">
               {cfg.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-2">
                   <CheckCircle2 className="w-4 h-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />

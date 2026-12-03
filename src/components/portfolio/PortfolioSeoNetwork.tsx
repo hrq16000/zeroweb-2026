@@ -116,6 +116,15 @@ export function PortfolioSeoNetwork({ slug, context }: Props) {
           </ul>
         </nav>
 
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
+          <p className="max-w-xl text-xs leading-relaxed text-neutral-600">
+            Cada página tem sua própria identidade e contexto. Conheça o trabalho de presença digital da 0WEB no catálogo.
+          </p>
+          <a href="/portfolio" className="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm font-semibold text-neutral-900 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">
+            Conheça outros projetos
+          </a>
+        </div>
+
         {entityGraph ? (
           <script
             type="application/ld+json"
