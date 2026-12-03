@@ -59,6 +59,7 @@ import { Route as PlanosComparativoRouteImport } from './routes/planos-comparati
 import { Route as PoliticaPrivacidadeRouteImport } from './routes/politica-privacidade'
 import { Route as PortifolioRouteImport } from './routes/portifolio'
 import { Route as PresencaDigitalRouteImport } from './routes/presenca-digital'
+import { Route as PresencaWebEssencialRouteImport } from './routes/presenca-web-essencial'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as QaEventsRouteImport } from './routes/qa-events'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
@@ -150,6 +151,7 @@ import { Route as PortfolioSaoFranciscoPetCenterRouteImport } from './routes/por
 import { Route as PortfolioToopAssadosRouteImport } from './routes/portfolio.toop-assados'
 import { Route as ProfissionalSlugRouteImport } from './routes/profissional.$slug'
 import { Route as RCodeRouteImport } from './routes/r.$code'
+import { Route as RPresencaWebEssencialRouteImport } from './routes/r.presenca-web-essencial'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosSlugRouteImport } from './routes/servicos.$slug'
 import { Route as ServicosConsultoriaRouteImport } from './routes/servicos.consultoria'
@@ -532,6 +534,11 @@ const PortifolioRoute = PortifolioRouteImport.update({
 const PresencaDigitalRoute = PresencaDigitalRouteImport.update({
   id: '/presenca-digital',
   path: '/presenca-digital',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresencaWebEssencialRoute = PresencaWebEssencialRouteImport.update({
+  id: '/presenca-web-essencial',
+  path: '/presenca-web-essencial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -1009,6 +1016,11 @@ const ProfissionalSlugRoute = ProfissionalSlugRouteImport.update({
 const RCodeRoute = RCodeRouteImport.update({
   id: '/r/$code',
   path: '/r/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RPresencaWebEssencialRoute = RPresencaWebEssencialRouteImport.update({
+  id: '/r/presenca-web-essencial',
+  path: '/r/presenca-web-essencial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
@@ -1818,6 +1830,7 @@ export interface FileRoutesByFullPath {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/presenca-digital': typeof PresencaDigitalRoute
+  '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
   '/qa-events': typeof QaEventsRoute
   '/redes-sociais': typeof RedesSociaisRoute
@@ -1901,6 +1914,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
+  '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/servicos/consultoria': typeof ServicosConsultoriaRoute
   '/servicos/gestao-redes-sociais': typeof ServicosGestaoRedesSociaisRoute
@@ -2092,6 +2106,7 @@ export interface FileRoutesByTo {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/presenca-digital': typeof PresencaDigitalRoute
+  '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
   '/qa-events': typeof QaEventsRoute
   '/redes-sociais': typeof RedesSociaisRoute
@@ -2173,6 +2188,7 @@ export interface FileRoutesByTo {
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
+  '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/servicos/consultoria': typeof ServicosConsultoriaRoute
   '/servicos/gestao-redes-sociais': typeof ServicosGestaoRedesSociaisRoute
@@ -2366,6 +2382,7 @@ export interface FileRoutesById {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/presenca-digital': typeof PresencaDigitalRoute
+  '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
   '/qa-events': typeof QaEventsRoute
   '/redes-sociais': typeof RedesSociaisRoute
@@ -2449,6 +2466,7 @@ export interface FileRoutesById {
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/profissional/$slug': typeof ProfissionalSlugRoute
   '/r/$code': typeof RCodeRoute
+  '/r/presenca-web-essencial': typeof RPresencaWebEssencialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/servicos/consultoria': typeof ServicosConsultoriaRoute
   '/servicos/gestao-redes-sociais': typeof ServicosGestaoRedesSociaisRoute
@@ -2643,6 +2661,7 @@ export interface FileRouteTypes {
     | '/politica-privacidade'
     | '/portifolio'
     | '/presenca-digital'
+    | '/presenca-web-essencial'
     | '/privacidade'
     | '/qa-events'
     | '/redes-sociais'
@@ -2726,6 +2745,7 @@ export interface FileRouteTypes {
     | '/portfolio/toop-assados'
     | '/profissional/$slug'
     | '/r/$code'
+    | '/r/presenca-web-essencial'
     | '/servicos/$slug'
     | '/servicos/consultoria'
     | '/servicos/gestao-redes-sociais'
@@ -2917,6 +2937,7 @@ export interface FileRouteTypes {
     | '/politica-privacidade'
     | '/portifolio'
     | '/presenca-digital'
+    | '/presenca-web-essencial'
     | '/privacidade'
     | '/qa-events'
     | '/redes-sociais'
@@ -2998,6 +3019,7 @@ export interface FileRouteTypes {
     | '/portfolio/toop-assados'
     | '/profissional/$slug'
     | '/r/$code'
+    | '/r/presenca-web-essencial'
     | '/servicos/$slug'
     | '/servicos/consultoria'
     | '/servicos/gestao-redes-sociais'
@@ -3190,6 +3212,7 @@ export interface FileRouteTypes {
     | '/politica-privacidade'
     | '/portifolio'
     | '/presenca-digital'
+    | '/presenca-web-essencial'
     | '/privacidade'
     | '/qa-events'
     | '/redes-sociais'
@@ -3273,6 +3296,7 @@ export interface FileRouteTypes {
     | '/portfolio/toop-assados'
     | '/profissional/$slug'
     | '/r/$code'
+    | '/r/presenca-web-essencial'
     | '/servicos/$slug'
     | '/servicos/consultoria'
     | '/servicos/gestao-redes-sociais'
@@ -3467,6 +3491,7 @@ export interface RootRouteChildren {
   PoliticaPrivacidadeRoute: typeof PoliticaPrivacidadeRoute
   PortifolioRoute: typeof PortifolioRoute
   PresencaDigitalRoute: typeof PresencaDigitalRoute
+  PresencaWebEssencialRoute: typeof PresencaWebEssencialRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   QaEventsRoute: typeof QaEventsRoute
   RedesSociaisRoute: typeof RedesSociaisRoute
@@ -3545,6 +3570,7 @@ export interface RootRouteChildren {
   PortfolioToopAssadosRoute: typeof PortfolioToopAssadosRoute
   ProfissionalSlugRoute: typeof ProfissionalSlugRoute
   RCodeRoute: typeof RCodeRoute
+  RPresencaWebEssencialRoute: typeof RPresencaWebEssencialRoute
   SitesRobustosSlugRoute: typeof SitesRobustosSlugRoute
   SitesVerticalRoute: typeof SitesVerticalRoute
   SuportePedidoTokenRoute: typeof SuportePedidoTokenRoute
@@ -3937,6 +3963,13 @@ declare module '@tanstack/react-router' {
       path: '/presenca-digital'
       fullPath: '/presenca-digital'
       preLoaderRoute: typeof PresencaDigitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presenca-web-essencial': {
+      id: '/presenca-web-essencial'
+      path: '/presenca-web-essencial'
+      fullPath: '/presenca-web-essencial'
+      preLoaderRoute: typeof PresencaWebEssencialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -4574,6 +4607,13 @@ declare module '@tanstack/react-router' {
       path: '/r/$code'
       fullPath: '/r/$code'
       preLoaderRoute: typeof RCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/r/presenca-web-essencial': {
+      id: '/r/presenca-web-essencial'
+      path: '/r/presenca-web-essencial'
+      fullPath: '/r/presenca-web-essencial'
+      preLoaderRoute: typeof RPresencaWebEssencialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicos/': {
@@ -5921,6 +5961,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaPrivacidadeRoute: PoliticaPrivacidadeRoute,
   PortifolioRoute: PortifolioRoute,
   PresencaDigitalRoute: PresencaDigitalRoute,
+  PresencaWebEssencialRoute: PresencaWebEssencialRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   QaEventsRoute: QaEventsRoute,
   RedesSociaisRoute: RedesSociaisRoute,
@@ -6005,6 +6046,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioToopAssadosRoute: PortfolioToopAssadosRoute,
   ProfissionalSlugRoute: ProfissionalSlugRoute,
   RCodeRoute: RCodeRoute,
+  RPresencaWebEssencialRoute: RPresencaWebEssencialRoute,
   SitesRobustosSlugRoute: SitesRobustosSlugRoute,
   SitesVerticalRoute: SitesVerticalRoute,
   SuportePedidoTokenRoute: SuportePedidoTokenRoute,

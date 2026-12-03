@@ -81,6 +81,33 @@
       }
     }
   },
+  "home": {
+    "reason": "A reformulação R1 da Home substituiu intencionalmente a composição do hero. As capturas desktop (1280x900), tablet (834x1112) e mobile (393x852) do run 46594686714 foram inspecionadas individualmente: headline, CTAs, público e painel de integração permanecem legíveis; sem overflow horizontal, texto cortado ou sobreposição. Aprovação exata dos pixels revisados, sem atualizar as baselines binárias e sem alterar o limite global de 2%. Qualquer mudança posterior de pixels volta a exigir revisão.",
+    "reviewedAt": "2026-12-01",
+    "evidence": {
+      "runId": 46594686714,
+      "artifactId": 15461850006,
+      "artifactDigest": "sha256:8decc805fc1517197be758bceeb1524880ef84ae787fa9d0a9be4af541e0c73c",
+      "headSha": "dfe1f8ce57a62421ab4935bf0d7a8db242f30ff3"
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "e54c185a2640ffea9e2f987fc5697cc6cccd2cfdc86525f1bc2f98582a1dfe5c"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "3156564ff01c9618941172f390e064e8bb1eefe0942532ce45578f10823c7f11"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "1cf06f43d0f89af9fef7e1993e6186a0533a710db3f8f98181628f37cb27f02c"
+      }
+    }
+  },
   "portfolio-index": {
     "reason": "Vitrine R9 revisada nos três viewports no artefato do head fa8c9bf (run 46169471881, digest conferido). O CI seguinte (run 46173090367, artefato 15274592065, sha256:e132abf0aacf9048a5a0b1a880369f007b617de44f3005b891b62f209e748591, head 867057b) repetiu o hash desktop a9307392dc875c86754de35f8e97700ff95fbe40819dfda7a1f90925050ae36a da primeira revisão. Dois renders desktop revisados têm 158 pixels com variação cromática de até 21 e 0% acima da tolerância de 30; tablet/mobile idênticos. Somente a baseline desktop do índice foi atualizada com o PNG exato do último artefato (SHA-256 3c64addde401c4dcc35bc2a3cb76235e82c69f308b12e58f3c4c393707ea0e95). A aprovação por hash exato abaixo conserva a variante anterior. O script e o limite de 2% de regressão seguem inalterados, assim como todas as outras baselines.",
     "reviewedAt": "2026-11-28",
