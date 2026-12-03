@@ -2532,8 +2532,8 @@
     "title": "JK Delícias Gourmet",
     "segment": "restaurantes",
     "projectType": "landing",
-    "status": "draft",
-    "live": false,
+    "status": "published",
+    "live": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [

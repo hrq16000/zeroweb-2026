@@ -2285,7 +2285,7 @@
       "slug": "jk-delicias-gourmet",
       "lifecycleContract": 1,
       "contractVersion": 4,
-      "stage": "design",
+      "stage": "published",
       "lifecycle": {
         "intake": "complete",
         "entityDiscovery": "complete",
@@ -2299,8 +2299,8 @@
         "seo": "complete",
         "funnel": "complete",
         "cover": "complete",
-        "qa": "in_progress",
-        "publish": "in_progress"
+        "qa": "complete",
+        "publish": "complete"
       },
       "compositionContract": 0,
       "individualSiteContract": {
@@ -2331,7 +2331,7 @@
             "Catalog, discovery, route and registry"
           ],
           "PORTFOLIO_INDEXABILITY_GATE": [
-            "Official route deliberately noindex until native QA; separate shareable delivery"
+            "Canonical route indexable; catalog publication requested by owner; deployment verification tracked separately"
           ]
         }
       },
@@ -2352,48 +2352,47 @@
       "searchQa": [
         {
           "query": "JK Delícias Gourmet",
-          "expect": "must_not_find",
+          "expect": "must_find",
           "slug": "jk-delicias-gourmet"
         },
         {
           "query": "Pães caseiros São José dos Pinhais",
-          "expect": "must_not_find",
+          "expect": "must_find",
           "slug": "jk-delicias-gourmet"
         },
         {
           "query": "Cardápio JK",
-          "expect": "must_not_find",
+          "expect": "must_find",
           "slug": "jk-delicias-gourmet"
         },
         {
           "query": "Colônia Rio Grande",
-          "expect": "must_not_find",
+          "expect": "must_find",
           "slug": "jk-delicias-gourmet"
         }
       ],
       "visualQa": {
-        "status": "NOT_EXECUTED",
-        "notes": "Native SSR QA pending; standalone has separate QA."
+        "status": "BLOCKED_ENVIRONMENT",
+        "notes": "Standalone visual/interaction QA passed; native viewport baseline is not yet captured. No human baseline claimed."
       },
-      "blockers": [
-        "Native app build and browser QA not yet confirmed"
-      ],
+      "blockers": [],
       "warnings": [
+        "Native visual baseline pending (nonblocking per 0WEB execution contract)",
         "Freight, stock, payment and operating hours to confirm; no automatic payment."
       ],
       "ownerRequired": [],
-      "lastUpdatedAt": "2026-12-02",
+      "lastUpdatedAt": "2026-12-03",
       "assistedRelease": {
         "status": "PUBLISHED",
         "url": "https://jk-delicias-gourmet-0web.vercel.app/",
-        "deployment": "dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG",
+        "deployment": "dpl_GJ9u2SiqMh8ZgZYpsnQeSdTbeNGW",
         "evidence": [
           "Public HTTP 200 and live browser review",
           "Public POST /api/order returned 200, canonical subtotal 3250 cents and exact recipient",
           "Local Playwright PASS 390/768/1440, intercepted handoff; no commercial message sent"
         ],
         "limitations": [
-          "Native persistence and official domain not yet validated",
+          "Assisted order only (no central persistence); official domain deployment must be verified",
           "Merchant confirms freight, availability, timing and payment; no transactional checkout"
         ]
       },

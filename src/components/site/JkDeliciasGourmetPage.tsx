@@ -54,7 +54,7 @@ export const composition: PortfolioComposition = {
     contentRhythm: "Fornada → categorias → sabores → comanda → endereço",
     mediaNarrative: "Fotos fornecidas e logo real; ícones apenas quando não há foto específica",
     proofNarrative: "Cardápio e identidade fornecidos; sem provas inventadas",
-    conversionNarrative: "Cesta, dados mínimos, revisão, persistência e handoff exclusivo da JK",
+    conversionNarrative: "Cesta, dados mínimos, revisão e handoff exclusivo da JK",
     motionNarrative: "Feedback de quantidade e transição curta; reduced-motion",
     signatureMoments: ["Fotografia em arco de forno", "Prateleiras de sabores", "Comanda móvel"],
     compositionFingerprint: {
@@ -128,8 +128,10 @@ export type JkHandoffInput = {
 };
 export function JkDeliciasGourmetPage({
   standaloneHandoff,
-}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string> } = {}) {
+  assistedHandoff,
+}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string> } = {}) {
   const standalone = !!standaloneHandoff;
+  const handoff = standaloneHandoff ?? assistedHandoff;
   const [cart, setCart] = useState<JkCart>({});
   const [loaded, setLoaded] = useState(false);
   const [showTop, setShowTop] = useState(false);
@@ -284,8 +286,8 @@ export function JkDeliciasGourmetPage({
     setBusy(true);
     setError("");
     try {
-      if (standaloneHandoff) {
-        const redirect = await standaloneHandoff({
+      if (handoff) {
+        const redirect = await handoff({
           cart,
           name: name.trim(),
           mode,
@@ -334,7 +336,7 @@ export function JkDeliciasGourmetPage({
       }
     } catch {
       setError(
-        standalone
+        handoff
           ? "Não foi possível preparar seu pedido. Sua cesta continua aqui. Tente novamente."
           : "Não foi possível registrar sua solicitação. Seu carrinho continua aqui. Tente novamente.",
       );
@@ -999,7 +1001,7 @@ export function JkDeliciasGourmetPage({
                     onChange={(e) => setConfirmed(e.target.checked)}
                     disabled={busy || !!protocol}
                   />{" "}
-                  {standalone
+                  {handoff
                     ? "Revisei a solicitação e autorizo encaminhar os dados do pedido à JK pelo WhatsApp."
                     : "Revisei a solicitação e autorizo o registro e o envio dos dados do pedido à JK pelo WhatsApp."}
                 </label>
@@ -1016,7 +1018,7 @@ export function JkDeliciasGourmetPage({
                   data-wa-funnel="required"
                 >
                   {busy
-                    ? standalone
+                    ? handoff
                       ? "Preparando…"
                       : "Registrando…"
                     : protocol

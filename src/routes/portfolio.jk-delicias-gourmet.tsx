@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { JkDeliciasGourmetPage } from "@/components/site/JkDeliciasGourmetPage";
+import { useServerFn } from "@tanstack/react-start";
+import { prepareJkOrder } from "@/lib/jk-handoff.functions";
+import { JkDeliciasGourmetPage, type JkHandoffInput } from "@/components/site/JkDeliciasGourmetPage";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
 import { jkMenu, jkCategories } from "@/lib/jk-order";
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/portfolio/jk-delicias-gourmet")({
     meta: [
       { title },
       { name: "description", content: description },
-      { name: "robots", content: "noindex,follow" },
+      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
@@ -90,6 +92,13 @@ export const Route = createFileRoute("/portfolio/jk-delicias-gourmet")({
   component: JkPortfolio,
 });
 function JkPortfolio() {
+  const prepare = useServerFn(prepareJkOrder);
+  async function assistedHandoff(data: JkHandoffInput) {
+    const result = await prepare({ data });
+    const target = new URL(result.redirect);
+    if (target.protocol !== "https:") throw new Error("Destino inválido.");
+    return target.href;
+  }
   return (
     <PortfolioStandardShell
       slug={slug}
@@ -100,7 +109,7 @@ function JkPortfolio() {
         neighborhood: "Colônia Rio Grande",
       }}
     >
-      <JkDeliciasGourmetPage />
+      <JkDeliciasGourmetPage assistedHandoff={assistedHandoff} />
     </PortfolioStandardShell>
   );
 }
