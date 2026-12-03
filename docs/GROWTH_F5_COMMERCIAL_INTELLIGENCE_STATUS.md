@@ -36,3 +36,10 @@ Código: `0WEB-GROWTH-F5-COMMERCIAL-INTELLIGENCE-20261203`
 - Confirmar deployment Production e host oficial, verificar acesso sem sessão e homologar com conta admin autorizada sem inserir leads sintéticos nem marcar contratação falsa.
 - Rollback por revert da PR e release anterior; o histórico append-only preserva eventos já registrados, sem efeitos em páginas públicas. O status técnico/comercial continua independente.
 - Status: implementado e validado por testes de contrato; integração, build e homologação real ainda não comprovados.
+
+
+## Microcorreção de revisão da PR #594
+
+- HEAD inicial `9f577cfd2d9573d5fc7a08b191f05453fd29d92f`: Typecheck, unitários Bun, privacidade fonte, integridade, isolamento, catálogo, build-validate (desenvolvimento e produção, privacidade do bundle, SEO e sitemap) e E2E hidratação aprovados. Gate de publicação novo aprovado. A referência de hostname JK do checkout anterior já foi corrigida na base remota F3; scanner do candidato verde.
+- Achado P2 da revisão Codex: um registro histórico indexado não pode prevalecer sobre noindex efetivo. Novo cálculo considera `published`, lifecycle e restrições do catálogo e registry de protótipos, usando o mesmo requisito de publicação do runtime. Teste de regressão adicionado; somente a F5 foi alterada.
+- Rota oficial `https://www.0web.com.br/app/portfolio` acessada sem sessão: redirecionamento ao login Google em `https://0web.com.br/auth?next=%2Fapp`, comprovando proteção da versão servida anterior. Sessão administrativa não disponível; não simular contratação nem realizar gravação fictícia. CI do novo HEAD deve ser novamente confirmado.

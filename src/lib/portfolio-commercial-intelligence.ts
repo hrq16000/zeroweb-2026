@@ -52,6 +52,13 @@ export type IndexRecord = {
   url: string; indexed: boolean; last_checked_at: string | null; last_error: string | null;
   coverage_state: string | null;
 };
+/** Mirrors the runtime publication restriction: historic GSC evidence cannot override it. */
+export function hasConfiguredNoindex(input: {
+  published: boolean; lifecycleStatus: string; catalogIndexable?: boolean; prototypeIndexable?: boolean;
+}): boolean {
+  return input.catalogIndexable === false || input.prototypeIndexable === false ||
+    !input.published || input.lifecycleStatus !== "published";
+}
 export function indexState(noindex: boolean, record?: IndexRecord): IndexState {
   if (noindex) return "noindex_configured";
   if (!record?.last_checked_at || record.last_error) return "unknown";

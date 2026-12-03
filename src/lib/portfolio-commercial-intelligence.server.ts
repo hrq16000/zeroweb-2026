@@ -6,12 +6,13 @@ import catalog from "@/config/portfolio-catalog.json";
 import clients from "@/config/portfolio-clients.json";
 import destinationLedger from "@/config/portfolio-funnel-destinations.json";
 import dates from "@/config/portfolio-project-dates.json";
+import { findPortfolioPrototype } from "@/lib/portfolio-site-registry";
 import { getProjectManifest } from "@/lib/portfolio-project-lifecycle";
 import { resolveVersionedPortfolioWhatsApp } from "@/lib/portfolio-whatsapp-registry.server";
 import { sanitizeManagedProject } from "@/lib/portfolio-managed";
 import type { AdminOverrides, MergedProject } from "@/lib/portfolio-admin";
 import {
-  COMMERCIAL_HISTORY_FIELD, isCommercialStage, latestCommercialEvents, indexState,
+  COMMERCIAL_HISTORY_FIELD, isCommercialStage, latestCommercialEvents, indexState, hasConfiguredNoindex,
   portfolioSlugFromWatchUrl, publicationState,
   type CommercialEvent, type CommercialIntelligence, type DestinationState, type IndexRecord,
 } from "@/lib/portfolio-commercial-intelligence";
@@ -107,7 +108,10 @@ export async function enrichCommercialIntelligence(admin: Admin, projects: Proje
         : managed.hasFunnelDestination && contact && p.published && p.lifecycleStatus === "published" ? "whatsapp" : "inactive"
       : external ? "external_store" : contact ? "whatsapp" : "lead_only";
     const watch = indexing.status === "fulfilled" ? indexing.value.get(p.slug) : undefined;
-    const noindex = entry?.indexable === false || (managed !== null && !managed.indexable);
+    const noindex = hasConfiguredNoindex({
+      published: p.published, lifecycleStatus: p.lifecycleStatus,
+      catalogIndexable: entry?.indexable, prototypeIndexable: findPortfolioPrototype(p.slug)?.indexable,
+    }) || (managed !== null && !managed.indexable);
     const event = commercial.status === "fulfilled" ? commercial.value.get(p.clientKey) : undefined;
     const uniqueClient = projectKeys.get(p.clientKey) === 1;
     const commercialStage = uniqueClient && isCommercialStage(event?.new_value) ? event.new_value : null;

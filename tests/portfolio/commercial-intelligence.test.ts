@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
-  commercialIndicators, demonstrationShare, indexState, intelligenceMatches, isCommercialStage,
+  commercialIndicators, demonstrationShare, indexState, hasConfiguredNoindex, intelligenceMatches, isCommercialStage,
   latestCommercialEvents, portfolioSlugFromWatchUrl, publicationState, type CommercialIntelligence,
 } from "../../src/lib/portfolio-commercial-intelligence";
 
@@ -41,6 +41,19 @@ describe("operational intelligence, not synthetic business events", () => {
     expect(portfolioSlugFromWatchUrl("https://www.0web.com.br/portfolio/r_beauty")).toBe("r_beauty");
     expect(portfolioSlugFromWatchUrl("https://evil.example/portfolio/r_beauty")).toBeNull();
     expect(portfolioSlugFromWatchUrl("https://0web.com.br/portfolio/r_beauty?x=1")).toBeNull();
+  });
+  test("runtime publication overrides and registry noindex outrank stale indexed evidence", () => {
+    const base = { published: true, lifecycleStatus: "published" };
+    expect(hasConfiguredNoindex(base)).toBe(false);
+    expect(hasConfiguredNoindex({ ...base, published: false })).toBe(true);
+    expect(hasConfiguredNoindex({ ...base, lifecycleStatus: "draft" })).toBe(true);
+    expect(hasConfiguredNoindex({ ...base, lifecycleStatus: "archived" })).toBe(true);
+    expect(hasConfiguredNoindex({ ...base, prototypeIndexable: false })).toBe(true);
+    expect(hasConfiguredNoindex({ ...base, catalogIndexable: false })).toBe(true);
+    expect(indexState(hasConfiguredNoindex({ ...base, published: false }), {
+      url: "https://0web.com.br/portfolio/example", indexed: true, last_checked_at: "2026-12-01",
+      last_error: null, coverage_state: "indexed",
+    })).toBe("noindex_configured");
   });
   test("indicators and combined filters share one dataset; external stores not flagged as missing WhatsApp", () => {
     const a = record({ commercialStage: "pending_presentation" });
