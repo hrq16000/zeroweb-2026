@@ -73,6 +73,15 @@ export function PortfolioConversionNarrative({ slug, locale }: { slug: string; l
             >
               {narrative.cta}
             </a>
+          ) : slug === "jk-delicias-gourmet" ? (
+            <a
+              href="#cardapio"
+              data-cta-location="about-project"
+              data-wa-funnel="required"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg border border-current px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {narrative.cta}
+            </a>
           ) : (
             <PortfolioCTAQuiz
               clientKey={clientKey}

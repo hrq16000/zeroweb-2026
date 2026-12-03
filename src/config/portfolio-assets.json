@@ -1324,6 +1324,19 @@
         "ctaHref": "#cardapio"
       },
       "socialVersion": "9095f1aa"
+    },
+    "relopar": {
+      "icon": "/images/relopar/logo.svg",
+      "socialImage": "/images/relopar/social-og.svg",
+      "sourceSvg": "/images/relopar/social-og.svg",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "Demonstração editorial",
+        "title": "Relógios de ponto em Curitiba",
+        "description": "Conceito não oficial, sem consulta real.",
+        "ctaLabel": "Ver referência",
+        "ctaHref": "#solucoes"
+      }
     }
   }
 }

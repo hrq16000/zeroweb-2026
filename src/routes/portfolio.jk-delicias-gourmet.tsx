@@ -5,6 +5,9 @@ import { JkDeliciasGourmetPage, type JkHandoffInput } from "@/components/site/Jk
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
 import { jkMenu, jkCategories } from "@/lib/jk-order";
+import { jkFaq } from "@/lib/jk-portfolio-experience";
+import { buildPortfolioShareMessage } from "@/lib/portfolio-share";
+import { trackEvent } from "@/lib/analytics";
 
 const slug = "jk-delicias-gourmet";
 const url = "https://0web.com.br/portfolio/jk-delicias-gourmet";
@@ -80,6 +83,15 @@ export const Route = createFileRoute("/portfolio/jk-delicias-gourmet")({
               })),
             },
           },
+          {
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            mainEntity: jkFaq.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
           breadcrumbNode([
             { name: "Início", path: "/" },
             { name: "Portfólio", path: "/portfolio" },
@@ -103,13 +115,18 @@ function JkPortfolio() {
     <PortfolioStandardShell
       slug={slug}
       siteNameOverride="JK Delícias Gourmet"
+      shareButtonInClientContent
       seoContextOverride={{
         city: "São José dos Pinhais",
         state: "PR",
         neighborhood: "Colônia Rio Grande",
       }}
     >
-      <JkDeliciasGourmetPage assistedHandoff={assistedHandoff} />
+      <JkDeliciasGourmetPage
+        assistedHandoff={assistedHandoff}
+        shareText={buildPortfolioShareMessage(slug, "JK Delícias Gourmet")}
+        onShare={() => trackEvent("portfolio_share_click", { portfolio_slug: slug, page_type: "portfolio_client", method: "clipboard" })}
+      />
     </PortfolioStandardShell>
   );
 }

@@ -2555,5 +2555,31 @@
     "fallbackImage": "/images/jk-delicias-gourmet/logo.webp",
     "metrics": "Pedido direto à JK",
     "summary": "JK Delícias Gourmet, na Colônia Rio Grande, São José dos Pinhais — PR: pães caseiros, salgados grandes, hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom. Escolha sabores e quantidades pelo cardápio online e envie a solicitação de pedido à JK para confirmação de retirada ou entrega."
+  },
+  {
+    "slug": "relopar",
+    "clientKey": "relopar",
+    "title": "Relopar — Relógios de Ponto",
+    "segment": "comercios",
+    "projectType": "landing",
+    "status": "draft",
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "relógio de ponto",
+      "controle de acesso",
+      "assistência técnica",
+      "Rua Cruz Machado",
+      "Curitiba Centro"
+    ],
+    "live": true,
+    "subtitle": "Relógios de ponto e assistência técnica no Centro de Curitiba",
+    "location": "Rua Cruz Machado, 344 · Centro · Curitiba — PR",
+    "badge": "Demonstração 0WEB",
+    "image": "/images/relopar/social-og.svg",
+    "fallbackImage": "/images/relopar/logo.svg",
+    "metrics": "Consulta demonstrativa",
+    "summary": "Demonstração editorial independente da 0WEB sobre relógios de ponto no Centro de Curitiba, com consulta simulada. Não é site oficial; não há captação nem encaminhamento.",
+    "indexable": false
   }
 ]

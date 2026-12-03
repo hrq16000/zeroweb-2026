@@ -1605,7 +1605,7 @@
       "shareButton": {
         "position": "top-right",
         "variant": "light",
-        "label": "Compartilhar cardápio"
+        "label": "Copiar divulgação"
       },
       "contactFloating": {
         "enabled": false,
@@ -1614,6 +1614,11 @@
         "studioName": "JK Delícias Gourmet",
         "recipientName": "JK Delícias Gourmet",
         "mode": "proposal"
+      }
+    },
+    "relopar": {
+      "footer": {
+        "variant": "dark"
       }
     },
     "salgados-da-fran": {
