@@ -3,6 +3,7 @@ import { z } from "zod";
 import catalog from "@/config/portfolio-catalog.json";
 import clients from "@/config/portfolio-clients.json";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolvePortfolioStandards } from "@/lib/portfolio-global-config";
 import { resolvePortfolioFunnelConfig } from "@/lib/portfolio-funnel-config";
 
 type CatalogRow = {
@@ -35,7 +36,10 @@ export type PortfolioFunnelAdminRow = {
   formStatus: "missing" | "draft" | "published" | "archived";
   questionCount: number;
   leadCount: number;
-  destinationStatus: "configured" | "lead_only";
+  destinationStatus: "configured" | "lead_only" | "information_only";
+  /** Número comercial efetivo; somente após autorização administrativa. */
+  destinationNumber: string | null;
+  /** Campo legado preservado para compatibilidade. */
   destinationMasked: string | null;
   contactMode: string | null;
   isAlias: boolean;
@@ -217,6 +221,7 @@ export const listPortfolioFunnels = createServerFn({ method: "GET" })
       const alias = legacyPortfolioFunnelSlug(clientKey);
       const form = bySlug.get(canonical) ?? bySlug.get(alias) ?? null;
       const destination = resolveVersionedPortfolioWhatsApp(clientKey);
+      const informationOnly = resolvePortfolioStandards(clientKey).staticPresentation;
       const client = clientByKey.get(clientKey);
 
       return {
@@ -230,7 +235,8 @@ export const listPortfolioFunnels = createServerFn({ method: "GET" })
         formStatus: form ? form.status : "missing",
         questionCount: form ? questionCounts.get(form.id) ?? 0 : 0,
         leadCount: form ? leadCounts.get(form.id) ?? 0 : 0,
-        destinationStatus: destination ? "configured" : "lead_only",
+        destinationStatus: informationOnly ? "information_only" : destination ? "configured" : "lead_only",
+        destinationNumber: destination,
         destinationMasked: destination ? maskWhatsAppDigits(destination) : null,
         contactMode: client?.contactMode ?? null,
         isAlias: Boolean(form && form.slug !== canonical),
@@ -252,6 +258,9 @@ export const provisionPortfolioFunnel = createServerFn({ method: "POST" })
     if (!project) throw new Error("Projeto não encontrado no catálogo.");
 
     const clientKey = project.clientKey ?? project.slug;
+    if (resolvePortfolioStandards(clientKey).staticPresentation) {
+      throw new Error("Demonstração informativa: captação não autorizada.");
+    }
     const [canonical, alias] = portfolioFunnelLookupSlugs(clientKey);
 
     const { data: existingRows, error: existingError } = await admin
@@ -335,6 +344,9 @@ export const setPortfolioFunnelStatus = createServerFn({ method: "POST" })
     if (!project) throw new Error("Projeto não encontrado no catálogo.");
 
     const clientKey = project.clientKey ?? project.slug;
+    if (data.status === "published" && resolvePortfolioStandards(clientKey).staticPresentation) {
+      throw new Error("Demonstração informativa: captação não autorizada.");
+    }
     const slugs = portfolioFunnelLookupSlugs(clientKey);
     const { data: rows, error: lookupError } = await admin
       .from("dynamic_forms")

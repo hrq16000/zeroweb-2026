@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/app/funis/portfolios")({
   component: PortfolioFunnelsPage,
 });
 
-type FilterValue = "all" | "missing" | "draft" | "no_destination" | "lead_only";
+type FilterValue = "all" | "missing" | "draft" | "no_destination" | "lead_only" | "information_only";
 
 function StatusPill({ status }: { status: PortfolioFunnelAdminRow["formStatus"] }) {
   const style =
@@ -91,7 +91,7 @@ function PortfolioFunnelsPage() {
       published: rows.filter((row) => row.formStatus === "published").length,
       missing: rows.filter((row) => row.formStatus === "missing").length,
       noDestination: rows.filter((row) => row.destinationStatus === "lead_only").length,
-      leads: rows.reduce((sum, row) => sum + row.leadCount, 0),
+      leads: [...new Map(rows.filter(row => row.formId).map(row => [row.formId, row.leadCount])).values()].reduce((sum, count) => sum + count, 0),
     }),
     [rows],
   );
@@ -101,7 +101,8 @@ function PortfolioFunnelsPage() {
     return rows.filter((row) => {
       if (filter === "missing" && row.formStatus !== "missing") return false;
       if (filter === "draft" && row.formStatus !== "draft") return false;
-      if (filter === "no_destination" && row.destinationStatus !== "lead_only") return false;
+      if (filter === "no_destination" && row.destinationStatus === "configured") return false;
+      if (filter === "information_only" && row.destinationStatus !== "information_only") return false;
       if (filter === "lead_only" && row.destinationStatus !== "lead_only") return false;
       if (!term) return true;
       return `${row.title} ${row.slug} ${row.clientKey}`.toLocaleLowerCase("pt-BR").includes(term);
@@ -206,8 +207,8 @@ function PortfolioFunnelsPage() {
         <p className="mt-1 text-muted-foreground">
           O slug canônico criado por esta tela é <code>funnel-&lt;clientKey&gt;</code>, que é o padrão
           já usado pelos funis individuais existentes. O alias antigo <code>portfolio-&lt;clientKey&gt;</code>
-          é reconhecido somente para leitura, evitando duplicação. O WhatsApp exibido é sempre mascarado
-          e continua vindo da configuração versionada do próprio projeto.
+          é reconhecido somente para leitura, evitando duplicação. O WhatsApp comercial é exibido completo
+          neste painel administrativo, a partir da configuração canônica do próprio projeto.
         </p>
       </div>
 
@@ -233,6 +234,7 @@ function PortfolioFunnelsPage() {
             <option value="draft">Funil em rascunho</option>
             <option value="no_destination">Sem destino WhatsApp</option>
             <option value="lead_only">Modo lead-only</option>
+            <option value="information_only">Demonstração · sem captação</option>
           </select>
         </label>
       </div>
@@ -265,7 +267,7 @@ function PortfolioFunnelsPage() {
               {filtered.map((row) => {
                 const working = busy === row.clientKey;
                 return (
-                  <tr key={row.clientKey} className="border-t border-border align-top">
+                  <tr key={row.slug} className="border-t border-border align-top">
                     <td className="px-3 py-3">
                       <div className="font-medium">{row.title}</div>
                       <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">{row.clientKey}</div>
@@ -290,8 +292,10 @@ function PortfolioFunnelsPage() {
                       {row.destinationStatus === "configured" ? (
                         <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
                           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          {row.destinationMasked}
+                          {row.destinationNumber}
                         </span>
+                      ) : row.destinationStatus === "information_only" ? (
+                        <span className="text-muted-foreground">Sem captação{row.destinationNumber ? ` · cadastro: ${row.destinationNumber}` : ""}</span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400">
                           <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -313,7 +317,7 @@ function PortfolioFunnelsPage() {
                             </Link>
                             <button
                               type="button"
-                              disabled={working || row.formStatus === "archived"}
+                              disabled={working || row.formStatus === "archived" || (row.destinationStatus === "information_only" && row.formStatus !== "published")}
                               onClick={() => void toggleStatus(row)}
                               className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border px-2.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
                             >
@@ -329,7 +333,7 @@ function PortfolioFunnelsPage() {
                           <>
                             <button
                               type="button"
-                              disabled={working}
+                              disabled={working || row.destinationStatus === "information_only"}
                               onClick={() => void createFunnel(row, false)}
                               className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border px-2.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
                             >
@@ -337,7 +341,7 @@ function PortfolioFunnelsPage() {
                             </button>
                             <button
                               type="button"
-                              disabled={working}
+                              disabled={working || row.destinationStatus === "information_only"}
                               onClick={() => void createFunnel(row, true)}
                               className="inline-flex min-h-9 items-center gap-1 rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground disabled:opacity-50"
                             >
@@ -366,7 +370,7 @@ function PortfolioFunnelsPage() {
       <p className="text-xs leading-5 text-muted-foreground">
         Criar/publicar um funil aqui não altera a landing page. A ação cria apenas o formulário individual
         do clientKey no banco, usando a configuração de perguntas já conhecida pelo próprio projeto. Destinos
-        ausentes permanecem em modo lead-only: o lead e o protocolo continuam salvos, sem fallback para outro cliente.
+        ausentes em projetos autorizados permanecem em modo lead-only, sem fallback. Demonstrações informativas não habilitam captação.
       </p>
     </div>
   );

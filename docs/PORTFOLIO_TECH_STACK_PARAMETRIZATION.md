@@ -80,7 +80,7 @@ não copie o portfolio vizinho.
 
 ## 6. CTA/WhatsApp
 
-Nunca usar `wa.me`, telefone ou e-mail operacional no bundle público.
+Nunca expor atalho direto `wa.me`, `tel:` ou botão de ligação que contorne a triagem. Telefone comercial público confirmado pode aparecer como texto/JSON-LD, respeitando a allowlist e os gates vigentes.
 
 Fluxo canônico:
 
@@ -89,13 +89,9 @@ CTA → funil individual → lead → token → /r/whatsapp/:token
 → resolver contato server-side → mensagem → 302 para WhatsApp
 ```
 
-Para novos clientes, o secret canônico é:
+Para novos clientes, cadastrar o número comercial confirmado por `clientKey` em `src/config/portfolio-whatsapp.json`, sem secret/cofre/env obrigatório. Env legado é apenas compatibilidade temporária até migração dos destinos existentes.
 
-```text
-PORTFOLIO_WHATSAPP_<CLIENT_KEY_NORMALIZADO>
-```
-
-Sem secret válido: `NOT_CONFIGURED`; nunca fallback silencioso para outro cliente.
+Sem número (`whatsapp: null`), persistir o lead e concluir com confirmação, sem redirecionamento. Nunca usar fallback silencioso para outro cliente ou para a 0WEB.
 
 ## 7. Gates
 
@@ -128,7 +124,7 @@ Interaction signature: [...]
 Conversion narrative: [...]
 Proof strategy: [evidence-first]
 Funil/clientKey: [...]
-Secret esperado: PORTFOLIO_WHATSAPP_<...>
+Número comercial em src/config/portfolio-whatsapp.json: [número próprio confirmado ou null]
 SEO: [...]
 A11y/perf: [...]
 Anti-template decisions: [...]

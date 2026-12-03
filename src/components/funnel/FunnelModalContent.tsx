@@ -156,6 +156,8 @@ export function FunnelModalContent({
                     prefill={prefill}
                     context={context}
                     clientKey={intent?.companySlug}
+                    ctaId={intent ? `${intent.source}:${intent.placement}` : undefined}
+                    commercialIntent={intent?.purpose}
                     onComplete={() => setCompleted(true)}
                   />
                 </Suspense>

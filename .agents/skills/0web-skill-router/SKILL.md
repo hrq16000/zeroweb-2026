@@ -133,7 +133,7 @@ project requirements → security → accessibility → data integrity → busin
 
 ## Hard rules
 
-- No public contacts (`wa.me`, phone, operational e-mail) in any client bundle.
+- Commercial portfolio phone/WhatsApp is ordinary project data, not a secret. Use the versioned registry per clientKey; show the full effective number to authorized admins. Confirmed public business phone may appear as non-clickable text/structured data. No direct `tel:`/`wa.me` bypass of the short contextual funnel. Public business address/map and official social links/recent Instagram/Facebook galleries are encouraged. Credentials and visitor PII remain protected. See `docs/PORTFOLIO_FUNNELS.md` (owner clarification 2026-11-30).
 - No fabricated testimonials, ratings, awards, metrics, logos or commercial results presented as real. Demo content must be visibly labeled as demo/example.
 - No portfolio or derivative may be accepted as visually complete while a zero-generic blocker remains unresolved.
 - Legacy projects may remain online during remediation, but are not grandfathered as visually complete.

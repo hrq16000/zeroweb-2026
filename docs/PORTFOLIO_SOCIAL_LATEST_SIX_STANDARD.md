@@ -17,7 +17,7 @@ A seção não é decorativa. Ela deve usar conteúdo real do cliente, com:
 - provenance registrada;
 - coleta/refresh recente.
 
-Para Facebook, TikTok, YouTube e outras redes públicas relevantes, aplicar o mesmo princípio de conteúdo social recente conforme a plataforma permitir.
+O link clicável do perfil oficial deve acompanhar a galeria, não substituí-la. Para Facebook público ativo, exibir o link do perfil oficial e galeria das publicações reais mais recentes (as seis mais recentes verificáveis quando houver pelo menos seis, ou todas as verificáveis quando a conta possuir menos), conforme disponibilidade e meios legítimos da plataforma; aplicar o mesmo princípio a TikTok, YouTube e outras redes relevantes. A restrição de atalho ao WhatsApp/telefone não se aplica a links de perfis, permalinks, mapa ou endereço comercial. Não fabricar posts.
 
 ## 2. O que conta como “últimas 6”
 

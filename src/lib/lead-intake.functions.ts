@@ -3,6 +3,7 @@ import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
+import { isPortfolioInformationOnly } from "@/lib/portfolio-funnel-authorization";
 
 const leadInput = z.object({
   name: z.string().max(200).nullable().optional(),
@@ -62,6 +63,9 @@ function allowPublicLeadIntake(fingerprint: string) {
 export const submitPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    if (data.source?.startsWith("portfolio:") && isPortfolioInformationOnly(data.source.slice("portfolio:".length))) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
     if (!data.phone && !data.email) return { ok: false as const, reason: "missing_contact" as const };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
@@ -92,6 +96,9 @@ export const getInfinitoSpaWhatsAppAvailability = createServerFn({ method: "GET"
 export const submitInfinitoSpaPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly("infinito-spa")) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
     if (data.source !== "portfolio:infinito-spa") {
       return { ok: false as const, reason: "invalid_source" as const };
     }
