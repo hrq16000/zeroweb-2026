@@ -32,3 +32,29 @@ test("search and sanitized attribution", () => {
     ),
   ).toBe("https://0web.com.br/portfolio/jk-delicias-gourmet?utm_source=instagram");
 });
+
+import { buildJkHandoff } from "../../deploy/jk-delicias-gourmet/order";
+test("direct handoff recalculates prices, requires consent and complete delivery address", () => {
+  const data = {
+    cart: { "pao-tradicional": 2, "mp-carne": 3, "ch-amendoim": 1 },
+    name: "Teste",
+    mode: "entrega",
+    address: {
+      street: "Rua de Teste",
+      number: "123",
+      district: "Bairro Teste",
+      city: "São José dos Pinhais",
+    },
+    consent: true,
+  };
+  const result = buildJkHandoff({ ...data, subtotalCents: 1 });
+  expect(result.subtotalCents).toBe(3250);
+  const url = new URL(result.redirect);
+  expect(url.hostname).toBe("wa.me");
+  expect(url.pathname).toBe("/554198798191");
+  expect(url.searchParams.get("text")).toContain("32,50");
+  expect(url.searchParams.get("text")).toContain("Rua de Teste");
+  expect(() => buildJkHandoff({ ...data, consent: false })).toThrow();
+  expect(() => buildJkHandoff({ ...data, address: { street: "Rua" } })).toThrow();
+  expect(() => buildJkHandoff({ ...data, cart: {} })).toThrow();
+});

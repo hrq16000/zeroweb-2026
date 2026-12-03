@@ -63,7 +63,7 @@ export function createDonaGarimpeiraSeo(state: DonaGarimpeiraSeoState) {
     { name: "robots", content: robots },
   ];
   if (!ready) {
-    return { ready: false as const, meta: baseMeta, links: [], scripts: [] };
+    return { ready: false as const, meta: baseMeta, links: [{ rel: "canonical", href: s.canonical }], scripts: [] };
   }
 
   // Sem imagens oficiais, não produzir OG:image nem afirmar mídia inexistente.

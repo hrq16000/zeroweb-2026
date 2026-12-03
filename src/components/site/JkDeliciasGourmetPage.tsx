@@ -161,6 +161,11 @@ export function JkDeliciasGourmetPage({ standalone = false }: { standalone?: boo
     if (open && d && !d.open) d.showModal();
     if (!open && d?.open) d.close();
   }, [open]);
+  useEffect(() => {
+    if (!open || !dialog.current) return;
+    dialog.current.scrollTop = 0;
+    dialog.current.querySelector<HTMLElement>("#jk-dialog-title")?.focus({ preventScroll: true });
+  }, [open, step]);
 
   function quantity(id: string, delta: number) {
     setCart((current) => {
@@ -614,7 +619,7 @@ export function JkDeliciasGourmetPage({ standalone = false }: { standalone?: boo
           <div className="jk-dialog-head">
             <div>
               <p className="jk-kicker">PEDIDO JK · ETAPA {step} DE 3</p>
-              <h2 id="jk-dialog-title">
+              <h2 id="jk-dialog-title" tabIndex={-1}>
                 {step === 1
                   ? "Confira sua cesta"
                   : step === 2

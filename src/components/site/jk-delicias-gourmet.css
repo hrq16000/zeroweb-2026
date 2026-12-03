@@ -540,6 +540,7 @@
   background: var(--jk-cream);
   color: var(--jk-ink);
   overflow: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 16px 100px #39211650;
 }
 .jk-dialog::backdrop {
@@ -829,6 +830,7 @@
   }
   .jk-dialog {
     width: 100%;
+    max-width: 100%;
     max-height: 94dvh;
     margin: auto 0 0;
     border-radius: 16px 16px 0 0;

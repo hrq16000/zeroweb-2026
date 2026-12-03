@@ -2382,7 +2382,21 @@
         "Freight, stock, payment and operating hours to confirm; no automatic payment."
       ],
       "ownerRequired": [],
-      "lastUpdatedAt": "2026-12-02"
+      "lastUpdatedAt": "2026-12-02",
+      "assistedRelease": {
+        "status": "PUBLISHED",
+        "url": "https://jk-delicias-gourmet-0web.vercel.app/",
+        "deployment": "dpl_7Xj9zHGTeHZxCm77vqtiyoyvTTVG",
+        "evidence": [
+          "Public HTTP 200 and live browser review",
+          "Public POST /api/order returned 200, canonical subtotal 3250 cents and exact recipient",
+          "Local Playwright PASS 390/768/1440, intercepted handoff; no commercial message sent"
+        ],
+        "limitations": [
+          "Native persistence and official domain not yet validated",
+          "Merchant confirms freight, availability, timing and payment; no transactional checkout"
+        ]
+      }
     }
   }
 }
