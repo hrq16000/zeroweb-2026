@@ -1,52 +1,17 @@
-/**
- * "Projetos no ar" — vitrine dinâmica de 6 sites publicados em /portfolio/<slug>.
- *
- * A seleção é aleatória a cada carregamento. Para não quebrar a hidratação do
- * SSR, o servidor e o primeiro render do cliente usam sempre os 6 primeiros
- * itens do catálogo; o embaralhamento acontece depois da montagem.
- */
-import { useEffect, useState } from "react";
+/** Vitrine editorial determinística: SSR e hidratação usam a mesma seleção. */
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import { PortfolioCover } from "@/components/portfolio/PortfolioCover";
+import { HOME_SHOWCASE_SIZE, homeProjectPage, orderHomeProjects, type HomeProject } from "@/lib/home-project-selection";
 
-type CatalogItem = {
-  slug: string;
-  clientKey?: string;
-  title: string;
-  subtitle?: string;
-  segment?: string;
-  location?: string;
-  city?: string;
-  state?: string;
-  status?: string;
-  live?: boolean;
-  image?: string;
-  fallbackImage?: string;
-};
-
-const LIVE = (portfolioCatalog as CatalogItem[]).filter(
-  (item) => item.status === "published" && item.live !== false && Boolean(item.slug),
-);
-
-const COUNT = 6;
-
-function shuffle<T>(list: readonly T[]): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+const LIVE = orderHomeProjects(portfolioCatalog as HomeProject[]);
+const PAGE_COUNT = Math.ceil(LIVE.length / HOME_SHOWCASE_SIZE);
 
 export function ProjetosNoAr() {
-  const [items, setItems] = useState<CatalogItem[]>(() => LIVE.slice(0, COUNT));
-
-  useEffect(() => {
-    setItems(shuffle(LIVE).slice(0, COUNT));
-  }, []);
+  const [page, setPage] = useState(0);
+  const items = homeProjectPage(LIVE, page);
 
   if (items.length === 0) return null;
 
@@ -57,11 +22,11 @@ export function ProjetosNoAr() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">Projetos no ar</p>
             <h2 id="projetos-no-ar-title" className="mt-2 text-3xl lg:text-4xl font-display font-bold">
-              Sites publicados que você pode visitar agora
+              Projetos publicados que você pode visitar agora
             </h2>
             <p className="mt-3 text-muted-foreground max-w-2xl">
-              Uma amostra rotativa dos projetos hospedados pela 0WEB. A cada visita a lista muda —
-              abra qualquer um e navegue no site real do cliente.
+              Explore uma seleção de projetos apresentados pela 0WEB. Abra os exemplos e veja
+              diferentes aplicações de presença digital; a seleção não presume contratação comercial.
             </p>
           </div>
           <Link
@@ -72,7 +37,7 @@ export function ProjetosNoAr() {
           </Link>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul id="home-project-selection" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <li key={item.slug}>
               <Link
@@ -105,6 +70,21 @@ export function ProjetosNoAr() {
             </li>
           ))}
         </ul>
+        {PAGE_COUNT > 1 ? (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              aria-controls="home-project-selection"
+              onClick={() => setPage((current) => (current + 1) % PAGE_COUNT)}
+              className="min-h-11 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              {page + 1 === PAGE_COUNT ? "Voltar à primeira seleção" : "Ver mais projetos"}
+            </button>
+            <span role="status" className="text-sm text-muted-foreground">
+              Seleção {page + 1} de {PAGE_COUNT}
+            </span>
+          </div>
+        ) : null}
       </div>
     </section>
   );
