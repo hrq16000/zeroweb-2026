@@ -217,6 +217,10 @@ async function runTarget(target, viewport) {
       for (const image of await root.locator("img").all()) {
         await image.scrollIntoViewIfNeeded();
         try {
+          // Lazy images may start loading one rendering tick after scrolling.
+          // Wait for the real browser resource, not a synthetic success.
+          const handle = await image.elementHandle();
+          await page.waitForFunction(el => el.complete && el.naturalWidth > 0, handle, { timeout: 10000 });
           await image.evaluate((element) => element.decode());
         } catch { imageErrors.push(await image.getAttribute("src")); }
       }

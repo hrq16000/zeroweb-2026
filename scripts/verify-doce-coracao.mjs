@@ -84,9 +84,11 @@ try {
       for (const image of images) {
         const source = await image.getAttribute("src");
         await image.scrollIntoViewIfNeeded();
-        assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0),
-          "imagem não carregada: " + source);
-        await image.evaluate(el => el.decode());
+        try {
+          const handle = await image.elementHandle();
+          await page.waitForFunction(el => el.complete && el.naturalWidth > 0, handle, { timeout: 10000 });
+          await image.evaluate(el => el.decode());
+        } catch (error) { throw new Error("imagem não carregada/decodificada: " + source + " — " + error); }
       }
       assert.equal(await page.locator('[data-funnel-cta="portfolio"], [data-funnel-provider-trigger], iframe[data-funnel-provider="jotform"]').count(), 0, "sem captação comercial ou Jotform");
       assert.deepEqual(errors, [], "erros JavaScript");
