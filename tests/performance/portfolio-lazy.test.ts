@@ -204,3 +204,12 @@ describe("captura visual: aguardar imagem realmente decodificada", () => {
     expect(visual).toContain("requestAnimationFrame");
   });
 });
+
+describe("Paraíso: first paint do H1 medido como LCP", () => {
+  test("somente o título crítico usa first paint; os cards preservam MotionReveal", () => {
+    const page = read("src/components/site/ParaisoHotDogPage.tsx");
+    expect(page).toMatch(/<MotionFirstPaint>\s*<MotionReveal as="h1"[\s\S]*?heroHeadline[\s\S]*?<\/MotionReveal>\s*<\/MotionFirstPaint>/);
+    expect(page).toContain('as="article"');
+    expect(page).toContain('variant="up"');
+  });
+});
