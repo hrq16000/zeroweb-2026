@@ -1,6 +1,6 @@
 {
   "slug": "leticia-reiche",
-  "status": "R13_PREVIEW_ONLY_QA_AND_CLIENT_APPROVAL_PENDING",
+  "status": "PUBLIC_DEMO_AUTHORIZED_COMMERCIAL_PENDING",
   "sections": [
     {
       "section": "hero",
@@ -72,14 +72,14 @@
     "component": "src/components/site/LeticiaReichePreviewPage.tsx",
     "style": "src/components/site/leticia-reiche.css",
     "previewRoute": "src/routes/portfolio-preview.leticia-reiche.tsx",
-    "mode": "PREVIEW_ONLY_NO_FORM",
-    "publicRouteCreated": false,
+    "mode": "PUBLIC_DEMO_NO_FORM",
+    "publicRouteCreated": true,
     "formEnabled": false,
     "robots": "noindex,nofollow,noarchive,noimageindex",
     "privacy": "Nenhum dado é coletado; formulário, iframe, WhatsApp e agenda desativados.",
     "formProvider": null,
     "formUrl": null,
-    "formNotes": "Prévia estritamente demonstrativa: nenhum formulário, iframe, coleta de dados, reserva ou encaminhamento de mensagens está ativo.",
+    "formNotes": "Demonstração pública estritamente demonstrativa: nenhum formulário, iframe, coleta de dados, reserva ou encaminhamento está ativo.",
     "canonical": "https://0web.com.br/portfolio-preview/leticia-reiche"
   }
 }

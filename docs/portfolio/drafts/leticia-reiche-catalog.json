@@ -5,7 +5,7 @@
   "segment": "beleza",
   "projectType": "landing",
   "status": "draft",
-  "live": false,
+  "live": true,
   "city": "Belford Roxo",
   "state": "RJ",
   "tags": [
@@ -16,7 +16,7 @@
   ],
   "subtitle": "Demonstração de presença digital para manicure e pedicure",
   "location": "Belford Roxo — RJ (informado no briefing; não verificado)",
-  "badge": "Demonstração restrita",
+  "badge": "Demonstração pública não oficial",
   "image": "/images/leticia-reiche/social-og.svg",
   "fallbackImage": "/images/leticia-reiche/logo.svg",
   "metrics": "Sem formulário · sem contato · sem indexação",

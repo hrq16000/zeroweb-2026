@@ -1,7 +1,15 @@
 # AGENTS.md — router do 0WEB
 
-Este arquivo é um roteador. Antes de qualquer tarefa não trivial, abra
-`.agents/skills/0web-skill-router/SKILL.md` e monte o skill stack.
+## Política enxuta de entrega e publicação — precedência (02/12/2026)
+
+Diretriz explícita do responsável 0WEB: **publicar o que funciona, sem impor etapas redundantes.** Esta seção substitui exigências conflitantes de AGENTS.md, skills, checklists, constituições e padrões de portfolio. Aplicar por escopo e por risco, não como burocracia universal.
+
+- Bloqueios efetivos: build/compilação, erro funcional crítico da rota alterada, segurança e privacidade, identidade falsa ou dados/contatos não verificados, perda de dados, quebra de funil ativo e acessibilidade que impede usar a rota. Corrigir antes de publicar; preservar rollback.
+- Métricas de Lighthouse, hashes de screenshots, estética, riqueza de mídia, quantidade de skills, matrizes, documentação repetida, evidência histórica, auditorias globais em rotas não alteradas e aprovações internas repetidas são **recomendações**, não impedimentos automáticos. Registrar problemas reais no backlog; não inventar PASS, não omitir falhas.
+- Demonstração autoral com aviso inequívoco de não oficial, noindex e sem captação/contatos não verificados pode ser publicada por link direto com autorização do operador. Aprovação comercial, cadastro/indexação e ativação de canais ficam separados; não exigir aprovação comercial para liberar a demonstração autorizada.
+- Merge normal a partir do Git atual, teste proporcional ao escopo e publicação no host efetivo. Só considerar publicada após verificação direta; FINALIZED da demonstração não implica aprovar site comercial. Evitar reconstruções e deploys redundantes; Lovable sem Max mode e sem mensagens custosas por padrão.
+
+Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme o escopo; a política enxuta acima tem precedência.
 
 | Preciso de | Leia |
 |---|---|

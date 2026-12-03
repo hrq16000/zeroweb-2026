@@ -19,7 +19,7 @@ const careOptions: { name: Care; eyebrow: string; description: string; number: s
   },
 ];
 
-/** Preview-only editorial concept. No official identity, form, contact or booking is activated. */
+/** Public editorial demo, not an official business website. No official identity, form, contact or booking is activated. */
 export function LeticiaReichePreviewPage() {
   const [selectedCare, setSelectedCare] = useState<Care>("Manicure");
 
@@ -117,7 +117,7 @@ export function LeticiaReichePreviewPage() {
 
         <section className="lr-request" id="solicitar" aria-labelledby="lr-request-title">
           <div className="lr-request-paper">
-            <div className="lr-request-line"><MapPin size={17} aria-hidden="true" /><span>Localidade informada no briefing · a confirmar</span><span className="lr-request-line-end">PRÉVIA RESTRITA</span></div>
+            <div className="lr-request-line"><MapPin size={17} aria-hidden="true" /><span>Localidade informada no briefing · a confirmar</span><span className="lr-request-line-end">DEMONSTRAÇÃO PÚBLICA</span></div>
             <p className="lr-eyebrow">DEMONSTRAÇÃO SEM ATENDIMENTO ATIVO</p>
             <h2 id="lr-request-title">Esta prévia não recebe <em>solicitações.</em></h2>
             <p>Você selecionou {selectedCare.toLowerCase()}. Esta demonstração não coleta dados, não reserva horários e não encaminha mensagens à profissional.</p>

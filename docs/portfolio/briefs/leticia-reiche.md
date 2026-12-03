@@ -3,7 +3,7 @@
 ## Decisão R13
 
 **Estado:** Implementação preparada; homologação técnica e aprovação da profissional pendentes.  
-**Rota:** somente Preview (/portfolio-preview/leticia-reiche).  
+**Rota:** demonstração pública por link direto (/portfolio-preview/leticia-reiche), noindex.  
 **Publicação comercial:** não autorizada/documentada.  
 **Formulário, WhatsApp e coleta de dados:** desativados.
 
@@ -25,16 +25,16 @@ O telefone anteriormente citado foi removido deste registro e não é tratado co
 
 ## Implementação
 
-- Página visual responsiva preparada em rota protegida de Preview.
+- Página visual responsiva preparada em rota demonstrativa, sem captação.
 - Metadados com canonical e noindex,nofollow,noarchive,noimageindex.
 - Registro de catálogo em `docs/portfolio/drafts/leticia-reiche-catalog.json` (draft, live=false, indexable=false), fora da vitrine e das configurações públicas.
-- Manifesto restrito em `docs/portfolio/drafts/leticia-reiche-manifest.json`, fora do pipeline de clientes gerenciados; preserva o bloqueio de QA e aprovação escrita. A eventual promoção requer revisão do pipeline canônico completo.
+- Manifesto demonstrativo em `docs/portfolio/drafts/leticia-reiche-manifest.json`, fora do pipeline de clientes gerenciados; registra QA do candidato e separa demonstração pública de promoção comercial.
 - Sem formulário, iframe Jotform, agenda, WhatsApp, reserva ou coleta de dados.
 - Nenhum contato comercial é encaminhado.
 
 ## Aprovação comercial e QA
 
-A profissional deve aprovar por escrito o uso público do nome, da identidade conceitual e das informações do briefing. Até essa resposta, a demonstração permanece restrita e não indexável.
+Em 02/12/2026, o operador autorizou demonstração pública não oficial, não indexável e sem contato. A aprovação da profissional continua necessária para promoção comercial oficial.
 
 Capturas iniciais Chromium em 390/768/1440 concluídas no run 46294714447, job 141445957675 (artifact 15323830993), e inspecionadas. Incluído ajuste pontual de espaçamento da legenda, checagens de navegação/seleção, ausência de coleta e captura de página inteira para o próximo HEAD. Nenhuma baseline histórica regravada. O gate global segue exigido para integração.
 
