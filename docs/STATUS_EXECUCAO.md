@@ -1,3 +1,7 @@
+## 03/12/2026 — C1 catálogo e release
+
+- PR #592 integrada, merge `547276a601ff6275b0bf278bc832966035c0fb72`; QA funcional Doce Coração PASS, diferença estética de tablet preexistente registrada. PR #586 em reconciliação aditiva; card editorial Letícia e Vidraçaria sem ativação comercial. Evidências e pendências de publicação em [GROWTH_C1_CATALOGO_RELEASE_STATUS.md](GROWTH_C1_CATALOGO_RELEASE_STATUS.md).
+
 ## 03/12/2026 — Growth Engine F1 | descoberta universal de portfólios
 
 - **Código:** `0WEB-GROWTH-F1-CATALOGO-SEO-20261202`; PR #592, branch exclusiva. Nova diretriz expressa do operador substitui noindex dos portfólios públicos. MAIN de reconciliação `395b32d9cd93d6553095f6f61b8886a93ff5099b` inclui Relopar, correções JK, F2 estática e F6 autoridade. 108 registros: 100 published, 8 draft comerciais; todos explicitamente indexable=true; oito demos live=true.

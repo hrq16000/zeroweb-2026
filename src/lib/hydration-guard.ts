@@ -79,8 +79,20 @@ export const HYDRATION_GUARD_SCRIPT = `(function(){
   window.addEventListener('load', function(){
     setTimeout(function(){
       if (done) return;
-      var text = (document.body && document.body.innerText || '').trim();
-      var blank = text.length < 10;
+      var hasVisibleText = false;
+      if (document.body && document.createTreeWalker) {
+        var walker = document.createTreeWalker(document.body, 4, null);
+        var node;
+        while ((node = walker.nextNode())) {
+          var parent = node.parentElement;
+          if (parent && parent.closest && parent.closest('script,style,noscript,template,[hidden],[aria-hidden="true"]')) continue;
+          if (String(node.nodeValue || '').trim().length >= 10) {
+            hasVisibleText = true;
+            break;
+          }
+        }
+      }
+      var blank = !hasVisibleText;
       if (blank) {
         recover('blank_screen', 'tsr=' + !!(window.$_TSR) + ' blank=1');
       } else {

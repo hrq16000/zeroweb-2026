@@ -12,6 +12,8 @@ test("sitemap do portfólio é derivado do catálogo aprovado", () => {
   expect(paths).toContain("/portfolio/manu-pasteis");
   expect(paths).toContain("/portfolio/confeitaria-sabor-da-realeza");
   expect(paths).toContain("/portfolio/sao-francisco-pet-center"); // portfólio editorial 0WEB
+  expect(paths).toContain("/portfolio/vidracaria-california");
+  expect(paths).toContain("/portfolio-preview/leticia-reiche");
   expect(new Set(paths).size).toBe(paths.length);
 });
 

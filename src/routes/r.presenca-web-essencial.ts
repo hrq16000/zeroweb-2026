@@ -6,8 +6,10 @@ import {
   PWE_MOMENT_VALUES,
   PWE_PLAN_VALUES,
 } from "@/lib/presenca-web-essencial";
+import { persistPweLeadBackup } from "@/lib/pwe-lead-backup.server";
 
 const LeadSchema = z.object({
+  lead_id: z.string().uuid(),
   name: z.string().trim().min(2).max(100),
   whatsapp: z.string().trim().min(10).max(30),
   email: z.string().trim().email().max(254),
@@ -93,6 +95,7 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
         }
 
         const raw = {
+          lead_id: String(form.get("lead_id") ?? "").trim(),
           name: cleanLeadField(String(form.get("name") ?? ""), 100),
           whatsapp: String(form.get("whatsapp") ?? "").trim(),
           email: cleanLeadField(String(form.get("email") ?? ""), 254),
@@ -142,6 +145,32 @@ export const Route = createFileRoute("/r/presenca-web-essencial")({
         const destination = normalizePwePhone(whatsappNumber ?? "");
         if (destination.length < 10 || destination.length > 15) {
           return htmlResponse(503, "Canal de atendimento indisponível", "Não foi possível abrir o WhatsApp institucional neste momento. Tente novamente em instantes ou acesse 0web.com.br.");
+        }
+
+        const receivedAt = new Date().toISOString();
+        const backup = await persistPweLeadBackup({
+          lead_id: data.lead_id,
+          received_at: receivedAt,
+          name: data.name,
+          whatsapp: whatsappDigits,
+          email: data.email,
+          moment: data.moment,
+          plan: data.plan,
+          consent: data.consent,
+          consent_at: receivedAt,
+          landing_page: "https://0web.com.br/presenca-web-essencial",
+          utm_source: data.utm_source,
+          utm_medium: data.utm_medium,
+          utm_campaign: data.utm_campaign || "presenca-web-essencial",
+          utm_content: data.utm_content,
+        });
+        if (backup.status === "backup_pending") {
+          // Log apenas de status e ID técnico; nunca registrar PII, URL ou segredo.
+          console.warn("[pwe-lead-backup] backup_pending", {
+            lead_id: data.lead_id,
+            attempts: backup.attempts,
+            reason: backup.reason,
+          });
         }
 
         const message = buildPresencaWebMessage({

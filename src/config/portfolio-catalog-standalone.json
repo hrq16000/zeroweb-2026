@@ -9,7 +9,12 @@
     "live": true,
     "city": "São José dos Pinhais",
     "state": "PR",
-    "tags": ["hotel para pets", "creche pet", "banho e tosa", "pet center"],
+    "tags": [
+      "hotel para pets",
+      "creche pet",
+      "banho e tosa",
+      "pet center"
+    ],
     "subtitle": "Hotel, creche e banho e tosa para pets",
     "location": "Bom Jesus · São José dos Pinhais — PR",
     "badge": "Demonstração 0WEB",
@@ -17,5 +22,58 @@
     "fallbackImage": "/og-default.jpg",
     "metrics": "Projeto demonstrativo",
     "summary": "Projeto demonstrativo de site para o São Francisco Pet Center no Bom Jesus, São José dos Pinhais. Não é o site oficial do estabelecimento; a foto do card é ilustrativa."
+  },
+  {
+    "slug": "vidracaria-california",
+    "clientKey": "vidracaria-california",
+    "title": "Vidraçaria Califórnia",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "vidraçaria",
+      "box",
+      "vidros",
+      "espelhos",
+      "bairro alto"
+    ],
+    "subtitle": "Simulador de orçamento para uma vidraçaria no Bairro Alto",
+    "location": "Bairro Alto · Curitiba — PR",
+    "badge": "Demonstração 0WEB",
+    "image": "/images/vidracaria-california/capa-demonstracao.jpg",
+    "fallbackImage": "/og-default.jpg",
+    "metrics": "Projeto demonstrativo",
+    "summary": "Estudo independente da 0WEB para a Vidraçaria Califórnia, no Bairro Alto. Experimente um fluxo de orçamento para box, vidro e espelho sem enviar dados à loja.",
+    "indexable": true
+  },
+  {
+    "slug": "leticia-reiche",
+    "clientKey": "leticia-reiche",
+    "title": "Letícia Reiche — Manicure e Pedicure",
+    "segment": "beleza",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "city": "Belford Roxo",
+    "state": "RJ",
+    "tags": [
+      "manicure",
+      "pedicure",
+      "Belford Roxo",
+      "Rio de Janeiro"
+    ],
+    "subtitle": "Demonstração de presença digital para manicure e pedicure",
+    "location": "Belford Roxo — RJ (informado no briefing; não verificado)",
+    "badge": "Demonstração pública não oficial",
+    "image": "/images/leticia-reiche/social-og.svg",
+    "fallbackImage": "/images/leticia-reiche/logo.svg",
+    "metrics": "Sem formulário · sem contato · demonstração editorial indexável",
+    "summary": "Conceito visual autoral 0WEB, baseado em briefing ainda não confirmado. Não é site oficial e não recebe solicitações.",
+    "indexable": true,
+    "cityVerified": false,
+    "canonicalPath": "/portfolio-preview/leticia-reiche"
   }
 ]
