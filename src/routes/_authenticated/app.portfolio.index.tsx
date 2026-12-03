@@ -6,6 +6,11 @@ import {
   importPortfolioAdminProjects,
   listPortfolioAdminProjects,
 } from "@/lib/portfolio-admin.functions";
+import { PortfolioCommercialIntelligence } from "@/components/admin/PortfolioCommercialIntelligence";
+import {
+  COMMERCIAL_LABELS, PUBLICATION_LABELS, INDEX_LABELS, DESTINATION_LABELS,
+  commercialIndicators, intelligenceMatches, type CommercialIntelligence, type IntelligenceSources,
+} from "@/lib/portfolio-commercial-intelligence";
 import type { MergedProject } from "@/lib/portfolio-admin";
 import { PortfolioFunnelPanel } from "@/components/admin/PortfolioFunnelPanel";
 import { PortfolioCityConversionPanel } from "@/components/admin/PortfolioCityConversionPanel";
@@ -24,10 +29,11 @@ import {
 } from "@/lib/portfolio-experience";
 
 export const Route = createFileRoute("/_authenticated/app/portfolio/")({
+  head: () => ({ meta: [{ title: "Projetos e operação comercial · 0WEB Painel" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: PortfolioAdminList,
 });
 
-type Row = MergedProject & { driftFromSeed: string[]; projectKind?: "registry" | "managed" };
+type Row = MergedProject & { intelligence: CommercialIntelligence; driftFromSeed: string[]; projectKind?: "registry" | "managed" };
 
 const STATUS_STYLE: Record<string, string> = {
   COMPLETE: "bg-primary/10 text-primary",
@@ -43,6 +49,9 @@ function PortfolioAdminList() {
   const [rows, setRows] = useState<Row[]>([]);
   const [summary, setSummary] = useState<Record<string, number> | null>(null);
   const [query, setQuery] = useState("");
+  const [sources, setSources] = useState<IntelligenceSources | null>(null);
+  const [ops, setOps] = useState({ commercial: "all", publication: "all", index: "all", destination: "all", contact: "all" });
+  const indicators = useMemo(() => commercialIndicators(rows.map((row) => row.intelligence)), [rows]);
   const [status, setStatus] = useState("all");
   const [visual, setVisual] = useState("all");
   const [cover, setCover] = useState("all");
@@ -59,8 +68,12 @@ function PortfolioAdminList() {
     try {
       const res = await load();
       setRows(res.projects as Row[]);
+      setSources(res.intelligenceSources);
       setSummary(res.summary as unknown as Record<string, number>);
     } catch (e) {
+      setRows([]);
+      setSummary(null);
+      setSources(null);
       setError(e instanceof Error ? e.message : "Falha ao carregar projetos");
     } finally {
       setLoading(false);
@@ -101,6 +114,7 @@ function PortfolioAdminList() {
   const filtered = useMemo(
     () =>
       rows.filter((r) => {
+        if (!intelligenceMatches(r.intelligence, ops)) return false;
         if (status !== "all" && r.conformance.status !== status) return false;
         if (visual !== "all") {
           const vq = getVisualQuality(r.slug);
@@ -122,7 +136,7 @@ function PortfolioAdminList() {
           .filter(Boolean)
           .some((field) => norm(String(field)).includes(q));
       }),
-    [rows, query, status, visual, cover, experience, region, branch],
+    [rows, query, status, visual, cover, experience, region, branch, ops],
   );
 
   const onImport = async () => {
@@ -145,9 +159,9 @@ function PortfolioAdminList() {
         <div>
           <h1 className="font-display text-3xl font-bold">Projetos do portfólio</h1>
           <p className="mt-1 max-w-[70ch] text-sm text-muted-foreground">
-            Administração dos {rows.length || 68} projetos de <code>/portfolio/:slug</code>. Estrutura
+            Administração dos {loading ? "…" : rows.length} projetos de <code>/portfolio/:slug</code>. Estrutura
             (slug, componente, rota) vem dos registries versionados; conteúdo, SEO, assets e publicação
-            são editáveis aqui. Contatos de clientes continuam apenas no funil, no servidor.
+            são editáveis aqui. Dados comerciais e contatos ficam restritos à administração.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -176,14 +190,14 @@ function PortfolioAdminList() {
 
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div className="relative">
+        <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             aria-label="Buscar projeto"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar por nome, slug, cidade…"
-            className="min-h-11 w-72 rounded-md border border-input bg-background pl-9 pr-3 text-sm"
+            className="min-h-11 w-full max-w-72 rounded-md border border-input bg-background pl-9 pr-3 text-sm"
           />
         </div>
         <select
@@ -281,6 +295,45 @@ function PortfolioAdminList() {
         </Link>
       </div>
 
+      <section className="mt-6 space-y-3 rounded-xl border border-border bg-card p-4" aria-labelledby="commercial-360">
+        <h2 id="commercial-360" className="font-display text-xl font-semibold">Operação comercial 360°</h2>
+        <p className="text-sm text-muted-foreground">Dados reais da lista inteira. Publicação técnica não equivale a contratação. Nenhuma situação comercial é inferida dos leads.</p>
+        {!loading && sources && <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+            {[
+              ["Publicação registrada", indicators.publicationRegistered],
+              ["Contato não confirmado", sources.revisions ? indicators.contactUnconfirmed : "Indisponível"],
+              ["Sem redirecionamento", indicators.noRedirect],
+              ["Apresentações pendentes", sources.commercial ? indicators.pendingPresentation : "Indisponível"],
+              ["Comercial sem registro", sources.commercial ? indicators.unknownCommercial : "Indisponível"],
+              ["Sites comerciais ativos", sources.commercial ? indicators.activeCommercial : "Indisponível"],
+            ].map(([label, value]) => <div key={label} className="min-w-0 rounded-md border border-border p-3">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="mt-1 break-words text-lg font-semibold tabular-nums">{value}</dd>
+            </div>)}
+          </dl>
+          {(!sources.commercial || !sources.indexing || !sources.revisions) && <p role="alert" className="rounded-md border border-border p-3 text-sm">Fonte indisponível: {[
+            !sources.commercial && "histórico comercial",
+            !sources.indexing && "monitor de indexação",
+            !sources.revisions && "revisões de contato",
+          ].filter(Boolean).join(", ")}. Dados ausentes não são confirmação; atualize para tentar novamente.</p>}
+        </>}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {([
+            ["commercial", "Situação comercial", { unknown: "Sem registro", ...COMMERCIAL_LABELS }],
+            ["publication", "Publicação", PUBLICATION_LABELS],
+            ["index", "Indexação", INDEX_LABELS],
+            ["destination", "Destino do funil", DESTINATION_LABELS],
+            ["contact", "Contato", { confirmed: "Confirmado", unconfirmed: "Sem confirmação" }],
+          ] as const).map(([key, label, options]) => <label key={key} className="min-w-0 text-sm font-medium">{label}
+            <select className="mt-1 min-h-11 w-full rounded-md border border-input bg-background px-2 text-sm" value={ops[key]} onChange={(event) => setOps((prev) => ({ ...prev, [key]: event.target.value }))}>
+              <option value="all">Todos</option>
+              {Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+            </select>
+          </label>)}
+        </div>
+        <p role="status" className="text-sm text-muted-foreground">{loading ? "Carregando…" : `${filtered.length} de ${rows.length} projetos nos filtros`}</p>
+      </section>
       {summary && (
         <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
           {[
@@ -344,19 +397,19 @@ function PortfolioAdminList() {
       {loading && <p className="mt-6 text-sm text-muted-foreground">Carregando projetos…</p>}
 
       <div className="mt-6 space-y-2">
-        {filtered.map((p) => (
-          <Link
-            key={p.slug}
-            to={p.projectKind === "managed" ? "/app/portfolio/novo" : "/app/portfolio/$slug"}
-            params={p.projectKind === "managed" ? undefined : { slug: p.slug }}
-            search={p.projectKind === "managed" ? { slug: p.slug } : undefined}
-            className="block rounded-xl border border-border bg-card p-4 transition hover:border-primary"
-          >
+        {!loading && filtered.map((p) => (
+          <article key={p.slug} className="min-w-0 rounded-xl border border-border bg-card p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="truncate font-medium">{p.displayName}</h2>
+                <h2 className="break-words font-medium">{p.displayName}</h2>
+                <Link
+                  to={p.projectKind === "managed" ? "/app/portfolio/novo" : "/app/portfolio/$slug"}
+                  params={p.projectKind === "managed" ? undefined : { slug: p.slug }}
+                  search={p.projectKind === "managed" ? { slug: p.slug } : undefined}
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline"
+                >Gerenciar projeto</Link>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  /portfolio/{p.slug} · {p.segment || "sem segmento"} · {p.city || "sem cidade"}
+                  /portfolio/{p.slug} · {p.segment || "sem segmento"} · {[p.city, p.state].filter(Boolean).join(" — ") || "sem localização"}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -404,9 +457,10 @@ function PortfolioAdminList() {
             {p.conformance.issues.length > 0 && (
               <p className="mt-2 text-xs text-muted-foreground">{p.conformance.issues.join(", ")}</p>
             )}
-          </Link>
+            <PortfolioCommercialIntelligence key={p.intelligence.commercialEventId ?? "unrecorded"} slug={p.slug} name={p.displayName} data={p.intelligence} shareCopy={p.shareCopy} reload={fetchData} />
+          </article>
         ))}
-        {!loading && filtered.length === 0 && (
+        {!loading && !error && filtered.length === 0 && (
           <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
             Nenhum projeto encontrado com os filtros atuais.
           </div>
