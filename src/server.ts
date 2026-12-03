@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError, isClientAbortError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { applySecurityHeaders } from "./lib/security-headers";
+import { applyStagingNoindex } from "./lib/staging-seo-headers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -48,6 +49,14 @@ async function normalizeCatastrophicSsrResponse(
   });
 }
 
+function allowIndexableLocalAudit(env: unknown): boolean {
+  const workerEnv = env as { LHCI_ALLOW_INDEXABLE_LOCAL?: unknown } | null;
+  return (
+    workerEnv?.LHCI_ALLOW_INDEXABLE_LOCAL === "1" ||
+    (typeof process !== "undefined" && process.env?.LHCI_ALLOW_INDEXABLE_LOCAL === "1")
+  );
+}
+
 function protectSsrHtml(response: Response): Response {
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return response;
@@ -72,15 +81,20 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response, request);
-      return applySecurityHeaders(protectSsrHtml(normalized));
+      return applyStagingNoindex(
+        applySecurityHeaders(protectSsrHtml(normalized)),
+        request,
+        { allowIndexableLocal: allowIndexableLocalAudit(env) },
+      );
     } catch (error) {
       // Cliente fechou a conexão no meio do stream: não é falha da aplicação.
       if (isClientAbortError(error)) return new Response(null, { status: 499 });
       console.error(error);
-      return new Response(renderErrorPage(), {
+      const errorResponse = applySecurityHeaders(new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      }));
+      return applyStagingNoindex(errorResponse, request);
     }
   },
 };

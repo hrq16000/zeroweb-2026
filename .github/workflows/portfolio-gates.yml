@@ -159,6 +159,21 @@ jobs:
             if [ "$IMAGE_VALIDATORS_ONLY" = true ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
+
+            # Escopo exclusivo da campanha PWE: não executar pop-ups/funis
+            # de portfólios. A campanha tem E2E próprio em 375/390/768/1440.
+            PWE_ONLY=true
+            PWE_CODE_CHANGED=false
+            if [ -z "$FILES" ]; then PWE_ONLY=false; fi
+            while IFS= read -r FILE; do
+              case "$FILE" in
+                docs/LP_PRESENCA_WEB_ESSENCIAL_STATUS.md|docs/skills/CHANGELOG.md|apps-script/pwe-leads/README.md) ;;
+                .github/workflows/e2e-hydration.yml|.github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|apps-script/pwe-leads/Code.gs|apps-script/pwe-leads/appsscript.json|package.json|scripts/playwright-pwe-mobile.mjs|scripts/preview-prod.mjs|src/components/site/TelemetryPageView.tsx|src/components/site/GlobalAppShell.tsx|src/components/site/PweDialogs.tsx|src/lib/contact.server.ts|src/lib/hydration-guard.ts|src/lib/operational-contact.test.ts|src/lib/pwe-lead-backup.server.ts|src/lib/pwe-lead-backup.server.test.ts|src/lib/staging-seo-headers.ts|src/lib/staging-seo-headers.test.ts|src/lib/telemetry-v2.ts|src/lib/telemetry-v2.test.ts|src/routes/presenca-web-essencial.tsx|src/routes/servicos.gestao-redes-sociais.tsx|src/routes/r.presenca-web-essencial.ts|'src/routes/servicos.$slug.tsx'|'src/routes/portfolio.$slug.tsx'|src/routes/portfolio.index.tsx|'src/routes/blog.$slug.tsx'|src/routes/servicos.index.tsx|src/routes/__root.tsx|src/server.ts|src/styles/pwe.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/pwe-critical-css.test.ts|tests/portfolio/e2e-scope.test.ts|tests/performance/portfolio-lazy.test.ts|tests/performance/shared-root-deferred-modules.test.ts|src/components/site/RedesSimulator.tsx|src/components/site/ServicesWebMcpRegistration.tsx|src/styles/services.css|tests/performance/services-critical-css.test.ts) PWE_CODE_CHANGED=true ;;
+                *) PWE_ONLY=false ;;
+              esac
+            done < <(printf '%s\n' "$FILES")
+            if [ "$PWE_CODE_CHANGED" != true ]; then PWE_ONLY=false; fi
+            if [ "$PWE_ONLY" = true ]; then ONLY=""; fi
           fi
           NAVIGATION_ONLY=false
           if [ "$ONLY" = "home,portfolio-index" ]; then
@@ -167,9 +182,12 @@ jobs:
           fi
           echo "only=$ONLY" >> "$GITHUB_OUTPUT"
           echo "nav_only=$NAVIGATION_ONLY" >> "$GITHUB_OUTPUT"
+          echo "pwe_only=$PWE_ONLY" >> "$GITHUB_OUTPUT"
           echo "services_only=$SERVICE_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
           echo "admin_images_only=$ADMIN_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
-          if [ "$NAVIGATION_ONLY" = true ]; then
+          if [ "$PWE_ONLY" = true ]; then
+            echo "escopo E2E: PWE-only (portfolio popups/funnels skipped; responsive E2E 375/390/768/1440)"
+          elif [ "$NAVIGATION_ONLY" = true ]; then
             echo "escopo E2E: institutional-navigation (portfolio popup/funnels skipped)"
           else
             echo "escopo E2E: ${ONLY:-global}"
@@ -177,14 +195,14 @@ jobs:
           echo "exclusivo imagens-servicos=$SERVICE_IMAGES_ONLY"
 
       - name: Pop-up único em /portfolio/$slug
-        if: steps.e2e-scope.outputs.nav_only != 'true'
+        if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
         env:
           POPUP_CONCURRENCY: 4
           POPUP_SLUGS: ${{ steps.e2e-scope.outputs.only }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-popup
 
       - name: Funis individuais de portfólio
-        if: steps.e2e-scope.outputs.nav_only != 'true'
+        if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
         env:
           E2E_ONLY_SLUGS: ${{ steps.e2e-scope.outputs.only }}
           # Dois contextos independentes; o gate de PR nunca grava leads externos.
@@ -290,6 +308,9 @@ jobs:
           if [ "$(node scripts/classify-sitemap-only-diff.mjs "$BASE" "$HEAD" || true)" = "sitemap-only" ]; then
             RUN=false
           fi
+          if [ "${{ steps.e2e-scope.outputs.pwe_only }}" = "true" ]; then
+            RUN=true
+          fi
 
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
 
@@ -310,6 +331,11 @@ jobs:
           # O classificador somente aceita o diff exato do plugin para Vercel.
           if [ "$VERCEL_MCP_GUARD_ONLY" = true ]; then
             VISUAL_ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
+          fi
+          if [ "${{ steps.e2e-scope.outputs.pwe_only }}" = "true" ]; then
+            # O shell global mudou: comparar duas superfícies institucionais;
+            # a campanha é coberta pelo E2E responsivo dedicado.
+            VISUAL_ONLY="home,portfolio-index"
           fi
           # Main permanece global para todo diff visual; guard MCP nao altera DOM.
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "$VERCEL_MCP_GUARD_ONLY" != true ]; then

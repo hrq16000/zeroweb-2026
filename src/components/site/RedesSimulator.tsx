@@ -94,10 +94,11 @@ export function RedesSimulator() {
           <div className="mt-6 space-y-5">
             {/* Nicho */}
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+              <label htmlFor="redes-simulator-nicho" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                 <Hash className="w-3.5 h-3.5" /> Seu nicho
               </label>
               <select
+                id="redes-simulator-nicho"
                 value={nicho}
                 onChange={(e) => setNicho(e.target.value)}
                 className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium focus:ring-2 focus:ring-primary outline-none"
@@ -110,11 +111,12 @@ export function RedesSimulator() {
 
             {/* Canais */}
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+              <label htmlFor="redes-simulator-canais" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
                 <span className="flex items-center gap-2"><Users className="w-3.5 h-3.5" /> Quantas redes quer ativar</span>
                 <span className="text-primary font-bold text-base">{canais}</span>
               </label>
               <input
+                id="redes-simulator-canais"
                 type="range"
                 min={1}
                 max={4}
