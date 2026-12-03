@@ -25,9 +25,8 @@ export const Route = createFileRoute("/_authenticated/app/leads/por-portfolio")(
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>) => ({
-    vista: search.vista === "vidracaria" ? "vidracaria" as const : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { vista?: "vidracaria" } =>
+    search.vista === "vidracaria" ? { vista: "vidracaria" } : {},
   component: function RequestsPage() {
     const { vista } = Route.useSearch();
     return vista === "vidracaria" ? <VidracariaInboxPage /> : <PortfolioRequestsPage />;
