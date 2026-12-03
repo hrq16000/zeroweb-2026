@@ -1,0 +1,35 @@
+# 0WEB C2 — Distribution Release Status
+
+Código: `0WEB-C2-DISTRIBUTION-RELEASE-20261203` · 03/12/2026
+PR de implementação: [#596](https://github.com/hrq16000/zeroweb-2026/pull/596).
+PR editorial: [#578](https://github.com/hrq16000/zeroweb-2026/pull/578), integrada em `ea72d755efc3c61803844c1bebca6e05cb204c8a` (cinco workflows verdes antes do merge).
+
+## Escopo integrado na candidata C2
+
+- Continuidade do motor original F4, HEAD de referência `f23d834da31d41005cec8e949d4d2b82745c254d`.
+- MAIN inicial atualizada: `547276a601ff6275b0bf278bc832966035c0fb72` (C1); depois da #578, merge normal sem conflitos reproduzido localmente com MAIN `ea72d755efc3c61803844c1bebca6e05cb204c8a`. Nenhum arquivo do delta F4 cruzava as 61 alterações da MAIN.
+- Cópia promocional individualizada, URL oficial/UTMs estritas, Web Share com URL separada, cancelamento sem cópia, fallback clipboard moderno/legado/manual acessível, descoberta cruzada e aviso não modal 0WEB.
+- CTA institucional usa o funil canônico existente; prioridade do funil do cliente preservada. Nenhum contato, preço, promoção, avaliação, resultado ou contratação inventados. Nenhuma publicação social, anúncio ou contratação.
+- O briefing oficial `docs/marketing/BRIEFING_OFICIAL_0WEB_SOCIAL_MEDIA_12_MESES.md` é referência editorial (Do Zero ao Digital, identidade e CTA ao site oficial, informações comprovadas, autorização de uso).
+- Sem alteração de catálogo, sitemap, canonical (C1), painel (C3), landing (C4), baseline/performance globais (C5), rotas individuais ou funil central. Nenhuma dependência nova, Max mode ou alteração de DNS.
+
+## Evidências
+
+- Head original: build-validate, Publication Gate e E2E hidratação aprovados; job de tipos, unitários, privacidade, marca e validadores aprovado. [portfolio-gates](https://github.com/hrq16000/zeroweb-2026/actions/runs/47046610382), etapa de distribuição aprovada no build real em Chromium (390/768/1440), antes da reconciliação. Lighthouse e os demais gates ainda não eram conclusivos nessa inspeção.
+- Evidência histórica: `docs/GROWTH_F4_DISTRIBUTION_STATUS.md` (fixture isolada local, sem alegar SSR/Production).
+- Após reconciliação: `bun test src/lib/portfolio-share.test.ts`: **10 PASS / 572 asserções**, incluindo todas as copies do catálogo atual (108 registros), UTMs e conteúdos específicos Catharine/JK; `node --check scripts/playwright-portfolio-distribution.mjs` e `git diff --check` PASS.
+- Gate de distribuição estendido apenas no próprio script: Catharine (cópia, share, cancelamento, fallback, copy manual, aviso), JK (clipboard real do Chromium, payload Web Share interceptado, fallback real de URL, descoberta, prioridade da cesta e fechamento). Viewports 390/768/1440, overflow e erros de hidratação. Não envia pedido, lead ou conteúdo externo. Resultado do head reconciliado deve ser lido nos checks da #596, não inferido das evidências anteriores.
+
+## Publicação e fonte de estado
+
+Antes do merge C2, os canários oficiais retornavam 200 e canonical próprio, porém o HTML não possuía o novo marcador `data-portfolio-share-controls`. O host efetivo é verificado separadamente da Vercel, cuja versão Production READY então registrada era `395b32d9cd93d6553095f6f61b8886a93ff5099b`. Uma rota 200 ou deployment READY isolado não comprova liberação C2.
+
+- [Catharine Lima Studio](https://0web.com.br/portfolio/catharine-lima-studio)
+- [JK Delícias Gourmet](https://0web.com.br/portfolio/jk-delicias-gourmet)
+- [PR #596 com checks, SHA de merge e registro pós-release](https://github.com/hrq16000/zeroweb-2026/pull/596)
+- [GitHub Actions](https://github.com/hrq16000/zeroweb-2026/actions)
+- [Vercel Production](https://vercel.com/msolus/zeroweb-2026/deployments)
+
+Os resultados posteriores (head final, CI, SHA MAIN, deployment efetivo e host oficial) serão registrados na PR e neste documento conforme comprovados, sem disparar deploy de documentação. Native share no Chromium headless testa a chamada e o payload, não o diálogo do sistema operacional. Não declarar aquisição de clientes nem sucesso de transação a partir desses testes.
+
+Rollback: revert normal da #596 e restauração da última versão estável do host pelo responsável, se necessário. Não reverter #578 (documentação independente).

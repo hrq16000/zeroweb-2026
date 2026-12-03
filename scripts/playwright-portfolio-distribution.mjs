@@ -82,7 +82,58 @@ for (const width of [390, 768, 1440]) {
     await popup.getByRole("button", { name: "Fechar aviso" }).click();
     await popup.waitFor({ state: "hidden" });
     await ctx.close();
-    console.log(`PASS distribution ${width}px: copy, native, cancel, link, legacy, manual, popup, no hydration errors observed`);
+
+    // Segundo canário: clipboard real do Chromium e prioridade da cesta JK.
+    // A API nativa de compartilhamento é interceptada localmente: nenhum envio.
+    const jkCtx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce", permissions: ["clipboard-read", "clipboard-write"] });
+    const jk = await jkCtx.newPage();
+    const jkErrors = [];
+    jk.on("pageerror", error => jkErrors.push(error.message));
+    await jk.addInitScript(() => {
+      try { localStorage.setItem("0web_consent_v1", JSON.stringify({decided:true,analytics_storage:"denied",ad_storage:"denied",functionality_storage:"granted"})); } catch {}
+      window.__jkShare = null;
+      window.__jkFallback = false;
+      Object.defineProperty(navigator, "share", { configurable: true, value: async data => {
+        if (window.__jkFallback) throw new DOMException("Unsupported", "NotSupportedError");
+        window.__jkShare = data;
+      }});
+      Object.defineProperty(navigator, "canShare", { configurable: true, value: () => true });
+    });
+    const jkSlug = "jk-delicias-gourmet";
+    const jkUrl = `https://0web.com.br/portfolio/${jkSlug}?utm_source=instagram&utm_medium=social`;
+    const jkResponse = await jk.goto(`${base}/portfolio/${jkSlug}?utm_source=instagram&utm_medium=social&0web_overlays_off=1`, { waitUntil: "domcontentloaded" });
+    assert.equal(jkResponse?.status(), 200);
+    const jkCopy = jk.getByRole("button", { name: /Copiar divulgação de JK Delícias Gourmet/i }).first();
+    const jkShare = jk.getByRole("button", { name: /Compartilhar link: JK Delícias Gourmet/i }).first();
+    await jkCopy.waitFor({ state: "visible", timeout: 30000 });
+    await jkCopy.click();
+    await jk.waitForFunction(async () => (await navigator.clipboard.readText()).includes("Pães caseiros"));
+    const jkPromo = await jk.evaluate(() => navigator.clipboard.readText());
+    assert.ok(jkPromo.includes(jkUrl));
+    assert.match(jkPromo, /Entrega e retirada a combinar com a JK/);
+    assert.ok(!jkPromo.includes("Molde F1"));
+    await jkShare.click();
+    await jk.waitForFunction(() => window.__jkShare !== null);
+    const jkData = await jk.evaluate(() => window.__jkShare);
+    assert.equal(jkData.url, jkUrl);
+    assert.ok(!jkData.text.includes(jkUrl));
+    await jk.evaluate(() => { window.__jkFallback = true; });
+    await jkShare.click();
+    await jk.waitForFunction(async url => (await navigator.clipboard.readText()) === url, jkUrl);
+    assert.ok(await jk.getByRole("navigation", { name: "Projetos relacionados" }).first().locator("a").count() > 0);
+    assert.equal(await jk.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false);
+    await jk.goto(`${base}/portfolio/${jkSlug}?force_0web_popup_qa=1`, { waitUntil: "domcontentloaded" });
+    const jkPopup = jk.getByTestId("portfolio-upsell").first();
+    await jkPopup.waitFor({ state: "visible", timeout: 30000 });
+    const cart = jk.locator('[data-cta-location="floating-cart"]');
+    await cart.click();
+    await jk.locator("dialog.jk-dialog[open]").waitFor({ state: "visible" });
+    await jkPopup.waitFor({ state: "hidden" });
+    await jk.getByRole("button", { name: "Fechar pedido" }).click();
+    await jk.locator("dialog.jk-dialog[open]").waitFor({ state: "hidden" });
+    assert.deepEqual(jkErrors.filter(error => /hydrat|React error/i.test(error)), []);
+    await jkCtx.close();
+    console.log(`PASS distribution ${width}px: Catharine copy/native/cancel/link/legacy/manual/popup; JK real clipboard/native/link/related/cart priority; no hydration errors observed`);
   } finally {
     await browser.close();
   }

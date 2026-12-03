@@ -94,3 +94,15 @@ test("cada mensagem pública efetiva tem sua URL própria e assinatura", () => {
     expect(payload.text, item.slug).not.toContain(payload.url);
   }
 });
+
+test("mantém JK individualizada, sem prometer entrega ou pagamento", () => {
+  const payload = buildPortfolioSharePayload("jk-delicias-gourmet", "JK Delícias Gourmet", undefined,
+    "?utm_source=instagram&utm_medium=social&fbclid=ignored")!;
+  expect(payload.promotion).toContain("Pães caseiros");
+  expect(payload.promotion).toContain("Colônia Rio Grande");
+  expect(payload.promotion).toContain("Entrega e retirada a combinar com a JK");
+  expect(payload.promotion).not.toContain("Molde F1");
+  expect(payload.url).toBe("https://0web.com.br/portfolio/jk-delicias-gourmet?utm_source=instagram&utm_medium=social");
+  expect(payload.text).not.toContain("https://");
+  expect(payload.promotion.match(/https:\/\//g)).toHaveLength(1);
+});

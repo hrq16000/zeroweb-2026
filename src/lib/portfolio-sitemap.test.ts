@@ -3,6 +3,8 @@ import {
   buildApprovedPortfolioEntries,
   normalizePortfolioSitemapOverride,
 } from "./portfolio-sitemap.server";
+import { PORTFOLIO_PROTOTYPES } from "./portfolio-site-registry";
+import portfolioCatalog from "@/config/portfolio-catalog.json";
 
 test("sitemap do portfólio é derivado do catálogo aprovado", () => {
   const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
@@ -57,8 +59,43 @@ test("sitemap e meta robots concordam mesmo com published=true em rascunho/impor
     .not.toContain("/portfolio/managed-qa-lifecycle");
 });
 
-test("Dona Garimpeira permanece fora do sitemap enquanto o registro for draft", () => {
+test("Dona Garimpeira integra o sitemap como apresentação editorial autorizada", () => {
   const paths = buildApprovedPortfolioEntries().map((entry) => entry.path);
-  expect(paths).not.toContain("/portfolio/dona-garimpeira-brecho");
+  expect(paths).toContain("/portfolio/dona-garimpeira-brecho");
   expect(new Set(paths).size).toBe(paths.length);
+});
+
+test("noindex explícito prevalece sobre publicação de catálogo e override runtime", () => {
+  const slug = "manu-pasteis";
+  const path = `/portfolio/${slug}`;
+  const catalog = [{ slug, status: "published", live: true, indexable: false }];
+  expect(buildApprovedPortfolioEntries([], catalog).map((entry) => entry.path)).not.toContain(path);
+  expect(buildApprovedPortfolioEntries([{ slug, published: true }], catalog).map((entry) => entry.path)).not.toContain(path);
+  expect(buildApprovedPortfolioEntries([], [{ ...catalog[0], indexable: true }]).map((entry) => entry.path)).toContain(path);
+});
+
+test("F1 — todo catálogo público consta uma vez no sitemap, inclusive demos", () => {
+  const drafts = portfolioCatalog.filter((item) => item.status === "draft");
+  expect(drafts.map(({slug}) => slug)).toContain("relopar");
+  expect(drafts.map(({slug}) => slug)).toContain("dona-garimpeira-brecho");
+  const overrides = drafts.map(({slug}) => normalizePortfolioSitemapOverride({ slug, published: false, lifecycle_status: "draft" }));
+  const paths = buildApprovedPortfolioEntries(overrides).map((entry) => entry.path);
+  for (const item of portfolioCatalog) {
+    expect(paths.filter((path) => path === `/portfolio/${item.slug}`)).toHaveLength(1);
+    expect(item.indexable).toBe(true);
+  }
+  for (const item of drafts) expect(item.live).toBe(true);
+  expect(PORTFOLIO_PROTOTYPES.every(site => site.indexable)).toBe(true);
+  expect(paths).toContain("/portfolio-preview/leticia-reiche");
+  expect(paths).not.toContain("/portfolio-preview/agropet-filt");
+  expect(paths).not.toContain("/portfolio-preview/dona-garimpeira-brecho");
+  expect(paths).not.toContain("/app");
+  expect(new Set(paths).size).toBe(paths.length);
+});
+
+test("allowlist editorial não sobrepõe veto explícito do catálogo", () => {
+  const slug = "sao-francisco-pet-center";
+  const catalog = [{ slug, status: "draft", live: true, indexable: false }];
+  const entries = buildApprovedPortfolioEntries([{ slug, published: true }], catalog);
+  expect(entries.map((entry) => entry.path)).not.toContain(`/portfolio/${slug}`);
 });

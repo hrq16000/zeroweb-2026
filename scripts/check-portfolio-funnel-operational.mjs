@@ -20,6 +20,8 @@ const json = process.argv.includes("--json");
 const clients = JSON.parse(readFileSync("src/config/portfolio-clients.json", "utf8"));
 const contactConfig = JSON.parse(readFileSync("src/config/portfolio-whatsapp.json", "utf8"));
 const contacts = contactConfig?.contacts ?? {};
+const staticOverrides = JSON.parse(readFileSync("src/config/portfolio-global-config.json", "utf8")).overrides ?? {};
+const catalog = JSON.parse(readFileSync("src/config/portfolio-catalog.json", "utf8"));
 const ledger = JSON.parse(readFileSync("src/config/portfolio-funnel-destinations.json", "utf8")).entries ?? {};
 
 const VARIANTS = [
@@ -58,6 +60,17 @@ for (const c of clients) {
   const declared = c.funnelVariant ?? null;
   const variant = found[0] ?? declared ?? "NONE";
   const directContact = DIRECT_CONTACT.test(src);
+  if (staticOverrides[c.clientKey]?.staticPresentation === true) {
+    const item = catalog.find((entry) => entry.slug === c.slug);
+    // Explicitly authorized demo only: no conversion or collect/redirect UI; editorial indexing is independent.
+    // Keep the backend/legacy registered destinations unchanged for future validation.
+    const declaredStatic = src.includes(`data-client-key="${c.clientKey}"`) && src.includes('data-portfolio-conversion="static-info"');
+    const noCapture = found.length === 0 && !/<(?:form|iframe)\b|data-funnel-cta|form\.jotform\.com/.test(src);
+    rows.push({ slug: c.slug, clientKey: c.clientKey, variant: "static_info", directContact,
+      contactEntry: Object.prototype.hasOwnProperty.call(contacts, c.clientKey), delivery: "INFORMATION_ONLY",
+      ok: declaredStatic && noCapture && !directContact && staticOverrides[c.clientKey]?.contactFloating?.enabled === false && item?.status === "draft" && (item.indexable !== true || item.live === true) });
+    continue;
+  }
   const contactEntry = Object.prototype.hasOwnProperty.call(contacts, c.clientKey);
   const whatsapp = contactEntry ? contacts[c.clientKey]?.whatsapp : undefined;
   const configured = validWhatsApp(whatsapp);
@@ -124,7 +137,7 @@ const adminReadsOrWritesLegacyPrivateTable = privateTableReadOrWrite.test(destin
 
 const structural = [
   ["lead salvo antes de resolver destino", leadInsert >= 0 && destinationLookup >= 0 && leadInsert < destinationLookup],
-  ["Infinito Spa captures contact details and stores the correct client/source", infinitoLeadForm.includes("name: name.trim()") && infinitoLeadForm.includes("phone: phone.trim()") && infinitoPage.includes('clientKey="infinito-spa"') && infinitoLeadForm.includes("clientKey,") && infinitoLeadForm.includes('source: `portfolio:${clientKey}`') && infinitoLeadForm.includes("submitInfinitoSpaPublicLead") && whatsappRoute.includes('token === "portfolio-infinito-spa"') && whatsappRoute.includes('return handleInfinitoSpaWhatsAppRedirect(request)') &&
+  ["Infinito Spa captures contact details and stores the correct client/source", infinitoLeadForm.includes("name: name.trim()") && infinitoLeadForm.includes("phone: phone.trim()") && (infinitoPage.includes('clientKey="infinito-spa"') || (staticOverrides["infinito-spa"]?.staticPresentation === true && infinitoPage.includes('data-client-key="infinito-spa"') && infinitoPage.includes('data-portfolio-conversion="static-info"'))) && infinitoLeadForm.includes("clientKey,") && infinitoLeadForm.includes('source: `portfolio:${clientKey}`') && infinitoLeadForm.includes("submitInfinitoSpaPublicLead") && whatsappRoute.includes('token === "portfolio-infinito-spa"') && whatsappRoute.includes('return handleInfinitoSpaWhatsAppRedirect(request)') &&
     readFileSync("src/lib/infinito-spa-whatsapp.server.ts", "utf8").includes('resolveVersionedPortfolioWhatsApp("infinito-spa")')],
   ["token só é criado quando existe destino", /destinationConfigured\s*\n?\s*\?\s*await createWhatsAppRedirectToken|channel !== "CONFIGURED"/.test(funnelFns)],
   ["portfolio sem número conclui sem recuperação obrigatória", funnelFns.includes("requiresRecoveryContact: clientKey ? false") && funnelFns.includes("leadOnly: !destinationConfigured") && funnelFns.includes("requiresRecoveryContact: false")],

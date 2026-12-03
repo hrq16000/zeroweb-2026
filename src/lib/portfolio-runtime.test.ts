@@ -46,6 +46,17 @@ describe("resolver de runtime do portfólio", () => {
     expect(protectedByRegistry.robots).toBe("noindex,nofollow");
   });
 
+  it("demonstração editorial não promove o estado comercial nem adota canonical divergente", () => {
+    const ov = sanitizePortfolioRuntimeRow("paulo-mestre-de-obras", {
+      lifecycle_status: "draft", published: false, canonical_url: "https://0web.com.br/portfolio/outro",
+    });
+    const eff = applyPortfolioRuntime({ ...base, lifecycle: "draft", published: false, indexable: true, editorialIndexable: true }, ov);
+    expect(eff.robots).toContain("index,follow");
+    expect(eff.published).toBe(false);
+    expect(eff.lifecycle).toBe("draft");
+    expect(eff.canonicalUrl).toBe(base.canonicalUrl);
+  });
+
   it("override do banco tem precedência sobre o registry", () => {
     const ov = sanitizePortfolioRuntimeRow("paulo-mestre-de-obras", {
       seo_title: "Novo título administrado",
