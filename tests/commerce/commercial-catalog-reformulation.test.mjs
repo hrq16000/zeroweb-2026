@@ -52,3 +52,13 @@ test("content creation is a quote, not a discount or management package", () => 
   assert.match(content.exclusions.join(" "), /Publicação, agendamento e gestão/);
   assert.deepEqual(SOCIAL_MEDIA_OFFERS.filter((o) => o.mode === "fixed").map((o) => o.price), [150, 300]);
 });
+
+test("website comparison follows actual Express and Pro offers, not obsolete price or ranking promises", () => {
+  const comparison = read("src/routes/planos-comparativo.tsx");
+  assert.match(comparison, /a partir de R\$ 499/);
+  assert.match(comparison, /a partir de R\$ 7\.900/);
+  assert.doesNotMatch(comparison, /R\$ 1\.500|24h|24 horas|ranking Google 1–5|CWV 95\+/);
+  const plans = read("src/routes/planos.tsx");
+  assert.match(plans, /verba de até R\$ 5 mil à parte/);
+  assert.match(plans, /context=\{\{ "Plano": p.name/);
+});

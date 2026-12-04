@@ -8,7 +8,7 @@ import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
 const TITLE = "Comparativo Site START vs PRO vs ENTERPRISE · 0WEB";
 const DESC =
-  "Compare lado a lado os planos Site Express (START), Site Pro (PRO) e Enterprise. Páginas, SEO, meta de ranking, suporte, prazo de entrega e preço — tudo transparente para você escolher o tier certo.";
+  "Compare lado a lado os planos Site Express (START), Site Pro (PRO) e Enterprise. Páginas, SEO, estratégia de busca, suporte, prazo de entrega e preço — tudo transparente para você escolher o tier certo.";
 const URL = absUrl("/planos-comparativo");
 
 type Tier = {
@@ -26,8 +26,8 @@ const TIERS: Tier[] = [
   {
     id: "start",
     name: "Site START",
-    tagline: "Express · landing pronta em 24h",
-    price: "a partir de R$ 1.500",
+    tagline: "Express · site profissional chave-na-mão",
+    price: "a partir de R$ 499",
     icon: Zap,
     ctaTo: "/servicos/site-express",
     ctaLabel: "Quero o START",
@@ -35,7 +35,7 @@ const TIERS: Tier[] = [
   {
     id: "pro",
     name: "Site PRO",
-    tagline: "10+ páginas com meta Google 1–5",
+    tagline: "10+ páginas com estratégia de SEO",
     price: "a partir de R$ 7.900",
     highlight: true,
     icon: Rocket,
@@ -61,17 +61,17 @@ type Row = {
 };
 
 const ROWS: Row[] = [
-  { feature: "Páginas custom", start: "1 landing", pro: "10+ páginas", enterprise: "ilimitadas" },
-  { feature: "Prazo de entrega", start: "24 horas", pro: "21 a 30 dias", enterprise: "60 a 120 dias" },
-  { feature: "SEO técnico (Schema, CWV 95+)", start: true, pro: true, enterprise: true },
+  { feature: "Páginas custom", start: "Escopo inicial", pro: "10+ páginas", enterprise: "Conforme projeto" },
+  { feature: "Prazo de entrega", start: "Após briefing", pro: "Conforme proposta", enterprise: "Conforme projeto" },
+  { feature: "SEO técnico conforme escopo", start: true, pro: true, enterprise: true },
   { feature: "Estratégia de palavras-chave", start: false, pro: true, enterprise: true },
-  { feature: "Meta de ranking Google 1–5", start: false, pro: true, enterprise: true },
+  { feature: "Estratégia de posicionamento (sem garantia de posição)", start: false, pro: true, enterprise: true },
   { feature: "Relatório mensal de posições", start: false, pro: true, enterprise: true },
   { feature: "Painel para editar conteúdo", start: "básico", pro: true, enterprise: "custom" },
   { feature: "Integrações (CRM, ERP, API)", start: false, pro: "Meta/GA4", enterprise: "sob medida" },
-  { feature: "Hospedagem inclusa", start: "1 ano", pro: "1 ano", enterprise: "incluída" },
+  { feature: "Hospedagem inclusa", start: "1 ano", pro: "1 ano", enterprise: "Conforme projeto" },
   { feature: "SSL + Anti-DDoS + Edge CDN", start: true, pro: true, enterprise: true },
-  { feature: "Suporte pós-entrega", start: "30 dias", pro: "6 meses", enterprise: "12 meses + SLA" },
+  { feature: "Suporte pós-entrega", start: "30 dias", pro: "6 meses", enterprise: "SLA conforme contrato" },
   { feature: "Ideal para", start: "campanhas pagas", pro: "ranquear no Google", enterprise: "operações críticas" },
 ];
 
@@ -107,7 +107,7 @@ function PlanosComparativo() {
               START, PRO ou ENTERPRISE — qual é o seu?
             </h1>
             <p className="mt-5 text-lg text-muted-foreground max-w-3xl mx-auto">
-              Comparação transparente lado a lado: páginas, SEO, suporte, prazo e investimento. Sem letra miúda.
+              Compare páginas, SEO, suporte, prazo e investimento. Os valores iniciais remetem aos serviços oficiais; o escopo final e adicionais são confirmados antes da execução.
             </p>
           </div>
         </section>
@@ -130,7 +130,7 @@ function PlanosComparativo() {
                   >
                     {t.highlight && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full bg-gradient-primary text-primary-foreground text-[11px] font-bold uppercase tracking-wider px-3 py-1">
-                        Mais escolhido
+                        Escopo ampliado
                       </span>
                     )}
                     <Icon className="w-7 h-7 text-primary" />

@@ -10,8 +10,8 @@ export const SITE_EXPRESS_FAQ: FaqQA[] = [
     a: "Após briefing e pagamento confirmados, nosso time monta o site sob medida e entrega chave-na-mão. Você não precisa mexer em nada.",
   },
   {
-    q: "Por que é tão mais barato que uma agência tradicional?",
-    a: "Nosso processo é enxuto: você manda um áudio no WhatsApp, nosso time produz e entrega — sem reuniões longas, sem orçamentos infinitos e sem retrabalho. Por isso conseguimos cobrar R$ 499 onde agência cobraria R$ 3.000+.",
+    q: "Como funciona o preço inicial do Site Express?",
+    a: "O Site Express tem processo enxuto e escopo inicial a partir de R$ 499. Após briefing, confirmamos o que está incluso; páginas, funcionalidades ou integrações adicionais são orçadas separadamente.",
   },
   {
     q: "Posso pedir alterações depois da entrega?",
@@ -27,7 +27,7 @@ export const SITE_EXPRESS_FAQ: FaqQA[] = [
   },
   {
     q: "O site funciona bem no celular?",
-    a: "100% mobile-first. Mais de 80% dos visitantes acessam pelo celular, então projetamos primeiro pro celular e depois adaptamos pro desktop. Carrega rápido e converte.",
+    a: "Sim. Projetamos primeiro para dispositivos móveis e adaptamos ao desktop, com atenção ao carregamento, à navegação e à conversão.",
   },
   {
     q: "Vocês integram com WhatsApp e Google?",
@@ -39,7 +39,7 @@ export const SITE_EXPRESS_FAQ: FaqQA[] = [
   },
   {
     q: "Como funciona o pagamento? Tem mensalidade?",
-    a: "R$ 499 é pagamento único, à vista no Pix ou parcelado no cartão. Não tem mensalidade. A partir do segundo ano, cobramos só uma anuidade simbólica de hospedagem e domínio (R$ 29/mês).",
+    a: "R$ 499 é pagamento único, à vista no Pix ou parcelado no cartão. Não tem mensalidade no primeiro ano. A partir do segundo ano, a renovação de hospedagem e domínio é R$ 29/mês, conforme as condições da contratação.",
   },
   {
     q: "Vocês fazem o conteúdo (textos e fotos) do site?",
