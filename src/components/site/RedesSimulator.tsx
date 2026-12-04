@@ -27,7 +27,7 @@ const OBJETIVOS: { id: Objetivo; t: string; d: string }[] = [
   { id: "autoridade", t: "Autoridade", d: "Ser referência no segmento" },
 ];
 
-type Scope = "artes-4" | "artes-8" | "reestruturacao" | "gestao";
+type Scope = "artes-4" | "artes-8" | "conteudo" | "reestruturacao" | "gestao";
 
 function recomenda(scope: Scope, canais: number) {
   const offer = SOCIAL_MEDIA_OFFERS.find((p) => p.id === scope) ?? SOCIAL_MEDIA_OFFERS[0];

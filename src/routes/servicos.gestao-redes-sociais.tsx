@@ -15,7 +15,7 @@ import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import {
   SOCIAL_MEDIA_OFFERS as PLANS,
-  SOCIAL_MEDIA_DESCRIPTION,
+  SOCIAL_MEDIA_SEO_DESCRIPTION,
   SOCIAL_MEDIA_FAQ as FAQ,
   socialOfferPrice,
   type SocialMediaOffer,
@@ -25,7 +25,7 @@ const RedesSimulator = lazy(() =>
   import("@/components/site/RedesSimulator").then(({ RedesSimulator }) => ({ default: RedesSimulator })),
 );
 const TITLE = "Artes para Instagram e Gestão de Redes Sociais · 0WEB";
-const DESC = SOCIAL_MEDIA_DESCRIPTION;
+const DESC = SOCIAL_MEDIA_SEO_DESCRIPTION;
 const URL = "https://0web.com.br/servicos/gestao-redes-sociais";
 
 // Fotografias editoriais ilustrativas do Unsplash; não documentam a equipe 0WEB.
@@ -185,7 +185,7 @@ function GestaoRedesSociaisPage() {
               Artes e gestão de <span className="text-fuchsia-400">Redes Sociais</span>
             </h1>
             <p className="mt-5 text-lg text-white/80 max-w-xl">
-              <strong className="text-white">4 artes estáticas por R$ 150/mês</strong>, somente criação. Reestruturação do perfil e gestão profissional são serviços separados, com orçamento próprio.
+              <strong className="text-white">4 artes estáticas por R$ 150/mês</strong>, somente criação. Produção de conteúdo, reestruturação do perfil e gestão profissional são serviços separados, com orçamento próprio.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -208,17 +208,13 @@ function GestaoRedesSociaisPage() {
                 onClick={() => trackEvent("cta_click", { label: "Ver planos", location: "redes_hero" })}
                 className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-white/30 text-white font-semibold px-2 sm:px-6 py-3.5 text-center hover:bg-white/10 transition"
               >
-                Ver as 4 opções
+                Ver as 5 opções
               </a>
             </div>
 
             <div className="mt-6 flex items-center gap-2 text-sm text-white/70">
-              <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <span className="ml-1">Criação, reestruturação ou gestão · escopos distintos</span>
+              <ShieldCheck className="w-5 h-5 text-fuchsia-300 shrink-0" />
+              <span className="ml-1">Criação, conteúdo, reestruturação e gestão · escopos distintos</span>
             </div>
           </div>
 
@@ -228,7 +224,7 @@ function GestaoRedesSociaisPage() {
               src={HERO_IMG}
               srcSet={`${HERO_IMG_720} 720w, ${HERO_IMG} 1200w`}
               sizes="(min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
-              alt="Equipe de social media planejando conteúdo profissional para Instagram"
+              alt="Fotografia editorial ilustrativa: planejamento de conteúdo para Instagram"
               width={1200}
               height={1200}
               loading="eager"
@@ -317,15 +313,15 @@ function GestaoRedesSociaisPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-700">
-              <Sparkles className="w-3.5 h-3.5" /> 4 opções comerciais para sua marca
+              <Sparkles className="w-3.5 h-3.5" /> 5 opções comerciais para sua marca
             </p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
               Criação de artes a partir de <span className="text-gradient">R$ 150/mês</span>
             </h2>
-            <p className="mt-3 text-muted-foreground">Pacotes de artes mensais · reestruturação pontual · gestão sob proposta</p>
+            <p className="mt-3 text-muted-foreground">Artes mensais · conteúdo com legendas · reestruturação pontual · gestão sob proposta</p>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {PLANS.map((p, i) => (
               <motion.div
                 key={p.name}
@@ -334,7 +330,7 @@ function GestaoRedesSociaisPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
                 className={[
-                  "relative rounded-3xl p-7 flex flex-col",
+                  "relative rounded-3xl p-5 lg:p-6 flex flex-col",
                   p.highlight
                     ? "bg-gradient-to-br from-slate-950 to-fuchsia-950 text-white ring-2 ring-fuchsia-400 shadow-2xl lg:-translate-y-3"
                     : "bg-card border border-border shadow-elegant",
@@ -424,7 +420,7 @@ function GestaoRedesSociaisPage() {
               O que <span className="text-gradient">exatamente</span> cada opção contempla
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Pacotes fixos de artes têm quantidade definida. Reestruturação e gestão dependem de proposta aprovada.
+              Pacotes fixos de artes têm quantidade definida. Conteúdo, reestruturação e gestão dependem de proposta aprovada.
             </p>
           </div>
 
@@ -487,7 +483,7 @@ function GestaoRedesSociaisPage() {
           </div>
 
           <div className="mt-10 overflow-x-auto rounded-3xl border border-border bg-card shadow-elegant">
-            <table className="w-full text-sm min-w-[820px]">
+            <table className="w-full text-sm min-w-[1040px]">
               <thead>
                 <tr className="bg-muted/50 text-left">
                   <th className="p-4 font-semibold">Critério</th>
@@ -496,13 +492,13 @@ function GestaoRedesSociaisPage() {
               </thead>
               <tbody className="[&_tr:nth-child(even)]:bg-muted/20">
                 {[
-                  ["Artes estáticas / mês", "4", "8", "—", "Sob proposta"],
-                  ["Cliente fornece temas e textos", "Sim", "Sim", "—", "Conforme proposta"],
-                  ["Publicação pela 0WEB", "—", "—", "—", "Conforme proposta"],
-                  ["Revisão de bio e destaques", "—", "—", "Conforme proposta", "À parte"],
-                  ["Planejamento e legendas", "—", "—", "—", "Conforme proposta"],
-                  ["Reels, stories, relatórios e DMs", "—", "—", "—", "Sob orçamento"],
-                  ["Tráfego pago e verba de anúncios", "—", "—", "—", "À parte"],
+                  ["Artes estáticas / mês", "4", "8", "4 (referência)", "—", "Sob proposta"],
+                  ["Cliente fornece temas e textos", "Sim", "Sim", "Alinhados com a marca", "—", "Conforme proposta"],
+                  ["Publicação pela 0WEB", "—", "—", "—", "—", "Conforme proposta"],
+                  ["Revisão de bio e destaques", "—", "—", "À parte", "Conforme proposta", "À parte"],
+                  ["Temas e legendas", "—", "—", "Sim, sem publicação", "—", "Conforme proposta"],
+                  ["Reels, stories, relatórios e DMs", "—", "—", "Sob orçamento", "—", "Sob orçamento"],
+                  ["Tráfego pago e verba de anúncios", "—", "—", "À parte", "—", "À parte"],
                   ["Investimento", ...PLANS.map(socialOfferPrice)],
                 ].map(([crit, ...vals]) => (
                   <tr key={crit} className="border-t border-border">
@@ -526,7 +522,7 @@ function GestaoRedesSociaisPage() {
           </div>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            Reestruturação e gestão: valores iniciais, com escopo e condições definidos na proposta.
+            Conteúdo, reestruturação e gestão: valores iniciais, com escopo e condições definidos na proposta.
           </p>
 
           <CtaStrip

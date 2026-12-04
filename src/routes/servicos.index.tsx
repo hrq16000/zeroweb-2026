@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState, useTransition } from "react";
-import { ArrowRight, Sparkles, Search, AlertCircle } from "lucide-react";
+import { ArrowRight, Sparkles, Search, AlertCircle, Globe, MapPin, Target, Palette, Workflow, SwatchBook, CheckCircle2, Calculator } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
@@ -9,6 +9,7 @@ import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
+import { COMMERCIAL_FAMILIES, COMMERCIAL_SCOPE_RULE, normalizeCatalogText } from "@/lib/service-commercial-scope";
 
 const ServicesWebMcpRegistration = lazy(() =>
   import("@/components/site/ServicesWebMcpRegistration").then(({ ServicesWebMcpRegistration }) => ({ default: ServicesWebMcpRegistration })),
@@ -49,8 +50,8 @@ export const Route = createFileRoute("/servicos/")({
     const title = paginated ? `${baseTitle} · Página ${page}` : baseTitle;
     const desc =
       paginated
-        ? `Página ${page} da loja de serviços digitais da 0WEB: produtos com preço publicado, escopo claro e contratação online ou assistida.`
-        : "Loja de serviços digitais da 0WEB: produtos com preço publicado, escopo claro e contratação online ou assistida.";
+        ? `Página ${page} da catálogo de serviços digitais da 0WEB: produtos, projetos sob medida e contratação assistida.`
+        : "Catálogo de serviços digitais da 0WEB: produtos, projetos sob medida e contratação assistida.";
 
     // A lista real da loja vem do loader/Supabase. Para não publicar schema
     // divergente do catálogo vivo, o índice declara somente a CollectionPage;
@@ -132,7 +133,7 @@ export const Route = createFileRoute("/servicos/")({
 type SortKey = "shop" | "recent" | "alpha" | "relevance";
 
 function ServicosHub() {
-  const { services } = Route.useLoaderData();
+  const { services, directory, directorySource } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/servicos" });
   type Svc = (typeof services)[number];
@@ -163,19 +164,17 @@ function ServicosHub() {
 
   const allCategories = useMemo(() => {
     const s = new Set<string>();
-    services.forEach((x: Svc) => s.add(x.category));
-    return Array.from(s);
-  }, [services]);
+    [...services, ...directory].forEach((x) => s.add(x.category));
+    return Array.from(s).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  }, [services, directory]);
 
   const filtered = useMemo<Svc[]>(() => {
-    const term = q.trim().toLowerCase();
+    const term = normalizeCatalogText(q);
     let list = services as Svc[];
     if (activeCat !== "all") list = list.filter((s) => s.category === activeCat);
     if (term) {
       list = list.filter((s) =>
-        [s.name, s.description, s.category, ...(s.keywords ?? [])]
-          .join(" ")
-          .toLowerCase()
+        normalizeCatalogText([s.name, s.description, s.category, ...(s.keywords ?? [])].join(" "))
           .includes(term),
       );
     }
@@ -188,6 +187,17 @@ function ServicosHub() {
     return recentFirst;
   }, [services, q, sort, activeCat]);
 
+  const filteredDirectory = useMemo(() => {
+    const term = normalizeCatalogText(q);
+    const list = directory.filter((item) =>
+      (activeCat === "all" || activeCat === item.category) &&
+      (!term || normalizeCatalogText([item.name, item.description, item.category, ...item.keywords].join(" ")).includes(term)),
+    );
+    return sort === "alpha"
+      ? [...list].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
+      : list;
+  }, [directory, activeCat, q, sort]);
+  const totalCount = services.length + directory.length;
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
   const paginated = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
@@ -213,15 +223,51 @@ function ServicosHub() {
         {webMcpReady ? <ServicesWebMcpRegistration isPending={isPending} services={paginated} /> : null}
       </Suspense>
       <main>
-        <section className="border-b border-border bg-card/60">
-          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Loja 0WEB</p>
-            <h1 className="mt-3 max-w-3xl text-3xl font-black tracking-tight sm:text-5xl">Escolha o próximo avanço do seu negócio.</h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Produtos digitais com escopo claro, preço publicado e contratação simples.</p>
-            <div className="mt-8 grid max-w-2xl grid-cols-3 gap-3 border-t border-border pt-5 text-xs sm:gap-8 sm:text-sm">
-              <div><strong className="block text-lg text-foreground sm:text-xl">{services.length}</strong><span className="text-muted-foreground">produtos ativos</span></div>
-              <div><strong className="block text-lg text-foreground sm:text-xl">100%</strong><span className="text-muted-foreground">preço visível</span></div>
-              <div><strong className="block text-lg text-foreground sm:text-xl">On-line</strong><span className="text-muted-foreground">compra assistida</span></div>
+        <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-muted/40">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Sparkles className="size-3.5" /> Agência digital integrada</p>
+              <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">Tudo para o próximo avanço do seu negócio.</h1>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Do primeiro site à operação digital completa. Escolha um produto, combine serviços ou solicite uma proposta personalizada, sem pagar por entregas que não precisa.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="#catalogo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Explorar serviços <ArrowRight className="size-4" /></a>
+                <FunnelCTAButton intent={{ purpose: "diagnosis", source: "servicos_diagnostico_integrado", pagePath: "/servicos", placement: "hero" }} label="Montar minha solução" location="servicos_diagnostico_integrado" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold hover:border-primary" />
+              </div>
+            </div>
+            <div className="rounded-3xl border border-border bg-card/95 p-5 shadow-elegant sm:p-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">Escolha com clareza</p>
+              <div className="mt-4 grid gap-3">
+                {[["Produto com preço", "Contrate o escopo publicado; confira as condições."], ["Projeto sob medida", "Receba uma proposta com entregáveis e investimento próprios."], ["Operação recorrente", "Defina volume, frequência, suporte e adicionais no contrato."]].map(([label, description]) => (
+                  <div key={label} className="flex gap-3 rounded-2xl border border-border bg-background p-3">
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
+                    <div><p className="font-semibold">{label}</p><p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{description}</p></div>
+                  </div>
+                ))}
+              </div>
+              <Link to="/calculadora-orcamento" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><Calculator className="size-4" /> Simular investimento <ArrowRight className="size-4" /></Link>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="objetivos-title" className="py-10 sm:py-14">
+          <div className="mx-auto max-w-6xl px-5 lg:px-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">Encontre por objetivo</p>
+            <h2 id="objetivos-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Por onde você quer começar?</h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {COMMERCIAL_FAMILIES.map((family, index) => {
+                const Icon = [Globe, MapPin, Target, Palette, Workflow, SwatchBook][index];
+                return (
+                  <Link key={family.id} to="/servicos/$slug" params={{ slug: family.slug }} className="group flex min-h-36 flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
+                      <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{family.title}</span>
+                    </div>
+                    <h3 className="mt-3 text-lg font-bold">{family.goal}</h3>
+                    <p className="mt-1 flex-1 text-sm text-muted-foreground">{family.detail}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">Conhecer opções <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -246,10 +292,11 @@ function ServicosHub() {
             <div className="mb-6 flex flex-col gap-5">
               <div>
                 <h2 id="catalogo-title" className="text-2xl sm:text-3xl font-bold">
-                  Produtos disponíveis
+                  Produtos e serviços disponíveis
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {filtered.length} serviço{filtered.length === 1 ? "" : "s"} disponíve{filtered.length === 1 ? "l" : "is"}
+                  {filtered.length} produtos na vitrine · {filteredDirectory.length} opções complementares
+                  {directorySource === "file" ? " · Consulte disponibilidade" : ""}
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -266,7 +313,7 @@ function ServicosHub() {
                         setPage(1);
                       });
                     }}
-                    placeholder="Buscar produto..."
+                    placeholder="Buscar serviço, solução ou objetivo..."
                     className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 </label>
@@ -303,7 +350,7 @@ function ServicosHub() {
                     : "border-border hover:border-primary"
                 }`}
               >
-                Todas ({services.length})
+                Todas ({totalCount})
               </button>
               {allCategories.map((c) => (
                 <button
@@ -341,17 +388,17 @@ function ServicosHub() {
                 <AlertCircle className="w-9 h-9 text-muted-foreground mx-auto" />
                 <h3 className="mt-4 text-xl font-bold">Nenhum produto com preço publicado</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  A vitrine exibe apenas produtos com valor cadastrado. Se você quer publicar um novo item, solicite o cadastramento.
+                  Produtos com preço e capa cadastrados aparecem na vitrine. Você também pode consultar o diretório de serviços e solicitar uma proposta.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <FunnelCTAButton
                     intent={{ purpose: "proposal", source: "servicos_empty_state", pagePath: "/servicos", placement: "section" }}
-                    label="Solicitar cadastramento"
+                    label="Solicitar proposta"
                     location="servicos_empty_state"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-semibold"
                   />
                   <Link to="/solucoes" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-                    Ver soluções sem preço
+                    Ver soluções sob medida
                   </Link>
                 </div>
               </div>
@@ -359,7 +406,7 @@ function ServicosHub() {
               <div className="text-center py-12">
                 <AlertCircle className="w-8 h-8 text-muted-foreground mx-auto" />
                 <p className="mt-3 text-muted-foreground">
-                  Nenhum serviço encontrado{q ? ` para "${q}"` : ""}.
+                  {filteredDirectory.length > 0 ? "Veja as opções complementares logo abaixo." : `Nenhum serviço encontrado${q ? ` para "${q}"` : ""}.`}
                 </p>
                 <button
                   type="button"
@@ -498,6 +545,37 @@ function ServicosHub() {
                 </button>
               </nav>
             )}
+          </div>
+        </section>
+
+        <section id="servicos-complementares" aria-labelledby="directory-title" className="border-t border-border bg-muted/20 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-5 lg:px-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">Catálogo complementar</p>
+            <h2 id="directory-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Soluções, projetos e outros serviços</h2>
+            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Encontre também as opções que não aparecem na vitrine de compra. O preço, quando cadastrado, e as condições permanecem na página de cada serviço.</p>
+            {filteredDirectory.length > 0 ? (
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredDirectory.map((item) => (
+                  <Link key={item.slug} to="/servicos/$slug" params={{ slug: item.slug }} className="group flex flex-col rounded-2xl border border-border bg-card p-5 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-primary">{item.category}</span>
+                    <h3 className="mt-2 text-lg font-bold">{item.name}</h3>
+                    <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.description}</p>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{item.hasPublishedPrice ? "Valor na página" : "Consultar escopo e valor"}</span>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">Ver serviço <ArrowRight className="size-4" /></span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : <p className="mt-6 rounded-2xl border border-dashed border-border p-5 text-sm text-muted-foreground">Não há opções complementares para os filtros atuais.</p>}
+            <div className="mt-8 rounded-3xl border border-primary/20 bg-card p-6 sm:p-8">
+              <h3 className="text-xl font-bold">Precisa combinar vários serviços?</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{COMMERCIAL_SCOPE_RULE}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <FunnelCTAButton intent={{ purpose: "proposal", source: "servicos_proposta_integrada", pagePath: "/servicos", placement: "section" }} label="Solicitar proposta integrada" location="servicos_proposta_integrada" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" />
+                <Link to="/solucoes" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary">Todas as soluções <ArrowRight className="size-4" /></Link>
+              </div>
+            </div>
           </div>
         </section>
 

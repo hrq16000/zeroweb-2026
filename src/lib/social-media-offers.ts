@@ -52,6 +52,20 @@ export const SOCIAL_MEDIA_OFFERS: SocialMediaOffer[] = [
     exclusions: ART_EXCLUSIONS,
   },
   {
+    id: "conteudo",
+    name: "Produção de conteúdo",
+    price: 300,
+    period: "mês",
+    mode: "quote",
+    tagline: "Artes e textos prontos para você publicar, sem gestão da conta.",
+    features: [
+      "Referência inicial: 4 conteúdos estáticos com criação de texto e legenda",
+      "Definição de temas em alinhamento com a marca",
+      "Entrega das peças e legendas para aprovação e publicação pelo cliente",
+    ],
+    exclusions: ["Publicação, agendamento e gestão de perfil", "Reels, carrosséis, stories e captação: sob orçamento", "Reestruturação e tráfego pago"],
+  },
+  {
     id: "reestruturacao",
     name: "Reestruturação",
     price: 300,
@@ -75,6 +89,7 @@ export const SOCIAL_MEDIA_OFFERS: SocialMediaOffer[] = [
     badge: "Sob medida",
     tagline: "Para delegar a rotina de conteúdo, com orçamento definido após briefing.",
     features: [
+      "Referência inicial: uma rede e até quatro conteúdos estáticos por mês",
       "Planejamento editorial e criação de conteúdo",
       "Redação de legendas e programação de publicações",
       "Acompanhamento do perfil conforme escopo aprovado",
@@ -98,10 +113,13 @@ export function socialOfferPrice(offer: SocialMediaOffer) {
 }
 
 export const SOCIAL_MEDIA_DESCRIPTION =
-  "Somente criação de 4 artes estáticas por R$ 150/mês ou 8 por R$ 300/mês (sem publicação). Reestruturação a partir de R$ 300 em pagamento único e gestão profissional a partir de R$ 450/mês, mediante proposta.";
+  "Somente criação de 4 artes estáticas por R$ 150/mês ou 8 por R$ 300/mês (sem publicação). Produção de conteúdo a partir de R$ 300/mês, reestruturação a partir de R$ 300 em pagamento único e gestão profissional a partir de R$ 450/mês, mediante proposta.";
+
+export const SOCIAL_MEDIA_SEO_DESCRIPTION =
+  "Artes para Instagram: 4 por R$ 150/mês ou 8 por R$ 300/mês. Conteúdo com legendas, reestruturação de perfil e gestão profissional sob proposta.";
 
 export const SOCIAL_MEDIA_CONDITIONS =
-  "Pacotes de artes: cliente fornece temas, textos e materiais e publica por conta própria. Não incluem legendas, stories, carrosséis, publicação, planejamento, gestão ou reestruturação. Serviços consultivos têm escopo e valor final definidos em proposta.";
+  "Pacotes de artes: cliente fornece temas, textos e materiais e publica por conta própria. Não incluem legendas, stories, carrosséis, publicação, planejamento, gestão ou reestruturação. Produção de conteúdo, reestruturação e gestão têm escopo e valor final definidos em proposta.";
 
 export const SOCIAL_MEDIA_CATALOG = {
   price: SOCIAL_MEDIA_OFFERS[0].price,
@@ -119,12 +137,16 @@ export const SOCIAL_MEDIA_FAQ = [
     a: "R$ 300 por mês, somente criação de 8 artes estáticas nas mesmas condições do pacote de 4 artes.",
   },
   {
+    q: "E se eu precisar das artes e das legendas prontas?",
+    a: "Produção de conteúdo a partir de R$ 300/mês, com referência inicial de quatro conteúdos estáticos, temas e legendas. Você publica. Formatos adicionais e quantidade final são definidos na proposta.",
+  },
+  {
     q: "Vocês organizam a bio, os destaques e as publicações antigas?",
     a: "Sim, como serviço de reestruturação separado, a partir de R$ 300 em pagamento único. O escopo final depende da análise do perfil. Nenhuma publicação antiga é alterada ou removida sem aprovação.",
   },
   {
     q: "Quanto custa a gestão profissional das redes sociais?",
-    a: "A partir de R$ 450 por mês. Planejamento, legenda, publicação e acompanhamento têm entregáveis e frequência definidos na proposta. Não é o pacote de criação de artes.",
+    a: "A partir de R$ 450 por mês, como referência inicial para uma rede e até quatro conteúdos estáticos. Planejamento, legenda, publicação e acompanhamento têm entregáveis e frequência definidos na proposta. Não é o pacote de criação de artes.",
   },
   {
     q: "Preciso fornecer os materiais?",

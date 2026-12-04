@@ -16,6 +16,7 @@ import { ProductGallery } from "@/components/site/ProductGallery";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
+import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const RelatedServicesCarousel = lazy(() =>
@@ -452,6 +453,23 @@ function ServicePage() {
 
 
 
+        <section className="py-8" aria-labelledby="service-scope-title">
+          <div className="mx-auto max-w-5xl px-5 lg:px-8">
+            <div className="grid gap-4 rounded-3xl border border-primary/20 bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1fr]">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">Clareza comercial</p>
+                <h2 id="service-scope-title" className="mt-2 text-xl font-bold">Escopo e contratação</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{isProduct ? COMMERCIAL_SCOPE_RULE : COMMERCIAL_APPROVAL_RULE}</p>
+              </div>
+              <div className="rounded-2xl bg-muted/40 p-4">
+                <p className="flex items-center gap-2 font-semibold text-sm"><CheckCircle2 className="size-4 text-primary" /> Pontos a confirmar</p>
+                <p className="mt-2 text-sm text-muted-foreground">{serviceScopeConfirmations(data.category)}</p>
+                <p className="mt-2 text-xs text-muted-foreground">Recursos de terceiros e adicionais somente entram quando expressamente contratados.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="py-12 bg-muted/30">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-6">O que costuma travar o resultado</h2>
@@ -468,7 +486,7 @@ function ServicePage() {
 
         <section className="py-16">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
-            <h2 className="text-2xl lg:text-3xl font-bold mb-6">Benefícios incluídos</h2>
+            <h2 className="text-2xl lg:text-3xl font-bold mb-6">Possibilidades e benefícios conforme o escopo</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {data.benefits.map((b: string) => (
                 <div key={b} className="flex items-start gap-3 p-4 rounded-2xl border border-border bg-card">

@@ -384,12 +384,13 @@ export const SERVICES: Record<string, ServiceData> = {
     ],
     benefits: [
       "Pacotes de 4 ou 8 artes estáticas, somente criação",
+      "Produção de conteúdo com legendas e temas, sem publicação",
       "Reestruturação inicial contratada separadamente",
       "Gestão profissional com planejamento e publicação mediante proposta",
       "Vídeos, stories, atendimento e anúncios somente quando contratados",
     ],
     process: [
-      { step: "Escopo", desc: "Escolher criação de artes, reestruturação ou gestão" },
+      { step: "Escopo", desc: "Escolher criação de artes, conteúdo, reestruturação ou gestão" },
       { step: "Materiais", desc: "Confirmar textos, fotografias, identidade e responsabilidades" },
       { step: "Produção", desc: "Entregar as peças ou executar o escopo contratado" },
     ],
