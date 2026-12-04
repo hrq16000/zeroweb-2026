@@ -340,6 +340,12 @@
         ]
       },
       "notes": "Identidade criada pela 0WEB para demonstração. Não é marca oficial nem foi aprovada pela profissional. authored=true protege os SVGs autorais contra sobrescrita automática."
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "brandOrigin": "CLIENT_PROVIDED",
+      "brandReview": "UNREVIEWED",
+      "authored": true,
+      "notes": "Marca principal fotografada na placa fornecida; ícone BO editorial derivado e não oficial."
     }
   }
 }

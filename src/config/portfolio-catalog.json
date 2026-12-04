@@ -1,5 +1,35 @@
 [
   {
+    "slug": "bruna-oliveira-studio-de-beleza",
+    "clientKey": "bruna-oliveira-studio-de-beleza",
+    "title": "Bruna Oliveira Studio de Beleza",
+    "segment": "beleza",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "indexable": true,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "Cabelo",
+      "Manicure",
+      "Sobrancelhas",
+      "Estética",
+      "Massagem",
+      "Santo Antônio",
+      "studio de beleza",
+      "salão de beleza"
+    ],
+    "subtitle": "Cabelo, manicure, sobrancelhas, estética e massagem",
+    "location": "Santo Antônio · São José dos Pinhais — PR",
+    "badge": "Apresentação 0WEB",
+    "image": "/images/bruna-oliveira-studio-de-beleza/capa.webp",
+    "fallbackImage": "/images/bruna-oliveira-studio-de-beleza/social-og.jpg",
+    "imageFocalPoint": "center",
+    "metrics": "Consulta de atendimento",
+    "summary": "Apresentação independente 0WEB baseada na fachada do Bruna Oliveira Studio de Beleza. Cabelo, manicure, sobrancelhas, estética e massagem em Santo Antônio, São José dos Pinhais. Agenda, procedimentos e valores sob consulta."
+  },
+  {
     "slug": "sos-presentes-cosmeticos",
     "clientKey": "sos-presentes-cosmeticos",
     "title": "SOS Presentes & Cosméticos",

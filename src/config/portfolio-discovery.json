@@ -1051,6 +1051,47 @@
         "assistência relógio ponto Curitiba",
         "controle de acesso Curitiba"
       ]
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "aliases": [
+        "Bruna Oliveira Studio de Beleza",
+        "Studio de Beleza Bruna Oliveira",
+        "Bruna Oliveira"
+      ],
+      "categories": [
+        "beleza",
+        "salão de beleza",
+        "studio de beleza"
+      ],
+      "services": [
+        "Cabelo",
+        "Manicure",
+        "Sobrancelhas",
+        "Estética",
+        "Massagem"
+      ],
+      "equipment": [],
+      "problems": [
+        "buscar salão de beleza",
+        "consultar horário de beleza"
+      ],
+      "useCases": [
+        "consultar manicure",
+        "consultar atendimento de cabelo",
+        "consultar sobrancelhas",
+        "consultar estética e massagem"
+      ],
+      "keywords": [
+        "Bruna Oliveira Studio de Beleza São José dos Pinhais",
+        "salão de beleza Santo Antônio",
+        "Rua Tobias da Cruz 46"
+      ],
+      "locality": [
+        "Santo Antônio",
+        "São José dos Pinhais",
+        "PR"
+      ],
+      "notes": "Cinco categorias anunciadas na placa. Endereço de diretório público; confirmar antes da visita."
     }
   }
 }

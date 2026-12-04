@@ -1626,6 +1626,17 @@
       "contactFloating": {
         "enabled": false
       }
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "contactFloating": {
+        "theme": "gold",
+        "recipientName": "Bruna Oliveira",
+        "label": "Consultar agenda",
+        "mode": "booking"
+      },
+      "footer": {
+        "variant": "dark"
+      }
     }
   }
 }
