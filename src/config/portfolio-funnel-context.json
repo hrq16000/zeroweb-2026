@@ -806,5 +806,12 @@
     "whatsappPrompt": "",
     "whatsappSubject": "relógios de ponto e controle de acesso",
     "proposalKind": "service"
+  },
+  "bruna-oliveira-studio-de-beleza": {
+    "intent": "agendamento",
+    "nextStepTitle": "Seu próximo cuidado começa com uma consulta.",
+    "nextStepBody": "Escolha o cuidado e sua preferência de horário. Revise antes de continuar pelo canal divulgado; o studio confirma a agenda.",
+    "primaryCtaLabel": "Consultar agenda",
+    "theme": "gold"
   }
 }

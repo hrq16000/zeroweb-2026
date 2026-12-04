@@ -1,0 +1,162 @@
+{
+  "slug": "bruna-oliveira-studio-de-beleza",
+  "contractVersion": 4,
+  "evaluatedAt": "2026-12-04",
+  "technicalPass": false,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Revisão factual e estática do material e da implementação."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "SEO": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "RESPONSIVENESS": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "PERFORMANCE": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "QA": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    },
+    "MOTION_DESIGN": {
+      "status": "WARNING",
+      "notes": "Implementado, validação runtime/homologação pendente."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Capa com recorte documental, título, CTA e informação objetiva."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Fotografia real em composição editorial sem contato/PII."
+  },
+  "coverage": [
+    {
+      "section": "hero",
+      "mediaDecision": "foto de marca",
+      "status": "PASS"
+    },
+    {
+      "section": "cuidados",
+      "mediaDecision": "índice e ícones",
+      "status": "PASS"
+    },
+    {
+      "section": "espaço",
+      "mediaDecision": "fachada real",
+      "status": "PASS"
+    },
+    {
+      "section": "visita e FAQ",
+      "mediaDecision": "cartão tipográfico e texto",
+      "status": "PASS"
+    }
+  ],
+  "deadZones": [],
+  "p0": [],
+  "structuralSignature": {
+    "layoutFamily": "asymmetric-documentary-editorial",
+    "heroFamily": "framed-signage",
+    "sectionRhythm": "dark cover / lined index / rose photography / address and FAQ / dark close",
+    "proofStyle": "documentary-source",
+    "mediaNarrative": "signage to entrance",
+    "ctaStyle": "context-prefilled row + booking pill",
+    "motionProfile": "subtle"
+  },
+  "autonomy": {
+    "identity": {
+      "decision": "REAL_LOGO",
+      "asset": "/images/bruna-oliveira-studio-de-beleza/marca.webp",
+      "provenance": "OWNER_SUPPLIED_PUBLIC_EVIDENCE"
+    },
+    "aboveTheFold": {
+      "status": "WARNING",
+      "notes": "Inspeção de implementação; QA de viewport pendente."
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "src/components/site/bruna-oliveira-studio.css: animação de moldura e transições curtas"
+      ]
+    },
+    "floatingConversion": {
+      "mode": "enabled",
+      "reason": "Contato flutuante do shell com o quiz contextual próprio."
+    },
+    "embed": {
+      "status": "WARNING",
+      "notes": "Catálogo live/indexable e rota registrados; confirmar domínio em produção."
+    }
+  },
+  "warnings": [
+    "QA de navegador e build aguardando execução; não há aprovação comercial."
+  ]
+}

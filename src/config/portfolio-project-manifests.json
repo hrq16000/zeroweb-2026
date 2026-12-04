@@ -2484,6 +2484,196 @@
         "indexable": true,
         "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
       }
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "slug": "bruna-oliveira-studio-de-beleza",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "in_progress",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
+        },
+        "evidence": {
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/bruna-oliveira-studio-de-beleza.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Localidade e referência de endereço corroboradas por ficha de nome e prefixo coincidentes."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/bruna-oliveira-studio-de-beleza.json"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "Catálogo, termos de busca e SEO network próprios."
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical e robots implementados; validação de produção pendente."
+          ],
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Rota individual, shell canônico, funil de cliente, mídia e FAQ; QA de produção pendente."
+          ]
+        }
+      },
+      "blockers": [],
+      "warnings": [
+        "Aprovação comercial e homologação em produção pendentes.",
+        "Sem procedimentos detalhados, preços ou horários confirmados."
+      ],
+      "ownerRequired": [
+        "Confirmar condições de agendamento e horário atual; fornecer fotos de trabalhos quando disponíveis."
+      ],
+      "searchQa": [
+        {
+          "query": "Bruna Oliveira Studio de Beleza",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "manicure Santo Antônio São José dos Pinhais",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "studio de beleza",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "sobrancelhas São José dos Pinhais",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "massagem Santo Antônio",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        }
+      ],
+      "lastUpdatedAt": "2026-12-04",
+      "visualQa": {
+        "status": "PASS",
+        "notes": "SSR HTTP 200, sem overflow, imagens carregadas, 5 categorias e canonical/robots corretos em 390/768/1440. Interação do funil não confirmada no dev local; retestar em produção. Não enviar lead de teste."
+      },
+      "notes": {
+        "enrichment": "docs/portfolio/enrichment/bruna-oliveira-studio-de-beleza.json",
+        "mediaPlan": "docs/portfolio/media-plans/bruna-oliveira-studio-de-beleza.json",
+        "brief": "docs/portfolio/briefs/bruna-oliveira-studio-de-beleza.md"
+      },
+      "publicationException": {
+        "date": "2026-12-04",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "scope": "Apresentação pública com funil para o contato divulgado na placa; estado comercial permanece draft até aprovação do negócio."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "dark documentary brand medallion framed beside asymmetric single headline",
+        "headerTreatment": "charcoal compact sticky wordmark with monogram and champagne booking pill",
+        "sectionGraph": "framed-signage-cover→indexed-service-ledger→documentary-entrance-split→address-card→accordion→dark-close",
+        "contentOrder": [
+          "marca reconhecível",
+          "índice de cuidados",
+          "entrada do studio",
+          "referência de endereço",
+          "clareza da consulta",
+          "escolha final"
+        ],
+        "gridTopology": "asymmetric masthead with photo crop then numbered textual rows and alternating editorial splits",
+        "mediaDistribution": "sign artwork crop above fold; vertical real entry below; branded social crop",
+        "backgroundRhythm": "charcoal→warm linen→dusty rose→linen→warm sand→charcoal",
+        "proofPlacement": "service signage provenance, facade caption and address reference note",
+        "ctaDistribution": "sticky header, masthead, five service-specific actions, visit, closing and floating",
+        "navigationPattern": "three anchored desktop sections, compact booking action mobile",
+        "motionSignature": "single framed image gentle rise; affordance on service rows and native accordion",
+        "closingStructure": "monogram, editorial invitation and inline promotion copy",
+        "roleGraph": [
+          "brand recognition",
+          "intent selection",
+          "comfort and place reassurance",
+          "visit planning",
+          "expectation clarification",
+          "contact"
+        ],
+        "mediaCadence": [
+          "signage crop",
+          "text index",
+          "entrance portrait",
+          "typographic address"
+        ],
+        "interactionLoci": [
+          "preselected service quiz",
+          "map reference",
+          "native FAQ",
+          "inline share"
+        ],
+        "decisionAidPlacement": [
+          "category before questions",
+          "location before FAQ",
+          "uncertainty before handoff"
+        ],
+        "densityRhythm": [
+          "large",
+          "indexed compact",
+          "spacious photograph",
+          "address focus",
+          "answers",
+          "closing"
+        ],
+        "mobileCompositionStrategy": "stack documentary image under heading, condensed service index with 44px arrow button and stacked location"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Fotografias públicas fornecidas pelo operador e ficha comercial corroborada"
+      },
+      "structuralSignature": {
+        "layoutFamily": "asymmetric-documentary-editorial",
+        "heroFamily": "framed-signage",
+        "sectionRhythm": "dark cover / lined index / rose photography / address and FAQ / dark close",
+        "proofStyle": "documentary-source",
+        "mediaNarrative": "signage to entrance",
+        "ctaStyle": "context-prefilled row + booking pill",
+        "motionProfile": "subtle"
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/390.jpg",
+          "1440": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/1440.jpg"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/no-brand-390.jpg",
+          "1440": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/no-brand-1440.jpg"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "catharine-lima-studio"
+        ],
+        "notes": "Comparação visual em browser local a 390 e 1440: capa escura documental, lista em linhas, imagem da fachada e cartão de endereço versus hero claro e grade de cards; estruturas distintas sem marca/cor."
+      }
     }
   }
 }

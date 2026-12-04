@@ -1337,6 +1337,19 @@
         "ctaLabel": "Ver referência",
         "ctaHref": "#solucoes"
       }
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "icon": "/images/bruna-oliveira-studio-de-beleza/logo.svg",
+      "socialImage": "/images/bruna-oliveira-studio-de-beleza/social-og.jpg",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "Bruna Oliveira Studio de Beleza",
+        "title": "Escolha seu cuidado",
+        "description": "Consulte os serviços anunciados e a disponibilidade diretamente com o studio.",
+        "ctaLabel": "Conhecer os cuidados",
+        "ctaHref": "#bruna-cuidados"
+      },
+      "socialVersion": "d83c3cf6"
     }
   }
 }

@@ -1585,6 +1585,23 @@
       "desktopBehavior": "Placa técnica 344 ao lado de headline industrial estática",
       "tabletBehavior": "conteúdo empilhado mantendo régua de serviços",
       "mobileBehavior": "coluna única e CTA flutuante sem animação contínua"
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "intensity": "SUBTLE",
+      "preset": "EDITORIAL",
+      "heroMotion": "imageReveal",
+      "sectionReveal": "none",
+      "imageReveal": "fade",
+      "textReveal": "none",
+      "iconMotion": "none",
+      "hoverBehavior": "lift",
+      "depthBehavior": "flat",
+      "scrollBehavior": "native",
+      "staggerPattern": "none",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Moldura documental da marca, índice em linhas e visita em duas colunas.",
+      "tabletBehavior": "Índice em uma coluna, hero adaptável.",
+      "mobileBehavior": "Hero empilhado, controles de 44px, sem parallax."
     }
   },
   "decisions": {

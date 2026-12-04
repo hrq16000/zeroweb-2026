@@ -270,6 +270,40 @@ export const PORTFOLIO_QUIZ_CONFIGS: Record<string, PortfolioQuizConfig> = {
     },
     "notePlaceholder": "Conte a metragem, frequência e detalhes do ambiente."
   },
+  "bruna-oliveira-studio-de-beleza": {
+    "services": [
+      "Cabelo",
+      "Manicure",
+      "Sobrancelhas",
+      "Estética",
+      "Massagem",
+      "Quero tirar dúvidas"
+    ],
+    "experienceOptions": [
+      "Primeira visita",
+      "Já frequento o studio",
+      "Quero informações antes de marcar"
+    ],
+    "periodOptions": [
+      "Manhã",
+      "Tarde",
+      "Fim do dia",
+      "Tenho flexibilidade"
+    ],
+    "timingOptions": [
+      "Nesta semana",
+      "Na próxima semana",
+      "Quero consultar a disponibilidade"
+    ],
+    "stepTitles": {
+      "service": "Qual cuidado você procura?",
+      "experience": "Como podemos orientar você?",
+      "period": "Qual período prefere?",
+      "timing": "Quando gostaria de vir?",
+      "note": "Algo mais que devemos saber?"
+    },
+    "notePlaceholder": "Se quiser, conte o que deseja fazer ou pergunte sobre o valor."
+  },
   "btb-construcao": {
     "services": [
       "Pintura",

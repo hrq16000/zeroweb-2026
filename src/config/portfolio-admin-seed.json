@@ -595,6 +595,43 @@
       "blocking": []
     },
     {
+      "slug": "bruna-oliveira-studio-de-beleza",
+      "clientKey": "bruna-oliveira-studio-de-beleza",
+      "title": "Bruna Oliveira Studio de Beleza",
+      "segment": "beleza",
+      "city": "São José dos Pinhais",
+      "state": "PR",
+      "summary": "Apresentação independente 0WEB baseada na fachada do Bruna Oliveira Studio de Beleza. Cabelo, manicure, sobrancelhas, estética e massagem em Santo Antônio, São José dos Pinhais. Agenda, procedimentos e valores sob consulta.",
+      "subtitle": "Cabelo, manicure, sobrancelhas, estética e massagem",
+      "image": "/images/bruna-oliveira-studio-de-beleza/capa.webp",
+      "icon": "/images/bruna-oliveira-studio-de-beleza/logo.svg",
+      "socialImage": "/images/bruna-oliveira-studio-de-beleza/social-og.jpg",
+      "socialVersion": "d83c3cf6",
+      "componentFile": "src/components/site/BrunaOliveiraStudioPage.tsx",
+      "routeFile": "src/routes/portfolio.bruna-oliveira-studio-de-beleza.tsx",
+      "assetsDir": "public/images/bruna-oliveira-studio-de-beleza",
+      "ctaMode": "booking",
+      "hasCta": true,
+      "hasOwnDescription": false,
+      "hasClientEntry": true,
+      "gallery": [
+        "/images/bruna-oliveira-studio-de-beleza/capa.webp",
+        "/images/bruna-oliveira-studio-de-beleza/fachada.webp",
+        "/images/bruna-oliveira-studio-de-beleza/logo.svg",
+        "/images/bruna-oliveira-studio-de-beleza/marca.webp",
+        "/images/bruna-oliveira-studio-de-beleza/social-og.jpg"
+      ],
+      "shareCopy": "🌷 Conheça a apresentação do Bruna Oliveira Studio de Beleza, em Santo Antônio, São José dos Pinhais.\n\nCabelo, manicure, sobrancelhas, estética e massagem em um só lugar. Escolha seu cuidado e consulte a disponibilidade diretamente com o studio.\n\n🌐 Conheça:\nhttps://0web.com.br/portfolio/bruna-oliveira-studio-de-beleza\n\n#BrunaOliveira #StudioDeBeleza #SaoJoseDosPinhais #SantoAntonio #0WEB",
+      "published": false,
+      "status": "LEGACY",
+      "issues": [
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
+      ],
+      "blocking": [
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
+      ]
+    },
+    {
       "slug": "btb-construcao",
       "clientKey": "btb-construcao",
       "title": "BTB Construção",

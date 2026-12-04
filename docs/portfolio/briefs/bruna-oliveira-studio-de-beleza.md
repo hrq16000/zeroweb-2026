@@ -1,0 +1,38 @@
+# Bruna Oliveira — Creative Composition Brief v2
+Código: 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204 · R1 · 04/12/2026
+
+- businessTruth: placa e fachada entregues pelo operador anunciam cabelo, manicure, sobrancelha, estética e massagem, ambiente climatizado; canal WhatsApp e Instagram impresso. Endereço encontrado em diretório público com nome e prefixo de telefone coincidentes; confirmar antes da visita. Sem tabela de preços ou confirmação de agenda.
+- audience: pessoas procurando cuidados de beleza em Santo Antônio e São José dos Pinhais.
+- singleGoal: preparar uma consulta contextual ao canal divulgado, sem prometer reserva.
+- brandPersonality: acolhedora, elegante, delicada, sóbria.
+- visualMetaphor: medalhão botânico rosé da placa e ritual de pausa.
+- layoutTopology: abertura em tríptico editorial com medalhão e fotografia documental; faixa de cinco cuidados em índice vertical; bloco visita com imagem; perguntas; fechamento.
+- heroArchetype: portrait editorial dark, with documentary crop and gold ruled frame.
+- navigationArchetype: sticky compact wordmark + service and visit anchors + booking.
+- sectionRhythm: escuro / creme / rosé / creme / escuro.
+- typePairing: Georgia editorial + system sans; sem carregamento extra de fontes.
+- colorRoles: carvão, champagne, rosé queimado e off-white; contraste funcional.
+- imageStrategy: recortes da placa e entrada reais, sem números expostos na mídia e sem fotos de procedimentos fictícios; capa/OG editorial; ícone BO inspirado na placa, não logo oficial.
+- iconStrategy: pictogramas Lucide de indicação, não prova de técnica.
+- motionGrammar: entrada de imagem com transform/opacidade e microtransições curtas; sem loops; reduced motion.
+- interactionSignature: índice numerado de cuidados com CTA pré-selecionado; reunião com funil único em modal.
+- conversionNarrative: escolha de categoria > intenção > preferência de agenda > revisão > encaminhamento explícito.
+- proofStrategy: fotos fornecidas e endereço de diretório com ressalva.
+- nearestPortfolioRisks: Catharine Lima e Marli Nails; evitar seu hero e cartões padronizados.
+- antiTemplateDecisions: identidade derivada da placa, composição fotográfica real e índice em linhas, não grid de cartões.
+- resourceEffortLedger: mídia fornecida USED; busca pública USED; Instagram ATTEMPTED_BLOCKED (não acessível); fotos de procedimentos falsas REJECTED; funil, shell, SEO e share existentes USED.
+- experienceEnginePrimary: art direction 0web + design system, CSS responsivo, primitives React.
+- experienceEngineCounterpoint: anti-generic + Emil (movimento curto e intencional).
+- experienceEngineEvidence: CSS escopado, foco, reduced motion e consentimento no funil canônico.
+- experienceEngineRejected: scripts/skills externos não auditados, parallax pesado.
+- trafficIntent: busca nominal/local e descoberta de cuidados.
+- trafficSource: catálogo e busca orgânica.
+- offerType: consulta de serviços e horários.
+- decisionComplexity: baixa; serviços, agenda, valores, visita.
+- decisionRiskDimensions: disponibilidade, endereço, preço, não confundir consulta com reserva.
+- uncertainties: procedimentos específicos, valores, horário atual e aprovação comercial.
+- decisionSupport: categorias factuais, fotos da entrada, FAQ, mapa identificado como referência pública.
+- valueDemonstration: fotografias reais e comodidade anunciada.
+- formStrategy: funil contextual canônico, revisão antes de envio.
+- transparency: apresentação independente da 0WEB com dados públicos; sem confirmação de reserva.
+- Motion matrix: fade-up, image-reveal, header-scroll REQUIRED (entrada CSS, header sticky); menu-reveal, text-line-reveal, hover OPTIONAL; demais efeitos NOT_APPLICABLE por custo/legibilidade. Sem novas dependências.

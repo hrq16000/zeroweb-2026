@@ -359,6 +359,16 @@
       "evidence": [
         "Nenhum WhatsApp oficial confirmado. Formulário anterior pendente de verificação, desativado. Consulta demonstrativa local sem captação, persistência ou envio."
       ]
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "status": "VERIFIED",
+      "source": "OWNER_SUPPLIED_PUBLIC_SIGNAGE",
+      "confidence": 100,
+      "verifiedAt": "2026-12-04",
+      "evidence": [
+        "WhatsApp explicitamente anunciado nas placas fornecidas pelo operador; mesmo número em mais de uma fotografia. Diretório público com prefixo e nome coincidentes."
+      ],
+      "humanDecision": "Operador autorizou a publicação e o uso do canal comercial divulgado; não houve mensagem de verificação enviada."
     }
   }
 }

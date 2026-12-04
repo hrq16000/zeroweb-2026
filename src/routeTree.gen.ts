@@ -139,6 +139,7 @@ import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 import { Route as PortfolioAgropetFiltRouteImport } from './routes/portfolio.agropet-filt'
 import { Route as PortfolioBplLocacoesDeBrinquedosRouteImport } from './routes/portfolio.bpl-locacoes-de-brinquedos'
+import { Route as PortfolioBrunaOliveiraStudioDeBelezaRouteImport } from './routes/portfolio.bruna-oliveira-studio-de-beleza'
 import { Route as PortfolioCantinhoDaTiaMariRouteImport } from './routes/portfolio.cantinho-da-tia-mari'
 import { Route as PortfolioDyzpromoRouteImport } from './routes/portfolio.dyzpromo'
 import { Route as PortfolioEspacoMarliNailsGuaratubaRouteImport } from './routes/portfolio.espaco-marli-nails-guaratuba'
@@ -954,6 +955,12 @@ const PortfolioBplLocacoesDeBrinquedosRoute =
   PortfolioBplLocacoesDeBrinquedosRouteImport.update({
     id: '/portfolio/bpl-locacoes-de-brinquedos',
     path: '/portfolio/bpl-locacoes-de-brinquedos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioBrunaOliveiraStudioDeBelezaRoute =
+  PortfolioBrunaOliveiraStudioDeBelezaRouteImport.update({
+    id: '/portfolio/bruna-oliveira-studio-de-beleza',
+    path: '/portfolio/bruna-oliveira-studio-de-beleza',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioCantinhoDaTiaMariRoute =
@@ -1922,6 +1929,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
+  '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
@@ -2199,6 +2207,7 @@ export interface FileRoutesByTo {
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
+  '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
@@ -2480,6 +2489,7 @@ export interface FileRoutesById {
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
+  '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
@@ -2762,6 +2772,7 @@ export interface FileRouteTypes {
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
+    | '/portfolio/bruna-oliveira-studio-de-beleza'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
@@ -3039,6 +3050,7 @@ export interface FileRouteTypes {
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
+    | '/portfolio/bruna-oliveira-studio-de-beleza'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
@@ -3319,6 +3331,7 @@ export interface FileRouteTypes {
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
     | '/portfolio/bpl-locacoes-de-brinquedos'
+    | '/portfolio/bruna-oliveira-studio-de-beleza'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
@@ -3596,6 +3609,7 @@ export interface RootRouteChildren {
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   PortfolioAgropetFiltRoute: typeof PortfolioAgropetFiltRoute
   PortfolioBplLocacoesDeBrinquedosRoute: typeof PortfolioBplLocacoesDeBrinquedosRoute
+  PortfolioBrunaOliveiraStudioDeBelezaRoute: typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
   PortfolioCantinhoDaTiaMariRoute: typeof PortfolioCantinhoDaTiaMariRoute
   PortfolioDyzpromoRoute: typeof PortfolioDyzpromoRoute
   PortfolioEspacoMarliNailsGuaratubaRoute: typeof PortfolioEspacoMarliNailsGuaratubaRoute
@@ -4564,6 +4578,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/bpl-locacoes-de-brinquedos'
       fullPath: '/portfolio/bpl-locacoes-de-brinquedos'
       preLoaderRoute: typeof PortfolioBplLocacoesDeBrinquedosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/bruna-oliveira-studio-de-beleza': {
+      id: '/portfolio/bruna-oliveira-studio-de-beleza'
+      path: '/portfolio/bruna-oliveira-studio-de-beleza'
+      fullPath: '/portfolio/bruna-oliveira-studio-de-beleza'
+      preLoaderRoute: typeof PortfolioBrunaOliveiraStudioDeBelezaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/cantinho-da-tia-mari': {
@@ -6089,11 +6110,12 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioPreviewAgropetFiltRoute: PortfolioPreviewAgropetFiltRoute,
   PortfolioPreviewDonaGarimpeiraBrechoRoute:
     PortfolioPreviewDonaGarimpeiraBrechoRoute,
-  PortfolioPreviewLeticiaReicheRoute:
-    PortfolioPreviewLeticiaReicheRoute,
+  PortfolioPreviewLeticiaReicheRoute: PortfolioPreviewLeticiaReicheRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   PortfolioAgropetFiltRoute: PortfolioAgropetFiltRoute,
   PortfolioBplLocacoesDeBrinquedosRoute: PortfolioBplLocacoesDeBrinquedosRoute,
+  PortfolioBrunaOliveiraStudioDeBelezaRoute:
+    PortfolioBrunaOliveiraStudioDeBelezaRoute,
   PortfolioCantinhoDaTiaMariRoute: PortfolioCantinhoDaTiaMariRoute,
   PortfolioDyzpromoRoute: PortfolioDyzpromoRoute,
   PortfolioEspacoMarliNailsGuaratubaRoute:

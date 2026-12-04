@@ -1,5 +1,26 @@
 [
   {
+    "clientKey": "bruna-oliveira-studio-de-beleza",
+    "slug": "bruna-oliveira-studio-de-beleza",
+    "siteName": "Bruna Oliveira Studio de Beleza",
+    "routeFile": "src/routes/portfolio.bruna-oliveira-studio-de-beleza.tsx",
+    "componentFile": "src/components/site/BrunaOliveiraStudioPage.tsx",
+    "assetsDir": "public/images/bruna-oliveira-studio-de-beleza",
+    "ctaMode": "booking",
+    "contactMode": "funnelOnly",
+    "funnelType": "agendamento",
+    "hostCaptureRequired": true,
+    "socialProofRequired": false,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/bruna-oliveira-studio-de-beleza.md",
+    "provenance": {
+      "kind": "PUBLIC_ENTITY_EVIDENCE",
+      "source": "Fotografias do operador com placa comercial e canal WhatsApp; endereço em ficha pública de nome e prefixo coincidentes",
+      "reference": "docs/portfolio/enrichment/bruna-oliveira-studio-de-beleza.json"
+    }
+  },
+  {
     "clientKey": "sos-presentes-cosmeticos",
     "slug": "sos-presentes-cosmeticos",
     "siteName": "SOS Presentes & Cosméticos",
