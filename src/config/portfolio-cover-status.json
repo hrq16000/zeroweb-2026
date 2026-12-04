@@ -2,13 +2,13 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "summary": {
-    "total": 108,
-    "valid": 52,
+    "total": 109,
+    "valid": 53,
     "pending": 56,
     "byStatus": {
-      "VALID": 52,
+      "VALID": 53,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
@@ -239,6 +239,19 @@
       "cardValid": false,
       "businessName": "Bruna Diarista",
       "segment": "servicos"
+    },
+    {
+      "slug": "bruna-oliveira-studio-de-beleza",
+      "asset": "public/images/bruna-oliveira-studio-de-beleza/fachada.webp",
+      "catalogImage": "/images/bruna-oliveira-studio-de-beleza/capa.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "VISUAL_REVIEW",
+      "reviewedAt": null,
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "Bruna Oliveira Studio de Beleza",
+      "segment": "beleza"
     },
     {
       "slug": "btb-construcao",

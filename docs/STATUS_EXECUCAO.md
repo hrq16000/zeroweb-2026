@@ -1,8 +1,8 @@
 ## 04/12/2026 — Bruna Oliveira Studio de Beleza | 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204
 
 - Nova landing editorial indexável, catálogo, funil contextual, cinco serviços anunciados, fotos reais otimizadas e endereço público sujeito a confirmação. Estado comercial draft preservado; sem preços ou avaliações inventadas.
-- TypeScript PASS; SSR local 200, imagens, canonical, robots index/follow e reflow PASS em 390/768/1440; revisão perceptual no-brand PASS contra Catharine Lima. Interação do questionário pendente de homologação no runtime de produção; não foi enviado lead de teste.
-- Publicação e confirmação do domínio oficial dependem do build e deploy; Lovable já indicava builds anteriores malsucedidos.
+- TypeScript PASS; SSR local 200, imagens, canonical, robots index/follow e reflow PASS em 390/768/1440; revisão perceptual no-brand PASS contra Catharine Lima. Questionário aberto no browser local após hidratação SSR; categoria Cabelo preselecionada, etapa 2/5. Homologação do host ainda pendente; não foi enviado lead de teste.
+- PR #605, head inicial 407114f3c7738baae512ec7106c4775ed2f195e8; pré-voo e Publication Gate PASS. Registros derivados, teste de destino e busca corrigidos após CI inicial. Publicação e confirmação do domínio oficial dependem do build e deploy; Lovable já indicava builds anteriores malsucedidos.
 
 ## 03/12/2026 — C1 catálogo e release
 

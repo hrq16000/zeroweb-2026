@@ -625,10 +625,12 @@
       "published": false,
       "status": "LEGACY",
       "issues": [
-        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED",
+        "PORTFOLIO_TECHNICAL_PASS_REQUIRED"
       ],
       "blocking": [
-        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED"
+        "PORTFOLIO_COMMERCIAL_APPROVAL_REQUIRED",
+        "PORTFOLIO_TECHNICAL_PASS_REQUIRED"
       ]
     },
     {
