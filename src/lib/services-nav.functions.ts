@@ -3,6 +3,7 @@
 // Solução vs Produto: combo manual `is_solution` + fallback automático
 // (price NULL/0). Soluções são EXCLUÍDAS de menu/footer/featured/sitemap
 // de serviços — vivem em /solucoes.
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG } from "./social-media-offers";
 import { createServerFn } from "@tanstack/react-start";
 import { isServiceSolution } from "@/lib/is-solution";
 import { getSupabasePublicServer, getSupabaseAdminOptional } from "@/lib/supabase-public.server";
@@ -56,7 +57,9 @@ export const listServicesNav = createServerFn({ method: "GET" }).handler(async (
       .eq("is_active", true)
       .order("display_order", { ascending: true });
     if (error) throw error;
-    const rows = (data ?? []) as unknown as Row[];
+    const rows = ((data ?? []) as unknown as Row[]).map((row) =>
+      row.slug === SOCIAL_MEDIA_SLUG ? { ...row, ...SOCIAL_MEDIA_CATALOG } : row,
+    );
 
     // Particiona produtos vs soluções com base na regra unificada.
     const products = rows.filter((r) => !isServiceSolution(r));

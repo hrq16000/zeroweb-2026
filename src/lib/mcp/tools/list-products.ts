@@ -1,3 +1,4 @@
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG } from "../../social-media-offers";
 import { defineTool, ToolError } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { supabaseForUser } from "../supabase";
@@ -16,7 +17,7 @@ export default defineTool({
       .or("is_solution.is.null,is_solution.eq.false")
       .order("display_order").limit(limit).abortSignal(ctx.signal);
     if (error) throw new ToolError("Não foi possível consultar os produtos com suas permissões.");
-    const products = (data ?? []).map(p => ({ ...p, path: `/servicos/${p.slug}` }));
+    const products = (data ?? []).map(p => ({ ...p, ...(p.slug === SOCIAL_MEDIA_SLUG ? SOCIAL_MEDIA_CATALOG : {}), path: `/servicos/${p.slug}` }));
     return { content: [{ type: "text", text: JSON.stringify(products) }], structuredContent: { products } };
   },
 });
