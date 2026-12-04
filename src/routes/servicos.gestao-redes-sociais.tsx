@@ -1,5 +1,5 @@
 // Página dedicada — criação de artes, reestruturação e gestão de redes sociais
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
