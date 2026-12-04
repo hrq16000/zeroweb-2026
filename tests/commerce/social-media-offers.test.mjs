@@ -7,10 +7,11 @@ import {
   isCurrentSocialMediaCartItem,
 } from "../../src/lib/social-media-offers.ts";
 
-test("the approved four options distinguish fixed artwork from proposals", () => {
+test("the approved five options distinguish fixed artwork from proposals", () => {
   assert.deepEqual(SOCIAL_MEDIA_OFFERS.map(({ id, price, period, mode }) => [id, price, period, mode]), [
     ["artes-4", 150, "mês", "fixed"],
     ["artes-8", 300, "mês", "fixed"],
+    ["conteudo", 300, "mês", "quote"],
     ["reestruturacao", 300, "único", "quote"],
     ["gestao", 450, "mês", "quote"],
   ]);
@@ -21,8 +22,8 @@ test("the approved four options distinguish fixed artwork from proposals", () =>
     assert.match(offer.exclusions.join(" "), /Legendas/);
     assert.match(offer.exclusions.join(" "), /Publicação, agendamento e gestão/);
   }
-  assert.match(socialOfferPrice(SOCIAL_MEDIA_OFFERS[2]), /pagamento único/);
-  assert.match(socialOfferPrice(SOCIAL_MEDIA_OFFERS[3]), /^A partir de/);
+  assert.match(socialOfferPrice(SOCIAL_MEDIA_OFFERS[3]), /pagamento único/);
+  assert.match(socialOfferPrice(SOCIAL_MEDIA_OFFERS[4]), /^A partir de/);
   assert.match(SOCIAL_MEDIA_FAQ[0].a, /Somente 4 artes estáticas/);
 });
 
@@ -34,6 +35,7 @@ test("stale offers, consultative prices and altered cart prices cannot be submit
     { variantId: "essencial", price: 149.99 },
     { variantId: "profissional", price: 349.9 },
     { variantId: "gestao", price: 450 },
+    { variantId: "conteudo", price: 300 },
     { variantId: "reestruturacao", price: 300 },
     { variantId: null }, { price: 149.99 }, { qty: 2 }, { pricePeriod: null },
   ]) {

@@ -1,10 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Calculator, Check, ArrowRight, TrendingUp, Shield, Zap, MessageCircle, Sparkles } from "lucide-react";
 import { ORIGIN } from "@/lib/seo";
-import { trackConversion, trackEvent } from "@/lib/analytics";
-import { useWaFunnel } from "@/components/site/WaFunnelModal";
+import { trackEvent } from "@/lib/analytics";
+import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { COMMERCIAL_APPROVAL_RULE } from "@/lib/service-commercial-scope";
 
 export const Route = createFileRoute("/calculadora-orcamento")({
   head: () => ({
@@ -13,13 +16,13 @@ export const Route = createFileRoute("/calculadora-orcamento")({
       {
         name: "description",
         content:
-          "Descubra em 30 segundos quanto investir em marketing digital para o seu porte e objetivo. A 0web entrega até 40% mais performance pelo mesmo investimento.",
+          "Estime uma faixa inicial de investimento em projetos e operação digital da 0WEB. Escopo, custos recorrentes e preço final definidos em proposta.",
       },
       { property: "og:title", content: "Calculadora de Orçamento de Marketing Digital | 0web" },
       {
         property: "og:description",
         content:
-          "Plano personalizado de marketing digital com faixa de investimento, ROI estimado e proposta direta no WhatsApp.",
+          "Estimativa de investimento para SEO, anúncios, gestão de conteúdo, sites e operação digital, com proposta sob medida.",
       },
       { property: "og:url", content: `${ORIGIN}/calculadora-orcamento` },
       { property: "og:type", content: "website" },
@@ -30,18 +33,18 @@ export const Route = createFileRoute("/calculadora-orcamento")({
 });
 
 // =====================================================================
-// Lógica de preços — viés agressivo (0web entrega +40% performance)
+// Faixas de referência existentes — estimativas de escopos ampliados, não ofertas fechadas.
 // =====================================================================
 type ServiceKey = "seo" | "ads" | "social" | "site" | "full";
 type SizeKey = "mei" | "pequena" | "media" | "grande";
 type GoalKey = "leads" | "vendas" | "marca" | "local";
 
-const SERVICES: Record<ServiceKey, { label: string; base: [number, number]; desc: string }> = {
-  seo: { label: "SEO Orgânico", base: [1800, 4500], desc: "Tráfego perene e autoridade no Google" },
-  ads: { label: "Google & Meta Ads", base: [2500, 8000], desc: "Leads e vendas com mídia paga" },
-  social: { label: "Gestão ampliada de Redes Sociais", base: [1500, 4000], desc: "Estimativa de operação ampliada com conteúdo, design e comunidade; pacotes de artes e gestão inicial têm contratação própria" },
-  site: { label: "Criação de Site / Landing", base: [3500, 18000], desc: "Site robusto, rápido e que converte" },
-  full: { label: "Operação Completa (Full Funnel)", base: [6000, 22000], desc: "SEO + Mídia + Social + Site integrados" },
+const SERVICES: Record<ServiceKey, { label: string; base: [number, number]; desc: string; period: string; slug?: string; scope: string }> = {
+  seo: { label: "SEO Orgânico", base: [1800, 4500], desc: "Estratégia de busca e autoridade", period: "mensal", slug: "seo", scope: "Volume de páginas e conteúdo, diagnóstico, execução e acompanhamento." },
+  ads: { label: "Google & Meta Ads", base: [2500, 8000], desc: "Gestão ampliada de campanhas e conversão", period: "mensal", slug: "trafego-pago", scope: "Gestão e criativos conforme proposta; verba de mídia separada." },
+  social: { label: "Gestão ampliada de Redes Sociais", base: [1500, 4000], desc: "Operação ampliada com conteúdo, design e comunidade", period: "mensal", slug: "gestao-redes-sociais", scope: "Volume, canais e formatos conforme proposta; criação de artes e gestão inicial têm valores próprios." },
+  site: { label: "Criação de Site / Landing", base: [3500, 18000], desc: "Projeto de maior escopo", period: "por projeto", slug: "criacao-de-sites", scope: "Páginas, conteúdo e funcionalidades; domínio, hospedagem e manutenção definidos à parte." },
+  full: { label: "Operação Completa (Full Funnel)", base: [6000, 22000], desc: "Estratégia integrada de SEO, mídia, social e conversão", period: "mensal", scope: "Operação recorrente; implantação, verba de mídia, ferramentas e serviços adicionais sob proposta." },
 };
 
 const SIZE_MULT: Record<SizeKey, { label: string; mult: number }> = {
@@ -63,7 +66,6 @@ function fmtBRL(n: number) {
 }
 
 function CalculadoraPage() {
-  const { open } = useWaFunnel();
   const [service, setService] = useState<ServiceKey | "">("");
   const [size, setSize] = useState<SizeKey | "">("");
   const [goal, setGoal] = useState<GoalKey | "">("");
@@ -75,14 +77,9 @@ function CalculadoraPage() {
     const m = SIZE_MULT[size].mult * GOALS[goal].bonus;
     const min = Math.round((lo * m) / 100) * 100;
     const max = Math.round((hi * m) / 100) * 100;
-    // Concorrência praticando 40% acima para a mesma entrega
-    const marketMin = Math.round((min * 1.4) / 100) * 100;
-    const marketMax = Math.round((max * 1.4) / 100) * 100;
     return {
       min,
       max,
-      marketMin,
-      marketMax,
       service: SERVICES[service],
       size: SIZE_MULT[size],
       goal: GOALS[goal],
@@ -98,14 +95,10 @@ function CalculadoraPage() {
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleWhats() {
-    if (!result) return;
-    trackConversion("contact_cta_click", { location: "calculator_result", value: result.max, service: result.service.label });
-    open("calculator_result");
-  }
-
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/5 pointer-events-none" />
@@ -117,17 +110,15 @@ function CalculadoraPage() {
             Quanto sua empresa <span className="text-gradient">deveria investir</span> em marketing digital?
           </h1>
           <p className="mt-5 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Receba em 30 segundos uma faixa de investimento personalizada para o seu porte e objetivo —
-            com base em mais de 200 operações reais da 0web.
-            <strong className="text-foreground"> Entregamos até 40% mais performance pelo mesmo orçamento</strong> que as
-            agências tradicionais cobram.
+            Estime uma faixa inicial de investimento de acordo com o porte e o objetivo do seu negócio.
+            O resultado é uma referência para projetos de maior escopo, não uma proposta vinculante, garantia de resultado ou comparação de mercado.
           </p>
 
           <ul className="mt-8 grid sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
             {[
-              { Icon: TrendingUp, t: "Baseado em dados reais", d: "200+ operações ativas em SEO, Ads e Sites" },
+              { Icon: TrendingUp, t: "Estimativa transparente", d: "Faixa inicial para escopos ampliados" },
               { Icon: Shield, t: "Sem cadastro obrigatório", d: "Resultado na hora, sem captura de e-mail" },
-              { Icon: Zap, t: "Plano personalizado", d: "Faixa de preço + KPIs + próximos passos" },
+              { Icon: Zap, t: "Próximos passos claros", d: "Faixa estimada, indicador e proposta" },
             ].map(({ Icon, t, d }) => (
               <li key={t} className="flex gap-3 rounded-2xl border border-border bg-card/60 backdrop-blur p-4">
                 <Icon className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -138,6 +129,10 @@ function CalculadoraPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
+            <Link to="/servicos" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-semibold text-primary">Ver catálogo e preços publicados <ArrowRight className="size-4" /></Link>
+            <Link to="/servicos/gestao-redes-sociais" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-semibold text-primary">Pacotes de artes e gestão <ArrowRight className="size-4" /></Link>
+          </div>
         </div>
       </section>
 
@@ -201,7 +196,7 @@ function CalculadoraPage() {
                     <div className="rounded-3xl bg-foreground text-background p-8 sm:p-10 relative overflow-hidden">
                       <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/30 blur-3xl" />
                       <p className="relative inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
-                        <Sparkles className="w-3.5 h-3.5" /> Seu plano personalizado
+                        <Sparkles className="w-3.5 h-3.5" /> Sua estimativa de investimento
                       </p>
                       <h2 className="relative mt-4 text-2xl sm:text-3xl font-display font-bold">
                         {result.service.label} · {result.size.label}
@@ -210,22 +205,18 @@ function CalculadoraPage() {
 
                       <div className="relative mt-8 grid sm:grid-cols-2 gap-4">
                         <div className="rounded-2xl bg-background/5 border border-background/10 p-5">
-                          <p className="text-xs uppercase tracking-wider text-background/60">Investimento 0web</p>
+                          <p className="text-xs uppercase tracking-wider text-background/60">Faixa de referência 0WEB</p>
                           <p className="mt-2 text-3xl sm:text-4xl font-display font-bold text-accent">
                             {fmtBRL(result.min)}
                             <span className="text-lg text-background/60"> a </span>
                             {fmtBRL(result.max)}
                           </p>
-                          <p className="text-xs text-background/60 mt-1">/mês · sem fidelidade abusiva</p>
+                          <p className="text-xs text-background/60 mt-1">{result.service.period} · estimativa não vinculante</p>
                         </div>
                         <div className="rounded-2xl bg-background/5 border border-background/10 p-5">
-                          <p className="text-xs uppercase tracking-wider text-background/60">Mercado tradicional</p>
-                          <p className="mt-2 text-2xl font-display font-semibold line-through decoration-destructive/70 text-background/60">
-                            {fmtBRL(result.marketMin)} a {fmtBRL(result.marketMax)}
-                          </p>
-                          <p className="text-xs text-accent mt-1 font-semibold">
-                            +40% de performance pelo mesmo investimento
-                          </p>
+                          <p className="text-xs uppercase tracking-wider text-background/60">O que confirmar na proposta</p>
+                          <p className="mt-2 text-sm leading-relaxed text-background/85">{result.service.scope}</p>
+                          <p className="mt-2 text-xs text-background/60">Valor final depende dos requisitos e da responsabilidade de cada parte.</p>
                         </div>
                       </div>
 
@@ -233,19 +224,18 @@ function CalculadoraPage() {
                         <Bullet>
                           KPI principal: <strong>{result.goal.kpi}</strong>
                         </Bullet>
-                        <Bullet>Relatórios quinzenais com dados reais (sem maquiagem)</Bullet>
-                        <Bullet>Equipe sênior dedicada — nada de estagiário</Bullet>
-                        <Bullet>Setup completo em até 7 dias úteis</Bullet>
+                        <Bullet>Entregáveis e frequência definidos na proposta</Bullet>
+                        <Bullet>Investimento e custos de terceiros separados</Bullet>
+                        <Bullet>Prazo, revisões e responsáveis em alinhamento</Bullet>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={handleWhats}
+                      <FunnelCTAButton
+                        intent={{ purpose: "proposal", source: "calculator_result", pagePath: "/calculadora-orcamento", placement: "section", serviceSlug: result.service.slug }}
+                        label="Solicitar proposta com esta estimativa"
+                        context={{ "Serviço": result.service.label, "Porte": result.size.label, "Objetivo": result.goal.label, "Faixa estimada": `${fmtBRL(result.min)} a ${fmtBRL(result.max)} · ${result.service.period}`, "Escopo": result.service.scope }}
+                        location="calculator_result"
                         className="relative mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-accent text-foreground font-semibold px-7 py-4 hover:brightness-110 transition"
-                      >
-                        <MessageCircle className="w-5 h-5" />
-                        Falar com especialista no WhatsApp
-                      </button>
+                      />
                     </div>
 
                     <div className="flex justify-center">
@@ -269,20 +259,19 @@ function CalculadoraPage() {
       <section className="py-16 border-t border-border bg-muted/30">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-center">
-            Por que o orçamento da 0web rende mais
+            Como definimos uma proposta responsável
           </h2>
           <p className="mt-3 text-center text-muted-foreground max-w-2xl mx-auto">
-            Não competimos por preço — competimos por entrega. Veja por que clientes migram de agências
-            tradicionais e nunca mais voltam.
+            {COMMERCIAL_APPROVAL_RULE}
           </p>
           <ul className="mt-10 grid md:grid-cols-2 gap-4">
             {[
-              "Estrutura enxuta e tecnológica: menos camadas, mais execução na ponta",
-              "Time sênior com automações próprias de SEO, mídia e CRO",
-              "Dashboards transparentes em tempo real — você vê cada R$ investido",
-              "Contratos sem fidelidade abusiva e sem letras miúdas",
-              "Foco obsessivo em ROI: tudo que fazemos é medido por receita gerada",
-              "Atendimento direto com estrategista — zero telefone sem fim",
+              "Escolha do serviço de acordo com o objetivo real do negócio",
+              "Escopo e quantidade de entregas registrados antes do início",
+              "Valores recorrentes separados dos custos de implantação",
+              "Verba de mídia, ferramentas e licenças discriminadas",
+              "Indicadores acordados sem promessa de posição ou faturamento",
+              "Adicionais orçados antes de serem executados",
             ].map((t) => (
               <li key={t} className="flex gap-3 rounded-2xl border border-border bg-card p-5">
                 <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -292,7 +281,9 @@ function CalculadoraPage() {
           </ul>
         </div>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }
 

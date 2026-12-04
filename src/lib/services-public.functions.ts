@@ -1,7 +1,7 @@
 // Server fns públicas para ler serviços da tabela public.services.
 // Faz fallback para o arquivo services-data.ts caso a tabela esteja vazia ou
 // o serviço não exista lá ainda. Usado por /servicos e /servicos/$slug.
-import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG, SOCIAL_MEDIA_CONDITIONS } from "./social-media-offers";
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG, SOCIAL_MEDIA_CONDITIONS, SOCIAL_MEDIA_SEO_DESCRIPTION } from "./social-media-offers";
 import { createServerFn } from "@tanstack/react-start";
 import { canonicalServiceCoverUrl } from "@/lib/service-cover-bindings";
 import { isKnownLegacyServiceImage } from "@/lib/service-legacy-image-recovery";
@@ -185,7 +185,7 @@ function normalizePublicServiceRow(row: DbServiceRow): DbServiceRow {
       title: service.title,
       h1: service.h1,
       seo_title: service.title,
-      seo_description: service.description,
+      seo_description: SOCIAL_MEDIA_SEO_DESCRIPTION,
       benefits: service.benefits,
       process: service.process,
       faq: service.faq,
@@ -428,6 +428,17 @@ export type PublicStorefrontService = {
   imageAlt: string | null;
 };
 
+// Diretório complementar: não transforma soluções em produtos nem inventa
+// capa/valor. A vitrine transacional mantém seu contrato atual.
+export type PublicServiceDirectoryItem = {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  keywords: string[];
+  hasPublishedPrice: boolean;
+};
+
 const STOREFRONT_COLS =
   "slug,name,category,description,keywords,display_order,price,price_period,is_solution,image_path,image_alt";
 
@@ -514,14 +525,35 @@ export const listServicesStorefront = createServerFn({ method: "GET" }).handler(
       }),
     );
 
-    return {
-      services: mapped.filter(
-        (service): service is PublicStorefrontService => service !== null,
-      ),
-    };
+    const services = mapped.filter(
+      (service): service is PublicStorefrontService => service !== null,
+    );
+    const productSlugs = new Set(services.map((service) => service.slug));
+    const directory: PublicServiceDirectoryItem[] = rows
+      .filter((row) => !RETIRED_SERVICE_SLUGS.has(row.slug) && !productSlugs.has(row.slug))
+      .map(normalizeStorefrontRow)
+      .map((row) => ({
+        slug: row.slug,
+        name: row.name,
+        category: row.category,
+        description: row.description,
+        keywords: asStringArray(row.keywords),
+        hasPublishedPrice: Number.isFinite(Number(row.price)) && Number(row.price) > 0,
+      }));
+    return { services, directory, directorySource: "db" as const };
   } catch (err) {
     console.error("[listServicesStorefront] unavailable", err);
-    return { services: [] as PublicStorefrontService[] };
+    const directory: PublicServiceDirectoryItem[] = Object.values(SERVICES)
+      .filter((service) => !RETIRED_SERVICE_SLUGS.has(service.slug))
+      .map((service) => ({
+        slug: service.slug,
+        name: service.name,
+        category: service.category,
+        description: service.description,
+        keywords: service.keywords,
+        hasPublishedPrice: false,
+      }));
+    return { services: [] as PublicStorefrontService[], directory, directorySource: "file" as const };
   }
 });
 
