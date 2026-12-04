@@ -138,3 +138,10 @@
 - Entrega pública em https://jk-delicias-gourmet-0web.vercel.app/ com 23 itens, cesta, revisão e handoff ao WhatsApp exclusivo da JK. HTTP 200, revisão ao vivo e POST de teste com valor e destino corretos; Playwright local PASS 390/768/1440. Sem mensagem real de teste.
 - Padrão R1 funcional/URL pública até 45 minutos registrado em AGENTS.md e PORTFOLIO_FUNNELS.md. Rodadas extras apenas para refinamento.
 - Publicação isolada sem checkout/pagamento automático nem persistência central. Integração nativa em preparação no Git; domínio principal preservado até build e QA aplicáveis.
+
+
+## 04/12/2026 — 0WEB-SOCIAL-PRECIFICACAO-R1-20261204
+
+- **Implementado na branch `fix/social-media-commercial-alignment-20261204`**, base `e500340e`: fonte comercial única (4 artes R$ 150/mês; 8 artes R$ 300/mês; reestruturação desde R$ 300 em pagamento único; gestão desde R$ 450/mês). Entregáveis e exclusões explícitos. Atualizados página dedicada, FAQ, metadados, JSON-LD, comparativo, simulador, catálogo público/fallback, busca, navegação, MCP de catálogo e novos pedidos. Serviços consultivos passam pelo funil de proposta; carrinhos antigos precisam selecionar nova oferta, sem editar pedidos históricos.
+- **Validação focal:** três testes Node novos de contrato aprovados e diff sem erros de whitespace. Build/CI e publicação ainda não comprovados no momento deste registro. Sem manipulação de dados reais de clientes ou mensagens de teste.
+- **Pendente:** integrar a PR após verificações aplicáveis, sincronizar o host efetivo e verificar página pública; a migration de catálogo, se aplicada pelo fluxo autorizado, alinha o CMS. Não alterar DNS, preços de outros itens ou contratos existentes. Sem Max Mode.

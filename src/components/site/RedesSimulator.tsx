@@ -1,17 +1,10 @@
 // Simulador simples — recomenda plano de Gestão de Redes Sociais
 import { useMemo, useState } from "react";
-import { ArrowRight, Sparkles, Target, Hash, Users } from "lucide-react";
-import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
+import { Sparkles, Target, Hash, Users } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
-type Plan = "Essencial" | "Profissional" | "Avançado" | "Premium";
-
-const PRICES: Record<Plan, string> = {
-  Essencial: "R$149,99/mês",
-  Profissional: "R$349,90/mês",
-  Avançado: "R$699,90/mês",
-  Premium: "R$1.290/mês",
-};
+import { SOCIAL_MEDIA_OFFERS, socialOfferPrice } from "@/lib/social-media-offers";
 
 const NICHOS = [
   "Alimentação / Restaurante",
@@ -34,46 +27,30 @@ const OBJETIVOS: { id: Objetivo; t: string; d: string }[] = [
   { id: "autoridade", t: "Autoridade", d: "Ser referência no segmento" },
 ];
 
-function recomenda(canais: number, objetivo: Objetivo): { plano: Plan; razao: string } {
-  if (canais >= 4 || objetivo === "vendas") {
-    return {
-      plano: "Premium",
-      razao:
-        "Você precisa de presença forte em todos os canais, com tráfego pago e operação completa para gerar vendas reais.",
-    };
-  }
-  if (canais === 3 || objetivo === "autoridade") {
-    return {
-      plano: "Avançado",
-      razao:
-        "Para construir autoridade ou ocupar 3 canais com consistência você precisa de produção robusta de Reels e gestão ativa de comunidade.",
-    };
-  }
-  if (canais === 2 || objetivo === "engajamento") {
-    return {
-      plano: "Profissional",
-      razao:
-        "Volume ideal para Instagram + Facebook com Reels mensais, copy estratégico e resposta a DMs — onde a maioria das marcas decola.",
-    };
-  }
+type Scope = "artes-4" | "artes-8" | "reestruturacao" | "gestao";
+
+function recomenda(scope: Scope, canais: number) {
+  const offer = SOCIAL_MEDIA_OFFERS.find((p) => p.id === scope) ?? SOCIAL_MEDIA_OFFERS[0];
   return {
-    plano: "Essencial",
-    razao:
-      "Começo enxuto e consistente: 1 canal bem cuidado entrega presença e prova social sem estourar o orçamento.",
+    offer,
+    razao: offer.mode === "fixed"
+      ? "Somente criação de artes estáticas; você fornece materiais e publica. O pacote não se multiplica pelo número de canais."
+      : `Escopo, entregáveis e preço final definidos em proposta para ${canais} canal(is), quando aplicável.`,
   };
 }
 
 export function RedesSimulator() {
   const [nicho, setNicho] = useState(NICHOS[0]);
-  const [canais, setCanais] = useState(2);
+  const [canais, setCanais] = useState(1);
+  const [scope, setScope] = useState<Scope>("artes-4");
   const [objetivo, setObjetivo] = useState<Objetivo>("engajamento");
   const [calculou, setCalculou] = useState(false);
 
-  const resultado = useMemo(() => recomenda(canais, objetivo), [canais, objetivo]);
+  const resultado = useMemo(() => recomenda(scope, canais), [scope, canais]);
 
   const handleSubmit = () => {
     setCalculou(true);
-    trackEvent("simulador_redes", { nicho, canais, objetivo, plano: resultado.plano });
+    trackEvent("simulador_redes", { nicho, canais, objetivo, plano: resultado.offer.id });
   };
 
   return (
@@ -88,10 +65,16 @@ export function RedesSimulator() {
             Qual plano faz <span className="text-gradient">mais sentido</span> pra você?
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Responda 3 perguntas e mostramos a recomendação na hora.
+            Escolha o tipo de serviço, o nicho, os canais e o objetivo. A recomendação não substitui proposta para gestão ou reestruturação.
           </p>
 
           <div className="mt-6 space-y-5">
+            <div>
+              <label htmlFor="redes-simulator-escopo" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Serviço desejado</label>
+              <select id="redes-simulator-escopo" value={scope} onChange={(e) => { setScope(e.target.value as Scope); setCalculou(false); }} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium">
+                {SOCIAL_MEDIA_OFFERS.map((p) => <option key={p.id} value={p.id}>{p.name} — {socialOfferPrice(p)}</option>)}
+              </select>
+            </div>
             {/* Nicho */}
             <div>
               <label htmlFor="redes-simulator-nicho" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
@@ -100,7 +83,7 @@ export function RedesSimulator() {
               <select
                 id="redes-simulator-nicho"
                 value={nicho}
-                onChange={(e) => setNicho(e.target.value)}
+                onChange={(e) => { setNicho(e.target.value); setCalculou(false); }}
                 className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium focus:ring-2 focus:ring-primary outline-none"
               >
                 {NICHOS.map((n) => (
@@ -122,7 +105,7 @@ export function RedesSimulator() {
                 max={4}
                 step={1}
                 value={canais}
-                onChange={(e) => setCanais(Number(e.target.value))}
+                onChange={(e) => { setCanais(Number(e.target.value)); setCalculou(false); }}
                 className="mt-3 w-full accent-fuchsia-500"
               />
               <div className="mt-1 flex justify-between text-[11px] text-muted-foreground">
@@ -140,7 +123,7 @@ export function RedesSimulator() {
                   <button
                     key={o.id}
                     type="button"
-                    onClick={() => setObjetivo(o.id)}
+                    onClick={() => { setObjetivo(o.id); setCalculou(false); }}
                     className={[
                       "rounded-xl border p-3 text-left transition",
                       objetivo === o.id
@@ -184,8 +167,8 @@ export function RedesSimulator() {
               <p className="text-xs font-semibold uppercase tracking-wider text-fuchsia-300">
                 Recomendado para o seu caso
               </p>
-              <h4 className="mt-2 text-3xl font-display font-black">Plano {resultado.plano}</h4>
-              <p className="mt-1 text-xl font-bold text-fuchsia-300">{PRICES[resultado.plano]}</p>
+              <h4 className="mt-2 text-3xl font-display font-black">{resultado.offer.name}</h4>
+              <p className="mt-1 text-xl font-bold text-fuchsia-300">{socialOfferPrice(resultado.offer)}</p>
               <p className="mt-4 text-sm text-white/85 leading-relaxed">{resultado.razao}</p>
 
               <div className="mt-5 rounded-xl bg-white/5 border border-white/10 p-4 text-xs text-white/70 space-y-1">
@@ -195,13 +178,16 @@ export function RedesSimulator() {
               </div>
 
               <FunnelCTAButton
-                intent={{ purpose: "diagnosis", source: "redes_simulator", pagePath: typeof window === "undefined" ? "/servicos/gestao-redes-sociais" : window.location.pathname, placement: "section", serviceSlug: "gestao-redes-sociais" }}
-                label="Quero um diagnóstico grátis"
+                intent={{ purpose: "proposal", source: "redes_simulator", pagePath: typeof window === "undefined" ? "/servicos/gestao-redes-sociais" : window.location.pathname, placement: "section", serviceSlug: "gestao-redes-sociais" }}
+                pageType="service"
+                serviceSlug="gestao-redes-sociais"
+                context={{ "Serviço selecionado": resultado.offer.name, "Investimento": socialOfferPrice(resultado.offer), "Nicho": nicho, "Canais": String(canais), "Objetivo": objetivo }}
+                label="Solicitar atendimento"
                 location="redes_simulator"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-fuchsia-400 text-slate-900 font-bold px-5 py-3 hover:scale-[1.02] transition"
               />
               <p className="mt-3 text-center text-[11px] text-white/60">
-                Sem compromisso · Resposta em até 1h em horário comercial
+                Escopo confirmado antes da contratação
               </p>
             </>
           )}

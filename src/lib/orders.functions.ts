@@ -1,3 +1,4 @@
+import { isCurrentSocialMediaCartItem, SOCIAL_MEDIA_CART_RESELECT } from "./social-media-offers";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -43,6 +44,7 @@ export const createOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => CreateOrderSchema.parse(input))
   .handler(async ({ data, context }) => {
+    if (data.items.some((item) => !isCurrentSocialMediaCartItem(item))) throw new Error(SOCIAL_MEDIA_CART_RESELECT);
     const { supabase, userId, claims } = context;
     const total = data.items.reduce(
       (sum, i) => sum + (typeof i.price === "number" ? i.price : 0) * i.qty,

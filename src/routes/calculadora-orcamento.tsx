@@ -39,7 +39,7 @@ type GoalKey = "leads" | "vendas" | "marca" | "local";
 const SERVICES: Record<ServiceKey, { label: string; base: [number, number]; desc: string }> = {
   seo: { label: "SEO Orgânico", base: [1800, 4500], desc: "Tráfego perene e autoridade no Google" },
   ads: { label: "Google & Meta Ads", base: [2500, 8000], desc: "Leads e vendas com mídia paga" },
-  social: { label: "Gestão de Redes Sociais", base: [1500, 4000], desc: "Conteúdo, design e comunidade" },
+  social: { label: "Gestão ampliada de Redes Sociais", base: [1500, 4000], desc: "Estimativa de operação ampliada com conteúdo, design e comunidade; pacotes de artes e gestão inicial têm contratação própria" },
   site: { label: "Criação de Site / Landing", base: [3500, 18000], desc: "Site robusto, rápido e que converte" },
   full: { label: "Operação Completa (Full Funnel)", base: [6000, 22000], desc: "SEO + Mídia + Social + Site integrados" },
 };

@@ -1,25 +1,31 @@
-// Página dedicada — Gestão de Redes Sociais (a partir de R$149,99/mês)
+// Página dedicada — criação de artes, reestruturação e gestão de redes sociais
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   CheckCircle2, ArrowRight, Sparkles, Instagram, Facebook, Linkedin,
   Calendar, BarChart3, MessageCircle, Camera, Palette, Video, Hash,
-  Users, TrendingUp, Clock, ShieldCheck, Star, Flame,
+  Users, ShieldCheck, Star, Flame,
   FileText, Check, Minus, Heart, Eye, MessageSquare, MousePointerClick,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
+import { trackEvent } from "@/lib/analytics";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
+import {
+  SOCIAL_MEDIA_OFFERS as PLANS,
+  SOCIAL_MEDIA_DESCRIPTION,
+  SOCIAL_MEDIA_FAQ as FAQ,
+  socialOfferPrice,
+  type SocialMediaOffer,
+} from "@/lib/social-media-offers";
 
 const RedesSimulator = lazy(() =>
   import("@/components/site/RedesSimulator").then(({ RedesSimulator }) => ({ default: RedesSimulator })),
 );
-const TITLE = "Gestão de Redes Sociais · 0WEB · Planos a partir de R$149,99/mês";
-const DESC =
-  "Sua marca ativa todos os dias no Instagram, Facebook, TikTok e LinkedIn. Calendário editorial, design profissional, reels, copywriting e relatórios reais. Planos a partir de R$149,99/mês.";
+const TITLE = "Artes para Instagram e Gestão de Redes Sociais · 0WEB";
+const DESC = SOCIAL_MEDIA_DESCRIPTION;
 const URL = "https://0web.com.br/servicos/gestao-redes-sociais";
 
 // Fotografias editoriais ilustrativas do Unsplash; não documentam a equipe 0WEB.
@@ -35,141 +41,34 @@ const GALLERY = [
   { src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80", alt: "Equipe criativa de redes sociais" },
 ];
 
-type Plan = {
-  name: string;
-  price: string;
-  cents?: string;
-  highlight?: boolean;
-  badge?: string;
-  tagline: string;
-  features: string[];
-  cta: string;
-};
-
-const PLANS: Plan[] = [
-  {
-    name: "Essencial",
-    price: "149",
-    cents: ",99",
-    tagline: "Para quem está começando e quer presença consistente no Instagram.",
-    features: [
-      "1 rede social (Instagram)",
-      "8 posts no feed por mês",
-      "12 stories por mês",
-      "Calendário editorial mensal",
-      "Edição de fotos enviadas pelo cliente",
-      "Hashtags estratégicas e legendas",
-      "Relatório mensal de desempenho",
-      "Suporte por WhatsApp em horário comercial",
-    ],
-    cta: "Quero o plano Essencial de R$149,99/mês",
-  },
-  {
-    name: "Profissional",
-    price: "349",
-    cents: ",90",
-    badge: "Mais escolhido",
-    highlight: true,
-    tagline: "Para empresas que querem crescer e gerar engajamento real.",
-    features: [
-      "2 redes (Instagram + Facebook)",
-      "12 posts no feed + 20 stories/mês",
-      "2 Reels editados por mês",
-      "Design profissional com identidade visual",
-      "Copywriting persuasivo em todas as peças",
-      "Resposta a comentários e DMs (até 30 min/dia)",
-      "Calendário editorial + planejamento mensal",
-      "Relatório quinzenal com insights",
-    ],
-    cta: "Quero o plano Profissional de R$349,90/mês",
-  },
-  {
-    name: "Avançado",
-    price: "699",
-    cents: ",90",
-    tagline: "Para marcas que precisam de presença forte em múltiplas redes.",
-    features: [
-      "3 redes (Instagram, Facebook e TikTok)",
-      "16 posts + 30 stories por mês",
-      "4 Reels / TikToks editados por mês",
-      "1 sessão presencial de gravação/mês (região metropolitana)",
-      "Gestão completa de comentários e DMs",
-      "Copywriting + roteiros para vídeos",
-      "Acompanhamento semanal de métricas",
-      "Reunião mensal de estratégia",
-    ],
-    cta: "Quero o plano Avançado de R$699,90/mês",
-  },
-  {
-    name: "Premium",
-    price: "1.290",
-    cents: ",00",
-    tagline: "Operação completa para marcas que querem dominar o digital.",
-    features: [
-      "4 redes (IG, Facebook, TikTok e LinkedIn)",
-      "24 posts + 40 stories por mês",
-      "8 Reels / vídeos curtos por mês",
-      "2 sessões de gravação no mês",
-      "Tráfego pago incluso (verba até R$300)",
-      "Gestão de comunidade e relacionamento",
-      "Atendimento prioritário (resposta em até 2h)",
-      "Relatório semanal + dashboard ao vivo",
-      "Reunião quinzenal de estratégia",
-    ],
-    cta: "Quero o plano Premium de R$1.290/mês",
-  },
-];
-
-function planPrice(plan: Plan): number {
-  return Number(plan.price.replace(".", "") + (plan.cents ?? "").replace(",", "."));
-}
-
-function planVariantId(plan: Plan): string {
-  return plan.name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function planCartItem(plan: Plan) {
+function planCartItem(plan: SocialMediaOffer) {
   return {
     slug: "gestao-redes-sociais",
-    variantId: planVariantId(plan),
-    variantLabel: `Plano ${plan.name}`,
-    name: `Gestão de Redes Sociais — ${plan.name}`,
+    variantId: plan.id,
+    variantLabel: plan.name,
+    name: `Criação de artes — ${plan.name}`,
     category: "Social",
-    price: planPrice(plan),
+    price: plan.price,
     pricePeriod: "mês",
     imageUrl: HERO_IMG,
   };
 }
 
 const BENEFITS = [
-  { icon: Calendar, t: "Calendário editorial", d: "Planejamento mensal alinhado com datas, campanhas e lançamentos da sua empresa." },
-  { icon: Palette, t: "Design com identidade", d: "Cada peça segue a sua marca — cores, tipografia e estilo coerentes em toda a comunicação." },
-  { icon: Video, t: "Reels que engajam", d: "Roteiros pensados para o algoritmo, com edição dinâmica e legendas." },
-  { icon: MessageCircle, t: "Atendimento ágil", d: "Resposta a comentários e mensagens diretas para não perder oportunidade de venda." },
-  { icon: BarChart3, t: "Relatórios reais", d: "Métricas claras: alcance, engajamento, seguidores e mensagens — sem juridiquês." },
-  { icon: ShieldCheck, t: "Sem fidelidade", d: "Você fica porque gera resultado. Mensal, transparente e sem letras miúdas." },
+  { icon: Palette, t: "Criação de artes", d: "Peças estáticas personalizadas com os materiais e textos do cliente." },
+  { icon: Calendar, t: "Planejamento editorial", d: "Contratado na gestão, com temas e calendário definidos em proposta." },
+  { icon: Video, t: "Vídeos e reels", d: "Produção e edição sob orçamento específico." },
+  { icon: MessageCircle, t: "Publicação e gerenciamento", d: "Serviços de gestão separados da criação de artes." },
+  { icon: BarChart3, t: "Acompanhamento", d: "Métricas e relatórios conforme o escopo contratado." },
+  { icon: ShieldCheck, t: "Escopo transparente", d: "Você escolhe a entrega necessária; serviços adicionais são orçados separadamente." },
 ];
 
 const PROCESS = [
-  { n: "01", t: "Briefing & estratégia", d: "Entendemos seu negócio, público, concorrência e definimos pilares de conteúdo." },
-  { n: "02", t: "Calendário editorial", d: "Aprovação mensal com tema, formato e data de cada publicação." },
-  { n: "03", t: "Produção", d: "Design, copy, edição de fotos e gravação/edição de reels conforme o plano." },
-  { n: "04", t: "Publicação & engajamento", d: "Postamos nos melhores horários e respondemos a interações em seu nome." },
-  { n: "05", t: "Análise & otimização", d: "Relatórios periódicos com ajustes na estratégia para crescer mais rápido." },
-];
-
-const FAQ = [
-  { q: "Preciso enviar as fotos ou vocês produzem?", a: "Nos planos Essencial e Profissional, trabalhamos com fotos que você nos envia (do seu acervo, dia a dia da empresa, produtos). A partir do Avançado, incluímos sessões presenciais de gravação na região metropolitana. Em todos os planos fazemos a edição profissional." },
-  { q: "Em quanto tempo as primeiras postagens vão ao ar?", a: "Após o briefing e a aprovação do calendário editorial, as primeiras publicações vão ao ar em até 7 dias úteis." },
-  { q: "Vocês cuidam dos anúncios também?", a: "O plano Premium inclui gestão de tráfego pago com verba de até R$300. Nos outros planos, oferecemos a gestão de tráfego como serviço complementar, a partir de R$199/mês." },
-  { q: "Tem fidelidade ou multa?", a: "Não. Todos os planos são mensais, sem contrato de fidelidade e sem multa rescisória. Você fica porque gera resultado." },
-  { q: "Posso trocar de plano depois?", a: "Sim — pode subir ou descer de plano a qualquer momento. O ajuste vale para o próximo ciclo de cobrança." },
-  { q: "Vocês respondem comentários e DMs?", a: "Sim. A partir do plano Profissional respondemos comentários e mensagens diretas em horário comercial, sempre com aprovação de scripts e tom de voz definidos com você." },
+  { n: "01", t: "Escolha do serviço", d: "Definimos se você precisa somente de artes, reestruturação ou gestão." },
+  { n: "02", t: "Materiais e escopo", d: "Confirmamos materiais, quantidade e responsabilidades antes de começar." },
+  { n: "03", t: "Produção", d: "Criamos as peças ou executamos os serviços contratados." },
+  { n: "04", t: "Aprovação", d: "As artes são entregues ao cliente; programação e publicação somente na gestão contratada." },
+  { n: "05", t: "Acompanhamento", d: "Revisão de perfil, métricas e otimizações somente quando previstas na proposta." },
 ];
 
 export const Route = createFileRoute("/servicos/gestao-redes-sociais")({
@@ -206,14 +105,15 @@ export const Route = createFileRoute("/servicos/gestao-redes-sociais")({
           areaServed: "BR",
           description: DESC,
 
-          offers: PLANS.map((p) => ({
+          offers: PLANS.filter((p) => p.mode === "fixed").map((p) => ({
             "@type": "Offer",
-            name: `Plano ${p.name}`,
-            price: p.price.replace(".", "") + (p.cents ?? "").replace(",", "."),
+            name: `Criação de artes — ${p.name}`,
+            description: p.features.join(". ") + ". Não inclui " + p.exclusions.join("; "),
+            price: p.price,
             priceCurrency: "BRL",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: p.price.replace(".", "") + (p.cents ?? "").replace(",", "."),
+              price: p.price,
               priceCurrency: "BRL",
               unitText: "MONTH",
             },
@@ -279,14 +179,13 @@ function GestaoRedesSociaisPage() {
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-400">
-              <Flame className="w-3.5 h-3.5" /> Sua marca ativa todos os dias
+              <Flame className="w-3.5 h-3.5" /> Artes, conteúdo e gestão sob medida
             </p>
             <h1 className="mt-4 font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
-              Gestão de <span className="text-fuchsia-400">Redes Sociais</span> que vende todos os dias
+              Artes e gestão de <span className="text-fuchsia-400">Redes Sociais</span>
             </h1>
             <p className="mt-5 text-lg text-white/80 max-w-xl">
-              Calendário editorial, design profissional, reels, copywriting e relatórios reais.
-              Sua marca presente onde seu cliente está — <strong className="text-white">a partir de R$149,99/mês</strong>.
+              <strong className="text-white">4 artes estáticas por R$ 150/mês</strong>, somente criação. Reestruturação do perfil e gestão profissional são serviços separados, com orçamento próprio.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -309,7 +208,7 @@ function GestaoRedesSociaisPage() {
                 onClick={() => trackEvent("cta_click", { label: "Ver planos", location: "redes_hero" })}
                 className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-white/30 text-white font-semibold px-2 sm:px-6 py-3.5 text-center hover:bg-white/10 transition"
               >
-                Ver os 4 planos
+                Ver as 4 opções
               </a>
             </div>
 
@@ -319,7 +218,7 @@ function GestaoRedesSociaisPage() {
               <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
               <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
               <Star className="w-4 h-4 text-fuchsia-300 fill-current" />
-              <span className="ml-1">Sem contrato · Sem fidelidade · Cancelamento a qualquer momento</span>
+              <span className="ml-1">Criação, reestruturação ou gestão · escopos distintos</span>
             </div>
           </div>
 
@@ -345,12 +244,12 @@ function GestaoRedesSociaisPage() {
       <section className="py-20 bg-surface">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">O que está incluso</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Serviços que você pode contratar</p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
-              Tudo o que sua marca precisa para <span className="text-gradient">crescer no digital</span>
+              Opções de conteúdo para <span className="text-gradient">fortalecer sua presença digital</span>
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Estratégia, produção e atendimento — uma equipe inteira de social media trabalhando pela sua marca.
+              Escolha apenas as entregas de que precisa. Nem todos os serviços estão incluídos nos pacotes de artes.
             </p>
           </div>
 
@@ -418,12 +317,12 @@ function GestaoRedesSociaisPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-700">
-              <Sparkles className="w-3.5 h-3.5" /> 4 planos para cada momento da sua marca
+              <Sparkles className="w-3.5 h-3.5" /> 4 opções comerciais para sua marca
             </p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
-              Planos a partir de <span className="text-gradient">R$149,99/mês</span>
+              Criação de artes a partir de <span className="text-gradient">R$ 150/mês</span>
             </h2>
-            <p className="mt-3 text-muted-foreground">Mensal · Sem contrato · Sem fidelidade</p>
+            <p className="mt-3 text-muted-foreground">Pacotes de artes mensais · reestruturação pontual · gestão sob proposta</p>
           </div>
 
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -450,11 +349,11 @@ function GestaoRedesSociaisPage() {
                 <p className={["mt-2 text-sm leading-relaxed min-h-[3rem]", p.highlight ? "text-white/80" : "text-muted-foreground"].join(" ")}>
                   {p.tagline}
                 </p>
-                <div className="mt-5 flex items-baseline gap-1">
+                <div className="mt-5 flex flex-wrap items-baseline gap-1">
+                  {p.mode === "quote" && <span className="w-full text-xs font-semibold">A partir de</span>}
                   <span className={["text-sm", p.highlight ? "text-white/70" : "text-muted-foreground"].join(" ")}>R$</span>
-                  <span className="text-5xl font-display font-black tracking-tight">{p.price}</span>
-                  {p.cents && <span className="text-xl font-bold">{p.cents}</span>}
-                  <span className={["text-sm ml-1", p.highlight ? "text-white/70" : "text-muted-foreground"].join(" ")}>/mês</span>
+                  <span className="text-5xl font-display font-black tracking-tight">{p.price.toLocaleString("pt-BR")}</span>
+                  <span className={["text-sm ml-1", p.highlight ? "text-white/70" : "text-muted-foreground"].join(" ")}>{p.period === "mês" ? "/mês" : " · único"}</span>
                 </div>
                 <ul className="mt-6 space-y-2.5 text-sm flex-1">
                   {p.features.map((f) => (
@@ -464,7 +363,8 @@ function GestaoRedesSociaisPage() {
                     </li>
                   ))}
                 </ul>
-                <AddToCartButton
+                {p.mode === "fixed" && <p className="mt-4 text-xs text-muted-foreground">Somente artes. Não inclui legendas, publicação, gestão ou reorganização do perfil.</p>}
+                {p.mode === "fixed" ? (<AddToCartButton
                   item={planCartItem(p)}
                   variant="default"
                   className={[
@@ -473,7 +373,17 @@ function GestaoRedesSociaisPage() {
                       ? "bg-fuchsia-400 text-slate-900 hover:bg-fuchsia-300"
                       : "bg-foreground text-background",
                   ].join(" ")}
-                />
+                />) : (
+                  <FunnelCTAButton
+                    pageType="service"
+                    serviceSlug="gestao-redes-sociais"
+                    label="Solicitar proposta"
+                    location={`redes_sociais_${p.id}`}
+                    intent={{ purpose: "proposal", source: `redes_sociais_${p.id}`, pagePath: "/servicos/gestao-redes-sociais", placement: "section", serviceSlug: "gestao-redes-sociais" }}
+                    context={{ "Serviço selecionado": p.name, "Investimento inicial": socialOfferPrice(p), "Escopo": p.features.join("; ") }}
+                    className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-fuchsia-400 px-4 py-3 font-bold text-slate-900"
+                  />
+                )}
               </motion.div>
             ))}
           </div>
@@ -511,101 +421,27 @@ function GestaoRedesSociaisPage() {
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">Entregáveis reais</p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
-              O que <span className="text-gradient">exatamente</span> você recebe por mês
+              O que <span className="text-gradient">exatamente</span> cada opção contempla
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Sem letras miúdas. Cada plano tem números fixos de posts, stories, reels, roteiros e relatórios.
+              Pacotes fixos de artes têm quantidade definida. Reestruturação e gestão dependem de proposta aprovada.
             </p>
           </div>
 
           <div className="mt-10 grid lg:grid-cols-2 gap-5">
-            {[
-              {
-                plano: "Essencial",
-                cor: "border-border",
-                semana: ["2 posts no feed por semana", "3 stories por semana", "1 carrossel ou 1 estático por semana"],
-                mes: [
-                  "8 posts no feed (4 estáticos + 4 carrosséis)",
-                  "12 stories editados com identidade visual",
-                  "1 calendário editorial aprovado todo dia 25",
-                  "Edição/tratamento das fotos que você enviar",
-                  "Hashtags e legendas escritas por copywriter",
-                  "1 relatório mensal com prints e leitura simples",
-                ],
-                naoTem: ["Reels", "Gravação presencial", "Resposta a DMs", "Tráfego pago"],
-              },
-              {
-                plano: "Profissional",
-                cor: "border-fuchsia-400 ring-2 ring-fuchsia-300/30",
-                semana: ["3 posts no feed por semana", "5 stories por semana", "1 Reel a cada 15 dias"],
-                mes: [
-                  "12 posts no feed (carrosséis + estáticos + 1 vídeo)",
-                  "20 stories com enquetes, caixinhas e CTAs",
-                  "2 Reels editados (roteiro + edição + trilha + legendas)",
-                  "Calendário editorial com aprovação quinzenal",
-                  "Design com identidade visual aplicada",
-                  "Copywriting persuasivo (gancho + corpo + CTA) em todas as peças",
-                  "Resposta a comentários e DMs em até 30 min (horário comercial)",
-                  "2 relatórios quinzenais com insights estratégicos",
-                ],
-                naoTem: ["Gravação presencial recorrente", "Tráfego pago"],
-              },
-              {
-                plano: "Avançado",
-                cor: "border-border",
-                semana: ["4 posts no feed por semana", "7-8 stories por semana", "1 Reel/TikTok por semana"],
-                mes: [
-                  "16 posts no feed em 3 redes (IG + FB + TikTok)",
-                  "30 stories com sequência narrativa semanal",
-                  "4 Reels/TikToks (roteiro, gravação no celular ou edição do material enviado, trilha, legendas)",
-                  "1 sessão presencial de 2h (região metropolitana) para captar 1 mês de conteúdo",
-                  "Gestão completa de comentários e DMs em horário comercial",
-                  "Roteiros para vídeos + storyboard das gravações",
-                  "Relatório semanal + 1 reunião mensal de estratégia (30 min)",
-                ],
-                naoTem: ["LinkedIn", "Tráfego pago incluso"],
-              },
-              {
-                plano: "Premium",
-                cor: "border-border",
-                semana: ["6 posts no feed por semana", "10 stories por semana", "2 Reels por semana"],
-                mes: [
-                  "24 posts no feed em 4 redes (IG, FB, TikTok e LinkedIn)",
-                  "40 stories com narrativa cross-channel",
-                  "8 Reels/vídeos curtos (roteiro + gravação + edição profissional)",
-                  "2 sessões presenciais de gravação no mês",
-                  "Tráfego pago incluso: até R$300 de verba + gestão da campanha",
-                  "Gestão de comunidade (responde tudo, escala para você só o que importa)",
-                  "SLA de resposta em até 2h (úteis e fim de semana)",
-                  "Relatório semanal + dashboard ao vivo + reunião quinzenal",
-                ],
-                naoTem: [],
-              },
-            ].map((p) => (
-              <div key={p.plano} className={`rounded-3xl border ${p.cor} bg-card p-7 shadow-sm`}>
+            {PLANS.map((p) => (
+              <div key={p.id} className={`rounded-3xl border ${p.highlight ? "border-fuchsia-400" : "border-border"} bg-card p-7 shadow-sm`}>
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h3 className="text-2xl font-bold">{p.plano}</h3>
+                  <h3 className="text-2xl font-bold">{p.name}</h3>
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                    Volume mensal
+                    {socialOfferPrice(p)}
                   </span>
                 </div>
 
-                <div className="mt-5 rounded-2xl bg-muted/40 p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-primary mb-2">Ritmo semanal</p>
-                  <ul className="space-y-1 text-sm">
-                    {p.semana.map((s) => (
-                      <li key={s} className="flex items-start gap-2">
-                        <Calendar className="w-3.5 h-3.5 mt-1 text-primary shrink-0" />
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 <div className="mt-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-2">Inclui no mês</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-2">{p.mode === "fixed" ? "Inclui no mês" : "Escopo sujeito à proposta"}</p>
                   <ul className="space-y-2 text-sm">
-                    {p.mes.map((m) => (
+                    {p.features.map((m) => (
                       <li key={m} className="flex items-start gap-2">
                         <Check className="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" />
                         <span>{m}</span>
@@ -614,11 +450,11 @@ function GestaoRedesSociaisPage() {
                   </ul>
                 </div>
 
-                {p.naoTem.length > 0 && (
+                {p.exclusions.length > 0 && (
                   <div className="mt-5">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Não incluso</p>
                     <ul className="space-y-1 text-xs text-muted-foreground">
-                      {p.naoTem.map((n) => (
+                      {p.exclusions.map((n) => (
                         <li key={n} className="flex items-start gap-2">
                           <Minus className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                           <span>{n}</span>
@@ -633,8 +469,8 @@ function GestaoRedesSociaisPage() {
 
           <CtaStrip
             location="redes_pos_entregaveis"
-            title="Quer o detalhamento do plano ideal pro seu negócio?"
-            sub="Recebe em até 1h útil uma proposta com o volume exato de posts, reels e relatórios."
+            title="Quer uma proposta com escopo definido?"
+            sub="Solicite uma proposta com entregáveis, responsabilidades e preço final definidos."
           />
         </div>
       </section>
@@ -655,27 +491,19 @@ function GestaoRedesSociaisPage() {
               <thead>
                 <tr className="bg-muted/50 text-left">
                   <th className="p-4 font-semibold">Critério</th>
-                  <th className="p-4 font-semibold text-center">Essencial</th>
-                  <th className="p-4 font-semibold text-center bg-fuchsia-50 dark:bg-fuchsia-950/30 text-fuchsia-700 dark:text-fuchsia-300">
-                    Profissional <span className="block text-[10px] uppercase tracking-wider">Mais escolhido</span>
-                  </th>
-                  <th className="p-4 font-semibold text-center">Avançado</th>
-                  <th className="p-4 font-semibold text-center">Premium</th>
+                  {PLANS.map((p) => <th key={p.id} className="p-4 font-semibold text-center">{p.name}</th>)}
                 </tr>
               </thead>
               <tbody className="[&_tr:nth-child(even)]:bg-muted/20">
                 {[
-                  ["Canais incluídos", "1 (Instagram)", "2 (IG + FB)", "3 (IG + FB + TikTok)", "4 (+ LinkedIn)"],
-                  ["Posts no feed / mês", "8", "12", "16", "24"],
-                  ["Stories / mês", "12", "20", "30", "40"],
-                  ["Reels / mês", "—", "2", "4", "8"],
-                  ["Sessão de gravação presencial", "—", "—", "1 / mês", "2 / mês"],
-                  ["Resposta a DMs e comentários", "—", "Até 30 min", "Completa (horário comercial)", "Comunidade (SLA 2h)"],
-                  ["SLA de aprovação do calendário", "Até 5 dias úteis", "Até 3 dias úteis", "Até 2 dias úteis", "Até 24h"],
-                  ["Tráfego pago incluso", "—", "—", "—", "Até R$300/mês"],
-                  ["Suporte", "WhatsApp comercial", "WhatsApp comercial", "WhatsApp + reunião mensal", "Prioritário + reunião quinzenal"],
-                  ["Relatórios", "Mensal", "Quinzenal", "Semanal", "Semanal + dashboard ao vivo"],
-                  ["Preço / mês", "R$149,99", "R$349,90", "R$699,90", "R$1.290,00"],
+                  ["Artes estáticas / mês", "4", "8", "—", "Sob proposta"],
+                  ["Cliente fornece temas e textos", "Sim", "Sim", "—", "Conforme proposta"],
+                  ["Publicação pela 0WEB", "—", "—", "—", "Conforme proposta"],
+                  ["Revisão de bio e destaques", "—", "—", "Conforme proposta", "À parte"],
+                  ["Planejamento e legendas", "—", "—", "—", "Conforme proposta"],
+                  ["Reels, stories, relatórios e DMs", "—", "—", "—", "Sob orçamento"],
+                  ["Tráfego pago e verba de anúncios", "—", "—", "—", "À parte"],
+                  ["Investimento", ...PLANS.map(socialOfferPrice)],
                 ].map(([crit, ...vals]) => (
                   <tr key={crit} className="border-t border-border">
                     <td className="p-4 font-medium">{crit}</td>
@@ -698,12 +526,12 @@ function GestaoRedesSociaisPage() {
           </div>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            Todos os planos: mensal · sem contrato · sem fidelidade · cancela quando quiser
+            Reestruturação e gestão: valores iniciais, com escopo e condições definidos na proposta.
           </p>
 
           <CtaStrip
             location="redes_pos_comparativo"
-            title="Na dúvida entre Profissional e Avançado?"
+            title="Na dúvida entre criação de artes e gestão?"
             sub="Te ajudamos a escolher com base no seu volume real de conteúdo e canais."
             variant="muted"
           />
@@ -720,7 +548,7 @@ function GestaoRedesSociaisPage() {
               Veja o que <span className="text-gradient">você recebe</span> de verdade
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Calendário editorial, painel de métricas e modelo de relatório — exemplos reais (sem imagem de IA).
+              Modelos ilustrativos de calendário e relatório para serviços de gestão, quando contratados. Não representam resultados reais de clientes.
             </p>
           </div>
 
@@ -733,7 +561,7 @@ function GestaoRedesSociaisPage() {
                   <h3 className="font-bold">Calendário editorial · Novembro</h3>
                 </div>
                 <span className="text-[11px] text-emerald-600 font-semibold bg-emerald-50 dark:bg-emerald-950/30 px-2 py-1 rounded-full">
-                  Aprovado pelo cliente
+                  Exemplo ilustrativo
                 </span>
               </div>
               <div className="grid grid-cols-7 gap-1 text-[11px]">
@@ -840,7 +668,7 @@ function GestaoRedesSociaisPage() {
                 </div>
               </div>
               <p className="mt-3 text-[10px] text-muted-foreground italic">
-                * Dados ilustrativos baseados em médias de clientes da 0WEB.
+                * Dados fictícios, apenas para ilustrar um modelo de relatório.
               </p>
             </div>
           </div>
@@ -849,7 +677,7 @@ function GestaoRedesSociaisPage() {
           <div className="mt-8 rounded-3xl border border-border bg-card p-6 lg:p-8 shadow-elegant">
             <div className="flex items-center gap-2 mb-5">
               <FileText className="w-5 h-5 text-fuchsia-500" />
-              <h3 className="font-bold">Modelo de relatório mensal · 12 páginas em PDF</h3>
+              <h3 className="font-bold">Modelo ilustrativo de relatório · conforme contrato</h3>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
@@ -873,8 +701,8 @@ function GestaoRedesSociaisPage() {
 
           <CtaStrip
             location="redes_pos_exemplos"
-            title="Quer receber esse mesmo relatório com a sua marca?"
-            sub="Peça um diagnóstico gratuito — analisamos seu Instagram e mostramos o que mudar."
+            title="Precisa de acompanhamento e relatórios?"
+            sub="Solicite uma proposta de gestão conforme sua necessidade."
           />
         </div>
       </section>
@@ -919,10 +747,10 @@ function GestaoRedesSociaisPage() {
       <section className="py-16 bg-surface">
         <div className="mx-auto max-w-5xl px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {[
-            { icon: Users, n: "+180", t: "Marcas ativas" },
-            { icon: TrendingUp, n: "+3.2M", t: "Alcance mensal somado" },
-            { icon: Clock, n: "<2h", t: "Tempo médio de resposta" },
-            { icon: Hash, n: "+12k", t: "Posts publicados em 2025" },
+            { icon: Palette, n: "4", t: "Artes por R$ 150/mês" },
+            { icon: Hash, n: "8", t: "Artes por R$ 300/mês" },
+            { icon: Users, n: "Pontual", t: "Reestruturação sob proposta" },
+            { icon: Calendar, n: "Mensal", t: "Gestão sob proposta" },
           ].map((s) => (
             <div key={s.t}>
               <s.icon className="w-7 h-7 mx-auto text-primary" />
@@ -957,7 +785,7 @@ function GestaoRedesSociaisPage() {
           <Camera className="w-10 h-10 mx-auto" />
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold">Pronto para ativar sua marca?</h2>
           <p className="mt-3 text-white/90 max-w-xl mx-auto">
-            Começa hoje com o plano Essencial por R$149,99/mês. Cancela quando quiser.
+            Escolha 4 artes estáticas por R$ 150/mês ou solicite uma proposta de reestruturação e gestão.
           </p>
           <a
             href="#planos"

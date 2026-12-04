@@ -1,6 +1,7 @@
 // Server fns públicas para ler serviços da tabela public.services.
 // Faz fallback para o arquivo services-data.ts caso a tabela esteja vazia ou
 // o serviço não exista lá ainda. Usado por /servicos e /servicos/$slug.
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG, SOCIAL_MEDIA_CONDITIONS } from "./social-media-offers";
 import { createServerFn } from "@tanstack/react-start";
 import { canonicalServiceCoverUrl } from "@/lib/service-cover-bindings";
 import { isKnownLegacyServiceImage } from "@/lib/service-legacy-image-recovery";
@@ -176,6 +177,24 @@ function asSchemaBlocks(v: unknown): SchemaBlock[] {
 }
 
 function normalizePublicServiceRow(row: DbServiceRow): DbServiceRow {
+  if (row.slug === SOCIAL_MEDIA_SLUG) {
+    const service = SERVICES[SOCIAL_MEDIA_SLUG];
+    return {
+      ...row,
+      ...SOCIAL_MEDIA_CATALOG,
+      title: service.title,
+      h1: service.h1,
+      seo_title: service.title,
+      seo_description: service.description,
+      benefits: service.benefits,
+      process: service.process,
+      faq: service.faq,
+      conditions: SOCIAL_MEDIA_CONDITIONS,
+      schema_jsonld: [],
+      rich_html: null,
+      sections: [],
+    };
+  }
   if (row.slug === "site-express") {
     return {
       ...row,
@@ -361,16 +380,16 @@ const fileFallback = (s: ServiceData): PublicServiceFull => ({
   imageAlt: null,
   seoTitle: null,
   seoDescription: null,
-  price: null,
-  pricePeriod: null,
+  price: s.slug === SOCIAL_MEDIA_SLUG ? SOCIAL_MEDIA_CATALOG.price : null,
+  pricePeriod: s.slug === SOCIAL_MEDIA_SLUG ? SOCIAL_MEDIA_CATALOG.price_period : null,
   deliveryDays: null,
-  conditions: null,
+  conditions: s.slug === SOCIAL_MEDIA_SLUG ? SOCIAL_MEDIA_CONDITIONS : null,
   showInMenu: true,
   showInFooter: true,
   showInHomeFeatured: true,
   showInSitemap: true,
   isSolutionFlag: null,
-  isSolution: isServiceSolution({ is_solution: null, price: null }),
+  isSolution: s.slug === SOCIAL_MEDIA_SLUG ? false : isServiceSolution({ is_solution: null, price: null }),
   funnels: {},
   gallery: [],
   sections: [],
@@ -413,6 +432,9 @@ const STOREFRONT_COLS =
   "slug,name,category,description,keywords,display_order,price,price_period,is_solution,image_path,image_alt";
 
 function normalizeStorefrontRow(row: DbStorefrontRow): DbStorefrontRow {
+  if (row.slug === SOCIAL_MEDIA_SLUG) {
+    return { ...row, ...SOCIAL_MEDIA_CATALOG };
+  }
   if (row.slug === "site-express") {
     return {
       ...row,

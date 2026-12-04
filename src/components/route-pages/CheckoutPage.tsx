@@ -1,3 +1,4 @@
+import { isCurrentSocialMediaCartItem, SOCIAL_MEDIA_CART_RESELECT } from "@/lib/social-media-offers";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CreditCard, ShieldCheck, LogIn, ArrowLeft } from "lucide-react";
@@ -250,6 +251,10 @@ export function CheckoutPage() {
 
   async function handleAssistedCheckout() {
     if (items.length === 0) return;
+    if (items.some((item) => !isCurrentSocialMediaCartItem(item))) {
+      toast.error(SOCIAL_MEDIA_CART_RESELECT);
+      return;
+    }
     if (!validateAssistedContact()) return;
     if (submitLockRef.current) return;
     submitLockRef.current = true;
@@ -355,6 +360,10 @@ export function CheckoutPage() {
   }
 
   async function handlePayNow() {
+    if (items.some((item) => !isCurrentSocialMediaCartItem(item))) {
+      toast.error(SOCIAL_MEDIA_CART_RESELECT);
+      return;
+    }
     if (!session) return handleGoogle();
     if (items.length === 0) return;
     // Produtos recorrentes ainda passam pelo atendimento assistido: o checkout

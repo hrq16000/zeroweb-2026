@@ -410,7 +410,7 @@ function ServicosHub() {
 
                         <div className="mt-auto pt-3">
                           <p className="text-base font-bold text-foreground">
-                            R$ {Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                            {s.slug === "gestao-redes-sociais" ? "A partir de " : ""}R$ {Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                             {s.pricePeriod ? <span className="ml-1 text-xs font-medium text-muted-foreground">/{s.pricePeriod}</span> : null}
                           </p>
 
