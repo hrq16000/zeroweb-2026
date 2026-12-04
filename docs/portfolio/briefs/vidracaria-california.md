@@ -44,10 +44,16 @@ A R1 não cria cadastro em produção e não autoriza captação.
 - A ativação usa `slug` e `clientKey` iguais a `vidracaria-california`, intenção
   `orcamento`, serviços confirmados e composição autoral do editor gerenciado.
   A entrada pública muda somente com a publicação do registro gerenciado.
-- Inicie em `lead_only` se não houver WhatsApp comercial confirmado. O atendimento
-  por protocolo exige que a conta responsável tenha acesso ao pedido e uma forma
-  legítima de dar retorno; não anuncie retorno que não pode ser feito. Com WhatsApp,
-  selecione o destino da própria loja, nunca da agência ou de outro portfólio.
+- Para este piloto, prefira lançar com o **WhatsApp comercial confirmado da loja**.
+  Após revisar e registrar o pedido, o visitante precisa abrir a conversa e enviar
+  a mensagem; abrir o WhatsApp não é confirmação de entrega. Nunca usar o número
+  da agência ou de outro portfólio.
+- Sem WhatsApp comercial confirmado, mantenha `lead_only` em homologação até
+  comprovar como a loja devolve o orçamento. O protocolo e a caixa de leitura
+  não oferecem retorno por si sós, ainda que o backend persista um número. Não
+  exponha o telefone do visitante no painel nem conceda papel global para contornar
+  essa limitação. Uma alternativa precisa de finalidade informada no funil,
+  permissão por loja e teste de revogação antes da ativação.
 - Com o aval da loja, crie/reconcilie a ficha por **Painel → Portfólios**, como
   rascunho primeiro. Verifique a apresentação dos serviços e o acesso da conta
   responsável aos pedidos, sem conceder acesso a outros portfólios.
@@ -86,5 +92,9 @@ NODE_PATH="$sandbox/node_modules" node tests/rls/vidracaria-submit.pglite.mjs
 
 O primeiro teste verifica permissões de chamada, acesso por cliente/formulário e
 revogação. O segundo chama o handler canônico com adaptadores locais de transporte
-e registra um pedido em PostgreSQL; compara o protocolo devolvido com o da caixa.
-Isso não substitui a homologação pelo navegador com autenticação e ambiente reais.
+e registra pedidos em PostgreSQL. Compara o protocolo com o da caixa; confirma
+que o número sintético fica no banco e não aparece na caixa; exercita a resposta
+com token e a falha de geração usando adaptadores locais, sem navegar a URLs de
+WhatsApp ou enviar mensagens. O teste não comprova o destino final, a entrega
+da mensagem nem a capacidade de retorno em `lead_only`. Isso não substitui
+a homologação pelo navegador com autenticação e ambiente reais.
