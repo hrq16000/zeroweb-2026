@@ -1,3 +1,4 @@
+import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   Outlet,
@@ -146,10 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               logo: "https://0web.com.br/favicon.ico",
               taxID: "41.723.708/0001-58",
               areaServed: { "@type": "Country", name: "Brasil" },
-              sameAs: [
-                "https://www.instagram.com/0web.com.br",
-                "https://www.linkedin.com/company/0web",
-              ],
+              sameAs: OFFICIAL_SOCIAL_LINKS.map(({ href }) => href),
             },
             {
               "@type": "WebSite",
