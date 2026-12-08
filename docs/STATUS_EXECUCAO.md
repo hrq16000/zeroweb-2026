@@ -159,3 +159,9 @@
 - **Calculadora e detalhe:** retiradas alegações percentuais sem evidência da calculadora, preservadas as faixas existentes como estimativas de escopo ampliado, distinguidos projeto e recorrência; contexto completo encaminhado ao funil. Regras de escopo e adicionais visíveis nas páginas genéricas. Migration restrita ao item social, sem editar pedidos antigos.
 - **Publicação:** integração e validação da branch seguidas de confirmação do host oficial. Lovable projeto 18313c7b-223e-4a34-8548-d2c238b6caf1; acesso por conector retornou erro antes desta intervenção. Vercel live=false, não alterar DNS nem implantar host alternativo sem escopo específico. Verificar novamente antes de declarar publicação.
 - **Comparativos:** Site START/Express alinhado ao valor publicado a partir de R$ 499, sem prazo fictício de 24h ou garantia de ranking; Site Pro preservado R$ 7.900+. Mantidos os planos mensais R$ 1.490 e R$ 3.490; verba de mídia separada, contexto de plano enviado à proposta.
+
+## 08/12/2026 — Complemento Portfólio Inteligente 360° (R1–R3)
+
+- **R1 realizado:** inventário Git na base `161517c345407a472f892f7ef1a6c02b8726256d` e decisão de reutilizar funil existente. [Evidência e plano de homologação](research/PORTFOLIO_INTELIGENTE_360_R1_2026-12-08.md).
+- **R2/R3 candidato:** branch `feat/portfolio-inteligente-360-mestre-r1-r3-20261208`; compositor puro, captura de múltiplos reparos com quantidades no Mestre dos Serviços e prefill do quiz canônico; 4/4 testes isolados PASS. Sem tabela de preços comprovada e sem WhatsApp próprio configurado (ledger CONFLICT); preservar modo lead-only.
+- **Pendente:** CI e QA do novo SHA, integração autorizada pelo pedido de prosseguimento só depois dos gates; R4/R5 posteriores. Nenhuma publicação, alteração de canal ou envio real comprovados.
