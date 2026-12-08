@@ -1,3 +1,9 @@
+## 08/12/2026 — Portfólio Inteligente 360° | 0WEB-PORTFOLIO-INTELIGENTE-360-JM-20261208
+
+- **Feito (pesquisa):** referência pública JM Reformas inspecionada; seleção de dois serviços, contador, mensagem dinâmica e limpeza comprovados, sem envio de contato. Simulador de solicitação, não calculadora de valores. Anexo com seis matrizes, limites de evidência, critérios de aceite e cinco rodadas propostos em [corpus oficial de referências](research/PORTFOLIO_REFERENCE_CORPUS_R1_2026-09-23.md#anexo-aditivo--2026-12-08--jm-reformas--orçamento-multisserviço).
+- **Documentação:** branch `docs/portfolio-jm-reformas-reference-20261208`, base `161517c345407a472f892f7ef1a6c02b8726256d`; conteúdo aditivo, sem alterar runtime, preços, canais, banco ou configuração de indexabilidade. Skill local de art direction aplicada à extração, sem copiar composição.
+- **Pendente:** R1 inventário Git de capacidades e lacunas reais; R2 primitives compartilhadas; R3 piloto proposto Mestre dos Serviços; R4 adaptação por intenção; R5 publicação incremental com evidência. Execução funcional depende de autorização e validação por rodada. Sem implementação, build, deploy, sincronização Lovable, contato, captação ou indexação realizados nesta documentação. Integração futura com OTI/EUT sujeita a escopo e contratos; não presumir infraestrutura compartilhada.
+
 ## 04/12/2026 — Bruna Oliveira Studio de Beleza | 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204
 
 - Nova landing editorial indexável, catálogo, funil contextual, cinco serviços anunciados, fotos reais otimizadas e endereço público sujeito a confirmação. Estado comercial draft preservado; sem preços ou avaliações inventadas.
