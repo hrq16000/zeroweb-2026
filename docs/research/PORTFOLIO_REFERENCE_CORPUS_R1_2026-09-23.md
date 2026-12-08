@@ -237,7 +237,7 @@ As próximas rodadas devem ampliar este corpus com:
 
 ---
 
-## Anexo aditivo — 2026-12-08 | JM Reformas · orçamento multissserviço
+## Anexo aditivo — 2026-12-08 | JM Reformas · orçamento multisserviço
 
 **Referência de pesquisa:** https://jm-reformas.ziim.com.br/  
 **ID de continuidade:** `0WEB-PORTFOLIO-INTELIGENTE-360-JM-20261208`  
