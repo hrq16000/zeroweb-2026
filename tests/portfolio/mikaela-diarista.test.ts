@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { buildMikaelaMessage, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, mikaelaLocalDate, type MikaelaRequest } from "../../src/lib/mikaela-diarista";
-const sample: MikaelaRequest = { environment: "Casa", city: "São José dos Pinhais", neighborhood: "Centro", preferredDate: "2026-12-12", notes: "Priorizar a cozinha", consent: true };
+import { buildMikaelaMessage, mikaelaDailyOffer, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, mikaelaLocalDate, type MikaelaRequest } from "../../src/lib/mikaela-diarista";
+const sample: MikaelaRequest = { environment: "Casa", city: "São José dos Pinhais", neighborhood: "Centro", preferredDate: "2026-12-12", notes: "Priorizar a cozinha", consent: true, areas: ["Cozinha", "Banheiros"], materials: "A combinar" };
 describe("Mikaela launch", () => {
   test("closed before midnight in Brazil", () => {
     expect(isMikaelaLaunchOpen(Date.parse("2026-12-12T02:59:59Z"))).toBe(false);
@@ -33,5 +33,22 @@ describe("Mikaela release and calendar safeguards", () => {
     expect(isMikaelaRequestDate("2026-12-11", after)).toBe(false);
     expect(isMikaelaRequestDate("2027-02-30", after)).toBe(false);
     expect(isMikaelaRequestDate("2026-12-12", after + 86400000)).toBe(false);
+  });
+});
+
+describe("Mikaela commercial planning", () => {
+  test("daily offer is fixed and not an hourly quote", () => {
+    expect(mikaelaDailyOffer()).toEqual({ price: 175, maxHours: 8, requiresConfirmation: true });
+  });
+  test("includes selected priorities and material choice in summary", () => {
+    const message = buildMikaelaMessage({ ...sample, areas: ["Cozinha", "Banheiros", "Cozinha"], materials: "Tenho materiais de limpeza" });
+    expect(message).toContain("Prioridades: Cozinha, Banheiros");
+    expect(message).toContain("Materiais de limpeza: Tenho materiais de limpeza");
+    expect(message).not.toContain("Banheiros, Cozinha");
+  });
+  test("optional priorities and unknown options", () => {
+    expect(buildMikaelaMessage({ ...sample, areas: [] })).not.toContain("Prioridades:");
+    expect(() => buildMikaelaMessage({ ...sample, areas: ["Inventado" as never] })).toThrow();
+    expect(() => buildMikaelaMessage({ ...sample, materials: "Inventado" as never })).toThrow();
   });
 });

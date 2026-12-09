@@ -70,3 +70,10 @@ R3 é uma rodada de liberação, não de redesign. A ausência de CI não equiva
 - Limitação: não é execução do Bun oficial, não valida componente React, server function, SSR, build, dependências nem interface visual. Nenhum contato cadastrado ou mensagem real enviada.
 - Workflows existentes inspecionados: build-validate, E2E · Hidratação, portfolio-gates e New Portfolio Publication Gate disparam em pull_request. Solicitar CI através de PR em draft, sem merge ou lançamento antecipado.
 - Main observada permanece `161517c345407a472f892f7ef1a6c02b8726256d`.
+
+## Refinamento complementar — 0WEB-MIKAELA-R4-PREMIUM-360
+
+Delta na mesma PR #608: checklist de ambientes prioritários, escolha de materiais, orientação pré-visita, referência comercial fixa de R$ 175 por até 8 horas e resumo contextual preservado no servidor. Não inventar tarifa horária, desconto, adicional ou estimativa de duração por cômodo. O escopo e os valores finais exigem confirmação. Três novos casos focais de teste; execução oficial do novo HEAD ainda pendente. Sem mudanças nos demais portfólios, no registro de contatos, no catálogo ativo ou na data de liberação.
+
+### Estado do HEAD anterior 4800b02596c9410ce00c2587f44d6a2060a2bb2e
+Build 48229360654, hidratação 48229360349, Publication Gate 48229360261 e Fran Visual Evidence 48229360682 concluídos com sucesso. Portfolio-gates 48229360270: bloqueio no job 148049408694, audit:a11y, página /, color-contrast serious em .ha-rail-track > span:nth-child(1), (3), (5); /servicos sem violações. Lighthouse 48229360780: falhas distribuídas de categories.seo minScore nos shards 0–3; causalidade ainda não atribuída ao projeto Mikaela. Main avançou para cff7a0b640b4b6ed46e4b045958bd8129fafea7f; conciliar na retomada e verificar se bloqueios comuns foram resolvidos na base, sem reduzir critérios ou alterar outras frentes. A PR continua draft, sem ativação comercial antes de 12/12.

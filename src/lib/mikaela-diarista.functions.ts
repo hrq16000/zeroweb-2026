@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { buildMikaelaMessage, environments, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, MIKAELA_SLUG } from "./mikaela-diarista";
+import { buildMikaelaMessage, cleaningAreas, materialOptions, environments, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, MIKAELA_SLUG } from "./mikaela-diarista";
 
 const requestSchema = z.object({
   environment: z.enum(environments),
@@ -9,6 +9,8 @@ const requestSchema = z.object({
   preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   notes: z.string().max(400),
   consent: z.literal(true),
+  areas: z.array(z.enum(cleaningAreas)).max(cleaningAreas.length),
+  materials: z.enum(materialOptions),
 });
 
 export const prepareMikaelaWhatsApp = createServerFn({ method: "POST" })

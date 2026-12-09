@@ -28,6 +28,16 @@ export function isMikaelaPublicReady(contactConfigured: boolean, now = Date.now(
 }
 
 export const environments = ["Casa", "Apartamento", "Outro ambiente (consultar)"] as const;
+export const cleaningAreas = ["Cozinha", "Banheiros", "Quartos", "Sala", "Área de serviço", "Outros ambientes"] as const;
+export const materialOptions = ["A combinar", "Tenho materiais de limpeza", "Preciso combinar os materiais"] as const;
+export type CleaningArea = (typeof cleaningAreas)[number];
+export type MaterialOption = (typeof materialOptions)[number];
+
+// The announced offer is a single daily rate, not an hourly tariff.
+export function mikaelaDailyOffer() {
+  return { price: MIKAELA_PRICE, maxHours: MIKAELA_HOURS, requiresConfirmation: true as const };
+}
+
 export type MikaelaRequest = {
   environment: (typeof environments)[number];
   city: string;
@@ -35,11 +45,16 @@ export type MikaelaRequest = {
   preferredDate: string;
   notes: string;
   consent: boolean;
+  areas: CleaningArea[];
+  materials: MaterialOption;
 };
 
 export function buildMikaelaMessage(request: MikaelaRequest): string {
   if (!request.consent || !environments.includes(request.environment) ||
       !request.city.trim() || !request.neighborhood.trim() ||
+      !Array.isArray(request.areas) || request.areas.length > cleaningAreas.length ||
+      !request.areas.every((area) => cleaningAreas.includes(area)) ||
+      !materialOptions.includes(request.materials) ||
       !/^\d{4}-\d{2}-\d{2}$/.test(request.preferredDate) ||
       request.preferredDate < "2026-12-12") {
     throw new Error("Confira os dados e autorize o encaminhamento.");
@@ -48,6 +63,8 @@ export function buildMikaelaMessage(request: MikaelaRequest): string {
     "Olá, Mikaela! Gostaria de consultar uma diária de limpeza.",
     "Diária promocional: R$ 175,00 — até 8 horas.",
     "Ambiente: " + request.environment,
+    request.areas.length ? "Prioridades: " + [...new Set(request.areas)].join(", ") : "",
+    "Materiais de limpeza: " + request.materials,
     "Cidade: " + request.city.trim(),
     "Bairro: " + request.neighborhood.trim(),
     "Data desejada: " + request.preferredDate.split("-").reverse().join("/"),
