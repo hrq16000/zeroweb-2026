@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildMikaelaMessage, isMikaelaLaunchOpen, type MikaelaRequest } from "../../src/lib/mikaela-diarista";
+import { buildMikaelaMessage, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, mikaelaLocalDate, type MikaelaRequest } from "../../src/lib/mikaela-diarista";
 const sample: MikaelaRequest = { environment: "Casa", city: "São José dos Pinhais", neighborhood: "Centro", preferredDate: "2026-12-12", notes: "Priorizar a cozinha", consent: true };
 describe("Mikaela launch", () => {
   test("closed before midnight in Brazil", () => {
@@ -15,5 +15,23 @@ describe("Mikaela launch", () => {
   test("consent and launch date required", () => {
     expect(() => buildMikaelaMessage({ ...sample, consent: false })).toThrow();
     expect(() => buildMikaelaMessage({ ...sample, preferredDate: "2026-12-11" })).toThrow();
+  });
+});
+
+describe("Mikaela release and calendar safeguards", () => {
+  const before = Date.parse("2026-12-12T02:59:59Z");
+  const after = Date.parse("2026-12-12T03:00:00Z");
+  test("requires both date and configured channel", () => {
+    expect(isMikaelaPublicReady(true, before)).toBe(false);
+    expect(isMikaelaPublicReady(false, after)).toBe(false);
+    expect(isMikaelaPublicReady(true, after)).toBe(true);
+  });
+  test("uses the local day and rejects impossible or past dates", () => {
+    expect(mikaelaLocalDate(before)).toBe("2026-12-11");
+    expect(mikaelaLocalDate(after)).toBe("2026-12-12");
+    expect(isMikaelaRequestDate("2026-12-12", after)).toBe(true);
+    expect(isMikaelaRequestDate("2026-12-11", after)).toBe(false);
+    expect(isMikaelaRequestDate("2027-02-30", after)).toBe(false);
+    expect(isMikaelaRequestDate("2026-12-12", after + 86400000)).toBe(false);
   });
 });

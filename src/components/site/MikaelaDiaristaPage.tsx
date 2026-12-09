@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Sparkles } from "lucide-react";
-import { environments, type MikaelaRequest } from "@/lib/mikaela-diarista";
+import { environments, isMikaelaRequestDate, mikaelaLocalDate, MIKAELA_FIRST_DATE, type MikaelaRequest } from "@/lib/mikaela-diarista";
 import { prepareMikaelaWhatsApp } from "@/lib/mikaela-diarista.functions";
 
 const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#234f43] px-6 py-3 font-bold text-white transition-colors hover:bg-[#17392f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#234f43]";
@@ -20,11 +20,25 @@ function BookingForm() {
   const [error, setError] = useState("");
   const prepare = useServerFn(prepareMikaelaWhatsApp);
   const patch = (update: Partial<MikaelaRequest>) => setRequest((current) => ({ ...current, ...update, consent: false }));
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const [today, setToday] = useState(MIKAELA_FIRST_DATE);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const changedStep = useRef(false);
+  useEffect(() => { setToday(mikaelaLocalDate()); }, []);
+  useEffect(() => {
+    if (changedStep.current) headingRef.current?.focus();
+  }, [review]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!review) { setReview(true); return; }
+    if (!review) {
+      if (!request.city.trim() || !request.neighborhood.trim() || !isMikaelaRequestDate(request.preferredDate)) {
+        setError("Confira a cidade, o bairro e a data desejada.");
+        return;
+      }
+      changedStep.current = true;
+      setReview(true);
+      return;
+    }
     if (!request.consent || busy) return;
     setBusy(true);
     try {
@@ -37,7 +51,7 @@ function BookingForm() {
   return (
     <form onSubmit={submit} className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-9" aria-label="Consultar diária de limpeza">
       <p className="text-sm font-semibold uppercase tracking-widest text-[#527163]">{review ? "Etapa 2 de 2" : "Etapa 1 de 2"}</p>
-      <h3 className="mt-3 font-serif text-3xl">{review ? "Revise sua solicitação" : "Conte sobre sua casa"}</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="mt-3 font-serif text-3xl">{review ? "Revise sua solicitação" : "Conte sobre sua casa"}</h3>
       {review ? (
         <div className="mt-6 space-y-5">
           <dl className="space-y-3 rounded-2xl bg-[#eef4ec] p-5">
@@ -52,7 +66,7 @@ function BookingForm() {
             <span>Autorizo o encaminhamento dos dados desta solicitação ao WhatsApp da prestadora. A data e o serviço serão confirmados na conversa.</span>
           </label>
           <div className="flex flex-wrap gap-3">
-            <button type="button" className="min-h-12 rounded-full border border-[#234f43] px-5 font-semibold" onClick={() => { setReview(false); patch({}); }}>Editar</button>
+            <button type="button" className="min-h-12 rounded-full border border-[#234f43] px-5 font-semibold" disabled={busy} onClick={() => { setReview(false); patch({}); }}>Editar</button>
             <button type="submit" disabled={!request.consent || busy} className={button + " disabled:opacity-50"}>{busy ? "Preparando..." : "Continuar no WhatsApp"} <ArrowRight size={18} aria-hidden="true" /></button>
           </div>
         </div>
@@ -61,7 +75,7 @@ function BookingForm() {
           <label className="text-sm font-semibold sm:col-span-2">Ambiente<select className={field} value={request.environment} onChange={(e) => patch({ environment: e.target.value as MikaelaRequest["environment"] })}>{environments.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label className="text-sm font-semibold">Cidade<input className={field} required maxLength={80} value={request.city} onChange={(e) => patch({ city: e.target.value })} /></label>
           <label className="text-sm font-semibold">Bairro<input className={field} required maxLength={100} value={request.neighborhood} onChange={(e) => patch({ neighborhood: e.target.value })} /></label>
-          <label className="text-sm font-semibold sm:col-span-2">Data desejada<input className={field} type="date" min={today > "2026-12-12" ? today : "2026-12-12"} required value={request.preferredDate} onChange={(e) => patch({ preferredDate: e.target.value })} /></label>
+          <label className="text-sm font-semibold sm:col-span-2">Data desejada<input className={field} type="date" min={today > MIKAELA_FIRST_DATE ? today : MIKAELA_FIRST_DATE} required value={request.preferredDate} onChange={(e) => patch({ preferredDate: e.target.value })} /></label>
           <label className="text-sm font-semibold sm:col-span-2">Observações (opcional)<textarea className={field} rows={3} maxLength={400} value={request.notes} onChange={(e) => patch({ notes: e.target.value })} placeholder="Prioridades da limpeza, tamanho do ambiente ou dúvidas. Não inclua endereço completo." /></label>
           <button type="submit" className={button + " sm:col-span-2"}>Revisar solicitação <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
@@ -103,7 +117,7 @@ export function MikaelaDiaristaPage() {
             <div className="grid gap-4 sm:grid-cols-3">{commitments.map(({ title, text, Icon }) => <article key={title} className="rounded-2xl border border-[#c6d6c7] bg-white p-5"><Icon size={26} aria-hidden="true" /><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-6">{text}</p></article>)}</div>
           </div>
         </section>
-        <section id="agenda" className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[.7fr_1.3fr]">
+        <section id="agenda" className="scroll-mt-8 mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[.7fr_1.3fr]">
           <div><CalendarDays size={35} aria-hidden="true" /><h2 className="mt-4 font-serif text-4xl">Vamos combinar sua diária?</h2><p className="mt-5 leading-8">Informe o ambiente, a região e o dia desejado. Revise a solicitação e siga para o atendimento. O agendamento depende de confirmação.</p></div>
           <BookingForm />
         </section>
@@ -116,7 +130,7 @@ export function MikaelaDiaristaPage() {
           ].map(([question, answer]) => <details key={question} className="py-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 leading-7">{answer}</p></details>)}
         </div></section>
       </main>
-      <a href="#agenda" aria-label="Consultar diária de limpeza" className={button + " fixed bottom-5 right-5 z-30 shadow-lg"}><CalendarDays size={20} aria-hidden="true" /> Agendar</a>
+      <a href="#agenda" aria-label="Consultar diária de limpeza" className={button + " fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-30 shadow-lg"}><CalendarDays size={20} aria-hidden="true" /> Agendar</a>
     </div>
   );
 }

@@ -1,10 +1,30 @@
 export const MIKAELA_SLUG = "mikaela-diarista";
 export const MIKAELA_LAUNCH = "2026-12-12T00:00:00-03:00";
+export const MIKAELA_FIRST_DATE = "2026-12-12";
 export const MIKAELA_PRICE = 175;
 export const MIKAELA_HOURS = 8;
 
 export function isMikaelaLaunchOpen(now = Date.now()): boolean {
   return Number.isFinite(now) && now >= Date.parse(MIKAELA_LAUNCH);
+}
+
+export function mikaelaLocalDate(now = Date.now()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date(now));
+  const part = (type: string) => parts.find((item) => item.type === type)?.value;
+  return [part("year"), part("month"), part("day")].join("-");
+}
+
+export function isMikaelaRequestDate(value: string, now = Date.now()): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(now)) return false;
+  const date = new Date(value + "T12:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value &&
+    value >= MIKAELA_FIRST_DATE && value >= mikaelaLocalDate(now);
+}
+
+export function isMikaelaPublicReady(contactConfigured: boolean, now = Date.now()): boolean {
+  return contactConfigured && isMikaelaLaunchOpen(now);
 }
 
 export const environments = ["Casa", "Apartamento", "Outro ambiente (consultar)"] as const;

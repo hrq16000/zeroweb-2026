@@ -1,0 +1,86 @@
+{
+  "slug": "mikaela-diarista",
+  "releaseNotBefore": "2026-12-12T00:00:00-03:00",
+  "status": "prepared_not_published",
+  "catalog": {
+    "slug": "mikaela-diarista",
+    "clientKey": "mikaela-diarista",
+    "title": "Mikaela Diarista",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "indexable": true,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "diarista",
+      "limpeza residencial",
+      "diária de limpeza"
+    ],
+    "subtitle": "Diárias de limpeza em São José dos Pinhais",
+    "location": "São José dos Pinhais e região — PR",
+    "badge": "Novo projeto",
+    "image": "/images/mikaela-diarista/social-og.jpg",
+    "fallbackImage": "/images/mikaela-diarista/logo.svg",
+    "metrics": "R$ 175,00 · até 8 horas",
+    "summary": "Diárias promocionais de limpeza residencial, com consulta de disponibilidade e confirmação direta pelo WhatsApp."
+  },
+  "discovery": {
+    "aliases": [
+      "Mikaela Diarista",
+      "Mikaela Diárias de Limpeza"
+    ],
+    "categories": [
+      "diarista",
+      "limpeza residencial"
+    ],
+    "services": [
+      "diária de limpeza de até 8 horas"
+    ],
+    "products": [],
+    "equipment": [],
+    "problems": [],
+    "useCases": [
+      "limpeza de casa",
+      "limpeza de apartamento",
+      "consultar disponibilidade"
+    ],
+    "locality": [
+      "São José dos Pinhais",
+      "PR"
+    ],
+    "keywords": [
+      "diarista",
+      "limpeza residencial",
+      "Mikaela"
+    ]
+  },
+  "client": {
+    "clientKey": "mikaela-diarista",
+    "slug": "mikaela-diarista",
+    "siteName": "Mikaela Diarista",
+    "routeFile": "src/routes/portfolio.mikaela-diarista.tsx",
+    "componentFile": "src/components/site/MikaelaDiaristaPage.tsx",
+    "assetsDir": "public/images/mikaela-diarista",
+    "ctaMode": "proposal",
+    "contactMode": "funnelOnly",
+    "hostCaptureRequired": true,
+    "socialProofRequired": false,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/mikaela-diarista.md",
+    "provenance": {
+      "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Anúncio comercial fornecido pelo operador; lançamento após data autorizada."
+    }
+  },
+  "releaseChecklist": [
+    "Confirmar data no fuso America/Sao_Paulo",
+    "Registrar contato próprio no registro versionado somente após data autorizada",
+    "Aplicar catálogo, discovery, clientKey, manifesto, registry e sitemap conforme contrato vigente",
+    "Não habilitar funil compartilhado dependente de banco para este projeto",
+    "Gerar JPEG social pelo pipeline",
+    "Executar testes e gates, merge por PR e verificar produção"
+  ]
+}

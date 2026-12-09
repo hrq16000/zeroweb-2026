@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { buildMikaelaMessage, environments, isMikaelaLaunchOpen, MIKAELA_SLUG } from "./mikaela-diarista";
+import { buildMikaelaMessage, environments, isMikaelaLaunchOpen, isMikaelaPublicReady, isMikaelaRequestDate, MIKAELA_SLUG } from "./mikaela-diarista";
 
 const requestSchema = z.object({
   environment: z.enum(environments),
@@ -15,15 +15,17 @@ export const prepareMikaelaWhatsApp = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => requestSchema.parse(data))
   .handler(async ({ data }) => {
     if (!isMikaelaLaunchOpen()) throw new Error("Agenda ainda não disponível.");
-    const today = new Intl.DateTimeFormat("sv-SE", {
-      timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit",
-    }).format(new Date());
-    const parsed = new Date(data.preferredDate + "T12:00:00Z");
-    if (!Number.isFinite(parsed.getTime()) ||
-        parsed.toISOString().slice(0, 10) !== data.preferredDate ||
-        data.preferredDate < today) throw new Error("Escolha uma data válida.");
+    if (!isMikaelaRequestDate(data.preferredDate)) throw new Error("Escolha uma data válida.");
     const { resolveVersionedPortfolioWhatsApp } = await import("@/lib/portfolio-whatsapp-registry.server");
     const digits = resolveVersionedPortfolioWhatsApp(MIKAELA_SLUG);
     if (!digits) throw new Error("Canal indisponível. Tente novamente mais tarde.");
     return { url: "https://wa.me/" + digits + "?text=" + encodeURIComponent(buildMikaelaMessage(data)) };
+  });
+
+// No public content or channel before the launch date and configured recipient.
+export const getMikaelaPublicState = createServerFn({ method: "GET" })
+  .handler(async () => {
+    if (!isMikaelaLaunchOpen()) return { ready: false };
+    const { resolveVersionedPortfolioWhatsApp } = await import("@/lib/portfolio-whatsapp-registry.server");
+    return { ready: isMikaelaPublicReady(Boolean(resolveVersionedPortfolioWhatsApp(MIKAELA_SLUG))) };
   });

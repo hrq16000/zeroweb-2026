@@ -1350,6 +1350,11 @@
         "ctaHref": "#bruna-cuidados"
       },
       "socialVersion": "d83c3cf6"
+    },
+    "mikaela-diarista": {
+      "icon": "/images/mikaela-diarista/logo.svg",
+      "socialImage": "/images/mikaela-diarista/social-og.jpg",
+      "sourceSvg": "/images/mikaela-diarista/social-og.svg"
     }
   }
 }
