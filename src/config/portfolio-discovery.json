@@ -1092,6 +1092,39 @@
         "PR"
       ],
       "notes": "Cinco categorias anunciadas na placa. Endereço de diretório público; confirmar antes da visita."
+    },
+    "poda-arvores-curitiba": {
+      "aliases": [
+        "Poda de Árvores e Lenha de Eucalipto",
+        "Poda de árvores Curitiba"
+      ],
+      "categories": [
+        "poda de árvores",
+        "lenha"
+      ],
+      "services": [
+        "poda de árvores"
+      ],
+      "products": [
+        "lenha de eucalipto",
+        "lenha em pacotes"
+      ],
+      "equipment": [],
+      "problems": [
+        "galhos que precisam de avaliação"
+      ],
+      "useCases": [
+        "consulta de poda",
+        "consulta de lenha"
+      ],
+      "locality": [
+        "Curitiba",
+        "PR"
+      ],
+      "keywords": [
+        "poda de árvores Curitiba",
+        "lenha de eucalipto Curitiba"
+      ]
     }
   }
 }

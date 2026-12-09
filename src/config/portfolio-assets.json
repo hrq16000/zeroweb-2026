@@ -1350,6 +1350,19 @@
         "ctaHref": "#bruna-cuidados"
       },
       "socialVersion": "d83c3cf6"
+    },
+    "poda-arvores-curitiba": {
+      "icon": "/images/poda-arvores-curitiba/logo.svg",
+      "socialImage": "/images/poda-arvores-curitiba/social-og.svg",
+      "sourceSvg": "/images/poda-arvores-curitiba/social-og.svg",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "Demonstração editorial",
+        "title": "Poda de Árvores e Lenha de Eucalipto",
+        "description": "Conceito independente, não oficial.",
+        "ctaLabel": "Ver serviços",
+        "ctaHref": "#servicos"
+      }
     }
   }
 }

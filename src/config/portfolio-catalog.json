@@ -2713,5 +2713,31 @@
     "metrics": "Consulta demonstrativa",
     "summary": "Demonstração editorial independente da 0WEB sobre relógios de ponto no Centro de Curitiba, com consulta simulada. Não é site oficial; não há captação nem encaminhamento.",
     "indexable": true
+  },
+  {
+    "slug": "poda-arvores-curitiba",
+    "clientKey": "poda-arvores-curitiba",
+    "title": "Poda de Árvores e Lenha de Eucalipto",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "indexable": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "poda de árvores",
+      "lenha de eucalipto",
+      "lenha em pacotes",
+      "Curitiba",
+      "Anita Garibaldi"
+    ],
+    "subtitle": "Poda de árvores e lenha em pacotes",
+    "location": "Região da Anita Garibaldi · Curitiba — PR (local do anúncio)",
+    "badge": "Demonstração 0WEB",
+    "image": "/images/poda-arvores-curitiba/social-og.svg",
+    "fallbackImage": "/images/poda-arvores-curitiba/logo.svg",
+    "metrics": "Consulta demonstrativa",
+    "summary": "Poda de árvores e venda de lenha de eucalipto em pacotes, anunciadas em Curitiba. Conheça os serviços e simule uma consulta em demonstração independente da 0WEB."
   }
 ]

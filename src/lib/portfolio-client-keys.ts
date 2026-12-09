@@ -1,5 +1,6 @@
 /** Chaves públicas de roteamento. Contatos e credenciais permanecem server-only. */
 export const PORTFOLIO_CLIENT_KEYS = [
+  "poda-arvores-curitiba",
   "bruna-oliveira-studio-de-beleza",
   "relopar",
   "jk-delicias-gourmet",

@@ -1,0 +1,96 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PodaArvoresCuritibaPage } from "@/components/site/PodaArvoresCuritibaPage";
+import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
+import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
+import { graph, breadcrumbNode, organizationNode } from "@/lib/portfolio-seo";
+import type { PortfolioComposition } from "@/lib/portfolio-composition";
+const slug = "poda-arvores-curitiba";
+const url = "https://0web.com.br/portfolio/poda-arvores-curitiba";
+const title = "Poda de Árvores e Lenha de Eucalipto em Curitiba | Demonstração 0WEB";
+const description = "Poda de árvores e venda de lenha de eucalipto em pacotes, anunciadas em Curitiba. Conheça os serviços e simule uma consulta em demonstração independente da 0WEB.";
+const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og.svg";
+export const composition: PortfolioComposition = {
+  slug, motionIntensity: "SUBTLE",
+  renderCta: ({ children, placement }) => <a href="#servicos" data-cta-placement={placement}>{children}</a>,
+  brief: {
+  "businessPersonality": "Prestador local anunciado em placa; serviços de poda e lenha, sem marca formal confirmada.",
+  "creativeConcept": "Da copa ao calor: duas jornadas comerciais distintas em uma identidade botânica.",
+  "visualMetaphor": "Copa e anéis de crescimento, com madeira e verde profundo.",
+  "spatialLanguage": "Composição editorial orgânica e espaçamento amplo.",
+  "heroConcept": "Copa vetorial ampla e título editorial em contraste com anéis de madeira.",
+  "navigationConcept": "Âncoras de serviço e consulta.",
+  "contentRhythm": "Hero → escolha → contexto → triagem → FAQ → fechamento.",
+  "mediaNarrative": "Arte SVG autoral explicitamente ilustrativa; não usar fotografia de residência ou imagem de terceiros.",
+  "proofNarrative": "Duas fotos do anúncio; nenhuma certificação ou avaliação inferida.",
+  "conversionNarrative": "Escolha → dados não pessoais → revisão → simulação concluída sem entrega ou armazenamento.",
+  "motionNarrative": "Microinterações com reduced motion; sem autoplay.",
+  "signatureMoments": [
+    "Anéis de crescimento e copa",
+    "Dois percursos de consulta",
+    "Resumo condicional"
+  ],
+  "compositionFingerprint": {
+    "heroGeometry": "full-width canopy silhouette with concentric growth rings and overlapping ivory headline",
+    "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
+    "sectionGraph": "canopy-hero→dual-service-path→context-strip→guided-intake→environmental-faq→warm-close",
+    "contentOrder": [
+      "poda e lenha",
+      "duas jornadas",
+      "contextos de atendimento",
+      "triagem",
+      "orientações",
+      "encerramento"
+    ],
+    "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
+    "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
+    "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
+    "proofPlacement": "visible independent demo banner and explicit limits in FAQ",
+    "ctaDistribution": "header, hero, two service cards, floating and closing",
+    "navigationPattern": "short in-page anchors to paths, triage and FAQ",
+    "motionSignature": "CSS hover lift and opacity transitions guarded by motion-reduce",
+    "closingStructure": "warm amber ring and final CTA",
+    "roleGraph": [
+      "service orientation",
+      "choice between tree work and firewood",
+      "situational qualification",
+      "environmental decision support",
+      "review"
+    ],
+    "mediaCadence": [
+      "canopy line art",
+      "growth rings",
+      "firewood diagram"
+    ],
+    "interactionLoci": [
+      "service CTA",
+      "native dialog",
+      "review",
+      "FAQ"
+    ],
+    "decisionAidPlacement": [
+      "context strip",
+      "municipal guidance",
+      "conditional intake"
+    ],
+    "densityRhythm": [
+      "immersive",
+      "airy",
+      "structured",
+      "calm",
+      "focused"
+    ],
+    "mobileCompositionStrategy": "single column, responsive illustration, native modal with scroll, floating CTA only when dialog closed"
+  }
+}
+};
+export const Route = createFileRoute("/portfolio/poda-arvores-curitiba")({
+  head: () => ({
+    meta: [{ title }, { name: "description", content: description }, { name: "robots", content: "index,follow,max-image-preview:large" }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:url", content: url }, { property: "og:type", content: "website" }, { property: "og:locale", content: "pt_BR" }, { property: "og:image", content: social }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: title }, { name: "twitter:description", content: description }, { name: "twitter:image", content: social }],
+    links: [{ rel: "canonical", href: url }, { rel: "alternate", hrefLang: "pt-BR", href: url }, { rel: "icon", type: "image/svg+xml", href: "/images/poda-arvores-curitiba/logo.svg" }],
+    scripts: [{ type: "application/ld+json", children: graph([organizationNode(), { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description, image: social, inLanguage: "pt-BR", genre: "Demonstração editorial independente 0WEB" }, breadcrumbNode([{ name: "Início", path: "/" }, { name: "Portfólio", path: "/portfolio" }, { name: "Poda e lenha em Curitiba", path: "/portfolio/poda-arvores-curitiba" }])]) }]
+  }),
+  component: PodaPortfolio
+});
+function PodaPortfolio() {
+  return <PortfolioStandardShell slug={slug} clientKeyOverride="poda-arvores-curitiba" siteNameOverride="Poda de Árvores e Lenha de Eucalipto" contactLabelOverride="Simular consulta" conversionNarrativeEnabled={false} contactFloatingEnabled={false} seoContextOverride={{ city: "Curitiba", state: "PR" }}><PortfolioCompositionRoot composition={composition}><PodaArvoresCuritibaPage/></PortfolioCompositionRoot></PortfolioStandardShell>;
+}

@@ -2674,6 +2674,118 @@
         ],
         "notes": "Comparação visual em browser local a 390 e 1440: capa escura documental, lista em linhas, imagem da fachada e cartão de endereço versus hero claro e grade de cards; estruturas distintas sem marca/cor."
       }
+    },
+    "poda-arvores-curitiba": {
+      "slug": "poda-arvores-curitiba",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "compositionFingerprint": {
+        "heroGeometry": "full-width canopy silhouette with concentric growth rings and overlapping ivory headline",
+        "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
+        "sectionGraph": "canopy-hero→dual-service-path→context-strip→guided-intake→environmental-faq→warm-close",
+        "contentOrder": [
+          "poda e lenha",
+          "duas jornadas",
+          "contextos de atendimento",
+          "triagem",
+          "orientações",
+          "encerramento"
+        ],
+        "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
+        "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
+        "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
+        "proofPlacement": "visible independent demo banner and explicit limits in FAQ",
+        "ctaDistribution": "header, hero, two service cards, floating and closing",
+        "navigationPattern": "short in-page anchors to paths, triage and FAQ",
+        "motionSignature": "CSS hover lift and opacity transitions guarded by motion-reduce",
+        "closingStructure": "warm amber ring and final CTA",
+        "roleGraph": [
+          "service orientation",
+          "choice between tree work and firewood",
+          "situational qualification",
+          "environmental decision support",
+          "review"
+        ],
+        "mediaCadence": [
+          "canopy line art",
+          "growth rings",
+          "firewood diagram"
+        ],
+        "interactionLoci": [
+          "service CTA",
+          "native dialog",
+          "review",
+          "FAQ"
+        ],
+        "decisionAidPlacement": [
+          "context strip",
+          "municipal guidance",
+          "conditional intake"
+        ],
+        "densityRhythm": [
+          "immersive",
+          "airy",
+          "structured",
+          "calm",
+          "focused"
+        ],
+        "mobileCompositionStrategy": "single column, responsive illustration, native modal with scroll, floating CTA only when dialog closed"
+      },
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "in_progress",
+        "evidence": "complete",
+        "media": "in_progress",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "in_progress",
+        "funnel": "in_progress",
+        "cover": "complete",
+        "qa": "not_started",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "in_progress",
+          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
+          "PORTFOLIO_INDEXABILITY_GATE": "not_started"
+        },
+        "evidence": {}
+      },
+      "blockers": [
+        "Identidade, titularidade do contato e autorização comercial pendentes; publicação editorial independente autorizada."
+      ],
+      "warnings": [
+        "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial."
+      ],
+      "ownerRequired": [
+        "Confirmar identidade, área de atendimento, canal e autorização comercial."
+      ],
+      "searchQa": [],
+      "lastUpdatedAt": "2026-12-09",
+      "visualQa": {
+        "status": "NOT_EXECUTED",
+        "notes": "QA de navegador e produção ainda pendentes."
+      },
+      "publicationException": {
+        "scope": "Demonstração editorial 0WEB indexável sem captação",
+        "authorizedBy": "Operador 0WEB",
+        "date": "2026-12-09",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "followUp": "Homologar o host e confirmar titularidade antes da ativação comercial."
+      }
     }
   }
 }

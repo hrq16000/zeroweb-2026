@@ -1637,6 +1637,14 @@
       "footer": {
         "variant": "dark"
       }
+    },
+    "poda-arvores-curitiba": {
+      "footer": {
+        "variant": "dark"
+      },
+      "contactFloating": {
+        "enabled": false
+      }
     }
   }
 }

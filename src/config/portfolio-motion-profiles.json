@@ -1602,6 +1602,23 @@
       "desktopBehavior": "Moldura documental da marca, índice em linhas e visita em duas colunas.",
       "tabletBehavior": "Índice em uma coluna, hero adaptável.",
       "mobileBehavior": "Hero empilhado, controles de 44px, sem parallax."
+    },
+    "poda-arvores-curitiba": {
+      "intensity": "SUBTLE",
+      "preset": "EDITORIAL",
+      "heroMotion": "none",
+      "sectionReveal": "fade",
+      "imageReveal": "none",
+      "textReveal": "none",
+      "iconMotion": "none",
+      "hoverBehavior": "lift",
+      "depthBehavior": "flat",
+      "scrollBehavior": "native",
+      "staggerPattern": "none",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Copa em tela ampla com dois percursos",
+      "tabletBehavior": "Composição adaptada ao espaço",
+      "mobileBehavior": "Coluna única e CTA flutuante"
     }
   },
   "decisions": {

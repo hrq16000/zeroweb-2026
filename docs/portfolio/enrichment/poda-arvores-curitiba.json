@@ -1,0 +1,73 @@
+{
+  "slug": "poda-arvores-curitiba",
+  "lastVerifiedAt": "2026-12-09",
+  "stage": "design",
+  "business": {
+    "name": "Poda de Árvores e Lenha de Eucalipto",
+    "city": "Curitiba",
+    "state": "PR",
+    "formalName": null,
+    "officialWhatsapp": null
+  },
+  "facts": [
+    {
+      "field": "services",
+      "value": [
+        "poda de árvores",
+        "lenha de eucalipto em pacotes"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "audience",
+      "value": [
+        "residências",
+        "sítios",
+        "chácaras",
+        "empresas"
+      ],
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "location",
+      "value": "Região da Anita Garibaldi, Curitiba",
+      "status": "operator_reported_location_of_sign_not_business_address"
+    }
+  ],
+  "media": {
+    "realBusinessPhotos": [
+      {
+        "filename": "868107.jpg",
+        "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868108.jpg",
+        "ingestion": "not_published_residential_facade"
+      }
+    ],
+    "illustration": "/images/poda-arvores-curitiba/social-og.svg"
+  },
+  "researchLedger": {
+    "publicContactSearch": {
+      "searched": true,
+      "found": false,
+      "verified": false
+    },
+    "officialWebsite": {
+      "searched": true,
+      "found": false
+    },
+    "municipalGuidance": {
+      "sourceUrl": "https://servicos.curitiba.pr.gov.br/titulo/577"
+    }
+  },
+  "missing": [
+    "nome formal",
+    "titularidade e autorização comercial",
+    "fotos autorizadas de serviços",
+    "preços",
+    "cobertura",
+    "horários"
+  ]
+}

@@ -1,0 +1,80 @@
+# Creative Composition Brief — Poda & Lenha
+
+Demonstração independente autorizada pelo operador em 09/12/2026. Nome descritivo, não marca confirmada. Arte botânica original; sem foto de residência, sem provas ou certificações inventadas.
+
+## Creative DNA / composition fingerprint
+
+{
+  "businessPersonality": "Prestador local anunciado em placa; serviços de poda e lenha, sem marca formal confirmada.",
+  "creativeConcept": "Da copa ao calor: duas jornadas comerciais distintas em uma identidade botânica.",
+  "visualMetaphor": "Copa e anéis de crescimento, com madeira e verde profundo.",
+  "spatialLanguage": "Composição editorial orgânica e espaçamento amplo.",
+  "heroConcept": "Copa vetorial ampla e título editorial em contraste com anéis de madeira.",
+  "navigationConcept": "Âncoras de serviço e consulta.",
+  "contentRhythm": "Hero → escolha → contexto → triagem → FAQ → fechamento.",
+  "mediaNarrative": "Arte SVG autoral explicitamente ilustrativa; não usar fotografia de residência ou imagem de terceiros.",
+  "proofNarrative": "Duas fotos do anúncio; nenhuma certificação ou avaliação inferida.",
+  "conversionNarrative": "Escolha → dados não pessoais → revisão → simulação concluída sem entrega ou armazenamento.",
+  "motionNarrative": "Microinterações com reduced motion; sem autoplay.",
+  "signatureMoments": [
+    "Anéis de crescimento e copa",
+    "Dois percursos de consulta",
+    "Resumo condicional"
+  ],
+  "compositionFingerprint": {
+    "heroGeometry": "full-width canopy silhouette with concentric growth rings and overlapping ivory headline",
+    "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
+    "sectionGraph": "canopy-hero→dual-service-path→context-strip→guided-intake→environmental-faq→warm-close",
+    "contentOrder": [
+      "poda e lenha",
+      "duas jornadas",
+      "contextos de atendimento",
+      "triagem",
+      "orientações",
+      "encerramento"
+    ],
+    "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
+    "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
+    "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
+    "proofPlacement": "visible independent demo banner and explicit limits in FAQ",
+    "ctaDistribution": "header, hero, two service cards, floating and closing",
+    "navigationPattern": "short in-page anchors to paths, triage and FAQ",
+    "motionSignature": "CSS hover lift and opacity transitions guarded by motion-reduce",
+    "closingStructure": "warm amber ring and final CTA",
+    "roleGraph": [
+      "service orientation",
+      "choice between tree work and firewood",
+      "situational qualification",
+      "environmental decision support",
+      "review"
+    ],
+    "mediaCadence": [
+      "canopy line art",
+      "growth rings",
+      "firewood diagram"
+    ],
+    "interactionLoci": [
+      "service CTA",
+      "native dialog",
+      "review",
+      "FAQ"
+    ],
+    "decisionAidPlacement": [
+      "context strip",
+      "municipal guidance",
+      "conditional intake"
+    ],
+    "densityRhythm": [
+      "immersive",
+      "airy",
+      "structured",
+      "calm",
+      "focused"
+    ],
+    "mobileCompositionStrategy": "single column, responsive illustration, native modal with scroll, floating CTA only when dialog closed"
+  }
+}
+
+## QA / recursos
+
+Pesquisa por contato público não encontrou identidade inequívoca. Guia municipal: https://servicos.curitiba.pr.gov.br/titulo/577. Sem integração de terceiros ou armazenamento; consulta local, sem captação. QA real pendente, sem PASS presumido. Padrões consultados: AGENTS, execução Git-first, funis, composição, ciclo de vida, SEO individual. Sem Lovable, banco, Vercel ou cofre.
