@@ -1604,21 +1604,22 @@
       "mobileBehavior": "Hero empilhado, controles de 44px, sem parallax."
     },
     "poda-arvores-curitiba": {
-      "intensity": "SUBTLE",
+      "intensity": "BALANCED",
       "preset": "EDITORIAL",
-      "heroMotion": "none",
-      "sectionReveal": "fade",
-      "imageReveal": "none",
+      "heroMotion": "fullBleed",
+      "sectionReveal": "up",
+      "imageReveal": "scale",
       "textReveal": "none",
       "iconMotion": "none",
       "hoverBehavior": "lift",
-      "depthBehavior": "flat",
-      "scrollBehavior": "native",
+      "depthBehavior": "layered",
+      "scrollBehavior": "progress",
       "staggerPattern": "none",
       "reducedMotionFallback": "opacityOnly",
-      "desktopBehavior": "Copa em tela ampla com dois percursos",
-      "tabletBehavior": "Composição adaptada ao espaço",
-      "mobileBehavior": "Coluna única e CTA flutuante"
+      "desktopBehavior": "Profundidade leve e revelação; CTA alterna conforme seção.",
+      "tabletBehavior": "Revelação suave, vitrine responsiva.",
+      "mobileBehavior": "Sem parallax; CTA contextual respeita modal e fechamento.",
+      "narrative": "Parallax curto na ilustração de copa, revelação de seções, zoom discreto nas ilustrações e progresso de leitura; CTAs contextuais."
     }
   },
   "decisions": {

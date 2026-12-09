@@ -86,3 +86,7 @@ Terceira foto do operador, 868116.jpg: a segunda placa comercial confirma o mesm
 ## Reteste técnico
 
 Typecheck anterior aprovado; unit tests apontaram ausência do inventário de capa, datas Git e exceção explícita do CTA demonstrativo. Build apontou falta de og:site_name. Correções versionadas. Datas derivadas dos commits 031da01c e d55614ca; capa permanece UNCERTAIN_ORIGIN, sem aprovação presumida. QA visual ainda não realizado.
+
+## Refinamento premium — referência funcional JKL Decor
+
+Pop-up global de prova factual ativado (sem avaliações ou clientes inventados), seção de origem dos anúncios, vitrine vetorial autoral de três finalidades, CTA contextual que desaparece no hero, fechamento e modal, progresso de leitura, parallax desktop curto e revelação com reduced motion. QA anterior falhou ao abrir modal; novo marcador pós-montagem aguarda React. Comparação NO-BRAND passa a utilizar JKL Decor como referência. Não há aprovação visual ou publicação declarada.

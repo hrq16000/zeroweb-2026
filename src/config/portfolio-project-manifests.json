@@ -2696,10 +2696,10 @@
         "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
         "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
         "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
-        "proofPlacement": "visible independent demo banner and explicit limits in FAQ",
-        "ctaDistribution": "header, hero, two service cards, floating and closing",
+        "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
+        "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
         "navigationPattern": "short in-page anchors to paths, triage and FAQ",
-        "motionSignature": "CSS hover lift and opacity transitions guarded by motion-reduce",
+        "motionSignature": "canopy depth travel, three-purpose illustration zoom, section arrival and reading progress with reduced motion",
         "closingStructure": "warm amber ring and final CTA",
         "roleGraph": [
           "service orientation",
@@ -2731,7 +2731,7 @@
           "calm",
           "focused"
         ],
-        "mobileCompositionStrategy": "single column, responsive illustration, native modal with scroll, floating CTA only when dialog closed"
+        "mobileCompositionStrategy": "stacked botanical use cases, no parallax, single context-sensitive floating CTA hidden near closing and modal"
       },
       "lifecycle": {
         "intake": "complete",
@@ -2776,7 +2776,7 @@
       "lastUpdatedAt": "2026-12-09",
       "visualQa": {
         "status": "NOT_EXECUTED",
-        "notes": "QA de navegador e produção ainda pendentes."
+        "notes": "QA anterior alcançou HTML mas o modal não abriu no clique; reteste com marcador de montagem. Novo perfil visual requer novas capturas."
       },
       "publicationException": {
         "scope": "Demonstração editorial 0WEB indexável sem captação",

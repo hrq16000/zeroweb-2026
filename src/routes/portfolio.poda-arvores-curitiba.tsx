@@ -10,7 +10,7 @@ const title = "Poda de Árvores e Lenha de Eucalipto em Curitiba | Demonstraçã
 const description = "Poda de árvores e lenha seca de eucalipto em pacotes para lareira, fogão e churrasqueira, anunciadas em Curitiba. Demonstração independente 0WEB.";
 const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og-og.jpg";
 export const composition: PortfolioComposition = {
-  slug, motionIntensity: "SUBTLE",
+  slug, motionIntensity: "BALANCED",
   renderCta: ({ children, placement }) => <a href="#servicos" data-cta-placement={placement}>{children}</a>,
   brief: {
   "businessPersonality": "Prestador local anunciado em placa; serviços de poda e lenha, sem marca formal confirmada.",
@@ -21,9 +21,9 @@ export const composition: PortfolioComposition = {
   "navigationConcept": "Âncoras de serviço e consulta.",
   "contentRhythm": "Hero → escolha → contexto → triagem → FAQ → fechamento.",
   "mediaNarrative": "Arte SVG autoral explicitamente ilustrativa; não usar fotografia de residência ou imagem de terceiros.",
-  "proofNarrative": "Duas fotos do anúncio; nenhuma certificação ou avaliação inferida.",
+  "proofNarrative": "Duas placas comerciais fotografadas; bloco factual e pop-up de informações do anúncio, sem avaliações inferidas.",
   "conversionNarrative": "Escolha → dados não pessoais → revisão → simulação concluída sem entrega ou armazenamento.",
-  "motionNarrative": "Microinterações com reduced motion; sem autoplay.",
+  "motionNarrative": "Profundidade leve, revelação, progresso de leitura e CTA contextual; reduced motion preservado.",
   "signatureMoments": [
     "Anéis de crescimento e copa",
     "Dois percursos de consulta",
@@ -44,10 +44,10 @@ export const composition: PortfolioComposition = {
     "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
     "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
     "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
-    "proofPlacement": "visible independent demo banner and explicit limits in FAQ",
-    "ctaDistribution": "header, hero, two service cards, floating and closing",
+    "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
+    "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
     "navigationPattern": "short in-page anchors to paths, triage and FAQ",
-    "motionSignature": "CSS hover lift and opacity transitions guarded by motion-reduce",
+    "motionSignature": "canopy depth travel, three-purpose illustration zoom, section arrival and reading progress with reduced motion",
     "closingStructure": "warm amber ring and final CTA",
     "roleGraph": [
       "service orientation",
@@ -79,7 +79,7 @@ export const composition: PortfolioComposition = {
       "calm",
       "focused"
     ],
-    "mobileCompositionStrategy": "single column, responsive illustration, native modal with scroll, floating CTA only when dialog closed"
+    "mobileCompositionStrategy": "stacked botanical use cases, no parallax, single context-sensitive floating CTA hidden near closing and modal"
   }
 }
 };
