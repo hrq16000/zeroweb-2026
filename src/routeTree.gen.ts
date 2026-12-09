@@ -144,6 +144,7 @@ import { Route as PortfolioCantinhoDaTiaMariRouteImport } from './routes/portfol
 import { Route as PortfolioDyzpromoRouteImport } from './routes/portfolio.dyzpromo'
 import { Route as PortfolioEspacoMarliNailsGuaratubaRouteImport } from './routes/portfolio.espaco-marli-nails-guaratuba'
 import { Route as PortfolioGaragemGirassolRouteImport } from './routes/portfolio.garagem-girassol'
+import { Route as PortfolioMikaelaDiaristaRouteImport } from './routes/portfolio.mikaela-diarista'
 import { Route as PortfolioJkDeliciasGourmetRouteImport } from './routes/portfolio.jk-delicias-gourmet'
 import { Route as PortfolioPanificadoraDoceCoracaoSantoAntonioRouteImport } from './routes/portfolio.panificadora-doce-coracao-santo-antonio'
 import { Route as PortfolioR_beautyRouteImport } from './routes/portfolio.r_beauty'
@@ -984,6 +985,12 @@ const PortfolioGaragemGirassolRoute =
   PortfolioGaragemGirassolRouteImport.update({
     id: '/portfolio/garagem-girassol',
     path: '/portfolio/garagem-girassol',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioMikaelaDiaristaRoute =
+  PortfolioMikaelaDiaristaRouteImport.update({
+    id: '/portfolio/mikaela-diarista',
+    path: '/portfolio/mikaela-diarista',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioJkDeliciasGourmetRoute =
@@ -1934,6 +1941,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/mikaela-diarista': typeof PortfolioMikaelaDiaristaRoute
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
@@ -2212,6 +2220,7 @@ export interface FileRoutesByTo {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/mikaela-diarista': typeof PortfolioMikaelaDiaristaRoute
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
@@ -2494,6 +2503,7 @@ export interface FileRoutesById {
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
   '/portfolio/espaco-marli-nails-guaratuba': typeof PortfolioEspacoMarliNailsGuaratubaRoute
   '/portfolio/garagem-girassol': typeof PortfolioGaragemGirassolRoute
+  '/portfolio/mikaela-diarista': typeof PortfolioMikaelaDiaristaRoute
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
@@ -2777,6 +2787,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/mikaela-diarista'
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
@@ -3055,6 +3066,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/mikaela-diarista'
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
@@ -3336,6 +3348,7 @@ export interface FileRouteTypes {
     | '/portfolio/dyzpromo'
     | '/portfolio/espaco-marli-nails-guaratuba'
     | '/portfolio/garagem-girassol'
+    | '/portfolio/mikaela-diarista'
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
@@ -3614,6 +3627,7 @@ export interface RootRouteChildren {
   PortfolioDyzpromoRoute: typeof PortfolioDyzpromoRoute
   PortfolioEspacoMarliNailsGuaratubaRoute: typeof PortfolioEspacoMarliNailsGuaratubaRoute
   PortfolioGaragemGirassolRoute: typeof PortfolioGaragemGirassolRoute
+  PortfolioMikaelaDiaristaRoute: typeof PortfolioMikaelaDiaristaRoute
   PortfolioJkDeliciasGourmetRoute: typeof PortfolioJkDeliciasGourmetRoute
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute: typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   PortfolioR_beautyRoute: typeof PortfolioR_beautyRoute
@@ -4613,6 +4627,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/garagem-girassol'
       fullPath: '/portfolio/garagem-girassol'
       preLoaderRoute: typeof PortfolioGaragemGirassolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/mikaela-diarista': {
+      id: '/portfolio/mikaela-diarista'
+      path: '/portfolio/mikaela-diarista'
+      fullPath: '/portfolio/mikaela-diarista'
+      preLoaderRoute: typeof PortfolioMikaelaDiaristaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/jk-delicias-gourmet': {
@@ -6121,6 +6142,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioEspacoMarliNailsGuaratubaRoute:
     PortfolioEspacoMarliNailsGuaratubaRoute,
   PortfolioGaragemGirassolRoute: PortfolioGaragemGirassolRoute,
+  PortfolioMikaelaDiaristaRoute: PortfolioMikaelaDiaristaRoute,
   PortfolioJkDeliciasGourmetRoute: PortfolioJkDeliciasGourmetRoute,
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute:
     PortfolioPanificadoraDoceCoracaoSantoAntonioRoute,
