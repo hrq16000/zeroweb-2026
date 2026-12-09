@@ -82,3 +82,7 @@ Identidade inequívoca não confirmada. Pesquisa externa não comprovada. Portal
 ## Complemento de evidência — 09/12/2026
 
 Terceira foto do operador, 868116.jpg: a segunda placa comercial confirma o mesmo WhatsApp anunciado, lenha seca para lareira, fogão e churrasqueira. Conteúdo, catálogo, busca e simulação atualizados. QA anterior identificou ausência de media plan e rota tipada; ambos corrigidos nesta candidatura. Homologação ainda pendente.
+
+## Reteste técnico
+
+Typecheck anterior aprovado; unit tests apontaram ausência do inventário de capa, datas Git e exceção explícita do CTA demonstrativo. Build apontou falta de og:site_name. Correções versionadas. Datas derivadas dos commits 031da01c e d55614ca; capa permanece UNCERTAIN_ORIGIN, sem aprovação presumida. QA visual ainda não realizado.
