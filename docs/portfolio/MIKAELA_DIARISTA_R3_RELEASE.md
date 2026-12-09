@@ -77,3 +77,9 @@ Delta na mesma PR #608: checklist de ambientes prioritários, escolha de materia
 
 ### Estado do HEAD anterior 4800b02596c9410ce00c2587f44d6a2060a2bb2e
 Build 48229360654, hidratação 48229360349, Publication Gate 48229360261 e Fran Visual Evidence 48229360682 concluídos com sucesso. Portfolio-gates 48229360270: bloqueio no job 148049408694, audit:a11y, página /, color-contrast serious em .ha-rail-track > span:nth-child(1), (3), (5); /servicos sem violações. Lighthouse 48229360780: falhas distribuídas de categories.seo minScore nos shards 0–3; causalidade ainda não atribuída ao projeto Mikaela. Main avançou para cff7a0b640b4b6ed46e4b045958bd8129fafea7f; conciliar na retomada e verificar se bloqueios comuns foram resolvidos na base, sem reduzir critérios ou alterar outras frentes. A PR continua draft, sem ativação comercial antes de 12/12.
+
+## Conciliação R4 — 09/12/2026
+
+- HEAD técnico validado parcialmente: `a1ce2df58a518de8262ac4ce4abe0bb9e538f8b1`. CI 48253115550 (build), 48253115991 (hidratação), 48253115553 (Publication Gate), 48253117150 (Fran) aprovados. Job estático de portfolio-gates 48253115740 concluído com sucesso; job visual e Lighthouse 48253115743 ainda em execução na inspeção. Não atribuir aprovação final ao novo HEAD.
+- Main avançou três commits desde `161517c345407a472f892f7ef1a6c02b8726256d`, para `cff7a0b640b4b6ed46e4b045958bd8129fafea7f`, alterando somente dois documentos, sem interseção com os arquivos da PR #608. Conciliação por commit de merge com dois pais, preservando integralmente os blobs da main e os deltas da Mikaela.
+- Continuar na PR #608, sem nova frente. Sem merge na main, contato ativo, catálogo ou deploy antecipado. A partir de 12/12, seguir o roteiro de ativação; revalidar checks do HEAD reconciliado, não reduzir critérios. A publicação ainda não está homologada.
