@@ -10,3 +10,6 @@ Componente, lógica de mensagem, server function, marca e testes focais preparad
 
 ## R2 — integração preparada, lançamento protegido
 Rota canônica dedicada, composição autoral, shell institucional (popup 0WEB), SEO individual, schema LocalBusiness/Service/Offer, imagem social de origem SVG e validação de calendário/foco. Rota retorna notFound enquanto faltar a data autorizada OU o contato versionado; nenhum contato cadastrado nesta rodada. Registro de catálogo e descoberta preparados em docs/portfolio/drafts/mikaela-diarista-launch.json, ainda não importados pelos índices públicos. A imagem JPG é derivada no pipeline padrão generate-social-jpg.mjs. O retrato permanece fora do Git público. Gates, merge e homologação ainda não executados. A partir de 12/12, aplicar o delta de lançamento sobre a main vigente, confirmar o canal, gerar derivados, validar catálogo/sitemap e publicar.
+
+## Checkpoint de continuidade R3 (09/12/2026)
+Retomar a partir da HEAD da branch `feat/mikaela-diarista-r1`, preservando o checkpoint R2 `4913f5e94b14ea5b2eacc70447de22d93a1fdeb2`. Ordem de execução, condições de liberação, critérios de QA e evidências exigidas: [runbook R3](../MIKAELA_DIARISTA_R3_RELEASE.md). Nenhuma ativação antes da data autorizada; CI e homologação permanecem pendentes.

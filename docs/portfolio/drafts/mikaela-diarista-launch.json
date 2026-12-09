@@ -82,5 +82,19 @@
     "Não habilitar funil compartilhado dependente de banco para este projeto",
     "Gerar JPEG social pelo pipeline",
     "Executar testes e gates, merge por PR e verificar produção"
-  ]
+  ],
+  "checkpoint": {
+    "technicalHead": "4913f5e94b14ea5b2eacc70447de22d93a1fdeb2",
+    "mainObserved": "161517c345407a472f892f7ef1a6c02b8726256d",
+    "branch": "feat/mikaela-diarista-r1",
+    "runbook": "docs/portfolio/MIKAELA_DIARISTA_R3_RELEASE.md",
+    "state": "documentation_ready_release_blocked",
+    "qa": "NOT_EXECUTED",
+    "activationAllowed": false,
+    "activationRequires": [
+      "data autorizada atingida no servidor",
+      "canal comercial próprio verificado",
+      "gates e validação antes do merge"
+    ]
+  }
 }
