@@ -433,6 +433,17 @@
       },
       "issues": [],
       "notes": "Capa tipográfica original de marca; no simula fotografía ni se presenta como logotipo oficial."
+    },
+    "poda-arvores-curitiba": {
+      "source": "public/images/poda-arvores-curitiba/social-og.svg",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "issues": [
+        "COVER_NOT_DEDICATED"
+      ],
+      "notes": "Arte editorial autoral, não fotografia do negócio."
     }
   }
 }

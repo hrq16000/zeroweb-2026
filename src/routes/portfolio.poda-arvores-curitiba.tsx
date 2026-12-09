@@ -7,8 +7,8 @@ import type { PortfolioComposition } from "@/lib/portfolio-composition";
 const slug = "poda-arvores-curitiba";
 const url = "https://0web.com.br/portfolio/poda-arvores-curitiba";
 const title = "Poda de Árvores e Lenha de Eucalipto em Curitiba | Demonstração 0WEB";
-const description = "Poda de árvores e venda de lenha de eucalipto em pacotes, anunciadas em Curitiba. Conheça os serviços e simule uma consulta em demonstração independente da 0WEB.";
-const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og.svg";
+const description = "Poda de árvores e lenha seca de eucalipto em pacotes para lareira, fogão e churrasqueira, anunciadas em Curitiba. Demonstração independente 0WEB.";
+const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og-og.jpg";
 export const composition: PortfolioComposition = {
   slug, motionIntensity: "SUBTLE",
   renderCta: ({ children, placement }) => <a href="#servicos" data-cta-placement={placement}>{children}</a>,

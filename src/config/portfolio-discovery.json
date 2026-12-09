@@ -1107,7 +1107,8 @@
       ],
       "products": [
         "lenha de eucalipto",
-        "lenha em pacotes"
+        "lenha em pacotes",
+        "lenha seca"
       ],
       "equipment": [],
       "problems": [
@@ -1115,7 +1116,10 @@
       ],
       "useCases": [
         "consulta de poda",
-        "consulta de lenha"
+        "consulta de lenha",
+        "lenha para lareira",
+        "lenha para fogão",
+        "lenha para churrasqueira"
       ],
       "locality": [
         "Curitiba",
@@ -1123,7 +1127,11 @@
       ],
       "keywords": [
         "poda de árvores Curitiba",
-        "lenha de eucalipto Curitiba"
+        "lenha de eucalipto Curitiba",
+        "lenha seca Curitiba",
+        "lenha para churrasqueira Curitiba",
+        "lenha para lareira Curitiba",
+        "lenha para fogão Curitiba"
       ]
     }
   }

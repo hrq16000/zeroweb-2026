@@ -33,6 +33,22 @@
       "field": "location",
       "value": "Região da Anita Garibaldi, Curitiba",
       "status": "operator_reported_location_of_sign_not_business_address"
+    },
+    {
+      "field": "firewood_characteristics",
+      "value": [
+        "lenha seca",
+        "para lareira",
+        "para fogão",
+        "para churrasqueira"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_second_sign"
+    },
+    {
+      "field": "commercial_whatsapp_match",
+      "value": "Mesmo número visível nas duas placas comerciais",
+      "status": "corroborated_by_two_signs_not_owner_authorization"
     }
   ],
   "media": {
@@ -44,22 +60,28 @@
       {
         "filename": "868108.jpg",
         "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868116.jpg",
+        "ingestion": "source_evidence_only"
       }
     ],
     "illustration": "/images/poda-arvores-curitiba/social-og.svg"
   },
   "researchLedger": {
     "publicContactSearch": {
-      "searched": true,
-      "found": false,
-      "verified": false
+      "searched": false,
+      "found": null,
+      "verified": false,
+      "remark": "Corroboração pelas placas; pesquisa externa não comprovada."
     },
     "officialWebsite": {
-      "searched": true,
-      "found": false
+      "searched": false,
+      "found": null
     },
     "municipalGuidance": {
-      "sourceUrl": "https://servicos.curitiba.pr.gov.br/titulo/577"
+      "sourceUrl": "https://www.curitiba.pr.gov.br/",
+      "remark": "Portal municipal; procedimento específico não confirmado neste turno."
     }
   },
   "missing": [

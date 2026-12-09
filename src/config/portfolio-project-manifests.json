@@ -2766,7 +2766,8 @@
         "Identidade, titularidade do contato e autorização comercial pendentes; publicação editorial independente autorizada."
       ],
       "warnings": [
-        "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial."
+        "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial.",
+        "QA anterior: media plan ausente e rota fora da árvore tipada; correções submetidas, reteste pendente."
       ],
       "ownerRequired": [
         "Confirmar identidade, área de atendimento, canal e autorização comercial."
@@ -2785,6 +2786,10 @@
         "ownerDirective": true,
         "indexable": true,
         "followUp": "Homologar o host e confirmar titularidade antes da ativação comercial."
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Três fotografias do operador, duas placas comerciais com o mesmo telefone anunciado."
       }
     }
   }

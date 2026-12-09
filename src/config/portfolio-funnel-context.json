@@ -817,7 +817,7 @@
   "poda-arvores-curitiba": {
     "intent": "orcamento",
     "nextStepTitle": "Qual cuidado com árvores ou tipo de lenha você procura?",
-    "nextStepBody": "Escolha poda ou lenha, descreva o contexto e revise a simulação local, sem enviar dados.",
+    "nextStepBody": "Escolha poda ou lenha; informe o contexto, a quantidade e a finalidade quando aplicável, e revise a simulação sem enviar dados.",
     "primaryCtaLabel": "Simular orçamento",
     "theme": "gold",
     "whatsappPrompt": "",

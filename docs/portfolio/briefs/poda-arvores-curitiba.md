@@ -77,4 +77,8 @@ Demonstração independente autorizada pelo operador em 09/12/2026. Nome descrit
 
 ## QA / recursos
 
-Pesquisa por contato público não encontrou identidade inequívoca. Guia municipal: https://servicos.curitiba.pr.gov.br/titulo/577. Sem integração de terceiros ou armazenamento; consulta local, sem captação. QA real pendente, sem PASS presumido. Padrões consultados: AGENTS, execução Git-first, funis, composição, ciclo de vida, SEO individual. Sem Lovable, banco, Vercel ou cofre.
+Identidade inequívoca não confirmada. Pesquisa externa não comprovada. Portal municipal: https://www.curitiba.pr.gov.br/. Sem integração de terceiros ou armazenamento; consulta local, sem captação. QA real pendente, sem PASS presumido. Padrões consultados: AGENTS, execução Git-first, funis, composição, ciclo de vida, SEO individual. Sem Lovable, banco, Vercel ou cofre.
+
+## Complemento de evidência — 09/12/2026
+
+Terceira foto do operador, 868116.jpg: a segunda placa comercial confirma o mesmo WhatsApp anunciado, lenha seca para lareira, fogão e churrasqueira. Conteúdo, catálogo, busca e simulação atualizados. QA anterior identificou ausência de media plan e rota tipada; ambos corrigidos nesta candidatura. Homologação ainda pendente.

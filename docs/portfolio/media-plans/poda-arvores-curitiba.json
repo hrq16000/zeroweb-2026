@@ -1,0 +1,34 @@
+{
+  "slug": "poda-arvores-curitiba",
+  "cover": {
+    "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+    "approved": false,
+    "status": "editorial_demo",
+    "strategy": "GENERATED_EDITORIAL"
+  },
+  "heroMedia": {
+    "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+    "approved": true,
+    "status": "editorial_demo"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+      "status": "complete",
+      "resolution": "Arte botânica original, não fotografia de serviço."
+    },
+    {
+      "role": "logo",
+      "asset": "public/images/poda-arvores-curitiba/logo.svg",
+      "status": "complete",
+      "resolution": "Marca conceitual da demonstração."
+    },
+    {
+      "role": "business_photos",
+      "status": "blocked",
+      "resolution": "Placas são fontes de evidência; fotos de serviços executados não fornecidas."
+    }
+  ],
+  "performanceImages": []
+}
