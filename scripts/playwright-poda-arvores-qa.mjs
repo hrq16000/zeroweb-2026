@@ -30,7 +30,15 @@ try {
     assert.equal(await page.locator("#servicos article").count(),2);
     assert.equal(await page.locator("main h1").count(),1);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false);
-    await page.locator('img[src="/images/poda-arvores-curitiba/social-og.svg"]').evaluate(img=>img.decode());
+    await page.locator('img[src="/images/poda-arvores-curitiba/poda.webp"]').evaluate(img=>img.decode());
+    for (const name of ["poda","lenha","lareira","fogao","churrasqueira"]) {
+      const photo=page.locator('img[src="/images/poda-arvores-curitiba/'+name+'.webp"]');
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate(img=>img.decode());
+      assert.equal(await photo.evaluate(img=>img.naturalWidth),960);
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await dismiss();
     await page.screenshot({path:out+"/"+width+".png",fullPage:true,animations:"disabled"});
     await page.locator("#lenha h2").scrollIntoViewIfNeeded();
     await page.locator("[data-poda-floating]").filter({hasText:"Consultar lenha"}).waitFor({state:"visible",timeout:10000});

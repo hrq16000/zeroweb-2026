@@ -1,22 +1,79 @@
 {
   "slug": "poda-arvores-curitiba",
   "cover": {
-    "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+    "asset": "public/images/poda-arvores-curitiba/poda.webp",
     "approved": false,
     "status": "editorial_demo",
-    "strategy": "GENERATED_EDITORIAL"
+    "strategy": "GENERATED_EDITORIAL",
+    "purpose": "GENERATED_CONTEXTUAL_MEDIA"
   },
   "heroMedia": {
-    "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+    "asset": "public/images/poda-arvores-curitiba/poda.webp",
     "approved": true,
-    "status": "editorial_demo"
+    "status": "editorial_demo",
+    "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+    "origin": "AI_GENERATED_ILLUSTRATIVE"
   },
   "sections": [
     {
       "role": "hero",
-      "asset": "public/images/poda-arvores-curitiba/social-og.svg",
+      "asset": "public/images/poda-arvores-curitiba/poda.webp",
       "status": "complete",
-      "resolution": "Arte botânica original, não fotografia de serviço."
+      "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+      "origin": "AI_GENERATED_ILLUSTRATIVE",
+      "width": 960,
+      "height": 720,
+      "bytes": 190736,
+      "gitBlob": "5f41b7d8977a4e3058724f1a542f764ad0c318f4",
+      "resolution": "Cena ilustrativa de poda de árvore em área residencial; não constitui prova comercial."
+    },
+    {
+      "role": "content",
+      "asset": "public/images/poda-arvores-curitiba/lenha.webp",
+      "status": "complete",
+      "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+      "origin": "AI_GENERATED_ILLUSTRATIVE",
+      "width": 960,
+      "height": 720,
+      "bytes": 177682,
+      "gitBlob": "9a4b3c1d2a39febc8998641c6c56b6f621913f79",
+      "resolution": "Pacotes de lenha empilhados em abrigo; não constitui prova comercial."
+    },
+    {
+      "role": "content",
+      "asset": "public/images/poda-arvores-curitiba/lareira.webp",
+      "status": "complete",
+      "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+      "origin": "AI_GENERATED_ILLUSTRATIVE",
+      "width": 960,
+      "height": 720,
+      "bytes": 88300,
+      "gitBlob": "cd85c1246395346a41c2520d59f428ffae6ab535",
+      "resolution": "Lareira acesa em sala residencial; não constitui prova comercial."
+    },
+    {
+      "role": "content",
+      "asset": "public/images/poda-arvores-curitiba/fogao.webp",
+      "status": "complete",
+      "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+      "origin": "AI_GENERATED_ILLUSTRATIVE",
+      "width": 960,
+      "height": 720,
+      "bytes": 88864,
+      "gitBlob": "724308859080ca18b36cd2ee26348b845c6e8aa7",
+      "resolution": "Fogão a lenha em cozinha rústica; não constitui prova comercial."
+    },
+    {
+      "role": "content",
+      "asset": "public/images/poda-arvores-curitiba/churrasqueira.webp",
+      "status": "complete",
+      "purpose": "GENERATED_CONTEXTUAL_MEDIA",
+      "origin": "AI_GENERATED_ILLUSTRATIVE",
+      "width": 960,
+      "height": 720,
+      "bytes": 123964,
+      "gitBlob": "a7bec32810a7954bde1e540765864c90ae1b65fd",
+      "resolution": "Churrasqueira de tijolos em varanda; não constitui prova comercial."
     },
     {
       "role": "logo",

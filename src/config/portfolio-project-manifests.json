@@ -2682,19 +2682,20 @@
       "stage": "design",
       "compositionContract": 2,
       "compositionFingerprint": {
-        "heroGeometry": "full-width canopy silhouette with concentric growth rings and overlapping ivory headline",
+        "heroGeometry": "split editorial title with documentary-style contextual tree image, warm ivory typography",
         "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
-        "sectionGraph": "canopy-hero→dual-service-path→context-strip→guided-intake→environmental-faq→warm-close",
+        "sectionGraph": "photo-hero→dual-service-path→three-use-photo-gallery→source-trust→guidance→faq→warm-close",
         "contentOrder": [
           "poda e lenha",
           "duas jornadas",
-          "contextos de atendimento",
-          "triagem",
+          "três finalidades da lenha",
+          "origem dos anúncios",
           "orientações",
+          "FAQ",
           "encerramento"
         ],
         "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
-        "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
+        "mediaDistribution": "five original photorealistic AI editorial scenes, explicitly illustrative, with botanical brand mark",
         "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
         "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
         "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
@@ -2709,9 +2710,9 @@
           "review"
         ],
         "mediaCadence": [
-          "canopy line art",
-          "growth rings",
-          "firewood diagram"
+          "tree pruning scene",
+          "bundled wood",
+          "fireplace, wood stove, barbecue triptych"
         ],
         "interactionLoci": [
           "service CTA",
@@ -2767,7 +2768,8 @@
       ],
       "warnings": [
         "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial.",
-        "QA anterior: media plan ausente e rota fora da árvore tipada; correções submetidas, reteste pendente."
+        "QA anterior: media plan ausente e rota fora da árvore tipada; correções submetidas, reteste pendente.",
+        "Cinco fotos sintéticas contextuais identificadas; não demonstram serviços efetivamente prestados."
       ],
       "ownerRequired": [
         "Confirmar identidade, área de atendimento, canal e autorização comercial."
@@ -2776,7 +2778,7 @@
       "lastUpdatedAt": "2026-12-09",
       "visualQa": {
         "status": "NOT_EXECUTED",
-        "notes": "QA anterior alcançou HTML mas o modal não abriu no clique; reteste com marcador de montagem. Novo perfil visual requer novas capturas."
+        "notes": "Run 48431874935 aprovou preview anterior com três larguras e jornadas. Nova mídia exige nova captura e análise perceptual. Nenhuma aprovação de produção."
       },
       "publicationException": {
         "scope": "Demonstração editorial 0WEB indexável sem captação",

@@ -66,7 +66,59 @@
         "ingestion": "source_evidence_only"
       }
     ],
-    "illustration": "/images/poda-arvores-curitiba/social-og.svg"
+    "illustration": "/images/poda-arvores-curitiba/social-og.svg",
+    "generatedContextualMedia": [
+      {
+        "asset": "/images/poda-arvores-curitiba/poda.webp",
+        "alt": "Cena ilustrativa de poda de árvore em área residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 190736,
+        "gitBlob": "5f41b7d8977a4e3058724f1a542f764ad0c318f4",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lenha.webp",
+        "alt": "Pacotes de lenha empilhados em abrigo",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 177682,
+        "gitBlob": "9a4b3c1d2a39febc8998641c6c56b6f621913f79",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lareira.webp",
+        "alt": "Lareira acesa em sala residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88300,
+        "gitBlob": "cd85c1246395346a41c2520d59f428ffae6ab535",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/fogao.webp",
+        "alt": "Fogão a lenha em cozinha rústica",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88864,
+        "gitBlob": "724308859080ca18b36cd2ee26348b845c6e8aa7",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/churrasqueira.webp",
+        "alt": "Churrasqueira de tijolos em varanda",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 123964,
+        "gitBlob": "a7bec32810a7954bde1e540765864c90ae1b65fd",
+        "evidence": false
+      }
+    ]
   },
   "researchLedger": {
     "publicContactSearch": {

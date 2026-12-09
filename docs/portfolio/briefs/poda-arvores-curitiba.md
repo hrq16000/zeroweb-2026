@@ -94,3 +94,7 @@ Pop-up global de prova factual ativado (sem avaliações ou clientes inventados)
 ## Reteste de acessibilidade e evidência
 
 Run 48411811802, job 148689168310: a jornada avançou além do bloqueio de abertura do modal; o teste parou no seletor exato pelo nome acessível Serviço. Explicitados os nomes acessíveis dos quatro selects, mantendo rótulos visíveis e a semântica do funil. Nenhum gate foi removido. Imagens sintéticas futuras podem ser utilizadas como ilustrações identificadas; exemplos de depoimentos somente quando identificados como fictícios, não avaliações reais. Homologação ainda pendente.
+
+## Mídia fotorealista — 09/12/2026
+
+Cinco imagens geradas para esta demonstração, aprovadas para uso pelo operador: poda, lenha, lareira, fogão e churrasqueira. WebP 960×720, 669.546 bytes totais; hashes Git verificados antes de versionar. Legendas de origem sintética e ausência de prova comercial preservadas. Hero e vitrine usam arquivos locais; OG e logotipo autorais preservados. O teste exclusivo anterior 48431874935 passou; reteste de mídia e revisão perceptual necessários.

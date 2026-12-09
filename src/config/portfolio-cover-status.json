@@ -1113,9 +1113,9 @@
     },
     {
       "slug": "poda-arvores-curitiba",
-      "asset": "/images/poda-arvores-curitiba/social-og.svg",
-      "catalogImage": "/images/poda-arvores-curitiba/social-og.svg",
-      "catalogImageRole": "SOCIAL",
+      "asset": "/images/poda-arvores-curitiba/poda.webp",
+      "catalogImage": "/images/poda-arvores-curitiba/poda.webp",
+      "catalogImageRole": "EDITORIAL",
       "origin": "CATALOG",
       "reviewedAt": null,
       "status": "UNCERTAIN_ORIGIN",

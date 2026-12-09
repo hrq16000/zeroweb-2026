@@ -17,10 +17,10 @@ export const composition: PortfolioComposition = {
   "creativeConcept": "Da copa ao calor: duas jornadas comerciais distintas em uma identidade botânica.",
   "visualMetaphor": "Copa e anéis de crescimento, com madeira e verde profundo.",
   "spatialLanguage": "Composição editorial orgânica e espaçamento amplo.",
-  "heroConcept": "Copa vetorial ampla e título editorial em contraste com anéis de madeira.",
+  "heroConcept": "Cena fotográfica ilustrativa de poda em composição editorial, com identidade botânica.",
   "navigationConcept": "Âncoras de serviço e consulta.",
   "contentRhythm": "Hero → escolha → contexto → triagem → FAQ → fechamento.",
-  "mediaNarrative": "Arte SVG autoral explicitamente ilustrativa; não usar fotografia de residência ou imagem de terceiros.",
+  "mediaNarrative": "Cinco imagens fotorealistas geradas por IA, identificadas como ilustrativas; marca vetorial preservada.",
   "proofNarrative": "Duas placas comerciais fotografadas; bloco factual e pop-up de informações do anúncio, sem avaliações inferidas.",
   "conversionNarrative": "Escolha → dados não pessoais → revisão → simulação concluída sem entrega ou armazenamento.",
   "motionNarrative": "Profundidade leve, revelação, progresso de leitura e CTA contextual; reduced motion preservado.",
@@ -30,19 +30,12 @@ export const composition: PortfolioComposition = {
     "Resumo condicional"
   ],
   "compositionFingerprint": {
-    "heroGeometry": "full-width canopy silhouette with concentric growth rings and overlapping ivory headline",
+    "heroGeometry": "split editorial title with documentary-style contextual tree image, warm ivory typography",
     "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
-    "sectionGraph": "canopy-hero→dual-service-path→context-strip→guided-intake→environmental-faq→warm-close",
-    "contentOrder": [
-      "poda e lenha",
-      "duas jornadas",
-      "contextos de atendimento",
-      "triagem",
-      "orientações",
-      "encerramento"
-    ],
+    "sectionGraph": "photo-hero→dual-service-path→three-use-photo-gallery→source-trust→guidance→faq→warm-close",
+    "contentOrder": ["poda e lenha","duas jornadas","três finalidades da lenha","origem dos anúncios","orientações","FAQ","encerramento"],
     "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
-    "mediaDistribution": "original botanical illustrations with growth rings; not documentary photographs",
+    "mediaDistribution": "five original photorealistic AI editorial scenes, explicitly illustrative, with botanical brand mark",
     "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
     "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
     "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
@@ -56,11 +49,7 @@ export const composition: PortfolioComposition = {
       "environmental decision support",
       "review"
     ],
-    "mediaCadence": [
-      "canopy line art",
-      "growth rings",
-      "firewood diagram"
-    ],
+    "mediaCadence": ["tree pruning scene","bundled wood","fireplace, wood stove, barbecue triptych"],
     "interactionLoci": [
       "service CTA",
       "native dialog",
