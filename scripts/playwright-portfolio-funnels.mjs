@@ -464,6 +464,9 @@ async function runTarget(target, viewport) {
         .waitFor({ state: "visible", timeout: 5000 })
         .then(() => true)
         .catch(() => false);
+      if (!opened && isBrunaPilot && viewport.width >= 1100 && attempt === 0) {
+        throw new Error("CTA central da Bruna não abriu seu próprio funil");
+      }
       if (!opened) await dismissOverlays();
     }
     if (!opened) {
