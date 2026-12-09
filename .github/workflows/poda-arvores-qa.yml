@@ -1,0 +1,43 @@
+name: Poda e Lenha · evidência visual R1
+on:
+  pull_request:
+    paths:
+      - 'src/components/site/PodaArvoresCuritibaPage.tsx'
+      - 'src/routes/portfolio.poda-arvores-curitiba.tsx'
+      - 'scripts/playwright-poda-arvores-qa.mjs'
+      - '.github/workflows/poda-arvores-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: poda-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    if: github.head_ref == 'portfolio/poda-arvores-curitiba-r1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - name: Capturas e interação em navegador (preview de desenvolvimento, sem publicação)
+        run: |
+          bunx vite dev --host 127.0.0.1 --port 4179 > /tmp/poda-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; tail -80 /tmp/poda-vite.log' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4179/portfolio/poda-arvores-curitiba >/dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/playwright-poda-arvores-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: poda-arvores-qa-${{ github.event.pull_request.head.sha }}
+          path: qa-poda-arvores/
+          if-no-files-found: error
