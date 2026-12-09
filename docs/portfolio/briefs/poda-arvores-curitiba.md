@@ -90,3 +90,7 @@ Typecheck anterior aprovado; unit tests apontaram ausência do inventário de ca
 ## Refinamento premium — referência funcional JKL Decor
 
 Pop-up global de prova factual ativado (sem avaliações ou clientes inventados), seção de origem dos anúncios, vitrine vetorial autoral de três finalidades, CTA contextual que desaparece no hero, fechamento e modal, progresso de leitura, parallax desktop curto e revelação com reduced motion. QA anterior falhou ao abrir modal; novo marcador pós-montagem aguarda React. Comparação NO-BRAND passa a utilizar JKL Decor como referência. Não há aprovação visual ou publicação declarada.
+
+## Reteste de acessibilidade e evidência
+
+Run 48411811802, job 148689168310: a jornada avançou além do bloqueio de abertura do modal; o teste parou no seletor exato pelo nome acessível Serviço. Explicitados os nomes acessíveis dos quatro selects, mantendo rótulos visíveis e a semântica do funil. Nenhum gate foi removido. Imagens sintéticas futuras podem ser utilizadas como ilustrações identificadas; exemplos de depoimentos somente quando identificados como fictícios, não avaliações reais. Homologação ainda pendente.
