@@ -61,3 +61,12 @@ URL prevista: https://0web.com.br/portfolio/mikaela-diarista
 ## Responsabilidade de continuidade
 
 R3 é uma rodada de liberação, não de redesign. A ausência de CI não equivale a aprovação. Não criar outra automação duplicada sem verificar a existente.
+
+## Evidência R3-A — pré-homologação em 09/12/2026
+
+- Fonte isolada `src/lib/mikaela-diarista.ts` conferida byte a byte pelo Git blob SHA `0f436b013c0164b0b6e82bbfbff79a36c6ed16e4`.
+- TypeScript isolado: `tsc --noEmit --strict --target es2022` PASS.
+- Node.js 22.16.0, testes equivalentes aos cinco casos focais do Bun e um caso adicional de campos em branco/ausência de confirmação falsa: **6/6 PASS**, 0 falhas. Foram testados corte temporal no fuso brasileiro, oferta/resumo, consentimento, exigência de canal e data, calendário válido e confirmação externa.
+- Limitação: não é execução do Bun oficial, não valida componente React, server function, SSR, build, dependências nem interface visual. Nenhum contato cadastrado ou mensagem real enviada.
+- Workflows existentes inspecionados: build-validate, E2E · Hidratação, portfolio-gates e New Portfolio Publication Gate disparam em pull_request. Solicitar CI através de PR em draft, sem merge ou lançamento antecipado.
+- Main observada permanece `161517c345407a472f892f7ef1a6c02b8726256d`.
