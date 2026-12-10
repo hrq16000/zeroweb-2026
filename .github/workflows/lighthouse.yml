@@ -271,7 +271,7 @@ jobs:
           LHCI_TARGET_URL: ${{ github.event.inputs.target_url || 'https://0web.com.br' }}
           LHCI_USE_LOCAL: ${{ github.event_name != 'workflow_dispatch' && '1' || '0' }}
           LHCI_IS_PULL_REQUEST: ${{ github.event_name == 'pull_request' && '1' || '0' }}
-          LHCI_ALLOW_INDEXABLE_LOCAL: ${{ (needs.scope.outputs.mode == 'pwe' || matrix.shard == 4) && '1' || '0' }}
+          LHCI_ALLOW_INDEXABLE_LOCAL: ${{ (github.event_name != 'workflow_dispatch' || needs.scope.outputs.mode == 'pwe' || matrix.shard == 4) && '1' || '0' }}
           LHCI_SHARD_INDEX: ${{ matrix.shard == 4 && '0' || matrix.shard }}
           LHCI_SHARD_COUNT: 4
           LHCI_SCOPE: ${{ matrix.shard == 4 && 'pwe' || needs.scope.outputs.mode }}

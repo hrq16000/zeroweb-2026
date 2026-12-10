@@ -1564,7 +1564,7 @@
     "ctaMode": "proposal",
     "contactMode": "funnelOnly",
     "funnelType": "orcamento",
-    "hostCaptureRequired": true,
+    "hostCaptureRequired": false,
     "socialProofRequired": false,
     "funnelRecipientConfigured": true,
     "creativeContractVersion": 2,

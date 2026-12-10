@@ -13,7 +13,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   visual:
-    if: github.head_ref == 'portfolio/poda-arvores-curitiba-r1'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

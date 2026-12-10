@@ -19,10 +19,10 @@ describe("portfolio WhatsApp data", () => {
 
   it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
-    expect(keys).toHaveLength(73);
+    expect(keys).toHaveLength(74);
     expect(
       keys.filter((key) => key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
-    ).toHaveLength(71);
+    ).toHaveLength(72);
     expect(new Set(keys).size).toBe(keys.length);
     expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
     expect(keys).not.toContain("salgados-da-fran");
@@ -40,6 +40,7 @@ describe("portfolio WhatsApp data", () => {
     // renata-beauty foi removida): portfolio lead-only.
     expect(resolveVersionedPortfolioWhatsApp("r-beauty")).toBeNull();
     expect(resolveVersionedPortfolioWhatsApp("simone-lacerda-vaz")).toBe("5541995129384");
+    expect(resolveVersionedPortfolioWhatsApp("poda-arvores-curitiba")).toBe("5541998145163");
   });
 
   it("trata portfolio sem número como estado normal", () => {

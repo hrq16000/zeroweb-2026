@@ -285,7 +285,16 @@ function evaluate(slug, manifest) {
     componentSource.includes(hostedForm.url) &&
     componentSource.includes('data-funnel-provider="jotform"') &&
     componentSource.includes(`data-client-key="${client?.clientKey ?? slug}"`);
-  checks.funnelValid = /FunnelCTAButton|useFunnel|FloatingFunnelCTA|PortfolioCTAQuiz|renderCta|InfinitoSpaLeadForm|submitPublicLead/.test(componentSource) || hostedProof;
+  const assistedContactRoute = read("src/routes/r.whatsapp.$token.ts");
+  const assistedContactHandler = read("src/lib/poda-whatsapp.server.ts");
+  const assistedContactProof = client?.funnelVariant === "assisted_contact" &&
+    componentSource.includes('data-funnel-provider="assisted_contact"') &&
+    componentSource.includes("href={handoffPath}") &&
+    assistedContactRoute.includes('token === "portfolio-poda-arvores-curitiba"') &&
+    assistedContactRoute.includes("handlePodaWhatsAppRedirect") &&
+    assistedContactHandler.includes('resolveVersionedPortfolioWhatsApp("poda-arvores-curitiba")') &&
+    !/(supabase|dynamic_form_leads|portfolio_client_settings)/i.test(assistedContactHandler);
+  checks.funnelValid = /FunnelCTAButton|useFunnel|FloatingFunnelCTA|PortfolioCTAQuiz|renderCta|InfinitoSpaLeadForm|submitPublicLead/.test(componentSource) || hostedProof || assistedContactProof;
   if (!checks.funnelValid) blockers.push("funil próprio não encontrado ou formulário hospedado sem comprovação de persistência/consentimento");
 
   // --- contactMode / funnelType (canal comercial é sempre o funil individual)
@@ -312,9 +321,10 @@ function evaluate(slug, manifest) {
     /leadOnly:\s*!destinationConfigured/.test(funnelSource) &&
     /requiresRecoveryContact:\s*false/.test(funnelSource);
 
-  const recoverable = hostedForm ? hostedProof : sharedGuarantee;
-  checks.leadRecoverabilityGate = recoverable && destination.status !== "FAIL";
-  if (!recoverable) {
+  const terminalProof = assistedContactProof || (hostedForm ? hostedProof : sharedGuarantee);
+  checks.leadRecoverabilityGate = terminalProof && destination.status !== "FAIL";
+  if (assistedContactProof) warnings.push("ASSISTED_CONTACT: consulta encaminhada ao WhatsApp do anúncio após revisão; não há persistência central de lead.");
+  if (!terminalProof) {
     blockers.push(
       hostedForm
         ? "LEAD_RECOVERABILITY_GATE: formulário hospedado sem gravação comprovada/consentimento ou destino do cliente inconsistente"
