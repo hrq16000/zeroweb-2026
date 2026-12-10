@@ -330,7 +330,7 @@ function ServicePage() {
                     {priceLabel && (
                       <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm">
                         <BadgeCheck className="w-4 h-4" />
-                        A partir de {priceLabel}
+                        {slug === "site-express" ? "A partir de " : ""}{priceLabel}
                         {data.pricePeriod ? <span className="opacity-70">/{data.pricePeriod}</span> : null}
                       </span>
                     )}

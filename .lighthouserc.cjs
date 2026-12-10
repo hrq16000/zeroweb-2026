@@ -153,10 +153,11 @@ module.exports = {
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
-            // workflow_dispatch é o modo explícito para auditar URL externa.
+            // O SEO do artefato público deve ser medido sem a proteção de staging do loopback.
+            // Prévias seguem noindex e workflow_dispatch continua auditando a URL externa.
             startServerCommand: PREVIEW_ONLY
               ? "VERCEL_ENV=preview bun run build && VERCEL_ENV=preview bun run preview:prod"
-              : "bun run build && bun run preview:prod",
+              : "bun run build && LHCI_ALLOW_INDEXABLE_LOCAL=1 bun run preview:prod",
             startServerReadyPattern: "Ready on",
             startServerReadyTimeout: 180000,
           }

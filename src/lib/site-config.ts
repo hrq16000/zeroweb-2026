@@ -47,6 +47,21 @@ export const DEFAULT_UTM = {
   utm_campaign: "diagnostico",
 };
 
+export const CAMPAIGN_UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+const CAMPAIGN_KEYS = [...CAMPAIGN_UTM_KEYS, "gclid", "fbclid"] as const;
+export type CampaignSearch = Partial<Record<(typeof CAMPAIGN_KEYS)[number], string>>;
+
+export function parseCampaignSearch(search: Record<string, unknown>): CampaignSearch {
+  const campaign: CampaignSearch = {};
+  for (const key of CAMPAIGN_KEYS) {
+    const value = search[key];
+    if (typeof value === "string" && value) campaign[key] = value.slice(0, 255);
+    // A busca do TanStack interpreta identificadores numéricos como JSON.
+    if (typeof value === "number" && Number.isFinite(value)) campaign[key] = String(value);
+  }
+  return campaign;
+}
+
 const ATTR_STORAGE = "0web_attr_v1";
 
 type StoredAttribution = Record<string, string>;
@@ -75,7 +90,7 @@ export function captureAttribution(): StoredAttribution {
   const stored = readStoredAttribution();
   const url = new URL(window.location.href);
   const current: StoredAttribution = {};
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach((k) => {
+  CAMPAIGN_KEYS.forEach((k) => {
     const v = url.searchParams.get(k);
     if (v) current[k] = v;
   });
@@ -91,7 +106,7 @@ export function getActiveUtms(): Record<string, string> {
   const stored = readStoredAttribution();
   const url = new URL(window.location.href);
   const utms: Record<string, string> = { ...DEFAULT_UTM };
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => {
+  CAMPAIGN_UTM_KEYS.forEach((k) => {
     const v = url.searchParams.get(k) || stored[k];
     if (v) utms[k] = v;
   });

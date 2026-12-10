@@ -1,14 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useMemo, useState, useTransition } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Sparkles, Search, AlertCircle, Calculator } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
-import { Skeleton } from "@/components/ui/skeleton";
 import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
+import { parseCampaignSearch, type CampaignSearch } from "@/lib/site-config";
 import { COMMERCIAL_SCOPE_RULE, normalizeCatalogText } from "@/lib/service-commercial-scope";
 
 const ServicesWebMcpRegistration = lazy(() =>
@@ -21,7 +21,9 @@ const MULTI_VARIANT_SERVICE_SLUGS = new Set([
   "gestao-redes-sociais",
 ]);
 
-type ServicosSearch = { q?: string; cat?: string; sort?: SortKey; page?: number };
+const PER_PAGE = 12;
+
+type ServicosSearch = CampaignSearch & { q?: string; cat?: string; sort?: SortKey; page?: number };
 
 export const Route = createFileRoute("/servicos/")({
   validateSearch: (raw: Record<string, unknown>): ServicosSearch => {
@@ -34,14 +36,13 @@ export const Route = createFileRoute("/servicos/")({
         : undefined;
     const pageNum = Number(raw.page);
     const page = Number.isFinite(pageNum) && pageNum >= 1 ? Math.floor(pageNum) : undefined;
-    return { q, cat, sort, page };
+    return { ...parseCampaignSearch(raw), q, cat, sort, page };
   },
   head: ({ match, loaderData }) => {
     const search = (match.search ?? {}) as ServicosSearch;
     const hasFilter = Boolean(search.q || search.cat || (search.sort && search.sort !== "shop"));
-    const perPage = 12;
     const totalServices = loaderData?.services?.length ?? 0;
-    const totalPages = Math.max(1, Math.ceil(totalServices / perPage));
+    const totalPages = Math.max(1, Math.ceil(totalServices / PER_PAGE));
     const requestedPage = search.page ?? 1;
     const page = Math.min(Math.max(requestedPage, 1), totalPages);
     const paginated = !hasFilter && page > 1;
@@ -136,31 +137,25 @@ function ServicosHub() {
   const { services, directory, directorySource } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/servicos" });
+  const campaign = parseCampaignSearch(search);
   type Svc = (typeof services)[number];
-  const [q, setQ] = useState(search.q ?? "");
-  const [page, setPage] = useState(search.page ?? 1);
-  const [sort, setSort] = useState<SortKey>(search.sort ?? "shop");
-  const [activeCat, setActiveCat] = useState<string>(search.cat ?? "all");
-  const [isPending, startTransition] = useTransition();
-  const PER_PAGE = 12;
+  const { q = "", cat: activeCat = "all", sort = "shop", page = 1 } = search;
+  const [queryInput, setQueryInput] = useState(q);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  // Sincroniza estado → URL (debounced para a busca) para preservar SEO,
-  // navegação back/forward e compartilhamento de links filtrados.
   useEffect(() => {
-    const t = setTimeout(() => {
-      navigate({
-        search: () => ({
-          q: q.trim() ? q.trim() : undefined,
-          cat: activeCat !== "all" ? activeCat : undefined,
-          sort: sort !== "shop" ? sort : undefined,
-          page: page > 1 ? page : undefined,
-        }),
-        replace: true,
-        resetScroll: false,
-      });
-    }, 250);
-    return () => clearTimeout(t);
-  }, [q, activeCat, sort, page, navigate]);
+    setQueryInput(q);
+  }, [q]);
+  useEffect(() => () => clearTimeout(searchTimer.current), [search]);
+
+  const updateFilters = (filters: Pick<ServicosSearch, "q" | "cat" | "sort">, replace = false) => {
+    clearTimeout(searchTimer.current);
+    void navigate({
+      search: (current) => ({ ...current, ...filters, page: undefined }),
+      replace,
+      resetScroll: false,
+    });
+  };
 
   const allCategories = useMemo(() => {
     const s = new Set<string>();
@@ -201,10 +196,10 @@ function ServicosHub() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
   const paginated = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
-  const changePage = (nextPage: number) => {
-    setPage(nextPage);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const pageSearch = (nextPage: number): ServicosSearch => ({
+    ...search,
+    page: nextPage === 1 ? undefined : nextPage,
+  });
   // Index global (na lista filtrada) para badge "Novo" nos 3 primeiros.
   const newSet = new Set(filtered.slice(0, 3).map((s) => s.slug));
   const [webMcpReady, setWebMcpReady] = useState(false);
@@ -220,7 +215,7 @@ function ServicosHub() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
       <Suspense fallback={null}>
-        {webMcpReady ? <ServicesWebMcpRegistration isPending={isPending} services={paginated} /> : null}
+        {webMcpReady ? <ServicesWebMcpRegistration isPending={false} services={paginated} /> : null}
       </Suspense>
       <main>
         <section className="border-b border-border bg-gradient-to-br from-primary/10 via-background to-muted/40">
@@ -239,6 +234,7 @@ function ServicosHub() {
               <FunnelCTAButton
                 intent={{ purpose: "diagnosis", source: "servicos_diagnostico_integrado", pagePath: "/servicos", placement: "hero" }}
                 label="Montar minha solução"
+                fallbackCampaign={campaign}
                 location="servicos_diagnostico_integrado"
                 className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
               />
@@ -279,13 +275,16 @@ function ServicosHub() {
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                   <input
                     type="search"
-                    value={q}
+                    value={queryInput}
+                    maxLength={100}
                     onChange={(e) => {
-                      const v = e.target.value;
-                      startTransition(() => {
-                        setQ(v);
-                        setPage(1);
-                      });
+                      const value = e.target.value;
+                      setQueryInput(value);
+                      clearTimeout(searchTimer.current);
+                      if (value.trim() === q) return;
+                      searchTimer.current = setTimeout(() => {
+                        updateFilters({ q: value.trim() || undefined }, true);
+                      }, 250);
                     }}
                     placeholder="Buscar serviço, solução ou objetivo..."
                     className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -294,18 +293,14 @@ function ServicosHub() {
                 <label className="relative">
                   <span className="sr-only">Ordenar serviços</span>
                   <select
-                    value={sort}
+                    value={sort === "recent" ? "shop" : sort}
                     onChange={(e) => {
-                      const v = e.target.value as SortKey;
-                      startTransition(() => {
-                        setSort(v);
-                        setPage(1);
-                      });
+                      const value = e.target.value as SortKey;
+                      updateFilters({ q: queryInput.trim() || undefined, sort: value === "shop" ? undefined : value });
                     }}
                     className="h-11 rounded-xl border border-border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value="shop">Ordem padrão</option>
-                    <option value="recent">Mais recentes</option>
                     <option value="alpha">Alfabética (A→Z)</option>
                     <option value="relevance">Relevância</option>
                   </select>
@@ -316,9 +311,9 @@ function ServicosHub() {
             <div className="mb-8 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtrar por categoria">
               <button
                 type="button"
-                onClick={() => startTransition(() => { setActiveCat("all"); setPage(1); })}
+                onClick={() => updateFilters({ q: queryInput.trim() || undefined, cat: undefined })}
                 aria-pressed={activeCat === "all"}
-                className={`px-3 h-8 text-xs rounded-full border transition-colors ${
+                className={`shrink-0 px-3 min-h-10 text-xs rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
                   activeCat === "all"
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border hover:border-primary"
@@ -330,9 +325,9 @@ function ServicosHub() {
                 <button
                   key={c}
                   type="button"
-                  onClick={() => startTransition(() => { setActiveCat(c); setPage(1); })}
+                  onClick={() => updateFilters({ q: queryInput.trim() || undefined, cat: c })}
                   aria-pressed={activeCat === c}
-                  className={`px-3 h-8 text-xs rounded-full border transition-colors ${
+                  className={`shrink-0 px-3 min-h-10 text-xs rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
                     activeCat === c
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border hover:border-primary"
@@ -343,21 +338,7 @@ function ServicosHub() {
               ))}
             </div>
 
-            {isPending ? (
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4" aria-busy="true" aria-live="polite">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-2xl border border-border bg-card overflow-hidden">
-                    <Skeleton className="aspect-video w-full rounded-none" />
-                    <div className="p-5 space-y-2">
-                      <Skeleton className="h-3 w-20" />
-                      <Skeleton className="h-5 w-3/4" />
-                      <Skeleton className="h-4 w-full" />
-                      <Skeleton className="h-4 w-5/6" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : services.length === 0 ? (
+            {services.length === 0 ? (
               <div className="mx-auto max-w-2xl text-center py-14 rounded-3xl border border-dashed border-border bg-card px-6">
                 <AlertCircle className="w-9 h-9 text-muted-foreground mx-auto" />
                 <h3 className="mt-4 text-xl font-bold">Nenhum serviço com preço publicado</h3>
@@ -384,25 +365,26 @@ function ServicosHub() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => { setQ(""); setActiveCat("all"); setPage(1); }}
+                  onClick={() => { setQueryInput(""); updateFilters({ q: undefined, cat: undefined, sort: undefined }); }}
                   className="mt-3 text-sm text-primary underline"
                 >
                   Limpar filtros
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 {paginated.map((s) => {
                   const coverUrl = s.imageUrl;
                   const coverAlt = s.imageAlt || s.name;
                   return (
                   <article
                     key={s.slug}
-                    className="group relative flex flex-col rounded-2xl border border-border bg-card hover:border-primary hover:-translate-y-1 hover:shadow-elegant transition-all duration-300 overflow-hidden focus-within:ring-2 focus-within:ring-ring"
+                    className="group relative flex flex-col rounded-2xl border border-border bg-card hover:border-primary motion-safe:hover:-translate-y-1 hover:shadow-elegant transition-colors duration-300 motion-reduce:transition-none overflow-hidden focus-within:ring-2 focus-within:ring-ring"
                   >
                     <Link
                       to="/servicos/$slug"
                       params={{ slug: s.slug }}
+                      search={campaign}
                       className="flex flex-col flex-1 focus-visible:outline-none"
                       aria-label={`Ver detalhes do serviço ${s.name}`}
                     >
@@ -420,18 +402,18 @@ function ServicosHub() {
                             category={s.category}
                             alt={coverAlt}
                             loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500"
                           />
                         </div>
                       ) : null}
                       <div className="p-3 sm:p-4 flex-1 flex flex-col">
                         <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-primary font-bold line-clamp-1">{s.category}</p>
-                        <h4 className="mt-1 font-semibold text-sm sm:text-base leading-snug line-clamp-2">{s.name}</h4>
+                        <h3 className="mt-1 font-semibold text-sm sm:text-base leading-snug line-clamp-2">{s.name}</h3>
                         <p className="mt-1 text-xs sm:text-sm text-muted-foreground line-clamp-2">{s.description}</p>
 
                         <div className="mt-auto pt-3">
                           <p className="text-base font-bold text-foreground">
-                            {s.slug === "gestao-redes-sociais" ? "A partir de " : ""}R$ {Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                            {s.slug === "gestao-redes-sociais" || s.slug === "site-express" ? "A partir de " : ""}R$ {Number(s.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                             {s.pricePeriod ? <span className="ml-1 text-xs font-medium text-muted-foreground">/{s.pricePeriod}</span> : null}
                           </p>
 
@@ -450,6 +432,7 @@ function ServicosHub() {
                         <Link
                           to="/servicos/$slug"
                           params={{ slug: s.slug }}
+                      search={campaign}
                           className="inline-flex h-9 w-full items-center justify-center gap-1 rounded-full border border-primary/35 bg-primary/5 px-3 text-sm font-semibold text-primary hover:bg-primary/10 transition"
                         >
                           Escolher plano <ArrowRight className="w-3.5 h-3.5" />
@@ -482,41 +465,30 @@ function ServicosHub() {
             </div>
 
             {totalPages > 1 && (
-              <nav
-                className="mt-10 flex items-center justify-center gap-2"
-                aria-label="Paginação do catálogo"
-              >
-                  <button
-                    type="button"
-                  onClick={() => changePage(Math.max(1, safePage - 1))}
-                  disabled={safePage === 1}
-                  className="px-3 h-9 rounded-full border border-border text-sm disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Anterior
-                </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                  onClick={() => changePage(p)}
-                    aria-current={p === safePage ? "page" : undefined}
-                    className={`w-9 h-9 rounded-full border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      p === safePage
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border"
+              <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Paginação do catálogo">
+                {safePage > 1 && (
+                  <Link to="/servicos" search={pageSearch(safePage - 1)} className="rounded-full border border-border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+                    Anterior
+                  </Link>
+                )}
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+                  <Link
+                    key={number}
+                    to="/servicos"
+                    search={pageSearch(number)}
+                    aria-current={number === safePage ? "page" : undefined}
+                    className={`inline-flex size-9 items-center justify-center rounded-full border text-sm focus-visible:ring-2 focus-visible:ring-ring ${
+                      number === safePage ? "border-primary bg-primary text-primary-foreground" : "border-border"
                     }`}
                   >
-                    {p}
-                  </button>
+                    {number}
+                  </Link>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => changePage(Math.min(totalPages, safePage + 1))}
-                  disabled={safePage === totalPages}
-                  className="px-3 h-9 rounded-full border border-border text-sm disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Próxima
-                </button>
+                {safePage < totalPages && (
+                  <Link to="/servicos" search={pageSearch(safePage + 1)} className="rounded-full border border-border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+                    Próxima
+                  </Link>
+                )}
               </nav>
             )}
           </div>
@@ -530,7 +502,7 @@ function ServicosHub() {
             {filteredDirectory.length > 0 ? (
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredDirectory.map((item) => (
-                  <Link key={item.slug} to="/servicos/$slug" params={{ slug: item.slug }} className="group flex flex-col rounded-2xl border border-border bg-card p-5 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring">
+                  <Link key={item.slug} to="/servicos/$slug" params={{ slug: item.slug }} search={campaign} className="group flex flex-col rounded-2xl border border-border bg-card p-5 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring">
                     <span className="text-xs font-semibold uppercase tracking-wide text-primary">{item.category}</span>
                     <h3 className="mt-2 text-lg font-bold">{item.name}</h3>
                     <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.description}</p>

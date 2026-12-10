@@ -1,3 +1,4 @@
+import { LOCAL_TRAFFIC_OFFER } from "@/lib/service-commercial-scope";
 // Server fns públicas para ler serviços da tabela public.services.
 // Faz fallback para o arquivo services-data.ts caso a tabela esteja vazia ou
 // o serviço não exista lá ainda. Usado por /servicos e /servicos/$slug.
@@ -497,7 +498,7 @@ export const listServicesStorefront = createServerFn({ method: "GET" }).handler(
           is_solution: row.is_solution,
           price: row.price,
         });
-        if (isSolution || !Number.isFinite(price) || !price || price <= 0) return null;
+        if (row.slug === LOCAL_TRAFFIC_OFFER.slug || isSolution || !Number.isFinite(price) || !price || price <= 0) return null;
 
         const signedCover = await signImage(signer, row.image_path);
         const imageUrl =
@@ -538,7 +539,8 @@ export const listServicesStorefront = createServerFn({ method: "GET" }).handler(
         category: row.category,
         description: row.description,
         keywords: asStringArray(row.keywords),
-        hasPublishedPrice: Number.isFinite(Number(row.price)) && Number(row.price) > 0,
+        hasPublishedPrice: row.slug === LOCAL_TRAFFIC_OFFER.slug ||
+          (Number.isFinite(Number(row.price)) && Number(row.price) > 0),
       }));
     return { services, directory, directorySource: "db" as const };
   } catch (err) {
