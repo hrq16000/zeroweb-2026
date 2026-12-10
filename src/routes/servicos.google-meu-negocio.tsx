@@ -43,7 +43,7 @@ const GMB_PRO_PRODUCT = {
 };
 
 const benefits = [
-  { icon: MapPin, t: "Aparecer no Google", d: "Sua empresa nas primeiras posições do Maps e da busca local." },
+  { icon: MapPin, t: "Aparecer no Google", d: "Perfil completo para facilitar que clientes encontrem a empresa no Maps e na busca local." },
   { icon: TrendingUp, t: "Ganhar mais visibilidade", d: "Mais impressões, cliques e ligações no perfil." },
   { icon: MessageCircle, t: "Receber mensagens no WhatsApp", d: "Conexão direta entre o perfil e seu WhatsApp comercial." },
   { icon: ShieldCheck, t: "Transmitir mais confiança", d: "Fotos, avaliações reais e informações sempre atualizadas." },
