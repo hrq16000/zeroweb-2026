@@ -102,3 +102,7 @@ Cinco imagens geradas para esta demonstração, aprovadas para uso pelo operador
 ## Homologação perceptual — 09/12/2026
 
 run 48433355966 / job 148765564794 / artifact 16346614889. Head 8511a78de72670e0c4143dc24e283c5909592801; merge de teste bd3f1dcba554ebe77d531a4c1b67b55a9471769a. ZIP baixado e inspecionado: 390/1440 coloridas e NO-BRAND da Poda & Lenha e JKL Decor. Geometria, sequência, densidade, galeria de usos, duas jornadas e encerramento são distinguíveis sem cor/imagens. PASS de unicidade perceptual com escopo explícito. QA automatizado das duas jornadas, CTA contextual e cinco WebP aprovado em 390/768/1440. Observação não bloqueante de composição: card de poda mais vazio que card de lenha em desktop. Evidência: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889. Build, Lighthouse, gates globais e publicação permanecem pendentes; sem captação comercial ativada.
+
+## Correção de capa dedicada
+
+Run 48446550097 confirmou PROJECT_UNIQUENESS_GATE PASS, mas o prebuild falhou em COVER_BROKEN: o plano de capa exige /images/poda-arvores-curitiba/capa-card.jpg. Criado recorte 16:9 dedicado de 960x540 (156971 bytes), a partir da mesma imagem sintética, sem alterar hero, funis ou gates. Aprovação humana de capa não presumida. Reteste geral pendente.

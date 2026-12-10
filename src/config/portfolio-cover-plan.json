@@ -440,10 +440,8 @@
         "x": 0.62,
         "y": 0.42
       },
-      "issues": [
-        "COVER_NOT_DEDICATED"
-      ],
-      "notes": "Foto editorial sintética autorizada para demonstração; sem validação humana de capa dedicada e sem valor de prova comercial."
+      "issues": [],
+      "notes": "Capa dedicada 960x540 derivada da imagem contextual sintética de poda, sem valor de prova comercial. Arquivo capa-card.jpg versionado; aprovação humana de enquadramento permanece pendente."
     }
   }
 }
