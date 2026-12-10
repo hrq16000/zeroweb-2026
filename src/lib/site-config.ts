@@ -49,15 +49,15 @@ export const DEFAULT_UTM = {
 
 export const CAMPAIGN_UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 const CAMPAIGN_KEYS = [...CAMPAIGN_UTM_KEYS, "gclid", "fbclid"] as const;
-export type CampaignSearch = Partial<Record<(typeof CAMPAIGN_KEYS)[number], string>>;
+export type CampaignSearch = Partial<Record<(typeof CAMPAIGN_KEYS)[number], string | number>>;
 
 export function parseCampaignSearch(search: Record<string, unknown>): CampaignSearch {
   const campaign: CampaignSearch = {};
   for (const key of CAMPAIGN_KEYS) {
     const value = search[key];
     if (typeof value === "string" && value) campaign[key] = value.slice(0, 255);
-    // A busca do TanStack interpreta identificadores numéricos como JSON.
-    if (typeof value === "number" && Number.isFinite(value)) campaign[key] = String(value);
+    // Preserva números no roteador para que a URL canônica não adicione aspas.
+    if (typeof value === "number" && Number.isFinite(value)) campaign[key] = value;
   }
   return campaign;
 }

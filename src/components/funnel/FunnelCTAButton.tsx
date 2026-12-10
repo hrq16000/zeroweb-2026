@@ -120,7 +120,9 @@ export function FunnelCTAButton({
     : intent
       ? buildContactFallbackHref(intent)
       : "/contato";
-  const campaignQuery = new URLSearchParams(fallbackCampaign).toString();
+  const campaignQuery = new URLSearchParams(
+    Object.entries(fallbackCampaign ?? {}).map(([key, value]) => [key, String(value)]),
+  ).toString();
   const fallbackHref = campaignQuery
     ? `${baseFallbackHref}${baseFallbackHref.includes("?") ? "&" : "?"}${campaignQuery}`
     : baseFallbackHref;

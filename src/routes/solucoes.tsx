@@ -3,7 +3,6 @@
 // 100% gerenciada pelo painel administrativo: mesma tela de "Serviços", basta
 // marcar/desmarcar a flag em Visibilidade → Tipo no catálogo.
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
@@ -139,19 +138,16 @@ function SolucoesPage() {
               </div>
             ) : (
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-                {solutions.map((s: Sol, i: number) => (
-                  <motion.article
+                {solutions.map((s: Sol) => (
+                  <article
                     key={s.slug}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ delay: (i % 6) * 0.04 }}
                     className="group relative rounded-2xl border border-border bg-card overflow-hidden hover:border-primary hover:shadow-elegant transition-all"
                   >
                     <Link
                       to="/servicos/$slug"
                       params={{ slug: s.slug }}
-                      className="block aspect-[4/3] overflow-hidden bg-muted"
+                      aria-label={`Ver detalhes de ${s.name}`}
+                      className="block aspect-[4/3] overflow-hidden bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     >
                       {s.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -159,7 +155,7 @@ function SolucoesPage() {
                           src={s.imageUrl}
                           alt={s.imageAlt ?? s.name}
                           loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500"
                         />
                       ) : (
                         <ServiceImageFallback slug={s.slug} name={s.name} category={s.category} />
@@ -188,7 +184,7 @@ function SolucoesPage() {
                         />
                       </div>
                     </div>
-                  </motion.article>
+                  </article>
                 ))}
               </div>
             )}
