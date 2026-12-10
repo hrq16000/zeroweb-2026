@@ -1553,5 +1553,27 @@
       "reference": "docs/portfolio/enrichment/relopar.json"
     },
     "funnelVariant": "local_demo"
+  },
+  {
+    "clientKey": "poda-arvores-curitiba",
+    "slug": "poda-arvores-curitiba",
+    "siteName": "Poda de Árvores e Lenha de Eucalipto",
+    "routeFile": "src/routes/portfolio.poda-arvores-curitiba.tsx",
+    "componentFile": "src/components/site/PodaArvoresCuritibaPage.tsx",
+    "assetsDir": "public/images/poda-arvores-curitiba",
+    "ctaMode": "proposal",
+    "contactMode": "funnelOnly",
+    "funnelType": "orcamento",
+    "hostCaptureRequired": true,
+    "socialProofRequired": false,
+    "funnelRecipientConfigured": false,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/poda-arvores-curitiba.md",
+    "provenance": {
+      "kind": "USER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Duas fotografias da sinalização comercial, 09/12/2026; nome formal e área de cobertura não confirmados.",
+      "reference": "docs/portfolio/enrichment/poda-arvores-curitiba.json"
+    },
+    "funnelVariant": "local_demo"
   }
 ]

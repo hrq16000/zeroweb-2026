@@ -1,0 +1,147 @@
+{
+  "slug": "poda-arvores-curitiba",
+  "lastVerifiedAt": "2026-12-09",
+  "stage": "design",
+  "business": {
+    "name": "Poda de Árvores e Lenha de Eucalipto",
+    "city": "Curitiba",
+    "state": "PR",
+    "formalName": null,
+    "officialWhatsapp": null
+  },
+  "facts": [
+    {
+      "field": "services",
+      "value": [
+        "poda de árvores",
+        "lenha de eucalipto em pacotes"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "audience",
+      "value": [
+        "residências",
+        "sítios",
+        "chácaras",
+        "empresas"
+      ],
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "location",
+      "value": "Região da Anita Garibaldi, Curitiba",
+      "status": "operator_reported_location_of_sign_not_business_address"
+    },
+    {
+      "field": "firewood_characteristics",
+      "value": [
+        "lenha seca",
+        "para lareira",
+        "para fogão",
+        "para churrasqueira"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_second_sign"
+    },
+    {
+      "field": "commercial_whatsapp_match",
+      "value": "Mesmo número visível nas duas placas comerciais",
+      "status": "corroborated_by_two_signs_not_owner_authorization"
+    }
+  ],
+  "media": {
+    "realBusinessPhotos": [
+      {
+        "filename": "868107.jpg",
+        "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868108.jpg",
+        "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868116.jpg",
+        "ingestion": "source_evidence_only"
+      }
+    ],
+    "illustration": "/images/poda-arvores-curitiba/social-og.svg",
+    "generatedContextualMedia": [
+      {
+        "asset": "/images/poda-arvores-curitiba/poda.webp",
+        "alt": "Cena ilustrativa de poda de árvore em área residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 190736,
+        "gitBlob": "5f41b7d8977a4e3058724f1a542f764ad0c318f4",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lenha.webp",
+        "alt": "Pacotes de lenha empilhados em abrigo",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 177682,
+        "gitBlob": "9a4b3c1d2a39febc8998641c6c56b6f621913f79",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lareira.webp",
+        "alt": "Lareira acesa em sala residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88300,
+        "gitBlob": "cd85c1246395346a41c2520d59f428ffae6ab535",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/fogao.webp",
+        "alt": "Fogão a lenha em cozinha rústica",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88864,
+        "gitBlob": "724308859080ca18b36cd2ee26348b845c6e8aa7",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/churrasqueira.webp",
+        "alt": "Churrasqueira de tijolos em varanda",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 123964,
+        "gitBlob": "a7bec32810a7954bde1e540765864c90ae1b65fd",
+        "evidence": false
+      }
+    ]
+  },
+  "researchLedger": {
+    "publicContactSearch": {
+      "searched": false,
+      "found": null,
+      "verified": false,
+      "remark": "Corroboração pelas placas; pesquisa externa não comprovada."
+    },
+    "officialWebsite": {
+      "searched": false,
+      "found": null
+    },
+    "municipalGuidance": {
+      "sourceUrl": "https://www.curitiba.pr.gov.br/",
+      "remark": "Portal municipal; procedimento específico não confirmado neste turno."
+    }
+  },
+  "missing": [
+    "nome formal",
+    "titularidade e autorização comercial",
+    "fotos autorizadas de serviços",
+    "preços",
+    "cobertura",
+    "horários"
+  ]
+}

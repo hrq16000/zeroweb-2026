@@ -1,0 +1,16 @@
+/* Isolated Poda & Lenha motion: SSR content remains visible. */
+.poda-experience .poda-depth { transform: translateY(var(--poda-depth,0px)); }
+.poda-experience .poda-lift, .poda-experience .poda-art { transition: transform .35s ease, box-shadow .35s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .poda-experience .poda-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 32px #1c342714; }
+  .poda-experience .poda-lift:hover .poda-art { transform: scale(1.035); }
+}
+.poda-experience .poda-revealed { animation: poda-arrival .65s ease both; }
+@keyframes poda-arrival { from { opacity:.76; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.portfolio-standard-shell[data-portfolio-slug="poda-arvores-curitiba"]:has(dialog[open], [data-testid="portfolio-upsell"]) [data-poda-floating],
+.portfolio-standard-shell[data-portfolio-slug="poda-arvores-curitiba"]:has(dialog[open], [data-testid="portfolio-upsell"]) aside[aria-label="Prova social de poda-arvores-curitiba"] { visibility:hidden; pointer-events:none; }
+@media (max-width:767px), (prefers-reduced-motion:reduce) { .poda-experience .poda-depth { transform:none; } }
+@media (prefers-reduced-motion:reduce) {
+ .poda-experience .poda-revealed { animation:none; }
+ .poda-experience .poda-lift, .poda-experience .poda-art { transition:none; transform:none!important; }
+}

@@ -369,6 +369,15 @@
         "WhatsApp explicitamente anunciado nas placas fornecidas pelo operador; mesmo número em mais de uma fotografia. Diretório público com prefixo e nome coincidentes."
       ],
       "humanDecision": "Operador autorizou a publicação e o uso do canal comercial divulgado; não houve mensagem de verificação enviada."
+    },
+    "poda-arvores-curitiba": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "source": "USER_SUPPLIED_PUBLIC_SIGN",
+      "verifiedAt": "2026-12-09",
+      "evidence": [
+        "WhatsApp anunciado em placa fotografada; titularidade e autorização comercial ainda não confirmadas. Simulação sem captação, armazenamento ou envio; nenhum cofre.",
+        "A terceira fotografia (868116.jpg) repete o mesmo número comercial e confirma lenha seca para lareira, fogão e churrasqueira. A titularidade/ativação comercial ainda não foi aprovada."
+      ]
     }
   }
 }

@@ -34,7 +34,7 @@ describe("padrões globais de /portfolio/:slug", () => {
       ];
       const usesDedicatedLeadForm = dedicatedFunnelKeys.has(client.clientKey);
       expect(standards.contactFloating.enabled).toBe(
-        hosted?.status === "verified" || usesDedicatedLeadForm || staticNoContactSlugs.has(client.clientKey) || client.clientKey === "dona-garimpeira-brecho" ? false : true,
+        hosted?.status === "verified" || usesDedicatedLeadForm || staticNoContactSlugs.has(client.clientKey) || ["dona-garimpeira-brecho", "poda-arvores-curitiba"].includes(client.clientKey) ? false : true,
       );
       expect(standards.staticPresentation).toBe(staticNoContactSlugs.has(client.clientKey));
       expect(standards.contactFloating.behavior).toBe("funnel-modal");
@@ -50,6 +50,13 @@ describe("padrões globais de /portfolio/:slug", () => {
     const standards = resolvePortfolioStandards("dona-garimpeira-brecho");
     expect(standards.contactFloating.enabled).toBe(false);
     // A camada institucional de hospedagem permanece independente do funil do cliente.
+    expect(standards.hostCapturePopup.enabled).toBe(true);
+  });
+
+  it("mantém o funil demonstrativo de poda e lenha isolado do contato comercial", () => {
+    const standards = resolvePortfolioStandards("poda-arvores-curitiba");
+    expect(standards.contactFloating.enabled).toBe(false);
+    expect(standards.staticPresentation).toBe(false);
     expect(standards.hostCapturePopup.enabled).toBe(true);
   });
 

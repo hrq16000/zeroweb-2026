@@ -147,6 +147,7 @@ import { Route as PortfolioGaragemGirassolRouteImport } from './routes/portfolio
 import { Route as PortfolioJkDeliciasGourmetRouteImport } from './routes/portfolio.jk-delicias-gourmet'
 import { Route as PortfolioPanificadoraDoceCoracaoSantoAntonioRouteImport } from './routes/portfolio.panificadora-doce-coracao-santo-antonio'
 import { Route as PortfolioR_beautyRouteImport } from './routes/portfolio.r_beauty'
+import { Route as PortfolioPodaArvoresCuritibaRouteImport } from './routes/portfolio.poda-arvores-curitiba'
 import { Route as PortfolioReloparRouteImport } from './routes/portfolio.relopar'
 import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.renata-beauty'
 import { Route as PortfolioSalgadosDaFranRouteImport } from './routes/portfolio.salgados-da-fran'
@@ -1001,6 +1002,11 @@ const PortfolioPanificadoraDoceCoracaoSantoAntonioRoute =
 const PortfolioR_beautyRoute = PortfolioR_beautyRouteImport.update({
   id: '/portfolio/r_beauty',
   path: '/portfolio/r_beauty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioPodaArvoresCuritibaRoute = PortfolioPodaArvoresCuritibaRouteImport.update({
+  id: '/portfolio/poda-arvores-curitiba',
+  path: '/portfolio/poda-arvores-curitiba',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioReloparRoute = PortfolioReloparRouteImport.update({
@@ -1937,6 +1943,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/poda-arvores-curitiba': typeof PortfolioPodaArvoresCuritibaRoute
   '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
@@ -2215,6 +2222,7 @@ export interface FileRoutesByTo {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/poda-arvores-curitiba': typeof PortfolioPodaArvoresCuritibaRoute
   '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
@@ -2497,6 +2505,7 @@ export interface FileRoutesById {
   '/portfolio/jk-delicias-gourmet': typeof PortfolioJkDeliciasGourmetRoute
   '/portfolio/panificadora-doce-coracao-santo-antonio': typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   '/portfolio/r_beauty': typeof PortfolioR_beautyRoute
+  '/portfolio/poda-arvores-curitiba': typeof PortfolioPodaArvoresCuritibaRoute
   '/portfolio/relopar': typeof PortfolioReloparRoute
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
@@ -2780,6 +2789,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/poda-arvores-curitiba'
     | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
@@ -3058,6 +3068,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/poda-arvores-curitiba'
     | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
@@ -3339,6 +3350,7 @@ export interface FileRouteTypes {
     | '/portfolio/jk-delicias-gourmet'
     | '/portfolio/panificadora-doce-coracao-santo-antonio'
     | '/portfolio/r_beauty'
+    | '/portfolio/poda-arvores-curitiba'
     | '/portfolio/relopar'
     | '/portfolio/renata-beauty'
     | '/portfolio/salgados-da-fran'
@@ -3617,6 +3629,7 @@ export interface RootRouteChildren {
   PortfolioJkDeliciasGourmetRoute: typeof PortfolioJkDeliciasGourmetRoute
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute: typeof PortfolioPanificadoraDoceCoracaoSantoAntonioRoute
   PortfolioR_beautyRoute: typeof PortfolioR_beautyRoute
+  PortfolioPodaArvoresCuritibaRoute: typeof PortfolioPodaArvoresCuritibaRoute
   PortfolioReloparRoute: typeof PortfolioReloparRoute
   PortfolioRenataBeautyRoute: typeof PortfolioRenataBeautyRoute
   PortfolioSalgadosDaFranRoute: typeof PortfolioSalgadosDaFranRoute
@@ -4634,6 +4647,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/r_beauty'
       fullPath: '/portfolio/r_beauty'
       preLoaderRoute: typeof PortfolioR_beautyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/poda-arvores-curitiba': {
+      id: '/portfolio/poda-arvores-curitiba'
+      path: '/portfolio/poda-arvores-curitiba'
+      fullPath: '/portfolio/poda-arvores-curitiba'
+      preLoaderRoute: typeof PortfolioPodaArvoresCuritibaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/relopar': {
@@ -6125,6 +6145,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioPanificadoraDoceCoracaoSantoAntonioRoute:
     PortfolioPanificadoraDoceCoracaoSantoAntonioRoute,
   PortfolioR_beautyRoute: PortfolioR_beautyRoute,
+  PortfolioPodaArvoresCuritibaRoute: PortfolioPodaArvoresCuritibaRoute,
   PortfolioReloparRoute: PortfolioReloparRoute,
   PortfolioRenataBeautyRoute: PortfolioRenataBeautyRoute,
   PortfolioSalgadosDaFranRoute: PortfolioSalgadosDaFranRoute,

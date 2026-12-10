@@ -2,11 +2,11 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-09",
   "summary": {
-    "total": 109,
+    "total": 110,
     "valid": 53,
-    "pending": 56,
+    "pending": 57,
     "byStatus": {
       "VALID": 53,
       "NEEDS_CROP": 0,
@@ -14,7 +14,7 @@
       "PROMOTIONAL_MATERIAL": 2,
       "LOGO_ONLY": 10,
       "NO_REAL_ASSET": 14,
-      "UNCERTAIN_ORIGIN": 23
+      "UNCERTAIN_ORIGIN": 24
     },
     "balanced": true
   },
@@ -1109,6 +1109,19 @@
       "reason": "Sem julgamento humano registrado para a capa.",
       "cardValid": false,
       "businessName": "Pinturas Nunes",
+      "segment": "servicos"
+    },
+    {
+      "slug": "poda-arvores-curitiba",
+      "asset": "/images/poda-arvores-curitiba/poda.webp",
+      "catalogImage": "/images/poda-arvores-curitiba/poda.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "CATALOG",
+      "reviewedAt": null,
+      "status": "UNCERTAIN_ORIGIN",
+      "reason": "Sem julgamento humano registrado para a capa.",
+      "cardValid": false,
+      "businessName": "Poda de Árvores e Lenha de Eucalipto",
       "segment": "servicos"
     },
     {

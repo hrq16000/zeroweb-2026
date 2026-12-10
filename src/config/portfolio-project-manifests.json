@@ -2674,6 +2674,145 @@
         ],
         "notes": "Comparação visual em browser local a 390 e 1440: capa escura documental, lista em linhas, imagem da fachada e cartão de endereço versus hero claro e grade de cards; estruturas distintas sem marca/cor."
       }
+    },
+    "poda-arvores-curitiba": {
+      "slug": "poda-arvores-curitiba",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "compositionFingerprint": {
+        "heroGeometry": "split editorial title with documentary-style contextual tree image, warm ivory typography",
+        "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
+        "sectionGraph": "photo-hero→dual-service-path→three-use-photo-gallery→source-trust→guidance→faq→warm-close",
+        "contentOrder": [
+          "poda e lenha",
+          "duas jornadas",
+          "três finalidades da lenha",
+          "origem dos anúncios",
+          "orientações",
+          "FAQ",
+          "encerramento"
+        ],
+        "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
+        "mediaDistribution": "five original photorealistic AI editorial scenes, explicitly illustrative, with botanical brand mark",
+        "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
+        "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
+        "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
+        "navigationPattern": "short in-page anchors to paths, triage and FAQ",
+        "motionSignature": "canopy depth travel, three-purpose illustration zoom, section arrival and reading progress with reduced motion",
+        "closingStructure": "warm amber ring and final CTA",
+        "roleGraph": [
+          "service orientation",
+          "choice between tree work and firewood",
+          "situational qualification",
+          "environmental decision support",
+          "review"
+        ],
+        "mediaCadence": [
+          "tree pruning scene",
+          "bundled wood",
+          "fireplace, wood stove, barbecue triptych"
+        ],
+        "interactionLoci": [
+          "service CTA",
+          "native dialog",
+          "review",
+          "FAQ"
+        ],
+        "decisionAidPlacement": [
+          "context strip",
+          "municipal guidance",
+          "conditional intake"
+        ],
+        "densityRhythm": [
+          "immersive",
+          "airy",
+          "structured",
+          "calm",
+          "focused"
+        ],
+        "mobileCompositionStrategy": "stacked botanical use cases, no parallax, single context-sensitive floating CTA hidden near closing and modal"
+      },
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "in_progress",
+        "evidence": "complete",
+        "media": "in_progress",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "in_progress",
+        "funnel": "in_progress",
+        "cover": "complete",
+        "qa": "in_progress",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "in_progress",
+          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
+          "PORTFOLIO_INDEXABILITY_GATE": "not_started"
+        },
+        "evidence": {}
+      },
+      "blockers": [
+        "Identidade, titularidade do contato e autorização comercial pendentes; publicação editorial independente autorizada."
+      ],
+      "warnings": [
+        "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial.",
+        "Cinco fotos sintéticas contextuais identificadas; não demonstram serviços efetivamente prestados.",
+        "QA focal aprovado; gates gerais de produção e publicação ainda pendentes."
+      ],
+      "ownerRequired": [
+        "Confirmar identidade, área de atendimento, canal e autorização comercial."
+      ],
+      "searchQa": [],
+      "lastUpdatedAt": "2026-12-09",
+      "visualQa": {
+        "status": "PASS",
+        "evaluatedAt": "2026-12-09",
+        "notes": "run 48433355966 / job 148765564794 / artifact 16346614889: preview de desenvolvimento real, head da PR 8511a78de72670e0c4143dc24e283c5909592801, merge de teste bd3f1dcba554ebe77d531a4c1b67b55a9471769a. 390/768/1440, cinco imagens decodificadas, duas jornadas, CTA contextual e ausência de overflow aprovados. Capturas inspecionadas para unicidade. Não comprova build de produção, Lighthouse, pop-ups globais, envio comercial nem publicação."
+      },
+      "publicationException": {
+        "scope": "Demonstração editorial 0WEB indexável sem captação",
+        "authorizedBy": "Operador 0WEB",
+        "date": "2026-12-09",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "followUp": "Homologar o host e confirmar titularidade antes da ativação comercial."
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Três fotografias do operador, duas placas comerciais com o mesmo telefone anunciado."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 390.png",
+          "768": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 768.png",
+          "1440": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 1440.png"
+        },
+        "noBrandScreenshots": {
+          "390": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-390.png",
+          "768": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-768.png",
+          "1440": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-1440.png"
+        },
+        "comparedWith": [
+          "jkl-decor"
+        ],
+        "noBrandTest": "PASS",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "Revisão visual ChatGPT das capturas reais",
+        "notes": "ZIP do artefato efetivamente baixado e capturas 390 e 1440, incluindo versões neutralizadas de ambos os projetos, inspecionadas. Poda & Lenha preserva hero escuro bipartido, duas rotas comerciais, tríptico de usos, bloco factual e fechamento compacto; JKL Decor tem hierarquia editorial clara, galeria de ambientes, narrativa processual e fechamento distinto. A geometria, a ordem e o ritmo permanecem diferentes em escala de cinza sem imagens/marca no cabeçalho. PASS limitado à originalidade perceptual, não aprovação de performance ou publicação. Card de poda tem mais espaço vazio que card de lenha no desktop; refinamento editorial possível após homologação."
+      }
     }
   }
 }

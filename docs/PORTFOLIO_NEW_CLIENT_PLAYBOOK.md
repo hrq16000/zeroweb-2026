@@ -144,6 +144,10 @@ Cada projeto precisa distinguir finalidade dos assets. `hero`, `catalogCover`, `
 
 `MEDIA_STARVATION` é falha: falta de foto real não autoriza publicar uma página vazia de mídia. Deve-se usar composição de marca, ilustração/editorial/contextual ou outro tratamento seguro sem fabricar evidência.
 
+### 5.0.1 Padrão universal de imagens realistas (diretriz do operador, 09/12/2026)
+
+Todo portfólio novo ou em refinamento deve ter mídia visual realista e pertinente ao segmento, além da marca. Priorizar fotografias autênticas verificadas e autorizadas; quando insuficientes, produzir imagens fotorealistas contextuais próprias, com origem registrada como GENERATED_CONTEXTUAL_MEDIA e identificação visível de que foram geradas por IA. Não representar imagens sintéticas como equipe, estoque, sede, clientes, obras ou serviços reais. Evitar reaproveitamento genérico entre projetos. Otimizar em WebP/AVIF, dimensões explícitas, prioridade apenas no LCP, lazy loading abaixo da dobra. Em catálogos de produtos reais, a mídia autêntica continua obrigatória quando disponível. Projetos legados: inventariar e corrigir em lotes, sem apagar fotos autênticas ou declarar aprovação sem evidência. Não usar avaliações fictícias como depoimentos reais.
+
 ## 5.1 Social recente obrigatório
 
 Se o cliente possuir Instagram público ativo, aplicar `docs/PORTFOLIO_SOCIAL_LATEST_SIX_STANDARD.md`.

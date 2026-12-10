@@ -130,7 +130,7 @@ async function validateDemoSeo(page, slug, robots) {
 }
 
 async function runTarget(target, viewport) {
-  if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
+  if (["relopar", "poda-arvores-curitiba"].includes(target.slug) && target.funnelVariant === "local_demo") {
     if (viewport.name === "desktop") viewport = { name: "desktop", width: 1440, height: 900 };
     if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
   }
@@ -247,6 +247,45 @@ async function runTarget(target, viewport) {
       }
       staticInfoOk.push(id);
       console.log(`✓ ${id} → demonstração editorial: SEO, navegação, mídia, ausência de captação e layout validados`);
+      return;
+    }
+
+    if (target.slug === "poda-arvores-curitiba" && target.funnelVariant === "local_demo") {
+      const dialog = page.locator('dialog[data-funnel-provider="local_demo"][data-client-key="' + target.clientKey + '"]');
+      await page.getByRole("button", { name: "Simular consulta de lenha" }).click();
+      await dialog.waitFor({ state: "visible" });
+      if (await dialog.getByLabel("Serviço", { exact: true }).inputValue() !== "Lenha de eucalipto") throw new Error("contexto da lenha incorreto");
+      await dialog.getByLabel("Quantidade estimada").selectOption("2 a 5 pacotes");
+      await dialog.getByLabel("Finalidade").selectOption("Churrasqueira");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      if (!(await dialog.innerText()).includes("Churrasqueira") || !(await dialog.innerText()).includes("2 a 5 pacotes")) throw new Error("resumo de lenha incompleto");
+      await dialog.getByRole("button", { name: "Editar" }).click();
+      if (await dialog.getByLabel("Finalidade").inputValue() !== "Churrasqueira") throw new Error("edição perdeu a finalidade");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      await dialog.getByRole("button", { name: "Concluir simulação" }).click();
+      await dialog.getByRole("heading", { name: "Simulação concluída" }).waitFor();
+      if (submittedKeys.length || redirect) throw new Error("simulação tentou enviar dados");
+      await dialog.getByRole("button", { name: "Voltar à página" }).click();
+      await dialog.waitFor({ state: "hidden" });
+      await page.getByRole("button", { name: "Simular consulta de poda" }).click();
+      await dialog.waitFor({ state: "visible" });
+      if (await dialog.getByLabel("Serviço", { exact: true }).inputValue() !== "Poda de árvores") throw new Error("contexto da poda incorreto");
+      await dialog.getByLabel("Motivo da avaliação").selectOption("Avaliar copa");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      if (!(await dialog.innerText()).includes("Avaliar copa")) throw new Error("resumo de poda incompleto");
+      const bounds = await dialog.boundingBox();
+      if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > viewport.width + 1 || bounds.y + bounds.height > viewport.height + 1) throw new Error("modal fora da viewport");
+      await dialog.getByRole("button", { name: "Concluir simulação" }).click();
+      await dialog.getByRole("heading", { name: "Simulação concluída" }).waitFor();
+      if (submittedKeys.length || redirect) throw new Error("simulação tentou enviar dados");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) throw new Error("overflow horizontal");
+      const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+      await validateDemoSeo(page, target.slug, robots);
+      if (serverErrors.length || pageErrors.length) throw new Error("erros durante demonstração: " + [...serverErrors, ...pageErrors].join("; "));
+      dryRunOk.push(id);
+      console.log("✓ " + id + " — poda e lenha, revisão, edição, fechamento, SEO e zero envio");
       return;
     }
 
@@ -539,7 +578,7 @@ const STATIC_VIEWPORTS = [{ name: "mobile-390", width: 390, height: 844 }, { nam
 for (const target of TARGETS) for (const viewport of target.funnelVariant === "static_info" ? STATIC_VIEWPORTS : VIEWPORTS) queue.push([target, viewport]);
 // Relopar retains the standard desktop/mobile coverage and additionally tests
 // its tablet layout. Use exact 390/768/1440 dimensions only for this demo.
-for (const target of TARGETS.filter(t => t.slug === "relopar" && t.funnelVariant === "local_demo")) {
+for (const target of TARGETS.filter(t => ["relopar", "poda-arvores-curitiba"].includes(t.slug) && t.funnelVariant === "local_demo")) {
   queue.push([target, { name: "tablet", width: 768, height: 1024 }]);
 }
 

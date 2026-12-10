@@ -813,5 +813,15 @@
     "nextStepBody": "Escolha o cuidado e sua preferência de horário. Revise antes de continuar pelo canal divulgado; o studio confirma a agenda.",
     "primaryCtaLabel": "Consultar agenda",
     "theme": "gold"
+  },
+  "poda-arvores-curitiba": {
+    "intent": "orcamento",
+    "nextStepTitle": "Qual cuidado com árvores ou tipo de lenha você procura?",
+    "nextStepBody": "Escolha poda ou lenha; informe o contexto, a quantidade e a finalidade quando aplicável, e revise a simulação sem enviar dados.",
+    "primaryCtaLabel": "Simular orçamento",
+    "theme": "gold",
+    "whatsappPrompt": "",
+    "whatsappSubject": "poda de árvores ou lenha de eucalipto",
+    "proposalKind": "service"
   }
 }
