@@ -22,6 +22,16 @@ describe("storefront performance contract", () => {
     expect(cols).not.toContain("schema_jsonld");
   });
 
+  test("a rota apresenta um catálogo de serviços com contratação direta", () => {
+    expect(index).toContain("Catálogo de Serviços");
+    expect(index).toContain("Serviços com contratação direta");
+    expect(index).toContain("AddToCartButton");
+    expect(index).toContain("Escolher plano");
+    expect(index).toContain("Serviços sob consulta ou proposta");
+    expect(index).not.toContain("Encontre por objetivo");
+    expect(index).toContain('to="/solucoes"');
+  });
+
   test("loader assina somente a capa principal", () => {
     const start = storefront.indexOf("export const listServicesStorefront");
     const end = storefront.indexOf("export const listServicesPublic", start);

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState, useTransition } from "react";
-import { ArrowRight, Sparkles, Search, AlertCircle, Globe, MapPin, Target, Palette, Workflow, SwatchBook, CheckCircle2, Calculator } from "lucide-react";
+import { ArrowRight, Sparkles, Search, AlertCircle, Calculator } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
@@ -9,7 +9,7 @@ import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
-import { COMMERCIAL_FAMILIES, COMMERCIAL_SCOPE_RULE, normalizeCatalogText } from "@/lib/service-commercial-scope";
+import { COMMERCIAL_SCOPE_RULE, normalizeCatalogText } from "@/lib/service-commercial-scope";
 
 const ServicesWebMcpRegistration = lazy(() =>
   import("@/components/site/ServicesWebMcpRegistration").then(({ ServicesWebMcpRegistration }) => ({ default: ServicesWebMcpRegistration })),
@@ -223,51 +223,22 @@ function ServicosHub() {
         {webMcpReady ? <ServicesWebMcpRegistration isPending={isPending} services={paginated} /> : null}
       </Suspense>
       <main>
-        <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-primary/10 via-background to-muted/40">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Sparkles className="size-3.5" /> Agência digital integrada</p>
-              <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">Tudo para o próximo avanço do seu negócio.</h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Do primeiro site à operação digital completa. Escolha o serviço que precisa, combine opções ou solicite uma proposta personalizada, sem pagar por entregas desnecessárias.</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#catalogo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Explorar serviços <ArrowRight className="size-4" /></a>
-                <FunnelCTAButton intent={{ purpose: "diagnosis", source: "servicos_diagnostico_integrado", pagePath: "/servicos", placement: "hero" }} label="Montar minha solução" location="servicos_diagnostico_integrado" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold hover:border-primary" />
-              </div>
+        <section className="border-b border-border bg-gradient-to-br from-primary/10 via-background to-muted/40">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8 sm:py-10 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Serviços digitais 0WEB</p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Catálogo de Serviços</h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Compare serviços, consulte escopo e condições e contrate diretamente quando houver preço publicado. Outras opções ficam disponíveis para consulta ou proposta.
+              </p>
             </div>
-            <div className="rounded-3xl border border-border bg-card/95 p-5 shadow-elegant sm:p-7">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">Escolha com clareza</p>
-              <div className="mt-4 grid gap-3">
-                {[["Serviço com preço publicado", "Contrate o escopo descrito e confira as condições."], ["Projeto sob medida", "Receba uma proposta com entregáveis e investimento próprios."], ["Operação recorrente", "Defina volume, frequência, suporte e adicionais no contrato."]].map(([label, description]) => (
-                  <div key={label} className="flex gap-3 rounded-2xl border border-border bg-background p-3">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
-                    <div><p className="font-semibold">{label}</p><p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{description}</p></div>
-                  </div>
-                ))}
-              </div>
-              <Link to="/calculadora-orcamento" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><Calculator className="size-4" /> Simular investimento <ArrowRight className="size-4" /></Link>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="objetivos-title" className="py-10 sm:py-14">
-          <div className="mx-auto max-w-6xl px-5 lg:px-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">Encontre por objetivo</p>
-            <h2 id="objetivos-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Por onde você quer começar?</h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {COMMERCIAL_FAMILIES.map((family, index) => {
-                const Icon = [Globe, MapPin, Target, Palette, Workflow, SwatchBook][index];
-                return (
-                  <Link key={family.id} to="/servicos/$slug" params={{ slug: family.slug }} className="group flex min-h-36 flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring">
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
-                      <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{family.title}</span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-bold">{family.goal}</h3>
-                    <p className="mt-1 flex-1 text-sm text-muted-foreground">{family.detail}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">Conhecer opções <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
-                  </Link>
-                );
-              })}
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <Link to="/calculadora-orcamento" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold hover:border-primary">
+                <Calculator className="size-4" /> Simular investimento
+              </Link>
+              <Link to="/solucoes" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+                Projetos sob medida <ArrowRight className="size-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -276,12 +247,12 @@ function ServicosHub() {
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
             <div className="flex flex-col gap-5 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Pacote em destaque</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Serviço em destaque</p>
                 <h2 id="pwe-featured-title" className="mt-2 text-2xl font-bold tracking-tight">Presença Web Essencial</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Uma opção integrada da 0WEB para organizar site, conteúdo e presença digital da sua empresa.</p>
               </div>
               <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                Conhecer o pacote <ArrowRight className="h-4 w-4" />
+                Ver serviço <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -292,7 +263,7 @@ function ServicosHub() {
             <div className="mb-6 flex flex-col gap-5">
               <div>
                 <h2 id="catalogo-title" className="text-2xl sm:text-3xl font-bold">
-                  Catálogo de serviços
+                  Serviços com contratação direta
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {filtered.length} serviços com contratação direta · {filteredDirectory.length} outras opções
@@ -550,8 +521,8 @@ function ServicosHub() {
 
         <section id="servicos-complementares" aria-labelledby="directory-title" className="border-t border-border bg-muted/20 py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">Catálogo complementar</p>
-            <h2 id="directory-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Soluções, projetos e outros serviços</h2>
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">Outras opções de serviço</p>
+            <h2 id="directory-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Serviços sob consulta ou proposta</h2>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Encontre serviços que exigem análise ou proposta. Preço e condições, quando publicados, ficam na página de cada serviço.</p>
             {filteredDirectory.length > 0 ? (
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

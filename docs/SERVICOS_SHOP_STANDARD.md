@@ -31,6 +31,6 @@ Cada card deve apresentar somente o necessário para comparar serviços:
 5. preço e período, quando houver;
 6. ação para ver detalhes ou iniciar a compra.
 
-O índice não deve repetir FAQs, processo, prova social, especialidades,
-consultoria ou blocos editoriais. Esses conteúdos pertencem à página do produto
-ou a outras rotas. `/servicos/xxx` não faz parte deste contrato de compactação.
+O índice deve priorizar comparação e contratação. FAQs, processo, prova social,
+especialidades e conteúdo editorial aprofundado pertencem à página de cada serviço
+ou às rotas institucionais específicas. `/servicos/xxx` não faz parte deste contrato de compactação.
