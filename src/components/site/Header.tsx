@@ -2,38 +2,30 @@ import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
 import { subscribeScroll } from "@/lib/scroll-bus";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Facebook, Instagram, Menu, X, Search, ShoppingCart, LogIn, ChevronDown, ArrowRight } from "lucide-react";
+import { Facebook, Instagram, Menu, X, Search, ShoppingCart, LogIn } from "lucide-react";
 import { cartCount, openCart } from "@/lib/cart";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { trackEvent } from "@/lib/analytics";
 
-import { servicesNavQuery } from "@/lib/services-nav-query";
 const GlobalSearch = lazy(() =>
   import("@/components/site/GlobalSearch").then((m) => ({ default: m.GlobalSearch })),
 );
 import logoAsset from "@/assets/logo-0web.png.asset.json";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
-// Desktop nav (Cases, Planos, FAQ ficam só no footer — Header enxuto)
+// Navegação principal: poucos caminhos de decisão; conteúdo secundário permanece no rodapé.
 const desktopNav: { to: string; label: string }[] = [
   { to: "/", label: "Início" },
   { to: "/solucoes", label: "Soluções" },
   { to: "/portfolio", label: "Portfólio" },
-  { to: "/sobre", label: "Sobre" },
-  { to: "/blog", label: "Blog" },
+  { to: "/contato", label: "Contato" },
 ];
 
-// Mobile mantém todos os links de suporte
+// No mobile, o catálogo é a primeira entrada; links secundários ficam no rodapé.
 const mobileNav: { to: string; label: string }[] = [
-  { to: "/", label: "Início" },
   { to: "/solucoes", label: "Soluções" },
   { to: "/portfolio", label: "Portfólio" },
-  { to: "/cases", label: "Cases" },
-  { to: "/planos", label: "Planos" },
   { to: "/sobre", label: "Sobre" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/blog", label: "Blog" },
   { to: "/contato", label: "Contato" },
 ];
 
@@ -41,16 +33,12 @@ const mobileNav: { to: string; label: string }[] = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [cartQty, setCartQty] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   // WhatsApp removido do header; o botão flutuante mantém o canal.
   const headerRef = useRef<HTMLElement | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { data: navData } = useQuery(servicesNavQuery);
-  const menuServices = navData?.menu ?? [];
-
-  const isLojaArea =
+  const isCommerceArea =
     pathname.startsWith("/servicos") ||
     pathname.startsWith("/checkout") ||
     pathname.startsWith("/pedido") ||
@@ -60,11 +48,10 @@ export function Header() {
 
   useEffect(() => {
     setOpen(false);
-    setServicesOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!isLojaArea) return;
+    if (!isCommerceArea) return;
     const update = () => setCartQty(cartCount());
     update();
     window.addEventListener("0web:cart-changed", update);
@@ -73,7 +60,7 @@ export function Header() {
       window.removeEventListener("0web:cart-changed", update);
       window.removeEventListener("storage", update);
     };
-  }, [isLojaArea]);
+  }, [isCommerceArea]);
 
 
   useEffect(() => {
@@ -151,68 +138,15 @@ export function Header() {
             Início
           </Link>
 
-          {/* Dropdown Serviços (gerenciado pelo painel via show_in_menu) */}
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+          <Link
+            to="/servicos"
+            aria-label="Catálogo de Serviços"
+            title="Catálogo de Serviços"
+            className="hover:text-foreground transition-colors"
+            activeProps={{ className: "text-foreground" }}
           >
-            <Link
-              to="/servicos"
-              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-              activeProps={{ className: "text-foreground" }}
-              onClick={() => setServicesOpen(false)}
-            >
-              Serviços
-              {menuServices.length > 0 && <ChevronDown className="w-3.5 h-3.5" />}
-            </Link>
-            <AnimatePresence>
-              {servicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50"
-                >
-                  <div className="w-[28rem] max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-card shadow-elegant p-3 grid grid-cols-2 gap-1">
-                    {menuServices.map((s) => (
-                      <Link
-                        key={s.slug}
-                        to="/servicos/$slug"
-                        params={{ slug: s.slug }}
-                        onClick={() => setServicesOpen(false)}
-                        className="block px-3 py-2 rounded-lg hover:bg-muted text-sm text-foreground/80 hover:text-foreground transition-colors"
-                      >
-                        <span className="block font-medium">{s.name}</span>
-                        <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {s.category}
-                        </span>
-                      </Link>
-                    ))}
-                    <Link
-                      to="/presenca-web-essencial"
-                      onClick={() => setServicesOpen(false)}
-                      className="col-span-2 mt-1 flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-3 py-3 text-sm font-semibold text-foreground transition hover:bg-primary/10"
-                    >
-                      <span>
-                        <span className="block">Presença Web Essencial</span>
-                        <span className="block text-[10px] font-normal uppercase tracking-wider text-muted-foreground">Pacote de entrada</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-primary" />
-                    </Link>
-                    <Link
-                      to="/servicos"
-                      onClick={() => setServicesOpen(false)}
-                      className="col-span-2 mt-1 text-center text-sm font-semibold text-primary hover:underline py-2"
-                    >
-                      Abrir loja de serviços →
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+            Catálogo
+          </Link>
 
           {desktopNav.slice(1).map((n) => (
             <Link
@@ -252,7 +186,7 @@ export function Header() {
           >
             <Search className="w-4 h-4" />
           </button>
-          {isLojaArea && (
+          {isCommerceArea && (
             <button
               type="button"
               onClick={() => {
@@ -281,7 +215,7 @@ export function Header() {
           >
             <LogIn className="w-4 h-4" /> Conectar
           </Link>
-          {!isLojaArea && (
+          {!isCommerceArea && (
             <FunnelCTAButton
               intent={{ purpose: "diagnosis", source: "header", pagePath: "/", placement: "header" }}
               label="Solicitar Diagnóstico"
@@ -308,7 +242,7 @@ export function Header() {
           >
             <Search className="w-5 h-5" />
           </button>
-          {isLojaArea && (
+          {isCommerceArea && (
             <button
               type="button"
               onClick={() => {
@@ -370,44 +304,12 @@ export function Header() {
                 <Link
                   to="/servicos"
                   onClick={() => setOpen(false)}
+                  aria-label="Catálogo de Serviços"
                   className="flex items-center justify-between px-3 py-3 rounded-xl bg-muted/60 text-foreground font-semibold hover:bg-muted transition-colors"
                 >
-                  <span>Loja de Serviços</span>
-                  <span className="text-xs font-mono text-primary">{menuServices.length || "—"}</span>
+                  <span>Catálogo de Serviços</span>
+                  <span aria-hidden="true" className="text-xs text-primary">Explorar</span>
                 </Link>
-                <div className="mt-1 mb-2 grid gap-0.5">
-                  {menuServices.slice(0, 10).map((s, i) => (
-                    <motion.div
-                      key={s.slug}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.04 + i * 0.025 }}
-                    >
-                      <Link
-                        to="/servicos/$slug"
-                        params={{ slug: s.slug }}
-                        onClick={() => setOpen(false)}
-                        className="block pl-6 pr-3 py-2 text-sm text-foreground/85 hover:text-primary hover:bg-muted/40 rounded-lg transition-colors"
-                      >
-                        {s.name}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <Link
-                  to="/presenca-web-essencial"
-                  onClick={() => setOpen(false)}
-                  className="mx-2 mt-2 flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-3 py-3 text-sm font-semibold text-foreground transition hover:bg-primary/10"
-                >
-                  <span>
-                    <span className="block">Presença Web Essencial</span>
-                    <span className="block text-[10px] font-normal uppercase tracking-wider text-muted-foreground">Pacote de entrada</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-primary" />
-                </Link>
-
-                <div className="h-px bg-border my-2" />
 
                 {mobileNav.map((n) => (
                   <Link
@@ -437,7 +339,7 @@ export function Header() {
               </a>
             );
           })}</div>
-                {!isLojaArea && (
+                {!isCommerceArea && (
                   <FunnelCTAButton
                     intent={{ purpose: "diagnosis", source: "mobile_menu", pagePath: "/", placement: "header" }}
                     label="Solicitar Diagnóstico"

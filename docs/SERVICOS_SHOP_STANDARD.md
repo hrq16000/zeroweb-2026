@@ -1,26 +1,28 @@
-# Padrão da loja virtual `/servicos`
+# Padrão do catálogo de serviços `/servicos`
 
-`/servicos` é uma vitrine de produtos digitais da 0WEB. A rota raiz deve ser
-curta, comparável e orientada à decisão de compra. Ela não é uma página
-editorial nem uma listagem de páginas institucionais.
+`/servicos` é o catálogo de serviços da 0WEB. Cada serviço pode ser apresentado
+como um item comercializável, com imagem, descrição, preço, condições e contratação.
+A rota raiz deve ser curta, comparável e orientada à decisão. Não deve ser chamada
+de loja nem misturar a navegação do catálogo com páginas institucionais.
 
 ## Contrato de publicação
 
-Um produto só pode aparecer na vitrine quando tiver, no mínimo:
+Um serviço só pode aparecer entre as opções de contratação direta quando tiver, no mínimo:
 
-- imagem própria cadastrada no produto, na primeira imagem válida da galeria ou no OG image do próprio produto;
+- imagem própria cadastrada no serviço, na primeira imagem válida da galeria ou no OG image da página;
 - preço numérico maior que zero;
 - nome e categoria;
 - descrição curta, adequada ao card;
 - link para `/servicos/<slug>`.
 
-Produtos sem imagem ou sem preço não devem receber placeholder nem ocupar espaço
-na loja. Devem permanecer fora da vitrine até o cadastro ser corrigido. A rota
-de detalhe continua sendo a responsável pelo conteúdo completo do produto.
+Serviços sem imagem ou sem preço não devem ocupar a área de contratação direta.
+Devem permanecer disponíveis no fluxo consultivo apropriado, quando elegíveis, até
+que o cadastro esteja completo. A página de detalhe continua responsável pelo
+escopo, condições e conteúdo completo do serviço.
 
 ## Composição do card
 
-Cada card deve apresentar somente o necessário para comparar produtos:
+Cada card deve apresentar somente o necessário para comparar serviços:
 
 1. imagem;
 2. categoria;

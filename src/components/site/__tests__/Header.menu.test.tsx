@@ -12,11 +12,13 @@ const headerSrc = readFileSync(
 );
 
 describe("Header menu", () => {
-  test("inclui dropdown de Serviços e links institucionais principais", () => {
-    expect(headerSrc).toMatch(/to="\/servicos"/);
-    expect(headerSrc).toMatch(/params=\{\{ slug: s\.slug \}\}/);
-    expect(headerSrc).toMatch(/{\s*to:\s*"\/solucoes"\s*,\s*label:\s*"Soluções"\s*}/);
-    expect(headerSrc).toMatch(/{\s*to:\s*"\/sobre"\s*,\s*label:\s*"Sobre"\s*}/);
+  test("usa um único acesso ao Catálogo de Serviços, sem listar produtos no menu", () => {
+    expect(headerSrc).toMatch(/to="\\/servicos"/);
+    expect(headerSrc).toMatch(/Catálogo de Serviços/);
+    expect(headerSrc).not.toMatch(/params=\\{\\{ slug: s\\.slug \\}\\}/);
+    expect(headerSrc).not.toMatch(/menuServices\\.slice/);
+    expect(headerSrc).toMatch(/label:\\s*"Soluções"/);
+    expect(headerSrc).toMatch(/label:\\s*"Portfólio"/);
   });
 
   test("não usa rotas legadas /ia, /seo, /criacao-sites no nav", () => {
@@ -27,8 +29,8 @@ describe("Header menu", () => {
     expect(navBlock).not.toMatch(/to:\s*"\/criacao-sites"/);
   });
 
-  test("fecha menu ao trocar de rota (useEffect depende de pathname)", () => {
-    expect(headerSrc).toMatch(/useEffect\(\(\)\s*=>\s*{[\s\S]*setOpen\(false\);[\s\S]*setServicesOpen\(false\);[\s\S]*}\s*,\s*\[pathname\]\)/);
+  test("fecha menu ao trocar de rota", () => {
+    expect(headerSrc).toMatch(/useEffect\\(\\(\\)\\s*=>\\s*{\\s*setOpen\\(false\\);\\s*}\\s*,\\s*\\[pathname\\]\\)/);
   });
 
   test("fecha menu ao clicar fora (mousedown/touchstart) e Escape", () => {

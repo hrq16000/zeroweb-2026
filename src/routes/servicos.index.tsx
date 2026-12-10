@@ -228,7 +228,7 @@ function ServicosHub() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Sparkles className="size-3.5" /> Agência digital integrada</p>
               <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">Tudo para o próximo avanço do seu negócio.</h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Do primeiro site à operação digital completa. Escolha um produto, combine serviços ou solicite uma proposta personalizada, sem pagar por entregas que não precisa.</p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Do primeiro site à operação digital completa. Escolha o serviço que precisa, combine opções ou solicite uma proposta personalizada, sem pagar por entregas desnecessárias.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#catalogo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Explorar serviços <ArrowRight className="size-4" /></a>
                 <FunnelCTAButton intent={{ purpose: "diagnosis", source: "servicos_diagnostico_integrado", pagePath: "/servicos", placement: "hero" }} label="Montar minha solução" location="servicos_diagnostico_integrado" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold hover:border-primary" />
@@ -237,7 +237,7 @@ function ServicosHub() {
             <div className="rounded-3xl border border-border bg-card/95 p-5 shadow-elegant sm:p-7">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">Escolha com clareza</p>
               <div className="mt-4 grid gap-3">
-                {[["Produto com preço", "Contrate o escopo publicado; confira as condições."], ["Projeto sob medida", "Receba uma proposta com entregáveis e investimento próprios."], ["Operação recorrente", "Defina volume, frequência, suporte e adicionais no contrato."]].map(([label, description]) => (
+                {[["Serviço com preço publicado", "Contrate o escopo descrito e confira as condições."], ["Projeto sob medida", "Receba uma proposta com entregáveis e investimento próprios."], ["Operação recorrente", "Defina volume, frequência, suporte e adicionais no contrato."]].map(([label, description]) => (
                   <div key={label} className="flex gap-3 rounded-2xl border border-border bg-background p-3">
                     <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
                     <div><p className="font-semibold">{label}</p><p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{description}</p></div>
@@ -292,10 +292,10 @@ function ServicosHub() {
             <div className="mb-6 flex flex-col gap-5">
               <div>
                 <h2 id="catalogo-title" className="text-2xl sm:text-3xl font-bold">
-                  Produtos e serviços disponíveis
+                  Catálogo de serviços
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {filtered.length} produtos na vitrine · {filteredDirectory.length} opções complementares
+                  {filtered.length} serviços com contratação direta · {filteredDirectory.length} outras opções
                   {directorySource === "file" ? " · Consulte disponibilidade" : ""}
                 </p>
               </div>
@@ -330,7 +330,7 @@ function ServicosHub() {
                     }}
                     className="h-11 rounded-xl border border-border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <option value="shop">Vitrine</option>
+                    <option value="shop">Ordem padrão</option>
                     <option value="recent">Mais recentes</option>
                     <option value="alpha">Alfabética (A→Z)</option>
                     <option value="relevance">Relevância</option>
@@ -386,9 +386,9 @@ function ServicosHub() {
             ) : services.length === 0 ? (
               <div className="mx-auto max-w-2xl text-center py-14 rounded-3xl border border-dashed border-border bg-card px-6">
                 <AlertCircle className="w-9 h-9 text-muted-foreground mx-auto" />
-                <h3 className="mt-4 text-xl font-bold">Nenhum produto com preço publicado</h3>
+                <h3 className="mt-4 text-xl font-bold">Nenhum serviço com preço publicado</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Produtos com preço e capa cadastrados aparecem na vitrine. Você também pode consultar o diretório de serviços e solicitar uma proposta.
+                  Serviços com preço e imagem publicados aparecem no catálogo. Para demandas sob medida, consulte as outras opções ou solicite uma proposta.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <FunnelCTAButton
