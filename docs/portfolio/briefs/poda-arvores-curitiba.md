@@ -98,3 +98,7 @@ Run 48411811802, job 148689168310: a jornada avançou além do bloqueio de abert
 ## Mídia fotorealista — 09/12/2026
 
 Cinco imagens geradas para esta demonstração, aprovadas para uso pelo operador: poda, lenha, lareira, fogão e churrasqueira. WebP 960×720, 669.546 bytes totais; hashes Git verificados antes de versionar. Legendas de origem sintética e ausência de prova comercial preservadas. Hero e vitrine usam arquivos locais; OG e logotipo autorais preservados. O teste exclusivo anterior 48431874935 passou; reteste de mídia e revisão perceptual necessários.
+
+## Homologação perceptual — 09/12/2026
+
+run 48433355966 / job 148765564794 / artifact 16346614889. Head 8511a78de72670e0c4143dc24e283c5909592801; merge de teste bd3f1dcba554ebe77d531a4c1b67b55a9471769a. ZIP baixado e inspecionado: 390/1440 coloridas e NO-BRAND da Poda & Lenha e JKL Decor. Geometria, sequência, densidade, galeria de usos, duas jornadas e encerramento são distinguíveis sem cor/imagens. PASS de unicidade perceptual com escopo explícito. QA automatizado das duas jornadas, CTA contextual e cinco WebP aprovado em 390/768/1440. Observação não bloqueante de composição: card de poda mais vazio que card de lenha em desktop. Evidência: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889. Build, Lighthouse, gates globais e publicação permanecem pendentes; sem captação comercial ativada.
