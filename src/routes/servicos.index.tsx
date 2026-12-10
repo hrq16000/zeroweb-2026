@@ -50,12 +50,12 @@ export const Route = createFileRoute("/servicos/")({
     const title = paginated ? `${baseTitle} · Página ${page}` : baseTitle;
     const desc =
       paginated
-        ? `Página ${page} da catálogo de serviços digitais da 0WEB: produtos, projetos sob medida e contratação assistida.`
-        : "Catálogo de serviços digitais da 0WEB: produtos, projetos sob medida e contratação assistida.";
+        ? `Página ${page} do catálogo de serviços digitais da 0WEB: serviços, projetos sob medida e contratação assistida.`
+        : "Catálogo de serviços digitais da 0WEB: serviços com preço publicado, projetos sob medida e contratação assistida.";
 
-    // A lista real da loja vem do loader/Supabase. Para não publicar schema
+    // A lista real do catálogo vem do loader/Supabase. Para não publicar schema
     // divergente do catálogo vivo, o índice declara somente a CollectionPage;
-    // cada produto mantém seu próprio schema na rota dedicada.
+    // cada serviço mantém seu próprio schema na rota dedicada.
     const graph: unknown[] = [
       {
         "@type": "CollectionPage",
@@ -552,7 +552,7 @@ function ServicosHub() {
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
             <p className="text-xs font-bold uppercase tracking-wider text-primary">Catálogo complementar</p>
             <h2 id="directory-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Soluções, projetos e outros serviços</h2>
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Encontre também as opções que não aparecem na vitrine de compra. O preço, quando cadastrado, e as condições permanecem na página de cada serviço.</p>
+            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Encontre serviços que exigem análise ou proposta. Preço e condições, quando publicados, ficam na página de cada serviço.</p>
             {filteredDirectory.length > 0 ? (
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredDirectory.map((item) => (
