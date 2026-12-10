@@ -46,7 +46,7 @@ export const Route = createFileRoute("/servicos/")({
     const page = Math.min(Math.max(requestedPage, 1), totalPages);
     const paginated = !hasFilter && page > 1;
     const url = paginated ? absUrl(`/servicos?page=${page}`) : absUrl("/servicos");
-    const baseTitle = "Serviços da 0WEB · Sites, SEO, IA, Marketing Digital e Sistemas";
+    const baseTitle = "Catálogo de Serviços da 0WEB · Sites, SEO, IA, Marketing Digital e Sistemas";
     const title = paginated ? `${baseTitle} · Página ${page}` : baseTitle;
     const desc =
       paginated

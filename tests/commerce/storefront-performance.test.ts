@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 
 const storefront = readFileSync("src/lib/services-public.functions.ts", "utf8");
 const index = readFileSync("src/routes/servicos.index.tsx", "utf8");
+const detail = readFileSync("src/routes/servicos.$slug.tsx", "utf8");
 
 describe("storefront performance contract", () => {
   test("/servicos usa loader específico de vitrine", () => {
@@ -30,6 +31,11 @@ describe("storefront performance contract", () => {
     expect(index).toContain("Serviços sob consulta ou proposta");
     expect(index).not.toContain("Encontre por objetivo");
     expect(index).toContain('to="/solucoes"');
+  });
+
+  test("a página de detalhe mantém a nomenclatura de serviço", () => {
+    expect(detail).toContain('label="Tirar dúvida sobre este serviço"');
+    expect(detail).not.toContain('label="Tirar dúvida sobre este produto"');
   });
 
   test("loader assina somente a capa principal", () => {
