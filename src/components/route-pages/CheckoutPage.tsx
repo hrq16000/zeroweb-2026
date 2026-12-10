@@ -36,6 +36,7 @@ export function CheckoutPage() {
   const [name, setName] = useState("");
   const [settings, setSettings] = useState<PaymentSettings>({
     stripeEnabled: false,
+    stripeAvailable: false,
   });
   const checkoutStartedRef = useRef(false);
   const submitLockRef = useRef(false);
@@ -43,7 +44,7 @@ export function CheckoutPage() {
   const total = useMemo(() => cartTotal(items), [items]);
   const hasUnpriced = items.some((i) => !i.price);
   const hasRecurring = items.some((i) => Boolean(i.pricePeriod));
-  const canPayOnline = settings.stripeEnabled && !hasRecurring && !hasUnpriced;
+  const canPayOnline = settings.stripeEnabled && settings.stripeAvailable && !hasRecurring && !hasUnpriced;
 
   useEffect(() => {
     setItems(readCart());
@@ -378,7 +379,7 @@ export function CheckoutPage() {
     }
     if (hasUnpriced) return handleAssistedCheckout();
     // Stripe desativado no admin → cai para atendimento assistido, salvando o pedido.
-    if (!settings.stripeEnabled) {
+    if (!settings.stripeEnabled || !settings.stripeAvailable) {
       toast("Pagamento online ainda não está ativo", {
         description: "Seu pedido será salvo e seguirá pelo atendimento assistido, sem perder os itens selecionados.",
         duration: 4000,
@@ -413,8 +414,8 @@ export function CheckoutPage() {
         },
       });
       if (!res.enabled || !res.url) {
-        toast("Stripe ainda não está conectado", {
-          description: "Vamos finalizar pelo atendimento assistido.",
+        toast("Pagamento online indisponível para este pedido", {
+          description: "Revise os serviços com a 0WEB pelo atendimento assistido.",
           action: { label: "Atendimento", onClick: () => void handleAssistedCheckout() },
           duration: 6000,
         });

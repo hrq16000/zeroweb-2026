@@ -41,7 +41,7 @@ ou às rotas institucionais específicas. `/servicos/xxx` não faz parte deste c
 - **Contratação direta assistida** usa os itens com preço positivo, capa publicada e condições definidas. Em serviços com opções reais, o visitante escolhe o plano na página do serviço. O carrinho persiste no navegador, aceita uma contratação por serviço, substitui a variante anterior e permite remoção antes da revisão.
 - **Valor inicial ou sob consulta** abre o funil contextual de proposta quando o escopo precisa ser definido. O diretório também mantém acesso aos demais serviços ativos que não atendem aos critérios da área de compra direta.
 - **Projetos personalizados** ficam em `/solucoes`, com retorno ao catálogo. O Presença Web Essencial mantém sua página e seu fluxo dedicado.
-- O checkout oferece atendimento assistido. O pagamento online aparece quando o Stripe está habilitado e o carrinho é elegível. O fluxo disponível não processa mensalidades como pagamento único.
+- O checkout oferece atendimento assistido. O pagamento online aparece quando o Stripe está habilitado e o carrinho é elegível. O servidor confere os preços avulsos vigentes antes de iniciar a cobrança. Divergências ou valores indisponíveis seguem para revisão assistida. O fluxo disponível não processa mensalidades como pagamento único.
 
 ## Campanha e rastreabilidade
 

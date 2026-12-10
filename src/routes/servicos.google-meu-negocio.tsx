@@ -1,3 +1,4 @@
+import { GOOGLE_BUSINESS_ONE_TIME_PRICE } from "@/lib/service-commercial-scope";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
@@ -25,7 +26,7 @@ const GMB_UNICO_PRODUCT = {
   variantLabel: "Plano Único",
   name: "Google Meu Negócio — Plano Único",
   category: "Marketing Local",
-  price: 397,
+  price: GOOGLE_BUSINESS_ONE_TIME_PRICE,
   pricePeriod: null,
   imageUrl: coverLocal,
 };
