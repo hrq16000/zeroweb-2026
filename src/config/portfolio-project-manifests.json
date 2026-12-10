@@ -2764,31 +2764,31 @@
         "evidence": {}
       },
       "blockers": [
-        "Identidade, titularidade do contato e autorização comercial pendentes; publicação editorial independente autorizada."
+        "Nome formal e condições de atendimento não confirmados; apresentação independente com canal comercial anunciado autorizado pelo operador."
       ],
       "warnings": [
         "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial.",
         "Cinco fotos sintéticas contextuais identificadas; não demonstram serviços efetivamente prestados.",
-        "QA focal aprovado; gates gerais de produção e publicação ainda pendentes."
+        "QA focal aprovado; gates gerais de produção e publicação ainda pendentes.",
+        "Operador autorizou WhatsApp anunciado em 10/12/2026. Handoff sem coleta central; QA de redirecionamento pendente."
       ],
       "ownerRequired": [
-        "Confirmar identidade, área de atendimento, canal e autorização comercial."
+        "Confirmar nome formal, cobertura e condições de atendimento quando disponíveis."
       ],
       "searchQa": [],
       "lastUpdatedAt": "2026-12-09",
       "visualQa": {
-        "status": "PASS",
-        "evaluatedAt": "2026-12-09",
-        "notes": "run 48433355966 / job 148765564794 / artifact 16346614889: preview de desenvolvimento real, head da PR 8511a78de72670e0c4143dc24e283c5909592801, merge de teste bd3f1dcba554ebe77d531a4c1b67b55a9471769a. 390/768/1440, cinco imagens decodificadas, duas jornadas, CTA contextual e ausência de overflow aprovados. Capturas inspecionadas para unicidade. Não comprova build de produção, Lighthouse, pop-ups globais, envio comercial nem publicação."
+        "status": "NOT_EXECUTED",
+        "notes": "QA visual da R1 preservado como evidência histórica; nova variante de contato e widget requerem reteste focal."
       },
       "publicationException": {
-        "scope": "Demonstração editorial 0WEB indexável sem captação",
+        "scope": "Demonstração editorial indexável com encaminhamento explícito ao WhatsApp comercial anunciado",
         "authorizedBy": "Operador 0WEB",
         "date": "2026-12-09",
         "mode": "public-editorial-indexable",
         "ownerDirective": true,
         "indexable": true,
-        "followUp": "Homologar o host e confirmar titularidade antes da ativação comercial."
+        "followUp": "Homologar o host e o destino; não declarar atendimento confirmado sem evidência."
       },
       "contentFacts": {
         "ownSourcedContent": true,

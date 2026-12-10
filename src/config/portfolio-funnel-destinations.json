@@ -371,12 +371,13 @@
       "humanDecision": "Operador autorizou a publicação e o uso do canal comercial divulgado; não houve mensagem de verificação enviada."
     },
     "poda-arvores-curitiba": {
-      "status": "INSUFFICIENT_EVIDENCE",
-      "source": "USER_SUPPLIED_PUBLIC_SIGN",
-      "verifiedAt": "2026-12-09",
+      "status": "CONFIGURED_UNVERIFIED",
+      "source": "USER_SUPPLIED_PUBLIC_SIGN+OPERATOR_CONFIRMED",
+      "verifiedAt": "2026-12-10",
       "evidence": [
-        "WhatsApp anunciado em placa fotografada; titularidade e autorização comercial ainda não confirmadas. Simulação sem captação, armazenamento ou envio; nenhum cofre.",
-        "A terceira fotografia (868116.jpg) repete o mesmo número comercial e confirma lenha seca para lareira, fogão e churrasqueira. A titularidade/ativação comercial ainda não foi aprovada."
+        "Fotos das placas comerciais 868107.jpg e 868116.jpg; telefone idêntico.",
+        "Operador confirmou titularidade do número anunciado e autorizou encaminhamento em 10/12/2026.",
+        "Destino versionado; não se declara mensagem entregue, conta ativa ou atendimento confirmado."
       ]
     }
   }

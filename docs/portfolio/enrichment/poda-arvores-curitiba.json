@@ -7,7 +7,7 @@
     "city": "Curitiba",
     "state": "PR",
     "formalName": null,
-    "officialWhatsapp": null
+    "officialWhatsapp": "5541998145163"
   },
   "facts": [
     {
@@ -49,6 +49,12 @@
       "field": "commercial_whatsapp_match",
       "value": "Mesmo número visível nas duas placas comerciais",
       "status": "corroborated_by_two_signs_not_owner_authorization"
+    },
+    {
+      "field": "commercial_whatsapp",
+      "value": "5541998145163",
+      "sourceType": "USER_SUPPLIED_PUBLIC_SIGN+OPERATOR_CONFIRMED",
+      "status": "authorized_public_contact_2026-12-10"
     }
   ],
   "media": {
@@ -138,7 +144,6 @@
   },
   "missing": [
     "nome formal",
-    "titularidade e autorização comercial",
     "fotos autorizadas de serviços",
     "preços",
     "cobertura",
