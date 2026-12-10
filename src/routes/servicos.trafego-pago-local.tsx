@@ -8,9 +8,10 @@ import { absUrl } from "@/lib/seo";
 import { RelatedLinksGrid } from "@/components/site/RelatedLinksGrid";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { ProductActionGate } from "@/components/site/ProductActionGate";
+import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 const URL = "https://0web.com.br/servicos/trafego-pago-local";
 const TITLE = "Tráfego Pago para Negócios Locais a partir de R$499/mês · 0WEB";
-const DESC = "Tráfego pago estratégico para negócios locais: anúncios no Instagram, Facebook e Google que geram mensagens, ligações e vendas reais. Sem contrato, sem fidelidade, planos a partir de R$499/mês.";
+const DESC = "Tráfego pago estratégico para negócios locais: gestão de campanhas para atrair oportunidades locais. Planos a partir de R$499/mês; verba de mídia à parte e escopo definido na proposta.";
 
 export const Route = createFileRoute("/servicos/trafego-pago-local")({
   head: () => ({
@@ -64,10 +65,10 @@ export const Route = createFileRoute("/servicos/trafego-pago-local")({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: [
-            { "@type": "Question", name: "Quanto custa o tráfego pago da 0WEB?", acceptedAnswer: { "@type": "Answer", text: "Planos a partir de R$499/mês, sem contrato e sem fidelidade. Você paga a gestão e a verba de mídia é definida conforme seu objetivo." } },
+            { "@type": "Question", name: "Quanto custa o tráfego pago da 0WEB?", acceptedAnswer: { "@type": "Answer", text: "Planos a partir de R$499/mês, sem contrato e sem fidelidade. O valor inicial é da gestão. A verba de mídia é paga à parte; canais, criativos e acompanhamento são definidos na proposta." } },
             { "@type": "Question", name: "Tem contrato ou fidelidade?", acceptedAnswer: { "@type": "Answer", text: "Não. Você entra porque quer vender mais e sai quando quiser, sem multa." } },
-            { "@type": "Question", name: "Em quanto tempo começo a receber clientes?", acceptedAnswer: { "@type": "Answer", text: "As campanhas entram no ar em até 72h após o briefing. A maioria dos clientes começa a receber mensagens, ligações e pedidos na primeira semana." } },
-            { "@type": "Question", name: "Quais plataformas vocês usam?", acceptedAnswer: { "@type": "Answer", text: "Instagram, Facebook e Google (Pesquisa, Maps, Display e YouTube), com foco em onde seu público realmente está." } },
+            { "@type": "Question", name: "Em quanto tempo começo a receber clientes?", acceptedAnswer: { "@type": "Answer", text: "O início depende do briefing, dos acessos e da aprovação. O volume de contatos varia; não há garantia de vendas." } },
+            { "@type": "Question", name: "Quais plataformas vocês usam?", acceptedAnswer: { "@type": "Answer", text: "Google Ads ou Meta Ads, conforme o objetivo e o escopo contratado. Canais adicionais dependem da proposta." } },
             { "@type": "Question", name: "Vocês entregam relatórios?", acceptedAnswer: { "@type": "Answer", text: "Sim. Relatórios claros com resultados, custo por contato e para onde cada real foi investido." } },
           ],
         }),
@@ -120,8 +121,13 @@ function TrafegoPagoLocalPage() {
                 Anúncios no Instagram, Facebook e Google com foco total em gerar clientes — não curtidas.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#comprar" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-glow-primary">
-                  Contratar Tráfego Pago Local <ArrowRight className="w-4 h-4" />
+                <FunnelCTAButton
+                  intent={{ purpose: "diagnosis", source: "trafego-pago-local_campaign", pagePath: "/servicos/trafego-pago-local", placement: "hero", serviceSlug: "trafego-pago-local" }}
+                  label="Quero atrair clientes locais"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-glow-primary"
+                />
+                <a href="#comprar" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-border hover:bg-muted text-sm font-medium">
+                  Ver oferta <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link to="/planos" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-border hover:bg-muted text-sm font-medium">
                   Ver planos
@@ -189,12 +195,12 @@ function TrafegoPagoLocalPage() {
         <section className="py-20 px-6 bg-muted/30 border-y border-border">
           <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-5">
             {[
-              { t: "Anúncios no Instagram, Facebook e Google", d: "Cobertura completa nos canais onde seu cliente já está pesquisando agora." },
+              { t: "Anúncios no Instagram, Facebook e Google", d: "Seleção dos canais adequados ao objetivo e ao escopo contratado." },
               { t: "Foco total em gerar clientes, não curtidas", d: "Cada campanha é otimizada por conversão real: mensagem, ligação ou venda." },
               { t: "Suporte humano (ninguém te abandona)", d: "Você fala direto com gente de verdade — sem robô, sem ticket frio." },
               { t: "Relatórios claros — você vê pra onde cada real vai", d: "Painel transparente com gasto, custo por conversa e retorno por canal." },
               { t: "Públicos locais e segmentação cirúrgica", d: "Raio geográfico, idade, interesse e intenção de compra." },
-              { t: "Criativos prontos para performance", d: "Imagens, vídeos curtos e copy validados para CTR alto e CPC baixo." },
+              { t: "Criativos prontos para performance", d: "Formatos, quantidade e produção de materiais definidos na proposta. Vídeos e produção adicional não estão automaticamente inclusos." },
             ].map((b) => (
               <div key={b.t} className="flex gap-3 p-5 rounded-xl border border-border bg-card">
                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -216,7 +222,7 @@ function TrafegoPagoLocalPage() {
             <h2 className="mt-4 font-display text-3xl md:text-5xl font-bold">
               Planos a partir de <span className="text-primary">R$ 499/mês</span>
             </h2>
-            <p className="mt-3 text-muted-foreground">Você entra porque quer vender mais. Sai quando quiser.</p>
+            <p className="mt-3 text-muted-foreground">Valor inicial da gestão. Verba de mídia à parte. Escopo, canais, criativos e acompanhamento definidos na proposta.</p>
             <ul className="mt-6 grid sm:grid-cols-3 gap-3 text-sm">
               {["Sem contrato", "Sem fidelidade", "Sem conversa fiada"].map((x) => (
                 <li key={x} className="rounded-xl border border-border bg-background/60 py-2 font-medium">{x}</li>
@@ -241,10 +247,10 @@ function TrafegoPagoLocalPage() {
             <h2 className="font-display text-3xl font-bold text-center">Perguntas frequentes</h2>
             <div className="mt-8 space-y-3">
               {[
-                { q: "Quanto custa o tráfego pago da 0WEB?", a: "Planos a partir de R$499/mês, sem contrato e sem fidelidade. Você paga a gestão e a verba de mídia é definida conforme seu objetivo." },
+                { q: "Quanto custa o tráfego pago da 0WEB?", a: "Planos a partir de R$499/mês, sem contrato e sem fidelidade. O valor inicial é da gestão. A verba de mídia é paga à parte; canais, criativos e acompanhamento são definidos na proposta." },
                 { q: "Tem contrato ou fidelidade?", a: "Não. Você entra porque quer vender mais e sai quando quiser, sem multa." },
-                { q: "Em quanto tempo começo a receber clientes?", a: "Campanhas no ar em até 72h após o briefing. A maioria dos clientes começa a receber mensagens, ligações e pedidos na primeira semana." },
-                { q: "Quais plataformas vocês usam?", a: "Instagram, Facebook e Google (Pesquisa, Maps, Display e YouTube), com foco em onde seu público realmente está." },
+                { q: "Em quanto tempo começo a receber clientes?", a: "O início depende do briefing, dos acessos e da aprovação. O volume de contatos varia; não há garantia de vendas." },
+                { q: "Quais plataformas vocês usam?", a: "Google Ads ou Meta Ads, conforme o objetivo e o escopo contratado. Canais adicionais dependem da proposta." },
                 { q: "Vocês entregam relatórios?", a: "Sim. Relatórios claros, com resultados, custo por contato e para onde cada real foi investido." },
               ].map((f, i) => (
                 <details key={i} className="group border border-border rounded-xl bg-card p-4">
@@ -262,13 +268,11 @@ function TrafegoPagoLocalPage() {
         <section className="py-16 px-6">
           <div className="mx-auto max-w-2xl text-center rounded-3xl border border-border bg-card/60 backdrop-blur p-8 lg:p-10">
             <h2 className="font-display text-2xl sm:text-3xl font-bold">Quero começar com tráfego pago</h2>
-            <p className="mt-3 text-muted-foreground">Responda 3 perguntas rápidas e enviamos uma proposta no seu WhatsApp em até 1 hora útil.</p>
+            <p className="mt-3 text-muted-foreground">Conte sobre sua empresa para receber orientação sobre o escopo e o investimento adequados.</p>
             <div className="mt-6 flex justify-center">
-              <ProductActionGate
-                product={product}
-                intent={{ purpose: "diagnosis", source: "product_trafego-pago-local_support", pagePath: "/servicos/trafego-pago-local", placement: "section", serviceSlug: "trafego-pago-local" }}
-                label="Falar sobre este produto"
-                variant="outline"
+              <FunnelCTAButton
+                intent={{ purpose: "diagnosis", source: "trafego-pago-local_campaign_footer", pagePath: "/servicos/trafego-pago-local", placement: "section", serviceSlug: "trafego-pago-local" }}
+                label="Solicitar diagnóstico gratuito"
               />
             </div>
           </div>
@@ -284,10 +288,9 @@ function TrafegoPagoLocalPage() {
         {/* FINAL */}
         <section className="py-20 px-6 text-center">
           <Rocket className="w-10 h-10 text-primary mx-auto" />
-          <h2 className="mt-4 font-display text-3xl md:text-4xl font-bold">Comece a receber clientes ainda esta semana</h2>
+          <h2 className="mt-4 font-display text-3xl md:text-4xl font-bold">Comece a planejar a aquisição de clientes</h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-            Se você não anuncia, seu concorrente anuncia — e ele fica com seus clientes.
-            Ou você aparece. Ou você desaparece.
+            Descubra como anunciar na sua região com uma estratégia compatível com seu objetivo e orçamento.
           </p>
           <a href="#comprar" className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold">
             Contratar este serviço <ArrowRight className="w-4 h-4" />
