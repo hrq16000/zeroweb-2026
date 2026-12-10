@@ -236,9 +236,12 @@ function ServicosHub() {
               <Link to="/calculadora-orcamento" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold hover:border-primary">
                 <Calculator className="size-4" /> Simular investimento
               </Link>
-              <Link to="/solucoes" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-                Projetos sob medida <ArrowRight className="size-4" />
-              </Link>
+              <FunnelCTAButton
+                intent={{ purpose: "diagnosis", source: "servicos_diagnostico_integrado", pagePath: "/servicos", placement: "hero" }}
+                label="Montar minha solução"
+                location="servicos_diagnostico_integrado"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+              />
             </div>
           </div>
         </section>
