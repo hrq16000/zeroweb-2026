@@ -106,3 +106,7 @@ run 48433355966 / job 148765564794 / artifact 16346614889. Head 8511a78de72670e0
 ## Correção de capa dedicada
 
 Run 48446550097 confirmou PROJECT_UNIQUENESS_GATE PASS, mas o prebuild falhou em COVER_BROKEN: o plano de capa exige /images/poda-arvores-curitiba/capa-card.jpg. Criado recorte 16:9 dedicado de 960x540 (156971 bytes), a partir da mesma imagem sintética, sem alterar hero, funis ou gates. Aprovação humana de capa não presumida. Reteste geral pendente.
+
+## Ativação do contato comercial — 10/12/2026
+
+Operador confirmou o número comercial da placa e autorizou encaminhamento. Registro versionado sem cofre; widget lateral e FAB abrem o mesmo funil, que revisa seleção antes do link de handoff. Endpoint server-side dedicado, parâmetros enumerados, sem banco ou lead central. CTA não envia automaticamente; visitante confirma no WhatsApp. R1 visual preservada. Reteste focal de destino necessário.

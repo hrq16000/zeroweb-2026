@@ -22,7 +22,7 @@ export const composition: PortfolioComposition = {
   "contentRhythm": "Hero → escolha → contexto → triagem → FAQ → fechamento.",
   "mediaNarrative": "Cinco imagens fotorealistas geradas por IA, identificadas como ilustrativas; marca vetorial preservada.",
   "proofNarrative": "Duas placas comerciais fotografadas; bloco factual e pop-up de informações do anúncio, sem avaliações inferidas.",
-  "conversionNarrative": "Escolha → dados não pessoais → revisão → simulação concluída sem entrega ou armazenamento.",
+  "conversionNarrative": "Escolha → dados não pessoais → revisão → encaminhamento explícito ao WhatsApp anunciado, sem armazenamento central.",
   "motionNarrative": "Profundidade leve, revelação, progresso de leitura e CTA contextual; reduced motion preservado.",
   "signatureMoments": [
     "Anéis de crescimento e copa",
@@ -81,5 +81,5 @@ export const Route = createFileRoute("/portfolio/poda-arvores-curitiba")({
   component: PodaPortfolio
 });
 function PodaPortfolio() {
-  return <PortfolioStandardShell slug={slug} clientKeyOverride="poda-arvores-curitiba" siteNameOverride="Poda de Árvores e Lenha de Eucalipto" contactLabelOverride="Simular consulta" conversionNarrativeEnabled={false} contactFloatingEnabled={false} seoContextOverride={{ city: "Curitiba", state: "PR" }}><PortfolioCompositionRoot composition={composition}><PodaArvoresCuritibaPage/></PortfolioCompositionRoot></PortfolioStandardShell>;
+  return <PortfolioStandardShell slug={slug} clientKeyOverride="poda-arvores-curitiba" siteNameOverride="Poda de Árvores e Lenha de Eucalipto" contactLabelOverride="Solicitar consulta" conversionNarrativeEnabled={false} contactFloatingEnabled={false} seoContextOverride={{ city: "Curitiba", state: "PR" }}><PortfolioCompositionRoot composition={composition}><PodaArvoresCuritibaPage/></PortfolioCompositionRoot></PortfolioStandardShell>;
 }

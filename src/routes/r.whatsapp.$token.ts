@@ -17,6 +17,10 @@ export const Route = createFileRoute("/r/whatsapp/$token")({
     handlers: {
       GET: async ({ params, request }) => {
         const token = String(params.token ?? "").trim();
+        if (token === "portfolio-poda-arvores-curitiba") {
+          const { handlePodaWhatsAppRedirect } = await import("@/lib/poda-whatsapp.server");
+          return handlePodaWhatsAppRedirect(request);
+        }
         if (token === "portfolio-infinito-spa") {
           const { handleInfinitoSpaWhatsAppRedirect } = await import("@/lib/infinito-spa-whatsapp.server");
           return handleInfinitoSpaWhatsAppRedirect(request);

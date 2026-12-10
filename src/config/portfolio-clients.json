@@ -1566,7 +1566,7 @@
     "funnelType": "orcamento",
     "hostCaptureRequired": true,
     "socialProofRequired": false,
-    "funnelRecipientConfigured": false,
+    "funnelRecipientConfigured": true,
     "creativeContractVersion": 2,
     "creativeBriefFile": "docs/portfolio/briefs/poda-arvores-curitiba.md",
     "provenance": {
@@ -1574,6 +1574,6 @@
       "source": "Duas fotografias da sinalização comercial, 09/12/2026; nome formal e área de cobertura não confirmados.",
       "reference": "docs/portfolio/enrichment/poda-arvores-curitiba.json"
     },
-    "funnelVariant": "local_demo"
+    "funnelVariant": "assisted_contact"
   }
 ]

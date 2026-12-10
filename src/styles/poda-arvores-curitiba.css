@@ -14,3 +14,5 @@
  .poda-experience .poda-revealed { animation:none; }
  .poda-experience .poda-lift, .poda-experience .poda-art { transition:none; transform:none!important; }
 }
+
+.portfolio-standard-shell[data-portfolio-slug="poda-arvores-curitiba"]:has(dialog[open], [data-testid="portfolio-upsell"]) [data-poda-side-widget] { visibility:hidden; pointer-events:none; }

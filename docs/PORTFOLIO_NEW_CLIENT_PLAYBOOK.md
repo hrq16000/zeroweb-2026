@@ -250,6 +250,8 @@ Herdados da plataforma: segurança do redirect, pop-up de captação, share, bre
 
 ## 11. Contato e mídia (obrigatório)
 
+**Diretriz de contato comercial público (10/12/2026 — operador, precedência):** ao receber foto de placa, panfleto, cartão, banner ou anúncio com número comercial legível e vinculado ao projeto, usar esse número no portfólio, normalizado com DDI/DDD em `src/config/portfolio-whatsapp.json`. O envio da referência pelo operador autoriza usar o canal comercial nela anunciado; não exigir confirmação adicional de titularidade, Google, cofre, secret/env ou banco para esse contato. Registrar proveniência e distinguir canal configurado de entrega comprovada. Bloquear apenas número ilegível, conflitante, não comercial ou pertencente a terceiro alheio ao anúncio; nunca inventar dígitos nem usar fallback institucional. Todo CTA preserva revisão e consentimento explícito antes de abrir WhatsApp. Preferir resolução versionada server-side sem segredo; encaminhamento assistido sem banco é permitido quando explicitamente solicitado, sem alegar lead salvo ou mensagem enviada.
+
 Antes de considerar um cliente novo pronto:
 
 **Contato** — todo CTA aponta para o funil individual, com rótulo contextual ao negócio (Solicitar avaliação, Solicitar orçamento, Fazer pedido, Agendar atendimento…). O destino real permanece server-side por `clientKey`; não expor `tel:`, botão “Ligar”, `wa.me`, e-mail operacional ou número comercial no bundle. Sem destino verificado, salvar lead e coletar contato de retorno — nunca usar o WhatsApp institucional da 0WEB como fallback do cliente.
