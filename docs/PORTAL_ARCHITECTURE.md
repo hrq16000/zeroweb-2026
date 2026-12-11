@@ -22,7 +22,7 @@ A Home não deve duplicar a loja nem a galeria inteira.
 
 ## 2. Catálogo de Serviços `/servicos`
 
-`/servicos` é o Catálogo de Serviços da 0WEB, com jornada de contratação direta.
+`/servicos` é o Catálogo de Serviços da 0WEB, com jornada de contratação direta. Tecnicamente, exerce a função de loja virtual de serviços, preservando carrinho, checkout e pedidos; a nomenclatura pública permanece Catálogo de Serviços.
 
 Responsabilidades:
 - exibir somente produtos prontos para venda;
