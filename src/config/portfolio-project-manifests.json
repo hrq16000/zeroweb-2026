@@ -2745,9 +2745,9 @@
         "discovery": "complete",
         "blueprint": "complete",
         "seo": "in_progress",
-        "funnel": "in_progress",
+        "funnel": "complete",
         "cover": "complete",
-        "qa": "in_progress",
+        "qa": "complete",
         "publish": "not_started"
       },
       "individualSiteContract": {
@@ -2767,19 +2767,21 @@
         "Nome formal e condições de atendimento não confirmados; apresentação independente com canal comercial anunciado autorizado pelo operador."
       ],
       "warnings": [
-        "Sem coleta ou envio; arte ilustrativa; local do anúncio não equivale a endereço comercial.",
-        "Cinco fotos sintéticas contextuais identificadas; não demonstram serviços efetivamente prestados.",
-        "QA focal aprovado; gates gerais de produção e publicação ainda pendentes.",
-        "Operador autorizou WhatsApp anunciado em 10/12/2026. Handoff sem coleta central; QA de redirecionamento pendente."
+        "Demonstração editorial pública e indexável; não é site oficial nem comprova aprovação comercial do prestador.",
+        "Handoff ASSISTED_CONTACT autorizado: seleção enumerada, revisão e clique final para WhatsApp; sem persistência central, sem envio automático e sem alegar lead salvo.",
+        "Cinco imagens geradas por IA são ilustrativas e não comprovam serviços, imóveis, produtos ou trabalhos realizados.",
+        "Nome formal, cobertura, preços, horários e condições de atendimento permanecem sem confirmação; fotos reais de trabalhos não fornecidas.",
+        "Quality matrix específica ausente; gates individuais de entidade, SEO local, mídia, descoberta e indexabilidade continuam incompletos.",
+        "Lighthouse Poda passou os limites; oportunidade não bloqueante de imagens responsivas em cinco imagens."
       ],
       "ownerRequired": [
         "Confirmar nome formal, cobertura e condições de atendimento quando disponíveis."
       ],
       "searchQa": [],
-      "lastUpdatedAt": "2026-12-09",
+      "lastUpdatedAt": "2026-12-10",
       "visualQa": {
-        "status": "NOT_EXECUTED",
-        "notes": "QA visual da R1 preservado como evidência histórica; nova variante de contato e widget requerem reteste focal."
+        "status": "PASS",
+        "notes": "QA focal R1 concluído em desktop, mobile e tablet. Run 48624546286 / artifact 16444172298: poda e lenha, revisão, edição, fechamento, SEO, destino WhatsApp e zero envio real. Lighthouse individual no run 48624546203: accessibility 1.00; não equivale à conclusão dos gates de entidade, SEO local, mídia, descoberta ou indexabilidade."
       },
       "publicationException": {
         "scope": "Demonstração editorial indexável com encaminhamento explícito ao WhatsApp comercial anunciado",
@@ -2788,7 +2790,7 @@
         "mode": "public-editorial-indexable",
         "ownerDirective": true,
         "indexable": true,
-        "followUp": "Homologar o host e o destino; não declarar atendimento confirmado sem evidência."
+        "followUp": "Demonstração pública verificada no domínio e na vitrine em 10/12/2026. Manter status comercial draft; concluir pesquisa de entidade, quality matrix e gates individuais antes de declarar READY/PUBLISH comercial. Não alegar atendimento confirmado nem lead armazenado."
       },
       "contentFacts": {
         "ownSourcedContent": true,
