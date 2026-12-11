@@ -93,7 +93,7 @@ bun run validate:portfolio-boundaries
 
 ## 10. Cinematic Motion 360° — diretriz do operador (10/12/2026)
 
-Aprovado como direção de evolução para novos portfólios e revisões selecionadas.
+Padrão mínimo de direção criativa dos novos portfólios desde a primeira rodada, em vigor em 10/12/2026. Revisões de portfólios existentes exigem escopo próprio.
 A partir desta data, o creative brief deve avaliar explicitamente a linguagem
 cinematográfica, escolher efeitos autorais e justificar quando intensidade menor
 for adequada. Não significa aplicar WebGL, vídeo ou a mesma coreografia a todos.
@@ -151,7 +151,7 @@ primitives existentes forem suficientes.
 
 ### 10.4 Piloto escolhido — JK Delícias Gourmet
 
-Status: **PLANEJADO; implementação e publicação ainda não realizadas**.
+A implementação da R1 e as evidências do piloto são registradas no brief da JK e na PR correspondente.
 Rota canônica existente: https://0web.com.br/portfolio/jk-delicias-gourmet.
 Catálogo público observado em 10/12/2026: pães caseiros, salgados grandes,
 hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom;

@@ -39,3 +39,14 @@
 - QA local com versões do lockfile: build standalone; 4 testes unitários / 18 asserções; Playwright em 390/768/1440 px (cópia real, FAQ expansível, links, cabeçalho aderente, retorno ao topo, 23 itens, busca, quantidade, subtotal R$ 32,50, reload, entrega, consentimento e handoff interceptado). Sem overflow horizontal ou erros de página. Nenhuma mensagem fictícia enviada.
 - Rollback: preservar deployment de produção anterior dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG. Publicação somente no projeto JK; não alterar DNS ou host central.
 - Correção de acessibilidade descoberta pela regressão integrada desktop: rótulos de acréscimo/remoção na cesta agora indicam o contexto "na cesta"; os controles da prateleira permanecem identificáveis de forma única. QA local estendido para selecionar duas unidades na prateleira desktop e removê-las pela comanda, sem tocar no subtotal final.
+
+## Cinematic Motion 360° · 10/12/2026
+
+Direção da R1: **Da fornada à sua mesa.** A rosca ocupa o primeiro plano, com
+luz quente e título em duas linhas. Um díptico aproxima o pão caseiro e revela
+a fotografia do recheado por uma máscara reversível. São dois registros da JK.
+A descrição dos sabores e as decisões de compra continuam no cardápio.
+A régua do díptico acompanha o gesto; a comanda responde a cada unidade.
+Em movimento reduzido, dispositivo limitado ou sem timeline, o díptico exibe
+as duas fotos simultaneamente. Foto, tipografia e contraste sustentam a
+composição estática. O CTA inicial salta toda a narrativa.

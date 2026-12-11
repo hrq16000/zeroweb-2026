@@ -11,6 +11,8 @@ For anything under the `/portfolio` ecosystem, also read `docs/PORTFOLIO_ZERO_GE
 
 For any new `/portfolio/:slug`, material redesign, or task with an external reference URL, also read `docs/PORTFOLIO_REFERENCE_COMPOSITION_GOVERNANCE_STANDARD.md`. It is the formal consolidation of reference decomposition, composition/rhythm matrices, anti-copy rules, scope truth and freshness requirements.
 
+Para cada novo portfólio, desde a primeira rodada, aplicar Cinematic Motion 360° conforme `docs/PORTFOLIO_IMMERSIVE_EXPERIENCE_STANDARD.md` §10. Registrar no brief a fotografia, o gesto de rolagem, o momento assinatura, o atalho de conversão e a alternativa estática.
+
 ## Step 1 — Classify the task
 
 Pick every label that applies:
