@@ -83,6 +83,10 @@ for (const { route, width } of cases) {
 
   // Explicitly measure the three rail labels, including clipped decorative text.
   // Use browser-resolved colors, not token guesses or an aria-hidden exemption.
+  if (route === "/" && await page.locator(".ha-rail").count() === 1) {
+    await page.locator(".ha-rail").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+  }
   const railContrast = route === "/" ? await page.evaluate(() => {
     const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     if (!ctx) throw new Error("Canvas unavailable for computed contrast");
