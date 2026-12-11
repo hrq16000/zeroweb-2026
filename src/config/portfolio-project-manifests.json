@@ -2759,9 +2759,29 @@
           "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
           "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
-          "PORTFOLIO_INDEXABILITY_GATE": "not_started"
+          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
         },
-        "evidence": {}
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "R1 público e QA focal: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546286",
+            "Matriz v4 criada, readiness integral pendente."
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "Pesquisa externa 2026-12-11 sem correspondência verificável; ledger atualizado."
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Rota versionada com canonical, robots, metadata e WebPage/Breadcrumb; cobertura não confirmada."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "5 imagens ilustrativas rotuladas; fotos reais pendentes; media plan existente."
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "7/7 buscas no recorte estático (64 live), rank 1; card em https://0web.com.br/portfolio; filtros públicos não verificados."
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Card público em https://0web.com.br/portfolio; head index,follow e canonical no código; landing/sitemap/robots não reconfirmados ao vivo."
+          ]
+        }
       },
       "blockers": [
         "Nome formal e condições de atendimento não confirmados; apresentação independente com canal comercial anunciado autorizado pelo operador."
@@ -2771,14 +2791,119 @@
         "Handoff ASSISTED_CONTACT autorizado: seleção enumerada, revisão e clique final para WhatsApp; sem persistência central, sem envio automático e sem alegar lead salvo.",
         "Cinco imagens geradas por IA são ilustrativas e não comprovam serviços, imóveis, produtos ou trabalhos realizados.",
         "Nome formal, cobertura, preços, horários e condições de atendimento permanecem sem confirmação; fotos reais de trabalhos não fornecidas.",
-        "Quality matrix específica ausente; gates individuais de entidade, SEO local, mídia, descoberta e indexabilidade continuam incompletos.",
-        "Lighthouse Poda passou os limites; oportunidade não bloqueante de imagens responsivas em cinco imagens."
+        "Lighthouse Poda passou os limites; oportunidade não bloqueante de imagens responsivas em cinco imagens.",
+        "Quality matrix v4 criada, sem technicalPass/editorialPass presumidos; validação oficial pendente.",
+        "Pesquisa web realizada sem identidade/site oficial verificável; busca estática 7/7 rank 1; filtros públicos não confirmados.",
+        "Matcher global de motion/floating pode não reconhecer implementação nativa da Poda; não foi alterado neste escopo."
       ],
       "ownerRequired": [
-        "Confirmar nome formal, cobertura e condições de atendimento quando disponíveis."
+        "Confirmar nome formal/identidade comercial.",
+        "Confirmar cobertura efetiva e localização comercial (Anita Garibaldi é local do anúncio).",
+        "Confirmar preços e horários.",
+        "Confirmar condições de retirada e entrega.",
+        "Fornecer fotografias reais autorizadas de trabalhos e eventual identidade oficial."
       ],
-      "searchQa": [],
-      "lastUpdatedAt": "2026-12-10",
+      "searchQa": [
+        {
+          "query": "Poda de árvores",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 4,
+          "score": 1,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Poda%20de%20%C3%A1rvores"
+        },
+        {
+          "query": "Lenha de eucalipto",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 1,
+          "score": 1,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Lenha%20de%20eucalipto"
+        },
+        {
+          "query": "Lenha para churrasqueira",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 1,
+          "score": 0.95,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Lenha%20para%20churrasqueira"
+        },
+        {
+          "query": "Lenha para lareira",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 2,
+          "score": 0.95,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Lenha%20para%20lareira"
+        },
+        {
+          "query": "Serviços de poda em Curitiba",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 22,
+          "score": 0.9333333333333332,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Servi%C3%A7os%20de%20poda%20em%20Curitiba"
+        },
+        {
+          "query": "Anita Garibaldi",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 2,
+          "score": 0.9,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=Anita%20Garibaldi"
+        },
+        {
+          "query": "poda Anita Garibaldi",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-11",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 1,
+          "score": 0.9333333333333332,
+          "scope": "static_live_catalog_64",
+          "method": "searchItems + portfolio-discovery do commit 211305e3, execução direta JS com remoção apenas de tipos TS",
+          "publicBrowserStatus": "not_verified",
+          "publicUrl": "https://0web.com.br/portfolio?q=poda%20Anita%20Garibaldi"
+        }
+      ],
+      "lastUpdatedAt": "2026-12-11",
       "visualQa": {
         "status": "PASS",
         "notes": "QA focal R1 concluído em desktop, mobile e tablet. Run 48624546286 / artifact 16444172298: poda e lenha, revisão, edição, fechamento, SEO, destino WhatsApp e zero envio real. Lighthouse individual no run 48624546203: accessibility 1.00; não equivale à conclusão dos gates de entidade, SEO local, mídia, descoberta ou indexabilidade."
@@ -2790,7 +2915,7 @@
         "mode": "public-editorial-indexable",
         "ownerDirective": true,
         "indexable": true,
-        "followUp": "Demonstração pública verificada no domínio e na vitrine em 10/12/2026. Manter status comercial draft; concluir pesquisa de entidade, quality matrix e gates individuais antes de declarar READY/PUBLISH comercial. Não alegar atendimento confirmado nem lead armazenado."
+        "followUp": "Demonstração pública verificada em R1 e card reconfirmado em R2; manter draft. Pesquisa, matriz e QA estático documentados; readiness integral, identidade e indexabilidade formal pendentes. Sem alegação de atendimento confirmado ou lead armazenado."
       },
       "contentFacts": {
         "ownSourcedContent": true,

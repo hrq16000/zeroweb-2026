@@ -147,3 +147,10 @@ O manifesto foi atualizado apenas para refletir o QA visual e o handoff focal co
 - As cinco imagens da Poda geram oportunidade de `uses-responsive-images`; otimizar srcset/derivados sem alterar a identidade visual.
 
 Acompanhamento consolidado: issue #618 — https://github.com/hrq16000/zeroweb-2026/issues/618. Preservar os limites atuais, não inventar evidência, não enviar mensagens reais em QA e não introduzir banco/secret para o handoff autorizado.
+
+
+## R2 — reconciliação e readiness (11/12/2026)
+
+Código `0WEB-CHAT-20261211-PODA-READINESS-R2`. MAIN `bea240b6` incorporada por merge `c5c3a780`; dois commits anteriores preservados. Gate `ASSISTED_CONTACT` restrito à Poda no commit `211305e3`: oito cenários executados diretamente contra a função (válido + sete negativos), 8/8 aprovados. Testes Bun versionados, execução oficial ainda não confirmada. Handler e testes históricos intactos; sem WhatsApp real.
+
+Matriz v4 criada, technicalPass/editorialPass não presumidos. Pesquisa pública feita: nenhuma identidade formal/site oficial verificável encontrado; placas continuam como fonte do canal. Guia oficial municipal: https://servicos.curitiba.pr.gov.br/titulo/577. Catálogo público reconfirmado. Sete consultas de busca executadas via algoritmo versionado em 64 entradas estáticas live, todas rank 1; resultados e escopo no manifesto. URLs públicas filtradas, landing direta, sitemap e robots não acessíveis pela ferramenta web; não afirmar ranking completo ou indexação Google. Gate de indexabilidade avançou para in_progress, não complete. Motion/floating nativos não correspondem aos matchers genéricos de autonomia; registrar para validação focal sem relaxar padrão global. Mantidos stage=design, publish=not_started, draft comercial, live/indexable editoriais. Sem alteração de UI, Home ou Doce Coração; sem merge/publicação. Srcset segue melhoria não bloqueante.

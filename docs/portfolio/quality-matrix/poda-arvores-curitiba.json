@@ -1,0 +1,337 @@
+{
+  "doc": "PORTFOLIO_LANDING_QUALITY_MATRIX.md + ENTITY_ENRICHMENT + INDIVIDUAL_SITE_SEO + EXPERIENCE + MOTION",
+  "slug": "poda-arvores-curitiba",
+  "matrixVersion": 2,
+  "contractVersion": 4,
+  "evaluatedAt": "2026-12-11",
+  "technicalPass": false,
+  "editorialPass": false,
+  "dimensions": {
+    "ENTITY": {
+      "status": "WARNING",
+      "notes": "Nome formal, ficha e identidade não resolvidos; duas placas confirmam canal anunciado, não titularidade externa."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Duas jornadas, finalidade da lenha, FAQ e limites comerciais explicitados no código e release R1."
+    },
+    "MEDIA": {
+      "status": "WARNING",
+      "notes": "Cinco WebP fotorealistas gerados e rotulados; não são fotos reais de serviços. Srcset é oportunidade não bloqueante."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "PASS",
+      "notes": "Revisão perceptual R1 registrada, hero bipartido e ritmos próprios: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889"
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "NO-BRAND comparado com JKL Decor, escopo perceptual R1: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889"
+    },
+    "DISCOVERY": {
+      "status": "WARNING",
+      "notes": "7/7 buscas com rank 1 no recorte de 64 itens live do catálogo versionado; catálogo público confirma card, filtros web não verificáveis; universo completo/browser pendentes."
+    },
+    "SEO": {
+      "status": "WARNING",
+      "notes": "Head, canonical, robots e WebPage/Breadcrumb JSON-LD confirmados em código; host/catalog público observado, sitemap/robots/SSR da landing não reconfirmados na R2."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "QA focal R1 aprovado; 8/8 cenários diretos da função de gate R2 aprovados; Bun/CI do novo commit ainda não confirmado. Sem envio real."
+    },
+    "PROOF": {
+      "status": "WARNING",
+      "notes": "Placas são prova da origem do anúncio, não avaliações, trabalhos realizados ou habilitação."
+    },
+    "RESPONSIVENESS": {
+      "status": "PASS",
+      "notes": "QA R1 390/768/1440: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546286"
+    },
+    "PERFORMANCE": {
+      "status": "PASS",
+      "notes": "Lighthouse individual R1: 0.92, LCP ~1.53s, CLS 0, TBT 0: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546203"
+    },
+    "ACCESSIBILITY": {
+      "status": "PASS",
+      "notes": "Lighthouse individual R1 1.00, não confundir com audit global Home: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546203"
+    },
+    "QA": {
+      "status": "WARNING",
+      "notes": "QA focal histórico aprovado; validação oficial do novo HEAD e filtros públicos ainda pendentes."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Serviço, escolha, três usos, origem, orientação, FAQ e encerramento, com limites."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Escuro → papel → âmbar → bloco factual → verde → FAQ → encerramento; review R1: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889"
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "WARNING",
+      "notes": "Imagens com papel contextual e legenda ilustrativa, sem acervo real."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Hero split, duas jornadas, tríptico, bloco de evidência, orientação e acordeão: https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889"
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Profundidade de copa, caminhos separados e resumo condicional implementados; QA R1."
+    },
+    "PROOF_DENSITY": {
+      "status": "WARNING",
+      "notes": "Origem das placas identificada; prova de execução e avaliações ausentes."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "PASS",
+      "notes": "CTA contextual, widget lateral, revisão/edição e abertura explícita; QA R1: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546286"
+    },
+    "MOTION_DESIGN": {
+      "status": "WARNING",
+      "notes": "Implementação nativa observada no código; matcher de autonomia só reconhece primitives/blueprints e pode rejeitá-la; validação formal pendente."
+    },
+    "INDEXABILITY": {
+      "status": "WARNING",
+      "notes": "Card público e head canônico em código; fetch da landing, sitemap e robots não acessível nesta rodada. Sem alegação de indexação Google."
+    }
+  },
+  "experience": {
+    "visualRhythm": "hero escuro bipartido → duas rotas → tríptico → evidência → orientação → FAQ → encerramento",
+    "signatureMoments": [
+      "profundidade da copa",
+      "duas jornadas",
+      "revisão condicional"
+    ],
+    "motionNarrative": "revelação e progresso de leitura nativos; reduced motion",
+    "heroArchetype": "split"
+  },
+  "motion": {
+    "profile": {
+      "intensity": "BALANCED",
+      "personality": "botânica editorial",
+      "entrance": [
+        "scrollReveal"
+      ],
+      "scroll": [
+        "scrollProgress",
+        "imageParallax"
+      ],
+      "hover": [
+        "hoverLift",
+        "imageZoom"
+      ],
+      "typography": [
+        "sem animação tipográfica autônoma"
+      ],
+      "media": [
+        "imageParallax",
+        "imageZoom"
+      ],
+      "transitions": [
+        "colorTransition"
+      ],
+      "signatureEffects": [
+        "canopy-depth",
+        "reading-progress",
+        "contextual-cta"
+      ],
+      "reducedMotionStrategy": "matchMedia reduz profundidade; classes motion-reduce e CSS dedicado; verificação específica pendente"
+    },
+    "gate": {
+      "motionProfileDefined": {
+        "status": "PASS",
+        "notes": "Perfil registrado abaixo a partir do código."
+      },
+      "effectsMatchBrand": {
+        "status": "PASS",
+        "notes": "Profundidade de copa e progresso de leitura ligados à narrativa."
+      },
+      "entranceNotRepetitive": {
+        "status": "WARNING",
+        "notes": "Revelações compartilham IntersectionObserver; não houve inspeção específica de repetição nesta rodada."
+      },
+      "contextualMicrointeraction": {
+        "status": "PASS",
+        "notes": "CTA varia por seção, hover e navegação contextual no código."
+      },
+      "signatureMotion": {
+        "status": "PASS",
+        "notes": "Progresso e profundidade via requestAnimationFrame."
+      },
+      "ctaFeedback": {
+        "status": "PASS",
+        "notes": "Hover/foco explícitos e estado do diálogo."
+      },
+      "mobileAdapted": {
+        "status": "WARNING",
+        "notes": "QA R1 responsivo aprovado; motion móvel não reavaliado na R2."
+      },
+      "reducedMotionCovered": {
+        "status": "PASS",
+        "notes": "matchMedia e classes motion-reduce em código."
+      },
+      "contentAccessibleWithoutMotion": {
+        "status": "WARNING",
+        "notes": "Conteúdo JSX estático; SSR cold atual não reconfirmado."
+      },
+      "noTransformOverflow": {
+        "status": "PASS",
+        "notes": "QA R1 nos três viewports."
+      },
+      "noHeavyDependency": {
+        "status": "PASS",
+        "notes": "Motion nativo React/DOM, sem nova biblioteca."
+      },
+      "noPerformanceRegression": {
+        "status": "WARNING",
+        "notes": "Lighthouse R1 passou; não houve medição comparativa R2."
+      },
+      "noAggressiveLoop": {
+        "status": "PASS",
+        "notes": "requestAnimationFrame apenas agendado por eventos; cleanup de listeners/observer."
+      }
+    },
+    "qualityProfile": {
+      "motionIntensity": "BALANCED",
+      "motionPurpose": "contextualizar e orientar",
+      "interactionDensity": "média",
+      "scrollExperience": "progresso e revelações",
+      "microinteractionQuality": "CTA contextual e hover",
+      "reducedMotionCoverage": "implementação registrada; reteste focal pendente",
+      "motionPerformance": "Lighthouse R1 aprovado; sem comparativo R2"
+    }
+  },
+  "qualityProfile": {
+    "visualDensity": "média",
+    "editorialDepth": "média",
+    "motionIntensity": "BALANCED",
+    "mediaRichness": "ilustrativa",
+    "proofLevel": "origem do anúncio",
+    "interactionLevel": "média",
+    "localContext": "local do anúncio",
+    "conversionIntensity": "alta"
+  },
+  "autonomy": {
+    "identity": {
+      "decision": "BRANDMARK_CREATED",
+      "asset": "public/images/poda-arvores-curitiba/logo.svg",
+      "provenance": "GENERATED_BRAND_ASSET",
+      "evidence": "Marca editorial autoral da demonstração; não logotipo oficial."
+    },
+    "aboveTheFold": {
+      "status": "PASS",
+      "notes": "Hero identificado, CTA e mídia ilustrativa registrados no media plan."
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "IntersectionObserver data-poda-reveal",
+        "requestAnimationFrame e scaleX de progresso",
+        "matchMedia reduced motion"
+      ],
+      "viewports": [
+        "390",
+        "768",
+        "1440"
+      ]
+    },
+    "floatingConversion": {
+      "mode": "enabled",
+      "destination": "funnel",
+      "label": "Consultar pelo WhatsApp",
+      "notes": "data-poda-floating, start() e modal próprio; matcher genérico pode não reconhecê-lo."
+    },
+    "embed": {
+      "status": "WARNING",
+      "notes": "Card e link na vitrine reconfirmados; não foi possível retestar embed interativo."
+    },
+    "structuralSkeleton": {
+      "topology": [
+        "hero.split",
+        "services.dual",
+        "wood.triptych",
+        "evidence.panel",
+        "guidance.band",
+        "faq.accordion",
+        "close.cta"
+      ],
+      "rationale": "Duas necessidades com narrativa factual e fechamento único."
+    },
+    "heroMedia": {
+      "asset": "public/images/poda-arvores-curitiba/poda.webp",
+      "provenance": "AI_GENERATED_ILLUSTRATIVE",
+      "narrativeRole": "contexto editorial da poda"
+    }
+  },
+  "hero": {
+    "status": "WARNING",
+    "notes": "Hero aprovado no QA R1, porém mídia ilustrativa, sem identidade formal."
+  },
+  "cover": {
+    "status": "WARNING",
+    "notes": "Capa dedicada editorial/demo; aprovação factual não fornecida."
+  },
+  "coverage": [
+    {
+      "section": "hero",
+      "visual": "split",
+      "mediaDecision": "GENERATED_CONTEXTUAL_MEDIA — poda.webp"
+    },
+    {
+      "section": "servicos",
+      "visual": "dual",
+      "mediaDecision": "GENERATED_CONTEXTUAL_MEDIA — lenha.webp; ícone de árvore"
+    },
+    {
+      "section": "lenha",
+      "visual": "triptych",
+      "mediaDecision": "GENERATED_CONTEXTUAL_MEDIA — três usos"
+    },
+    {
+      "section": "evidencias",
+      "visual": "panel",
+      "mediaDecision": "NO_MEDIA_BY_DESIGN — origem factual, placas não publicadas"
+    },
+    {
+      "section": "orientacoes",
+      "visual": "band",
+      "mediaDecision": "NO_MEDIA_BY_DESIGN — leitura de segurança"
+    },
+    {
+      "section": "duvidas",
+      "visual": "accordion",
+      "mediaDecision": "NO_MEDIA_BY_DESIGN — leitura funcional"
+    },
+    {
+      "section": "consulta",
+      "visual": "close",
+      "mediaDecision": "NO_MEDIA_BY_DESIGN — CTA contextual"
+    }
+  ],
+  "deadZones": [],
+  "p0": [],
+  "warnings": [
+    "Não declarar technicalPass/editorialPass até fechar validação oficial e evidências; nenhum score arbitrário.",
+    "Matcher de autonomia não reconhece diretamente motion/floating nativos da Poda; não alterar gate global neste escopo.",
+    "Área vazia maior no card de poda desktop observada no R1; não bloqueante.",
+    "Sitemap, robots e landing não acessíveis pela ferramenta web na R2; filtros de busca público sem resposta.",
+    "Nenhum site oficial localizado nesta pesquisa; perfis sociais e Maps ainda não resolvidos."
+  ],
+  "ownerRequired": [
+    "Confirmar nome formal/identidade comercial.",
+    "Confirmar cobertura efetiva e localização comercial (Anita Garibaldi é local do anúncio).",
+    "Confirmar preços e horários.",
+    "Confirmar condições de retirada e entrega.",
+    "Fornecer fotografias reais autorizadas de trabalhos e eventual identidade oficial."
+  ],
+  "evidence": {
+    "qa": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546286",
+    "lh": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546203",
+    "perceptual": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889",
+    "catalog": "https://0web.com.br/portfolio",
+    "municipal": "https://servicos.curitiba.pr.gov.br/titulo/577",
+    "searchQaScope": "64 registros live do JSON canônico, não catálogo completo de produção; 7/7 rank 1",
+    "gateDirect": "211305e3758971f39380d132be367cafcfc71817: 8/8 cenários diretos, não Bun/CI"
+  }
+}
