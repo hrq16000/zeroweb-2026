@@ -36,6 +36,7 @@ export function CheckoutPage() {
   const [name, setName] = useState("");
   const [settings, setSettings] = useState<PaymentSettings>({
     stripeEnabled: false,
+    stripeAvailable: false,
   });
   const checkoutStartedRef = useRef(false);
   const submitLockRef = useRef(false);
@@ -43,6 +44,7 @@ export function CheckoutPage() {
   const total = useMemo(() => cartTotal(items), [items]);
   const hasUnpriced = items.some((i) => !i.price);
   const hasRecurring = items.some((i) => Boolean(i.pricePeriod));
+  const canPayOnline = settings.stripeEnabled && settings.stripeAvailable && !hasRecurring && !hasUnpriced;
 
   useEffect(() => {
     setItems(readCart());
@@ -375,8 +377,9 @@ export function CheckoutPage() {
       });
       return handleAssistedCheckout();
     }
+    if (hasUnpriced) return handleAssistedCheckout();
     // Stripe desativado no admin → cai para atendimento assistido, salvando o pedido.
-    if (!settings.stripeEnabled) {
+    if (!settings.stripeEnabled || !settings.stripeAvailable) {
       toast("Pagamento online ainda não está ativo", {
         description: "Seu pedido será salvo e seguirá pelo atendimento assistido, sem perder os itens selecionados.",
         duration: 4000,
@@ -411,8 +414,8 @@ export function CheckoutPage() {
         },
       });
       if (!res.enabled || !res.url) {
-        toast("Stripe ainda não está conectado", {
-          description: "Vamos finalizar pelo atendimento assistido.",
+        toast("Pagamento online indisponível para este pedido", {
+          description: "Revise os serviços com a 0WEB pelo atendimento assistido.",
           action: { label: "Atendimento", onClick: () => void handleAssistedCheckout() },
           duration: 6000,
         });
@@ -473,14 +476,16 @@ export function CheckoutPage() {
           onClick={() => void handleCheckoutExit()}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition mb-6"
         >
-          <ArrowLeft className="w-4 h-4" /> Voltar à loja
+          <ArrowLeft className="w-4 h-4" /> Voltar ao catálogo
         </button>
 
         <div className="flex items-center gap-3 mb-8">
           <BrandLogo size={40} alt="" priority />
           <div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight">Finalizar pedido</h1>
-            <p className="text-sm text-muted-foreground">Confirme os itens e finalize com pagamento online ou atendimento assistido.</p>
+            <p className="text-sm text-muted-foreground">{canPayOnline
+              ? "Revise os itens e escolha pagamento online ou atendimento assistido."
+              : "Revise os itens para solicitar a contratação com atendimento assistido."}</p>
           </div>
         </div>
 
@@ -506,7 +511,9 @@ export function CheckoutPage() {
                         </p>
                       </div>
                       <span className="tabular-nums text-sm font-semibold">
-                        {typeof i.price === "number" && i.price > 0 ? formatBRL(i.price * i.qty) : "Sob consulta"}
+                        {typeof i.price === "number" && i.price > 0
+                          ? `${formatBRL(i.price * i.qty)}${i.pricePeriod ? ` / ${i.pricePeriod}` : ""}`
+                          : "Sob consulta"}
                       </span>
                     </li>
                   ))}
@@ -535,7 +542,7 @@ export function CheckoutPage() {
             <aside className="lg:sticky lg:top-24 self-start space-y-4">
               <div className="rounded-2xl border border-border bg-card p-5 space-y-4 shadow-elegant">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-sm text-muted-foreground">Total</span>
+                  <span className="text-sm text-muted-foreground">{hasRecurring || hasUnpriced ? "Total estimado" : "Total"}</span>
                   <span className="text-2xl font-bold tabular-nums">{formatBRL(total)}</span>
                 </div>
                 {hasUnpriced && (
@@ -543,18 +550,18 @@ export function CheckoutPage() {
                 )}
                 {hasRecurring && (
                   <p className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-[11px] text-muted-foreground">
-                    Este pedido contém plano recorrente. O valor exibido corresponde ao ciclo informado e a ativação será confirmada pelo atendimento assistido.
+                    Este pedido contém plano recorrente. O total estimado considera um ciclo de cada plano e os itens avulsos. O atendimento confirma periodicidade e ativação.
                   </p>
                 )}
 
                 {authReady && !session && (
                   <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-xs text-foreground">
-                    O atendimento assistido não exige cadastro. Login Google é necessário apenas para pagamento online e acompanhamento no painel.
+                    O atendimento assistido não exige cadastro.{canPayOnline ? " Para pagar online, entre com Google." : ""}
                   </div>
                 )}
 
                 <div className="grid gap-2">
-                  {settings.stripeEnabled && !hasRecurring && (
+                  {canPayOnline && (
                     <Button
                       size="lg"
                       className="w-full"
@@ -567,7 +574,7 @@ export function CheckoutPage() {
                   )}
                   <Button
                     size="lg"
-                    variant={settings.stripeEnabled && !hasRecurring ? "outline" : "default"}
+                    variant={canPayOnline ? "outline" : "default"}
                     className="w-full"
                     onClick={handleAssistedCheckout}
                     disabled={submitting !== "none"}

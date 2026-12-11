@@ -36,4 +36,14 @@ describe("checkout reliability contract", () => {
   test("plano recorrente continua no atendimento assistido", () => {
     expect(checkout).toMatch(/if \(hasRecurring\)[\s\S]*return handleAssistedCheckout\(\)/);
   });
+
+  test("Stripe exige valores atuais, itens avulsos unitários e configuração ativa", () => {
+    const check = stripe.indexOf("if (pricingError || !allPricesMatch");
+    expect(check).toBeGreaterThan(0);
+    expect(check).toBeLessThan(stripe.indexOf('fetch("https://api.stripe.com'));
+    expect(stripe).toContain('await getPaymentSettings()');
+    expect(stripe).toContain('qty: z.literal(1)');
+    expect(stripe).toContain('pricePeriod: z.union([z.literal(""), z.null()])');
+    expect(checkout).toContain("settings.stripeEnabled && settings.stripeAvailable");
+  });
 });

@@ -1,3 +1,4 @@
+import { GOOGLE_BUSINESS_ONE_TIME_PRICE, LOCAL_TRAFFIC_OFFER, SITE_EXPRESS_PRICE } from "@/lib/service-commercial-scope";
 // Server fns públicas para ler serviços da tabela public.services.
 // Faz fallback para o arquivo services-data.ts caso a tabela esteja vazia ou
 // o serviço não exista lá ainda. Usado por /servicos e /servicos/$slug.
@@ -199,6 +200,8 @@ function normalizePublicServiceRow(row: DbServiceRow): DbServiceRow {
     return {
       ...row,
       name: "Site Express",
+      price: SITE_EXPRESS_PRICE,
+      price_period: null,
       title: "Site Express · Turnkey Profissional · A partir de R$ 499 · 0WEB",
       h1: "Site profissional chave-na-mão",
       description:
@@ -222,10 +225,14 @@ function normalizePublicServiceRow(row: DbServiceRow): DbServiceRow {
       // já versionado. Qualquer upload novo, diferente, continua prioritário.
       image_path: isKnownLegacyServiceImage(row.slug, row.image_path) ? null : row.image_path,
       og_image_path: isKnownLegacyServiceImage(row.slug, row.og_image_path) ? null : row.og_image_path,
-      price: 397,
+      price: GOOGLE_BUSINESS_ONE_TIME_PRICE,
       price_period: null,
       conditions: "Plano Único: R$397 em pagamento único. Plano PRO: R$247/mês por 3 meses.",
     };
+  }
+
+  if (row.slug === LOCAL_TRAFFIC_OFFER.slug) {
+    return { ...row, price: 0, price_period: null, is_solution: true };
   }
 
   if (row.slug === "trafego-pago") {
@@ -450,6 +457,8 @@ function normalizeStorefrontRow(row: DbStorefrontRow): DbStorefrontRow {
     return {
       ...row,
       name: "Site Express",
+      price: SITE_EXPRESS_PRICE,
+      price_period: null,
       description:
         "Site profissional sob medida, mobile-first e focado em conversão, entregue chave-na-mão pelo nosso time. A partir de R$ 499.",
     };
@@ -458,7 +467,7 @@ function normalizeStorefrontRow(row: DbStorefrontRow): DbStorefrontRow {
     return {
       ...row,
       image_path: isKnownLegacyServiceImage(row.slug, row.image_path) ? null : row.image_path,
-      price: 397,
+      price: GOOGLE_BUSINESS_ONE_TIME_PRICE,
       price_period: null,
     };
   }
@@ -497,7 +506,7 @@ export const listServicesStorefront = createServerFn({ method: "GET" }).handler(
           is_solution: row.is_solution,
           price: row.price,
         });
-        if (isSolution || !Number.isFinite(price) || !price || price <= 0) return null;
+        if (row.slug === LOCAL_TRAFFIC_OFFER.slug || isSolution || !Number.isFinite(price) || !price || price <= 0) return null;
 
         const signedCover = await signImage(signer, row.image_path);
         const imageUrl =
@@ -538,7 +547,8 @@ export const listServicesStorefront = createServerFn({ method: "GET" }).handler(
         category: row.category,
         description: row.description,
         keywords: asStringArray(row.keywords),
-        hasPublishedPrice: Number.isFinite(Number(row.price)) && Number(row.price) > 0,
+        hasPublishedPrice: row.slug === LOCAL_TRAFFIC_OFFER.slug ||
+          (Number.isFinite(Number(row.price)) && Number(row.price) > 0),
       }));
     return { services, directory, directorySource: "db" as const };
   } catch (err) {

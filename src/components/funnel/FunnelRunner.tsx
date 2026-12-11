@@ -19,6 +19,7 @@ import {
   updateVisitorFunnelSession,
 } from "@/lib/visitor-funnel.functions";
 import { trackEvent, trackConversion } from "@/lib/analytics";
+import { CAMPAIGN_UTM_KEYS, getAttributionPayload } from "@/lib/site-config";
 import { getLeadAttribution } from "@/lib/lead-attribution";
 import { saveAttributionSnapshot } from "@/lib/lead-attribution-snapshot";
 import { getVisitorId, newFunnelSessionId, collectTechnicalContext } from "@/lib/visitor-id";
@@ -28,10 +29,11 @@ import { getGeoForLead, inferNeighborhoodSlug, slugifyGeo } from "@/lib/geo-loca
 function readUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const utm: Record<string, string> = {};
-  const url = new URL(window.location.href);
-  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach((k) => {
-    const v = url.searchParams.get(k); if (v) utm[k] = v;
-  });
+  const attribution = getAttributionPayload();
+  for (const key of CAMPAIGN_UTM_KEYS) {
+    const value = attribution[key];
+    if (value) utm[key] = value.slice(0, 255);
+  }
   return utm;
 }
 

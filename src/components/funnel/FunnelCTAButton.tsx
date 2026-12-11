@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { useFunnel, type FunnelPageType } from "@/hooks/useFunnel";
 import { FunnelModalWrapper } from "./FunnelModalWrapper";
+import type { CampaignSearch } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { buildContactFallbackHref, withRuntimePagePath, type ContactIntent } from "@/lib/contact-intent";
 
@@ -35,6 +36,8 @@ type Props = Partial<LegacyProps> & {
   prefill?: Record<string, string | string[]>;
   /** Contexto sintetizado da página/oferta de origem. */
   context?: Record<string, string>;
+  /** Parâmetros da campanha conhecidos no SSR para navegação sem JavaScript. */
+  fallbackCampaign?: CampaignSearch;
   /** Rótulo como children (equivalente a `label`). */
   children?: React.ReactNode;
   /**
@@ -66,6 +69,7 @@ export function FunnelCTAButton({
   showArrow = true,
   prefill,
   context,
+  fallbackCampaign,
 }: Props) {
   const resolvedPageType: FunnelPageType = pageType ?? "common";
   const currentPath = typeof window === "undefined" ? "/" : window.location.pathname;
@@ -111,11 +115,17 @@ export function FunnelCTAButton({
   // Páginas de portfólio nunca podem cair no /contato da 0WEB: sem JS o link
   // abre o funil próprio do cliente em página cheia.
   const isPortfolioFunnel = Boolean(portfolioCompany || formSlug);
-  const fallbackHref = isPortfolioFunnel
+  const baseFallbackHref = isPortfolioFunnel
     ? `/f/${funnelSlug}`
     : intent
       ? buildContactFallbackHref(intent)
       : "/contato";
+  const campaignQuery = new URLSearchParams(
+    Object.entries(fallbackCampaign ?? {}).map(([key, value]) => [key, String(value)]),
+  ).toString();
+  const fallbackHref = campaignQuery
+    ? `${baseFallbackHref}${baseFallbackHref.includes("?") ? "&" : "?"}${campaignQuery}`
+    : baseFallbackHref;
 
   const runtimeIntent: ContactIntent = effectiveIntent ?? {
     purpose: resolvedPageType === "service" ? "proposal" : "diagnosis",

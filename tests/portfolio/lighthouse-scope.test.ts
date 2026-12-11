@@ -49,7 +49,7 @@ describe("Lighthouse escopado por portfolios alterados", () => {
   test("PWE mede campanha e serviços em mobile com budgets estritos e sem noindex local", () => {
     expect(workflow).toContain("PWE_ONLY=true");
     expect(workflow).toContain("MODE=pwe");
-    expect(workflow).toContain("LHCI_ALLOW_INDEXABLE_LOCAL");
+    expect(config).toContain("LHCI_ALLOW_INDEXABLE_LOCAL=1 bun run preview:prod");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "pwe"');
     expect(config).toContain('`${TARGET_URL}/presenca-web-essencial`');
     expect(config).toContain('`${TARGET_URL}/servicos/automacao-com-ia`');
