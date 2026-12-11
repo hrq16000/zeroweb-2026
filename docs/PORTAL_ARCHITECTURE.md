@@ -20,9 +20,9 @@ Responsabilidades:
 
 A Home não deve duplicar a loja nem a galeria inteira.
 
-## 2. Loja `/servicos`
+## 2. Catálogo de Serviços `/servicos`
 
-`/servicos` é a loja virtual de serviços da 0WEB.
+`/servicos` é o Catálogo de Serviços da 0WEB, com jornada de contratação direta.
 
 Responsabilidades:
 - exibir somente produtos prontos para venda;
@@ -69,7 +69,7 @@ Regras obrigatórias:
 - funil próprio;
 - `clientKey` próprio;
 - destino WhatsApp próprio quando houver;
-- modo amostra quando o contato oficial estiver `null`;
+- outro canal comercial verificado quando WhatsApp estiver ausente; sem canal, informar indisponibilidade de encaminhamento sem rotular o site como amostra;
 - zero fallback para outro cliente ou para contato institucional da 0WEB;
 - nenhum CTA institucional deve substituir o funil do projeto.
 
@@ -91,7 +91,7 @@ deve terminar em `/servicos/<slug>`.
 | `/servicos` e produto | ação do produto, carrinho ou checkout |
 | `/portfolio` catálogo | descoberta de projeto / captação 0WEB |
 | `/portfolio/:slug` | funil exclusivo do cliente |
-| Projeto sem WhatsApp | lead + protocolo + aviso de amostra |
+| Projeto sem WhatsApp | outro canal verificado; sem canal, conclusão honesta sem prometer envio |
 
 ## Loja operacional de cliente delivery (capacidade independente)
 

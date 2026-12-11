@@ -48,11 +48,7 @@ override do cliente > registro gerado da página > padrão por segmento do catá
 ```
 
 Isso evita perguntas de outro segmento. O destino WhatsApp continua server-side
-por `clientKey`. Para novos clientes, o secret canônico é:
-
-```text
-PORTFOLIO_WHATSAPP_<CLIENT_KEY_NORMALIZADO>
-```
+por `clientKey`, usando o cadastro versionado `src/config/portfolio-whatsapp.json`, sem cofre, secret/env ou banco obrigatório. Seguir `PORTFOLIO_WHATSAPP_POLICY.md`.
 
 Nenhum telefone, `wa.me` ou e-mail entra no bundle público.
 
@@ -69,7 +65,7 @@ rating, prêmio, cliente, número ou resultado inventado como real.
 
 - copiar identidade, composição, navegação ou conteúdo de outro cliente;
 - transformar a casca compartilhada em template visual;
-- desligar rodapé/captação obrigatórios por override;
+- desligar a camada institucional por override criativo; widget/popup só podem ser desativados pelo Master ou titular Ouro autorizado;
 - trocar a stack por exigência de uma skill externa sem necessidade real;
 - publicar scaffold v2 ainda marcado como `CREATIVE_BRIEF_REQUIRED`.
 
@@ -95,7 +91,7 @@ bun run build
 4. Criar identidade/assets próprios e componente autoral.
 5. Criar override de motion próprio.
 6. Preencher e publicar funil somente depois de validar perguntas.
-7. Cadastrar `PORTFOLIO_WHATSAPP_<CLIENT_KEY>` quando houver número oficial.
+7. Cadastrar o número comercial em `src/config/portfolio-whatsapp.json` por clientKey quando disponível.
 8. Rodar gates + browser/funnel QA.
 
 Funil seguro, share, captação, tracking e infraestrutura são herdados. **A

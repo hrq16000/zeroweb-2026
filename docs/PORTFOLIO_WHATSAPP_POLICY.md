@@ -85,7 +85,7 @@ Não apagar a fonte antiga antes de migrar os números que ainda dependem dela.
 - **ASSISTED_CONTACT**: exceção autorizada, com seleção enumerada, revisão e clique final; abre o canal do mesmo cliente sem persistência central e sem alegar lead salvo ou mensagem enviada;
 - **SEM_WHATSAPP**: salva o lead e encerra sem redirecionamento;
 - **EXTERNAL_STORE / OUTRO_CANAL**: segue o canal real do projeto, sem exigir WhatsApp;
-- **DEMO / AMOSTRA**: pode permanecer sem número.
+- **SEM_CANAL_CONFIGURADO**: site funcional, sem rótulo de amostra; informar indisponibilidade de encaminhamento, sem prometer retorno ou persistência não comprovada.
 
 Ausência de WhatsApp deixa de ser falha estrutural do portfolio.
 
@@ -100,3 +100,6 @@ A migração está concluída quando:
 - não existe fallback cross-client;
 - todos os gates de isolamento, privacidade, build e E2E ficam verdes;
 - nenhuma mudança visual/editorial foi introduzida por esta correção.
+
+## Alinhamento de 11/12/2026
+Sem WhatsApp, priorizar outro canal comercial verificado do mesmo cliente. Preservar persistência existente onde funciona; não tornar banco obrigatório para encaminhamento assistido autorizado. Migração progressiva de destinos legados sem perda de vínculo. Nenhum número público comercial é secret; credenciais reais continuam protegidas.
