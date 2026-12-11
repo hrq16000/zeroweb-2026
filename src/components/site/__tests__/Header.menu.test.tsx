@@ -19,6 +19,13 @@ describe("Header menu", () => {
     expect(headerSrc).toMatch(/{\s*to:\s*"\/sobre"\s*,\s*label:\s*"Sobre"\s*}/);
   });
 
+  test("usa a nomenclatura Catálogo de Serviços, sem linguagem de loja", () => {
+    expect(headerSrc).toContain("Catálogo de Serviços");
+    expect(headerSrc).toContain("Ver catálogo completo");
+    expect(headerSrc).not.toContain("Loja de Serviços");
+    expect(headerSrc).not.toContain("Abrir loja de serviços");
+  });
+
   test("não usa rotas legadas /ia, /seo, /criacao-sites no nav", () => {
     // Procura tokens isolados, não comentários acidentais.
     const navBlock = headerSrc.split("const nav")[1]?.split("];")[0] ?? "";

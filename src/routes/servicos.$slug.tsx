@@ -295,7 +295,7 @@ function ServicePage() {
 
   const isProduct = !isTrafegoPago && data.price != null && data.price > 0;
 
-  // Constrói galeria da loja: imagem principal + imagens da galeria (sem duplicar).
+  // Constrói galeria do serviço: imagem principal + imagens da galeria (sem duplicar).
   const shopImages = (() => {
     const arr: { url: string; alt?: string }[] = [];
     if (data.imageUrl) arr.push({ url: data.imageUrl, alt: data.imageAlt || data.h1 });
@@ -312,7 +312,7 @@ function ServicePage() {
       <Header />
       <main className="pt-6">
         {isProduct ? (
-          // Layout estilo loja virtual: galeria à esquerda, info do produto à direita.
+          // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.
           <section className="py-10 lg:py-14">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">{data.category}</p>
@@ -330,7 +330,7 @@ function ServicePage() {
                     {priceLabel && (
                       <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm">
                         <BadgeCheck className="w-4 h-4" />
-                        A partir de {priceLabel}
+                        {slug === "site-express" ? "A partir de " : ""}{priceLabel}
                         {data.pricePeriod ? <span className="opacity-70">/{data.pricePeriod}</span> : null}
                       </span>
                     )}
@@ -369,7 +369,7 @@ function ServicePage() {
                         placement: "hero",
                         serviceSlug: slug,
                       }}
-                      label="Tirar dúvida sobre este produto"
+                      label="Tirar dúvida sobre este serviço"
                       variant="outline"
                       className="w-full"
                     />
@@ -687,7 +687,7 @@ function ServicePage() {
                     placement: "section",
                     serviceSlug: slug,
                   }}
-                  label="Tirar dúvida sobre este produto"
+                  label="Tirar dúvida sobre este serviço"
                   variant="outline"
                 />
               ) : (

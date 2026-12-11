@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { LOCAL_TRAFFIC_OFFER } from "../../src/lib/service-commercial-scope";
 
 const presence = readFileSync("src/routes/servicos.presenca-digital.tsx", "utf8");
 const traffic = readFileSync("src/routes/servicos.trafego-pago-local.tsx", "utf8");
@@ -17,7 +18,8 @@ describe("Capas dos serviços com rotas próprias", () => {
   test("Tráfego Pago Local usa JPEG local sem tamanhos OG inventados", () => {
     expect(traffic).toContain('import trafficCover from "@/assets/cover-trafego-pago.jpg"');
     expect(traffic).toContain("src={trafficCover}");
-    expect(traffic).toContain("imageUrl: trafficCover");
+    expect(traffic).toContain("width={1280}");
+    expect(traffic).toContain("height={720}");
     expect(traffic).toContain("image: absUrl(trafficCover)");
     expect(traffic).toContain('content: absUrl(trafficCover)');
     expect(traffic).not.toContain("trafego-pago-499-capa.png.asset.json");
@@ -29,10 +31,15 @@ describe("Capas dos serviços com rotas próprias", () => {
     expect(lhci).toContain("servicos/trafego-pago-local");
     expect(lhci).toContain("servicos/google-meu-negocio");
   });
-  test("mantém ofertas e os funis existentes nas duas páginas", () => {
+  test("mantém o preço inicial e encaminha tráfego local para proposta", () => {
     expect(presence).toContain('price: 399');
-    expect(traffic).toContain('price: 499');
+    expect(LOCAL_TRAFFIC_OFFER.minimumMonthlyFee).toBe(499);
+    expect(traffic).toContain("minPrice: minimumMonthlyFee");
     expect(presence).toContain("<ServicePurchasePanel");
-    expect(traffic).toContain("<ProductActionGate");
+    expect(traffic).toContain("<FunnelCTAButton");
+    expect(traffic).toContain('purpose: "proposal"');
+    expect(traffic).not.toContain("<ServicePurchasePanel");
+    const storefront = readFileSync("src/lib/services-public.functions.ts", "utf8");
+    expect(storefront).toContain("row.slug === LOCAL_TRAFFIC_OFFER.slug || isSolution");
   });
 });

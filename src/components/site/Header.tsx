@@ -159,11 +159,13 @@ export function Header() {
           >
             <Link
               to="/servicos"
+              aria-label="Catálogo de Serviços"
+              title="Catálogo de Serviços"
               className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
               activeProps={{ className: "text-foreground" }}
               onClick={() => setServicesOpen(false)}
             >
-              Serviços
+              Catálogo
               {menuServices.length > 0 && <ChevronDown className="w-3.5 h-3.5" />}
             </Link>
             <AnimatePresence>
@@ -206,7 +208,7 @@ export function Header() {
                       onClick={() => setServicesOpen(false)}
                       className="col-span-2 mt-1 text-center text-sm font-semibold text-primary hover:underline py-2"
                     >
-                      Abrir loja de serviços →
+                      Ver catálogo completo →
                     </Link>
                   </div>
                 </motion.div>
@@ -372,7 +374,7 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between px-3 py-3 rounded-xl bg-muted/60 text-foreground font-semibold hover:bg-muted transition-colors"
                 >
-                  <span>Loja de Serviços</span>
+                  <span>Catálogo de Serviços</span>
                   <span className="text-xs font-mono text-primary">{menuServices.length || "—"}</span>
                 </Link>
                 <div className="mt-1 mb-2 grid gap-0.5">

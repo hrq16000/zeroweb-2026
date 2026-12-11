@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isValidGa4, isValidGtm, SITE } from "./site-config";
+import { isValidGa4, isValidGtm, parseCampaignSearch, SITE } from "./site-config";
 
 describe("analytics id validation", () => {
   it("rejeita os placeholders versionados", () => {
@@ -26,5 +26,24 @@ describe("analytics id validation", () => {
     expect(isValidGa4("UA-123456")).toBe(false);
     expect(isValidGtm(null)).toBe(false);
     expect(isValidGtm("G-ABC1234567")).toBe(false);
+  });
+});
+
+describe("parâmetros de campanha", () => {
+  it("preserva identificadores numéricos e aceita somente tags conhecidas", () => {
+    expect(parseCampaignSearch({
+      utm_source: "google",
+      utm_campaign: 12345,
+      utm_content: "x".repeat(300),
+      gclid: "advertising-click",
+      q: "texto da busca",
+      telefone: "123",
+      fbclid: ["duplicado"],
+    })).toEqual({
+      utm_source: "google",
+      utm_campaign: 12345,
+      utm_content: "x".repeat(255),
+      gclid: "advertising-click",
+    });
   });
 });

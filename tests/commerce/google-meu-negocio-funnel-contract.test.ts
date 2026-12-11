@@ -29,7 +29,7 @@ describe("Google Meu Negócio funnel contract", () => {
   });
 
   test("preserva os dois produtos comerciais atuais", () => {
-    expect(src).toContain("price: 397");
+    expect(src).toContain("price: GOOGLE_BUSINESS_ONE_TIME_PRICE");
     expect(src).toContain("price: 247");
     expect(src).toContain('variantId: "plano-unico"');
     expect(src).toContain('variantId: "plano-pro"');
