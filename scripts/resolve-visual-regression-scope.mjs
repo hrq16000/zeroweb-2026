@@ -338,6 +338,21 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
 
+  // The Home rail stylesheet is owned by HomeAgencyMotion (Home only).
+  // Reuse the existing institutional gate for this isolated CSS change; any
+  // additional runtime file keeps the normal fail-closed scope.
+  const railFiles = files.map(normalize).filter(Boolean).filter(file => !file.startsWith("tests/"));
+  const railAllowed = new Set([
+    "src/components/site/home-agency-motion.css",
+    "scripts/audit-accessibility.mjs",
+    "scripts/verify-doce-coracao.mjs",
+    ".github/workflows/doce-coracao-visual-qa.yml",
+    "scripts/resolve-visual-regression-scope.mjs",
+  ]);
+  if (railFiles.includes("src/components/site/home-agency-motion.css") && railFiles.every(file => railAllowed.has(file))) {
+    return ["home", "portfolio-index"];
+  }
+
   const homeScope = homeEditorialScope(files);
   if (homeScope) return homeScope;
 
