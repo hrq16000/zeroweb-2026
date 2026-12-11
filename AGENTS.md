@@ -64,6 +64,7 @@ Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme
 | Conversão, SEO e leitura por IA em `/portfolio` | `docs/PORTFOLIO_CONVERSION_INTELLIGENCE_STANDARD.md` |
 | Narrativa e originalidade de conversão em `/portfolio` | `docs/PORTFOLIO_CONVERSION_NARRATIVE_STANDARD.md` |
 | Funis | `docs/PORTFOLIO_FUNNELS.md` |
+| Contato WhatsApp, destino versionado e exceção `ASSISTED_CONTACT` sem persistência central | `docs/PORTFOLIO_WHATSAPP_POLICY.md` |
 | Loja delivery transacional (criação, cardápio, pedidos, painel e homologação) | `docs/DELIVERY_PROJECT_ONBOARDING_PLAYBOOK.md` → `docs/DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md` → `docs/DELIVERY_OPERATIONAL_VALIDATION_STANDARD.md`; scaffold `--delivery-transactional` apenas cria manifesto `BLOCKED`, nunca checkout ou pedido real |
 | RLS / isolamento Supabase / evidência de segurança no CI | `docs/RLS_CI_SECURITY_GATE.md` · `.github/workflows/rls-security.yml` |
 | Baseline congelado, política de regressão e manutenção do `/portfolio` | `docs/reports/PORTFOLIO-EXPERIENCE-FINAL-2026-09-05.md` §11 MAINTENANCE MODE |
@@ -183,9 +184,7 @@ recolorir não é.
 - Prova social: conteúdo deve ser verificável. Em demo/protótipo, conteúdo
   ilustrativo precisa estar claramente rotulado como exemplo/demonstração.
 - Captação 0WEB: `PortfolioUpsellPopup` é camada externa obrigatória da plataforma.
-- Contato: nunca inserir `wa.me`, telefone ou e-mail operacional no bundle.
-  Resolver por `clientKey`; novos clientes usam secret
-  `PORTFOLIO_WHATSAPP_<CLIENT_KEY_NORMALIZADO>`.
+- Contato: nunca inserir `wa.me`, telefone ou e-mail operacional diretamente no bundle. Resolver o destino por `clientKey` usando `src/config/portfolio-whatsapp.json` e o registry server-side versionado; número comercial anunciado é dado operacional público, não segredo, sem exigir cofre, secret/env ou banco. O fluxo padrão persiste o lead antes do handoff. A variante `assisted_contact` só pode ser usada com autorização explícita, dados enumerados, revisão do visitante e clique final no WhatsApp; não promete persistência nem envio. Ver `docs/PORTFOLIO_WHATSAPP_POLICY.md`.
 - SEO: título, descrição, canonical, social image e ícone próprios.
 - Assets: diretório próprio; mídia gerada pode apoiar a marca, mas não fingir
   equipe, sede, cliente, obra executada ou resultado real.
