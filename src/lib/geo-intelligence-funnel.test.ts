@@ -21,6 +21,7 @@ const answers: GeoIntelligenceFormAnswers = {
   objective: "Gerar oportunidades qualificadas",
   digitalPresence: ["site", "instagram"],
   contactName: "  Ana  ",
+  consent: false,
   email: " ana@example.com ",
   phone: " (41) 99999-0000 ",
 };
