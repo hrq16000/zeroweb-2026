@@ -5,7 +5,7 @@
 - Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço; nenhuma alteração na campanha/funil GEO.
 - Correções funcionais: redirects route-level em navegação SPA, preservação de query strings/anchors e recuperação dos seis cartões `landingLink` de conversão.
 - CI reconciliado: TypeScript passou; a primeira rodada de testes expôs sete expectativas antigas (308 em /blog e presença do Blog nos sitemaps), já atualizadas. Na segunda rodada restou uma asserção antiga de 308 para `/blog/`, corrigida neste commit. Manifesto de integridade atualizado com os hashes SHA-256 finais medidos no CI: Header `bcef1fe7…`; Footer `e654d043…`.
-- Smoke HTTP de sitemap atualizado: índice ativo canônico e 410 em sitemap-blog, sitemap-editorial, sitemap-skyscraper e RSS. Testes genéricos 308 movidos para rota ativa. Os 24 registros Skyscraper foram classificados documentalmente como blueprints (renderer com prosa e tabelas placeholder), não artigos finais; URLs legadas redirecionam ao serviço e nenhum placeholder é publicado.
+- Smoke HTTP de sitemap atualizado: índice ativo canônico, páginas sem Blog/RSS legado e 410 em sitemap-blog, sitemap-editorial, sitemap-skyscraper e RSS. Testes genéricos 308 movidos para rota ativa. Os 24 registros Skyscraper foram classificados documentalmente como blueprints (renderer com prosa e tabelas placeholder), não artigos finais; URLs legadas redirecionam ao serviço e nenhum placeholder é publicado.
 - **Estado:** correções versionadas; aguardando CI integral atualizado. PR #628 ainda aberta; não declarar publicação até aprovação dos gates e merge na `main`. Após merge, Lovable sincroniza; o clique de publicação no Lovable é etapa separada.
 
 ---

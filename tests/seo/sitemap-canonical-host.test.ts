@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 
 const sitemapIndex = readFileSync(new URL("../../src/routes/sitemap[.]xml.ts", import.meta.url), "utf8");
+const sitemapPages = readFileSync(new URL("../../src/routes/sitemap-pages[.]xml.ts", import.meta.url), "utf8");
 const retired = [
   ["/sitemap-blog.xml", "../../src/routes/sitemap-blog[.]xml.ts"],
   ["/sitemap-editorial.xml", "../../src/routes/sitemap-editorial[.]xml.ts"],
@@ -14,6 +15,12 @@ describe("sitemap editorial retirement R1", () => {
     for (const [path] of retired) expect(sitemapIndex).not.toContain(path);
     expect(sitemapIndex).toContain("sitemap-services.xml");
     expect(sitemapIndex).toContain("sitemap-pages.xml");
+  });
+
+  test("active pages sitemap excludes retired Blog and RSS URLs", () => {
+    expect(sitemapPages).not.toContain('path: "/rss.xml"');
+    expect(sitemapPages).not.toContain('path: "/blog"');
+    expect(sitemapPages).not.toContain('path: "/blog-skyscraper"');
   });
 
   test.each(retired)("returns 410 for retired endpoint %s", (_path, file) => {

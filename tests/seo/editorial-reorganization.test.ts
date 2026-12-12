@@ -28,6 +28,7 @@ const legacyEditorialRoutes = [
   read("../../src/routes/blog-skyscraper.$slug.tsx"),
 ];
 const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
+const sitemapPages = read("../../src/routes/sitemap-pages[.]xml.ts");
 const retiredSitemaps = [
   read("../../src/routes/sitemap-blog[.]xml.ts"),
   read("../../src/routes/sitemap-editorial[.]xml.ts"),
@@ -81,6 +82,9 @@ describe("0WEB editorial information architecture R1", () => {
     expect(sitemapIndex).not.toContain("sitemap-editorial.xml");
     expect(sitemapIndex).not.toContain("sitemap-skyscraper.xml");
     for (const source of retiredSitemaps) expect(source).toContain("status: 410");
+    expect(sitemapPages).not.toContain('path: "/rss.xml"');
+    expect(sitemapPages).not.toContain('path: "/blog"');
+    expect(sitemapPages).not.toContain('path: "/blog-skyscraper"');
   });
 
   test.each([
