@@ -53,3 +53,8 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 - Em 12/12/2026, o responsável aprovou explicitamente a proposta de distribuição GEO (“sim.. faça isso”). A autorização abrange os links comerciais aditivos no Header/Footer e os demais pontos de descoberta desta rodada.
 - A exceção não permite substituir ou redesenhar logo, `BrandLogo`, fontes, tokens, `src/styles.css` ou outros assets institucionais. O manifesto SHA-256 registra somente os dois arquivos protegidos que receberam os links aditivos.
 - A revisão visual da raiz institucional em desktop/tablet/mobile permanece pendente de evidência antes do merge. A thread P1 fica aberta até a conferência.
+
+## Escopo de validação proporcional
+
+- A allowlist de `institutionalNavigationScope` inclui os arquivos desta distribuição GEO. Como o Header/Footer institucionais não compõem o `PortfolioStandardShell`, o CI limita o escopo visual a `home,portfolio-index` e pula apenas os E2E de pop-up/funil dos portfólios não alterados.
+- Permanecem ativos build, typecheck, testes estáticos, hidratação, validação de links/ícones, indexabilidade, acessibilidade e regressão visual da Home/índice. Lighthouse usa o modo institucional em um shard, com os mesmos budgets e thresholds; nenhum critério é afrouxado.
