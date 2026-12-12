@@ -21,7 +21,7 @@ const answers: GeoIntelligenceFormAnswers = {
   objective: "Gerar oportunidades qualificadas",
   digitalPresence: ["site", "instagram"],
   contactName: "  Ana  ",
-  consent: false,
+  consent: true,
   email: " ana@example.com ",
   phone: " (41) 99999-0000 ",
 };
@@ -37,6 +37,12 @@ describe("GEO Intelligence 360° dedicated funnel contract", () => {
     expect(hasGeoIntelligenceContact({ email: "", phone: "  " })).toBe(false);
     expect(hasGeoIntelligenceContact({ email: "ana@example.com", phone: "" })).toBe(true);
     expect(hasGeoIntelligenceContact({ email: "", phone: "(41) 99999-0000" })).toBe(true);
+  });
+
+  it("refuses to build a lead without explicit consent", () => {
+    expect(() =>
+      buildGeoIntelligenceLeadRecord({ ...answers, consent: false }, {}, "2026-12-12T04:00:00.000Z"),
+    ).toThrow("GEO Intelligence consent is required.");
   });
 
   it("persists a dedicated CRM lead with offer, answers, consent and attribution", () => {
