@@ -63,6 +63,12 @@ Usar sempre o código 0WEB-CHAT-20261212-IA-REORG-R1 em novos chats, PR, coment�
 - Revisão funcional corrigiu redirects SPA e cartões `landingLink`; os parâmetros de campanha e anchors são preservados.
 - CI do HEAD reconciliado: TypeScript passou; os testes apontaram sete expectativas antigas incompatíveis com a retirada do Blog dos sitemaps e com os redirects 301. O gate de marca apontou os hashes finais de Header/Footer, agora registrados no manifesto.
 - O smoke HTTP dos sitemaps foi atualizado para validar o índice ativo e respostas 410 dos quatro endpoints aposentados. Testes de redirects genéricos usam uma rota ativa para continuar verificando 308 sem conflitar com o 301 editorial.
-- **Estado:** correções versionadas na branch; aguardando novo CI integral. PR #628 ainda não integrada. A publicação oficial depende do merge e da sincronização posterior do Lovable.
+## Encerramento — 12/12/2026
 
-**Estado inicial:** implementação em branch; publicação ainda não confirmada.
+- PR #628 integrada à `main` por merge normal: `6d0c12b8ac07fce1352031e9718a82a491578ad6`.
+- A `main` foi verificada no SHA do merge. A PR passou TypeScript, testes unitários, integridade institucional, build dev/prod, SSR/hidratação, sitemap HTTP, responsividade e gates de privacidade/catálogo/originalidade.
+- SEO Diff e validação JSON-LD pós-merge passaram. No checkpoint, permaneciam em execução os workflows de build/hidratação pós-merge, regressão ampla de portfólios e Lighthouse; estes últimos não foram declarados aprovados.
+- Os 24 registros Skyscraper são blueprints editoriais com placeholders e não foram expostos como artigos finais. Os 30 artigos finalizados estão integrados às páginas de serviço.
+- **Publicação:** código integrado na `main`; sincronização e publicação no Lovable continuam como etapa manual. Não afirmar deployment público até confirmação no domínio.
+
+**Estado inicial:** implementação em branch; resultado final registrado nesta seção.

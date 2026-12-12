@@ -1,12 +1,14 @@
-## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1 — ENCERRAMENTO
 
-- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628; branch `feat/0web-ia-reorg-r1-20261212`; base atual `a884e8de7178fa471a0fcfab26a0884095e2dce2`; HEAD reconciliado `c74c8b48ff2a3d58332103dfe98529d080783f1c`.
-- Implementação R1: 30 artigos associados a serviços canônicos; guias, FAQs e CTAs incorporados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas migradas; sitemaps editoriais/RSS descontinuados.
-- Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço; nenhuma alteração na campanha/funil GEO.
-- Correções funcionais: redirects route-level em navegação SPA, preservação de query strings/anchors e recuperação dos seis cartões `landingLink` de conversão.
-- CI reconciliado: TypeScript passou; a primeira rodada de testes expôs sete expectativas antigas (308 em /blog e presença do Blog nos sitemaps), já atualizadas. Na segunda rodada restou uma asserção antiga de 308 para `/blog/`, corrigida neste commit. Manifesto de integridade atualizado com os hashes SHA-256 finais medidos no CI: Header `bcef1fe7…`; Footer `e654d043…`.
-- Smoke HTTP de sitemap atualizado: índice ativo canônico, páginas sem Blog/RSS legado e 410 em sitemap-blog, sitemap-editorial, sitemap-skyscraper e RSS. Testes genéricos 308 movidos para rota ativa. Os 24 registros Skyscraper foram classificados documentalmente como blueprints (renderer com prosa e tabelas placeholder), não artigos finais; URLs legadas redirecionam ao serviço e nenhum placeholder é publicado.
-- **Estado:** correções versionadas; aguardando CI integral atualizado. PR #628 ainda aberta; não declarar publicação até aprovação dos gates e merge na `main`. Após merge, Lovable sincroniza; o clique de publicação no Lovable é etapa separada.
+- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628 **MERGED**; merge commit `6d0c12b8ac07fce1352031e9718a82a491578ad6`; `main` verificada exatamente nesse SHA no momento do merge.
+- Implementação R1: 30 artigos editoriais finalizados associados a serviços canônicos; guias, FAQs e CTAs integrados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas redirecionadas; sitemaps editoriais/RSS aposentados.
+- Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço. Nenhuma alteração na campanha ou no funil GEO.
+- Redirects route-level cobrem navegação SPA, preservam query strings/UTMs e anchors. Os seis cartões `landingLink` foram restaurados e os testes verificam sua renderização.
+- Os 24 registros Skyscraper são blueprints, não artigos finalizados: renderer usa prosa e tabelas placeholder. Permanecem versionados para produção editorial futura, mas não são expostos como conteúdo público; URLs antigas redirecionam ao serviço do pilar.
+- Integridade institucional: manifesto atualizado com os hashes SHA-256 finais de Header/Footer. As duas observações P2 foram corrigidas e resolvidas.
+- **Gates da PR aprovados:** TypeScript, testes unitários, integridade institucional, privacidade, catálogo, limites/originalidade, builds de desenvolvimento/produção, SSR/hidratação, sitemap HTTP, responsividade 375/390/768/1440 e evidência visual mobile. SEO Diff e validação JSON-LD pós-merge também passaram.
+- **Em execução no checkpoint pós-merge:** workflows de build/hidratação pós-merge, regressão ampla de portfólios (109 registros) e quatro shards Lighthouse. Lighthouse é métrica não bloqueante conforme AGENTS; o sweep amplo de pop-ups/funis cobre portfólios não alterados nesta R1. Não declarar esses dois conjuntos como aprovados enquanto não concluírem.
+- **Publicação pública:** merge na `main` concluído. Sincronização do repositório no Lovable e clique manual em **Publicar** ainda são etapas separadas; não há confirmação de deployment público neste registro.
 
 ---
 
@@ -182,4 +184,4 @@
 - Escopo da R1: navegação desktop/mobile/rodapé; associação dos 30 artigos aos serviços; blocos de conhecimento nas páginas de serviço; redirecionamentos 301 para URLs antigas; redirecionamento dos hubs e blueprints; retirada dos sitemaps editoriais e RSS descontinuados; testes e documentação.
 - Preservação: conteúdo fonte não é apagado; cada URL antiga de artigo aponta para a seção correspondente na página de serviço.
 - Governança: uma PR proprietária; sem alteração de banco, credenciais, secrets, Lovable Max ou reescrita de histórico.
-- Estado no registro: implementação em branch; PR, gates, merge e publicação ainda não comprovados.
+- Estado inicial registrado antes da conclusão; resultado final e estado de publicação estão no checkpoint de encerramento no topo deste documento.
