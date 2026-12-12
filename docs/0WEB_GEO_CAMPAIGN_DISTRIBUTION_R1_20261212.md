@@ -58,3 +58,8 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 
 - A allowlist de `institutionalNavigationScope` inclui os arquivos desta distribuição GEO. Como o Header/Footer institucionais não compõem o `PortfolioStandardShell`, o CI limita o escopo visual a `home,portfolio-index` e pula apenas os E2E de pop-up/funil dos portfólios não alterados.
 - Permanecem ativos build, typecheck, testes estáticos, hidratação, validação de links/ícones, indexabilidade, acessibilidade e regressão visual da Home/índice. Lighthouse usa o modo institucional em um shard, com os mesmos budgets e thresholds; nenhum critério é afrouxado.
+
+## Correção P1 de acessibilidade já autorizada
+
+- O CI identificou três violações `color-contrast` preexistentes na faixa decorativa da Home (`.ha-rail-track > span:nth-child(1,3,5)`), também registradas na issue #618. A correção mínima substitui a mistura de 13% do foreground por `var(--foreground)`, preservando a tipografia, movimento, layout e cores de destaque.
+- A allowlist institucional inclui somente `src/components/site/home-agency-motion.css` para manter o escopo visual em Home/índice; o teste de acessibilidade continua obrigatório. A regressão tablet de Panificadora Doce Coração permanece fora desta PR.

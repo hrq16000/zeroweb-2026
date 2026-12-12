@@ -194,7 +194,7 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: color-mix(in oklab, var(--foreground) 13%, transparent);
+  color: var(--foreground);
   transform: translate3d(calc(var(--ha-rail, 0) * -1px), 0, 0);
   will-change: transform;
 }
