@@ -395,7 +395,7 @@ function GeoIntelligenceFunnelPage() {
                           </label>
                           <label className={labelClass} htmlFor="geo-email">
                             E-mail
-                            <input id="geo-email" className={fieldClass} type="email" inputMode="email" autoComplete="email" value={answers.email} onChange={(event) => update("email", event.target.value)} placeholder="voce@empresa.com.br" />
+                            <input id="geo-email" className={fieldClass} type="email" inputMode="email" autoComplete="email" value={answers.email} onChange={(event) => update("email", event.target.value)} placeholder="Seu e-mail profissional" />
                           </label>
                         </div>
                         <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 text-sm leading-relaxed text-slate-300">
