@@ -83,7 +83,7 @@ async function fetchWithRedirectEvidence(url) {
 }
 
 async function auditRoute(route) {
-  const entry = { route, status: null, redirectStatus: null, redirectedTo: null, canonical: null, robots: null, noindex: false, nofollow: false, schemas: [], problems: [] };
+  const entry = { route, status: null, redirectStatus: null, redirectedTo: null, canonical: null, robots: null, robotsHeader: null, noindex: false, nofollow: false, schemas: [], problems: [] };
   try {
     const { response: res, finalUrl, redirectStatus } = await fetchWithRedirectEvidence(`${BASE}${route}`);
     entry.status = res.status;
@@ -93,8 +93,9 @@ async function auditRoute(route) {
     const html = await res.text();
     entry.canonical = canonicalOf(html);
     entry.robots = meta(html, "name", "robots");
-    entry.noindex = /noindex/i.test(entry.robots ?? "");
-    entry.nofollow = /nofollow/i.test(entry.robots ?? "");
+    entry.robotsHeader = res.headers.get("x-robots-tag");
+    entry.noindex = /noindex/i.test(entry.robots ?? "") || /noindex/i.test(entry.robotsHeader ?? "");
+    entry.nofollow = /nofollow/i.test(entry.robots ?? "") || /nofollow/i.test(entry.robotsHeader ?? "");
     entry.schemas = schemasOf(html);
     if (res.status !== 200) entry.problems.push(`status ${res.status}`);
     if (!entry.canonical) entry.problems.push("sem canonical");
@@ -150,7 +151,13 @@ async function verifyEditorialRetirement(pathKey) {
     return { kind: "error", source: pathKey, reason: `destino ${targetPath} respondeu HTTP ${finalResponse.status}` };
   }
   const finalPath = new URL(finalUrl).pathname.replace(/\/$/, "") || "/";
-  const canonical = canonicalOf(await finalResponse.text());
+  const finalHtml = await finalResponse.text();
+  const canonical = canonicalOf(finalHtml);
+  const destinationRobots = meta(finalHtml, "name", "robots") ?? "";
+  const destinationRobotsHeader = finalResponse.headers.get("x-robots-tag") ?? "";
+  if (/noindex|nofollow/i.test(destinationRobots) || /noindex|nofollow/i.test(destinationRobotsHeader)) {
+    return { kind: "error", source: pathKey, reason: `destino não indexável (robots=${destinationRobots || "—"}; X-Robots-Tag=${destinationRobotsHeader || "—"})` };
+  }
   if (finalPath !== targetPath || canonical !== `https://0web.com.br${finalPath}`) {
     return { kind: "error", source: pathKey, reason: `destino não canônico: ${finalPath} / ${canonical ?? "sem canonical"}` };
   }

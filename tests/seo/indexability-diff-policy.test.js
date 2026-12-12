@@ -59,6 +59,8 @@ describe("indexability diff policy", () => {
     expect(classifyIndexabilityDelta(base, redirected, { redirectTargetInSitemap: true }).hard).toBe(true);
     expect(classifyIndexabilityDelta(base, { ...redirected, route: "/portfolio/x" }, options).hard).toBe(true);
     expect(classifyIndexabilityDelta(base, { ...redirected, canonical: "https://0web.com.br/blog" }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, noindex: true }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, nofollow: true }, options).hard).toBe(true);
   });
 
   it("bloqueia rota removida", () => {
