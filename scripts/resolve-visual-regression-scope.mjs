@@ -111,6 +111,7 @@ const INSTITUTIONAL_NAV_REQUIRED_FILES = [
 const INSTITUTIONAL_NAV_ALLOWED_FILES = new Set([
   ...INSTITUTIONAL_NAV_REQUIRED_FILES,
   "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+  "docs/skills/CHANGELOG.md",
   "docs/0WEB_GEO_CAMPAIGN_DISTRIBUTION_R1_20261212.md",
   "src/lib/geo-campaign-links.ts",
   "src/lib/geo-campaign-links.test.ts",
