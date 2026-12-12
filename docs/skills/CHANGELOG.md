@@ -1879,3 +1879,12 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 - Tarefa: levar as mecânicas de motion da /home3 para a Home e incluir 3D, mantendo as homes isoladas.
 - Skills: 0web-experience-design-max, 0web-design-system, layout/motion standards. Three.js/R3F avaliado e REJEITADO (peso; CSS 3D resolve). Matriz: progress-line, parallax, stagger-up, fade-up REQUIRED; marquee em loop NOT_APPLICABLE (substituído por faixa ligada à rolagem); 1 loop (órbita).
 - Validação: Playwright 390/768/1280 + reduced-motion; `bun test tests/seo/home-contact-intent.test.ts`.
+
+## 2026-12-12 — Distribuição institucional GEO Intelligence 360° (R1)
+
+- **Código:** `0WEB-CHAT-20261212-GEO-CAMPAIGN-DISTRIBUTION-R1`. Tornar a landing GEO encontrável pela Home, menu desktop, menu mobile, rodapé, páginas relacionadas (SEO, Google Meu Negócio, Presença Digital e Marketing Digital) e mapa humano do site.
+- **Implementação:** bloco destacado na Home com os quatro entregáveis documentados e ressalva sem garantia; cartões independentes do catálogo dinâmico nos menus; links contextuais e navegação direta para a landing.
+- **Atribuição:** helper `geoCampaignHref` padroniza UTMs internas por superfície; âncoras HTML são usadas porque `/posicionamento-ia` responde como documento HTML independente. A landing mantém a passagem das UTMs ao funil dedicado.
+- **Preservado:** PR #622/funil, landing R7, preços, CRM, persistência, consentimento, banco, logo, fontes, tokens e assets. Header/Footer alterados somente por links aditivos; manifesto SHA-256 atualizado.
+- **Skills:** `0web-skill-router`, política Git-first e evolução aditiva aplicados. Redesign/motion e `0web-experience-design-max` classificados como `NOT_APPLICABLE` para este escopo estrito de distribuição.
+- **QA:** teste unitário focado adicionado; build, typecheck, testes integrais e gates responsivos/acessibilidade aguardam CI da PR. Sem alegação de merge ou publicação nesta etapa.

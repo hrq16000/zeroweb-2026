@@ -1,0 +1,49 @@
+# 0WEB — GEO Intelligence 360° — Distribuição institucional R1
+
+**Código:** `0WEB-CHAT-20261212-GEO-CAMPAIGN-DISTRIBUTION-R1`  
+**Repositório:** `hrq16000/zeroweb-2026`  
+**Campanha:** `/posicionamento-ia`  
+**Funil dedicado:** `/funil-geo-intelligence-360`  
+**Dependência funcional:** PR #622, integrada à `main`.  
+**Frente visual do funil:** PR #626, mantida separada.
+
+## Objetivo
+
+Tornar a campanha GEO encontrável pela navegação institucional e por páginas relacionadas, sem depender de acesso direto ao endereço. A landing e o funil permanecem como destinos canônicos existentes.
+
+## Pontos de descoberta adicionados
+
+1. **Home:** bloco editorial destacado logo após o hero e o destaque Presença Web Essencial, com quatro entregáveis reais e ressalva explícita de que não há garantia de ranking, citação ou recomendação.
+2. **Menu desktop:** cartão GEO no dropdown Catálogo, separado dos itens dinâmicos do catálogo.
+3. **Menu mobile:** cartão GEO dedicado, também independente do carregamento do catálogo.
+4. **Rodapé:** link direto GEO na coluna Serviços.
+5. **Páginas relacionadas:** chamada contextual nas páginas SEO, Google Meu Negócio, Presença Digital e Marketing Digital.
+6. **Mapa humano do site:** seção de campanha em destaque com link para a landing.
+
+## Atribuição e navegação
+
+- Os links institucionais apontam para `/posicionamento-ia`, nunca diretamente para o formulário.
+- Foi criado `geoCampaignHref(placement)` para padronizar `utm_source=0web`, `utm_medium=internal`, `utm_campaign=geo-intelligence-360` e um `utm_content` específico por superfície.
+- A landing GEO é servida como HTML independente por handler HTTP; os pontos de entrada usam âncoras de navegação completa, evitando navegação SPA para uma rota sem componente React.
+- O script já existente na landing preserva as UTMs para os CTAs do funil dedicado.
+- A campanha continua independente; nenhum vínculo, endosso ou garantia por plataformas de IA é sugerido.
+
+## Escopo preservado
+
+- Sem alteração da landing R7, seus conteúdos, preço ou motion.
+- Sem alteração dos quatro passos, validações, consentimento, persistência do lead, atribuição ou despacho CRM do funil.
+- Sem alteração de catálogo, banco, Supabase, credenciais, DNS, Vercel, Lovable ou dados comerciais.
+- Header/Footer recebem apenas links aditivos. Logo, fontes, tokens e assets institucionais permanecem intactos; os hashes autorizados foram atualizados em `src/config/brand-integrity.json`.
+
+## Validação
+
+- Teste unitário criado para normalização e atribuição de links internos: `src/lib/geo-campaign-links.test.ts`.
+- Verificações estáticas de pontos de inserção e preservação de destinos concluídas durante a preparação do diff.
+- Build, typecheck, testes integrais, gates responsivos/acessibilidade e CI do HEAD ficam a cargo dos workflows desta PR; nenhum resultado é presumido.
+- Não declarar publicação no domínio oficial até integração e verificação do host efetivo.
+
+## Skills e governança
+
+- Aplicado `0web-skill-router`, contrato Git-first, política de execução e padrão aditivo.
+- `0web-experience-design-max` e skills de redesign foram classificados como `NOT_APPLICABLE`: esta rodada é de descoberta, navegação e cross-links; não altera a direção visual da landing nem redesenha a Home.
+- Rollback: revert normal da PR, preservando a campanha e o funil originais.
