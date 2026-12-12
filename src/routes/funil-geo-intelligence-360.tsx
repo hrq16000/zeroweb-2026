@@ -176,8 +176,8 @@ function GeoIntelligenceFunnelPage() {
       setSubmission({ leadId: result.leadId, notified: false });
       void dispatchLead({
         data: {
-          phone: answers.phone || undefined,
-          email: answers.email || undefined,
+          phone: answers.phone.trim() || undefined,
+          email: answers.email.trim() || undefined,
           source: GEO_INTELLIGENCE_LEAD_SOURCE,
         },
       })
