@@ -50,6 +50,7 @@ export function buildGeoIntelligenceLeadRecord(
   attribution: GeoIntelligenceAttribution,
   consentedAt: string,
 ) {
+  if (!answers.consent) throw new Error("GEO Intelligence consent is required.");
   const normalizedAttribution = {
     utm_source: optional(attribution.utm_source ?? "", 255),
     utm_medium: optional(attribution.utm_medium ?? "", 255),
