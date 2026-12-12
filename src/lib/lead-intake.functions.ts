@@ -3,6 +3,11 @@ import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
+import {
+  buildGeoIntelligenceLeadRecord,
+  type GeoIntelligenceAttribution,
+  type GeoIntelligenceFormAnswers,
+} from "@/lib/geo-intelligence-funnel";
 
 const leadInput = z.object({
   name: z.string().max(200).nullable().optional(),
@@ -58,27 +63,83 @@ function allowPublicLeadIntake(fingerprint: string) {
   return true;
 }
 
+type PublicLeadInput = z.infer<typeof leadInput>;
+
+async function persistPublicLead(data: PublicLeadInput) {
+  if (!data.phone && !data.email) return { ok: false as const, reason: "missing_contact" as const };
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
+    p_scope: "public_lead_intake",
+    p_ip_hash: await requestFingerprint(),
+    p_window_seconds: 300,
+    p_max_hits: 12,
+  });
+  if (allowed === false) return { ok: false as const, reason: "rate_limited" as const };
+  const insert = data as Database["public"]["Tables"]["lead_submissions"]["Insert"];
+  const { data: row, error } = await supabaseAdmin
+    .from("lead_submissions")
+    .insert(insert)
+    .select("id")
+    .single();
+  if (error || !row?.id) return { ok: false as const, reason: "db_error" as const };
+  return { ok: true as const, leadId: row.id as string };
+}
+
 /** Generic legacy intake for existing portfolio funnels; behavior preserved for other clients. */
 export const submitPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
-    if (!data.phone && !data.email) return { ok: false as const, reason: "missing_contact" as const };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
-      p_scope: "public_lead_intake",
-      p_ip_hash: await requestFingerprint(),
-      p_window_seconds: 300,
-      p_max_hits: 12,
-    });
-    if (allowed === false) return { ok: false as const, reason: "rate_limited" as const };
-    const insert = data as Database["public"]["Tables"]["lead_submissions"]["Insert"];
-    const { data: row, error } = await supabaseAdmin
-      .from("lead_submissions")
-      .insert(insert)
-      .select("id")
-      .single();
-    if (error || !row?.id) return { ok: false as const, reason: "db_error" as const };
-    return { ok: true as const, leadId: row.id as string };
+    // The shared persistence helper writes through the server-only supabaseAdmin client.
+    return persistPublicLead(data);
+  });
+
+const geoAnswersSchema = z.object({
+  companyName: z.string().trim().min(1).max(200),
+  segment: z.string().trim().min(1).max(160),
+  mainOffer: z.string().trim().min(1).max(1000),
+  city: z.string().trim().min(1).max(120),
+  state: z.string().trim().regex(/^[a-z]{2}$/i),
+  coverage: z.enum(["local", "regional", "nacional", "internacional"]),
+  website: z.string().trim().max(500).default(""),
+  instagram: z.string().trim().max(160).default(""),
+  customerQuestion: z.string().trim().min(1).max(1200),
+  objective: z.string().trim().min(1).max(200),
+  digitalPresence: z.array(z.string().max(80)).max(12).default([]),
+  contactName: z.string().trim().min(1).max(200),
+  consent: z.literal(true),
+  email: z.union([z.string().trim().email().max(200), z.literal("")]).default(""),
+  phone: z.string().trim().max(40).default(""),
+}).refine(
+  (answers) => Boolean(answers.email || answers.phone.replace(/\D/g, "").length >= 10) &&
+    (!answers.phone || answers.phone.replace(/\D/g, "").length >= 10),
+  { message: "Informe um e-mail válido ou WhatsApp com DDD.", path: ["phone"] },
+);
+
+const geoAttributionSchema = z.object({
+  utm_source: z.string().max(255).nullable().optional(),
+  utm_medium: z.string().max(255).nullable().optional(),
+  utm_campaign: z.string().max(255).nullable().optional(),
+  utm_content: z.string().max(255).nullable().optional(),
+  utm_term: z.string().max(255).nullable().optional(),
+  gclid: z.string().max(255).nullable().optional(),
+  fbclid: z.string().max(255).nullable().optional(),
+  referrer: z.string().max(500).nullable().optional(),
+}).default({});
+
+const geoIntelligenceLeadSchema = z.object({
+  answers: geoAnswersSchema,
+  attribution: geoAttributionSchema,
+  consentedAt: z.string().datetime(),
+});
+
+/** Dedicated, server-validated intake for the GEO Intelligence 360° offer. */
+export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => geoIntelligenceLeadSchema.parse(input))
+  .handler(async ({ data }) => {
+    const answers = data.answers as GeoIntelligenceFormAnswers;
+    const attribution = data.attribution as GeoIntelligenceAttribution;
+    const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
+    return persistPublicLead(record);
   });
 
 /** Only exposes availability, never the operational destination. */
