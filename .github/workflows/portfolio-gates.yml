@@ -378,6 +378,12 @@ jobs:
             node scripts/ci-with-prod-preview.mjs -- bun run test:visual
           fi
 
+      - name: Contrato de mídias administradas (fixtures existentes)
+        if: always() && !cancelled() && steps.visual-scope.outputs.run == 'true' && !startsWith(steps.visual-scope.outputs.only, 'preview-') && !(github.event_name == 'pull_request' && github.event.pull_request.number == 552) && (steps.visual-scope.outputs.only == '' || contains(format(',{0},', steps.visual-scope.outputs.only), ',studio-de-cilios,') || contains(format(',{0},', steps.visual-scope.outputs.only), ',refrigeracao-maresia,') || contains(format(',{0},', steps.visual-scope.outputs.only), ',lk-alvenaria,') || contains(format(',{0},', steps.visual-scope.outputs.only), ',paulo-mestre-de-obras,'))
+        env:
+          PORTFOLIO_RUNTIME_VISUAL_FIXTURES: "1"
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-portfolio-runtime-visual-fixtures.mjs
+
       - name: Regressão visual (prévia isolada com noindex e disclosure)
         if: steps.visual-scope.outputs.run == 'true' && startsWith(steps.visual-scope.outputs.only, 'preview-')
         env:
