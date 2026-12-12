@@ -1,3 +1,4 @@
+import { listMyVidracariaRequests, type VidracariaInbox } from "@/lib/vidracaria-requests.functions";
 /**
  * Pedidos e leads por portfolio: protocolo, dados e situação de cada
  * requisição vinda de uma landing `/portfolio/:slug`.
@@ -24,7 +25,12 @@ export const Route = createFileRoute("/_authenticated/app/leads/por-portfolio")(
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
-  component: PortfolioRequestsPage,
+  validateSearch: (search: Record<string, unknown>): { vista?: "vidracaria" } =>
+    search.vista === "vidracaria" ? { vista: "vidracaria" } : {},
+  component: function RequestsPage() {
+    const { vista } = Route.useSearch();
+    return vista === "vidracaria" ? <VidracariaInboxPage /> : <PortfolioRequestsPage />;
+  },
   errorComponent: ({ error }) => (
     <div className="p-6 text-sm text-destructive">Erro: {(error instanceof Error ? error.message : String(error))}</div>
   ),
@@ -185,5 +191,50 @@ function PortfolioRequestsPage() {
         </section>
       ))}
     </div>
+  );
+}
+
+function VidracariaInboxPage() {
+  const load = useServerFn(listMyVidracariaRequests);
+  const [inbox, setInbox] = useState<VidracariaInbox | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    setInbox(null);
+    try {
+      setInbox(await load());
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [load]);
+
+  useEffect(() => { void refresh(); }, [refresh]);
+
+  return (
+    <main className="mx-auto max-w-3xl space-y-4 p-5">
+      <h1 className="text-2xl font-semibold">Solicitações da Vidraçaria Califórnia</h1>
+      <Button variant="outline" onClick={() => void refresh()} disabled={loading}>Atualizar</Button>
+      {loading && <p role="status">Consultando solicitações…</p>}
+      {error && <p role="alert">Não foi possível consultar agora. Tente atualizar.</p>}
+      {inbox && !inbox.allowed && <p>Esta conta não tem acesso às solicitações da Vidraçaria.</p>}
+      {inbox?.allowed && inbox.requests.length === 0 && <p>Nenhuma solicitação recebida.</p>}
+      {inbox?.allowed && (
+        <ul className="space-y-3">
+          {inbox.requests.map((request) => (
+            <li key={request.protocol} className="space-y-2 rounded-lg border p-4">
+              <h2 className="break-words font-semibold">Protocolo {request.protocol}</h2>
+              <time dateTime={request.created_at} className="text-sm text-muted-foreground">{dt(request.created_at)}</time>
+              <p className="break-words">{request.service || "Serviço não informado"}</p>
+              {request.note && <p className="whitespace-pre-wrap break-words">{request.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
   );
 }
