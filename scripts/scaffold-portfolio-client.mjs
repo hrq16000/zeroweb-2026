@@ -290,6 +290,10 @@ Norma: docs/PORTFOLIO_UNIQUE_COMPOSITION_STANDARD.md
 > \`[PREENCHER]\` quando o projeto estiver \`published\`.
 > Careca's, Moreira e JKL são pilotos funcionais — não referência visual.
 
+## Cinematic Motion 360° (R1)
+
+Aplicar docs/PORTFOLIO_IMMERSIVE_EXPERIENCE_STANDARD.md §10. Definir foto protagonista e origem, narrativa por rolagem, 1–3 momentos assinatura, transição ao CTA e versão estática nos campos abaixo. Validar 390/768/1440, movimento reduzido e conversão.
+
 ## Composição (obrigatório)
 
 - businessPersonality: [PREENCHER]

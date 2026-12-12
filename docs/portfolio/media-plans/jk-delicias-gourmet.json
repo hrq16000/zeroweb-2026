@@ -51,7 +51,7 @@
     },
     {
       "section": "hambúrguer e mini pizzas",
-      "resolution": "Ícones de categoria; sem fotos de produtos não fornecidas e sem simulação de evidência",
+      "resolution": "Letreiramento JK em CSS identifica as categorias sem fotografia específica.",
       "status": "COMPLETE"
     }
   ],
@@ -63,6 +63,15 @@
   },
   "heroMedia": {
     "asset": "public/images/jk-delicias-gourmet/pao-rosca.webp",
-    "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE"
+    "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+    "purpose": "Primeiro plano da abertura; imagem original 750 × 1000."
+  },
+  "breadStory": {
+    "purpose": "Díptico editorial reversível, duas fotografias distintas fornecidas pela JK.",
+    "assets": [
+      "pao-caseiro.webp",
+      "pao-recheado.webp"
+    ],
+    "fallback": "Recorte estático das mesmas duas imagens."
   }
 }

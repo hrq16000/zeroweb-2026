@@ -46,6 +46,7 @@ Este arquivo é um roteador. Consulte as skills estritamente relevantes conforme
 | Direção visual, tokens, componentes | `.agents/skills/0web-design-system/SKILL.md` · `docs/design/DESIGN_SYSTEM.md` |
 | Matriz global de qualidade editorial/visual da landing | `docs/PORTFOLIO_LANDING_QUALITY_MATRIX.md` |
 | Ritmo visual, signature moments, media narrative, capabilities, results e quality profile | `docs/PORTFOLIO_LANDING_EXPERIENCE_ADDENDUM.md` |
+| Direção criativa mínima de novos portfólios desde 10/12/2026, já na R1 | `docs/PORTFOLIO_IMMERSIVE_EXPERIENCE_STANDARD.md` §10 (Cinematic Motion 360°). Cada cliente define hero, narrativa por rolagem, 1–3 momentos assinatura e fallback próprios. |
 | Motion, microinterações, scroll, efeitos visuais e MOTION_QUALITY_GATE | `docs/PORTFOLIO_LANDING_MOTION_ADDENDUM.md` · `docs/EXPERIENCE_DESIGN_MAX_STANDARD.md` |
 | Aceitação premium não negociável: mídia real, logo/brand system, hero, capa/OG, motion, skill evidence e NO-BRAND TEST | `docs/PORTFOLIO_PREMIUM_EXPERIENCE_ACCEPTANCE_STANDARD.md` |
 | Camada institucional 0WEB obrigatória (host credit + popup) e `PLATFORM_0WEB_LAYER` | `docs/PORTFOLIO_0WEB_PLATFORM_LAYER_ADDENDUM.md` |

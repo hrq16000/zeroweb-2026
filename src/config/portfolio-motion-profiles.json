@@ -1553,21 +1553,21 @@
       "mobileBehavior": "Título, CTA e foto em coluna; hover protegido por motion-safe"
     },
     "jk-delicias-gourmet": {
-      "intensity": "SUBTLE",
+      "intensity": "EXPRESSIVE",
       "preset": "EDITORIAL",
-      "heroMotion": "none",
-      "sectionReveal": "none",
-      "imageReveal": "none",
+      "heroMotion": "layered",
+      "sectionReveal": "mask",
+      "imageReveal": "clip",
       "textReveal": "none",
       "iconMotion": "none",
       "hoverBehavior": "lift",
-      "depthBehavior": "flat",
-      "scrollBehavior": "native",
+      "depthBehavior": "sticky",
+      "scrollBehavior": "stickyStory",
       "staggerPattern": "none",
       "reducedMotionFallback": "opacityOnly",
-      "desktopBehavior": "Prateleiras e comanda aderente, feedback de controles",
-      "tabletBehavior": "Prateleiras em coluna única e cesta flutuante",
-      "mobileBehavior": "Categorias roláveis, comanda móvel sem deslocamento obrigatório"
+      "desktopBehavior": "Rosca em primeiro plano, seção curta aderente e díptico reversível; comanda lateral",
+      "tabletBehavior": "Díptico reversível sem fixação e comanda flutuante",
+      "mobileBehavior": "Máscara curta sobre duas fotos, CTA imediato e cesta acessível"
     },
     "relopar": {
       "intensity": "SUBTLE",
@@ -2166,6 +2166,19 @@
       "performanceNote": "CSS/Tailwind sem biblioteca adicional de efeitos.",
       "accessibilityNotes": "reduced motion preserva toda a informação e retira hover transform.",
       "originalityNotes": "Matriz industrial 01–04 diverge da Oficina Moreira e demais assistências."
+    },
+    "jk-delicias-gourmet": {
+      "segment": "alimentação",
+      "whyThisMotion": "Aproximar as fotos dos pães e ligar a escolha ao cardápio.",
+      "signatureMoments": {
+        "hero": "Rosca em luz quente e enquadramento amplo",
+        "section": "Máscara reversível entre pão caseiro e pão recheado",
+        "interaction": "Realce da quantidade na comanda"
+      },
+      "motionIntensity": "EXPRESSIVE",
+      "performanceNote": "Duas fotos já servidas no cardápio, sem frames adicionais ou listener de scroll.",
+      "accessibilityNotes": "Díptico estático sem JavaScript, timeline ou capacidade disponível e com movimento reduzido.",
+      "originalityNotes": "Composição e ritmo exclusivos da JK."
     }
   }
 }

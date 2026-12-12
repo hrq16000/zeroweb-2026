@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowRight,
+  MessageCircle,
+  Wheat,
   ArrowUp,
   Copy,
   ChevronDown,
@@ -28,12 +30,13 @@ import {
   type JkCart,
 } from "@/lib/jk-order";
 import { jkFaq, jkRelated, jkShareText } from "@/lib/jk-portfolio-experience";
+import { useAdaptiveScrollMotion } from "@/components/motion/use-adaptive-scroll-motion";
 import "./jk-delicias-gourmet.css";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
 export const composition: PortfolioComposition = {
   slug: "jk-delicias-gourmet",
-  motionIntensity: "SUBTLE",
+  motionIntensity: "EXPRESSIVE",
   renderCta: ({ children, className, placement }) => (
     <a
       href="#cardapio"
@@ -46,32 +49,32 @@ export const composition: PortfolioComposition = {
   ),
   brief: {
     businessPersonality: "Artesanal, calorosa, direta e apetitosa",
-    creativeConcept: "Balcão de fornadas e comanda de papel",
-    visualMetaphor: "Arco de forno, fotografia dourada e papel creme",
+    creativeConcept: "Da fornada à sua mesa",
+    visualMetaphor: "Luz de forno, miolo dourado e papel de comanda",
     spatialLanguage: "Vitrine compacta e prateleiras por categoria com comanda lateral",
-    heroConcept: "Headline serifada e foto de fornada recortada em arco",
+    heroConcept: "Rosca em close sob um título editorial em dois planos",
     navigationConcept: "Marca, âncoras curtas, busca e cesta",
     contentRhythm: "Fornada → categorias → sabores → comanda → endereço",
-    mediaNarrative: "Fotos fornecidas e logo real; ícones apenas quando não há foto específica",
+    mediaNarrative: "Fotos fornecidas pela JK; letreiramento nas categorias sem foto própria",
     proofNarrative: "Cardápio e identidade fornecidos; sem provas inventadas",
     conversionNarrative: "Cesta, dados mínimos, revisão e handoff exclusivo da JK",
-    motionNarrative: "Feedback de quantidade e transição curta; reduced-motion",
-    signatureMoments: ["Fotografia em arco de forno", "Prateleiras de sabores", "Comanda móvel"],
+    motionNarrative: "Enquadramento, máscara reversível do pão e realce da seleção",
+    signatureMoments: ["Rosca em contraluz editorial", "Díptico do pão em rolagem reversível"],
     compositionFingerprint: {
-      heroGeometry: "asymmetric bakery headline and oven arch food crop",
+      heroGeometry: "full-bleed rosca photograph with warm side light and oversized italic title",
       headerTreatment: "cream compact bakery label with cart counter",
       sectionGraph:
-        "oven-arch→warm assurance strip→category shelves and receipt→photo-collage→location",
+        "oven close-up→reversible bread diptych→warm assurance strip→category shelves and receipt→photo-collage→location",
       contentOrder: ["fornada", "busca", "categorias", "sabores", "comanda", "localidade"],
       gridTopology:
         "horizontal category image shelf with compact product rows; sticky receipt on desktop",
-      mediaDistribution: "arched supplied bread hero, category thumbnails, secondary bread photo",
-      backgroundRhythm: "cream→biscuit strip→white shelves→kraft editorial panel",
+      mediaDistribution: "documentary bread close-up, two-photo reveal, category crops, bread detail",
+      backgroundRhythm: "warm charcoal→pantry cream→biscuit strip→white shelves→kraft editorial panel",
       proofPlacement: "source-based product menu and physical address",
       ctaDistribution:
         "hero menu anchor, per-product quantities, cart header, receipt, floating cart",
       navigationPattern: "category filtering and accent-insensitive search; cart dialog",
-      motionSignature: "quantity feedback and brief button transition only",
+      motionSignature: "native scroll-scrubbed bread reveal and receipt quantity feedback",
       closingStructure:
         "secondary supplied bread photo next to local ordering explanation and address",
       roleGraph: [
@@ -113,7 +116,6 @@ const photos: Record<string, { file: string; alt: string }> = {
   Chinéque: { file: "chineque", alt: "Chinéques com farofa doce" },
   "Gostinho bom": { file: "gostinho-bom", alt: "Delícias em formato de bolinha" },
 };
-const categoryIcons: Record<string, string> = { Hambúrguer: "🍔", "Mini pizzas": "🍕" };
 const address =
   "Avenida Rui Barbosa, 12069, Colônia Rio Grande, São José dos Pinhais – PR, 83025-613";
 
@@ -133,7 +135,9 @@ export function JkDeliciasGourmetPage({
   shareText = jkShareText,
   onShare,
   shareControls,
-}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string>; shareText?: string; onShare?: () => void; shareControls?: ReactNode } = {}) {
+  hostTab,
+}: { standaloneHandoff?: (data: JkHandoffInput) => Promise<string>; assistedHandoff?: (data: JkHandoffInput) => Promise<string>; shareText?: string; onShare?: () => void; shareControls?: ReactNode; hostTab?: ReactNode } = {}) {
+  const cinematic = useAdaptiveScrollMotion();
   const standalone = !!standaloneHandoff;
   const handoff = standaloneHandoff ?? assistedHandoff;
   const [cart, setCart] = useState<JkCart>({});
@@ -430,6 +434,7 @@ export function JkDeliciasGourmetPage({
     <PortfolioCompositionRoot composition={composition}>
       <div
         className="jk-shop"
+        data-cinematic-motion={cinematic ? "active" : "static"}
         data-client-key="jk-delicias-gourmet"
         data-funnel-variant="assisted_order"
       >
@@ -466,18 +471,17 @@ export function JkDeliciasGourmetPage({
           </div>
         </header>
         <main id="inicio">
-          <section className="jk-hero jk-wrap">
-            <div className="jk-hero-copy">
-              <p className="jk-kicker">CARDÁPIO DO DIA · JK DELÍCIAS GOURMET</p>
-              <h1>
-                Fresquinho.
-                <br />
-                Feito com <em>carinho.</em>
-              </h1>
-              <p>
-                Da fornada à sua mesa: pães caseiros, salgados, mini pizzas e gostinhos que deixam o
-                dia mais especial.
-              </p>
+          <section className="jk-oven" aria-labelledby="jk-oven-title">
+            <div className="jk-oven-photo">
+              <img src={images + "/pao-rosca.webp"} alt="Rosca dourada com sementes, fotografada pela JK"
+                fetchPriority="high" loading="eager" decoding="async" width={750} height={1000} />
+            </div>
+            {hostTab}
+            <div className="jk-wrap jk-oven-copy">
+              <p className="jk-oven-label"><Wheat size={19} aria-hidden="true" /> JK Delícias Gourmet</p>
+              <h1 id="jk-oven-title">Da fornada<br /><em>à sua mesa.</em></h1>
+              <p className="jk-oven-intro">Pães caseiros, salgados e doces da Colônia Rio Grande.
+                Escolha os sabores do seu pedido.</p>
               <div className="jk-hero-actions">
                 <a
                   className="jk-primary"
@@ -516,23 +520,30 @@ export function JkDeliciasGourmetPage({
                   onFocus={(e) => e.target.select()}
                 />
               )}
-              <div className="jk-hero-note">
-                <Check size={17} /> Escolha os sabores · Revise · Envie à JK
-              </div>
             </div>
-            <div className="jk-hero-media">
-              <img
-                src={images + "/pao-rosca.webp"}
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-                width={750}
-                height={1000}
-                alt="Pães dourados com sementes — foto fornecida pela JK"
-              />
-              <div className="jk-photo-caption">
-                Sabor de casa. <span>♡</span>
+          </section>
+          <section className="jk-bread-story" aria-labelledby="jk-bread-title">
+            <div className="jk-bread-stage jk-wrap">
+              <div className="jk-bread-copy">
+                <p className="jk-kicker">Pães da casa</p>
+                <h2 id="jk-bread-title">Do tradicional<br /><em>ao recheado.</em></h2>
+                <p>Caseiro tradicional, recheado de pizza ou recheado de frango. Qual vai à sua mesa?</p>
+                <a href="#cardapio" className="jk-bread-link" onClick={() => { setCategory("Pães caseiros"); setSearch(""); }}>
+                  Escolher meu pão <ArrowRight size={17} aria-hidden="true" />
+                </a>
+                <div className="jk-bread-progress" aria-hidden="true"><i /></div>
               </div>
+              <figure className="jk-bread-frame">
+                <div className="jk-bread-shot">
+                  <img src={images + "/pao-caseiro.webp"} alt="Pão caseiro inteiro sobre a tábua"
+                    width={480} height={640} loading="lazy" decoding="async" />
+                </div>
+                <div className="jk-bread-shot jk-bread-cut">
+                  <img src={images + "/pao-recheado.webp"} alt="Detalhe dos pães recheados da JK"
+                    width={611} height={640} loading="lazy" decoding="async" />
+                </div>
+                <figcaption>Fotografias da JK Delícias Gourmet</figcaption>
+              </figure>
             </div>
           </section>
           <section className="jk-strip">
@@ -543,6 +554,7 @@ export function JkDeliciasGourmetPage({
             </div>
           </section>
           <section id="cardapio" className="jk-wrap jk-menu">
+            <noscript><p>O cardápio e os preços estão disponíveis abaixo. Para montar a cesta e revisar o pedido pelo WhatsApp, ative o JavaScript. <a href="#localizacao">Ver endereço para retirada</a>.</p></noscript>
             <div className="jk-menu-title">
               <div>
                 <p className="jk-kicker">ESCOLHA O QUE ESTÁ COM VONTADE</p>
@@ -603,9 +615,7 @@ export function JkDeliciasGourmetPage({
                           height={640}
                         />
                       ) : (
-                        <div className="jk-placeholder" aria-hidden="true">
-                          {categoryIcons[c]}
-                        </div>
+                        <div className="jk-menu-letterpress" aria-hidden="true">JK</div>
                       )}
                       <div className="jk-shelf-label">
                         <h3>{c}</h3>
@@ -621,7 +631,7 @@ export function JkDeliciasGourmetPage({
                       {matching
                         .filter((p) => p.category === c)
                         .map((p) => (
-                          <article className="jk-product" key={p.id}>
+                          <article className="jk-product" key={p.id} data-selected={!!cart[p.id]}>
                             <div>
                               <h4>{p.name}</h4>
                               <strong>
@@ -785,9 +795,9 @@ export function JkDeliciasGourmetPage({
             data-cta-location="floating-cart"
             data-wa-funnel="required"
           >
-            <ShoppingBag size={22} />
+            <MessageCircle size={22} aria-hidden="true" />
             <span>
-              {order.count ? order.count + " itens · " + jkMoney(order.cents) : "Montar meu pedido"}
+              {order.count ? order.count + " itens · " + jkMoney(order.cents) : "Pedir pelo WhatsApp"}
             </span>
             <strong>
               {order.count ? "Ver cesta" : "Cardápio"} <ArrowRight size={17} />
