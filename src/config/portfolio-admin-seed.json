@@ -1248,7 +1248,8 @@
       "published": true,
       "status": "COMPLETE",
       "issues": [],
-      "blocking": []
+      "blocking": [],
+      "referenceVisible": false
     },
     {
       "slug": "eisenfer-tubos-acos",
