@@ -173,18 +173,20 @@ function GeoIntelligenceFunnelPage() {
         return;
       }
 
-      const crm = await dispatchLead({
+      setSubmission({ leadId: result.leadId, notified: false });
+      void dispatchLead({
         data: {
           phone: answers.phone || undefined,
           email: answers.email || undefined,
           source: GEO_INTELLIGENCE_LEAD_SOURCE,
         },
-      }).catch(() => null);
-
-      setSubmission({
-        leadId: result.leadId,
-        notified: Boolean(crm?.ok && crm.notified > 0),
-      });
+      })
+        .then((crm) => {
+          if (crm.ok && crm.notified > 0) {
+            setSubmission((current) => current ? { ...current, notified: true } : current);
+          }
+        })
+        .catch(() => undefined);
     } catch {
       setError("Não foi possível concluir o envio. Revise sua conexão e tente novamente.");
     } finally {
