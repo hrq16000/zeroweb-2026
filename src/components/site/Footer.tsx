@@ -3,6 +3,7 @@ import { Instagram, Facebook } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { BrandLogo } from "@/components/site/BrandLogo";
+import { geoCampaignHref } from "@/lib/geo-campaign-links";
 
 // Footer 4 colunas (estrutura fixa pós-reorganização IA):
 // 1. Marca + contatos + redes sociais
@@ -111,6 +112,11 @@ export function Footer() {
                 <Link to="/presenca-web-essencial" className="text-background/90 hover:text-accent transition">
                   Presença Web Essencial
                 </Link>
+              </li>
+              <li>
+                <a href={geoCampaignHref("footer-services")} className="text-background/90 hover:text-accent transition">
+                  GEO Intelligence 360°
+                </a>
               </li>
               <li>
                 <Link to="/servicos" className="text-background/75 hover:text-accent transition text-xs uppercase tracking-wider">
