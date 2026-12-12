@@ -9,6 +9,19 @@ export const CANONICAL_HOST = "0web.com.br";
 
 export const PROTECTED_CANONICAL_REDIRECTS = new Map<string, { to: string; status: number }>([
   ["/portfolio/jkl-marcenaria", { to: "/portfolio/jkl-decor", status: 301 }],
+  ["/blog", { to: "/servicos", status: 301 }],
+  ["/blog/seo", { to: "/servicos/criacao-de-sites", status: 301 }],
+  ["/blog/google-meu-negocio", { to: "/servicos/marketing-digital", status: 301 }],
+  ["/blog/sites", { to: "/servicos/criacao-de-sites", status: 301 }],
+  ["/blog/landing-pages", { to: "/servicos/landing-pages", status: 301 }],
+  ["/blog/ia", { to: "/servicos/automacao-com-ia", status: 301 }],
+  ["/blog/trafego-pago", { to: "/servicos/marketing-digital", status: 301 }],
+  ["/blog/marketing-local", { to: "/servicos/marketing-digital", status: 301 }],
+  ["/blog/automacao", { to: "/servicos/automacao-com-ia", status: 301 }],
+  ["/blog/conversao", { to: "/servicos/landing-pages", status: 301 }],
+  ["/blog/vendas", { to: "/servicos/marketing-digital", status: 301 }],
+  ["/blog/mapa", { to: "/servicos", status: 301 }],
+  ["/blog-skyscraper", { to: "/servicos", status: 301 }],
 ]);
 
 export interface RedirectEntry {
