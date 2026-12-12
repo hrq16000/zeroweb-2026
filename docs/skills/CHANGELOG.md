@@ -1,3 +1,13 @@
+## 2026-12-12 — GEO Intelligence 360° R8: quarta tela, narrativa, som e funil dedicado
+
+- Tarefa: preservar as três primeiras telas aprovadas; reconstruir a quarta tela, enriquecer a narrativa posterior e substituir o handoff genérico por briefing GEO exclusivo.
+- Stack local efetivamente aplicado: 0web-experience-design-max, 0web-portfolio-art-direction, 0web-landing-experience, 0web-landing-page-premium, 0web-skill-discovery e 0web-ui-quality-gates. Aplicadas as camadas de creative direction, motion, CRO, acessibilidade, performance e evidence-first.
+- Discovery externo: LobeHub design-taste-frontend / BECKY-BAY/taste-skill (MIT) e web-animation-design / vercel-labs/open-agents avaliadas como referência-only; nenhuma instalação, script externo ou dependência runtime. Skills genéricas de landing com estrutura fixa rejeitadas por redundância/template.
+- Referências de experiência estudadas: siteandrade.com.br (som opt-in e controle audiovisual), mabieds.com.br (ritmo editorial e narrativa), clicksdesigner.com (processo e hierarquia). Princípios absorvidos sem copiar marca, copy ou composição.
+- Implementação candidata: jornada cinematográfica R8, timeline de quatro etapas, paisagem sonora original Web Audio opt-in (off por padrão; criada apenas por clique; suspensão em aba oculta; reduced-motion), rota /funnel-geo-intelligence-360 e intake com origem/offer/UTM preservados.
+- Segurança/recursos: logo institucional preservada; sem número operacional no bundle; sem nova migration/schema; sem dependências runtime; sem Max mode/Lovable.
+- QA: testes unitários/contratos adicionados. CI, build, browser visual QA, áudio real e E2E do handoff permanecem pendentes até execução no HEAD candidato; não declarar publicação antes dos gates.
+
 ## 2026-12-01 — Presença Web Essencial R4: continuidade Git-first
 
 - Stack local: 0web-skill-router, 0web-experience-design-max, 0web-ui-quality-gates; padrões Motion/A11y e Landing Motion Evidence. Direção visual, fatos, layout e marca existentes preservados; discovery externo, novos pacotes e redesign rejeitados por redundância/escopo.
