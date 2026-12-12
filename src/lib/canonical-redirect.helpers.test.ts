@@ -247,3 +247,32 @@ describe("detectRedirectConflicts", () => {
     ).toEqual([]);
   });
 });
+
+
+describe("computeCanonicalRedirect — integração editorial 301", () => {
+  test.each([
+    ["/blog", "/servicos"],
+    ["/blog/seo", "/servicos/criacao-de-sites"],
+    ["/blog/google-meu-negocio", "/servicos/marketing-digital"],
+    ["/blog/sites", "/servicos/criacao-de-sites"],
+    ["/blog/landing-pages", "/servicos/landing-pages"],
+    ["/blog/ia", "/servicos/automacao-com-ia"],
+    ["/blog/trafego-pago", "/servicos/marketing-digital"],
+    ["/blog/marketing-local", "/servicos/marketing-digital"],
+    ["/blog/automacao", "/servicos/automacao-com-ia"],
+    ["/blog/conversao", "/servicos/landing-pages"],
+    ["/blog/vendas", "/servicos/marketing-digital"],
+    ["/blog/mapa", "/servicos"],
+    ["/blog-skyscraper", "/servicos"],
+  ])("redirects %s to %s", (from, to) => {
+    const decision = computeCanonicalRedirect({
+      method: "GET",
+      url: `https://0web.com.br${from}?utm_source=legacy`,
+      forwardedProto: "https",
+      redirects: empty,
+    });
+    expect(decision?.status).toBe(301);
+    expect(decision?.location).toBe(`https://0web.com.br${to}?utm_source=legacy`);
+    expect(decision?.source).toBe("custom");
+  });
+});
