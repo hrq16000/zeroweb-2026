@@ -234,3 +234,102 @@ As próximas rodadas devem ampliar este corpus com:
 - diretórios/local marketplaces;
 - artigos de referência (RD Station, HubSpot, Wix, Unbounce, Hotmart etc.) como
   fonte de princípios, não como prova visual de um cliente.
+
+---
+
+## Anexo aditivo — 2026-12-08 | JM Reformas · orçamento multisserviço
+
+**Referência de pesquisa:** https://jm-reformas.ziim.com.br/  
+**ID de continuidade:** `0WEB-PORTFOLIO-INTELIGENTE-360-JM-20261208`  
+**Classificação:** `COMPOSITION_REFERENCE` · ADAPT · serviço local multioferta / decisão assistida.  
+**Estado:** inspeção pública realizada; evolução proposta, nenhuma implementação ou publicação funcional autorizada por este registro.
+
+### A. Evidências observadas
+
+Inspeção em 08/12/2026: foto de referência fornecida pelo operador + abertura pública da página em navegador + leitura da árvore acessível e teste local do simulador. Trata-se de uma landing com âncoras, não de um sistema de checkout. A navegação apresenta serviços, diferenciais, processo, simulador, dúvidas e contato.
+
+- Hero com título local, proposta de valor, CTA de orçamento e CTA de descoberta; a foto fornecida evidencia superfície amarela arredondada e tipografia azul escura, mas não permite medir o layout integral.
+- Seis categorias de serviço, filtros por categoria e exemplos de escopo por categoria; o catálogo anuncia reparos, alvenaria, revestimento, pintura, elétrica e hidráulica.
+- Processo de contratação em três passos, cobertura declarada em Curitiba e municípios metropolitanos, diferenciais, oito perguntas frequentes e orçamento expresso (categoria, bairro/cidade, descrição).
+- Simulador com 23 opções selecionáveis, contador, limpeza de seleção, bairro/cidade e observações. **Teste observado:** selecionar instalação de itens de parede → contador 1 e item no link de orçamento; selecionar rejuntamento → contador 2 e os dois itens no link; limpar → contador 0 e texto geral. A mensagem é organizada para WhatsApp; não houve clique de envio, transmissão de dados nem contato com o estabelecimento.
+- O simulador **não calcula preço**; não comprova quantidade por serviço, materiais, persistência de lead, confirmação de horário, checkout, pagamentos ou CRM. Não confundir narrativa comercial com capacidade comprovada.
+- Imagens foram anunciadas no DOM, mas autenticidade/proveniência não foi verificada. Garantia, prazos e cobertura são afirmações da referência, não fatos independentes corroborados.
+- `motionObserved=NOT_VERIFIED`; responsividade, tempos, SEO técnico completo, acessibilidade integral e backend não foram auditados. Teste realizado em desktop, não em 390/768/1440.
+
+### B. ROLE_MATRIX — intenção e decisão
+
+| Papel | Pergunta do visitante | Trabalho de decisão | Prioridade | Evidência | Efeito pretendido (não medido) |
+|---|---|---|---|---|---|
+| Orientação | O que resolve e onde? | Reconhecer escopo/localidade | Alta | H1 + proposta local | Reduzir incerteza |
+| Descoberta | Faz o meu serviço? | Filtrar e reconhecer itens | Alta | Seis categorias e respectivas listas | Descobrir ofertas |
+| Redução de risco | Como trabalham? | Entender critérios, proteção e processo | Alta | Diferenciais + etapas declaradas | Confiança sem comprovação de resultados |
+| Suporte à decisão | Posso contratar vários reparos? | Combinar itens e revisar pedido | Alta | Simulador, contador e link dinâmico testados | Qualificar demanda |
+| Viabilidade | Atende meu endereço? | Confirmar região, modalidade e restrições | Alta | Área regional e bairro opcional | Evitar solicitação fora de escopo |
+| Educação | O que preciso saber? | Esclarecer materiais, prazo e contratação | Média | FAQ expansível | Remover dúvidas |
+| Conversão | Como iniciar? | Descrever e preparar solicitação | Alta | Form expresso e CTA flutuante | Menos atrito |
+| Continuidade pós-ação | O que acontece depois? | Orientar sobre avaliação e agendamento | Média | Texto de processo | Não comprovada persistência/entrega |
+
+### C. COMPOSITION_MATRIX — evidência e tradução autoral
+
+| Papel | Tratamento espacial/mídia observado | Densidade, interação e limites da evidência | Tradução candidata (não template) |
+|---|---|---|---|
+| Orientação | Hero contido contrastante; texto e botões na foto, imagem declarada no DOM | Texto dominante no recorte; proporção integral/overlap não medidos | Hierarquia original por marca; indicar serviço e local antes de persuadir |
+| Escopo | Taxonomia em blocos, exemplos textuais, tabs | Densidade alta; navegação por categorias anunciada; efetividade do filtro não testada | Busca tolerante a acento/sinônimos + categorias compatíveis; mobile em lista ou sheet |
+| Confiança | Diferenciais com imagens declaradas | Mistura texto/mídia; ordem e proporção não verificadas em toda a página | Fotografias reais com papel de evidência, identificadas e licenciadas |
+| Orçamento | Lista selecionável + resumo, inputs e CTA | Interativo, denso; seleção, contador e link testados | Compositor contextual, quantidade e requisitos quando úteis; resumo acessível no mobile |
+| FAQ / fechamento | Questões expansíveis + formulário | Contido e textual pelo DOM; detalhe visual não verificado | Respostas e CTA próprios da marca, sem duplicar funil |
+
+### D. RHYTHM_MEDIA_MATRIX — ordem observada, não ordem prescrita
+
+Orientação (CONTRASTED/CONTAINED/TEXT_DOMINANT na foto) → diferenciais (texto e mídia anunciada) → descoberta (DENSE/INTERACTIVE/taxonomia) → processo e localidade (TEXT_DOMINANT/STATIC) → compositor (DENSE/INTERACTIVE) → FAQ (TEXT_DOMINANT/INTERACTIVE) → fechamento (FORM/INTERACTIVE). Níveis de prova: declarações autodeclaradas, interação local comprovada, autenticidade fotográfica e geometria integral NÃO VERIFICADAS. Derivar outra cadência por cliente; não reproduzir a sequência. `derivedMotionCandidate`: feedback de seleção opcional, sem deslocamento em reduced-motion.
+
+### E. ANTI_COPY_MATRIX — USE / ADAPT / REJECT
+
+| Classe | Princípio | Tradução 0WEB | Não copiar / não inferir |
+|---|---|---|---|
+| USE | Catálogo orientado a intenção e seleção múltipla | Serviços canônicos pesquisáveis, preservar itens selecionados ao abrir funil | Texto, taxonomia específica ou assets da JM |
+| ADAPT | Lista converte em solicitação organizada | Reusar contrato terminal e modal do próprio projeto, com revisão explícita e contexto | Link WhatsApp público direto como mecanismo primário, destino da JM, contato cruzado |
+| ADAPT | Assistência à formação do orçamento | Quando houver parâmetros reais aprovados, distinguir estimativa, faixa, serviço sob avaliação; incluir quantidade/unidade/complexidade e condições | Não reproduzir UI nem chamar checklist de calculadora financeira |
+| USE | Processo e localidade reduzem dúvidas | Etapas e regiões reais de cada cliente; FAQ no momento apropriado | Promessas, garantias, prazos ou dados comerciais alheios |
+| REJECT | Aparência/copy/identidade alheia e promessas sem evidência | Cada cliente tem creative brief próprio | Logo, amarelo/azul característico, hero, ordem, medidas, fotos, tipografia, textos ou interações distintivas idênticos |
+| REJECT | Inferir CRM, preço ou checkout de um link | Persistência, disponibilidade e transação só quando realmente comprovadas | Enviar lead sem consentimento, inventar preço, prometer reserva/pagamento |
+
+### F. SCOPE_TRUTH_MATRIX / FRESHNESS_MATRIX
+
+| Campo / escopo | Estado observado na referência | Condição para adoção 0WEB | Fallback e atualização |
+|---|---|---|---|
+| Categorias e serviços | Listados na landing; obras complexas requerem análise | Usar somente escopo real do cliente, limites e diagnóstico quando necessário | Outro/descrever necessidade; revalidar catálogo por responsável |
+| Localidade | Municípios declarados, sem validação independente | Cidade/UF/bairro confirmados; não inferir GPS nem cobertura automática | Consultar disponibilidade; revalidar cobertura antes de prometer |
+| Preço e custos | Sem cálculo monetário observado | Regra comercial versionada/aprovada; material/deslocamento/urgência só se aplicáveis | Sob orçamento, sem valor artificial; revalidar tarifa na origem |
+| Disponibilidade/prazos | Declarados como sujeitos a agendamento | Sem reserva ou promessa sem evidência operacional | ASK_FOR_CURRENT_AVAILABILITY; revalidar antes de confirmação |
+| Contato/garantia/provas | Contato e claims anunciados pela JM | Resolver canal oficial pelo contrato local; evidências atribuíveis ao próprio cliente; demos sem captação | Atualizar quando a fonte mudar; HIDE_UNTIL_REFRESHED para claim duvidoso |
+
+Data de observação: 08/12/2026. Precisão de prazo de expiração não verificada; não inventar TTL. Owner de cada informação no futuro: responsável pelo respectivo projeto, nunca o estabelecimento da referência. Factualidade e privacidade precedem aproveitamento visual.
+
+### G. Evolução proposta: Portfólio Inteligente 360° — 0WEB
+
+**Objetivo:** cada site individual funcionar como ferramenta comercial real, não somente vitrine. O catálogo público em https://0web.com.br/portfolio exibia 112 projetos e 9 segmentos na consulta de 08/12/2026 (contagem observada, não inventário Git validado). Não redesenhar todos automaticamente.
+
+- Engenharia compartilhada: dados/catálogo, busca/filtro, composição de solicitação, quantidades quando pertinentes, estimativa com regras reais, triagem contextual, revisão, consentimento, encaminhamento/registro conforme contrato existente, estados de erro e SEO individual. Cada negócio preserva composição, marca, narrativa, serviço e contato próprios.
+- Entrada pela origem, captura de contexto da página/categoria, cidade/UF/bairro e escolhas explícitas; não perguntar novamente dados confirmados. Sem duplicar motor ou manter soluções concorrentes.
+- Controle de canal conforme `docs/PORTFOLIO_FUNNELS.md`: resolução canônica por cliente, persistência pré-redirecionamento em fluxo ativo, protocolo lead-only quando previsto, revisão e consentimento. Sem envio/lead real em demonstração comercial não autorizada. Nunca usar WhatsApp institucional ou outro cliente como fallback, nem introduzir cofre/infraestrutura nova apenas por esta referência.
+- Integração futura com OTI/EUT é hipótese arquitetural, dependente da inspeção dos contratos, autorização de escopo e isolamento; não presumir base compartilhada, credenciais, dados replicados ou implantação.
+- Candidatos: [Mestre dos Serviços](https://0web.com.br/portfolio/marido-de-aluguel) (piloto proposto: múltiplos reparos, quantidade, contexto e triagem); [LK Alvenaria](https://0web.com.br/portfolio/lk-alvenaria) (etapas e medidas); [Raphael Construções](https://0web.com.br/portfolio/raphael-construcoes) (qualificação de obra). A consulta pública confirma que já há conteúdo/funis e narrativa próprios; preservar e enriquecer, sem impor o padrão visual da JM.
+- Extensões por intenção, não por skin: prestadores (serviço/quantidade/complexidade); restaurantes (cardápio/quantidades/pedido assistido); beleza (procedimento/agendamento solicitado); comércios (catálogo/consulta); construção (etapas/medidas/condições); assistência técnica (sintoma/diagnóstico). Não rotular pedido assistido como checkout.
+
+### H. Roadmap proposto — cinco micro-rodadas, sem autorização implícita de implementação
+
+| Rodada | Entregável | Critério de aceite |
+|---|---|---|
+| R1 | Inventário Git do catálogo, componentes/presets, funil, regras e evidências; lacunas por intenção | Matriz reutilizar/adaptar/não alterar, baseline e responsáveis; não duplicar auditoria |
+| R2 | Primitives compartilhadas somente onde falta capacidade comprovada | Seleção múltipla, ids, quantidades pertinentes, resumo/aprovação, integração canônica, acessibilidade e isolamento testados; sem nova infra |
+| R3 | Piloto incremental Mestre dos Serviços | Preservar marca, conteúdo e rota; serviço contextual, quantidades/custos quando aprovados, revisão, fluxo terminal correto, 390/768/1440 e SSR |
+| R4 | Adaptar capacidades por intenção, primeiro em candidatos com lacuna demonstrada | Provas por projeto/route; identidade autoral; preservar estado comercial e jamais ativar demos por inferência |
+| R5 | Homologação, integração e publicação incremental autorizada | SHA/PR/gates, host efetivo HTTP 200, H1 sem JS, canonical/index/sitemap, descoberta no catálogo, funil/isolamento sem envios reais; indexação Google separada |
+
+Meta de QA para a futura implementação: navegação por teclado, foco/retorno/Escape, texto longo, seleção/remoção/limpeza, combinação de itens, quantidade/unidade e limites, cálculo determinístico somente com tarifa válida, orçamento sob consulta, contexto/UTMs sanitizados, cancelamento sem perder rascunho indevidamente, falha terminal sem destino incorreto, 390/768/1440, reduced-motion, regressão por rota, SEO/SSR e build. Nenhum preço, promessa, avaliação, foto documental ou disponibilidade inventados.
+
+### I. Continuidade e governança
+
+Feito: inspeção da JM, teste de seleção/limpeza e pesquisa comparativa pública da 0WEB; documentação aditiva conforme `0web-portfolio-art-direction` §11–12, `PORTFOLIO_REFERENCE_COMPOSITION_GOVERNANCE_STANDARD` e políticas existentes. Pendente: R1 de implementação (inventário real do runtime Git), autorização de execução e definição do piloto; R2–R5 só após validar necessidade. Não houve alteração funcional, build, deploy, indexação, banco, credencial, uso de Lovable ou captação. As seis matrizes são pesquisa inicial; medidas de composição não observadas permanecem explicitamente não verificadas. Não há autorização para copiar o design, mudar a zona institucional nem substituir capacidades existentes.
+
