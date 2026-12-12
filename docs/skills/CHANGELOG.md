@@ -1882,7 +1882,7 @@ de status e fila de auditoria em `docs/skills/REGISTRY.md`.
 
 ## 2026-12-12 — Distribuição institucional GEO Intelligence 360° (R1)
 
-- **Código:** `0WEB-CHAT-20261212-GEO-CAMPAIGN-DISTRIBUTION-R1`. Tornar a landing GEO encontrável pela Home, menu desktop, menu mobile, rodapé, páginas relacionadas (SEO, Google Meu Negócio, Presença Digital e Marketing Digital) e mapa humano do site.
+- **Código:** `0WEB-CHAT-20261212-GEO-CAMPAIGN-DISTRIBUTION-R1`. Tornar a landing GEO encontrável pela Home, menu desktop, menu mobile, rodapé, páginas dedicadas de Google Meu Negócio e Presença Digital, serviços de SEO e Marketing Digital e mapa humano do site.
 - **Implementação:** bloco destacado na Home com os quatro entregáveis documentados e ressalva sem garantia; cartões independentes do catálogo dinâmico nos menus; links contextuais e navegação direta para a landing.
 - **Atribuição:** helper `geoCampaignHref` padroniza UTMs internas por superfície; âncoras HTML são usadas porque `/posicionamento-ia` responde como documento HTML independente. A landing mantém a passagem das UTMs ao funil dedicado.
 - **Preservado:** PR #622/funil, landing R7, preços, CRM, persistência, consentimento, banco, logo, fontes, tokens e assets. Header/Footer alterados somente por links aditivos; manifesto SHA-256 atualizado.

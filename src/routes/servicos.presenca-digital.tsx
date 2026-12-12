@@ -14,6 +14,7 @@ import coverLocal from "@/assets/cover-local.jpg";
 import { absUrl } from "@/lib/seo";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { ProductActionGate } from "@/components/site/ProductActionGate";
+import { geoCampaignHref } from "@/lib/geo-campaign-links";
 
 const TITLE = "Presença Digital para Empresas · 0WEB · Planos a partir de R$399/mês";
 const DESC =
@@ -416,6 +417,21 @@ function PresencaDigitalPage() {
           </Link>
         </div>
       </section>
+      <section className="border-y border-cyan-500/20 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 py-10 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Estratégia complementar</p>
+            <h2 className="mt-2 text-2xl font-bold">GEO Intelligence 360°</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-200">
+              Prepare a presença da sua empresa para experiências de busca com inteligência artificial por meio de pesquisa, conteúdo e referências públicas. É uma frente complementar, sem garantia de citações ou posições.
+            </p>
+          </div>
+          <a href={geoCampaignHref("service-presenca-digital")} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+            Conhecer GEO <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+
       <Footer />
 </div>
   );

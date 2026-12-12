@@ -36,8 +36,6 @@ const PWE_RELATED_SERVICE_SLUGS = new Set([
 
 const GEO_RELATED_SERVICE_SLUGS = new Set([
   "seo",
-  "google-meu-negocio",
-  "presenca-digital",
   "marketing-digital",
 ]);
 

@@ -17,7 +17,7 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 2. **Menu desktop:** cartão GEO no dropdown Catálogo, separado dos itens dinâmicos do catálogo.
 3. **Menu mobile:** cartão GEO dedicado, também independente do carregamento do catálogo.
 4. **Rodapé:** link direto GEO na coluna Serviços.
-5. **Páginas relacionadas:** chamada contextual nas páginas SEO, Google Meu Negócio, Presença Digital e Marketing Digital.
+5. **Páginas relacionadas:** SEO e Marketing Digital recebem chamada pela rota dinâmica de serviços; Google Meu Negócio e Presença Digital recebem chamadas nas suas páginas dedicadas.
 6. **Mapa humano do site:** seção de campanha em destaque com link para a landing.
 
 ## Atribuição e navegação
