@@ -47,3 +47,9 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 - Aplicado `0web-skill-router`, contrato Git-first, política de execução e padrão aditivo.
 - `0web-experience-design-max` e skills de redesign foram classificados como `NOT_APPLICABLE`: esta rodada é de descoberta, navegação e cross-links; não altera a direção visual da landing nem redesenha a Home.
 - Rollback: revert normal da PR, preservando a campanha e o funil originais.
+
+## Autorização institucional e exceção controlada
+
+- Em 12/12/2026, o responsável aprovou explicitamente a proposta de distribuição GEO (“sim.. faça isso”). A autorização abrange os links comerciais aditivos no Header/Footer e os demais pontos de descoberta desta rodada.
+- A exceção não permite substituir ou redesenhar logo, `BrandLogo`, fontes, tokens, `src/styles.css` ou outros assets institucionais. O manifesto SHA-256 registra somente os dois arquivos protegidos que receberam os links aditivos.
+- A revisão visual da raiz institucional em desktop/tablet/mobile permanece pendente de evidência antes do merge. A thread P1 fica aberta até a conferência.
