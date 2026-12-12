@@ -84,6 +84,10 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
+    const hasErrorMatch = matches.some((match) => {
+      const status = String(match.status);
+      return status === "notFound" || status === "error";
+    });
     const isPwe = matches.some((match) => String(match.routeId) === "/presenca-web-essencial");
     const serviceSlugMatch = matches.find((match) => String(match.routeId) === "/servicos/$slug");
     const serviceSlug = String((serviceSlugMatch?.params as { slug?: string } | undefined)?.slug ?? "");
@@ -107,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       // Google Search Console — verificação de propriedade (0web.com.br)
       { name: "google-site-verification", content: "8T74s_DMPj2w764HA4c_vL7zVpKJU9GU6o2piGK0Fbc" },
+      ...(hasErrorMatch ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
     links: [
       { rel: "stylesheet", href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss },
