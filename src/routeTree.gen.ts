@@ -58,6 +58,7 @@ import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PlanosComparativoRouteImport } from './routes/planos-comparativo'
 import { Route as PoliticaPrivacidadeRouteImport } from './routes/politica-privacidade'
 import { Route as PortifolioRouteImport } from './routes/portifolio'
+import { Route as PosicionamentoIaRouteImport } from './routes/posicionamento-ia'
 import { Route as PresencaDigitalRouteImport } from './routes/presenca-digital'
 import { Route as PresencaWebEssencialRouteImport } from './routes/presenca-web-essencial'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -534,6 +535,11 @@ const PoliticaPrivacidadeRoute = PoliticaPrivacidadeRouteImport.update({
 const PortifolioRoute = PortifolioRouteImport.update({
   id: '/portifolio',
   path: '/portifolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosicionamentoIaRoute = PosicionamentoIaRouteImport.update({
+  id: '/posicionamento-ia',
+  path: '/posicionamento-ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PresencaDigitalRoute = PresencaDigitalRouteImport.update({
@@ -1862,6 +1868,7 @@ export interface FileRoutesByFullPath {
   '/planos-comparativo': typeof PlanosComparativoRoute
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
+  '/posicionamento-ia': typeof PosicionamentoIaRoute
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -2143,6 +2150,7 @@ export interface FileRoutesByTo {
   '/planos-comparativo': typeof PlanosComparativoRoute
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
+  '/posicionamento-ia': typeof PosicionamentoIaRoute
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -2424,6 +2432,7 @@ export interface FileRoutesById {
   '/planos-comparativo': typeof PlanosComparativoRoute
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
+  '/posicionamento-ia': typeof PosicionamentoIaRoute
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -3553,6 +3562,7 @@ export interface RootRouteChildren {
   PlanosComparativoRoute: typeof PlanosComparativoRoute
   PoliticaPrivacidadeRoute: typeof PoliticaPrivacidadeRoute
   PortifolioRoute: typeof PortifolioRoute
+  PosicionamentoIaRoute: typeof PosicionamentoIaRoute
   PresencaDigitalRoute: typeof PresencaDigitalRoute
   PresencaWebEssencialRoute: typeof PresencaWebEssencialRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -4024,6 +4034,13 @@ declare module '@tanstack/react-router' {
       path: '/portifolio'
       fullPath: '/portifolio'
       preLoaderRoute: typeof PortifolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posicionamento-ia': {
+      id: '/posicionamento-ia'
+      path: '/posicionamento-ia'
+      fullPath: '/posicionamento-ia'
+      preLoaderRoute: typeof PosicionamentoIaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/presenca-digital': {
@@ -6063,6 +6080,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlanosComparativoRoute: PlanosComparativoRoute,
   PoliticaPrivacidadeRoute: PoliticaPrivacidadeRoute,
   PortifolioRoute: PortifolioRoute,
+  PosicionamentoIaRoute: PosicionamentoIaRoute,
   PresencaDigitalRoute: PresencaDigitalRoute,
   PresencaWebEssencialRoute: PresencaWebEssencialRoute,
   PrivacidadeRoute: PrivacidadeRoute,
