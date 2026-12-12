@@ -1,5 +1,5 @@
 // Sprint 12 — Hub de cluster temático (/blog/$cluster)
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
@@ -8,6 +8,20 @@ import { findCluster, CLUSTERS, CLUSTER_RELATIONS } from "@/lib/content-taxonomy
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/blog/cluster/$cluster")({
+  beforeLoad: ({ params }) => {
+    const cluster = findCluster(params.cluster);
+    if (!cluster) throw notFound();
+    const target = cluster.relatedServices.find((path) => path.startsWith("/servicos/")) ?? "/servicos";
+    if (target === "/servicos") throw redirect({ to: "/servicos", search: (prev) => prev, statusCode: 301, replace: true });
+    const slug = target.slice("/servicos/".length);
+    throw redirect({
+      to: "/servicos/$slug",
+      params: { slug },
+      search: (prev) => prev,
+      statusCode: 301,
+      replace: true,
+    });
+  },
   loader: ({ params }) => {
     const cluster = findCluster(params.cluster);
     if (!cluster) throw notFound();
