@@ -60,13 +60,36 @@ const schemasOf = (html) => {
   return [...new Set(out)].sort();
 };
 
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+async function fetchWithRedirectEvidence(url) {
+  let currentUrl = url;
+  let redirectStatus = null;
+  let response;
+  for (let hop = 0; hop < 6; hop++) {
+    response = await fetch(currentUrl, { redirect: "manual" });
+    if (!REDIRECT_STATUSES.has(response.status)) break;
+    if (redirectStatus === null) redirectStatus = response.status;
+    const location = response.headers.get("location");
+    if (!location) break;
+    const nextUrl = new URL(location, currentUrl);
+    const baseOrigin = new URL(BASE).origin;
+    currentUrl = nextUrl.origin === "https://0web.com.br" && baseOrigin !== nextUrl.origin
+      ? new URL(`${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`, BASE).toString()
+      : nextUrl.toString();
+    if (hop === 5) throw new Error("redirect excedeu seis saltos");
+  }
+  return { response, finalUrl: currentUrl, redirectStatus };
+}
+
 async function auditRoute(route) {
-  const entry = { route, status: null, redirectedTo: null, canonical: null, robots: null, noindex: false, nofollow: false, schemas: [], problems: [] };
+  const entry = { route, status: null, redirectStatus: null, redirectedTo: null, canonical: null, robots: null, noindex: false, nofollow: false, schemas: [], problems: [] };
   try {
-    const res = await fetch(`${BASE}${route}`, { redirect: "follow" });
+    const { response: res, finalUrl, redirectStatus } = await fetchWithRedirectEvidence(`${BASE}${route}`);
     entry.status = res.status;
-    const finalPath = new URL(res.url).pathname;
-    if (finalPath !== route) entry.redirectedTo = finalPath;
+    entry.redirectStatus = redirectStatus;
+    const finalPath = new URL(finalUrl).pathname;
+    if (finalPath.replace(/\/$/, "") !== route.replace(/\/$/, "")) entry.redirectedTo = finalPath;
     const html = await res.text();
     entry.canonical = canonicalOf(html);
     entry.robots = meta(html, "name", "robots");
@@ -81,6 +104,69 @@ async function auditRoute(route) {
     entry.problems.push(`erro: ${error.message}`);
   }
   return entry;
+}
+
+const EDITORIAL_RETIREMENT_PATH = /^\/(?:blog(?:\/|$)|blog-skyscraper(?:\/|$))/;
+
+async function verifyEditorialRetirement(pathKey) {
+  const sourceUrl = new URL(pathKey, "https://0web.com.br");
+  const sourcePath = sourceUrl.pathname || "/";
+  if (sourcePath === "/rss.xml") {
+    const response = await fetch(`${BASE}${sourcePath}`, { redirect: "manual" });
+    return response.status === 410
+      ? { kind: "gone", source: pathKey, status: 410 }
+      : { kind: "error", source: pathKey, reason: `RSS deveria responder 410; respondeu ${response.status}` };
+  }
+  if (!EDITORIAL_RETIREMENT_PATH.test(sourcePath)) return null;
+
+  const probe = new URL(`${BASE}${sourcePath}`);
+  for (const [key, value] of sourceUrl.searchParams) probe.searchParams.append(key, value);
+  probe.searchParams.set("__indexability_audit", "r2");
+  const response = await fetch(probe, { redirect: "manual" });
+  if (response.status !== 301) {
+    return { kind: "error", source: pathKey, reason: `esperado HTTP 301; recebido ${response.status}` };
+  }
+  const location = response.headers.get("location");
+  if (!location) return { kind: "error", source: pathKey, reason: "HTTP 301 sem Location" };
+
+  const target = new URL(location, probe);
+  const baseOrigin = new URL(BASE).origin;
+  if (target.origin !== baseOrigin && target.origin !== "https://0web.com.br") {
+    return { kind: "error", source: pathKey, reason: "redirect para host externo/não canônico" };
+  }
+  const targetPath = target.pathname.replace(/\/$/, "") || "/";
+  if (targetPath !== "/servicos" && !targetPath.startsWith("/servicos/")) {
+    return { kind: "error", source: pathKey, reason: `destino fora do catálogo de serviços: ${targetPath}` };
+  }
+  if (target.searchParams.get("__indexability_audit") !== "r2") {
+    return { kind: "error", source: pathKey, reason: "query string não preservada no redirect" };
+  }
+
+  // Mesmo quando Location usa o host canônico absoluto, consultar o caminho
+  // no preview sob auditoria — nunca validar acidentalmente a produção antiga.
+  const previewTarget = new URL(`${target.pathname}${target.search}`, BASE);
+  const { response: finalResponse, finalUrl } = await fetchWithRedirectEvidence(previewTarget.toString());
+  if (finalResponse.status !== 200) {
+    return { kind: "error", source: pathKey, reason: `destino ${targetPath} respondeu HTTP ${finalResponse.status}` };
+  }
+  const finalPath = new URL(finalUrl).pathname.replace(/\/$/, "") || "/";
+  const canonical = canonicalOf(await finalResponse.text());
+  if (finalPath !== targetPath || canonical !== `https://0web.com.br${finalPath}`) {
+    return { kind: "error", source: pathKey, reason: `destino não canônico: ${finalPath} / ${canonical ?? "sem canonical"}` };
+  }
+  return { kind: "redirect", source: pathKey, target: finalPath, status: 301 };
+}
+
+async function mapLimit(items, limit, mapper) {
+  const output = new Array(items.length);
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor++;
+      output[index] = await mapper(items[index]);
+    }
+  }));
+  return output;
 }
 
 async function auditRobots() {
@@ -207,17 +293,21 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
     const chg = (from, to) => (String(from ?? "—") === String(to ?? "—") ? String(to ?? "—") : `${from ?? "—"} → **${to ?? "—"}**`);
     const expectedUnpublishedDraft = draftRoutes.has(route)
       && !beforeInventory.has(route) && !afterInventory.has(route);
+    const redirectTarget = y?.redirectedTo?.replace(/\/$/, "") || y?.redirectedTo;
     const delta = classifyIndexabilityDelta(x, y, {
       expectedUnpublishedDraft,
       newDraft: expectedUnpublishedDraft,
       beforeInSitemap: beforeInventory.has(route),
       afterInSitemap: afterInventory.has(route),
+      redirectTargetInSitemap: Boolean(redirectTarget && afterInventory.has(redirectTarget)),
     });
     if (delta.hard) regressions++;
     const observation =
-      delta.schemaDelta < 0
-        ? `schema ${-delta.schemaDelta} menor no preview (não bloqueante; ambiente pode ter override runtime)`
-        : delta.reason || "—";
+      delta.reason?.startsWith("redirect 301 verificado")
+        ? delta.reason
+        : delta.schemaDelta < 0
+          ? `schema ${-delta.schemaDelta} menor no preview (não bloqueante; ambiente pode ter override runtime)`
+          : delta.reason || "—";
     lines.push(
       `| \`${route}\` | ${chg(x?.status, y?.status)} | ${chg(x?.canonical, y?.canonical)} | ${chg(x?.robots, y?.robots)} | ${chg(x?.schemas.length, y?.schemas.length)} | ${delta.hard ? "⚠️ sim" : "não"} | ${observation} |`,
     );
@@ -225,7 +315,25 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
   // Comparar toda a malha XML além dos 100 HTMLs inspecionados.
   // Páginas locais/categorias sem backend entram como pendência explícita;
   // remoção de portfólio/URL estática ou host temporário bloqueia o gate.
-  const sitemapDelta = classifySitemapInventoryDelta(before.sitemap.urls, after.sitemap.urls);
+  const disappearedPaths = [...beforeInventory].filter((p) => !afterInventory.has(p)).sort();
+  const legacyEditorialPaths = disappearedPaths.filter((p) => {
+    const pathname = new URL(p, "https://0web.com.br").pathname.replace(/\/$/, "") || "/";
+    return pathname === "/rss.xml" || EDITORIAL_RETIREMENT_PATH.test(pathname);
+  });
+  const retirementResults = await mapLimit(legacyEditorialPaths, 8, verifyEditorialRetirement);
+  const verifiedRedirects = retirementResults
+    .filter((item) => item?.kind === "redirect")
+    .map(({ source, target }) => ({ source, target }));
+  const verifiedGone = retirementResults
+    .filter((item) => item?.kind === "gone")
+    .map(({ source }) => source);
+  const retirementErrors = retirementResults
+    .filter((item) => item?.kind === "error")
+    .map((item) => `${item.source}: ${item.reason}`);
+  const sitemapDelta = classifySitemapInventoryDelta(before.sitemap.urls, after.sitemap.urls, {
+    verifiedRedirects,
+    verifiedGone,
+  });
   const childErrors = after.sitemap.problems ?? [];
   const deltaPath = path.join(DIR, "indexability-sitemap-diff.json");
   fs.writeFileSync(deltaPath, JSON.stringify({
@@ -233,6 +341,8 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
     beforeBase: before.base,
     afterBase: after.base,
     ...sitemapDelta,
+    verifiedEditorialRetirements: retirementResults.filter((item) => item?.kind === "redirect" || item?.kind === "gone"),
+    retirementErrors,
     childErrors,
   }, null, 2) + "\n");
 
@@ -246,6 +356,7 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
     "| Capitais dinâmicas sem confirmação no preview | — | " + sitemapDelta.dynamicLocal.length + " |",
     "| Categorias dinâmicas sem confirmação no preview | — | " + sitemapDelta.dynamicCategories.length + " |",
     "| URLs estáticas/portfólios desaparecidos | — | " + sitemapDelta.missingProtected.length + " |",
+    "| URLs editoriais aposentadas com redirect/410 comprovado | — | " + (verifiedRedirects.length + verifiedGone.length) + " |",
     "| Hosts não canônicos / duplicatas no preview | — | " +
       (sitemapDelta.nonCanonical.length + sitemapDelta.duplicatePaths.length) + " |",
     "",
@@ -256,14 +367,19 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
   if (sitemapDelta.warnings.length) {
     lines.push("### Publicações dinâmicas a verificar", "", ...sitemapDelta.warnings.map((w) => "- " + w), "");
   }
-  if (sitemapDelta.hardProblems.length || childErrors.length) {
+  if (retirementErrors.length) {
+    lines.push("### Redirecionamentos editoriais não comprovados", "", ...retirementErrors.map((p) => "- " + p), "");
+  }
+  if (sitemapDelta.hardProblems.length || childErrors.length || retirementErrors.length) {
     lines.push("### Regressões bloqueantes de sitemap", "",
-      ...[...sitemapDelta.hardProblems, ...childErrors].map((p) => "- " + p), "");
+      ...[...sitemapDelta.hardProblems, ...retirementErrors, ...childErrors].map((p) => "- " + p), "");
   }
   regressions += sitemapDelta.hardProblems.length + childErrors.length;
   console.log("[sitemap-inventory] antes " + sitemapDelta.beforeCount +
     " · depois " + sitemapDelta.afterCount +
     " · dinamicas sem prova " + sitemapDelta.warnings.length +
+    " · redirects editoriais comprovados " + (verifiedRedirects.length + verifiedGone.length) +
+    " · redirects editoriais não comprovados " + retirementErrors.length +
     " · regressões duras " + (sitemapDelta.hardProblems.length + childErrors.length));
   console.log("[sitemap-inventory] detalhes → " + deltaPath);
   lines.push("", regressions ? `**${regressions} regressão(ões) duras detectada(s).**` : "Nenhuma regressão dura de indexabilidade detectada.");

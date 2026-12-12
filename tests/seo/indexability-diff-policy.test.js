@@ -41,6 +41,26 @@ describe("indexability diff policy", () => {
     expect(classifyIndexabilityDelta(absent, { ...draft, noindex: false, problems: ["ausente do sitemap"] }, options).hard).toBe(true);
   });
 
+
+  it("aceita somente redirect editorial 301 para destino canônico indexável no sitemap", () => {
+    const redirected = {
+      ...base,
+      route: "/blog",
+      redirectedTo: "/servicos",
+      redirectStatus: 301,
+      canonical: "https://0web.com.br/servicos",
+      problems: ["ausente do sitemap"],
+    };
+    const options = { beforeInSitemap: true, redirectTargetInSitemap: true };
+    expect(classifyIndexabilityDelta(base, redirected, options).hard).toBe(false);
+    expect(classifyIndexabilityDelta(base, redirected, options).reason).toContain("redirect 301 verificado");
+    expect(classifyIndexabilityDelta(base, { ...redirected, redirectStatus: 302 }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, redirected, { beforeInSitemap: true, redirectTargetInSitemap: false }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, redirected, { redirectTargetInSitemap: true }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, route: "/portfolio/x" }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, canonical: "https://0web.com.br/blog" }, options).hard).toBe(true);
+  });
+
   it("bloqueia rota removida", () => {
     expect(classifyIndexabilityDelta(base, undefined).hard).toBe(true);
   });
