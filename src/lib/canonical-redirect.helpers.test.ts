@@ -74,7 +74,7 @@ describe("computeCanonicalRedirect — trailing slash (308)", () => {
       redirects: empty,
     });
     expect(d!.status).toBe(308);
-    expect(d!.location).toBe("https://0web.com.br/blog");
+    expect(d!.location).toBe("https://0web.com.br/servicos");
   });
 
   test("does not strip root", () => {

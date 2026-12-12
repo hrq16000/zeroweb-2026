@@ -38,6 +38,10 @@
 
 A reorganização dos menus desktop/mobile e dos links do rodapé foi autorizada pelo responsável como parte desta frente. A alteração limita-se a rótulos e destinos de navegação: não redesenha nem substitui logo, BrandLogo, fontes, tokens, CSS, dimensões ou identidade visual. Como Header.tsx e Footer.tsx pertencem à zona institucional protegida, seus hashes SHA-256 são atualizados no manifesto somente para registrar esta alteração de navegação autorizada; o gate de integridade permanece ativo.
 
+## Tratamento dos blueprints Skyscraper
+
+O calendário Skyscraper contém 24 blueprints editoriais, não 24 artigos finais. O renderer gera prosa genérica por template, linhas de tabela de placeholder e instruções explícitas para inserir dados reais antes de publicar. Por isso, esses blueprints não são incorporados como conteúdo público concluído nesta R1: as URLs antigas redirecionam para o serviço canônico do pilar, enquanto os registros versionados permanecem disponíveis para produção editorial futura. Isso evita expor conteúdo incompleto ou estatísticas sem validação.
+
 ## Validação exigida
 
 - Testar todos os 30 artigos com associação válida a serviço.
