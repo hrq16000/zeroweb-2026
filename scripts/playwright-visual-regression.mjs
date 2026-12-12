@@ -352,6 +352,18 @@ async function capture(context, route, viewport) {
     }
     await page.waitForTimeout(settleMs);
     await page.evaluate(HIDE_FIXED_LAYERS).catch(() => {});
+    if (route.name === "home") {
+      const geoSection = page.locator('section[aria-labelledby="home-geo-campaign-title"]');
+      if (await geoSection.count() !== 1) throw new Error("seção GEO da Home ausente para revisão visual");
+      await geoSection.screenshot({
+        path: join(outDir, "home-geo-campaign-" + viewport.name + ".png"),
+        animations: "disabled",
+        timeout: routeTimeout,
+      });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      console.log("[visual] seção GEO capturada " + viewport.width + "x" + viewport.height);
+    }
     let buffer = await page.screenshot({ timeout: routeTimeout, animations: "disabled" });
     let currentPng = PNG.sync.read(buffer);
     const longPage = await page

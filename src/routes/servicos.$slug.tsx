@@ -20,6 +20,7 @@ import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
 import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { geoCampaignHref } from "@/lib/geo-campaign-links";
 
 const RelatedServicesCarousel = lazy(() =>
   import("@/components/site/RelatedServicesCarousel").then(({ RelatedServicesCarousel }) => ({ default: RelatedServicesCarousel })),
@@ -33,6 +34,11 @@ const PWE_RELATED_SERVICE_SLUGS = new Set([
   "marketing-digital",
   "gestao-redes-sociais",
   "automacao-com-ia",
+]);
+
+const GEO_RELATED_SERVICE_SLUGS = new Set([
+  "seo",
+  "marketing-digital",
 ]);
 
 // Garante que toda Offer emitida no JSON-LD tenha priceValidUntil + seller,
@@ -233,6 +239,7 @@ function ServicePage() {
   const { slug } = Route.useParams();
   const geoSet = new Set(GEO_SERVICE_SLUGS);
   const showPweCrossLink = PWE_RELATED_SERVICE_SLUGS.has(slug);
+  const showGeoCampaignCrossLink = GEO_RELATED_SERVICE_SLUGS.has(slug);
   type AiItem = Awaited<ReturnType<typeof import("@/lib/services-public.functions").listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
   const relatedRef = useRef<HTMLDivElement | null>(null);
@@ -684,6 +691,20 @@ function ServicePage() {
                 <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/30 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   Conhecer pacote <ArrowRight className="h-4 w-4" />
                 </Link>
+              </aside>
+            ) : null}
+            {showGeoCampaignCrossLink ? (
+              <aside className="mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-slate-950 to-blue-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Estratégia complementar</p>
+                  <h3 className="mt-2 text-xl font-bold">GEO Intelligence 360°</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                    Conheça uma estratégia complementar de pesquisa, conteúdo e referências públicas para ampliar a preparação da sua empresa para experiências de busca com inteligência artificial. Não substitui SEO nem garante citações ou posições.
+                  </p>
+                </div>
+                <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                  Conhecer GEO <ArrowRight className="h-4 w-4" />
+                </a>
               </aside>
             ) : null}
             <div className="mt-10 flex justify-center">

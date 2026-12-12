@@ -184,6 +184,15 @@ describe("escopo seguro da regressão visual", () => {
   test("navegação institucional mede somente Home e índice do portfólio", () => {
     const navFiles = [
       "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
+      "docs/skills/CHANGELOG.md",
+      "docs/0WEB_GEO_CAMPAIGN_DISTRIBUTION_R1_20261212.md",
+      "src/lib/geo-campaign-links.ts",
+      "src/lib/geo-campaign-links.test.ts",
+      "src/routes/servicos.$slug.tsx",
+      "src/routes/servicos.google-meu-negocio.tsx",
+      "src/routes/servicos.presenca-digital.tsx",
+      "src/components/site/home-agency-motion.css",
+      "scripts/playwright-visual-regression.mjs",
       "src/components/site/Header.tsx",
       "src/components/site/Footer.tsx",
       "src/config/brand-integrity.json",

@@ -14,6 +14,7 @@ const GlobalSearch = lazy(() =>
 );
 import logoAsset from "@/assets/logo-0web.png.asset.json";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
+import { geoCampaignHref } from "@/lib/geo-campaign-links";
 
 // Desktop nav (Cases, Planos, FAQ ficam só no footer — Header enxuto)
 const desktopNav: { to: string; label: string }[] = [
@@ -160,7 +161,7 @@ export function Header() {
               onClick={() => setServicesOpen(false)}
             >
               Catálogo
-              {menuServices.length > 0 && <ChevronDown className="w-3.5 h-3.5" />}
+              <ChevronDown className="w-3.5 h-3.5" />
             </Link>
             <AnimatePresence>
               {servicesOpen && (
@@ -197,6 +198,17 @@ export function Header() {
                       </span>
                       <ArrowRight className="h-4 w-4 text-primary" />
                     </Link>
+                    <a
+                      href={geoCampaignHref("header-desktop-menu")}
+                      onClick={() => setServicesOpen(false)}
+                      className="col-span-2 mt-2 flex items-center justify-between rounded-xl border border-cyan-400/30 bg-gradient-to-r from-slate-950 to-blue-950 px-3 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/60 hover:from-slate-900"
+                    >
+                      <span>
+                        <span className="block">GEO Intelligence 360°</span>
+                        <span className="block text-[10px] font-normal uppercase tracking-wider text-cyan-100/80">Posicionamento nas buscas com IA</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-cyan-200" />
+                    </a>
                     <Link
                       to="/servicos"
                       onClick={() => setServicesOpen(false)}
@@ -402,6 +414,18 @@ export function Header() {
                   </span>
                   <ArrowRight className="h-4 w-4 text-primary" />
                 </Link>
+
+                <a
+                  href={geoCampaignHref("header-mobile-menu")}
+                  onClick={() => setOpen(false)}
+                  className="mx-2 mt-2 flex items-center justify-between rounded-xl border border-cyan-400/30 bg-gradient-to-r from-slate-950 to-blue-950 px-3 py-3 text-sm font-semibold text-white transition hover:border-cyan-300/60"
+                >
+                  <span>
+                    <span className="block">GEO Intelligence 360°</span>
+                    <span className="block text-[10px] font-normal uppercase tracking-wider text-cyan-100/80">Posicionamento nas buscas com IA</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-cyan-200" />
+                </a>
 
                 <div className="h-px bg-border my-2" />
 
