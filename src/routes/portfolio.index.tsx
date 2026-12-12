@@ -347,7 +347,7 @@ const LEGACY_PORTFOLIO_ITEMS = [
 // O registro canônico controla identidade e descoberta; estes campos visuais
 // históricos serão migrados para o catálogo no ciclo de conteúdo.
 type LegacyItem = (typeof LEGACY_PORTFOLIO_ITEMS)[number];
-type CatalogItem = (typeof portfolioCatalog)[number];
+type CatalogItem = (typeof portfolioCatalog)[number] & { referenceVisible?: boolean };
 type PortfolioItem = Partial<LegacyItem> &
   CatalogItem & {
     id: string;

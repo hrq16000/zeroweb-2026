@@ -59,7 +59,12 @@ describe("portfolio reference visibility", () => {
     expect(hidden.indexable).toBe(false);
     expect(hidden.robots).toBe("noindex,nofollow");
 
-    const visible = applyPortfolioRuntime(base, { referenceVisible: true } as any);
+    const visible = applyPortfolioRuntime(base, {
+      lifecycle: "published",
+      published: true,
+      referenceVisible: true,
+      contentVersion: 0,
+    } as any);
     expect(visible.indexable).toBe(true);
     expect(visible.robots).toContain("index,follow");
   });
