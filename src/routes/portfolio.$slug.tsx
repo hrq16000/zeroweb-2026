@@ -476,10 +476,14 @@ const CarecasInfotecPage = lazy(() =>
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
-    const [{ findPortfolioPrototype }, { VERTICALS }] = await Promise.all([
+    const [{ findPortfolioPrototype }, { VERTICALS }, { default: portfolioCatalog }] = await Promise.all([
       import("@/lib/portfolio-site-registry"),
       import("./sites.$vertical"),
+      import("@/config/portfolio-catalog.json"),
     ]);
+    const catalogItem = (portfolioCatalog as unknown as { slug: string; referenceVisible?: boolean }[])
+      .find((entry) => entry.slug === params.slug);
+    const referenceVisible = catalogItem?.referenceVisible !== false;
     const site = findPortfolioPrototype(params.slug);
     // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -497,11 +501,11 @@ export const Route = createFileRoute("/portfolio/$slug")({
         managed = null;
       }
       if (!managed) throw notFound();
-      return { vertical: undefined, slug: params.slug, overrides: null, managed, visualFixture: false };
+      return { vertical: undefined, slug: params.slug, overrides: null, managed, referenceVisible: true, visualFixture: false };
     }
     // Nenhum acesso ao Lovable Cloud é necessário para renderizar o brechó.
     if (params.slug === "dona-garimpeira-brecho") {
-      return { vertical, slug: params.slug, overrides: null, managed: null, visualFixture: false };
+      return { vertical, slug: params.slug, overrides: null, managed: null, referenceVisible, visualFixture: false };
     }
     // Overrides administráveis (admin → banco → runtime). Falha vira null:
     // a página do cliente nunca depende do banco para renderizar.
@@ -515,7 +519,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
     } catch {
       overrides = null;
     }
-    return { vertical, slug: params.slug, overrides, managed: null, visualFixture: visualFixtureRequested && Boolean(overrides) };
+    return { vertical, slug: params.slug, overrides, managed: null, referenceVisible, visualFixture: visualFixtureRequested && Boolean(overrides) };
   },
   head: async ({ loaderData }) => {
     const [{ default: portfolioCatalog }, { isPublicPortfolioDemo }] = await Promise.all([
@@ -866,7 +870,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
         lifecycle: editorialIndexable || prototype?.indexable === false ? "draft" : "published",
         published: !editorialIndexable && prototype?.indexable !== false,
         indexable: prototype?.indexable !== false,
-        referenceVisible: catalogItem?.referenceVisible !== false,
+        referenceVisible: loaderData?.overrides?.referenceVisible ?? loaderData?.referenceVisible ?? true,
         editorialIndexable,
       },
       loaderData?.overrides ?? null,
@@ -1495,7 +1499,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
 });
 
 function PortfolioPrototypePage() {
-  const { vertical, slug, overrides, managed } = Route.useLoaderData();
+  const { vertical, slug, overrides, managed, referenceVisible } = Route.useLoaderData();
   const effective = applyPortfolioRuntime(
     {
       slug,
@@ -1503,7 +1507,7 @@ function PortfolioPrototypePage() {
       description: "",
       canonicalUrl: `https://0web.com.br/portfolio/${slug}`,
       socialImage: "",
-      referenceVisible: overrides?.referenceVisible ?? (portfolioCatalog.find((item) => item.slug === slug)?.referenceVisible !== false),
+      referenceVisible: overrides?.referenceVisible ?? referenceVisible,
     },
     overrides,
   );
