@@ -215,7 +215,6 @@ function PortfolioAdminDetail() {
       const res = await setReferenceVisibility({ data: { slug, visible: next } });
       setProject(res.project as MergedProject);
       setMessage(next ? "Portfólio reexibido nas referências públicas." : "Portfólio oculto das referências públicas; página e conteúdo preservados.");
-      await fetchData();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Falha ao alterar visibilidade pública");
     } finally {

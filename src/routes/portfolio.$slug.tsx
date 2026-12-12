@@ -1497,7 +1497,14 @@ export const Route = createFileRoute("/portfolio/$slug")({
 function PortfolioPrototypePage() {
   const { vertical, slug, overrides, managed } = Route.useLoaderData();
   const effective = applyPortfolioRuntime(
-    { slug, title: "", description: "", canonicalUrl: `https://0web.com.br/portfolio/${slug}`, socialImage: "" },
+    {
+      slug,
+      title: "",
+      description: "",
+      canonicalUrl: `https://0web.com.br/portfolio/${slug}`,
+      socialImage: "",
+      referenceVisible: overrides?.referenceVisible ?? (portfolioCatalog.find((item) => item.slug === slug)?.referenceVisible !== false),
+    },
     overrides,
   );
   // Composição autoral (padrão para projetos novos) ou Blueprint legado dos
