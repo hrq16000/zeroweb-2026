@@ -7,13 +7,14 @@ type Props = {
   /** Slug do post — usado como origem padrão do CTA. */
   postSlug: string;
   pagePath: string;
+  serviceSlug?: string;
 };
 
 /**
  * Renderiza o corpo do post como texto puro (sem HTML arbitrário) e converte
  * o marcador `{{contact_cta ...}}` em um CTA funnel-first.
  */
-export function BlogContent({ content, postSlug, pagePath }: Props) {
+export function BlogContent({ content, postSlug, pagePath, serviceSlug }: Props) {
   const segments = useMemo(
     () => parseBlogContent(content, `blog_${postSlug}`),
     [content, postSlug],
@@ -29,12 +30,14 @@ export function BlogContent({ content, postSlug, pagePath }: Props) {
         ) : (
           <div key={`c-${i}`} className="my-8 flex justify-center" data-testid="blog-inline-cta">
             <FunnelCTAButton
-              pageType="post"
+              pageType={serviceSlug ? "service" : "post"}
+              serviceSlug={serviceSlug}
               intent={{
                 purpose: seg.purpose,
                 source: seg.source,
                 pagePath,
                 placement: "article",
+                serviceSlug,
               }}
               label={seg.label}
               location={seg.source}
