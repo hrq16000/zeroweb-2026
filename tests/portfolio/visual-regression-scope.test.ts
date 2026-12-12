@@ -192,6 +192,7 @@ describe("escopo seguro da regressão visual", () => {
       "src/routes/servicos.google-meu-negocio.tsx",
       "src/routes/servicos.presenca-digital.tsx",
       "src/components/site/home-agency-motion.css",
+      "scripts/playwright-visual-regression.mjs",
       "src/components/site/Header.tsx",
       "src/components/site/Footer.tsx",
       "src/config/brand-integrity.json",

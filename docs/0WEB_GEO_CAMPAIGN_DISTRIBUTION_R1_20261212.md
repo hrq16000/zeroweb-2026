@@ -63,3 +63,9 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 
 - O CI identificou três violações `color-contrast` preexistentes na faixa decorativa da Home (`.ha-rail-track > span:nth-child(1,3,5)`), também registradas na issue #618. A correção mínima substitui a mistura de 13% do foreground por `var(--foreground)`, preservando a tipografia, movimento, layout e cores de destaque.
 - A allowlist institucional inclui somente `src/components/site/home-agency-motion.css` para manter o escopo visual em Home/índice; o teste de acessibilidade continua obrigatório. A regressão tablet de Panificadora Doce Coração permanece fora desta PR.
+
+## Evidência visual direcionada da campanha
+
+- A comparação histórica da Home aponta drift anterior ao GEO: a baseline armazenada ainda mostra o hero antigo, enquanto o HEAD de `main` já contém o hero institucional atual. Nenhuma baseline ou threshold foi alterado nesta PR.
+- O runner visual agora captura separadamente a seção `home-geo-campaign-title` em desktop (1280×900), tablet (834×1112) e mobile (393×852), além da comparação histórica padrão. As imagens `home-geo-campaign-*.png` permitem revisão direta da peça nova sem mascarar o drift existente.
+- A revisão visual manual da seção GEO permanece pendente até inspeção desses três artefatos do CI.

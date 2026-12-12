@@ -119,6 +119,7 @@ const INSTITUTIONAL_NAV_ALLOWED_FILES = new Set([
   "src/routes/servicos.google-meu-negocio.tsx",
   "src/routes/servicos.presenca-digital.tsx",
   "src/components/site/home-agency-motion.css",
+  "scripts/playwright-visual-regression.mjs",
   ".github/workflows/lighthouse.yml",
   ".github/workflows/portfolio-gates.yml",
   ".lighthouserc.cjs",
