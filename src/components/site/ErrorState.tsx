@@ -1,7 +1,6 @@
 import { AlertTriangle, Home, RefreshCw, ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/site/BrandLogo";
-import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
 export type ErrorStateKind = "403" | "404" | "500";
 
@@ -113,17 +112,12 @@ export function ErrorState({ kind, title, description, onRetry, diagnostics }: E
             >
               Explorar serviços
             </a>
-            <FunnelCTAButton
-              intent={{
-                purpose: "commercial",
-                source: `error_${kind}`,
-                pagePath: typeof window === "undefined" ? "/" : window.location.pathname,
-                placement: "error-state",
-              }}
-              label="Iniciar atendimento"
-              location={`error_${kind}`}
+            <a
+              href="/contato"
               className="inline-flex min-h-11 items-center rounded-full border border-primary/30 bg-primary/5 px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
-            />
+            >
+              Iniciar atendimento
+            </a>
           </div>
 
           {diagnostics ? (
