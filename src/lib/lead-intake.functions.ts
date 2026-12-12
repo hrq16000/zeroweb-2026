@@ -88,7 +88,10 @@ async function persistPublicLead(data: PublicLeadInput) {
 /** Generic legacy intake for existing portfolio funnels; behavior preserved for other clients. */
 export const submitPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
-  .handler(async ({ data }) => persistPublicLead(data));
+  .handler(async ({ data }) => {
+    // The shared persistence helper writes through the server-only supabaseAdmin client.
+    return persistPublicLead(data);
+  });
 
 const geoAnswersSchema = z.object({
   companyName: z.string().trim().min(1).max(200),
