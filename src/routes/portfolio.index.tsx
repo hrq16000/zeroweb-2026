@@ -185,6 +185,15 @@ const SEGMENT_LABELS: Record<string, string> = {
   servicos: "Serviços",
 };
 
+// A navegação nasce exclusivamente dos segmentos efetivamente cadastrados no
+// catálogo canônico; nenhum ramo aparece apenas como hipótese editorial.
+const PUBLIC_CATALOG_SOURCE = portfolioCatalog.filter(isPublicPortfolioCatalogItem);
+const CATEGORIES = [
+  { id: "todos", label: "Todos os Projetos" },
+  ...Array.from(new Set(PUBLIC_CATALOG_SOURCE.map((item) => item.segment)))
+    .sort((a, b) => (SEGMENT_LABELS[a] ?? a).localeCompare(SEGMENT_LABELS[b] ?? b, "pt-BR"))
+    .map((id) => ({ id, label: SEGMENT_LABELS[id] ?? id.replace(/-/g, " ") })),
+];
 
 const LEGACY_PORTFOLIO_ITEMS = [
   {
@@ -347,7 +356,7 @@ const LEGACY_PORTFOLIO_ITEMS = [
 // O registro canônico controla identidade e descoberta; estes campos visuais
 // históricos serão migrados para o catálogo no ciclo de conteúdo.
 type LegacyItem = (typeof LEGACY_PORTFOLIO_ITEMS)[number];
-type CatalogItem = (typeof portfolioCatalog)[number];
+type CatalogItem = (typeof portfolioCatalog)[number] & { referenceVisible?: boolean };
 type PortfolioItem = Partial<LegacyItem> &
   CatalogItem & {
     id: string;
@@ -405,6 +414,9 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = portfolioCatalog.map((canonical) => {
   } as PortfolioItem;
 });
 
+// Apenas revisões privadas ficam fora da vitrine; demos editoriais autorizadas entram.
+const PUBLIC_PORTFOLIO_ITEMS = PORTFOLIO_ITEMS.filter(isPublicPortfolioCatalogItem);
+
 // Projetos com rota própria publicada que ainda não constam no catálogo
 // canônico. Entram na vitrine e na busca sem alterar o registro canônico.
 const STANDALONE_ITEMS = (portfolioCatalogStandalone as unknown as (CatalogItem & { canonicalPath?: string })[])
@@ -413,13 +425,7 @@ const STANDALONE_ITEMS = (portfolioCatalogStandalone as unknown as (CatalogItem 
     (item) =>
       ({ ...item, id: item.slug, slug: item.canonicalPath ?? `/portfolio/${item.slug}`, category: item.segment }) as PortfolioItem,
   );
-
-function getVisiblePortfolioItems(referenceVisibility: Record<string, boolean> = {}): PortfolioItem[] {
-  return [...PORTFOLIO_ITEMS, ...STANDALONE_ITEMS].filter((item) => {
-    const referenceVisible = referenceVisibility[item.id] ?? item.referenceVisible !== false;
-    return isPublicPortfolioCatalogItem({ ...item, referenceVisible });
-  });
-}
+const PUBLIC_STANDALONE_ITEMS = STANDALONE_ITEMS.filter(isPublicPortfolioCatalogItem);
 
 
 type PortfolioSearch = {
@@ -431,20 +437,14 @@ type PortfolioSearch = {
 };
 
 export const Route = createFileRoute("/portfolio/")({
-  // Projetos gerenciados e overrides de visibilidade entram no SSR sem alterar o registry.
+  // Projetos criados pelo painel entram no catálogo sem edição de JSON.
   loader: async () => {
     try {
-      const [{ listPublishedManagedProjects }, { getPortfolioReferenceVisibilityOverrides }] = await Promise.all([
-        import("@/lib/portfolio-managed.functions"),
-        import("@/lib/portfolio-runtime.functions"),
-      ]);
-      const [managed, referenceVisibility] = await Promise.all([
-        listPublishedManagedProjects(),
-        getPortfolioReferenceVisibilityOverrides(),
-      ]);
-      return { managed, referenceVisibility };
+      const { listPublishedManagedProjects } = await import("@/lib/portfolio-managed.functions");
+      const managed = await listPublishedManagedProjects();
+      return { managed };
     } catch {
-      return { managed: [] as ManagedProject[], referenceVisibility: {} as Record<string, boolean> };
+      return { managed: [] as ManagedProject[] };
     }
   },
   validateSearch: (search: Record<string, unknown>): PortfolioSearch => {
@@ -456,13 +456,12 @@ export const Route = createFileRoute("/portfolio/")({
     if (typeof search.type === "string") parsed.type = search.type;
     return parsed;
   },
-  head: ({ match, loaderData }: any) => {
+  head: ({ match }: any) => {
     const query = typeof match?.search?.q === "string" ? match.search.q.trim().slice(0, 60) : "";
     const TITLE_Q = query ? `${query} — projetos no portfólio da 0WEB` : TITLE;
     const DESC_Q = query
       ? `Resultados para "${query}" no portfólio da 0WEB: sites de clientes reais, com serviços de criação de site, SEO local e landing pages.`
       : DESC;
-    const visibleItems = getVisiblePortfolioItems(loaderData?.referenceVisibility ?? {});
     return {
     meta: [
       { title: TITLE_Q },
@@ -504,7 +503,7 @@ export const Route = createFileRoute("/portfolio/")({
           itemListNode(
             `${URL}#projetos`,
             "Projetos publicados pela 0WEB",
-            visibleItems.map((i) => ({ url: `https://0web.com.br${i.slug}`, name: i.title })),
+            [...PUBLIC_PORTFOLIO_ITEMS, ...PUBLIC_STANDALONE_ITEMS].map((i) => ({ url: `https://0web.com.br${i.slug}`, name: i.title })),
           ),
           breadcrumbNode([
             { name: "Início", path: "/" },
@@ -523,11 +522,12 @@ function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState(routeSearch.segment ?? "todos");
   const [activeBranch, setActiveBranch] = useState(routeSearch.ramo ?? "todos");
   const [search, setSearch] = useState(routeSearch.q ?? "");
-  const { managed, referenceVisibility } = Route.useLoaderData();
+  const { managed } = Route.useLoaderData();
   const catalogItems = useMemo<PortfolioItem[]>(
     () => [
-      ...getVisiblePortfolioItems(referenceVisibility),
-      ...managed.filter((project) => referenceVisibility[project.slug] !== false).map((project) => ({
+      ...PUBLIC_PORTFOLIO_ITEMS,
+      ...PUBLIC_STANDALONE_ITEMS,
+      ...managed.map((project) => ({
         slug: `/portfolio/${project.slug}`,
         clientKey: project.clientKey,
         title: project.displayName,
@@ -546,16 +546,7 @@ function PortfolioPage() {
         category: project.segment || "servicos",
       })) as unknown as PortfolioItem[],
     ],
-    [managed, referenceVisibility],
-  );
-  const categories = useMemo(
-    () => [
-      { id: "todos", label: "Todos os Projetos" },
-      ...Array.from(new Set(catalogItems.map((item) => item.category)))
-        .sort((a, b) => (SEGMENT_LABELS[a] ?? a).localeCompare(SEGMENT_LABELS[b] ?? b, "pt-BR"))
-        .map((id) => ({ id, label: SEGMENT_LABELS[id] ?? id.replace(/-/g, " ") })),
-    ],
-    [catalogItems],
+    [managed],
   );
   const crawlablePublishedItems = useMemo(
     () =>
@@ -778,7 +769,7 @@ function PortfolioPage() {
                     onChange={(e) => setActiveCategory(e.target.value)}
                     className="h-9 truncate rounded-lg border border-border bg-background px-2.5 text-xs text-foreground sm:h-10 sm:text-sm lg:h-12 lg:min-w-44 lg:rounded-xl lg:px-4"
                   >
-                    {categories.map((cat) => (
+                    {CATEGORIES.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.id === "todos" ? "Todos os segmentos" : cat.label}
                       </option>
@@ -1190,7 +1181,7 @@ function PortfolioPage() {
                 Páginas regionais com os sites publicados em cada local.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {portfolioCityHubs(referenceVisibility).map((hub) => (
+                {portfolioCityHubs().map((hub) => (
                   <li key={hub.slug}>
                     <Link
                       to="/portfolio-em/$local"
