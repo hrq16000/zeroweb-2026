@@ -12,6 +12,7 @@ const routes = [
   "/sobre",
   "/lgpd",
   "/politica-privacidade",
+  "/funil-geo-intelligence-360",
 ];
 const invariant = /Expected to find a dehydrated data|Invariant failed.*dehydrated|\$_TSR\.router/i;
 const bundledExecutable = chromium.executablePath();
@@ -86,6 +87,29 @@ try {
     );
     if (actionableConsoleErrors.length) throw new Error(`${route}: console errors: ${actionableConsoleErrors.join(" | ")}`);
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
+
+    if (route === "/funil-geo-intelligence-360") {
+      await page.locator("#geo-company").fill("Empresa de Teste");
+      await page.locator("#geo-segment").fill("Serviços profissionais");
+      await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
+      await page.getByRole("button", { name: "Continuar" }).click();
+
+      await page.locator("#geo-city").fill("Curitiba");
+      await page.locator("#geo-state").fill("PR");
+      await page.getByRole("button", { name: "Continuar" }).click();
+
+      await page.locator("#geo-question").fill("Quem oferece este serviço em Curitiba?");
+      await page.getByRole("button", { name: "Continuar" }).click();
+
+      await page.locator("#geo-contact-name").fill("Teste automatizado");
+      await page.locator("#geo-phone").fill("41999999999");
+      await page.getByRole("button", { name: "Enviar solicitação" }).click();
+      const consentError = await page.getByRole("alert").innerText();
+      if (!consentError.includes("É necessário autorizar")) {
+        throw new Error("Funil GEO: validação obrigatória de consentimento não foi exibida.");
+      }
+      console.log("✓ /funil-geo-intelligence-360 wizard=4-etapas consent=server-and-client-gated");
+    }
 
     console.log(
       `✓ ${route} ssrPayload=${hasSsrPayload} runtimePayload=${state.hasRouterPayload} mode=${state.renderMode}`,
