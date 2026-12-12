@@ -8,12 +8,9 @@ import {
   Check,
   CheckCircle2,
   CircleHelp,
-  Globe2,
   Loader2,
-  MapPin,
   ShieldCheck,
   Sparkles,
-  Target,
 } from "lucide-react";
 import { submitPublicLead } from "@/lib/lead-intake.functions";
 import { dispatchCrmLead } from "@/lib/crm-intake.functions";
@@ -50,6 +47,7 @@ const INITIAL_ANSWERS: GeoIntelligenceFormAnswers = {
   objective: "Ser encontrado por clientes que procuram o que vendo",
   digitalPresence: [],
   contactName: "",
+  consent: false,
   email: "",
   phone: "",
 };
@@ -87,7 +85,7 @@ function GeoIntelligenceFunnelPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submission, setSubmission] = useState<{ leadId: string; notified: boolean } | null>(null);
 
-  const update = <K extends keyof GeoIntelligenceFormAnswers>(
+  const update = <K extends keyof GeoIntelligenceFormAnswers,>(
     key: K,
     value: GeoIntelligenceFormAnswers[K],
   ) => setAnswers((current) => ({ ...current, [key]: value }));
@@ -112,6 +110,14 @@ function GeoIntelligenceFunnelPage() {
       }
       if (!hasGeoIntelligenceContact(answers)) {
         setError("Informe pelo menos um canal de retorno: WhatsApp ou e-mail.");
+        return false;
+      }
+      if (answers.email.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(answers.email.trim())) {
+        setError("Confira o formato do e-mail informado.");
+        return false;
+      }
+      if (answers.phone.trim() && answers.phone.replace(/\\D/g, "").length < 10) {
+        setError("Informe um WhatsApp com DDD.");
         return false;
       }
       if (!answers.consent) {
