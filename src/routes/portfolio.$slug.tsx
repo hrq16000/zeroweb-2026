@@ -866,6 +866,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
         lifecycle: editorialIndexable || prototype?.indexable === false ? "draft" : "published",
         published: !editorialIndexable && prototype?.indexable !== false,
         indexable: prototype?.indexable !== false,
+        referenceVisible: catalogItem?.referenceVisible !== false,
         editorialIndexable,
       },
       loaderData?.overrides ?? null,

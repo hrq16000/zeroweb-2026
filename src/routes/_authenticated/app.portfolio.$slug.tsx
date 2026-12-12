@@ -7,6 +7,7 @@ import {
   savePortfolioAdminProject,
   setPortfolioAdminArchived,
   setPortfolioAdminPublication,
+  setPortfolioAdminReferenceVisibility,
   uploadPortfolioAdminAsset,
 } from "@/lib/portfolio-admin.functions";
 import type { MergedProject } from "@/lib/portfolio-admin";
@@ -131,6 +132,7 @@ function PortfolioAdminDetail() {
   const save = useServerFn(savePortfolioAdminProject);
   const publish = useServerFn(setPortfolioAdminPublication);
   const archive = useServerFn(setPortfolioAdminArchived);
+  const setReferenceVisibility = useServerFn(setPortfolioAdminReferenceVisibility);
   const upload = useServerFn(uploadPortfolioAdminAsset);
 
   const [project, setProject] = useState<MergedProject | null>(null);
@@ -205,6 +207,22 @@ function PortfolioAdminDetail() {
     }
   };
 
+  const onReferenceVisibility = async (next: boolean) => {
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const res = await setReferenceVisibility({ data: { slug, visible: next } });
+      setProject(res.project as MergedProject);
+      setMessage(next ? "Portfólio reexibido nas referências públicas." : "Portfólio oculto das referências públicas; página e conteúdo preservados.");
+      await fetchData();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Falha ao alterar visibilidade pública");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const onArchive = async (next: boolean) => {
     setBusy(true);
     try {
@@ -270,7 +288,7 @@ function PortfolioAdminDetail() {
         <div>
           <h1 className="font-display text-2xl font-bold md:text-3xl">{project.displayName}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            /portfolio/{project.slug} · versão {project.contentVersion} · {project.lifecycleStatus}
+            /portfolio/{project.slug} · versão {project.contentVersion} · {project.lifecycleStatus} · {project.referenceVisible ? "visível nas referências" : "oculto das referências"}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -289,6 +307,14 @@ function PortfolioAdminDetail() {
             className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium disabled:opacity-50"
           >
             {project.published ? "Despublicar" : "Publicar"}
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void onReferenceVisibility(!project.referenceVisible)}
+            className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium disabled:opacity-50"
+          >
+            {project.referenceVisible ? "Ocultar das referências" : "Exibir nas referências"}
           </button>
           <button
             type="button"
