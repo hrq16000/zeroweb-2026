@@ -1,15 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 
-// Cada URL pública permanece no seu sitemap especializado; o pages.xml
-// é reservado a URLs não cobertas pelos mapas temáticos.
+// Cada URL pública ativa permanece no seu sitemap especializado; o pages.xml
+// é reservado a URLs não cobertas pelos mapas temáticos. URLs editoriais antigas foram aposentadas na R1.
 const pages = readFileSync(new URL("../../src/routes/sitemap-pages[.]xml.ts", import.meta.url), "utf8");
 const sitemapOwners = [
   ["/criacao-de-site-institucional", "sitemap-institucional[.]xml.ts"],
   ["/solicitar-orcamento", "sitemap-marketplace[.]xml.ts"],
-  ["/blog", "sitemap-blog[.]xml.ts"],
   ["/solucoes", "sitemap-solutions[.]xml.ts"],
-  ["/blog-skyscraper", "sitemap-skyscraper[.]xml.ts"],
 ];
 
 describe("Sitemap principal sem duplicidades entre mapas temáticos", () => {

@@ -1,0 +1,114 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { computeCanonicalRedirect } from "../../src/lib/canonical-redirect.helpers";
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+const blogData = read("../../src/lib/blog-data.ts");
+const servicesData = read("../../src/lib/services-data.ts");
+const header = read("../../src/components/site/Header.tsx");
+const footer = read("../../src/components/site/Footer.tsx");
+const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
+const articleRoute = read("../../src/routes/blog.$slug.tsx");
+const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
+const legacyEditorialRoutes = [
+  read("../../src/routes/blog.index.tsx"),
+  read("../../src/routes/blog.automacao.tsx"),
+  read("../../src/routes/blog.conversao.tsx"),
+  read("../../src/routes/blog.google-meu-negocio.tsx"),
+  read("../../src/routes/blog.ia.tsx"),
+  read("../../src/routes/blog.landing-pages.tsx"),
+  read("../../src/routes/blog.mapa.tsx"),
+  read("../../src/routes/blog.marketing-local.tsx"),
+  read("../../src/routes/blog.seo.tsx"),
+  read("../../src/routes/blog.sites.tsx"),
+  read("../../src/routes/blog.trafego-pago.tsx"),
+  read("../../src/routes/blog.vendas.tsx"),
+  read("../../src/routes/blog.cluster.$cluster.tsx"),
+  read("../../src/routes/blog-skyscraper.index.tsx"),
+  read("../../src/routes/blog-skyscraper.$slug.tsx"),
+];
+const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
+const sitemapPages = read("../../src/routes/sitemap-pages[.]xml.ts");
+const retiredSitemaps = [
+  read("../../src/routes/sitemap-blog[.]xml.ts"),
+  read("../../src/routes/sitemap-editorial[.]xml.ts"),
+  read("../../src/routes/sitemap-skyscraper[.]xml.ts"),
+  read("../../src/routes/rss[.]xml.ts"),
+];
+
+describe("0WEB editorial information architecture R1", () => {
+  test("all 30 editorial records belong to a canonical service page", () => {
+    const postSource = blogData.slice(blogData.indexOf("export const posts: BlogPost[]"));
+    const blocks = [...postSource.matchAll(/^  \{\n([\s\S]*?)^  \},/gm)].map((match) => match[1] ?? "");
+    const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \{/gm)].map((match) => match[1]));
+    const unmapped = blocks.filter((block) => !/relatedServiceSlug:\s*"[^"]+"/.test(block));
+    const invalid = blocks
+      .map((block) => block.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
+      .filter((service) => service && !serviceSlugs.has(service));
+    expect(blocks).toHaveLength(30);
+    expect(unmapped).toEqual([]);
+    expect(invalid).toEqual([]);
+  });
+
+  test("Blog is absent from desktop, mobile and footer navigation", () => {
+    expect(header).not.toContain('to: "/blog"');
+    expect(footer).not.toContain('to: "/blog"');
+    expect(footer).not.toContain('label: "Blog"');
+  });
+
+  test("service pages render integrated knowledge and old article routes preserve anchors", () => {
+    expect(serviceRoute).toContain("<ServiceKnowledge serviceSlug={slug} />");
+    expect(articleRoute).toContain("const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : \"\";");
+    expect(articleRoute).toContain("href: `${target}${location.searchStr}${anchor}`");
+    expect(articleRoute).toContain("statusCode: 301");
+  });
+
+  test("all legacy editorial hubs redirect during client-side navigation and preserve query attribution", () => {
+    for (const source of legacyEditorialRoutes) {
+      expect(source).toContain("beforeLoad:");
+      expect(source).toContain("location.searchStr");
+      expect(source).toContain("statusCode: 301");
+    }
+  });
+
+  test("integrated articles retain their configured conversion landing cards", () => {
+    expect(serviceKnowledge).toContain("post.landingLink &&");
+    expect(serviceKnowledge).toContain("post.landingLink.path");
+    expect(serviceKnowledge).toContain("Ver a página e fazer o diagnóstico");
+  });
+
+  test("the sitemap index no longer advertises editorial-only sitemaps", () => {
+    expect(sitemapIndex).not.toContain("sitemap-blog.xml");
+    expect(sitemapIndex).not.toContain("sitemap-editorial.xml");
+    expect(sitemapIndex).not.toContain("sitemap-skyscraper.xml");
+    for (const source of retiredSitemaps) expect(source).toContain("status: 410");
+    expect(sitemapPages).not.toContain('path: "/rss.xml"');
+    expect(sitemapPages).not.toContain('path: "/blog"');
+    expect(sitemapPages).not.toContain('path: "/blog-skyscraper"');
+  });
+
+  test.each([
+    ["/blog", "/servicos"],
+    ["/blog/seo", "/servicos/criacao-de-sites"],
+    ["/blog/google-meu-negocio", "/servicos/marketing-digital"],
+    ["/blog/sites", "/servicos/criacao-de-sites"],
+    ["/blog/landing-pages", "/servicos/landing-pages"],
+    ["/blog/ia", "/servicos/automacao-com-ia"],
+    ["/blog/trafego-pago", "/servicos/marketing-digital"],
+    ["/blog/marketing-local", "/servicos/marketing-digital"],
+    ["/blog/automacao", "/servicos/automacao-com-ia"],
+    ["/blog/conversao", "/servicos/landing-pages"],
+    ["/blog/vendas", "/servicos/marketing-digital"],
+    ["/blog/mapa", "/servicos"],
+    ["/blog-skyscraper", "/servicos"],
+  ])("permanently redirects %s to %s", (from, to) => {
+    const decision = computeCanonicalRedirect({
+      method: "GET",
+      url: `https://0web.com.br${from}?utm_source=legacy`,
+      forwardedProto: "https",
+      redirects: new Map(),
+    });
+    expect(decision?.status).toBe(301);
+    expect(decision?.location).toBe(`https://0web.com.br${to}?utm_source=legacy`);
+  });
+});

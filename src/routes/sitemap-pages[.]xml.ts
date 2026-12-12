@@ -52,7 +52,6 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
           { path: "/lgpd", changefreq: "yearly", priority: "0.3" },
 
           { path: "/termos", changefreq: "yearly", priority: "0.2" },
-          { path: "/rss.xml", changefreq: "daily", priority: "0.5" },
         ]);
       },
     },

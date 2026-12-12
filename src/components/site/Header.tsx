@@ -22,20 +22,14 @@ const desktopNav: { to: string; label: string }[] = [
   { to: "/solucoes", label: "Soluções" },
   { to: "/portfolio", label: "Portfólio" },
   { to: "/sobre", label: "Sobre" },
-  { to: "/blog", label: "Blog" },
 ];
 
-// Mobile mantém todos os links de suporte
+// Mobile keeps only primary destinations; the service catalog is listed above.
 const mobileNav: { to: string; label: string }[] = [
   { to: "/", label: "Início" },
   { to: "/solucoes", label: "Soluções" },
   { to: "/portfolio", label: "Portfólio" },
-  { to: "/cases", label: "Cases" },
-  { to: "/planos", label: "Planos" },
   { to: "/sobre", label: "Sobre" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contato", label: "Contato" },
 ];
 
 

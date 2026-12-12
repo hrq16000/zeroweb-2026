@@ -22,10 +22,10 @@ const servicosCol = [
 
 const empresaCol: { label: string; to: string }[] = [
   { label: "Sobre", to: "/sobre" },
-  { label: "Cases", to: "/cases" },
-  { label: "Parceiros", to: "/servicos/parceiros" },
-  { label: "Blog", to: "/blog" },
+  { label: "Portfólio", to: "/portfolio" },
+  { label: "Aplicações", to: "/cases" },
   { label: "Planos", to: "/planos" },
+  { label: "Parceiros", to: "/servicos/parceiros" },
   { label: "Bairros — Curitiba/RMC", to: "/bairros-cwb" },
   { label: "Bairros — Belo Horizonte", to: "/bairros-bh" },
 ];
