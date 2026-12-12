@@ -206,11 +206,6 @@ export const Route = createFileRoute("/servicos/$slug")({
     };
   },
   component: ServicePage,
-  notFoundComponent: () => (
-    <div className="min-h-screen grid place-items-center">
-      <Link to="/" className="text-primary underline">Voltar ao início</Link>
-    </div>
-  ),
 });
 
 function ServicePage() {
