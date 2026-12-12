@@ -181,6 +181,19 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("contraste isolado do trilho Home usa escopo institucional sem relaxar alterações compartilhadas", () => {
+    const files = [
+      "src/components/site/home-agency-motion.css",
+      "scripts/audit-accessibility.mjs",
+      "scripts/verify-doce-coracao.mjs",
+      ".github/workflows/doce-coracao-visual-qa.yml",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["home", "portfolio-index"]);
+    expect(resolveVisualRegressionScope([...files, "src/components/portfolio/PortfolioStandardShell.tsx"], clients)).toEqual([]);
+  });
+
   test("navegação institucional mede somente Home e índice do portfólio", () => {
     const navFiles = [
       "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",

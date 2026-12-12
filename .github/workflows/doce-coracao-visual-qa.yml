@@ -53,6 +53,7 @@ jobs:
           name: doce-coracao-real-qa-390-768-1440-nobrand
           path: |
             seo-reports/doce-coracao-visual/*
+            seo-reports/visual/panificadora-doce-coracao-santo-antonio-tablet.png
             tests/visual/baseline/panificadora-doce-coracao-santo-antonio-*.png
           if-no-files-found: warn
           retention-days: 30

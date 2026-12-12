@@ -28,9 +28,9 @@ const maskPage = async (page) => page.evaluate(() => {
   }
 });
 try {
-  for (const width of [390, 768, 1440]) {
+  for (const width of [390, 768, 834, 1440]) {
     const context = await browser.newContext({
-      viewport: { width, height: width === 390 ? 844 : width === 768 ? 1000 : 900 },
+      viewport: { width, height: width === 390 ? 844 : width === 768 ? 1000 : width === 834 ? 1112 : 900 },
       reducedMotion: "reduce", colorScheme: "light",
     });
     const page = await context.newPage();
@@ -72,6 +72,11 @@ try {
       const overflow = await page.evaluate(() => Math.max(0,document.documentElement.scrollWidth-innerWidth));
       assert.ok(overflow <= 2, "overflow horizontal " + overflow);
       await page.screenshot({ path: dest + "/" + width + ".png", fullPage: true, animations: "disabled" });
+      if (width === 834) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({ path: dest + "/834-viewport.png", animations: "disabled" });
+      }
       const links = page.locator('[data-portfolio-conversion="static-info"] [data-static-info-link]');
       assert.equal(await links.count(), 4, "quatro CTAs informativos");
       for (let i=0;i<4;i++) {
@@ -104,7 +109,7 @@ try {
     }
     report.checks.push({width,result:ok?"PASS":"FAIL"});
     for (const peer of [slug,"cantinho-da-tia-mari","agropet-filt"]) {
-      if(width===768&&peer!==slug)continue;
+      if((width===768||width===834)&&peer!==slug)continue;
       try {
         const response=await page.goto(base+"/portfolio/"+peer+"?0web_preview=1",
           {waitUntil:"domcontentloaded",timeout:30000});
