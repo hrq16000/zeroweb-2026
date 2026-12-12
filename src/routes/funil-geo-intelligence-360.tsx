@@ -12,10 +12,9 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { submitPublicLead } from "@/lib/lead-intake.functions";
+import { submitGeoIntelligenceLead } from "@/lib/lead-intake.functions";
 import { dispatchCrmLead } from "@/lib/crm-intake.functions";
 import {
-  buildGeoIntelligenceLeadRecord,
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
   type GeoIntelligenceFormAnswers,
@@ -76,7 +75,7 @@ export const Route = createFileRoute("/funil-geo-intelligence-360")({
 });
 
 function GeoIntelligenceFunnelPage() {
-  const submitLead = useServerFn(submitPublicLead);
+  const submitLead = useServerFn(submitGeoIntelligenceLead);
   const dispatchLead = useServerFn(dispatchCrmLead);
   const reducedMotion = useReducedMotion();
   const [answers, setAnswers] = useState<GeoIntelligenceFormAnswers>(INITIAL_ANSWERS);
@@ -155,12 +154,13 @@ function GeoIntelligenceFunnelPage() {
     setSubmitting(true);
     setError(null);
     try {
-      const record = buildGeoIntelligenceLeadRecord(
-        answers,
-        readAttribution(),
-        new Date().toISOString(),
-      );
-      const result = await submitLead({ data: record });
+      const result = await submitLead({
+        data: {
+          answers,
+          attribution: readAttribution(),
+          consentedAt: new Date().toISOString(),
+        },
+      });
       if (!result.ok) {
         setError(
           result.reason === "rate_limited"
@@ -175,8 +175,8 @@ function GeoIntelligenceFunnelPage() {
 
       const crm = await dispatchLead({
         data: {
-          phone: record.phone ?? undefined,
-          email: record.email ?? undefined,
+          phone: answers.phone || undefined,
+          email: answers.email || undefined,
           source: GEO_INTELLIGENCE_LEAD_SOURCE,
         },
       }).catch(() => null);
