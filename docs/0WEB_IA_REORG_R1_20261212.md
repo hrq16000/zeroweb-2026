@@ -34,6 +34,10 @@
 - Os textos não são reescritos automaticamente nesta rodada; conteúdos relacionados são agrupados sob a página proprietária. Duplicidades textuais serão refinadas em revisão editorial posterior, sem apagar conteúdo.
 - Não criar banco, painel paralelo, credenciais ou novas dependências pagas.
 
+## Exceção institucional delimitada — 12/12/2026
+
+A reorganização dos menus desktop/mobile e dos links do rodapé foi autorizada pelo responsável como parte desta frente. A alteração limita-se a rótulos e destinos de navegação: não redesenha nem substitui logo, BrandLogo, fontes, tokens, CSS, dimensões ou identidade visual. Como Header.tsx e Footer.tsx pertencem à zona institucional protegida, seus hashes SHA-256 são atualizados no manifesto somente para registrar esta alteração de navegação autorizada; o gate de integridade permanece ativo.
+
 ## Validação exigida
 
 - Testar todos os 30 artigos com associação válida a serviço.

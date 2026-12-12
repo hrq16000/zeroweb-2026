@@ -9,6 +9,24 @@ const header = read("../../src/components/site/Header.tsx");
 const footer = read("../../src/components/site/Footer.tsx");
 const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
 const articleRoute = read("../../src/routes/blog.$slug.tsx");
+const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
+const legacyEditorialRoutes = [
+  read("../../src/routes/blog.index.tsx"),
+  read("../../src/routes/blog.automacao.tsx"),
+  read("../../src/routes/blog.conversao.tsx"),
+  read("../../src/routes/blog.google-meu-negocio.tsx"),
+  read("../../src/routes/blog.ia.tsx"),
+  read("../../src/routes/blog.landing-pages.tsx"),
+  read("../../src/routes/blog.mapa.tsx"),
+  read("../../src/routes/blog.marketing-local.tsx"),
+  read("../../src/routes/blog.seo.tsx"),
+  read("../../src/routes/blog.sites.tsx"),
+  read("../../src/routes/blog.trafego-pago.tsx"),
+  read("../../src/routes/blog.vendas.tsx"),
+  read("../../src/routes/blog.cluster.$cluster.tsx"),
+  read("../../src/routes/blog-skyscraper.index.tsx"),
+  read("../../src/routes/blog-skyscraper.$slug.tsx"),
+];
 const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
 const retiredSitemaps = [
   read("../../src/routes/sitemap-blog[.]xml.ts"),
@@ -39,9 +57,23 @@ describe("0WEB editorial information architecture R1", () => {
 
   test("service pages render integrated knowledge and old article routes preserve anchors", () => {
     expect(serviceRoute).toContain("<ServiceKnowledge serviceSlug={slug} />");
-    expect(articleRoute).toContain("hash: `guia-${post.slug}`");
-    expect(articleRoute).toContain("search: (prev) => prev");
+    expect(articleRoute).toContain("const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : \"\";");
+    expect(articleRoute).toContain("href: `${target}${location.searchStr}${anchor}`");
     expect(articleRoute).toContain("statusCode: 301");
+  });
+
+  test("all legacy editorial hubs redirect during client-side navigation and preserve query attribution", () => {
+    for (const source of legacyEditorialRoutes) {
+      expect(source).toContain("beforeLoad:");
+      expect(source).toContain("location.searchStr");
+      expect(source).toContain("statusCode: 301");
+    }
+  });
+
+  test("integrated articles retain their configured conversion landing cards", () => {
+    expect(serviceKnowledge).toContain("post.landingLink &&");
+    expect(serviceKnowledge).toContain("post.landingLink.path");
+    expect(serviceKnowledge).toContain("Ver a página e fazer o diagnóstico");
   });
 
   test("the sitemap index no longer advertises editorial-only sitemaps", () => {

@@ -1,3 +1,14 @@
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
+
+- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628; branch `feat/0web-ia-reorg-r1-20261212`; base `7d14f408be34bd15c4c7e0d155a6ccf86b12e968`.
+- Implementação R1: 30 artigos associados a serviços canônicos; guias, FAQs e CTAs incorporados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas migradas e sitemaps editoriais/RSS descontinuados.
+- Primeiro CI do HEAD `6da7bda5`: TypeScript reprovou dois redirects por incompatibilidade de search params; build/hidratação/Lighthouse também pararam no gate de integridade porque Header/Footer foram alterados para a navegação solicitada, mas o manifesto ainda continha os hashes anteriores.
+- Correção em andamento: commit `fa5b33824e8bc150469e052277ec68bf45995cd8` adiciona redirects route-level para navegação SPA, preserva query strings e anchors, e restaura os cartões `landingLink` de conversão nos seis artigos que os possuem.
+- Exceção institucional delimitada documentada: somente rótulos/destinos de navegação; sem alteração da identidade visual. Manifesto atualizado para os hashes exatos de Header/Footer; testes ampliados para redirects SPA e preservação dos CTAs.
+- Estado: aguardando nova execução dos gates no HEAD corrigido. Não integrar nem declarar publicação até confirmar build e validações funcionais. Após merge na `main`, Lovable sincroniza; publicação do deployment no Lovable é etapa separada do merge.
+
+---
+
 ## 04/12/2026 — Bruna Oliveira Studio de Beleza | 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204
 
 - Nova landing editorial indexável, catálogo, funil contextual, cinco serviços anunciados, fotos reais otimizadas e endereço público sujeito a confirmação. Estado comercial draft preservado; sem preços ou avaliações inventadas.
