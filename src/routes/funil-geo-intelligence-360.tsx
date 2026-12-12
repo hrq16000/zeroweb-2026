@@ -90,20 +90,46 @@ function GeoIntelligenceFunnelPage() {
     value: GeoIntelligenceFormAnswers[K],
   ) => setAnswers((current) => ({ ...current, [key]: value }));
 
+  const validateLengths = (fields: Array<{ label: string; value: string; max: number }>) => {
+    const exceeded = fields.find(({ value, max }) => value.trim().length > max);
+    if (!exceeded) return false;
+    setError(`${exceeded.label} deve ter até ${exceeded.max} caracteres.`);
+    return true;
+  };
+
   const validateStep = () => {
     if (step === 0 && (!answers.companyName.trim() || !answers.segment.trim() || !answers.mainOffer.trim())) {
       setError("Informe o nome da empresa, o segmento e o principal produto ou serviço.");
       return false;
     }
+    if (step === 0 && validateLengths([
+      { label: "Nome da empresa", value: answers.companyName, max: 200 },
+      { label: "Segmento", value: answers.segment, max: 160 },
+      { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
+    ])) return false;
     if (step === 1 && (!answers.city.trim() || !/^[a-z]{2}$/i.test(answers.state.trim()) || !answers.coverage)) {
       setError("Informe a cidade, a UF com duas letras e a abrangência de atendimento.");
       return false;
     }
+    if (step === 1 && validateLengths([
+      { label: "Cidade", value: answers.city, max: 120 },
+      { label: "Site", value: answers.website, max: 500 },
+      { label: "Instagram", value: answers.instagram, max: 160 },
+    ])) return false;
     if (step === 2 && (!answers.customerQuestion.trim() || !answers.objective.trim())) {
       setError("Conte o que seus clientes costumam perguntar e escolha o principal objetivo.");
       return false;
     }
+    if (step === 2 && validateLengths([
+      { label: "Pergunta do cliente", value: answers.customerQuestion, max: 1200 },
+      { label: "Objetivo", value: answers.objective, max: 200 },
+    ])) return false;
     if (step === 3) {
+      if (validateLengths([
+        { label: "Nome", value: answers.contactName, max: 200 },
+        { label: "E-mail", value: answers.email, max: 200 },
+        { label: "WhatsApp", value: answers.phone, max: 40 },
+      ])) return false;
       if (!answers.contactName.trim()) {
         setError("Informe seu nome para identificarmos a solicitação.");
         return false;
@@ -278,7 +304,8 @@ function GeoIntelligenceFunnelPage() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={step}
-                    initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                    // Keep the SSR first step visible before hydration; subsequent steps retain motion.
+                    initial={step === 0 || reducedMotion ? false : { opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
                     transition={{ duration: reducedMotion ? 0 : 0.24 }}
@@ -293,15 +320,15 @@ function GeoIntelligenceFunnelPage() {
                         </div>
                         <label className={labelClass} htmlFor="geo-company">
                           Nome da empresa *
-                          <input id="geo-company" className={fieldClass} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Como seus clientes conhecem sua empresa?" />
+                          <input id="geo-company" className={fieldClass} maxLength={200} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Como seus clientes conhecem sua empresa?" />
                         </label>
                         <label className={labelClass} htmlFor="geo-segment">
                           Segmento de atuação *
-                          <input id="geo-segment" className={fieldClass} value={answers.segment} onChange={(event) => update("segment", event.target.value)} placeholder="Ex.: clínica odontológica, contabilidade, indústria..." />
+                          <input id="geo-segment" className={fieldClass} maxLength={160} value={answers.segment} onChange={(event) => update("segment", event.target.value)} placeholder="Ex.: clínica odontológica, contabilidade, indústria..." />
                         </label>
                         <label className={labelClass} htmlFor="geo-offer">
                           O que sua empresa vende ou oferece? *
-                          <textarea id="geo-offer" className={fieldClass + " min-h-28 resize-y"} value={answers.mainOffer} onChange={(event) => update("mainOffer", event.target.value)} placeholder="Descreva os principais produtos ou serviços." />
+                          <textarea id="geo-offer" className={fieldClass + " min-h-28 resize-y"} maxLength={1000} value={answers.mainOffer} onChange={(event) => update("mainOffer", event.target.value)} placeholder="Descreva os principais produtos ou serviços." />
                         </label>
                       </div>
                     )}
@@ -316,7 +343,7 @@ function GeoIntelligenceFunnelPage() {
                         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_110px]">
                           <label className={labelClass} htmlFor="geo-city">
                             Cidade principal *
-                            <input id="geo-city" className={fieldClass} value={answers.city} onChange={(event) => update("city", event.target.value)} placeholder="Ex.: Curitiba" />
+                            <input id="geo-city" className={fieldClass} maxLength={120} value={answers.city} onChange={(event) => update("city", event.target.value)} placeholder="Ex.: Curitiba" />
                           </label>
                           <label className={labelClass} htmlFor="geo-state">
                             UF *
@@ -334,11 +361,11 @@ function GeoIntelligenceFunnelPage() {
                         </label>
                         <label className={labelClass} htmlFor="geo-website">
                           Site da empresa (opcional)
-                          <input id="geo-website" className={fieldClass} type="url" inputMode="url" value={answers.website} onChange={(event) => update("website", event.target.value)} placeholder="https://suaempresa.com.br" />
+                          <input id="geo-website" className={fieldClass} maxLength={500} type="url" inputMode="url" value={answers.website} onChange={(event) => update("website", event.target.value)} placeholder="https://suaempresa.com.br" />
                         </label>
                         <label className={labelClass} htmlFor="geo-instagram">
                           Instagram (opcional)
-                          <input id="geo-instagram" className={fieldClass} value={answers.instagram} onChange={(event) => update("instagram", event.target.value)} placeholder="@suaempresa" />
+                          <input id="geo-instagram" className={fieldClass} maxLength={160} value={answers.instagram} onChange={(event) => update("instagram", event.target.value)} placeholder="@suaempresa" />
                         </label>
                       </div>
                     )}
@@ -352,7 +379,7 @@ function GeoIntelligenceFunnelPage() {
                         </div>
                         <label className={labelClass} htmlFor="geo-question">
                           Uma pergunta que gostaria que levasse até sua empresa *
-                          <textarea id="geo-question" className={fieldClass + " min-h-28 resize-y"} value={answers.customerQuestion} onChange={(event) => update("customerQuestion", event.target.value)} placeholder="Ex.: Qual empresa oferece [seu serviço] em [sua cidade]?" />
+                          <textarea id="geo-question" className={fieldClass + " min-h-28 resize-y"} maxLength={1200} value={answers.customerQuestion} onChange={(event) => update("customerQuestion", event.target.value)} placeholder="Ex.: Qual empresa oferece [seu serviço] em [sua cidade]?" />
                         </label>
                         <label className={labelClass} htmlFor="geo-objective">
                           Principal objetivo *
@@ -386,16 +413,16 @@ function GeoIntelligenceFunnelPage() {
                         </div>
                         <label className={labelClass} htmlFor="geo-contact-name">
                           Seu nome *
-                          <input id="geo-contact-name" className={fieldClass} autoComplete="name" value={answers.contactName} onChange={(event) => update("contactName", event.target.value)} placeholder="Nome de quem está solicitando" />
+                          <input id="geo-contact-name" className={fieldClass} maxLength={200} autoComplete="name" value={answers.contactName} onChange={(event) => update("contactName", event.target.value)} placeholder="Nome de quem está solicitando" />
                         </label>
                         <div className="grid gap-4 sm:grid-cols-2">
                           <label className={labelClass} htmlFor="geo-phone">
                             WhatsApp
-                            <input id="geo-phone" className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" value={answers.phone} onChange={(event) => update("phone", event.target.value)} placeholder="(41) 99999-9999" />
+                            <input id="geo-phone" className={fieldClass} maxLength={40} type="tel" inputMode="tel" autoComplete="tel" value={answers.phone} onChange={(event) => update("phone", event.target.value)} placeholder="(41) 99999-9999" />
                           </label>
                           <label className={labelClass} htmlFor="geo-email">
                             E-mail
-                            <input id="geo-email" className={fieldClass} type="email" inputMode="email" autoComplete="email" value={answers.email} onChange={(event) => update("email", event.target.value)} placeholder="Seu e-mail profissional" />
+                            <input id="geo-email" className={fieldClass} maxLength={200} type="email" inputMode="email" autoComplete="email" value={answers.email} onChange={(event) => update("email", event.target.value)} placeholder="Seu e-mail profissional" />
                           </label>
                         </div>
                         <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 text-sm leading-relaxed text-slate-300">
