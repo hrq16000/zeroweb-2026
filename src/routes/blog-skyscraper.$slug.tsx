@@ -15,14 +15,12 @@ const PILLAR_SERVICE_SLUG: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/blog-skyscraper/$slug")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, location }) => {
     const article = SKYSCRAPER_CALENDAR.find((item) => item.slug === params.slug);
     if (!article) throw notFound();
     const slug = PILLAR_SERVICE_SLUG[article.pillar] ?? "marketing-digital";
     throw redirect({
-      to: "/servicos/$slug",
-      params: { slug },
-      search: (prev) => prev,
+      href: `/servicos/${slug}${location.searchStr}`,
       statusCode: 301,
       replace: true,
     });

@@ -8,16 +8,12 @@ import { findCluster, CLUSTERS, CLUSTER_RELATIONS } from "@/lib/content-taxonomy
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/blog/cluster/$cluster")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, location }) => {
     const cluster = findCluster(params.cluster);
     if (!cluster) throw notFound();
     const target = cluster.relatedServices.find((path) => path.startsWith("/servicos/")) ?? "/servicos";
-    if (target === "/servicos") throw redirect({ to: "/servicos", search: (prev) => prev, statusCode: 301, replace: true });
-    const slug = target.slice("/servicos/".length);
     throw redirect({
-      to: "/servicos/$slug",
-      params: { slug },
-      search: (prev) => prev,
+      href: `${target}${location.searchStr}`,
       statusCode: 301,
       replace: true,
     });

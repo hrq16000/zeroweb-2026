@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { posts } from "@/lib/blog-data";
 import { BlogContent } from "@/components/site/BlogContent";
 
@@ -42,6 +43,19 @@ export function ServiceKnowledge({ serviceSlug }: Props) {
                         ))}
                       </dl>
                     </section>
+                  )}
+                  {post.landingLink && (
+                    <aside className="mt-8 rounded-3xl border border-primary/25 bg-primary/5 p-6 sm:p-8">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary">Próximo passo</p>
+                      <h3 className="mt-2 text-xl font-bold">{post.landingLink.label}</h3>
+                      <p className="mt-2 text-muted-foreground">{post.landingLink.description}</p>
+                      <Link
+                        to={post.landingLink.path}
+                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
+                      >
+                        Ver a página e fazer o diagnóstico
+                      </Link>
+                    </aside>
                   )}
                 </div>
               </details>

@@ -1,5 +1,5 @@
 // Sprint 12 — Mapa editorial público (/blog/mapa)
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CTA } from "@/components/site/CTA";
@@ -9,6 +9,9 @@ const TITLE = "Mapa de Conteúdo — Autoridade Temática · 0WEB";
 const DESC = "Árvore temática completa: temas, clusters e tópicos cobertos pelo conteúdo da 0WEB.";
 
 export const Route = createFileRoute("/blog/mapa")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos${location.searchStr}`, statusCode: 301, replace: true });
+  },
   head: () => ({
     meta: [
       { title: TITLE },

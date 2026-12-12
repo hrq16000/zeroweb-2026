@@ -17,18 +17,14 @@ import { BlogContent } from "@/components/site/BlogContent";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/blog/$slug")({
-  beforeLoad: async ({ params }) => {
+  beforeLoad: async ({ params, location }) => {
     const { getPost } = await import("@/lib/blog-data");
     const post = getPost(params.slug);
     if (!post) throw notFound();
-    if (!post.relatedServiceSlug) {
-      throw redirect({ to: "/servicos", search: (prev) => prev, statusCode: 301, replace: true });
-    }
+    const target = post.relatedServiceSlug ? `/servicos/${post.relatedServiceSlug}` : "/servicos";
+    const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : "";
     throw redirect({
-      to: "/servicos/$slug",
-      params: { slug: post.relatedServiceSlug },
-      search: (prev) => prev,
-      hash: `guia-${post.slug}`,
+      href: `${target}${location.searchStr}${anchor}`,
       statusCode: 301,
       replace: true,
     });
