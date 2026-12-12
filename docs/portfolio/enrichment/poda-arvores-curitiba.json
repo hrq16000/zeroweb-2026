@@ -128,18 +128,69 @@
   },
   "researchLedger": {
     "publicContactSearch": {
-      "searched": false,
-      "found": null,
+      "searched": true,
+      "found": false,
+      "resolved": false,
       "verified": false,
-      "remark": "Corroboração pelas placas; pesquisa externa não comprovada."
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Busca web por número, serviço e contexto local não encontrou correspondência externa verificável. Resultados com dígitos ou nomes semelhantes não foram associados. Placas e confirmação do operador continuam como fonte do canal, sem confirmação independente de titularidade."
     },
     "officialWebsite": {
-      "searched": false,
-      "found": null
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Nenhum site oficial verificável encontrado nesta pesquisa. 0WEB é demonstração independente, não site oficial."
     },
     "municipalGuidance": {
-      "sourceUrl": "https://www.curitiba.pr.gov.br/",
-      "remark": "Portal municipal; procedimento específico não confirmado neste turno."
+      "sourceUrl": "https://servicos.curitiba.pr.gov.br/titulo/577",
+      "verified": true,
+      "verifiedAt": "2026-12-11",
+      "remark": "Guia oficial sobre licenciamento ambiental para poda/corte; orientação institucional geral, não evidência de habilitação do prestador."
+    },
+    "publicPresence": {
+      "searched": true,
+      "found": true,
+      "resolved": false,
+      "verified": false,
+      "accessible": true,
+      "ingestable": false,
+      "usable": false,
+      "sourceUrl": "https://0web.com.br/portfolio",
+      "remark": "Catálogo 0WEB exibe demonstração e local do anúncio; não comprova a identidade formal do prestador."
+    },
+    "socialProfiles": {
+      "searched": false,
+      "found": null,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "remark": "Pesquisa geral não resolveu perfis; buscas dedicadas nas redes e ficha Maps não executadas."
+    },
+    "entityResolution": {
+      "status": "UNRESOLVED",
+      "remark": "Nenhuma identidade formal corroborada por dois sinais independentes; não inferir cobertura, endereço ou condições."
     }
   },
   "missing": [
@@ -147,6 +198,9 @@
     "fotos autorizadas de serviços",
     "preços",
     "cobertura",
-    "horários"
-  ]
+    "horários",
+    "condições de retirada e entrega",
+    "identidade comercial corroborada externamente"
+  ],
+  "lastResearchAt": "2026-12-11"
 }

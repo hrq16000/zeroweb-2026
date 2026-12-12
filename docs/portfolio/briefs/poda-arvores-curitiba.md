@@ -110,3 +110,47 @@ Run 48446550097 confirmou PROJECT_UNIQUENESS_GATE PASS, mas o prebuild falhou em
 ## Ativação do contato comercial — 10/12/2026
 
 Operador confirmou o número comercial da placa e autorizou encaminhamento. Registro versionado sem cofre; widget lateral e FAB abrem o mesmo funil, que revisa seleção antes do link de handoff. Endpoint server-side dedicado, parâmetros enumerados, sem banco ou lead central. CTA não envia automaticamente; visitante confirma no WhatsApp. R1 visual preservada. Reteste focal de destino necessário.
+
+## Release R1 — demonstração pública verificada — 10/12/2026
+
+A rota foi integrada e publicada como demonstração editorial independente. Estado do catálogo: `status=draft`, `live=true`, `indexable=true`. Isso significa que a demonstração está acessível e preparada para descoberta; não significa que o prestador aprovou um site oficial ou confirmou todos os dados comerciais.
+
+- URL canônica verificada: https://0web.com.br/portfolio/poda-arvores-curitiba
+- Descoberta verificada na vitrine pública `/portfolio`.
+- PR #612 integrada; merge commit `449ddb4d2cfa7a90ac2910e267a0e0d21e4ac672`.
+- Vercel deployment `dpl_2kStuwZtjp3R9zWQfqT5FaRJY38R`: READY, target production; aliases `0web.com.br` e `www.0web.com.br`.
+- QA específico R1: run 48624546286, artifact 16444172298; desktop, mobile e tablet aprovados. A jornada verificou poda/lenha, revisão, edição, fechamento, SEO, destino WhatsApp e zero envio real.
+- Build `48624546318`, E2E hidratação `48624546173`, New Portfolio Publication Gate `48624546253` e Lighthouse CI `48624546203` concluídos com sucesso.
+- Lighthouse individual Poda: Performance 0.92, Accessibility 1.00, Best Practices 1.00, SEO 1.00; LCP ~1.53 s, CLS 0 e TBT 0. O relatório aponta oportunidade não bloqueante de imagens responsivas em cinco imagens.
+
+### Handoff comercial ativo
+
+Destino versionado: `5541998145163` (número anunciado nas placas e confirmado pelo operador). A variante `assisted_contact` permite selecionar poda ou lenha, tipo de imóvel, motivo/quantidade e finalidade; a pessoa revisa e clica para abrir o WhatsApp. A mensagem não é enviada automaticamente e a 0WEB não grava lead ou consulta centralmente.
+
+### Estado real das pendências
+
+O workflow `portfolio-gates` run 48624546107 permaneceu FAIL. A falha não invalida o QA focal nem o deploy, mas impede declarar o ciclo de readiness integralmente encerrado. O log identificou:
+
+- ausência de `docs/portfolio/quality-matrix/poda-arvores-curitiba.json`;
+- `CONTACT_FUNNEL_GATE` falso-negativo: `evaluatePolicyGates` em `scripts/check-portfolio-landing-quality.mjs` ainda não reconhece `assisted_contact`, apesar do teste focal e do reconhecimento no readiness evaluator;
+- gates individuais de entidade, SEO local, riqueza de mídia, grafo de descoberta e indexabilidade ainda em `in_progress`/`not_started`;
+- `publicContactSearch` e `officialWebsite` permanecem sem pesquisa comprovada; `lastResearchAt`, resolução formal da entidade e QA de busca precisam ser registrados;
+- nome formal, cobertura, preços, horários, condições de retirada/entrega e fotos reais de trabalhos seguem sem confirmação do prestador;
+- capa continua classificada como editorial/demo, sem aprovação factual de identidade.
+
+O manifesto foi atualizado apenas para refletir o QA visual e o handoff focal concluídos. O estágio de ciclo de vida permanece `design` e `publish=not_started` para a presença comercial oficial; a demonstração pública permanece autorizada e live. Não confundir esses dois estados.
+
+### Pendências globais independentes
+
+- `audit:a11y` reprovou a Home por três ocorrências serious de contraste em `.ha-rail-track > span:nth-child(1)`, `nth-child(3)` e `nth-child(5)`.
+- QA independente da Panificadora Doce Coração reprovou a baseline tablet: 21.38% de pixels alterados contra o limite de 2%. A baseline não deve ser substituída antes da análise.
+- As cinco imagens da Poda geram oportunidade de `uses-responsive-images`; otimizar srcset/derivados sem alterar a identidade visual.
+
+Acompanhamento consolidado: issue #618 — https://github.com/hrq16000/zeroweb-2026/issues/618. Preservar os limites atuais, não inventar evidência, não enviar mensagens reais em QA e não introduzir banco/secret para o handoff autorizado.
+
+
+## R2 — reconciliação e readiness (11/12/2026)
+
+Código `0WEB-CHAT-20261211-PODA-READINESS-R2`. MAIN `bea240b6` incorporada por merge `c5c3a780`; dois commits anteriores preservados. Gate `ASSISTED_CONTACT` restrito à Poda no commit `211305e3`: oito cenários executados diretamente contra a função (válido + sete negativos), 8/8 aprovados. Testes Bun versionados, execução oficial ainda não confirmada. Handler e testes históricos intactos; sem WhatsApp real.
+
+Matriz v4 criada, technicalPass/editorialPass não presumidos. Pesquisa pública feita: nenhuma identidade formal/site oficial verificável encontrado; placas continuam como fonte do canal. Guia oficial municipal: https://servicos.curitiba.pr.gov.br/titulo/577. Catálogo público reconfirmado. Sete consultas de busca executadas via algoritmo versionado em 64 entradas estáticas live, todas rank 1; resultados e escopo no manifesto. URLs públicas filtradas, landing direta, sitemap e robots não acessíveis pela ferramenta web; não afirmar ranking completo ou indexação Google. Gate de indexabilidade avançou para in_progress, não complete. Motion/floating nativos não correspondem aos matchers genéricos de autonomia; registrar para validação focal sem relaxar padrão global. Mantidos stage=design, publish=not_started, draft comercial, live/indexable editoriais. Sem alteração de UI, Home ou Doce Coração; sem merge/publicação. Srcset segue melhoria não bloqueante.
