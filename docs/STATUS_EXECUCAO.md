@@ -159,3 +159,15 @@
 - **Calculadora e detalhe:** retiradas alegações percentuais sem evidência da calculadora, preservadas as faixas existentes como estimativas de escopo ampliado, distinguidos projeto e recorrência; contexto completo encaminhado ao funil. Regras de escopo e adicionais visíveis nas páginas genéricas. Migration restrita ao item social, sem editar pedidos antigos.
 - **Publicação:** integração e validação da branch seguidas de confirmação do host oficial. Lovable projeto 18313c7b-223e-4a34-8548-d2c238b6caf1; acesso por conector retornou erro antes desta intervenção. Vercel live=false, não alterar DNS nem implantar host alternativo sem escopo específico. Verificar novamente antes de declarar publicação.
 - **Comparativos:** Site START/Express alinhado ao valor publicado a partir de R$ 499, sem prazo fictício de 24h ou garantia de ranking; Site Pro preservado R$ 7.900+. Mantidos os planos mensais R$ 1.490 e R$ 3.490; verba de mídia separada, contexto de plano enviado à proposta.
+
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
+
+- Protocolo de continuidade: 0WEB-CHAT-20261212-IA-REORG-R1.
+- Repositório: hrq16000/zeroweb-2026.
+- Base inicial: 7d14f408be34bd15c4c7e0d155a6ccf86b12e968.
+- Branch de execução: feat/0web-ia-reorg-r1-20261212.
+- Objetivo: retirar o Blog como seção independente e integrar o conteúdo editorial às páginas canônicas de serviço, simplificando menus e reduzindo rotas duplicadas.
+- Escopo da R1: navegação desktop/mobile/rodapé; associação dos 30 artigos aos serviços; blocos de conhecimento nas páginas de serviço; redirecionamentos 301 para URLs antigas; redirecionamento dos hubs e blueprints; retirada dos sitemaps editoriais e RSS descontinuados; testes e documentação.
+- Preservação: conteúdo fonte não é apagado; cada URL antiga de artigo aponta para a seção correspondente na página de serviço.
+- Governança: uma PR proprietária; sem alteração de banco, credenciais, secrets, Lovable Max ou reescrita de histórico.
+- Estado no registro: implementação em branch; PR, gates, merge e publicação ainda não comprovados.
