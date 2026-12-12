@@ -112,11 +112,11 @@ function GeoIntelligenceFunnelPage() {
         setError("Informe pelo menos um canal de retorno: WhatsApp ou e-mail.");
         return false;
       }
-      if (answers.email.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(answers.email.trim())) {
+      if (answers.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email.trim())) {
         setError("Confira o formato do e-mail informado.");
         return false;
       }
-      if (answers.phone.trim() && answers.phone.replace(/\\D/g, "").length < 10) {
+      if (answers.phone.trim() && answers.phone.replace(/\D/g, "").length < 10) {
         setError("Informe um WhatsApp com DDD.");
         return false;
       }
