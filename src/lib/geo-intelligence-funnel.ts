@@ -17,6 +17,7 @@ export type GeoIntelligenceFormAnswers = {
   objective: string;
   digitalPresence: string[];
   contactName: string;
+  consent: boolean;
   email: string;
   phone: string;
 };
