@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -213,6 +214,70 @@ export function HomeAgencyHero() {
   );
 }
 
+
+const diagnosticOptions = [
+  { label: "Qual é seu segmento?", values: ["Comércio", "Serviços", "Alimentação", "Beleza e bem-estar", "Outro segmento"] },
+  { label: "Qual é sua prioridade?", values: ["Criar ou melhorar meu site", "Divulgar nas redes", "Aparecer no Google", "Organizar contatos e vendas"] },
+  { label: "Qual resultado você busca?", values: ["Mais visibilidade", "Mais pedidos de orçamento", "Mais vendas", "Melhor organização"] },
+] as const;
+
+const diagnosticRecommendations = [
+  { title: "Site profissional e presença digital", description: "Comece por uma página clara, adaptada ao celular, com informações e caminhos de contato.", href: "/presenca-web-essencial" },
+  { title: "Gestão de redes sociais", description: "Organize a comunicação da sua marca com planejamento de conteúdo e presença consistente.", href: "/servicos/gestao-redes-sociais" },
+  { title: "Presença local no Google", description: "Fortaleça a descoberta do negócio por pessoas que pesquisam seus serviços.", href: "/servicos/google-meu-negocio" },
+  { title: "Campanhas e automação de atendimento", description: "Conecte divulgação, formulários e encaminhamento de oportunidades.", href: "/solucoes" },
+] as const;
+
+function HomeDigitalDiagnosis() {
+  const [segment, setSegment] = useState("");
+  const [priority, setPriority] = useState("");
+  const [goal, setGoal] = useState("");
+  const answers = [segment, priority, goal];
+  const setters = [setSegment, setPriority, setGoal];
+  const complete = answers.every(Boolean);
+  const recommendation = diagnosticRecommendations[diagnosticOptions[1].values.findIndex((value) => value === priority)];
+  return (
+    <section id="diagnostico-digital" aria-labelledby="home-diagnosis-title" className="rounded-3xl border border-border bg-card p-5 sm:p-8 lg:col-span-2 lg:p-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Seu próximo passo</p>
+          <h2 id="home-diagnosis-title" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Descubra por onde começar no digital</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Responda três perguntas e receba uma sugestão inicial de solução. Sem compromisso e sem informar dados pessoais nesta etapa.</p>
+          <p className="mt-5 text-sm font-semibold text-foreground" aria-live="polite">{answers.filter(Boolean).length} de 3 respostas</p>
+          <div aria-live="polite" className="mt-4 rounded-2xl border border-border bg-background p-4">
+            {complete && recommendation ? (
+              <>
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary">Caminho sugerido</p>
+                <h3 className="mt-2 text-lg font-bold">{recommendation.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{recommendation.description}</p>
+                <Link to={recommendation.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">Conhecer solução <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </>
+            ) : <p className="text-sm text-muted-foreground">Sua recomendação aparece quando as três respostas estiverem selecionadas.</p>}
+          </div>
+        </div>
+        <div className="min-w-0 space-y-4">
+          {diagnosticOptions.map(({ label, values }, index) => (
+            <div key={label}>
+              <label htmlFor={`home-diagnosis-${index}`} className="mb-2 block text-sm font-semibold">{index + 1}. {label}</label>
+              <select id={`home-diagnosis-${index}`} value={answers[index]} onChange={(event) => setters[index](event.target.value)} className="min-h-12 w-full rounded-xl border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <option value="">Selecione uma opção</option>
+                {values.map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </div>
+          ))}
+          <FunnelCTAButton
+            intent={{ purpose: "diagnosis", source: "home_digital_diagnosis", pagePath: "/", placement: "section" }}
+            context={complete && recommendation ? { segmento: segment, prioridade: priority, objetivo: goal, recomendacao: recommendation.title } : undefined}
+            location="home_digital_diagnosis"
+            label={complete ? "Conversar sobre minha recomendação" : "Iniciar diagnóstico com a 0WEB"}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeAgencySolutions() {
   return (
     <section className="py-20 lg:py-28" aria-labelledby="home-agency-needs-title">
@@ -270,6 +335,7 @@ export function HomeAgencySolutions() {
             </MotionReveal>
           ))}
         </div>
+        <HomeDigitalDiagnosis />
       </div>
     </section>
   );
