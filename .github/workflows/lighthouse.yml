@@ -284,6 +284,7 @@ jobs:
         run: node scripts/report-lhci-diagnostics.mjs
 
       - name: Enviar todas as medições ao painel (inclusive reprovadas)
+        id: lhci_receipts
         if: always() && hashFiles('.lighthouseci/lhr-*.json') != ''
         env:
           LHCI_HMAC_SECRET: ${{ secrets.LHCI_HMAC_SECRET }}
@@ -293,13 +294,18 @@ jobs:
           LHCI_SHARD_INDEX: ${{ matrix.shard }}
         run: node scripts/send-lhci-receipts.mjs
 
+      # O painel já recebe a medição. Guardar os arquivos completos apenas
+      # para diagnóstico, execução manual ou se a entrega ao painel não ocorrer.
       - name: Upload Lighthouse reports (JSON/HTML)
-        if: always()
+        if: >-
+          !cancelled() && (failure() || github.event_name == 'workflow_dispatch' ||
+          steps.lhci_receipts.outcome != 'success')
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-portfolio-${{ github.run_id }}-shard-${{ matrix.shard }}
           path: |
             .lighthouseci/**
             lhci-reports/**
+          retention-days: 2
           if-no-files-found: ignore
           include-hidden-files: true
