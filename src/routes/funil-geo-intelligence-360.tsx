@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { submitGeoIntelligenceLead } from "@/lib/lead-intake.functions";
 import { dispatchCrmLead } from "@/lib/crm-intake.functions";
+import logoAsset from "@/assets/logo-0web.png.asset.json";
 import {
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
@@ -214,7 +215,7 @@ function GeoIntelligenceFunnelPage() {
       <header className="relative z-10 border-b border-white/10 bg-slate-950/35">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <a href="/posicionamento-ia" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-            <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-300/30 bg-emerald-300/10 text-sm font-black tracking-tight text-emerald-200">0W</span>
+            <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-9 w-auto object-contain sm:h-11" />
             <span>
               <span className="block text-sm font-extrabold tracking-[0.18em]">0WEB</span>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">GEO Intelligence 360°</span>
