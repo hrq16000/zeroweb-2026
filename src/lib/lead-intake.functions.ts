@@ -107,7 +107,8 @@ const geoAnswersSchema = z.object({
   email: z.union([z.string().trim().email().max(200), z.literal("")]).default(""),
   phone: z.string().trim().max(40).default(""),
 }).refine(
-  (answers) => Boolean(answers.email || answers.phone.replace(/\\D/g, "").length >= 10),
+  (answers) => Boolean(answers.email || answers.phone.replace(/\D/g, "").length >= 10) &&
+    (!answers.phone || answers.phone.replace(/\D/g, "").length >= 10),
   { message: "Informe um e-mail válido ou WhatsApp com DDD.", path: ["phone"] },
 );
 
