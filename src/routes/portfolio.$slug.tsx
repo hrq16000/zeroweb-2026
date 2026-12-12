@@ -505,7 +505,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
     }
     // Nenhum acesso ao Lovable Cloud é necessário para renderizar o brechó.
     if (params.slug === "dona-garimpeira-brecho") {
-      return { vertical, slug: params.slug, overrides: null, managed: null, referenceVisible, visualFixture: false };
+      return { vertical, slug: params.slug, overrides: null, managed: null, visualFixture: false };
     }
     // Overrides administráveis (admin → banco → runtime). Falha vira null:
     // a página do cliente nunca depende do banco para renderizar.
