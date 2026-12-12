@@ -59,6 +59,7 @@ import { Route as PlanosComparativoRouteImport } from './routes/planos-comparati
 import { Route as PoliticaPrivacidadeRouteImport } from './routes/politica-privacidade'
 import { Route as PortifolioRouteImport } from './routes/portifolio'
 import { Route as PosicionamentoIaRouteImport } from './routes/posicionamento-ia'
+import { Route as FunilGeoIntelligence360RouteImport } from './routes/funil-geo-intelligence-360'
 import { Route as PresencaDigitalRouteImport } from './routes/presenca-digital'
 import { Route as PresencaWebEssencialRouteImport } from './routes/presenca-web-essencial'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -540,6 +541,11 @@ const PortifolioRoute = PortifolioRouteImport.update({
 const PosicionamentoIaRoute = PosicionamentoIaRouteImport.update({
   id: '/posicionamento-ia',
   path: '/posicionamento-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunilGeoIntelligence360Route = FunilGeoIntelligence360RouteImport.update({
+  id: '/funil-geo-intelligence-360',
+  path: '/funil-geo-intelligence-360',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PresencaDigitalRoute = PresencaDigitalRouteImport.update({
@@ -1869,6 +1875,7 @@ export interface FileRoutesByFullPath {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/posicionamento-ia': typeof PosicionamentoIaRoute
+  '/funil-geo-intelligence-360': typeof FunilGeoIntelligence360Route
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -2151,6 +2158,7 @@ export interface FileRoutesByTo {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/posicionamento-ia': typeof PosicionamentoIaRoute
+  '/funil-geo-intelligence-360': typeof FunilGeoIntelligence360Route
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -2433,6 +2441,7 @@ export interface FileRoutesById {
   '/politica-privacidade': typeof PoliticaPrivacidadeRoute
   '/portifolio': typeof PortifolioRoute
   '/posicionamento-ia': typeof PosicionamentoIaRoute
+  '/funil-geo-intelligence-360': typeof FunilGeoIntelligence360Route
   '/presenca-digital': typeof PresencaDigitalRoute
   '/presenca-web-essencial': typeof PresencaWebEssencialRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -3563,6 +3572,7 @@ export interface RootRouteChildren {
   PoliticaPrivacidadeRoute: typeof PoliticaPrivacidadeRoute
   PortifolioRoute: typeof PortifolioRoute
   PosicionamentoIaRoute: typeof PosicionamentoIaRoute
+  FunilGeoIntelligence360Route: typeof FunilGeoIntelligence360Route
   PresencaDigitalRoute: typeof PresencaDigitalRoute
   PresencaWebEssencialRoute: typeof PresencaWebEssencialRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -4041,6 +4051,13 @@ declare module '@tanstack/react-router' {
       path: '/posicionamento-ia'
       fullPath: '/posicionamento-ia'
       preLoaderRoute: typeof PosicionamentoIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funil-geo-intelligence-360': {
+      id: '/funil-geo-intelligence-360'
+      path: '/funil-geo-intelligence-360'
+      fullPath: '/funil-geo-intelligence-360'
+      preLoaderRoute: typeof FunilGeoIntelligence360RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/presenca-digital': {
@@ -6081,6 +6098,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaPrivacidadeRoute: PoliticaPrivacidadeRoute,
   PortifolioRoute: PortifolioRoute,
   PosicionamentoIaRoute: PosicionamentoIaRoute,
+  FunilGeoIntelligence360Route: FunilGeoIntelligence360Route,
   PresencaDigitalRoute: PresencaDigitalRoute,
   PresencaWebEssencialRoute: PresencaWebEssencialRoute,
   PrivacidadeRoute: PrivacidadeRoute,
