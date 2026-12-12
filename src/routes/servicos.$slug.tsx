@@ -8,6 +8,8 @@ import { ServiceCTA } from "@/components/site/ServiceCTA";
 import { ProductActionGate } from "@/components/site/ProductActionGate";
 import { absUrl, ORIGIN, DEFAULT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
 import { GEO_SERVICE_SLUGS, SERVICES, relatedServices } from "@/lib/services-data";
+import { posts } from "@/lib/blog-data";
+import { ServiceKnowledge } from "@/components/site/ServiceKnowledge";
 import { CITIES } from "@/lib/geo-data";
 import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.functions";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
@@ -82,6 +84,7 @@ export const Route = createFileRoute("/servicos/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Serviço · 0WEB" }] };
     const url = absUrl(`/servicos/${params.slug}`);
+    const knowledgePosts = posts.filter((post) => post.relatedServiceSlug === params.slug);
     // Crawlers não resolvem `data:` nem caminhos relativos: só publicamos
     // uma imagem social absoluta, senão caímos no share padrão da 0WEB.
     const shareCandidates = [loaderData.ogImageUrl, loaderData.imageUrl];
@@ -199,7 +202,24 @@ export const Route = createFileRoute("/servicos/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@graph": [...baseGraph, ...extraGraph],
+            "@graph": [
+              ...baseGraph,
+              ...knowledgePosts.map((post) => ({
+                "@type": "Article",
+                "@id": `${url}#guia-${post.slug}`,
+                headline: post.title,
+                description: post.excerpt,
+                datePublished: new Date(`${post.date}T09:00:00-03:00`).toISOString(),
+                dateModified: new Date(`${post.updatedAt ?? post.date}T09:00:00-03:00`).toISOString(),
+                articleSection: post.category,
+                inLanguage: "pt-BR",
+                isAccessibleForFree: true,
+                isPartOf: { "@id": url },
+                about: { "@id": `${url}#service` },
+                mainEntityOfPage: { "@id": url },
+              })),
+              ...extraGraph,
+            ],
           }),
         },
       ],
@@ -577,6 +597,8 @@ function ServicePage() {
 
 
         <WorkProcess className="bg-muted/20" />
+
+        <ServiceKnowledge serviceSlug={slug} />
 
         <section className="py-16">
           <div className="mx-auto max-w-3xl px-5 lg:px-8">
