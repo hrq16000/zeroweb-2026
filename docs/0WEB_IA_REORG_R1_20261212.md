@@ -11,7 +11,7 @@
 
 1. Menu principal desktop: Início, Catálogo, Soluções, Portfólio e Sobre.
 2. Menu mobile: somente destinos primários; catálogo de serviços continua acessível no próprio menu.
-3. Rodapé: remover Blog e Cases como destinos independentes; manter Portfólio, Planos, suporte e links institucionais.
+3. Rodapé: remover Blog; manter Portfólio e Aplicações (a rota /cases contém aplicações de autoridade distintas dos projetos do portfólio), Planos, suporte e links institucionais.
 4. Cada artigo da base editorial recebe um relatedServiceSlug válido.
 5. A página de serviço apresenta guias e orientações expansíveis, preservando conteúdo, FAQs e CTAs.
 6. Os CTAs dos guias usam o contexto da página de serviço e o serviceSlug correspondente.
@@ -31,7 +31,7 @@
 - Nenhum registro de artigo é apagado da fonte versionada.
 - Conteúdo antigo fica acessível dentro da página de serviço proprietária.
 - As URLs antigas não permanecem como páginas independentes concorrentes.
-- Os textos não são reescritos automaticamente nesta rodada; duplicidades editoriais são consolidadas sob a página proprietária sem apagar conteúdo.
+- Os textos não são reescritos automaticamente nesta rodada; conteúdos relacionados são agrupados sob a página proprietária. Duplicidades textuais serão refinadas em revisão editorial posterior, sem apagar conteúdo.
 - Não criar banco, painel paralelo, credenciais ou novas dependências pagas.
 
 ## Validação exigida
