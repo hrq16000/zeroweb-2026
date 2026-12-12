@@ -586,7 +586,7 @@ export function SsConsPage() {
                   </div>
                 </MotionReveal>
 
-                <MotionReveal variant="fade" delay={640}>
+                <MotionFirstPaint>
                   <ul className="mt-14 grid max-w-xl grid-cols-1 gap-3 text-sm text-white/70 sm:grid-cols-3">
                     {[
                       { icon: HardHat, label: "Obra do planejamento à entrega" },
@@ -599,7 +599,7 @@ export function SsConsPage() {
                       </li>
                     ))}
                   </ul>
-                </MotionReveal>
+                </MotionFirstPaint>
               </div>
             </div>
 

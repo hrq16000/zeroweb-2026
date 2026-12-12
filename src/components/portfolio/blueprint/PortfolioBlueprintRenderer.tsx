@@ -67,6 +67,7 @@ export function PortfolioBlueprintRenderer({ blueprint }: { blueprint: Portfolio
             <a href="#inicio" aria-label={`${identity.name} — início`} className="shrink-0">
               {identity.logo ? (
                 <PortfolioImage
+                  priority
                   src={identity.logo.src}
                   alt={identity.logo.alt}
                   width={identity.logo.width}

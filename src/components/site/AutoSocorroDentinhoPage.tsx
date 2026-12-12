@@ -151,6 +151,7 @@ export function AutoSocorroDentinhoPage() {
               alt="Arte conceitual de diagnóstico automotivo para Auto Socorro Dentinho"
               width={1672}
               height={941}
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,21,37,.98)_0%,rgba(9,21,37,.91)_36%,rgba(9,21,37,.35)_66%,rgba(9,21,37,.06)_100%)]" />
