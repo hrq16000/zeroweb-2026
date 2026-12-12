@@ -156,7 +156,7 @@ function GeoIntelligenceFunnelPage() {
     try {
       const result = await submitLead({
         data: {
-          answers,
+          answers: { ...answers, consent: true },
           attribution: readAttribution(),
           consentedAt: new Date().toISOString(),
         },
