@@ -32,13 +32,13 @@ describe("computeCanonicalRedirect — host/proto normalization (308)", () => {
   test("redirects www → apex with 308", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://www.0web.com.br/blog",
+      url: "https://www.0web.com.br/servicos",
       forwardedProto: "https",
       redirects: empty,
     });
     expect(d).not.toBeNull();
     expect(d!.status).toBe(308);
-    expect(d!.location).toBe("https://0web.com.br/blog");
+    expect(d!.location).toBe("https://0web.com.br/servicos");
     expect(d!.source).toBe("host");
   });
 
@@ -69,7 +69,7 @@ describe("computeCanonicalRedirect — trailing slash (308)", () => {
   test("strips trailing slash", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://0web.com.br/blog/",
+      url: "https://0web.com.br/servicos/",
       forwardedProto: "https",
       redirects: empty,
     });
@@ -91,11 +91,11 @@ describe("computeCanonicalRedirect — trailing slash (308)", () => {
   test("preserves query string when stripping slash", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://0web.com.br/blog/?utm_source=x",
+      url: "https://0web.com.br/servicos/?utm_source=x",
       forwardedProto: "https",
       redirects: empty,
     });
-    expect(d!.location).toBe("https://0web.com.br/blog?utm_source=x");
+    expect(d!.location).toBe("https://0web.com.br/servicos?utm_source=x");
   });
 });
 
@@ -196,7 +196,7 @@ describe("computeCanonicalRedirect — pass-through cases", () => {
     expect(
       computeCanonicalRedirect({
         method: "GET",
-        url: "https://0web.com.br/blog",
+        url: "https://0web.com.br/servicos",
         forwardedProto: "https",
         redirects: empty,
       }),

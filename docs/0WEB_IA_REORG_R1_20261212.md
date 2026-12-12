@@ -52,4 +52,13 @@ A reorganização dos menus desktop/mobile e dos links do rodapé foi autorizada
 
 Usar sempre o código 0WEB-CHAT-20261212-IA-REORG-R1 em novos chats, PR, comentários de execução e atualizações documentais. Antes de continuar, consultar este documento, STATUS_EXECUCAO.md, a branch e a PR proprietária. Não repetir diagnóstico já concluído.
 
+## Conciliação com a GEO e validação — 12/12/2026
+
+- A PR #627 foi integrada à `main` em `a884e8de7178fa471a0fcfab26a0884095e2dce2` durante esta frente. A branch R1 foi conciliada por merge normal, sem rebase/force push, no HEAD `c74c8b48ff2a3d58332103dfe98529d080783f1c`.
+- Foram preservados os pontos de entrada GEO no menu desktop/mobile, rodapé e serviços SEO/Marketing Digital. A reorganização R1 remove Blog dos menus sem remover os links GEO aprovados.
+- Revisão funcional corrigiu redirects SPA e cartões `landingLink`; os parâmetros de campanha e anchors são preservados.
+- CI do HEAD reconciliado: TypeScript passou; os testes apontaram sete expectativas antigas incompatíveis com a retirada do Blog dos sitemaps e com os redirects 301. O gate de marca apontou os hashes finais de Header/Footer, agora registrados no manifesto.
+- O smoke HTTP dos sitemaps foi atualizado para validar o índice ativo e respostas 410 dos quatro endpoints aposentados. Testes de redirects genéricos usam uma rota ativa para continuar verificando 308 sem conflitar com o 301 editorial.
+- **Estado:** correções versionadas na branch; aguardando novo CI integral. PR #628 ainda não integrada. A publicação oficial depende do merge e da sincronização posterior do Lovable.
+
 **Estado inicial:** implementação em branch; publicação ainda não confirmada.

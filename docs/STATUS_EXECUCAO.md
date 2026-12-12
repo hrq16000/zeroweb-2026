@@ -1,11 +1,12 @@
 ## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
 
-- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628; branch `feat/0web-ia-reorg-r1-20261212`; base `7d14f408be34bd15c4c7e0d155a6ccf86b12e968`.
-- Implementação R1: 30 artigos associados a serviços canônicos; guias, FAQs e CTAs incorporados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas migradas e sitemaps editoriais/RSS descontinuados.
-- Primeiro CI do HEAD `6da7bda5`: TypeScript reprovou dois redirects por incompatibilidade de search params; build/hidratação/Lighthouse também pararam no gate de integridade porque Header/Footer foram alterados para a navegação solicitada, mas o manifesto ainda continha os hashes anteriores.
-- Correção em andamento: commit `fa5b33824e8bc150469e052277ec68bf45995cd8` adiciona redirects route-level para navegação SPA, preserva query strings e anchors, e restaura os cartões `landingLink` de conversão nos seis artigos que os possuem.
-- Exceção institucional delimitada documentada: somente rótulos/destinos de navegação; sem alteração da identidade visual. Manifesto atualizado para os hashes exatos de Header/Footer; testes ampliados para redirects SPA e preservação dos CTAs.
-- Estado: aguardando nova execução dos gates no HEAD corrigido. Não integrar nem declarar publicação até confirmar build e validações funcionais. Após merge na `main`, Lovable sincroniza; publicação do deployment no Lovable é etapa separada do merge.
+- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628; branch `feat/0web-ia-reorg-r1-20261212`; base atual `a884e8de7178fa471a0fcfab26a0884095e2dce2`; HEAD reconciliado `c74c8b48ff2a3d58332103dfe98529d080783f1c`.
+- Implementação R1: 30 artigos associados a serviços canônicos; guias, FAQs e CTAs incorporados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas migradas; sitemaps editoriais/RSS descontinuados.
+- Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço; nenhuma alteração na campanha/funil GEO.
+- Correções funcionais: redirects route-level em navegação SPA, preservação de query strings/anchors e recuperação dos seis cartões `landingLink` de conversão.
+- CI reconciliado: TypeScript passou; 7 testes falharam por expectativas antigas de canonicalização 308 em /blog e de presença de Blog nos sitemaps. Manifesto de integridade atualizado com os hashes SHA-256 finais medidos no CI: Header `bcef1fe7…`; Footer `e654d043…`.
+- Smoke HTTP de sitemap atualizado: índice ativo canônico e 410 em sitemap-blog, sitemap-editorial, sitemap-skyscraper e RSS. Testes genéricos 308 movidos para rota ativa.
+- **Estado:** correções versionadas; aguardando CI integral atualizado. PR #628 ainda aberta; não declarar publicação até aprovação dos gates e merge na `main`. Após merge, Lovable sincroniza; o clique de publicação no Lovable é etapa separada.
 
 ---
 
