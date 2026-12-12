@@ -24,8 +24,8 @@ export function ServiceKnowledge({ serviceSlug }: Props) {
               <details>
                 <summary className="cursor-pointer list-none p-5 [&::-webkit-details-marker]:hidden">
                   <span className="text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</span>
-                  <h3 className="mt-2 text-lg font-semibold leading-snug">{post.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                  <span className="mt-2 block text-lg font-semibold leading-snug">{post.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{post.excerpt}</span>
                   <span className="mt-3 inline-flex text-xs font-semibold text-primary">Abrir orientação completa · {post.readTime}</span>
                 </summary>
                 <div className="border-t border-border px-5 py-6 sm:px-7">
