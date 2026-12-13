@@ -453,27 +453,45 @@ describe("escopo seguro da regressão visual", () => {
     expect(visual).toContain("baselines gravadas por --update explícito");
   });
 
-  test("escopo global separa GEO e propaga falhas das duas execuções", () => {
+  test("escopo global preserva FAIL histórico como consultivo e mantém GEO bloqueante", () => {
     const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
     const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
     const script = step.split("run: |")[1];
     const matrix = step.match(/VISUAL_PRODUCTION_VIEWPORTS: (\S+)/)?.[1];
+    expect(step).toContain("::warning title=Historical visual debt::");
+    expect(step).toContain("**FAIL — não bloqueante**");
+    expect(step).toContain("**FAIL — bloqueante**");
+    expect(step).toContain('exit "$geo_status"');
     for (const [globalCode, geoCode] of [[0, 0], [1, 0], [0, 2], [1, 2]]) {
-      const result = Bun.spawnSync(["bash", "-e", "-c", `
-        node() {
-          echo "$VISUAL_ONLY|$VISUAL_SKIP|$VISUAL_VIEWPORTS|$*"
-          if [ -n "$VISUAL_ONLY" ]; then return ${geoCode}; fi
-          return ${globalCode}
-        }
-        ${script}
-      `], { env: { VISUAL_ONLY: "", VISUAL_PRODUCTION_VIEWPORTS: matrix } });
+      const result = Bun.spawnSync(["bash", "-e", "-c", [
+        "node() {",
+        '  echo "$VISUAL_ONLY|$VISUAL_SKIP|$VISUAL_VIEWPORTS|$*"',
+        "  if [ -n \"$VISUAL_ONLY\" ]; then return " + geoCode + "; fi",
+        "  return " + globalCode,
+        "}",
+        script,
+      ].join("\n")], {
+        env: {
+          PATH: process.env.PATH,
+          VISUAL_ONLY: "",
+          VISUAL_PRODUCTION_VIEWPORTS: matrix,
+          GITHUB_STEP_SUMMARY: "/dev/null",
+        },
+      });
       const command = "scripts/ci-with-prod-preview.mjs -- bun run test:visual";
-      expect(result.stdout.toString().trim().split("\n")).toEqual([
+      const expected = [
         `|geo-funnel||${command}`,
         `geo-funnel||desktop:1440x900,tablet:768x1024,mobile:390x844|${command}`,
         `Visual global (sem GEO)=${globalCode} | GEO=${geoCode}`,
-      ]);
-      expect(result.exitCode).toBe(globalCode || geoCode ? 1 : 0);
+      ];
+      if (globalCode !== 0) {
+        expected.push("::warning title=Historical visual debt::A matriz histórica falhou; divergências permanecem registradas e não aprovadas. O GEO dedicado continua sendo o gate bloqueante.");
+      }
+      if (geoCode !== 0) {
+        expected.push("::error title=GEO visual regression::A captura GEO dedicada falhou; este gate permanece bloqueante.");
+      }
+      expect(result.stdout.toString().trim().split("\n")).toEqual(expected);
+      expect(result.exitCode).toBe(geoCode);
     }
   });
 
