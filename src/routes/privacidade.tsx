@@ -12,6 +12,7 @@ export const Route = createFileRoute("/privacidade")({
     meta: [
       { title: "Política de Privacidade & LGPD" },
       { name: "description", content: "Como tratamos seus dados, prazos de retenção e seus direitos sob a LGPD." },
+      { name: "robots", content: "noindex,follow" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(lgpdQuery),
