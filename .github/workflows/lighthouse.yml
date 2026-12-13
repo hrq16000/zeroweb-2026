@@ -256,8 +256,8 @@ jobs:
               .github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|scripts/resolve-visual-regression-scope.mjs|src/components/site/home-agency-motion.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/visual-approved-hashes.test.ts|tests/portfolio/visual-regression-scope.test.ts|tests/visual/approved-hashes.json) ;;
               *) HOME_MOTION_ONLY=false ;;
             esac
-          done < <(printf '%s\\n' "$FILES")
-          if [ "$HOME_MOTION_ONLY" = true ] && printf '%s\\n' "$FILES" | grep -Fxq 'src/components/site/home-agency-motion.css'; then
+          done < <(printf '%s\n' "$FILES")
+          if [ "$HOME_MOTION_ONLY" = true ] && printf '%s\n' "$FILES" | grep -Fxq 'src/components/site/home-agency-motion.css'; then
             RUN=false
             MODE=home-motion
             SHARDS='[0]'
