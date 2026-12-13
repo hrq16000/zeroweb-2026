@@ -1,3 +1,12 @@
+## 12/12/2026 — `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1` — publicação visual; CRM pendente
+
+- **Feito:** PR #633 (funil legível) integrada em `e430a32b`; PR #635 (acabamento da landing) integrada em `569a94cf`. #626/#629 fechadas como substituídas. Lovable recebeu ambos os merges, informou “Seu site foi atualizado” após “Publicar alterações”, e o domínio exibiu título novo, resumo único e cartões redundantes removidos. Landing pública respondeu com três CTAs ao funil e UTMs preservadas; navegação sem envio avançou pelas quatro etapas.
+- **Gates:** #635 cinco workflows PASS. #633 build/hidratação/publication gate PASS, Lighthouse shard 0 FAIL por imagens em portfólios e `portfolio-gates` FAIL por 32 diferenças visuais amplas. Não tratar os dois HEADs como o mesmo gate.
+- **Pendente:** envio controlado, protocolo, persistência/CRM/planilha, retry sem duplicação; QA 390/768/1440, teclado, validações de contato/consentimento e axe da rota. Motor de recomendações GEO é fase separada. O teste de contato vazio foi interrompido antes do resultado; nenhum lead de teste foi confirmado.
+- **Detalhes:** `docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md`. Publicação visual observada não equivale à homologação operacional do CRM.
+
+---
+
 ## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1 — ENCERRAMENTO
 
 - Repositório `hrq16000/zeroweb-2026`; PR proprietária #628 **MERGED**; merge commit `6d0c12b8ac07fce1352031e9718a82a491578ad6`; `main` verificada exatamente nesse SHA no momento do merge.
