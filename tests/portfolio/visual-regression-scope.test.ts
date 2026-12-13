@@ -416,6 +416,24 @@ describe("escopo seguro da regressão visual", () => {
         );
         expect(result.stdout.toString()).toBe(`run=${shouldRun}\nonly=\n`);
       }
+
+      // Mesmo com o classificador auxiliar PWE marcado, a mudança do executor
+      // ou do próprio workflow deve permanecer global.
+      for (const files of [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"]) {
+        const scriptWithPwe = classifier
+          .replaceAll(' >> "$GITHUB_OUTPUT"', "")
+          .replaceAll("${{ github.event_name }}", event)
+          .replace("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
+          .replace(/\\$\\{\\{ steps\\.[^}]+\\}\\}/g, "false");
+        const result = Bun.spawnSync(["bash", "-eo", "pipefail", "-c", `
+          node() {
+            if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi
+          }
+          ${scriptWithPwe}
+        `], { env: { PATH: process.env.PATH, FILES: files } });
+        expect(result.exitCode).toBe(0);
+        expect(result.stdout.toString()).toBe("run=true\\nonly=\\n");
+      }
     }
   });
 
