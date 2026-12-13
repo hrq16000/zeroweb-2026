@@ -19,6 +19,40 @@ describe("inventario sitemap de producao vs preview", () => {
     expect(report.hardProblems).toHaveLength(3);
   });
 
+
+  it("aceita URLs editoriais aposentadas somente com redirect/410 verificados", () => {
+    const before = urls([
+      "/",
+      "/servicos",
+      "/servicos/criacao-de-sites",
+      "/blog/seo",
+      "/blog-skyscraper/guia",
+      "/rss.xml",
+    ]);
+    const after = urls(["/", "/servicos", "/servicos/criacao-de-sites"]);
+    const report = classifySitemapInventoryDelta(before, after, {
+      verifiedRedirects: [
+        { source: "/blog/seo", target: "/servicos/criacao-de-sites" },
+        { source: "/blog-skyscraper/guia", target: "/servicos/criacao-de-sites" },
+      ],
+      verifiedGone: ["/rss.xml"],
+    });
+    expect(report.resolvedRedirects).toEqual(["/blog-skyscraper/guia", "/blog/seo"]);
+    expect(report.resolvedGone).toEqual(["/rss.xml"]);
+    expect(report.missingProtected).toEqual([]);
+    expect(report.hardProblems).toEqual([]);
+  });
+
+  it("não aceita redirect editorial sem destino ainda publicado", () => {
+    const report = classifySitemapInventoryDelta(
+      urls(["/servicos", "/blog/seo"]),
+      urls(["/servicos"]),
+      { verifiedRedirects: [{ source: "/blog/seo", target: "/servicos/inexistente" }] },
+    );
+    expect(report.missingProtected).toEqual(["/blog/seo"]);
+    expect(report.hardProblems).toHaveLength(1);
+  });
+
   it("explicita 27 capitais + 6 categorias sem inventar publicacao", () => {
     const caps = Array.from({ length: 27 }, (_, i) => "/criacao-de-site-institucional/capital-" + i);
     const cats = Array.from({ length: 6 }, (_, i) => "/categoria/categoria-" + i);
@@ -47,6 +81,20 @@ describe("inventario sitemap de producao vs preview", () => {
     expect(report.nonCanonical).toEqual(["https://preview.example.com/blog/mapa"]);
     expect(report.invalid).toHaveLength(2);
     expect(report.hardProblems).toHaveLength(3);
+  });
+
+
+  it("não dispensa portfólios nem páginas comuns com uma declaração de redirect editorial", () => {
+    const report = classifySitemapInventoryDelta(
+      urls(["/servicos", "/portfolio/centro-mega"]),
+      urls(["/servicos"]),
+      {
+        verifiedRedirects: [{ source: "/portfolio/centro-mega", target: "/servicos" }],
+        verifiedGone: ["/portfolio/centro-mega"],
+      },
+    );
+    expect(report.missingProtected).toEqual(["/portfolio/centro-mega"]);
+    expect(report.hardProblems).toHaveLength(1);
   });
 
   it("bloqueia entrada duplicada no preview", () => {

@@ -241,6 +241,8 @@ jobs:
       - name: Indexabilidade do build ("depois") e diff
         env:
           INDEXABILITY_STRICT: "1"
+          # Audit route directives without the staging overlay on loopback only.
+          LHCI_ALLOW_INDEXABLE_LOCAL: "1"
         run: node scripts/ci-with-prod-preview.mjs -- bun run audit:indexability -- --label=after
 
       - name: Acessibilidade (axe-core)
