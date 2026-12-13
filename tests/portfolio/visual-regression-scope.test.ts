@@ -391,12 +391,26 @@ describe("escopo seguro da regressão visual", () => {
     const workflow = readFileSync(path, "utf8");
     const classifier = workflow.slice(workflow.indexOf("RUN=false"), workflow.indexOf('echo "impacto visual'));
     const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
-    expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\.json/);
+    expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\\.json/);
+    const runClassifier = (script, files) => Bun.spawnSync(
+      ["bash", "-eo", "pipefail", "-c", [
+        "node() {",
+        '  if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi',
+        "}",
+        script,
+      ].join("\\n")],
+      { env: { PATH: process.env.PATH, FILES: files } },
+    );
     for (const event of ["pull_request", "push"]) {
-          .replace(/\$\{\{ steps\.[^}]+\}\}/g, "false");
+      const script = classifier
+        .replaceAll(' >> "$GITHUB_OUTPUT"', "")
+        .replaceAll("${{ github.event_name }}", event)
+        .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
       for (const files of [
         path,
-        path + "\ntests/portfolio/visual-regression-scope.test.ts",
+        path + "\\ntests/portfolio/visual-regression-scope.test.ts",
         path + ".bak",
         "scripts/playwright-visual-regression.mjs",
         "scripts/visual-baseline-policy.mjs",
@@ -404,36 +418,24 @@ describe("escopo seguro da regressão visual", () => {
         ".github/workflows/lighthouse.yml",
         "docs/guide.md",
       ]) {
-        const result = Bun.spawnSync(["bash", "-eo", "pipefail", "-c", `
-          node() {
-            if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi
-          }
-          ${script}
-        `], { env: { PATH: process.env.PATH, FILES: files } });
-        expect(result.exitCode).toBe(0);
-        const shouldRun = files.split("\n").some((file) =>
+        const result = runClassifier(script, files);
+        const shouldRun = files.split("\\n").some((file) =>
           [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"].includes(file),
         );
-        expect(result.stdout.toString()).toBe(`run=${shouldRun}\nonly=\n`);
-      }
-
-      // Mesmo com o classificador auxiliar PWE marcado, a mudança do executor
-      // ou do próprio workflow deve permanecer global.
-      for (const files of [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"]) {
-        const scriptWithPwe = classifier
-          .replaceAll(' >> "$GITHUB_OUTPUT"', "")
-          .replaceAll("${{ github.event_name }}", event)
-          .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
-          .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
-          .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
-        const result = Bun.spawnSync(["bash", "-eo", "pipefail", "-c", `
-          node() {
-            if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi
-          }
-          ${scriptWithPwe}
-        `], { env: { PATH: process.env.PATH, FILES: files } });
         expect(result.exitCode).toBe(0);
-        expect(result.stdout.toString()).toBe("run=true\nonly=\n");
+        expect(result.stdout.toString()).toBe(`run=${shouldRun}\\nonly=\\n`);
+      }
+      // Mesmo com o classificador auxiliar PWE marcado, governança do gate exige global.
+      const scriptWithPwe = classifier
+        .replaceAll(' >> "$GITHUB_OUTPUT"', "")
+        .replaceAll("${{ github.event_name }}", event)
+        .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
+        .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
+      for (const files of [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"]) {
+        const result = runClassifier(scriptWithPwe, files);
+        expect(result.exitCode).toBe(0);
+        expect(result.stdout.toString()).toBe("run=true\\nonly=\\n");
       }
     }
   });
