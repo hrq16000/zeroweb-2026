@@ -10,6 +10,9 @@ const footer = read("../../src/components/site/Footer.tsx");
 const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
 const articleRoute = read("../../src/routes/blog.$slug.tsx");
 const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
+const skyscraperRoute = read("../../src/routes/blog-skyscraper.$slug.tsx");
+const skyscraperCalendar = read("../../src/lib/skyscraper-calendar.ts");
+const skyscraperRenderer = read("../../src/lib/skyscraper-render.ts");
 const legacyEditorialRoutes = [
   read("../../src/routes/blog.index.tsx"),
   read("../../src/routes/blog.automacao.tsx"),
@@ -29,6 +32,9 @@ const legacyEditorialRoutes = [
 ];
 const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
 const sitemapPages = read("../../src/routes/sitemap-pages[.]xml.ts");
+const sitemapServices = read("../../src/routes/sitemap-services[.]xml.ts");
+const blogContent = read("../../src/components/site/BlogContent.tsx");
+const markdownParser = read("../../src/lib/blog-markdown.ts");
 const retiredSitemaps = [
   read("../../src/routes/sitemap-blog[.]xml.ts"),
   read("../../src/routes/sitemap-editorial[.]xml.ts"),
@@ -75,6 +81,33 @@ describe("0WEB editorial information architecture R1", () => {
     expect(serviceKnowledge).toContain("post.landingLink &&");
     expect(serviceKnowledge).toContain("post.landingLink.path");
     expect(serviceKnowledge).toContain("Ver a página e fazer o diagnóstico");
+  });
+
+  test("editorial knowledge is rendered as semantic headings, lists and working contextual links", () => {
+    expect(blogContent).toContain("parseBlogMarkdown");
+    expect(blogContent).toContain("normalizeEditorialHref");
+    expect(markdownParser).toContain('type: "heading"');
+    expect(markdownParser).toContain('type: "unordered-list"');
+    expect(markdownParser).toContain('type: "link"');
+    expect(serviceKnowledge).toContain('data-testid="service-knowledge-index"');
+    expect(serviceKnowledge).toContain('data-testid="editorial-related-links"');
+    expect(serviceKnowledge).toContain("<h3");
+  });
+
+  test("Skyscraper blueprints redirect to the relevant knowledge section but are not promoted as finished articles", () => {
+    expect(skyscraperCalendar).toContain("export const SKYSCRAPER_CALENDAR");
+    expect(skyscraperRoute).toContain("hasIntegratedKnowledge");
+    expect(skyscraperRoute).toContain("#conhecimento-integrado");
+    expect(skyscraperRenderer).toContain("Editar com dados reais antes de publicar");
+    expect(skyscraperRenderer).toContain("Estrutura sugerida");
+  });
+
+  test("canonical editorial owner services are included in the service sitemap", () => {
+    expect(sitemapServices).toContain("relatedServiceSlug");
+    expect(sitemapServices).toContain("editorialOwnerSlugs");
+    expect(blogData).not.toContain("https://contato?purpose=diagnosis");
+    expect(sitemapServices).toContain("selectEditorialServiceSitemapSlugs");
+    expect(sitemapServices).toContain("solutionSitemapSlugs: nav.solutionsSitemap");
   });
 
   test("the sitemap index no longer advertises editorial-only sitemaps", () => {

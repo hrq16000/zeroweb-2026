@@ -1,5 +1,7 @@
-import { useMemo } from "react";
+import { Fragment, useMemo, type ReactNode } from "react";
+import { posts } from "@/lib/blog-data";
 import { parseBlogContent } from "@/lib/blog-cta-marker";
+import { normalizeEditorialHref, parseBlogMarkdown, parseBlogMarkdownInline } from "@/lib/blog-markdown";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
 type Props = {
@@ -10,10 +12,68 @@ type Props = {
   serviceSlug?: string;
 };
 
-/**
- * Renderiza o corpo do post como texto puro (sem HTML arbitrário) e converte
- * o marcador `{{contact_cta ...}}` em um CTA funnel-first.
- */
+const EDITORIAL_POST_LINKS = posts.map(({ slug, relatedServiceSlug }) => ({ slug, relatedServiceSlug }));
+
+function renderInline(value: string): ReactNode[] {
+  return parseBlogMarkdownInline(value).map((token, index) => {
+    if (token.type === "bold") return <strong key={index}>{token.value}</strong>;
+    if (token.type === "italic") return <em key={index}>{token.value}</em>;
+    if (token.type === "code") return <code key={index}>{token.value}</code>;
+    if (token.type === "link") {
+      const href = normalizeEditorialHref(token.href, EDITORIAL_POST_LINKS);
+      if (!href) return <Fragment key={index}>{token.value}</Fragment>;
+      const external = /^https?:\/\//i.test(href);
+      return (
+        <a
+          key={index}
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary"
+        >
+          {token.value}
+        </a>
+      );
+    }
+    return <Fragment key={index}>{token.value}</Fragment>;
+  });
+}
+
+function renderMarkdown(content: string, embeddedInService: boolean): ReactNode[] {
+  return parseBlogMarkdown(content).map((block, index) => {
+    if (block.type === "heading") {
+      const level = Math.min(6, block.level + (embeddedInService ? 2 : 0));
+      const className = "mt-7 mb-3 text-lg sm:text-xl font-semibold leading-snug text-foreground";
+      if (level === 2) return <h2 key={index} className={className}>{renderInline(block.value)}</h2>;
+      if (level === 3) return <h3 key={index} className={className}>{renderInline(block.value)}</h3>;
+      if (level === 4) return <h4 key={index} className={className}>{renderInline(block.value)}</h4>;
+      if (level === 5) return <h5 key={index} className={className}>{renderInline(block.value)}</h5>;
+      return <h6 key={index} className={className}>{renderInline(block.value)}</h6>;
+    }
+    if (block.type === "paragraph") {
+      return <p key={index} className="my-4 leading-relaxed">{renderInline(block.value)}</p>;
+    }
+    if (block.type === "unordered-list") {
+      return (
+        <ul key={index} className="my-5 list-disc space-y-2 pl-6 marker:text-primary">
+          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
+        </ul>
+      );
+    }
+    if (block.type === "ordered-list") {
+      return (
+        <ol key={index} className="my-5 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary">
+          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
+        </ol>
+      );
+    }
+    if (block.type === "blockquote") {
+      return <blockquote key={index} className="my-5 border-l-2 border-primary/50 pl-4 italic text-muted-foreground">{renderInline(block.value)}</blockquote>;
+    }
+    return <hr key={index} className="my-7 border-border" />;
+  });
+}
+
+/** Renderiza Markdown editorial em HTML semântico e converte links antigos para destinos canônicos. */
 export function BlogContent({ content, postSlug, pagePath, serviceSlug }: Props) {
   const segments = useMemo(
     () => parseBlogContent(content, `blog_${postSlug}`),
@@ -21,14 +81,12 @@ export function BlogContent({ content, postSlug, pagePath, serviceSlug }: Props)
   );
 
   return (
-    <div className="mt-10 text-lg leading-relaxed text-foreground/90">
-      {segments.map((seg, i) =>
+    <div className="mt-6 text-base leading-relaxed text-foreground/90">
+      {segments.map((seg, index) =>
         seg.kind === "text" ? (
-          <div key={`t-${i}`} className="whitespace-pre-line">
-            {seg.text}
-          </div>
+          <Fragment key={`t-${index}`}>{renderMarkdown(seg.text, Boolean(serviceSlug))}</Fragment>
         ) : (
-          <div key={`c-${i}`} className="my-8 flex justify-center" data-testid="blog-inline-cta">
+          <div key={`c-${index}`} className="my-8 flex justify-center" data-testid="blog-inline-cta">
             <FunnelCTAButton
               pageType={serviceSlug ? "service" : "post"}
               serviceSlug={serviceSlug}

@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SKYSCRAPER_CALENDAR } from "@/lib/skyscraper-calendar";
+import { posts } from "@/lib/blog-data";
 import { renderSkyscraperArticle } from "@/lib/skyscraper-render";
 
 const PILLAR_SERVICE_SLUG: Record<string, string> = {
@@ -19,8 +20,10 @@ export const Route = createFileRoute("/blog-skyscraper/$slug")({
     const article = SKYSCRAPER_CALENDAR.find((item) => item.slug === params.slug);
     if (!article) throw notFound();
     const slug = PILLAR_SERVICE_SLUG[article.pillar] ?? "marketing-digital";
+    const hasIntegratedKnowledge = posts.some((post) => post.relatedServiceSlug === slug);
+    const anchor = hasIntegratedKnowledge ? "#conhecimento-integrado" : "";
     throw redirect({
-      href: `/servicos/${slug}${location.searchStr}`,
+      href: `/servicos/${slug}${location.searchStr}${anchor}`,
       statusCode: 301,
       replace: true,
     });
