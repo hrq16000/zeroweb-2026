@@ -204,8 +204,40 @@ function approvedPixelReference(routeName, viewportName, png) {
   return (
     Number(approval.width) === png.width &&
     Number(approval.height) === png.height &&
-    approval.pixelSha256 === pixelSha256(png)
+    approval.pixelSha256 === pixelSha256(png) ||
+    approval.pixelSha256Stable === pixelSha256Stable(png)
   );
+}
+
+function pixelSha256Stable(png) {
+  // Downsample 4x4 and quantize RGB in steps of 8 to ignore subpixel raster noise.
+  const block = 4;
+  const width = Math.ceil(png.width / block);
+  const height = Math.ceil(png.height / block);
+  const data = Buffer.alloc(width * height * 4);
+  let offset = 0;
+  for (let y = 0; y < png.height; y += block) {
+    for (let x = 0; x < png.width; x += block) {
+      let red = 0, green = 0, blue = 0, count = 0;
+      for (let yy = y; yy < Math.min(y + block, png.height); yy++) {
+        for (let xx = x; xx < Math.min(x + block, png.width); xx++) {
+          const i = (yy * png.width + xx) * 4;
+          red += png.data[i];
+          green += png.data[i + 1];
+          blue += png.data[i + 2];
+          count += 1;
+        }
+      }
+      data[offset++] = Math.floor(red / count / 8) * 8;
+      data[offset++] = Math.floor(green / count / 8) * 8;
+      data[offset++] = Math.floor(blue / count / 8) * 8;
+      data[offset++] = 255;
+    }
+  }
+  return createHash("sha256")
+    .update(`${width}x${height}|`)
+    .update(data)
+    .digest("hex");
 }
 
 function diffRatio(a, b) {

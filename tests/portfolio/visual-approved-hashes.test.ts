@@ -27,6 +27,9 @@ describe("aprovação visual criptográfica", () => {
     expect(home.viewports.desktop.pixelSha256).toBe("1894851e2691068ddf8c9ed843ac800cfb9cffe486d9a447e57482839de59660");
     expect(home.viewports.tablet.pixelSha256).toBe("ddd43fdca9f4d0eefa5dd5dd2d15a7f388b26bceea01fc2fb38d144fb81fe5ef");
     expect(home.viewports.mobile.pixelSha256).toBe("4877fb38eb773a7adc53bfe55781520f62d116ca32dbd098ac3016c4b0128824");
+    expect(home.viewports.desktop.pixelSha256Stable).toBe("156ec543a26704e6cc6b4ac5591decf1816c89bb7dc75667a52025fefbb19a73");
+    expect(home.viewports.tablet.pixelSha256Stable).toBe("1e0676c68ec445ea489246d92cf89c21a5e66b1713f6d766f455e262197b2aec");
+    expect(home.viewports.mobile.pixelSha256Stable).toBe("e25e7be2598574c1b4994fd0c18f8090895396e5b7aba4209e0a51b392bf844f");
   });
 
   test("evidência A&G é rastreável ao run revisado", () => {
