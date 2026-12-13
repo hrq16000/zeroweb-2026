@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  CircleHelp,
   Loader2,
   ShieldCheck,
   Sparkles,
@@ -18,6 +17,8 @@ import logoAsset from "@/assets/logo-0web.png.asset.json";
 import {
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
+  isGeoIntelligenceUF,
+  isGeoIntelligencePhone,
   type GeoIntelligenceFormAnswers,
 } from "@/lib/geo-intelligence-funnel";
 
@@ -53,9 +54,9 @@ const INITIAL_ANSWERS: GeoIntelligenceFormAnswers = {
 };
 
 const fieldClass =
-  "mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-slate-950/55 px-4 py-3 text-base text-white placeholder:text-slate-400 outline-none transition focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/20";
-const labelClass = "block text-sm font-semibold text-slate-100";
-const helperClass = "mt-1.5 text-xs leading-relaxed text-slate-400";
+  "mt-2 min-h-12 w-full rounded-xl border border-white/30 bg-[#13243a] px-4 py-3 text-base text-white placeholder:text-slate-200 outline-none transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25";
+const labelClass = "block text-sm font-semibold text-white";
+const helperClass = "mt-1.5 text-sm leading-relaxed text-slate-300";
 
 export const Route = createFileRoute("/funil-geo-intelligence-360")({
   head: () => ({
@@ -81,6 +82,20 @@ function GeoIntelligenceFunnelPage() {
   const reducedMotion = useReducedMotion();
   const [answers, setAnswers] = useState<GeoIntelligenceFormAnswers>(INITIAL_ANSWERS);
   const [step, setStep] = useState(0);
+  // AnimatePresence keeps the outgoing step mounted until its exit finishes.
+  const changingStep = useRef(false);
+  const changeStep = (next: number) => {
+    if (changingStep.current || next === step) return;
+    changingStep.current = true;
+    setError(null);
+    setStep(next);
+  };
+  const focusStep = useCallback((heading: HTMLHeadingElement | null) => {
+    if (!heading || !changingStep.current) return;
+    changingStep.current = false;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submission, setSubmission] = useState<{ leadId: string; notified: boolean } | null>(null);
@@ -109,6 +124,11 @@ function GeoIntelligenceFunnelPage() {
     ])) return false;
     if (step === 1 && (!answers.city.trim() || !/^[a-z]{2}$/i.test(answers.state.trim()) || !answers.coverage)) {
       setError("Informe a cidade, a UF com duas letras e a abrangência de atendimento.");
+      return false;
+    }
+    if (step === 1 && !isGeoIntelligenceUF(answers.state)) {
+      setError("Informe uma UF válida, como PR, SC ou SP.");
+      document.getElementById("geo-state")?.focus();
       return false;
     }
     if (step === 1 && validateLengths([
@@ -142,8 +162,9 @@ function GeoIntelligenceFunnelPage() {
         setError("Confira o formato do e-mail informado.");
         return false;
       }
-      if (answers.phone.trim() && answers.phone.replace(/\D/g, "").length < 10) {
-        setError("Informe um WhatsApp com DDD.");
+      if (answers.phone.trim() && !isGeoIntelligencePhone(answers.phone)) {
+        setError("Confira o WhatsApp com DDD. Use de 10 a 15 dígitos ou deixe o campo vazio e informe um e-mail.");
+        document.getElementById("geo-phone")?.focus();
         return false;
       }
       if (!answers.consent) {
@@ -172,9 +193,9 @@ function GeoIntelligenceFunnelPage() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateStep()) return;
+    if (changingStep.current || submitting || !validateStep()) return;
     if (step < STEPS.length - 1) {
-      setStep((current) => current + 1);
+      changeStep(step + 1);
       return;
     }
 
@@ -241,35 +262,36 @@ function GeoIntelligenceFunnelPage() {
       <header className="relative z-10 border-b border-white/10 bg-slate-950/35">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <a href="/posicionamento-ia" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-            <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-9 w-auto object-contain sm:h-11" />
-            <span>
-              <span className="block text-sm font-extrabold tracking-[0.18em]">0WEB</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">GEO Intelligence 360°</span>
+            <span className="rounded-md bg-white px-2 py-1 shadow-sm">
+              <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-8 w-auto object-contain sm:h-10" />
+            </span>
+            <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              GEO Intelligence 360°
             </span>
           </a>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
             <ShieldCheck className="h-4 w-4 text-emerald-300" />
             Solicitação segura
           </span>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:items-start lg:gap-10">
-        <section className="min-w-0">
+      <main className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <section className="min-w-0 lg:col-span-8">
           <div className="mb-7">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
               <Sparkles className="h-4 w-4" /> Briefing de posicionamento nas IAs
             </p>
             <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Vamos preparar sua empresa para ser encontrada pelas inteligências artificiais.
+              Prepare sua empresa para ser encontrada nas IAs.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Em quatro etapas rápidas, reunimos as informações necessárias para direcionar as perguntas, conteúdos e referências da sua estratégia GEO.
+              Em quatro etapas, conte sobre seu negócio e o mercado que deseja alcançar.
             </p>
           </div>
 
           {!submission ? (
-            <div className="rounded-3xl border border-white/10 bg-slate-900/75 p-4 shadow-2xl shadow-black/25 sm:p-7">
+            <div className="rounded-3xl border border-white/20 bg-slate-900/90 p-4 shadow-2xl shadow-black/25 sm:p-7">
               <div className="mb-6">
                 <div className="mb-3 flex items-center justify-between gap-3 text-xs font-semibold text-slate-300">
                   <span>ETAPA {step + 1} DE {STEPS.length} · {STEPS[step]}</span>
@@ -294,7 +316,7 @@ function GeoIntelligenceFunnelPage() {
                   {STEPS.map((title, index) => (
                     <li key={title} aria-current={step === index ? "step" : undefined} className="min-w-0">
                       <div className={"mb-2 h-1 rounded-full " + (index <= step ? "bg-emerald-300" : "bg-white/10")} />
-                      <span className={"block truncate text-[11px] font-semibold " + (index === step ? "text-emerald-200" : "text-slate-500")}>{title}</span>
+                      <span className={"block truncate text-[11px] font-semibold " + (index === step ? "text-emerald-200" : "text-slate-300")}>{title}</span>
                     </li>
                   ))}
                 </ol>
@@ -315,8 +337,8 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">01 · Identidade</p>
-                          <h2 className="mt-2 text-2xl font-bold">Vamos começar pela sua empresa.</h2>
-                          <p className="mt-2 text-sm text-slate-400">Esses dados ajudam a identificar a marca e o mercado em que ela compete.</p>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Vamos começar pela sua empresa.</h2>
+                          <p className="mt-2 text-sm text-slate-300">Esses dados ajudam a identificar a marca e o mercado em que ela compete.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-company">
                           Nome da empresa *
@@ -337,8 +359,8 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">02 · Mercado e território</p>
-                          <h2 className="mt-2 text-2xl font-bold">Onde sua empresa quer ser encontrada?</h2>
-                          <p className="mt-2 text-sm text-slate-400">A estratégia considera a área em que você realmente atende.</p>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Onde sua empresa quer ser encontrada?</h2>
+                          <p className="mt-2 text-sm text-slate-300">A estratégia considera a área em que você realmente atende.</p>
                         </div>
                         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_110px]">
                           <label className={labelClass} htmlFor="geo-city">
@@ -374,8 +396,8 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">03 · Oportunidades</p>
-                          <h2 className="mt-2 text-2xl font-bold">O que seus futuros clientes perguntam?</h2>
-                          <p className="mt-2 text-sm text-slate-400">Vamos usar sua resposta como ponto de partida para descobrir as cinco perguntas estratégicas.</p>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">O que seus futuros clientes perguntam?</h2>
+                          <p className="mt-2 text-sm text-slate-300">Vamos usar sua resposta como ponto de partida para descobrir as cinco perguntas estratégicas.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-question">
                           Uma pergunta que gostaria que levasse até sua empresa *
@@ -408,8 +430,8 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">04 · Retorno</p>
-                          <h2 className="mt-2 text-2xl font-bold">Para onde enviamos o próximo passo?</h2>
-                          <p className="mt-2 text-sm text-slate-400">Informe pelo menos um canal válido. Seus dados serão usados para responder a esta solicitação.</p>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Para onde enviamos o próximo passo?</h2>
+                          <p className="mt-2 text-sm text-slate-300">Informe pelo menos um canal válido. Seus dados serão usados para responder a esta solicitação.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-contact-name">
                           Seu nome *
@@ -425,17 +447,10 @@ function GeoIntelligenceFunnelPage() {
                             <input id="geo-email" className={fieldClass} maxLength={200} type="email" inputMode="email" autoComplete="email" value={answers.email} onChange={(event) => update("email", event.target.value)} placeholder="Seu e-mail profissional" />
                           </label>
                         </div>
-                        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 text-sm leading-relaxed text-slate-300">
+                        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/20 bg-white/[0.06] p-4 text-sm leading-relaxed text-slate-200">
                           <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-emerald-300" checked={answers.consent} onChange={(event) => update("consent", event.target.checked)} />
                           <span>Autorizo o uso dos dados informados para analisar esta solicitação e entrar em contato sobre o GEO Intelligence 360°. Consulte a <a className="font-semibold text-emerald-200 underline underline-offset-4" href="/politica-privacidade" target="_blank" rel="noreferrer">Política de Privacidade</a>. *</span>
                         </label>
-                        <div className="rounded-2xl border border-emerald-300/20 bg-emerald-300/[0.06] p-4">
-                          <div className="flex items-center justify-between gap-4">
-                            <span className="text-sm font-semibold text-slate-200">Pacote GEO Intelligence 360°</span>
-                            <span className="text-lg font-black text-emerald-200">R$ 997,99</span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-slate-400">A solicitação não realiza cobrança. A equipe confirma os próximos passos após analisar o briefing.</p>
-                        </div>
                       </div>
                     )}
                   </motion.div>
@@ -446,7 +461,7 @@ function GeoIntelligenceFunnelPage() {
                 <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                   <button
                     type="button"
-                    onClick={() => { setError(null); setStep((current) => Math.max(0, current - 1)); }}
+                    onClick={() => changeStep(Math.max(0, step - 1))}
                     disabled={step === 0 || submitting}
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-slate-300 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-35"
                   >
@@ -473,7 +488,7 @@ function GeoIntelligenceFunnelPage() {
               <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-300">
                 As informações da sua empresa foram registradas para análise do serviço GEO Intelligence 360°.
               </p>
-              <p className="mt-6 text-xs text-slate-400">Protocolo de referência</p>
+              <p className="mt-6 text-xs text-slate-300">Protocolo de referência</p>
               <p className="mt-1 font-mono text-lg font-bold tracking-wider text-emerald-200">GEO-{submission.leadId.slice(0, 8).toUpperCase()}</p>
               {submission.notified && (
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-xs font-semibold text-emerald-200">
@@ -487,52 +502,31 @@ function GeoIntelligenceFunnelPage() {
           )}
         </section>
 
-        <aside className="min-w-0 space-y-4 lg:sticky lg:top-8">
-          <div className="overflow-hidden rounded-3xl border border-emerald-300/20 bg-slate-900/75 shadow-xl shadow-black/20">
-            <div className="border-b border-white/10 bg-gradient-to-r from-emerald-300/10 to-cyan-300/10 p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">Estratégia completa</p>
+        <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-8">
+          <div className="overflow-hidden rounded-3xl border border-emerald-300/25 bg-slate-900/90 shadow-xl shadow-black/20">
+            <div className="border-b border-white/15 bg-gradient-to-r from-emerald-300/10 to-cyan-300/10 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">O que está incluído</p>
               <p className="mt-2 text-3xl font-black text-white">R$ 997,99</p>
-              <p className="mt-1 text-xs text-slate-400">Pacote GEO Intelligence 360°</p>
+              <p className="mt-1 text-sm text-slate-300">Pacote GEO Intelligence 360°</p>
             </div>
-            <div className="space-y-4 p-5">
+            <ul className="space-y-5 p-6">
               {[
-                ["01", "5 perguntas estratégicas", "Descoberta das perguntas com maior potencial comercial."],
-                ["02", "20 matérias otimizadas com GEO", "Conteúdos direcionados às oportunidades mapeadas."],
-                ["03", "20 diretórios brasileiros", "Mais referências locais e nacionais para sua empresa."],
-                ["04", "1 fórum Premium de perguntas e respostas", "Uma fonte adicional de contexto e referência."],
-              ].map(([number, title, description]) => (
-                <div key={number} className="flex gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-emerald-300/20 bg-emerald-300/10 text-xs font-black text-emerald-200">{number}</span>
-                  <div>
-                    <p className="text-sm font-bold text-white">{title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{description}</p>
-                  </div>
-                </div>
+                ["01", "5 perguntas estratégicas"],
+                ["02", "20 matérias otimizadas com GEO"],
+                ["03", "20 diretórios brasileiros"],
+                ["04", "1 fórum Premium de perguntas e respostas"],
+              ].map(([number, title]) => (
+                <li key={number} className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-300/25 bg-emerald-300/10 text-xs font-black text-emerald-200">{number}</span>
+                  <p className="text-sm font-semibold leading-relaxed text-white">{title}</p>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-100">
-              <ShieldCheck className="h-4 w-4 text-emerald-300" /> Seus dados e sua decisão
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              O briefing é usado para responder a esta solicitação. O envio não realiza pagamento nem garante uma recomendação específica por ChatGPT ou outra IA; resultados e classificações podem variar.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] p-5">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-100">
-              <CircleHelp className="h-4 w-4 text-cyan-200" /> Por que pedimos isso?
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              Segmento, oferta e região ajudam a direcionar as cinco perguntas estratégicas. Não é necessário ter site ou presença digital completa para iniciar.
-            </p>
+            </ul>
           </div>
         </aside>
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 px-4 py-6 text-center text-xs text-slate-500">
+      <footer className="relative z-10 border-t border-white/10 px-4 py-6 text-center text-xs text-slate-300">
         <p>0WEB · GEO Intelligence 360° · <a className="text-slate-300 underline underline-offset-4" href="/politica-privacidade">Privacidade</a></p>
         <p className="mt-2">Solicitação comercial · Não representa cobrança ou contratação automática.</p>
       </footer>

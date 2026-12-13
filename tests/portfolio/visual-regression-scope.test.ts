@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, statSync } from "node:fs";
 import { compositionRegistryClients, resolveVisualRegressionScope, routeComponentClients } from "../../scripts/resolve-visual-regression-scope.mjs";
+import { resolveVisualBaselineAction } from "../../scripts/visual-baseline-policy.mjs";
 
 const clients = [
   {
@@ -181,6 +182,42 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("rota dedicada do GEO Intelligence usa captura exclusiva sem escopar o shell compartilhado", () => {
+    const files = [
+      "src/routes/funil-geo-intelligence-360.tsx",
+      "scripts/audit-accessibility.mjs",
+      "scripts/playwright-visual-regression.mjs",
+      "scripts/playwright-geo-funnel-e2e.mjs",
+      "docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md",
+      ".github/workflows/portfolio-gates.yml",
+      ".github/workflows/lighthouse.yml",
+      ".lighthouserc.cjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/portfolio/lighthouse-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["geo-funnel"]);
+    expect(resolveVisualRegressionScope([...files, "src/components/site/Header.tsx"], clients)).toEqual([]);
+  });
+
+  test("CSS exclusivo da faixa animada limita a regressão visual à Home", () => {
+    const files = [
+      "src/components/site/home-agency-motion.css",
+      ".github/workflows/portfolio-gates.yml",
+      ".github/workflows/lighthouse.yml",
+      ".lighthouserc.cjs",
+      "scripts/playwright-visual-regression.mjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/visual/approved-hashes.json",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["home"]);
+    expect(resolveVisualRegressionScope(
+      [...files, "src/components/site/Header.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
   test("navegação institucional mede somente Home e índice do portfólio", () => {
     const navFiles = [
       "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",
@@ -336,6 +373,133 @@ describe("escopo seguro da regressão visual", () => {
       "src/routeTree.gen.ts",
       "src/components/portfolio/PortfolioStandardShell.tsx",
     ], registrationClients, options)).toEqual([]);
+  });
+
+  test("captura GEO preserva o painel comercial e usa viewports canônicos", () => {
+    const visual = readFileSync("scripts/playwright-visual-regression.mjs", "utf8");
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(visual).toContain("el.matches('main > aside')");
+    expect(visual).toContain("O resumo comercial do GEO é conteúdo primário");
+    expect(visual).toContain("pixelSha256Alternates");
+    expect(visual).toContain("exactHashes.includes(pixelSha256(png))");
+    expect(workflow).toContain('VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual');
+    expect(workflow).toContain("desktop:1440x900,tablet:768x1024,mobile:390x844");
+  });
+
+  test("o próprio workflow ativa a comparação global sem aprovar baselines", () => {
+    const path = ".github/workflows/portfolio-gates.yml";
+    const workflow = readFileSync(path, "utf8");
+    const classifier = workflow.slice(workflow.indexOf("RUN=false"), workflow.indexOf('echo "impacto visual'));
+    const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
+    expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\.json/);
+    const runClassifier = (script, files) => Bun.spawnSync(
+      ["bash", "-eo", "pipefail", "-c", [
+        "node() {",
+        '  if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi',
+        "}",
+        script,
+      ].join("\n")],
+      { env: { PATH: process.env.PATH, FILES: files } },
+    );
+    for (const event of ["pull_request", "push"]) {
+      const script = classifier
+        .replaceAll(' >> "$GITHUB_OUTPUT"', "")
+        .replaceAll("${{ github.event_name }}", event)
+        .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
+      for (const files of [
+        path,
+        path + "\ntests/portfolio/visual-regression-scope.test.ts",
+        path + ".bak",
+        "scripts/playwright-visual-regression.mjs",
+        "scripts/visual-baseline-policy.mjs",
+        "scripts/playwright-visual-regression.mjs.bak",
+        ".github/workflows/lighthouse.yml",
+        "docs/guide.md",
+      ]) {
+        const result = runClassifier(script, files);
+        const shouldRun = files.split("\n").some((file) =>
+          [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"].includes(file),
+        );
+        expect(result.exitCode).toBe(0);
+        expect(result.stdout.toString()).toBe(`run=${shouldRun}\nonly=\n`);
+      }
+      // Mesmo com o classificador auxiliar PWE marcado, governança do gate exige global.
+      const scriptWithPwe = classifier
+        .replaceAll(' >> "$GITHUB_OUTPUT"', "")
+        .replaceAll("${{ github.event_name }}", event)
+        .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
+        .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
+        .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
+      for (const files of [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"]) {
+        const result = runClassifier(scriptWithPwe, files);
+        expect(result.exitCode).toBe(0);
+        expect(result.stdout.toString()).toBe("run=true\nonly=\n");
+      }
+    }
+  });
+
+  test("baselines ausentes nunca são criadas nem aprovadas sem --update explícito", () => {
+    expect(resolveVisualBaselineAction({ updateRequested: false, baselineExists: true })).toBe("compare");
+    expect(resolveVisualBaselineAction({ updateRequested: false, baselineExists: false })).toBe("missing");
+    expect(resolveVisualBaselineAction({ updateRequested: true, baselineExists: false })).toBe("write");
+    expect(resolveVisualBaselineAction({ updateRequested: true, baselineExists: true })).toBe("write");
+
+    const visual = readFileSync("scripts/playwright-visual-regression.mjs", "utf8");
+    expect(visual).toContain("if (update) mkdirSync(baselineDir, { recursive: true });");
+    expect(visual).toContain("missingBaselines.push(key)");
+    expect(visual).not.toContain("if (update || !existsSync(baselinePath))");
+    expect(visual).toContain("baselines gravadas por --update explícito");
+  });
+
+  test("escopo global preserva FAIL histórico como consultivo e mantém GEO bloqueante", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
+    const script = step.split("run: |")[1];
+    const matrix = step.match(/VISUAL_PRODUCTION_VIEWPORTS: (\S+)/)?.[1];
+    expect(step).toContain("::warning title=Historical visual debt::");
+    expect(step).toContain("**FAIL — não bloqueante**");
+    expect(step).toContain("**FAIL — bloqueante**");
+    expect(step).toContain('exit "$geo_status"');
+    for (const [globalCode, geoCode] of [[0, 0], [1, 0], [0, 2], [1, 2]]) {
+      const result = Bun.spawnSync(["bash", "-e", "-c", [
+        "node() {",
+        '  echo "$VISUAL_ONLY|$VISUAL_SKIP|$VISUAL_VIEWPORTS|$*"',
+        "  if [ -n \"$VISUAL_ONLY\" ]; then return " + geoCode + "; fi",
+        "  return " + globalCode,
+        "}",
+        script,
+      ].join("\n")], {
+        env: {
+          PATH: process.env.PATH,
+          VISUAL_ONLY: "",
+          VISUAL_PRODUCTION_VIEWPORTS: matrix,
+          GITHUB_STEP_SUMMARY: "/dev/null",
+        },
+      });
+      const command = "scripts/ci-with-prod-preview.mjs -- bun run test:visual";
+      const expected = [
+        `|geo-funnel||${command}`,
+        `geo-funnel||desktop:1440x900,tablet:768x1024,mobile:390x844|${command}`,
+        `Visual global (sem GEO)=${globalCode} | GEO=${geoCode}`,
+      ];
+      if (globalCode !== 0) {
+        expected.push("::warning title=Historical visual debt::A matriz histórica falhou; divergências permanecem registradas e não aprovadas. O GEO dedicado continua sendo o gate bloqueante.");
+      }
+      if (geoCode !== 0) {
+        expected.push("::error title=GEO visual regression::A captura GEO dedicada falhou; este gate permanece bloqueante.");
+      }
+      expect(result.stdout.toString().trim().split("\n")).toEqual(expected);
+      expect(result.exitCode).toBe(geoCode);
+    }
+  });
+
+  test("portfolio-gates usa a ponta atual da base para E2E e regressão visual", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(workflow.split("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}").length - 1).toBe(2);
+    expect(workflow).toContain('refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}');
+    expect(workflow).toContain('git rev-parse "refs/remotes/origin/${BASE_REF}"');
   });
 
   test("CLI resolve os diffs reais do PR e falha fechado sem evidência", () => {

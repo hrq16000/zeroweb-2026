@@ -74,8 +74,11 @@ async function fetchWithRedirectEvidence(url) {
     if (!location) break;
     const nextUrl = new URL(location, currentUrl);
     const baseOrigin = new URL(BASE).origin;
+    if (nextUrl.origin !== baseOrigin && nextUrl.origin !== "https://0web.com.br") {
+      throw new Error("redirect para host externo/não canônico");
+    }
     currentUrl = nextUrl.origin === "https://0web.com.br" && baseOrigin !== nextUrl.origin
-      ? new URL(`${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`, BASE).toString()
+      ? `${baseOrigin}${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`
       : nextUrl.toString();
     if (hop === 5) throw new Error("redirect excedeu seis saltos");
   }
@@ -147,8 +150,8 @@ async function verifyEditorialRetirement(pathKey) {
   // no preview sob auditoria — nunca validar acidentalmente a produção antiga.
   const previewTarget = new URL(`${target.pathname}${target.search}`, BASE);
   const { response: finalResponse, finalUrl } = await fetchWithRedirectEvidence(previewTarget.toString());
-  if (finalResponse.status !== 200) {
-    return { kind: "error", source: pathKey, reason: `destino ${targetPath} respondeu HTTP ${finalResponse.status}` };
+  if (finalResponse.status !== 200 || finalUrl !== previewTarget.toString()) {
+    return { kind: "error", source: pathKey, reason: `destino ${targetPath} respondeu HTTP ${finalResponse.status} em ${finalUrl}` };
   }
   const finalPath = new URL(finalUrl).pathname.replace(/\/$/, "") || "/";
   const finalHtml = await finalResponse.text();

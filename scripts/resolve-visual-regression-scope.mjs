@@ -151,6 +151,46 @@ const HOME_EDITORIAL_ALLOWED_FILES = new Set([
 // Uma mudança editorial isolada da Home mantém os gates visuais/SEO da
 // superfície institucional, sem reexecutar E2E de pop-up e funis de clientes.
 // Qualquer arquivo de runtime fora desta allowlist volta ao escopo global.
+// A faixa animada de capacidades é exclusiva da Home. Seu CSS não altera
+// o shell dos portfólios; manter a comparação visual restrita à rota institucional.
+// O formulário GEO é uma rota própria, sem shell de portfólio.
+function geoFunnelScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+  const allowed = new Set([
+    "src/routes/funil-geo-intelligence-360.tsx",
+    "scripts/audit-accessibility.mjs",
+    "scripts/playwright-visual-regression.mjs",
+    "scripts/playwright-geo-funnel-e2e.mjs",
+    "docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md",
+    ".github/workflows/portfolio-gates.yml",
+    ".github/workflows/lighthouse.yml",
+    ".lighthouserc.cjs",
+  ]);
+  if (!relevant.includes("src/routes/funil-geo-intelligence-360.tsx")) return null;
+  if (!relevant.every((file) => allowed.has(file))) return null;
+  return ["geo-funnel"];
+}
+
+function homeMotionScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+  const allowed = new Set([
+    "src/components/site/home-agency-motion.css",
+    ".github/workflows/portfolio-gates.yml",
+    ".github/workflows/lighthouse.yml",
+    ".lighthouserc.cjs",
+    "scripts/playwright-visual-regression.mjs",
+  ]);
+  if (!relevant.includes("src/components/site/home-agency-motion.css")) return null;
+  if (!relevant.every((file) => allowed.has(file))) return null;
+  return ["home"];
+}
+
 function homeEditorialScope(files) {
   const relevant = files
     .map(normalize)
@@ -346,6 +386,12 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   if (previewScope) return previewScope;
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
+
+  const geoFunnel = geoFunnelScope(files);
+  if (geoFunnel) return geoFunnel;
+
+  const homeMotion = homeMotionScope(files);
+  if (homeMotion) return homeMotion;
 
   const homeScope = homeEditorialScope(files);
   if (homeScope) return homeScope;

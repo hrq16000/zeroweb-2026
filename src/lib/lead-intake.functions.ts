@@ -5,6 +5,8 @@ import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import {
   buildGeoIntelligenceLeadRecord,
+  isGeoIntelligenceUF,
+  isGeoIntelligencePhone,
   type GeoIntelligenceAttribution,
   type GeoIntelligenceFormAnswers,
 } from "@/lib/geo-intelligence-funnel";
@@ -98,7 +100,7 @@ const geoAnswersSchema = z.object({
   segment: z.string().trim().min(1).max(160),
   mainOffer: z.string().trim().min(1).max(1000),
   city: z.string().trim().min(1).max(120),
-  state: z.string().trim().regex(/^[a-z]{2}$/i),
+  state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
   coverage: z.enum(["local", "regional", "nacional", "internacional"]),
   website: z.string().trim().max(500).default(""),
   instagram: z.string().trim().max(160).default(""),
@@ -110,8 +112,7 @@ const geoAnswersSchema = z.object({
   email: z.union([z.string().trim().email().max(200), z.literal("")]).default(""),
   phone: z.string().trim().max(40).default(""),
 }).refine(
-  (answers) => Boolean(answers.email || answers.phone.replace(/\D/g, "").length >= 10) &&
-    (!answers.phone || answers.phone.replace(/\D/g, "").length >= 10),
+  (answers) => answers.phone ? isGeoIntelligencePhone(answers.phone) : Boolean(answers.email),
   { message: "Informe um e-mail válido ou WhatsApp com DDD.", path: ["phone"] },
 );
 

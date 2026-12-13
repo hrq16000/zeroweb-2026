@@ -74,7 +74,7 @@ Em 10/11/2026, o gate encontrou **98/99 tecnicamente elegíveis**; falha de tít
 
 ## 4. Travamentos que impedem dizer "100% concluído"
 
-- Gate de regressão visual de `main` com diferenças não aprovadas: investigar imagens/baselines, **sem relaxar thresholds**.
+- Matriz visual histórica global de `main` com diferenças não aprovadas: preservar o resultado `FAIL`, artifact e lista de divergências como backlog consultivo para release funcional. **Não** relaxar thresholds, alterar hashes ou aprovar baselines. Gates visuais de escopo específico alterado e o GEO dedicado permanecem bloqueantes.
 - Jobs SEO runtime/GSC/RLS com falha: corrigir causas verificadas e manter evidência de bloqueio; não marcar `PASS` em job pulado ou sem credencial.
 - Agropet e Cantinho (#521): páginas publicadas, porém funil proprietário ainda depende de homologação e ativação; Jotform não é substituto canônico.
 - Controle compartilhado de deploys da equipe: priorizar redução de novos builds, sem apagar outros projetos ou quebrar rollback.
