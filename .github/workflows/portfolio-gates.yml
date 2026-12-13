@@ -101,18 +101,22 @@ jobs:
         id: e2e-scope
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           ONLY=""
           SERVICE_IMAGES_ONLY=false
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch --no-tags --depth=1 origin "$PR_BASE_SHA" "$PR_HEAD_SHA" >/dev/null 2>&1 || true
-            FILES="$(git diff --name-only "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)"
+            BASE_REF="$PR_BASE_REF"
+            HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
+            FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
             ONLY="$(printf '%s\n' "$FILES" | node scripts/resolve-visual-regression-scope.mjs)"
-            if [ "$(node scripts/resolve-framework-compat-scope.mjs "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)" = "framework" ]; then
+            if [ "$(node scripts/resolve-framework-compat-scope.mjs "$BASE" "$HEAD" || true)" = "framework" ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
-            if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)" = "vercel-mcp-only" ]; then
+            if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
 
@@ -239,6 +243,7 @@ jobs:
         id: visual-scope
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           PUSH_HEAD_SHA: ${{ github.sha }}
@@ -249,15 +254,18 @@ jobs:
           fi
 
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="$PR_BASE_SHA"
+            BASE_REF="$PR_BASE_REF"
             HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
           else
             BASE="$PUSH_BEFORE_SHA"
             HEAD="$PUSH_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           fi
 
-          git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
+          echo "base visual: $BASE; head: $HEAD"
           RUN=false
           FRAMEWORK_COMPAT=false
           VERCEL_MCP_GUARD_ONLY=false

@@ -45,6 +45,12 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("if [ \"$HOME_MOTION_ONLY\" = true ]");
   });
 
+  test("PR usa o HEAD atual da branch base, não o base.sha congelado no evento", () => {
+    expect(workflow).toContain("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}");
+    expect(workflow).toContain('refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}');
+    expect(workflow).toContain('git rev-parse "refs/remotes/origin/${BASE_REF}"');
+  });
+
   test("GEO funnel mede a rota dedicada, mantém Performance/A11y e trata SEO como noindex", () => {
     expect(workflow).toContain('elif [ "$ONLY" = "geo-funnel" ]; then');
     expect(workflow).toContain("MODE=geo-funnel");

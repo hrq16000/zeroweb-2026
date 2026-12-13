@@ -193,6 +193,7 @@ describe("escopo seguro da regressão visual", () => {
       ".lighthouserc.cjs",
       "scripts/resolve-visual-regression-scope.mjs",
       "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/portfolio/lighthouse-scope.test.ts",
     ];
     expect(resolveVisualRegressionScope(files, clients)).toEqual(["geo-funnel"]);
     expect(resolveVisualRegressionScope([...files, "src/components/site/Header.tsx"], clients)).toEqual([]);
@@ -371,6 +372,13 @@ describe("escopo seguro da regressão visual", () => {
       "src/routeTree.gen.ts",
       "src/components/portfolio/PortfolioStandardShell.tsx",
     ], registrationClients, options)).toEqual([]);
+  });
+
+  test("portfolio-gates usa a ponta atual da base para E2E e regressão visual", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(workflow.split("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}").length - 1).toBe(2);
+    expect(workflow).toContain('refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}');
+    expect(workflow).toContain('git rev-parse "refs/remotes/origin/${BASE_REF}"');
   });
 
   test("CLI resolve os diffs reais do PR e falha fechado sem evidência", () => {
