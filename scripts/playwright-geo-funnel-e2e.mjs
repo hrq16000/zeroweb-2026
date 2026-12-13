@@ -94,7 +94,13 @@ try {
   await submit.click();
   await checkStepFocus("geo-city");
   await page.locator("#geo-city").fill("Curitiba");
-  await page.locator("#geo-state").fill("PR");
+  await page.locator("#geo-state").fill("ZZ");
+  await submit.click();
+  await page.getByRole("alert").filter({ hasText: "Informe uma UF válida" }).waitFor({ state: "visible", timeout: 5000 });
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "geo-state");
+  assert.equal(await page.locator("#geo-city").inputValue(), "Curitiba");
+  await page.locator("#geo-state").fill("pr");
+  assert.equal(await page.locator("#geo-state").inputValue(), "PR");
   await page.locator("#geo-coverage").selectOption("local");
   await submit.click();
   await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
