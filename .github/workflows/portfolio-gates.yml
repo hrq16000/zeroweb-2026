@@ -337,7 +337,9 @@ jobs:
 
           # Alterações no executor ou na política de baselines precisam executar
           # o contrato visual real; o diff de scripts mantém escopo global.
-          if printf '%s\\n' "$FILES" | grep -Eq '^(scripts/playwright-visual-regression\\.mjs|scripts/visual-baseline-policy\\.mjs)
+          if printf '%s\n' "$FILES" | grep -Fx -e 'scripts/playwright-visual-regression.mjs' -e 'scripts/visual-baseline-policy.mjs' >/dev/null; then
+            RUN=true
+          fi
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
 
           # Quando a mudança visual está restrita a componentes/ativos de
