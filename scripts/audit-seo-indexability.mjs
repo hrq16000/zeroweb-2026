@@ -28,7 +28,10 @@ const DIR = "seo-reports";
 const OUT = path.join(DIR, `indexability-${label}.json`);
 
 const clients = JSON.parse(fs.readFileSync("src/config/portfolio-clients.json", "utf8"));
-const routes = ["/", "/portfolio", "/servicos", "/blog", ...clients.map((c) => `/portfolio/${c.slug}`)];
+// Allowlist explícita: rota de resumo legado de privacidade permanece acessível,
+// mas não deve ser indexada nem anunciada no sitemap após a consolidação LGPD.
+const INTENTIONAL_NOINDEX_ROUTES = new Set(["/privacidade"]);
+const routes = ["/", "/portfolio", "/servicos", "/blog", ...clients.map((c) => `/portfolio/${c.slug}`), ...INTENTIONAL_NOINDEX_ROUTES];
 
 const meta = (html, attr, value) => {
   const re = new RegExp(`<meta[^>]+${attr}=["']${value}["'][^>]*content=["']([^"']*)["']`, "i");
@@ -310,6 +313,7 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
       beforeInSitemap: beforeInventory.has(route),
       afterInSitemap: afterInventory.has(route),
       redirectTargetInSitemap: Boolean(redirectTarget && afterInventory.has(redirectTarget)),
+      allowIntentionalNoindex: INTENTIONAL_NOINDEX_ROUTES.has(route),
     });
     if (delta.hard) regressions++;
     const observation =
@@ -340,9 +344,14 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
   const retirementErrors = retirementResults
     .filter((item) => item?.kind === "error")
     .map((item) => `${item.source}: ${item.reason}`);
+  const intentionalNoindexRoutes = after.routes
+    .filter((route) => INTENTIONAL_NOINDEX_ROUTES.has(route.route)
+      && route.status === 200 && route.noindex === true && route.nofollow === false)
+    .map((route) => route.route);
   const sitemapDelta = classifySitemapInventoryDelta(before.sitemap.urls, after.sitemap.urls, {
     verifiedRedirects,
     verifiedGone,
+    intentionalNoindexRoutes,
   });
   const childErrors = after.sitemap.problems ?? [];
   const deltaPath = path.join(DIR, "indexability-sitemap-diff.json");
@@ -367,6 +376,7 @@ if (fs.existsSync(beforePath) && fs.existsSync(afterPath)) {
     "| Categorias dinâmicas sem confirmação no preview | — | " + sitemapDelta.dynamicCategories.length + " |",
     "| URLs estáticas/portfólios desaparecidos | — | " + sitemapDelta.missingProtected.length + " |",
     "| URLs editoriais aposentadas com redirect/410 comprovado | — | " + (verifiedRedirects.length + verifiedGone.length) + " |",
+    "| URLs intencionalmente noindex retiradas do sitemap | — | " + sitemapDelta.resolvedNoindex.length + " |",
     "| Hosts não canônicos / duplicatas no preview | — | " +
       (sitemapDelta.nonCanonical.length + sitemapDelta.duplicatePaths.length) + " |",
     "",
