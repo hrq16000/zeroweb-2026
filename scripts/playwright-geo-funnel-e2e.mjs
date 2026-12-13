@@ -113,7 +113,20 @@ try {
   await page.locator("#geo-contact-name").fill("Contato de Teste");
   await submit.click();
   await page.getByText("Informe pelo menos um canal de retorno: WhatsApp ou e-mail.").waitFor({ state: "visible" });
-  await page.locator("#geo-phone").fill("(41) 99999-0000");
+  const phone = page.locator("#geo-phone");
+  const email = page.locator("#geo-email");
+  await email.fill("teste@example.org");
+  for (const invalid of ["00000000000", "abc41999990000", "1234567890123456", "4199"]) {
+    await phone.fill(invalid);
+    await submit.click();
+    await page.getByRole("alert").filter({ hasText: "Confira o WhatsApp" }).waitFor({ state: "visible", timeout: 5000 });
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "geo-phone");
+  }
+  await phone.fill("");
+  await submit.click();
+  await page.getByText("É necessário autorizar o uso dos dados para responder a esta solicitação.").waitFor({ state: "visible" });
+  await email.fill("");
+  await phone.fill("+55 (41) 99999-0000");
   await submit.click();
   await page.getByText("É necessário autorizar o uso dos dados para responder a esta solicitação.").waitFor({ state: "visible" });
 

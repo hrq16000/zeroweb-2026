@@ -18,6 +18,7 @@ import {
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
   isGeoIntelligenceUF,
+  isGeoIntelligencePhone,
   type GeoIntelligenceFormAnswers,
 } from "@/lib/geo-intelligence-funnel";
 
@@ -161,8 +162,9 @@ function GeoIntelligenceFunnelPage() {
         setError("Confira o formato do e-mail informado.");
         return false;
       }
-      if (answers.phone.trim() && answers.phone.replace(/\D/g, "").length < 10) {
-        setError("Informe um WhatsApp com DDD.");
+      if (answers.phone.trim() && !isGeoIntelligencePhone(answers.phone)) {
+        setError("Confira o WhatsApp com DDD. Use de 10 a 15 dígitos ou deixe o campo vazio e informe um e-mail.");
+        document.getElementById("geo-phone")?.focus();
         return false;
       }
       if (!answers.consent) {
