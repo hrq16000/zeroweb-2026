@@ -393,7 +393,7 @@ describe("escopo seguro da regressão visual", () => {
     const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
     expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\.json/);
     for (const event of ["pull_request", "push"]) {
-      const script = classifier.replaceAll(' >> "$GITHUB_OUTPUT"', "").replaceAll("${{ github.event_name }}", event).replace(/\$\{\{ steps\.[^}]+\}\}/g, "false");
+          .replace(/\$\{\{ steps\.[^}]+\}\}/g, "false");
       for (const files of [
         path,
         path + "\ntests/portfolio/visual-regression-scope.test.ts",
@@ -432,7 +432,7 @@ describe("escopo seguro da regressão visual", () => {
           ${scriptWithPwe}
         `], { env: { PATH: process.env.PATH, FILES: files } });
         expect(result.exitCode).toBe(0);
-        expect(result.stdout.toString()).toBe("run=true\\nonly=\\n");
+        expect(result.stdout.toString()).toBe("run=true\nonly=\n");
       }
     }
   });
