@@ -6,6 +6,35 @@
 **PR de implementação original:** [#622 — dedicated GEO funnel](https://github.com/hrq16000/zeroweb-2026/pull/622)  
 **PR de correção visual:** [#626 — readability](https://github.com/hrq16000/zeroweb-2026/pull/626)
 
+## Atualização de release — `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1` (12/12/2026)
+
+**Estado:** código integrado e publicação confirmada no domínio; homologação de gravação/CRM ainda pendente. As seções 1–8 abaixo são o checkpoint histórico anterior e não descrevem o estado atual das PRs.
+
+### Feito
+
+- O funil dedicado original da PR #622 já estava na `main`. A correção de legibilidade foi reconciliada pela [PR #633](https://github.com/hrq16000/zeroweb-2026/pull/633), merge `e430a32b2ec274bd0ecd40d9b5417bfd807abd34`: título/introdução mais curtos, maior contraste, resumo único de R$ 997,99 e quatro entregáveis, retirada dos cards laterais e da repetição de preço na etapa final. O fluxo de quatro etapas, consentimento e contrato de lead não foram alterados nessa PR.
+- O acabamento do CTA final e rodapé da landing foi reconciliado pela [PR #635](https://github.com/hrq16000/zeroweb-2026/pull/635), merge `569a94cfe53154bda754e5a04723229a2e5b631e`. A PR antiga #629 tinha conflito; #626 e #629 foram fechadas como substituídas. A #635 preservou conteúdo, oferta, marca, CTAs e UTMs.
+- O Lovable recebeu ambos os merges. A prévia indicava “Build malsucedido” e estava desatualizada; a tentativa de “Atualizar prévia” não a recuperou. O fluxo **Publicar alterações** foi acionado uma vez para `0web.com.br` e o editor respondeu **“Seu site foi atualizado”**.
+- A URL pública `https://0web.com.br/funil-geo-intelligence-360` passou a exibir o título novo, o resumo único e não exibe “Por que pedimos isso?”. A landing `https://0web.com.br/posicionamento-ia` respondeu com título canônico e três CTAs para o funil, preservando `utm_source`/`utm_medium` e `placement`. O CSS do rodapé publicado apresentou fundo claro e espaçamento previstos.
+- Navegação pública observada: CTA do cabeçalho abriu a rota dedicada com UTMs; as etapas 1→2→3→4 avançaram com dados fictícios **sem envio**. A validação de campos vazios na etapa 1 exibiu alerta. O teste posterior de contato vazio foi interrompido pelo operador antes de se obter resultado; não há protocolo ou submissão real confirmado.
+
+### Gates e limites da evidência
+
+- HEAD #633 `24e4bf00`: `build-validate`, hidratação e New Portfolio Publication Gate **success**; Lighthouse **failure** no shard 0 por assertivas de imagens em rotas de portfólio; `portfolio-gates` **failure** por 32 diferenças de regressão visual ampla (ex.: `espaco-cih-luh-tablet.png`). Essas falhas não são evidência de defeito na rota GEO e não foram apagadas nem declaradas PASS.
+- HEAD #635 `49f71410`: os cinco workflows de PR — build, hidratação, Lighthouse, gate de publicação e `portfolio-gates` — **success**. Essa execução é do delta de CSS da landing sobre a base daquela PR; não substitui os resultados do HEAD #633 nem comprova CRM em produção.
+- A mensagem de sucesso do Lovable e a verificação direta das duas rotas comprovam publicação da experiência visual observada. Não comprovam persistência de lead, notificação interna, entrega em planilha, ausência de duplicação em reenvio ou resultado em todos os viewports.
+
+### Falta confirmar
+
+1. Homologar envio controlado com dados autorizados e consentimento, conferir protocolo, registro em `lead_submissions`, notificação no painel e despacho à planilha **se configurada**; documentar falha e retry sem duplicar lead. Não usar contatos reais de terceiros.
+2. Completar QA da rota em 390/768/1440 px, teclado e leitura de contraste/axe diretamente no funil; testar contato ausente, formato inválido e consentimento ausente sem envio real.
+3. Acompanhar separadamente os achados de Lighthouse/imagens e baselines visuais da #633 no backlog de qualidade, com evidência por rota; não atribuir automaticamente essas diferenças ao GEO.
+4. O motor de análise e recomendações de páginas GEO descrito na seção 6 continua uma fase de produto distinta, **não implementada** por este release.
+
+**Contagem:** uma rodada de desbloqueio e publicação, seguida deste registro documental. Sem DNS, banco, credenciais, Max Mode ou alteração de contrato comercial.
+
+---
+
 ## 1. Estado confirmado
 
 - A PR #622 foi integrada à `main`.
