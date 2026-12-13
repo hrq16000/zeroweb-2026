@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, statSync } from "node:fs";
 import { compositionRegistryClients, resolveVisualRegressionScope, routeComponentClients } from "../../scripts/resolve-visual-regression-scope.mjs";
+import { resolveVisualBaselineAction } from "../../scripts/visual-baseline-policy.mjs";
 
 const clients = [
   {
@@ -404,6 +405,19 @@ describe("escopo seguro da regressão visual", () => {
         expect(result.stdout.toString()).toBe(`run=${files.split("\n").includes(path)}\nonly=\n`);
       }
     }
+  });
+
+  test("baselines ausentes nunca são criadas nem aprovadas sem --update explícito", () => {
+    expect(resolveVisualBaselineAction({ updateRequested: false, baselineExists: true })).toBe("compare");
+    expect(resolveVisualBaselineAction({ updateRequested: false, baselineExists: false })).toBe("missing");
+    expect(resolveVisualBaselineAction({ updateRequested: true, baselineExists: false })).toBe("write");
+    expect(resolveVisualBaselineAction({ updateRequested: true, baselineExists: true })).toBe("write");
+
+    const visual = readFileSync("scripts/playwright-visual-regression.mjs", "utf8");
+    expect(visual).toContain("if (update) mkdirSync(baselineDir, { recursive: true });");
+    expect(visual).toContain("missingBaselines.push(key)");
+    expect(visual).not.toContain("if (update || !existsSync(baselinePath))");
+    expect(visual).toContain("baselines gravadas por --update explícito");
   });
 
   test("escopo global separa GEO e propaga falhas das duas execuções", () => {
