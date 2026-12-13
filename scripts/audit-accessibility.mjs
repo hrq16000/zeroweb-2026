@@ -17,8 +17,8 @@ const axeSource = readFileSync(axePath, "utf8");
 const baseUrl = process.env.E2E_BASE_URL || "http://localhost:8080";
 const clients = JSON.parse(readFileSync(resolve(process.cwd(), "src/config/portfolio-clients.json"), "utf8"));
 const routes = process.argv.includes("--all")
-  ? ["/", "/servicos", "/portfolio", ...clients.map((c) => `/portfolio/${c.slug}`)]
-  : ["/", "/servicos"];
+  ? ["/", "/servicos", "/portfolio", "/funil-geo-intelligence-360", ...clients.map((c) => `/portfolio/${c.slug}`)]
+  : ["/", "/servicos", "/funil-geo-intelligence-360"];
 
 const outDir = resolve(process.cwd(), "seo-reports");
 mkdirSync(outDir, { recursive: true });

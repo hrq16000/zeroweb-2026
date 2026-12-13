@@ -45,6 +45,17 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("if [ \"$HOME_MOTION_ONLY\" = true ]");
   });
 
+  test("GEO funnel mede a rota dedicada, mantém Performance/A11y e trata SEO como noindex", () => {
+    expect(workflow).toContain('elif [ "$ONLY" = "geo-funnel" ]; then');
+    expect(workflow).toContain("MODE=geo-funnel");
+    expect(config).toContain('const GEO_FUNNEL_ONLY = LIGHTHOUSE_SCOPE === "geo-funnel";');
+    expect(config).toContain("const geoFunnelUrls = GEO_FUNNEL_ONLY && shardIndex === 0");
+    expect(config).toContain("...geoFunnelUrls");
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:accessibility": ["error", { minScore: 0.95 }]');
+    expect(config).toContain('PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error"');
+  });
+
   test("Home-only mede a raiz institucional sem converter home em slug de portfólio", () => {
     expect(workflow).toContain('elif [ "$ONLY" = "home" ]; then');
     expect(workflow).toContain("MODE=home");

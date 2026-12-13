@@ -181,6 +181,23 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("rota dedicada do GEO Intelligence usa captura exclusiva sem escopar o shell compartilhado", () => {
+    const files = [
+      "src/routes/funil-geo-intelligence-360.tsx",
+      "scripts/audit-accessibility.mjs",
+      "scripts/playwright-visual-regression.mjs",
+      "scripts/playwright-geo-funnel-e2e.mjs",
+      "docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md",
+      ".github/workflows/portfolio-gates.yml",
+      ".github/workflows/lighthouse.yml",
+      ".lighthouserc.cjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["geo-funnel"]);
+    expect(resolveVisualRegressionScope([...files, "src/components/site/Header.tsx"], clients)).toEqual([]);
+  });
+
   test("CSS exclusivo da faixa animada limita a regressão visual à Home", () => {
     const files = [
       "src/components/site/home-agency-motion.css",
