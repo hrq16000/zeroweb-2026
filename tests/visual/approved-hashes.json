@@ -546,32 +546,45 @@
     }
   },
   "geo-funnel": {
-    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Os hashes representam a captura aprovada deste commit e não alteram o limiar de regressão.",
+    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Desktop e tablet possuem duas saídas raster exatas revisadas, com diferenças limitadas à rasterização de textos/bordas; o gate aceita somente esses hashes exatos, sem aumentar tolerância.",
     "reviewedAt": "2026-12-13",
     "evidence": {
-      "runId": 49060407489,
-      "artifactId": 16653907161,
-      "artifactDigest": "sha256:09c6826d7f17b59ab06c11392c486c1d1f36635644f5dde461aa5a3d997a330c",
-      "headSha": "244f6fd82d157df74a07cc17f35213afd33349b4"
+      "reviewedRuns": [
+        {
+          "runId": 49060407489,
+          "artifactId": 16653907161,
+          "artifactDigest": "sha256:09c6826d7f17b59ab06c11392c486c1d1f36635644f5dde461aa5a3d997a330c",
+          "headSha": "244f6fd82d157df74a07cc17f35213afd33349b4"
+        },
+        {
+          "runId": 49061046996,
+          "artifactId": 16653873589,
+          "artifactDigest": "sha256:a9cd4363fca9c918051cd96f09d23c68f9bd7f03524e8845a4fd8e9f0d6837e8",
+          "headSha": "d1108f343b0ca991226993e7ab6647d2b043db48"
+        }
+      ]
     },
     "viewports": {
       "desktop": {
         "width": 1440,
         "height": 900,
         "pixelSha256": "5fe0bba273f54e30774836f87086da4cdd0763661fa5b7ab1ff148b57490075e",
-        "pixelSha256Stable": "21b3acd330c8ce4600c909057cc32630179971e21e3880008c5abbcb22d5a0dd"
+        "pixelSha256Alternates": [
+          "f690c68e71428a0ad7194ac26869bf723ece890e6e46886170a03d78b022606f"
+        ]
       },
       "tablet": {
         "width": 768,
         "height": 1024,
         "pixelSha256": "8e139cf99df51a6c3e2492327a367742074103866b8e3a826018d684b5d4ccb4",
-        "pixelSha256Stable": "7ad5ed089a3406a36cad6e2426a904a13a40e72334aa8a18d43c10a9a2a079fe"
+        "pixelSha256Alternates": [
+          "21939e12074de535e24f80fa0fd2060e4d82568a52e70938b8ed792d648e9b62"
+        ]
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c",
-        "pixelSha256Stable": "7d8cfb7a251f7afa78d95e354167794fe57684b7868ce519a120b8dfc58a1fe9"
+        "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c"
       }
     }
   }

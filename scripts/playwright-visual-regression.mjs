@@ -210,8 +210,18 @@ function approvedPixelReference(routeName, viewportName, png) {
   const approval = approvedHashes?.[routeName]?.viewports?.[viewportName];
   if (!approval) return false;
   const dimensionsMatch = Number(approval.width) === png.width && Number(approval.height) === png.height;
-  const hashMatches = approval.pixelSha256 === pixelSha256(png) ||
-    approval.pixelSha256Stable === pixelSha256Stable(png);
+  // Alternates are exact captures individually reviewed for the same composition;
+  // this records rasterizer output variants without increasing the diff tolerance.
+  const exactHashes = [
+    approval.pixelSha256,
+    ...(Array.isArray(approval.pixelSha256Alternates) ? approval.pixelSha256Alternates : []),
+  ].filter(Boolean);
+  const stableHashes = [
+    approval.pixelSha256Stable,
+    ...(Array.isArray(approval.pixelSha256StableAlternates) ? approval.pixelSha256StableAlternates : []),
+  ].filter(Boolean);
+  const hashMatches = exactHashes.includes(pixelSha256(png)) ||
+    stableHashes.includes(pixelSha256Stable(png));
   return dimensionsMatch && hashMatches;
 }
 

@@ -23,7 +23,7 @@
 - E2E dedicado: quatro etapas, validações, UTMs e layout responsivo: **PASS**; nenhum lead enviado.
 - Axe-core: **PASS**.
 - Sitemaps, indexabilidade e ícones: **PASS**.
-- Capturas desktop/tablet/mobile revisadas e registradas em `tests/visual/approved-hashes.json`, com evidência do run #49060407489 e artefato #16653907161.
+- Capturas desktop/tablet/mobile revisadas e registradas em `tests/visual/approved-hashes.json`. Desktop e tablet têm duas variantes raster exatas individualmente revisadas (runs #49060407489 e #49061046996); o gate aceita somente hashes exatos dessas capturas, sem tolerância percentual adicional.
 
 **Situação do release:** ainda não integrado à `main`; a aprovação visual foi registrada no candidato e precisa ser confirmada por nova execução dos gates. Depois disso, integrar a PR, sincronizar o Lovable e deixar a publicação final para o operador.
 

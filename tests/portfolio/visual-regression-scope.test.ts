@@ -379,6 +379,8 @@ describe("escopo seguro da regressão visual", () => {
     const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
     expect(visual).toContain("el.matches('main > aside')");
     expect(visual).toContain("O resumo comercial do GEO é conteúdo primário");
+    expect(visual).toContain("pixelSha256Alternates");
+    expect(visual).toContain("exactHashes.includes(pixelSha256(png))");
     expect(workflow).toContain('VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual');
     expect(workflow).toContain("desktop:1440x900,tablet:768x1024,mobile:390x844");
   });
