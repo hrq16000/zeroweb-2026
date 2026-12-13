@@ -69,6 +69,7 @@ const allRoutes = [
   ...previewRoutes,
   { path: "/", name: "home" },
   { path: "/portfolio", name: "portfolio-index" },
+  { path: "/funil-geo-intelligence-360", name: "geo-funnel" },
   ...clients.map((c) => ({ path: `/portfolio/${c.slug}`, name: c.slug })),
 ];
 // Dedicated new demos may be outside portfolio-clients.json while commercial
@@ -201,12 +202,10 @@ function pixelSha256(png) {
 function approvedPixelReference(routeName, viewportName, png) {
   const approval = approvedHashes?.[routeName]?.viewports?.[viewportName];
   if (!approval) return false;
-  return (
-    Number(approval.width) === png.width &&
-    Number(approval.height) === png.height &&
-    approval.pixelSha256 === pixelSha256(png) ||
-    approval.pixelSha256Stable === pixelSha256Stable(png)
-  );
+  const dimensionsMatch = Number(approval.width) === png.width && Number(approval.height) === png.height;
+  const hashMatches = approval.pixelSha256 === pixelSha256(png) ||
+    approval.pixelSha256Stable === pixelSha256Stable(png);
+  return dimensionsMatch && hashMatches;
 }
 
 function pixelSha256Stable(png) {
@@ -450,6 +449,17 @@ async function capture(context, route, viewport) {
     }
 
     const baselinePath = join(baselineDir, key);
+
+    if (!update && route.name === "geo-funnel" && !existsSync(baselinePath)) {
+      writeFileSync(join(outDir, key), buffer);
+      if (approvedPixelReference(route.name, viewport.name, currentPng)) {
+        const evidence = approvedHashes?.[route.name]?.evidence;
+        console.log(`[visual] ${key} APPROVED (dedicated GEO capture) · evidence run ${evidence?.runId ?? "n/a"}`);
+      } else {
+        failures.push(`${key}: GEO funnel sem aprovação visual revisada para este viewport`);
+      }
+      return;
+    }
 
     if (update || !existsSync(baselinePath)) {
       writeFileSync(baselinePath, buffer);
