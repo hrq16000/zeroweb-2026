@@ -391,14 +391,14 @@ describe("escopo seguro da regressão visual", () => {
     const workflow = readFileSync(path, "utf8");
     const classifier = workflow.slice(workflow.indexOf("RUN=false"), workflow.indexOf('echo "impacto visual'));
     const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
-    expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\\.json/);
+    expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\.json/);
     const runClassifier = (script, files) => Bun.spawnSync(
       ["bash", "-eo", "pipefail", "-c", [
         "node() {",
         '  if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi',
         "}",
         script,
-      ].join("\\n")],
+      ].join("\n")],
       { env: { PATH: process.env.PATH, FILES: files } },
     );
     for (const event of ["pull_request", "push"]) {
@@ -410,7 +410,7 @@ describe("escopo seguro da regressão visual", () => {
         .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
       for (const files of [
         path,
-        path + "\\ntests/portfolio/visual-regression-scope.test.ts",
+        path + "\ntests/portfolio/visual-regression-scope.test.ts",
         path + ".bak",
         "scripts/playwright-visual-regression.mjs",
         "scripts/visual-baseline-policy.mjs",
@@ -419,11 +419,11 @@ describe("escopo seguro da regressão visual", () => {
         "docs/guide.md",
       ]) {
         const result = runClassifier(script, files);
-        const shouldRun = files.split("\\n").some((file) =>
+        const shouldRun = files.split("\n").some((file) =>
           [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"].includes(file),
         );
         expect(result.exitCode).toBe(0);
-        expect(result.stdout.toString()).toBe(`run=${shouldRun}\\nonly=\\n`);
+        expect(result.stdout.toString()).toBe(`run=${shouldRun}\nonly=\n`);
       }
       // Mesmo com o classificador auxiliar PWE marcado, governança do gate exige global.
       const scriptWithPwe = classifier
@@ -435,7 +435,7 @@ describe("escopo seguro da regressão visual", () => {
       for (const files of [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"]) {
         const result = runClassifier(scriptWithPwe, files);
         expect(result.exitCode).toBe(0);
-        expect(result.stdout.toString()).toBe("run=true\\nonly=\\n");
+        expect(result.stdout.toString()).toBe("run=true\nonly=\n");
       }
     }
   });
