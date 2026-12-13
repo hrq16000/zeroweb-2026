@@ -1,5 +1,42 @@
 # 0WEB — GEO Intelligence 360°: status e pendências
 
+## Atualização R2 — 13/12/2026 · protocolo `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1`
+
+**PR de conclusão:** [#634](https://github.com/hrq16000/zeroweb-2026/pull/634)  
+**Commit candidato:** `244f6fd82d157df74a07cc17f35213afd33349b4`  
+**Main de referência:** `a12c3166613777f2a23d7021445be0fb7ce98cb5`
+
+### Correções aplicadas nesta rodada
+
+- Reconciliada a branch da PR #634 com o HEAD atual da `main`, preservando o histórico anterior.
+- Corrigido o classificador de CI para comparar PRs com o HEAD atual da branch-base, evitando shards Lighthouse globais desnecessários.
+- Ajustado o grid responsivo: painel comercial ao lado do formulário em desktop e abaixo em tablet/mobile.
+- Corrigido o helper visual que ocultava indevidamente o `aside` sticky do pacote durante as capturas.
+- Capturas GEO alinhadas a 1440×900, 768×1024 e 390×844.
+- Logo institucional original mantida, com fundo claro para contraste e sem duplicação do nome 0WEB no cabeçalho.
+
+### Evidência revisada
+
+- Build de produção, compatibilidade Vercel, typecheck e testes unitários: **PASS**.
+- Hidratação SSR: **PASS**.
+- Lighthouse Performance/SEO — shard GEO: **PASS**.
+- E2E dedicado: quatro etapas, validações, UTMs e layout responsivo: **PASS**; nenhum lead enviado.
+- Axe-core: **PASS**.
+- Sitemaps, indexabilidade e ícones: **PASS**.
+- Capturas desktop/tablet/mobile revisadas e registradas em `tests/visual/approved-hashes.json`, com evidência do run #49060407489 e artefato #16653907161.
+
+**Situação do release:** ainda não integrado à `main`; a aprovação visual foi registrada no candidato e precisa ser confirmada por nova execução dos gates. Depois disso, integrar a PR, sincronizar o Lovable e deixar a publicação final para o operador.
+
+### Pendências operacionais de encerramento
+
+1. Confirmar todos os workflows verdes no HEAD com os hashes aprovados.
+2. Integrar a PR #634 à `main`.
+3. Sincronizar e publicar pelo Lovable; validar as duas rotas públicas.
+4. Executar uma submissão controlada autorizada e conferir protocolo, `lead_submissions`, notificação administrativa e planilha, se configurada. O E2E não cria registros de produção.
+5. Manter o motor de análise e recomendações GEO como fase de produto separada; não está incluído no aceite do formulário.
+
+---
+
 **Código de referência:** `0WEB-CHAT-20261212-GEO-FUNNEL-UNIVERSAL-R1`  
 **Data do registro:** 12/12/2026  
 **Repositório:** `hrq16000/zeroweb-2026`  
