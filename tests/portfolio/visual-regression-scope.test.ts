@@ -457,7 +457,7 @@ describe("escopo seguro da regressão visual", () => {
     const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
     const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
     const script = step.split("run: |")[1];
-    const matrix = step.match(/VISUAL_PRODUCTION_VIEWPORTS: (\\S+)/)?.[1];
+    const matrix = step.match(/VISUAL_PRODUCTION_VIEWPORTS: (\S+)/)?.[1];
     expect(step).toContain("::warning title=Historical visual debt::");
     expect(step).toContain("**FAIL — não bloqueante**");
     expect(step).toContain("**FAIL — bloqueante**");
@@ -470,7 +470,7 @@ describe("escopo seguro da regressão visual", () => {
         "  return " + globalCode,
         "}",
         script,
-      ].join("\\n")], {
+      ].join("\n")], {
         env: {
           PATH: process.env.PATH,
           VISUAL_ONLY: "",
@@ -490,7 +490,7 @@ describe("escopo seguro da regressão visual", () => {
       if (geoCode !== 0) {
         expected.push("::error title=GEO visual regression::A captura GEO dedicada falhou; este gate permanece bloqueante.");
       }
-      expect(result.stdout.toString().trim().split("\\n")).toEqual(expected);
+      expect(result.stdout.toString().trim().split("\n")).toEqual(expected);
       expect(result.exitCode).toBe(geoCode);
     }
   });
