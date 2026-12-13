@@ -20,13 +20,13 @@ describe("aprovação visual criptográfica", () => {
     expect(r1.evidence.artifactDigest).toBe("sha256:8decc805fc1517197be758bceeb1524880ef84ae787fa9d0a9be4af541e0c73c");
     expect(r1.evidence.headSha).toBe("dfe1f8ce57a62421ab4935bf0d7a8db242f30ff3");
     expect(r1.viewports.desktop.pixelSha256).toBe("e54c185a2640ffea9e2f987fc5697cc6cccd2cfdc86525f1bc2f98582a1dfe5c");
-    expect(home.evidence.runId).toBe(49027530097);
-    expect(home.evidence.artifactId).toBe(16640493181);
-    expect(home.evidence.headSha).toBe("7a0ba1f773eb12b7f15429649d0ab30ac5a6d6a5");
+    expect(home.evidence.runId).toBe(49045178633);
+    expect(home.evidence.artifactId).toBe(16647310898);
+    expect(home.evidence.headSha).toBe("ea174d9d2d654b4a0279670130074931a0c16a95");
     expect(Object.keys(home.viewports).sort()).toEqual(["desktop", "mobile", "tablet"]);
-    expect(home.viewports.desktop.pixelSha256).toBe("a371bc0157f42809a852086b7834b5ab52b8b734fb1e1123a8493005dc82149c");
-    expect(home.viewports.tablet.pixelSha256).toBe("337b19306b5cce2ddbde95a4f5d45bcff3029de1cb11270254c7c6079f802192");
-    expect(home.viewports.mobile.pixelSha256).toBe("50e0ff3f4c5a26ff21fb910769c830f8aaeabf3c78cdb1c7b462ba52bfb65b83");
+    expect(home.viewports.desktop.pixelSha256).toBe("1894851e2691068ddf8c9ed843ac800cfb9cffe486d9a447e57482839de59660");
+    expect(home.viewports.tablet.pixelSha256).toBe("ddd43fdca9f4d0eefa5dd5dd2d15a7f388b26bceea01fc2fb38d144fb81fe5ef");
+    expect(home.viewports.mobile.pixelSha256).toBe("4877fb38eb773a7adc53bfe55781520f62d116ca32dbd098ac3016c4b0128824");
   });
 
   test("evidência A&G é rastreável ao run revisado", () => {

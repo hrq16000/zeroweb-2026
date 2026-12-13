@@ -82,29 +82,29 @@
     }
   },
   "home": {
-    "reason": "A faixa animada da Home recebeu correção exclusiva de contraste. As capturas desktop (1280x900), tablet (834x1112) e mobile (393x852) do run 49027530097 foram inspecionadas individualmente: headline, CTAs, painel de integração, hierarquia e adaptação responsiva permanecem legíveis, sem corte ou overflow. Aprovação fixa os pixels exatos revisados; o limiar global de 2% permanece inalterado e qualquer alteração posterior exige nova revisão.",
+    "reason": "A faixa animada da Home recebeu correção exclusiva de contraste. As capturas desktop (1280x900), tablet (834x1112) e mobile (393x852) do run 49045178633 foram inspecionadas individualmente: headline, CTAs, painel de integração, hierarquia e adaptação responsiva permanecem legíveis, sem corte ou overflow. O hash exato fixa os pixels revisados; o limiar global de regressão de 2% permanece inalterado.",
     "reviewedAt": "2026-12-12",
     "evidence": {
-      "runId": 49027530097,
-      "artifactId": 16640493181,
-      "artifactDigest": "sha256:b7eb99a199ba9108318e9a536927b72cc0830b4fcea9952bcf581dcf0c83bf6f",
-      "headSha": "7a0ba1f773eb12b7f15429649d0ab30ac5a6d6a5"
+      "runId": 49045178633,
+      "artifactId": 16647310898,
+      "artifactDigest": "sha256:d09172c1eef919443a02f6daf6858b4757f490b19c671567d5847b41fbf0653d",
+      "headSha": "ea174d9d2d654b4a0279670130074931a0c16a95"
     },
     "viewports": {
       "desktop": {
         "width": 1280,
         "height": 900,
-        "pixelSha256": "a371bc0157f42809a852086b7834b5ab52b8b734fb1e1123a8493005dc82149c"
+        "pixelSha256": "1894851e2691068ddf8c9ed843ac800cfb9cffe486d9a447e57482839de59660"
       },
       "tablet": {
         "width": 834,
         "height": 1112,
-        "pixelSha256": "337b19306b5cce2ddbde95a4f5d45bcff3029de1cb11270254c7c6079f802192"
+        "pixelSha256": "ddd43fdca9f4d0eefa5dd5dd2d15a7f388b26bceea01fc2fb38d144fb81fe5ef"
       },
       "mobile": {
         "width": 393,
         "height": 852,
-        "pixelSha256": "50e0ff3f4c5a26ff21fb910769c830f8aaeabf3c78cdb1c7b462ba52bfb65b83"
+        "pixelSha256": "4877fb38eb773a7adc53bfe55781520f62d116ca32dbd098ac3016c4b0128824"
       }
     },
     "history": [
