@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 
 const sitemapIndex = readFileSync(new URL("../../src/routes/sitemap[.]xml.ts", import.meta.url), "utf8");
 const sitemapPages = readFileSync(new URL("../../src/routes/sitemap-pages[.]xml.ts", import.meta.url), "utf8");
+const privacyRoute = readFileSync(new URL("../../src/routes/privacidade.tsx", import.meta.url), "utf8");
+const primaryPrivacyRoute = readFileSync(new URL("../../src/routes/politica-privacidade.tsx", import.meta.url), "utf8");
 const retired = [
   ["/sitemap-blog.xml", "../../src/routes/sitemap-blog[.]xml.ts"],
   ["/sitemap-editorial.xml", "../../src/routes/sitemap-editorial[.]xml.ts"],
@@ -26,6 +28,14 @@ describe("sitemap editorial retirement R1", () => {
   test.each(retired)("returns 410 for retired endpoint %s", (_path, file) => {
     const source = readFileSync(new URL(file, import.meta.url), "utf8");
     expect(source).toContain("status: 410");
+  });
+
+  test("legacy privacy summary remains accessible but is excluded from indexation", () => {
+    expect(privacyRoute).toContain('{ name: "robots", content: "noindex,follow" }');
+    expect(sitemapPages).not.toContain('path: "/privacidade"');
+    expect(sitemapPages).toContain('path: "/politica-privacidade"');
+    expect(primaryPrivacyRoute).toContain('{ name: "robots", content: "index,follow" }');
+    expect(primaryPrivacyRoute).toContain('href: "https://0web.com.br/politica-privacidade"');
   });
 
   test("CI checks active sitemap index and retired endpoints over HTTP", () => {
