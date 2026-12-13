@@ -181,6 +181,24 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("rota dedicada do GEO Intelligence usa captura exclusiva sem escopar o shell compartilhado", () => {
+    const files = [
+      "src/routes/funil-geo-intelligence-360.tsx",
+      "scripts/audit-accessibility.mjs",
+      "scripts/playwright-visual-regression.mjs",
+      "scripts/playwright-geo-funnel-e2e.mjs",
+      "docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md",
+      ".github/workflows/portfolio-gates.yml",
+      ".github/workflows/lighthouse.yml",
+      ".lighthouserc.cjs",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/portfolio/lighthouse-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["geo-funnel"]);
+    expect(resolveVisualRegressionScope([...files, "src/components/site/Header.tsx"], clients)).toEqual([]);
+  });
+
   test("CSS exclusivo da faixa animada limita a regressão visual à Home", () => {
     const files = [
       "src/components/site/home-agency-motion.css",
@@ -354,6 +372,24 @@ describe("escopo seguro da regressão visual", () => {
       "src/routeTree.gen.ts",
       "src/components/portfolio/PortfolioStandardShell.tsx",
     ], registrationClients, options)).toEqual([]);
+  });
+
+  test("captura GEO preserva o painel comercial e usa viewports canônicos", () => {
+    const visual = readFileSync("scripts/playwright-visual-regression.mjs", "utf8");
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(visual).toContain("el.matches('main > aside')");
+    expect(visual).toContain("O resumo comercial do GEO é conteúdo primário");
+    expect(visual).toContain("pixelSha256Alternates");
+    expect(visual).toContain("exactHashes.includes(pixelSha256(png))");
+    expect(workflow).toContain('VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual');
+    expect(workflow).toContain("desktop:1440x900,tablet:768x1024,mobile:390x844");
+  });
+
+  test("portfolio-gates usa a ponta atual da base para E2E e regressão visual", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(workflow.split("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}").length - 1).toBe(2);
+    expect(workflow).toContain('refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}');
+    expect(workflow).toContain('git rev-parse "refs/remotes/origin/${BASE_REF}"');
   });
 
   test("CLI resolve os diffs reais do PR e falha fechado sem evidência", () => {

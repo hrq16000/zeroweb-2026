@@ -34,6 +34,7 @@ jobs:
         id: diff
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           PUSH_HEAD_SHA: ${{ github.sha }}
@@ -47,15 +48,18 @@ jobs:
           fi
 
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="$PR_BASE_SHA"
+            BASE_REF="$PR_BASE_REF"
             HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
           else
             BASE="$PUSH_BEFORE_SHA"
             HEAD="$PUSH_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           fi
 
-          git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
+          echo "base Lighthouse: $BASE; head: $HEAD"
           RUN=false
           MODE=full
           FRAMEWORK_COMPAT=false
@@ -228,6 +232,12 @@ jobs:
             # Mudança exclusiva da Home: mede a rota raiz, não /portfolio/home.
             RUN=true
             MODE=home
+            SHARDS='[0]'
+            ONLY=""
+          elif [ "$ONLY" = "geo-funnel" ]; then
+            # Formulário GEO noindex: mede somente a rota de conversão dedicada.
+            RUN=true
+            MODE=geo-funnel
             SHARDS='[0]'
             ONLY=""
           fi

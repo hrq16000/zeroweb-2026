@@ -240,21 +240,22 @@ function GeoIntelligenceFunnelPage() {
       <header className="relative z-10 border-b border-white/10 bg-slate-950/35">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <a href="/posicionamento-ia" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-            <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-9 w-auto object-contain sm:h-11" />
-            <span>
-              <span className="block text-sm font-extrabold tracking-[0.18em]">0WEB</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">GEO Intelligence 360°</span>
+            <span className="rounded-md bg-white px-2 py-1 shadow-sm">
+              <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-8 w-auto object-contain sm:h-10" />
+            </span>
+            <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              GEO Intelligence 360°
             </span>
           </a>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
             <ShieldCheck className="h-4 w-4 text-emerald-300" />
             Solicitação segura
           </span>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:items-start lg:gap-10">
-        <section className="min-w-0">
+      <main className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <section className="min-w-0 lg:col-span-8">
           <div className="mb-7">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
               <Sparkles className="h-4 w-4" /> Briefing de posicionamento nas IAs
@@ -479,7 +480,7 @@ function GeoIntelligenceFunnelPage() {
           )}
         </section>
 
-        <aside className="min-w-0 lg:sticky lg:top-8">
+        <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-8">
           <div className="overflow-hidden rounded-3xl border border-emerald-300/25 bg-slate-900/90 shadow-xl shadow-black/20">
             <div className="border-b border-white/15 bg-gradient-to-r from-emerald-300/10 to-cyan-300/10 p-6">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">O que está incluído</p>

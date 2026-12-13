@@ -69,6 +69,7 @@ const allRoutes = [
   ...previewRoutes,
   { path: "/", name: "home" },
   { path: "/portfolio", name: "portfolio-index" },
+  { path: "/funil-geo-intelligence-360", name: "geo-funnel" },
   ...clients.map((c) => ({ path: `/portfolio/${c.slug}`, name: c.slug })),
 ];
 // Dedicated new demos may be outside portfolio-clients.json while commercial
@@ -151,9 +152,16 @@ const HIDE_FIXED_LAYERS = `
           continue;
         }
         if (pos === 'sticky') {
-          // Chromium pode manter a layer sticky no compositor mesmo invisível e
-          // duplicá-la no rodapé da captura. Rebaixar para fluxo normal remove
-          // somente essa layer no ambiente visual, preservando espaço/layout.
+          // O resumo comercial do GEO é conteúdo primário, não overlay.
+          // Remover sticky apenas na captura preserva o cartão visível no grid.
+          if (el.matches('main > aside')) {
+            el.style.setProperty('position', 'static', 'important');
+            el.style.setProperty('top', 'auto', 'important');
+            el.style.setProperty('bottom', 'auto', 'important');
+            continue;
+          }
+          // Chromium pode manter outras layers sticky no compositor e duplicá-las
+          // no rodapé da captura; ocultar apenas essas camadas transitórias.
           el.style.setProperty('position', 'static', 'important');
           el.style.setProperty('top', 'auto', 'important');
           el.style.setProperty('bottom', 'auto', 'important');
@@ -201,12 +209,20 @@ function pixelSha256(png) {
 function approvedPixelReference(routeName, viewportName, png) {
   const approval = approvedHashes?.[routeName]?.viewports?.[viewportName];
   if (!approval) return false;
-  return (
-    Number(approval.width) === png.width &&
-    Number(approval.height) === png.height &&
-    approval.pixelSha256 === pixelSha256(png) ||
-    approval.pixelSha256Stable === pixelSha256Stable(png)
-  );
+  const dimensionsMatch = Number(approval.width) === png.width && Number(approval.height) === png.height;
+  // Alternates are exact captures individually reviewed for the same composition;
+  // this records rasterizer output variants without increasing the diff tolerance.
+  const exactHashes = [
+    approval.pixelSha256,
+    ...(Array.isArray(approval.pixelSha256Alternates) ? approval.pixelSha256Alternates : []),
+  ].filter(Boolean);
+  const stableHashes = [
+    approval.pixelSha256Stable,
+    ...(Array.isArray(approval.pixelSha256StableAlternates) ? approval.pixelSha256StableAlternates : []),
+  ].filter(Boolean);
+  const hashMatches = exactHashes.includes(pixelSha256(png)) ||
+    stableHashes.includes(pixelSha256Stable(png));
+  return dimensionsMatch && hashMatches;
 }
 
 function pixelSha256Stable(png) {
@@ -450,6 +466,17 @@ async function capture(context, route, viewport) {
     }
 
     const baselinePath = join(baselineDir, key);
+
+    if (!update && route.name === "geo-funnel" && !existsSync(baselinePath)) {
+      writeFileSync(join(outDir, key), buffer);
+      if (approvedPixelReference(route.name, viewport.name, currentPng)) {
+        const evidence = approvedHashes?.[route.name]?.evidence;
+        console.log(`[visual] ${key} APPROVED (dedicated GEO capture) · evidence run ${evidence?.runId ?? "n/a"}`);
+      } else {
+        failures.push(`${key}: GEO funnel sem aprovação visual revisada para este viewport`);
+      }
+      return;
+    }
 
     if (update || !existsSync(baselinePath)) {
       writeFileSync(baselinePath, buffer);
