@@ -72,6 +72,11 @@ try {
   await page.setViewportSize({ width: 1280, height: 900 });
   assert.match(page.url(), /utm_source=geo-funnel-e2e/);
 
+  const checkStepFocus = async (firstField) => {
+    await page.locator("form h2:focus").waitFor({ state: "visible", timeout: 5000 });
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), firstField);
+  };
   const submit = page.locator('button[type="submit"]');
   await submit.click();
   await page.getByText("Informe o nome da empresa, o segmento e o principal produto ou serviço.").waitFor({ state: "visible" });
@@ -81,6 +86,13 @@ try {
   await submit.click();
   await page.getByText(/ETAPA 2 DE 4/).waitFor({ state: "visible" });
 
+  await checkStepFocus("geo-city");
+  await page.getByRole("button", { name: "Voltar", exact: true }).click();
+  await checkStepFocus("geo-company");
+  assert.equal(await page.locator("#geo-company").inputValue(), "Empresa de Teste GEO");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await submit.click();
+  await checkStepFocus("geo-city");
   await page.locator("#geo-city").fill("Curitiba");
   await page.locator("#geo-state").fill("PR");
   await page.locator("#geo-coverage").selectOption("local");
