@@ -3,7 +3,7 @@
  * Regressão visual da Home, do índice e das rotas `/portfolio/:slug`
  * (desktop + tablet + mobile).
  *
- * Primeira execução cria as baselines em tests/visual/baseline/.
+ * Baselines ausentes são reportadas sem gravação; somente --update explícito escreve.
  * Execuções seguintes comparam pixel a pixel e falham acima do limiar,
  * gravando o diff em seo-reports/visual/.
  *
@@ -24,6 +24,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { PNG } from "pngjs";
 import { repeatedTopStripRows } from "./visual-screenshot-integrity.mjs";
+import { resolveVisualBaselineAction } from "./visual-baseline-policy.mjs";
 
 const baseUrl = process.env.E2E_BASE_URL || "http://localhost:8080";
 const update = process.argv.includes("--update");
@@ -49,7 +50,7 @@ const approvedHashesPath = resolve(process.cwd(), "tests/visual/approved-hashes.
 const approvedHashes = existsSync(approvedHashesPath)
   ? JSON.parse(readFileSync(approvedHashesPath, "utf8"))
   : {};
-mkdirSync(baselineDir, { recursive: true });
+if (update) mkdirSync(baselineDir, { recursive: true });
 mkdirSync(outDir, { recursive: true });
 
 const clients = JSON.parse(readFileSync(resolve(process.cwd(), "src/config/portfolio-clients.json"), "utf8"));
@@ -197,6 +198,7 @@ const browser = await chromium.launch({
 
 const failures = [];
 const created = [];
+const missingBaselines = [];
 const compared = [];
 
 function pixelSha256(png) {
@@ -478,9 +480,24 @@ async function capture(context, route, viewport) {
       return;
     }
 
-    if (update || !existsSync(baselinePath)) {
+    const baselineAction = resolveVisualBaselineAction({
+      updateRequested: update,
+      baselineExists: existsSync(baselinePath),
+    });
+    if (baselineAction === "write") {
+      mkdirSync(baselineDir, { recursive: true });
       writeFileSync(baselinePath, buffer);
       created.push(key);
+      return;
+    }
+    if (baselineAction === "missing") {
+      // A missing baseline is evidence, never implicit approval. Keep the
+      // capture as an artifact and require an explicit reviewed --update.
+      writeFileSync(join(outDir, key), buffer);
+      missingBaselines.push(key);
+      console.warn(
+        `[visual] NO BASELINE ${key} — captura preservada como evidência; nenhuma baseline foi criada`,
+      );
       return;
     }
     const baselinePng = PNG.sync.read(readFileSync(baselinePath));
@@ -528,10 +545,17 @@ for (const viewport of viewports) {
 
 await browser.close();
 
-if (created.length) console.log(`[visual] baselines gravadas: ${created.length}`);
+if (created.length) console.log(`[visual] baselines gravadas por --update explícito: ${created.length}`);
+if (missingBaselines.length) {
+  console.warn(`[visual] NO BASELINE — ${missingBaselines.length} captura(s) sem referência aprovada; arquivos preservados em ${outDir}`);
+}
 if (failures.length) {
-  console.error(`\n[visual] FAIL — ${failures.length} diferença(s)`);
+  console.error(`\n[visual] FAIL — ${failures.length} divergência(s) acima do limiar de ${(threshold * 100).toFixed(0)}%`);
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`\n[visual] OK — ${compared.length} comparação(ões) dentro do limiar, ${created.length} baseline(s) nova(s)`);
+if (missingBaselines.length) {
+  console.warn(`\n[visual] WARN — ${compared.length} comparação(ões) executadas; ${missingBaselines.length} captura(s) sem baseline, sem aprovação automática`);
+} else {
+  console.log(`\n[visual] OK — ${compared.length} comparação(ões) dentro do limiar, ${created.length} baseline(s) atualizada(s) por --update explícito`);
+}
