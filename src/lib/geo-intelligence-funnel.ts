@@ -4,6 +4,14 @@ export const GEO_INTELLIGENCE_OFFER_SLUG = "posicionamento-ia";
 export const GEO_INTELLIGENCE_PRICE_CENTS = 99_799;
 export const GEO_INTELLIGENCE_LANDING_URL = "https://0web.com.br/posicionamento-ia";
 
+// Format check only. It does not verify ownership or WhatsApp availability.
+export function isGeoIntelligencePhone(value: string): boolean {
+  const phone = value.trim();
+  if (!/^\+?[\d\s().-]+$/.test(phone)) return false;
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
+}
+
 const GEO_UFS = new Set([
   "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO",
   "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
