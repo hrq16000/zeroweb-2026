@@ -185,6 +185,8 @@ describe("escopo seguro da regressão visual", () => {
     const files = [
       "src/components/site/home-agency-motion.css",
       ".github/workflows/portfolio-gates.yml",
+      ".github/workflows/lighthouse.yml",
+      ".lighthouserc.cjs",
       "scripts/resolve-visual-regression-scope.mjs",
       "tests/portfolio/visual-regression-scope.test.ts",
       "tests/visual/approved-hashes.json",
