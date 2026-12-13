@@ -202,7 +202,14 @@ jobs:
           echo "exclusivo imagens-servicos=$SERVICE_IMAGES_ONLY"
 
       - name: GEO Intelligence 360° — quatro etapas e validações (sem envio)
-        if: steps.e2e-scope.outputs.only == 'geo-funnel'
+        # Shared lead validation also changes the funnel in global runs.
+        if: >-
+          steps.e2e-scope.outputs.only == 'geo-funnel' ||
+          (steps.e2e-scope.outputs.only == '' &&
+           steps.e2e-scope.outputs.nav_only != 'true' &&
+           steps.e2e-scope.outputs.pwe_only != 'true' &&
+           steps.e2e-scope.outputs.services_only != 'true' &&
+           steps.e2e-scope.outputs.admin_images_only != 'true')
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-geo-funnel-e2e.mjs
 
       - name: Pop-up único em /portfolio/$slug

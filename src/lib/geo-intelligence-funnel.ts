@@ -4,6 +4,16 @@ export const GEO_INTELLIGENCE_OFFER_SLUG = "posicionamento-ia";
 export const GEO_INTELLIGENCE_PRICE_CENTS = 99_799;
 export const GEO_INTELLIGENCE_LANDING_URL = "https://0web.com.br/posicionamento-ia";
 
+const GEO_UFS = new Set([
+  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO",
+  "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
+  "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+]);
+
+export function isGeoIntelligenceUF(value: string): boolean {
+  return GEO_UFS.has(value.trim().toUpperCase());
+}
+
 export type GeoIntelligenceFormAnswers = {
   companyName: string;
   segment: string;

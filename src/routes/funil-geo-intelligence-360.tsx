@@ -17,6 +17,7 @@ import logoAsset from "@/assets/logo-0web.png.asset.json";
 import {
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
+  isGeoIntelligenceUF,
   type GeoIntelligenceFormAnswers,
 } from "@/lib/geo-intelligence-funnel";
 
@@ -122,6 +123,11 @@ function GeoIntelligenceFunnelPage() {
     ])) return false;
     if (step === 1 && (!answers.city.trim() || !/^[a-z]{2}$/i.test(answers.state.trim()) || !answers.coverage)) {
       setError("Informe a cidade, a UF com duas letras e a abrangência de atendimento.");
+      return false;
+    }
+    if (step === 1 && !isGeoIntelligenceUF(answers.state)) {
+      setError("Informe uma UF válida, como PR, SC ou SP.");
+      document.getElementById("geo-state")?.focus();
       return false;
     }
     if (step === 1 && validateLengths([
