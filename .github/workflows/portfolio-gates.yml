@@ -425,9 +425,9 @@ jobs:
                 if [ "$global_status" -eq 0 ]; then
                   echo "- Matriz histórica (sem GEO): **PASS**."
                 else
-                  echo "- Matriz histórica (sem GEO): **FAIL — não bloqueante**, mantida como backlog. Consulte os logs e o artifact `portfolio-gates-evidence`."
+                  echo '- Matriz histórica (sem GEO): **FAIL — não bloqueante**, mantida como backlog. Consulte os logs e o artifact `portfolio-gates-evidence`.'
                   echo "- Threshold de 2% preservado; divergências não foram aprovadas nem ocultadas."
-                  echo "- Capturas sem baseline permanecem `NO BASELINE`; nenhuma baseline/hash foi criada ou atualizada."
+                  echo '- Capturas sem baseline permanecem `NO BASELINE`; nenhuma baseline/hash foi criada ou atualizada.'
                 fi
                 if [ "$geo_status" -eq 0 ]; then
                   echo "- GEO dedicado (desktop/tablet/mobile): **PASS**."
