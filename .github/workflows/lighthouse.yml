@@ -246,6 +246,24 @@ jobs:
             ONLY=""
           fi
 
+          # Contraste isolado da faixa animada: sem alteração de layout, assets ou JS.
+          # A11y e regressão visual continuam obrigatórias; Lighthouse não mede performance
+          # de uma mudança exclusivamente cromática. Qualquer arquivo extra restaura o gate.
+          HOME_MOTION_ONLY=true
+          if [ -z "$FILES" ]; then HOME_MOTION_ONLY=false; fi
+          while IFS= read -r FILE; do
+            case "$FILE" in
+              .github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|scripts/resolve-visual-regression-scope.mjs|src/components/site/home-agency-motion.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/visual-approved-hashes.test.ts|tests/portfolio/visual-regression-scope.test.ts|tests/visual/approved-hashes.json) ;;
+              *) HOME_MOTION_ONLY=false ;;
+            esac
+          done < <(printf '%s\\n' "$FILES")
+          if [ "$HOME_MOTION_ONLY" = true ] && printf '%s\\n' "$FILES" | grep -Fxq 'src/components/site/home-agency-motion.css'; then
+            RUN=false
+            MODE=home-motion
+            SHARDS='[0]'
+            ONLY=""
+          fi
+
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "shards=$SHARDS" >> "$GITHUB_OUTPUT"

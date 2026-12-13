@@ -36,6 +36,14 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('[`${TARGET_URL}/portfolio`]');
   });
 
+  test("mudança cromática isolada da faixa mantém A11y/visual sem disparar Lighthouse", () => {
+    expect(workflow).toContain("HOME_MOTION_ONLY=true");
+    expect(workflow).toContain("MODE=home-motion");
+    expect(workflow).toContain("RUN=false");
+    expect(workflow).toContain("src/components/site/home-agency-motion.css");
+    expect(workflow).toContain("if [ \"$HOME_MOTION_ONLY\" = true ]");
+  });
+
   test("Home-only mede a raiz institucional sem converter home em slug de portfólio", () => {
     expect(workflow).toContain('elif [ "$ONLY" = "home" ]; then');
     expect(workflow).toContain("MODE=home");
