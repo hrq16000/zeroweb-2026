@@ -38,7 +38,8 @@ describe("editorial Markdown rendering", () => {
       .toBe("/servicos/criacao-de-sites#guia-seo-tecnico");
     expect(normalizeEditorialHref("https://0web.com.br/blog/google-maps?utm_source=old", editorialPosts))
       .toBe("/servicos/marketing-digital?utm_source=old#guia-google-maps");
-    expect(normalizeEditorialHref("/blog?cat=SEO", editorialPosts)).toBe("/servicos");
+    expect(normalizeEditorialHref("/blog?utm_source=legacy&cat=SEO", editorialPosts))
+      .toBe("/servicos?utm_source=legacy&cat=SEO");
     expect(normalizeEditorialHref("/blog/slug-inexistente", editorialPosts)).toBeNull();
     expect(normalizeEditorialHref("javascript:alert(1)", editorialPosts)).toBeNull();
   });

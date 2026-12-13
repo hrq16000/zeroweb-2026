@@ -135,7 +135,8 @@ export function normalizeEditorialHref(
     local = local.replace(/^https?:\/\/(?:www\.)?0web\.com\.br/i, "") || "/";
   }
 
-  if (/^\/blog\/?(?:[?#].*)?$/i.test(local)) return "/servicos";
+  const legacyHub = local.match(/^\/blog\/?(?:\?([^#]*))?(?:#.*)?$/i);
+  if (legacyHub) return "/servicos" + (legacyHub[1] ? "?" + legacyHub[1] : "");
 
   const legacyArticle = local.match(/^\/blog\/([^/?#]+)(?:\?([^#]*))?(?:#.*)?$/i);
   if (legacyArticle) {
