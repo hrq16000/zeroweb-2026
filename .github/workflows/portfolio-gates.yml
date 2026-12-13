@@ -331,6 +331,10 @@ jobs:
             RUN=true
           fi
 
+          if grep -Fx '.github/workflows/portfolio-gates.yml' <<< "$FILES" >/dev/null; then
+            RUN=true
+          fi
+
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
 
           # Quando a mudança visual está restrita a componentes/ativos de
