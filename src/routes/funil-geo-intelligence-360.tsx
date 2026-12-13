@@ -240,10 +240,11 @@ function GeoIntelligenceFunnelPage() {
       <header className="relative z-10 border-b border-white/10 bg-slate-950/35">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <a href="/posicionamento-ia" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-            <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-9 w-auto object-contain sm:h-11" />
-            <span className="hidden sm:block">
-              <span className="block text-sm font-extrabold tracking-[0.18em]">0WEB</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">GEO Intelligence 360°</span>
+            <span className="rounded-md bg-white px-2 py-1 shadow-sm">
+              <img src={logoAsset.url} alt="0WEB — do zero ao digital" width={920} height={250} className="h-8 w-auto object-contain sm:h-10" />
+            </span>
+            <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              GEO Intelligence 360°
             </span>
           </a>
           <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">

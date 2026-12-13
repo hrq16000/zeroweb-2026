@@ -390,7 +390,11 @@ jobs:
               VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual && node scripts/playwright-portfolio-runtime-visual-fixtures.mjs
             '
           else
-            node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            if [ "$VISUAL_ONLY" = "geo-funnel" ]; then
+              VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            else
+              node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            fi
           fi
 
       - name: Regressão visual (prévia isolada com noindex e disclosure)

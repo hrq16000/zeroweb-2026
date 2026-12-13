@@ -152,9 +152,16 @@ const HIDE_FIXED_LAYERS = `
           continue;
         }
         if (pos === 'sticky') {
-          // Chromium pode manter a layer sticky no compositor mesmo invisível e
-          // duplicá-la no rodapé da captura. Rebaixar para fluxo normal remove
-          // somente essa layer no ambiente visual, preservando espaço/layout.
+          // O resumo comercial do GEO é conteúdo primário, não overlay.
+          // Remover sticky apenas na captura preserva o cartão visível no grid.
+          if (el.matches('main > aside')) {
+            el.style.setProperty('position', 'static', 'important');
+            el.style.setProperty('top', 'auto', 'important');
+            el.style.setProperty('bottom', 'auto', 'important');
+            continue;
+          }
+          // Chromium pode manter outras layers sticky no compositor e duplicá-las
+          // no rodapé da captura; ocultar apenas essas camadas transitórias.
           el.style.setProperty('position', 'static', 'important');
           el.style.setProperty('top', 'auto', 'important');
           el.style.setProperty('bottom', 'auto', 'important');

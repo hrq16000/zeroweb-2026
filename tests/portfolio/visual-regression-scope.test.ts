@@ -374,6 +374,15 @@ describe("escopo seguro da regressão visual", () => {
     ], registrationClients, options)).toEqual([]);
   });
 
+  test("captura GEO preserva o painel comercial e usa viewports canônicos", () => {
+    const visual = readFileSync("scripts/playwright-visual-regression.mjs", "utf8");
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    expect(visual).toContain("el.matches('main > aside')");
+    expect(visual).toContain("O resumo comercial do GEO é conteúdo primário");
+    expect(workflow).toContain('VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual');
+    expect(workflow).toContain("desktop:1440x900,tablet:768x1024,mobile:390x844");
+  });
+
   test("portfolio-gates usa a ponta atual da base para E2E e regressão visual", () => {
     const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
     expect(workflow.split("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}").length - 1).toBe(2);
