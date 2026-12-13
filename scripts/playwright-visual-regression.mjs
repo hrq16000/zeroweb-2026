@@ -545,10 +545,17 @@ for (const viewport of viewports) {
 
 await browser.close();
 
-if (created.length) console.log(`[visual] baselines gravadas: ${created.length}`);
+if (created.length) console.log(`[visual] baselines gravadas por --update explícito: ${created.length}`);
+if (missingBaselines.length) {
+  console.warn(`[visual] NO BASELINE — ${missingBaselines.length} captura(s) sem referência aprovada; arquivos preservados em ${outDir}`);
+}
 if (failures.length) {
-  console.error(`\n[visual] FAIL — ${failures.length} diferença(s)`);
+  console.error(`\n[visual] FAIL — ${failures.length} divergência(s) acima do limiar de ${(threshold * 100).toFixed(0)}%`);
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`\n[visual] OK — ${compared.length} comparação(ões) dentro do limiar, ${created.length} baseline(s) nova(s)`);
+if (missingBaselines.length) {
+  console.warn(`\n[visual] WARN — ${compared.length} comparação(ões) executadas; ${missingBaselines.length} captura(s) sem baseline, sem aprovação automática`);
+} else {
+  console.log(`\n[visual] OK — ${compared.length} comparação(ões) dentro do limiar, ${created.length} baseline(s) atualizada(s) por --update explícito`);
+}
