@@ -337,7 +337,7 @@ jobs:
 
           # Mudanças no executor ou na política de baselines também executam
           # o gate visual global; não limitar a alteração do próprio teste.
-          if printf '%s\\n' "$FILES" | grep -Fx -e 'scripts/playwright-visual-regression.mjs' -e 'scripts/visual-baseline-policy.mjs' >/dev/null; then
+          if printf '%s\n' "$FILES" | grep -Fx -e 'scripts/playwright-visual-regression.mjs' -e 'scripts/visual-baseline-policy.mjs' >/dev/null; then
             RUN=true
           fi
 
