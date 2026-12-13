@@ -62,9 +62,9 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('LIGHTHOUSE_SCOPE === "home"');
     expect(config).toContain("const homeUrls = HOME_ONLY && shardIndex === 0");
     expect(config).toContain("...homeUrls");
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
   });
 
   test("navegação institucional mede quatro rotas relevantes em um shard, sem afrouxar budgets", () => {
@@ -72,9 +72,9 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("SHARDS='[0]'");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "navigation"');
     expect(config).toContain('`${TARGET_URL}/mapa-do-site`');
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
   });
 
   test("PWE mede campanha e serviços em mobile com budgets estritos e sem noindex local", () => {
@@ -87,7 +87,7 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('formFactor: "mobile"');
     expect(config).toContain('throttlingMethod: "devtools"');
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
     expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
     expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');
     expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 150 }]');
