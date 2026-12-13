@@ -267,6 +267,7 @@ jobs:
           FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
           echo "base visual: $BASE; head: $HEAD"
           RUN=false
+          VISUAL_GOVERNANCE_CHANGE=false
           FRAMEWORK_COMPAT=false
           VERCEL_MCP_GUARD_ONLY=false
           if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
@@ -333,12 +334,14 @@ jobs:
 
           if grep -Fx '.github/workflows/portfolio-gates.yml' <<< "$FILES" >/dev/null; then
             RUN=true
+            VISUAL_GOVERNANCE_CHANGE=true
           fi
 
           # Mudanças no executor ou na política de baselines também executam
           # o gate visual global; não limitar a alteração do próprio teste.
           if printf '%s\n' "$FILES" | grep -Fx -e 'scripts/playwright-visual-regression.mjs' -e 'scripts/visual-baseline-policy.mjs' >/dev/null; then
             RUN=true
+            VISUAL_GOVERNANCE_CHANGE=true
           fi
 
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
@@ -365,6 +368,12 @@ jobs:
             # O shell global mudou: comparar duas superfícies institucionais;
             # a campanha é coberta pelo E2E responsivo dedicado.
             VISUAL_ONLY="home,portfolio-index"
+          fi
+
+          # Governança do próprio gate exige matriz global mesmo se outro
+          # classificador auxiliar sugerir escopo editorial mais estreito.
+          if [ "$VISUAL_GOVERNANCE_CHANGE" = true ]; then
+            VISUAL_ONLY=""
           fi
           # Main permanece global para todo diff visual; guard MCP nao altera DOM.
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "$VERCEL_MCP_GUARD_ONLY" != true ]; then
