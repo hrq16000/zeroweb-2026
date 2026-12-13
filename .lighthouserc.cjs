@@ -29,6 +29,7 @@ const shardIndex = Math.max(0, Number(process.env.LHCI_SHARD_INDEX || 0));
 const LIGHTHOUSE_SCOPE = process.env.LHCI_SCOPE || "full";
 const PREVIEW_ONLY = LIGHTHOUSE_SCOPE === "preview";
 const NAVIGATION_ONLY = LIGHTHOUSE_SCOPE === "navigation";
+const HOME_ONLY = LIGHTHOUSE_SCOPE === "home";
 const PWE_ONLY = LIGHTHOUSE_SCOPE === "pwe";
 const pweUrls = PWE_ONLY && shardIndex === 0
   ? [
@@ -57,6 +58,8 @@ const DEMO_ONLY =
 const selectedPortfolioSlugs = LIGHTHOUSE_ONLY.filter(
   (slug) => DEMO_ONLY || !draftPortfolioSlugs.has(slug),
 );
+
+const homeUrls = HOME_ONLY && shardIndex === 0 ? [`${TARGET_URL}/`] : [];
 
 const regionalUrls =
   LIGHTHOUSE_SCOPE === "regional" && shardIndex === 0
@@ -90,7 +93,7 @@ const previewUrls = PREVIEW_ONLY && shardIndex === 0
   : [];
 const portfolioIndexOnly = LIGHTHOUSE_ONLY.includes("portfolio-index");
 const individualPortfolioOnly = selectedPortfolioSlugs.filter((slug) => slug !== "portfolio-index");
-const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
+const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
   ? individualPortfolioOnly.map((slug) => `${TARGET_URL}/portfolio/${slug}`)
   : LIGHTHOUSE_ONLY.length
     ? []
@@ -100,7 +103,7 @@ const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGAT
           .filter(({ slug }, index) => !draftPortfolioSlugs.has(slug) && index % shardCount === shardIndex)
           .map(({ slug }) => `${TARGET_URL}/portfolio/${slug}`);
 const commonUrls =
-  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] :
+  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? [] :
   portfolioIndexOnly && shardIndex === 0
     ? [`${TARGET_URL}/portfolio`]
     : LIGHTHOUSE_ONLY.length === 0 && LIGHTHOUSE_SCOPE !== "regional" && shardIndex === 0
@@ -149,7 +152,7 @@ const baselineAssertions = {
 module.exports = {
   ci: {
     collect: {
-      url: [...pweUrls, ...navigationUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
+      url: [...pweUrls, ...navigationUrls, ...homeUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
@@ -162,7 +165,7 @@ module.exports = {
             startServerReadyTimeout: 180000,
           }
         : {}),
-      numberOfRuns: NAVIGATION_ONLY || PWE_ONLY ? 1 : 2,
+      numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? 1 : 2,
       settings: {
         ...(PWE_ONLY ? { formFactor: "mobile", throttlingMethod: "devtools" } : { preset: "desktop" }),
         chromeFlags: "--no-sandbox --headless=new",

@@ -36,6 +36,17 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('[`${TARGET_URL}/portfolio`]');
   });
 
+  test("Home-only mede a raiz institucional sem converter home em slug de portfólio", () => {
+    expect(workflow).toContain('elif [ "$ONLY" = "home" ]; then');
+    expect(workflow).toContain("MODE=home");
+    expect(config).toContain('LIGHTHOUSE_SCOPE === "home"');
+    expect(config).toContain("const homeUrls = HOME_ONLY && shardIndex === 0");
+    expect(config).toContain("...homeUrls");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || PWE_ONLY ? 1 : 2");
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+  });
+
   test("navegação institucional mede quatro rotas relevantes em um shard, sem afrouxar budgets", () => {
     expect(workflow).toContain("MODE=navigation");
     expect(workflow).toContain("SHARDS='[0]'");

@@ -161,6 +161,7 @@ function homeMotionScope(files) {
   const allowed = new Set([
     "src/components/site/home-agency-motion.css",
     ".github/workflows/portfolio-gates.yml",
+    ".github/workflows/lighthouse.yml",
   ]);
   if (!relevant.includes("src/components/site/home-agency-motion.css")) return null;
   if (!relevant.every((file) => allowed.has(file))) return null;

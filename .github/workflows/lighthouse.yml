@@ -224,6 +224,12 @@ jobs:
             MODE=navigation
             SHARDS='[0]'
             ONLY=""
+          elif [ "$ONLY" = "home" ]; then
+            # Mudança exclusiva da Home: mede a rota raiz, não /portfolio/home.
+            RUN=true
+            MODE=home
+            SHARDS='[0]'
+            ONLY=""
           fi
 
           if [ "$PWE_ONLY" = true ]; then
