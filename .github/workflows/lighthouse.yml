@@ -253,7 +253,7 @@ jobs:
           if [ -z "$FILES" ]; then HOME_MOTION_ONLY=false; fi
           while IFS= read -r FILE; do
             case "$FILE" in
-              .github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|scripts/resolve-visual-regression-scope.mjs|src/components/site/home-agency-motion.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/visual-approved-hashes.test.ts|tests/portfolio/visual-regression-scope.test.ts|tests/visual/approved-hashes.json) ;;
+              .github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|scripts/playwright-visual-regression.mjs|scripts/resolve-visual-regression-scope.mjs|src/components/site/home-agency-motion.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/visual-approved-hashes.test.ts|tests/portfolio/visual-regression-scope.test.ts|tests/visual/approved-hashes.json) ;;
               *) HOME_MOTION_ONLY=false ;;
             esac
           done < <(printf '%s\n' "$FILES")

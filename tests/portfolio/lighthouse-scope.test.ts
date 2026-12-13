@@ -41,6 +41,7 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(workflow).toContain("MODE=home-motion");
     expect(workflow).toContain("RUN=false");
     expect(workflow).toContain("src/components/site/home-agency-motion.css");
+    expect(workflow).toContain("scripts/playwright-visual-regression.mjs");
     expect(workflow).toContain("if [ \"$HOME_MOTION_ONLY\" = true ]");
   });
 

@@ -187,6 +187,7 @@ describe("escopo seguro da regressão visual", () => {
       ".github/workflows/portfolio-gates.yml",
       ".github/workflows/lighthouse.yml",
       ".lighthouserc.cjs",
+      "scripts/playwright-visual-regression.mjs",
       "scripts/resolve-visual-regression-scope.mjs",
       "tests/portfolio/visual-regression-scope.test.ts",
       "tests/visual/approved-hashes.json",
