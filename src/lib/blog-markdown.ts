@@ -11,12 +11,23 @@ export type BlogMarkdownBlock =
   | { type: "unordered-list"; items: string[] }
   | { type: "ordered-list"; items: string[] }
   | { type: "blockquote"; value: string }
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "horizontal-rule" };
 
 export type EditorialLinkPost = {
   slug: string;
   relatedServiceSlug?: string;
 };
+
+function splitMarkdownTableRow(line: string): string[] {
+  const normalized = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return normalized.split("|").map((cell) => cell.trim());
+}
+
+function isMarkdownTableSeparator(line: string): boolean {
+  const cells = splitMarkdownTableRow(line);
+  return cells.length >= 2 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
 
 /** Parseia somente Markdown editorial permitido; HTML arbitrário nunca é executado. */
 export function parseBlogMarkdown(content: string): BlogMarkdownBlock[] {
@@ -37,11 +48,30 @@ export function parseBlogMarkdown(content: string): BlogMarkdownBlock[] {
     listItems = [];
   };
 
-  for (const line of lines) {
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+    const line = lines[lineIndex] ?? "";
     const trimmed = line.trim();
     if (!trimmed) {
       flushParagraph();
       flushList();
+      continue;
+    }
+
+    const nextLine = lines[lineIndex + 1] ?? "";
+    if (trimmed.includes("|") && isMarkdownTableSeparator(nextLine)) {
+      flushParagraph();
+      flushList();
+      const headers = splitMarkdownTableRow(trimmed);
+      const rows: string[][] = [];
+      lineIndex += 2;
+      while (lineIndex < lines.length) {
+        const row = (lines[lineIndex] ?? "").trim();
+        if (!row || !row.includes("|")) break;
+        if (!isMarkdownTableSeparator(row)) rows.push(splitMarkdownTableRow(row));
+        lineIndex += 1;
+      }
+      lineIndex -= 1;
+      blocks.push({ type: "table", headers, rows });
       continue;
     }
 
