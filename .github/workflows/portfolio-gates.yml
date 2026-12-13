@@ -389,6 +389,14 @@ jobs:
               VISUAL_ONLY="$VISUAL_PRODUCTION_ROUTES" VISUAL_BASELINE_DIR="$VISUAL_PRODUCTION_BASELINE_DIR" VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" bun run test:visual &&
               VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual && node scripts/playwright-portfolio-runtime-visual-fixtures.mjs
             '
+          elif [ -z "$VISUAL_ONLY" ]; then
+            # Preserve a matriz histórica e execute GEO mesmo se outra rota falhar.
+            global_status=0
+            geo_status=0
+            VISUAL_SKIP=geo-funnel node scripts/ci-with-prod-preview.mjs -- bun run test:visual || global_status=$?
+            VISUAL_ONLY=geo-funnel VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual || geo_status=$?
+            echo "Visual global (sem GEO)=$global_status | GEO=$geo_status"
+            exit "$((global_status != 0 || geo_status != 0))"
           else
             if [ "$VISUAL_ONLY" = "geo-funnel" ]; then
               VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual

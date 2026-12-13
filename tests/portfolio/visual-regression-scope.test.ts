@@ -385,6 +385,30 @@ describe("escopo seguro da regressão visual", () => {
     expect(workflow).toContain("desktop:1440x900,tablet:768x1024,mobile:390x844");
   });
 
+  test("escopo global separa GEO e propaga falhas das duas execuções", () => {
+    const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
+    const step = workflow.split("- name: Regressão visual (Production + baselines históricas)")[1].split("- name:")[0];
+    const script = step.split("run: |")[1];
+    const matrix = step.match(/VISUAL_PRODUCTION_VIEWPORTS: (\S+)/)?.[1];
+    for (const [globalCode, geoCode] of [[0, 0], [1, 0], [0, 2], [1, 2]]) {
+      const result = Bun.spawnSync(["bash", "-e", "-c", `
+        node() {
+          echo "$VISUAL_ONLY|$VISUAL_SKIP|$VISUAL_VIEWPORTS|$*"
+          if [ -n "$VISUAL_ONLY" ]; then return ${geoCode}; fi
+          return ${globalCode}
+        }
+        ${script}
+      `], { env: { VISUAL_ONLY: "", VISUAL_PRODUCTION_VIEWPORTS: matrix } });
+      const command = "scripts/ci-with-prod-preview.mjs -- bun run test:visual";
+      expect(result.stdout.toString().trim().split("\n")).toEqual([
+        `|geo-funnel||${command}`,
+        `geo-funnel||desktop:1440x900,tablet:768x1024,mobile:390x844|${command}`,
+        `Visual global (sem GEO)=${globalCode} | GEO=${geoCode}`,
+      ]);
+      expect(result.exitCode).toBe(globalCode || geoCode ? 1 : 0);
+    }
+  });
+
   test("portfolio-gates usa a ponta atual da base para E2E e regressão visual", () => {
     const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
     expect(workflow.split("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}").length - 1).toBe(2);
