@@ -88,6 +88,7 @@ describe("0WEB editorial information architecture R1", () => {
     expect(blogContent).toContain("normalizeEditorialHref");
     expect(markdownParser).toContain('type: "heading"');
     expect(markdownParser).toContain('type: "unordered-list"');
+    expect(markdownParser).toContain('type: "table"');
     expect(markdownParser).toContain('type: "link"');
     expect(serviceKnowledge).toContain('data-testid="service-knowledge-index"');
     expect(serviceKnowledge).toContain('data-testid="editorial-related-links"');

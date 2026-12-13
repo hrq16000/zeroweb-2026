@@ -18,6 +18,14 @@ describe("editorial Markdown rendering", () => {
     expect(blocks[2]).toEqual({ type: "unordered-list", items: ["Primeiro", "Segundo"] });
   });
 
+  test("converts Markdown tables into structured header and row data", () => {
+    expect(parseBlogMarkdown("| Canal | Objetivo |\\n| --- | :---: |\\n| SEO | Aquisição |")).toEqual([{
+      type: "table",
+      headers: ["Canal", "Objetivo"],
+      rows: [["SEO", "Aquisição"]],
+    }]);
+  });
+
   test("parses emphasis, code and safe links without executing raw HTML", () => {
     const tokens = parseBlogMarkdownInline("**forte** *ênfase* `código` [serviço](/servicos/criacao-de-sites) [inseguro](javascript:alert(1))");
     expect(tokens.filter((token) => token.type === "link")).toEqual([{

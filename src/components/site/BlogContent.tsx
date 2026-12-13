@@ -69,6 +69,35 @@ function renderMarkdown(content: string, embeddedInService: boolean): ReactNode[
     if (block.type === "blockquote") {
       return <blockquote key={index} className="my-5 border-l-2 border-primary/50 pl-4 italic text-muted-foreground">{renderInline(block.value)}</blockquote>;
     }
+    if (block.type === "table") {
+      const columnCount = Math.max(block.headers.length, ...block.rows.map((row) => row.length), 0);
+      return (
+        <div key={index} className="my-6 overflow-x-auto rounded-xl border border-border">
+          <table className="w-full min-w-[560px] border-collapse text-sm">
+            <thead className="bg-muted/50">
+              <tr>
+                {Array.from({ length: columnCount }, (_, column) => (
+                  <th key={column} scope="col" className="border-b border-border px-4 py-3 text-left font-semibold">
+                    {renderInline(block.headers[column] ?? "")}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={rowIndex} className="odd:bg-card even:bg-muted/20">
+                  {Array.from({ length: columnCount }, (_, column) => (
+                    <td key={column} className="border-b border-border/70 px-4 py-3 align-top">
+                      {renderInline(row[column] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     return <hr key={index} className="my-7 border-border" />;
   });
 }

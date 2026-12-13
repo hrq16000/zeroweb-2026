@@ -23,7 +23,7 @@ Cada artigo é incorporado à página proprietária com âncora estável `#guia-
 
 ## Renderização e interligação
 
-- O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas, citações e links.
+- O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
 - HTML arbitrário e protocolos inseguros não são executados.
 - Links internos antigos para `/blog/:slug` são normalizados para o serviço canônico e sua âncora, evitando saltos 301 internos.
 - Cada página de serviço expõe um índice de seus guias.
