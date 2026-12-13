@@ -29,6 +29,14 @@ termina com working tree limpo. Artefatos locais temporários, stashes, worktree
 e cópias externas não podem se transformar em uma segunda fonte de conteúdo ou
 publicação.
 
+## Política de regressão visual e baselines
+
+- `bun run test:visual` é somente leitura: compara baselines existentes e nunca cria ou atualiza referências implicitamente.
+- Capturas sem baseline são preservadas em `seo-reports/visual/` e identificadas como `NO BASELINE`; não são tratadas como aprovadas nem como comparação concluída.
+- Somente `bun run test:visual:update` (ou a opção explícita `--update`) pode criar/atualizar baselines. A execução exige revisão humana das capturas e registro da evidência na PR.
+- Divergências acima de 2% continuam visíveis como falhas. Não aumentar tolerância, alterar hashes aprovados ou mascarar diferenças para obter CI verde.
+- Divergências visuais não críticas podem permanecer como backlog de qualidade em uma publicação funcional, conforme a política enxuta de release; o relatório deve continuar distinguindo publicação concluída de validação visual integral.
+
 ## Padrão de qualidade
 
 Cada `/portfolio/<slug>` comercial é um mini-site independente e o `/portfolio`
