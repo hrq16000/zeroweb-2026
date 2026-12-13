@@ -423,8 +423,9 @@ describe("escopo seguro da regressão visual", () => {
         const scriptWithPwe = classifier
           .replaceAll(' >> "$GITHUB_OUTPUT"', "")
           .replaceAll("${{ github.event_name }}", event)
-          .replace("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
-          .replace(/\\$\\{\\{ steps\\.[^}]+\\}\\}/g, "false");
+          .replaceAll("${{ steps.e2e-scope.outputs.pwe_only }}", "true")
+          .replaceAll("${{ steps.e2e-scope.outputs.services_only }}", "false")
+          .replaceAll("${{ steps.e2e-scope.outputs.admin_images_only }}", "false");
         const result = Bun.spawnSync(["bash", "-eo", "pipefail", "-c", `
           node() {
             if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi
