@@ -181,6 +181,21 @@ describe("escopo seguro da regressão visual", () => {
     )).toEqual([]);
   });
 
+  test("CSS exclusivo da faixa animada limita a regressão visual à Home", () => {
+    const files = [
+      "src/components/site/home-agency-motion.css",
+      ".github/workflows/portfolio-gates.yml",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+      "tests/visual/approved-hashes.json",
+    ];
+    expect(resolveVisualRegressionScope(files, clients)).toEqual(["home"]);
+    expect(resolveVisualRegressionScope(
+      [...files, "src/components/site/Header.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
   test("navegação institucional mede somente Home e índice do portfólio", () => {
     const navFiles = [
       "docs/PWE_NAVIGATION_CROSS_LINKS_R1.md",

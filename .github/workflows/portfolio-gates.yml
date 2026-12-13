@@ -179,6 +179,9 @@ jobs:
           if [ "$ONLY" = "home,portfolio-index" ]; then
             NAVIGATION_ONLY=true
             ONLY=""
+          elif [ "$ONLY" = "home" ]; then
+            # CSS isolado da faixa animada: só Home; não exercita funis de clientes.
+            NAVIGATION_ONLY=true
           fi
           echo "only=$ONLY" >> "$GITHUB_OUTPUT"
           echo "nav_only=$NAVIGATION_ONLY" >> "$GITHUB_OUTPUT"
