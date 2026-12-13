@@ -5,6 +5,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import {
   buildGeoIntelligenceLeadRecord,
+  isGeoIntelligenceUF,
   type GeoIntelligenceAttribution,
   type GeoIntelligenceFormAnswers,
 } from "@/lib/geo-intelligence-funnel";
@@ -98,7 +99,7 @@ const geoAnswersSchema = z.object({
   segment: z.string().trim().min(1).max(160),
   mainOffer: z.string().trim().min(1).max(1000),
   city: z.string().trim().min(1).max(120),
-  state: z.string().trim().regex(/^[a-z]{2}$/i),
+  state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
   coverage: z.enum(["local", "regional", "nacional", "internacional"]),
   website: z.string().trim().max(500).default(""),
   instagram: z.string().trim().max(160).default(""),
