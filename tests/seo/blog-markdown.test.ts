@@ -19,7 +19,7 @@ describe("editorial Markdown rendering", () => {
   });
 
   test("converts Markdown tables into structured header and row data", () => {
-    expect(parseBlogMarkdown("| Canal | Objetivo |\\n| --- | :---: |\\n| SEO | Aquisição |")).toEqual([{
+    expect(parseBlogMarkdown("| Canal | Objetivo |\n| --- | :---: |\n| SEO | Aquisição |")).toEqual([{
       type: "table",
       headers: ["Canal", "Objetivo"],
       rows: [["SEO", "Aquisição"]],
