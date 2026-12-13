@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -80,6 +80,20 @@ function GeoIntelligenceFunnelPage() {
   const reducedMotion = useReducedMotion();
   const [answers, setAnswers] = useState<GeoIntelligenceFormAnswers>(INITIAL_ANSWERS);
   const [step, setStep] = useState(0);
+  // AnimatePresence keeps the outgoing step mounted until its exit finishes.
+  const changingStep = useRef(false);
+  const changeStep = (next: number) => {
+    if (changingStep.current || next === step) return;
+    changingStep.current = true;
+    setError(null);
+    setStep(next);
+  };
+  const focusStep = useCallback((heading: HTMLHeadingElement | null) => {
+    if (!heading || !changingStep.current) return;
+    changingStep.current = false;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submission, setSubmission] = useState<{ leadId: string; notified: boolean } | null>(null);
@@ -171,9 +185,9 @@ function GeoIntelligenceFunnelPage() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateStep()) return;
+    if (changingStep.current || submitting || !validateStep()) return;
     if (step < STEPS.length - 1) {
-      setStep((current) => current + 1);
+      changeStep(step + 1);
       return;
     }
 
@@ -315,7 +329,7 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">01 · Identidade</p>
-                          <h2 className="mt-2 text-2xl font-bold">Vamos começar pela sua empresa.</h2>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Vamos começar pela sua empresa.</h2>
                           <p className="mt-2 text-sm text-slate-300">Esses dados ajudam a identificar a marca e o mercado em que ela compete.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-company">
@@ -337,7 +351,7 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">02 · Mercado e território</p>
-                          <h2 className="mt-2 text-2xl font-bold">Onde sua empresa quer ser encontrada?</h2>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Onde sua empresa quer ser encontrada?</h2>
                           <p className="mt-2 text-sm text-slate-300">A estratégia considera a área em que você realmente atende.</p>
                         </div>
                         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_110px]">
@@ -374,7 +388,7 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">03 · Oportunidades</p>
-                          <h2 className="mt-2 text-2xl font-bold">O que seus futuros clientes perguntam?</h2>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">O que seus futuros clientes perguntam?</h2>
                           <p className="mt-2 text-sm text-slate-300">Vamos usar sua resposta como ponto de partida para descobrir as cinco perguntas estratégicas.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-question">
@@ -408,7 +422,7 @@ function GeoIntelligenceFunnelPage() {
                       <div className="space-y-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">04 · Retorno</p>
-                          <h2 className="mt-2 text-2xl font-bold">Para onde enviamos o próximo passo?</h2>
+                          <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Para onde enviamos o próximo passo?</h2>
                           <p className="mt-2 text-sm text-slate-300">Informe pelo menos um canal válido. Seus dados serão usados para responder a esta solicitação.</p>
                         </div>
                         <label className={labelClass} htmlFor="geo-contact-name">
@@ -439,7 +453,7 @@ function GeoIntelligenceFunnelPage() {
                 <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                   <button
                     type="button"
-                    onClick={() => { setError(null); setStep((current) => Math.max(0, current - 1)); }}
+                    onClick={() => changeStep(Math.max(0, step - 1))}
                     disabled={step === 0 || submitting}
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-slate-300 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-35"
                   >
