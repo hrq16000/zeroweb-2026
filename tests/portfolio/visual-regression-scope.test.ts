@@ -394,7 +394,16 @@ describe("escopo seguro da regressão visual", () => {
     expect(step).not.toMatch(/--(?:update|approve|record)|VISUAL_(?:UPDATE|APPROVE|RECORD)|approved-hashes\.json/);
     for (const event of ["pull_request", "push"]) {
       const script = classifier.replaceAll(' >> "$GITHUB_OUTPUT"', "").replaceAll("${{ github.event_name }}", event).replace(/\$\{\{ steps\.[^}]+\}\}/g, "false");
-      for (const files of [path, path + "\ntests/portfolio/visual-regression-scope.test.ts", path + ".bak", ".github/workflows/lighthouse.yml", "docs/guide.md"]) {
+      for (const files of [
+        path,
+        path + "\ntests/portfolio/visual-regression-scope.test.ts",
+        path + ".bak",
+        "scripts/playwright-visual-regression.mjs",
+        "scripts/visual-baseline-policy.mjs",
+        "scripts/playwright-visual-regression.mjs.bak",
+        ".github/workflows/lighthouse.yml",
+        "docs/guide.md",
+      ]) {
         const result = Bun.spawnSync(["bash", "-eo", "pipefail", "-c", `
           node() {
             if [ "$1" = scripts/resolve-visual-regression-scope.mjs ]; then command node "$@"; fi
@@ -402,7 +411,10 @@ describe("escopo seguro da regressão visual", () => {
           ${script}
         `], { env: { PATH: process.env.PATH, FILES: files } });
         expect(result.exitCode).toBe(0);
-        expect(result.stdout.toString()).toBe(`run=${files.split("\n").includes(path)}\nonly=\n`);
+        const shouldRun = files.split("\n").some((file) =>
+          [path, "scripts/playwright-visual-regression.mjs", "scripts/visual-baseline-policy.mjs"].includes(file),
+        );
+        expect(result.stdout.toString()).toBe(`run=${shouldRun}\nonly=\n`);
       }
     }
   });
