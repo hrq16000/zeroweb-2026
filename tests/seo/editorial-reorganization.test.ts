@@ -83,6 +83,16 @@ describe("0WEB editorial information architecture R1", () => {
     expect(articleRoute).toContain("statusCode: 301");
   });
 
+  test("public editorial discovery surfaces use canonical records and preserve legacy aliases", () => {
+    expect(blogData).toContain("export const canonicalPosts = posts.filter((post) => !post.canonicalSlug)");
+    expect(articleRoute).toContain("getCanonicalPost(params.slug)");
+    expect(serviceKnowledge).toContain("canonicalPosts.filter");
+    expect(blogCards).toContain("canonicalPosts.slice(0, 6)");
+    expect(sitemapServices).toContain("canonicalPosts");
+    expect(articleRoute).toContain("location.searchStr");
+    expect(articleRoute).toContain("statusCode: 301");
+  });
+
   test("all legacy editorial hubs redirect during client-side navigation and preserve query attribution", () => {
     for (const source of legacyEditorialRoutes) {
       expect(source).toContain("beforeLoad:");
