@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.functions";
+import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.server";
 import type { GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { z } from "zod";
 import {
