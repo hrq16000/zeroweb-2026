@@ -147,7 +147,6 @@ const HOME_RESTORE_ALLOWED_FILES = new Set([
   "src/components/site/HomeAgencyMotionR1Backup.tsx",
   "src/components/site/home-agency-motion-r1-backup.css",
   "src/routeTree.gen.ts",
-  ".github/workflows/home-baseline-update.yml",
 ]);
 
 // Restauração da Home com snapshot isolado: os gates institucionais continuam
