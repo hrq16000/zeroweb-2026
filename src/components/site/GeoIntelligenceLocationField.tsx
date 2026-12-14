@@ -44,7 +44,7 @@ export function GeoIntelligenceLocationField({
   variant = "dark",
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
-  const { location, status: locationStatus, requestGpsFallback } = useGeoLocation();
+  const { location, status: locationStatus, setManualLocation, requestGpsFallback } = useGeoLocation();
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : city || "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
@@ -94,7 +94,10 @@ export function GeoIntelligenceLocationField({
     setSuggestions([]);
     setActiveIndex(-1);
     setLookupFailed(false);
-    onChangeRef.current({ ...municipality, source: "ibge" });
+    // Persist the visitor's explicit catalogue choice in the root context so route
+    // changes and remounts cannot replace it with a later GeoIP response.
+    setManualLocation(municipality);
+    onChangeRef.current({ ...municipality, source: "manual" });
   }, []);
 
   useEffect(() => {
