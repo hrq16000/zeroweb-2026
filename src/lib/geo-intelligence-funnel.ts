@@ -3,6 +3,8 @@ export const GEO_INTELLIGENCE_LEAD_SOURCE = "geo-intelligence-360";
 export const GEO_INTELLIGENCE_OFFER_SLUG = "posicionamento-ia";
 export const GEO_INTELLIGENCE_PRICE_CENTS = 99_799;
 export const GEO_INTELLIGENCE_LANDING_URL = "https://0web.com.br/posicionamento-ia";
+export const GEO_INTELLIGENCE_COVERAGE_OPTIONS = ["nacional", "local", "regional", "internacional"] as const;
+export type GeoIntelligenceCoverage = typeof GEO_INTELLIGENCE_COVERAGE_OPTIONS[number];
 
 // Format check only. It does not verify ownership or WhatsApp availability.
 export function isGeoIntelligencePhone(value: string): boolean {
@@ -12,15 +14,7 @@ export function isGeoIntelligencePhone(value: string): boolean {
   return digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
 }
 
-const GEO_UFS = new Set([
-  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO",
-  "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
-  "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
-]);
-
-export function isGeoIntelligenceUF(value: string): boolean {
-  return GEO_UFS.has(value.trim().toUpperCase());
-}
+export { isGeoIntelligenceUF } from "./geo-intelligence-location";
 
 export type GeoIntelligenceFormAnswers = {
   companyName: string;
@@ -28,7 +22,9 @@ export type GeoIntelligenceFormAnswers = {
   mainOffer: string;
   city: string;
   state: string;
-  coverage: string;
+  municipalityIbgeId: number | null;
+  locationSource: "" | "ip" | "ibge" | "manual";
+  coverage: GeoIntelligenceCoverage | "";
   website: string;
   instagram: string;
   customerQuestion: string;
@@ -106,6 +102,8 @@ export function buildGeoIntelligenceLeadRecord(
         oferta_principal: clean(answers.mainOffer, 1000),
         cidade: clean(answers.city, 120),
         uf: clean(answers.state, 2).toUpperCase(),
+        municipio_ibge_id: answers.municipalityIbgeId,
+        origem_localidade: answers.locationSource,
         abrangencia: clean(answers.coverage, 80),
         site: optional(answers.website, 500),
         instagram: optional(answers.instagram, 160),
