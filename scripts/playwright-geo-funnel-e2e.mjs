@@ -96,17 +96,10 @@ try {
   await checkStepFocus("geo-city");
   await page.waitForFunction(
     () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
-      document.querySelector("#geo-city")?.getAttribute("value") === "Curitiba/PR",
+      document.querySelector("#geo-city")?.value === "Curitiba/PR",
     undefined,
     { timeout: 5000 },
-  ).catch(async () => {
-    await page.waitForFunction(
-      () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
-        document.querySelector("#geo-city")?.value === "Curitiba/PR",
-      undefined,
-      { timeout: 5000 },
-    );
-  });
+  );
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
   await checkStepFocus("geo-company");
   assert.equal(await page.locator("#geo-company").inputValue(), "Empresa de Teste GEO");
