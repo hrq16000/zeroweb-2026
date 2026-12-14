@@ -14,6 +14,7 @@ const answers: GeoIntelligenceFormAnswers = {
   mainOffer: "Consultoria e serviços especializados",
   city: "Curitiba",
   state: "pr",
+  municipalityIbgeId: 4106902,
   coverage: "regional",
   website: "https://empresa.example",
   instagram: "@empresa",
@@ -62,6 +63,7 @@ describe("GEO Intelligence 360° dedicated funnel contract", () => {
     expect(payload.funnel_slug).toBe(GEO_INTELLIGENCE_FUNNEL_SLUG);
     expect(payload.package.price_cents).toBe(99799);
     expect(payload.answers.uf).toBe("PR");
+    expect(payload.answers.municipio_ibge_id).toBe(4106902);
     expect(payload.answers.presenca_digital).toEqual(["site", "instagram"]);
     expect(payload.consent.accepted).toBe(true);
     expect(payload.consent.accepted_at).toBe("2026-12-12T04:00:00.000Z");
