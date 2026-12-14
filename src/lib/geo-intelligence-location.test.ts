@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   findExactGeoIntelligenceMunicipality,
   findUnambiguousGeoIntelligenceSelection,
-  resolveGeoIntelligenceIpHintFromCatalog,
   normalizeGeoIntelligenceMunicipalities,
   normalizeGeoIntelligenceUF,
   parseGeoIntelligenceLocationQuery,
@@ -80,13 +79,12 @@ describe("GEO Intelligence municipality/UF contract", () => {
     ])).toEqual({ id: 4106902, city: "Curitiba", state: "PR" });
   });
 
-  it("accepts an IP city/UF hint only when it exists in the official IBGE catalogue", () => {
-    const headers = { country: "BR", region: "BR-PR", city: "Curitiba" };
-    expect(resolveGeoIntelligenceIpHintFromCatalog(headers, municipalities))
-      .toEqual({ id: 4106902, city: "Curitiba", state: "PR", source: "ip" });
-    expect(resolveGeoIntelligenceIpHintFromCatalog(
-      { ...headers, region: "BR-SP" }, municipalities,
-    )).toBeNull();
+  it("keeps GeoIP city/UF together and rejects incompatible manual pairs", () => {
+    expect(parseVercelGeoIntelligenceHint({
+      country: "BR", region: "BR-PR", city: "Curitiba",
+    })).toEqual({ city: "Curitiba", state: "PR" });
+    expect(findExactGeoIntelligenceMunicipality("Curitiba", "SP", municipalities)).toBeNull();
+    expect(findExactGeoIntelligenceMunicipality("Palmas", "RS", municipalities)).toBeNull();
   });
 
   it("normalizes IBGE hierarchy records and ignores malformed values", () => {
