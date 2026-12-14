@@ -5,6 +5,7 @@ import {
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
   type GeoIntelligenceLocation,
+  type GeoIntelligenceMunicipality,
 } from "./geo-intelligence-location";
 
 const IBGE_API = "https://servicodados.ibge.gov.br/api/v1/localidades";
