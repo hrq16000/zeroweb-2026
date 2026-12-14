@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   normalizeEditorialHref,
   parseBlogMarkdown,
-  parseBlogMarkdownInline,
+  parseBlogMarkdownInline,\n  resolveEditorialContactIntent,
 } from "../../src/lib/blog-markdown";
 
 describe("editorial Markdown rendering", () => {
@@ -50,5 +50,44 @@ describe("editorial Markdown rendering", () => {
       .toBe("/servicos?utm_source=legacy&cat=SEO");
     expect(normalizeEditorialHref("/blog/slug-inexistente", editorialPosts)).toBeNull();
     expect(normalizeEditorialHref("javascript:alert(1)", editorialPosts)).toBeNull();
+  });
+
+  test("routes editorial diagnosis links through the current service context", () => {
+    expect(resolveEditorialContactIntent(
+      "/contato?purpose=diagnosis&source=blog_site_profissional&pagePath=%2Fblog&placement=article",
+      {
+        postSlug: "site-profissional",
+        pagePath: "/servicos/criacao-de-sites",
+        serviceSlug: "criacao-de-sites",
+      },
+    )).toEqual({
+      purpose: "diagnosis",
+      source: "blog_site_profissional",
+      pagePath: "/servicos/criacao-de-sites",
+      placement: "article",
+      serviceSlug: "criacao-de-sites",
+      contentSlug: "site-profissional",
+    });
+  });
+
+  test("defaults bare editorial contact links to a safe contextual diagnosis", () => {
+    expect(resolveEditorialContactIntent("/contato", {
+      postSlug: "guia-seo-local",
+      pagePath: "/servicos/marketing-digital",
+      serviceSlug: "marketing-digital",
+    })).toEqual({
+      purpose: "diagnosis",
+      source: "editorial_guia-seo-local",
+      pagePath: "/servicos/marketing-digital",
+      placement: "article",
+      serviceSlug: "marketing-digital",
+      contentSlug: "guia-seo-local",
+    });
+  });
+
+  test("does not convert external or non-contact links into 0WEB funnels", () => {
+    const context = { postSlug: "guia", pagePath: "/servicos/seo", serviceSlug: "seo" };
+    expect(resolveEditorialContactIntent("https://example.com/contato", context)).toBeNull();
+    expect(resolveEditorialContactIntent("/servicos/seo", context)).toBeNull();
   });
 });
