@@ -46,20 +46,20 @@ const retiredSitemaps = [
 describe("0WEB editorial information architecture R1", () => {
   test("32 editorial records resolve to 22 canonical guides and 10 legacy aliases", () => {
     const postSource = blogData.slice(blogData.indexOf("export const posts: BlogPost[]"));
-    const blocks = [...postSource.matchAll(/^  \\{\\n([\\s\\S]*?)^  \\},/gm)].map((match) => match[1] ?? "");
-    const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \\{/gm)].map((match) => match[1]));
-    const aliases = blocks.filter((item) => /canonicalSlug:\\s*"[^"]+"/.test(item));
-    const canonical = blocks.filter((item) => !/canonicalSlug:\\s*"[^"]+"/.test(item));
-    const unmapped = blocks.filter((item) => !/relatedServiceSlug:\\s*"[^"]+"/.test(item));
+    const blocks = [...postSource.matchAll(/^  \{\n([\s\S]*?)^  \},/gm)].map((match) => match[1] ?? "");
+    const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \{/gm)].map((match) => match[1]));
+    const aliases = blocks.filter((item) => /canonicalSlug:\s*"[^"]+"/.test(item));
+    const canonical = blocks.filter((item) => !/canonicalSlug:\s*"[^"]+"/.test(item));
+    const unmapped = blocks.filter((item) => !/relatedServiceSlug:\s*"[^"]+"/.test(item));
     const invalid = blocks
-      .map((item) => item.match(/relatedServiceSlug:\\s*"([^"]+)"/)?.[1] ?? "")
+      .map((item) => item.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((service) => service && !serviceSlugs.has(service));
-    const slugs = new Set(blocks.map((item) => item.match(/slug:\\s*"([^"]+)"/)?.[1] ?? ""));
+    const slugs = new Set(blocks.map((item) => item.match(/slug:\s*"([^"]+)"/)?.[1] ?? ""));
     const invalidAliases = aliases
-      .map((item) => item.match(/canonicalSlug:\\s*"([^"]+)"/)?.[1] ?? "")
+      .map((item) => item.match(/canonicalSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((target) => !slugs.has(target));
-    const contentRecords = blocks.filter((item) => /content:\\s*"(?:\\\\.|[^"\\\\])*"/.test(item));
-    const faqRecords = blocks.filter((item) => /faq:\\s*\\[/.test(item));
+    const contentRecords = blocks.filter((item) => /content:\s*"/.test(item));
+    const faqRecords = blocks.filter((item) => /faq:\s*\[/.test(item));
     expect(blocks).toHaveLength(32);
     expect(canonical).toHaveLength(22);
     expect(aliases).toHaveLength(10);
@@ -69,7 +69,6 @@ describe("0WEB editorial information architecture R1", () => {
     expect(contentRecords).toHaveLength(32);
     expect(faqRecords).toHaveLength(32);
   });
-
   test("Blog is absent from desktop, mobile and footer navigation", () => {
     expect(header).not.toContain('to: "/blog"');
     expect(footer).not.toContain('to: "/blog"');
