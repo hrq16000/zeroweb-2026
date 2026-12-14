@@ -47,6 +47,20 @@ describe("GEO Intelligence 360° dedicated funnel contract", () => {
     ).toThrow("GEO Intelligence consent is required.");
   });
 
+
+  it("stores an IP-suggested city/UF pair without inventing an IBGE id", () => {
+    const record = buildGeoIntelligenceLeadRecord(
+      { ...answers, municipalityIbgeId: null, locationSource: "ip" },
+      {},
+      "2026-12-14T12:00:00.000Z",
+    );
+    const payload = record.payload_json as Record<string, any>;
+    expect(payload.answers.cidade).toBe("Curitiba");
+    expect(payload.answers.uf).toBe("PR");
+    expect(payload.answers.municipio_ibge_id).toBeNull();
+    expect(payload.answers.origem_localidade).toBe("ip");
+  });
+
   it("persists a dedicated CRM lead with offer, answers, consent and attribution", () => {
     const record = buildGeoIntelligenceLeadRecord(
       answers,
