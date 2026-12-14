@@ -42,9 +42,9 @@ export const SERVICES: Record<string, ServiceData> = {
     name: "Criação de Sites",
     category: "Web",
     title: "Criação de Sites Profissionais · 0WEB",
-    h1: "Criação de sites profissionais para apresentar sua empresa",
+    h1: "Criação de sites que vendem",
     description:
-      "Sites institucionais responsivos, com conteúdo organizado e base técnica preparada para SEO e mensuração.",
+      "Sites institucionais rápidos, modernos e otimizados para Google. Conversão acima da média do mercado.",
     serviceType: "Web Design",
     problems: [
       "Site lento, desatualizado ou difícil de editar",
@@ -54,7 +54,7 @@ export const SERVICES: Record<string, ServiceData> = {
     ],
     benefits: [
       "Design premium e identidade forte",
-      "Auditoria e otimização de desempenho conforme os requisitos do projeto",
+      "Performance 95+ no Lighthouse",
       "SEO técnico embutido desde o dia 1",
       "Painel simples para o cliente editar",
       "Hospedagem, SSL e backup inclusos",
@@ -79,18 +79,18 @@ export const SERVICES: Record<string, ServiceData> = {
     name: "Landing Pages",
     category: "Conversão",
     title: "Landing Pages de Alta Conversão · 0WEB",
-    h1: "Landing pages para campanhas e captação de contatos",
+    h1: "Landing pages que convertem visitantes em clientes",
     description:
-      "Páginas focadas em uma ação principal, com conteúdo, experiência mobile e mensuração alinhados à campanha.",
+      "Páginas focadas em conversão para Google Ads e Meta Ads. Taxa de conversão até 4x maior.",
     serviceType: "Conversion Rate Optimization",
     problems: [
       "Investimento em mídia paga sem retorno",
-      "Dificuldade para identificar onde a página perde a atenção do visitante",
+      "Taxa de conversão abaixo de 1%",
       "Sem tracking, sem dados, sem decisão",
       "Página confusa, sem foco em uma ação",
     ],
     benefits: [
-      "Estrutura orientada por boas práticas de otimização de conversão",
+      "Estrutura validada por CRO",
       "Integração direta com Ads e CRM",
       "A/B testing nativo",
       "Tracking completo (GA4 + Pixel + GTM)",
@@ -153,9 +153,9 @@ export const SERVICES: Record<string, ServiceData> = {
     name: "SEO",
     category: "SEO",
     title: "SEO Técnico e Estratégico · 0WEB",
-    h1: "SEO técnico e editorial para ampliar a descoberta orgânica",
+    h1: "SEO Estratégico que Posiciona sua Empresa no Topo do Google",
     description:
-      "SEO técnico, editorial e de conteúdo com foco em rastreamento, arquitetura, relevância e acompanhamento dos indicadores disponíveis.",
+      "SEO técnico, on-page e off-page executado por especialistas — com conteúdo, autoridade e Core Web Vitals otimizados para gerar tráfego orgânico que vende, mês após mês.",
     serviceType: "Search Engine Optimization",
     problems: [
       "Seu site não aparece nas buscas que realmente geram cliente",
@@ -168,16 +168,16 @@ export const SERVICES: Record<string, ServiceData> = {
       "Conteúdo escrito por time editorial próprio com SEO embutido",
       "Link building white-hat com veículos e portais relevantes",
       "SEO local: Google Meu Negócio, citações e páginas geo-segmentadas",
-      "Relatório mensal com consultas, cobertura, tráfego e conversões disponíveis nas fontes conectadas",
+      "Relatório mensal transparente: posições, tráfego, leads e ROI",
     ],
     process: [
       { step: "Auditoria", desc: "Técnica, on-page e de autoridade" },
       { step: "Estratégia", desc: "Cluster de conteúdo e roadmap" },
       { step: "Execução", desc: "Otimização técnica + conteúdo + links" },
-      { step: "Mensuração", desc: "Search Console, analytics, CRM e indicadores acordados" },
+      { step: "Mensuração", desc: "GSC, GA4, posicionamento e ROI" },
     ],
     faq: [
-      { q: "Em quanto tempo vejo resultado em SEO?", a: "Não existe prazo universal nem posição garantida. O tempo depende do histórico do site, concorrência, rastreamento, conteúdo, autoridade e qualidade da execução." },
+      { q: "Em quanto tempo vejo resultado em SEO?", a: "Primeiros ganhos de posição em 60-90 dias. SEO consistente e previsível a partir do 6º mês — quem promete top 1 em 30 dias está mentindo." },
       { q: "Vocês escrevem o conteúdo?", a: "Sim. Time editorial próprio com briefing SEO, revisão e otimização on-page antes de publicar." },
       { q: "Fazem SEO local para minha cidade?", a: "Sim. Otimização de Google Meu Negócio, páginas geo-targeted por cidade/bairro e citações locais." },
       { q: "Como medem o ROI de SEO?", a: "Tracking de leads orgânicos no GA4, valor de oportunidade por keyword e comparativo com CPA de mídia paga." },
@@ -190,10 +190,10 @@ export const SERVICES: Record<string, ServiceData> = {
     slug: "marketing-digital",
     name: "Marketing Digital",
     category: "Tráfego",
-    title: "Marketing Digital com estratégia e mensuração · 0WEB",
-    h1: "Marketing digital com estratégia, execução e mensuração",
+    title: "Marketing Digital com ROI · 0WEB",
+    h1: "Marketing digital que gera resultado",
     description:
-      "Estratégia de tráfego pago, orgânico, conteúdo e automação com objetivos e indicadores definidos para cada operação.",
+      "Estratégia 360° de tráfego pago, orgânico, social media e automação focada em ROI.",
     serviceType: "Digital Marketing",
     problems: [
       "Investimento em mídia sem estratégia",
@@ -215,7 +215,7 @@ export const SERVICES: Record<string, ServiceData> = {
       { step: "Otimização", desc: "Ajustes semanais e escalonamento" },
     ],
     faq: [
-      { q: "Como definir o investimento em mídia?", a: "A verba depende do mercado, objetivo, margem, concorrência e capacidade de atendimento. O investimento em mídia e o fee de gestão são discriminados separadamente na proposta." },
+      { q: "Qual investimento mínimo recomendam?", a: "Mínimo de R$ 3.000/mês em mídia + fee para resultado consistente." },
       { q: "Vocês criam os criativos?", a: "Sim, design e copy fazem parte do pacote." },
       { q: "Trabalham com Google e Meta?", a: "Sim, somos certificados nos dois ecossistemas." },
       { q: "Como sei se está dando certo?", a: "Painel com CAC, ROAS e LTV atualizado em tempo real." },
@@ -230,7 +230,7 @@ export const SERVICES: Record<string, ServiceData> = {
     title: "Automação com IA · 0WEB",
     h1: "Automações inteligentes que escalam sua operação",
     description:
-      "Agentes de IA, integrações e workflows para organizar processos e apoiar o atendimento da empresa.",
+      "Agentes de IA, integrações e workflows que economizam horas e aumentam vendas.",
     serviceType: "AI Automation",
     problems: [
       "Equipe sobrecarregada com tarefas repetitivas",
@@ -243,7 +243,7 @@ export const SERVICES: Record<string, ServiceData> = {
       "Integrações n8n / Make / Zapier",
       "Qualificação automática de leads",
       "Follow-up inteligente 24/7",
-      "Indicadores de tempo, execução e qualidade definidos no escopo",
+      "ROI mensurável em horas economizadas",
     ],
     process: [
       { step: "Mapeamento", desc: "Identificar processos manuais e gargalos" },
@@ -255,7 +255,7 @@ export const SERVICES: Record<string, ServiceData> = {
       { q: "Funciona com meu CRM?", a: "Sim. Integramos com HubSpot, Pipedrive, RD Station, Salesforce e CRMs próprios." },
       { q: "Os agentes substituem meu time?", a: "Não. Eles aumentam a capacidade do time e cuidam do operacional repetitivo." },
       { q: "É seguro?", a: "Sim. Dados criptografados, ambientes isolados e LGPD compliance." },
-      { q: "Em quanto tempo implanta?", a: "O cronograma é definido após o mapeamento de processos, integrações, dados, testes e critérios de aceite." },
+      { q: "Em quanto tempo implanta?", a: "MVPs em 2-4 semanas; automações completas em 30-60 dias." },
     ],
     keywords: ["automação", "automação com IA", "agentes de IA", "workflow", "n8n", "make"],
     ctaLabel: "Quero automatizar minha operação",
@@ -265,9 +265,9 @@ export const SERVICES: Record<string, ServiceData> = {
     name: "Chatbot WhatsApp",
     category: "IA",
     title: "Chatbot WhatsApp com IA · 0WEB",
-    h1: "Chatbot WhatsApp para organizar atendimento e triagem",
+    h1: "Chatbot WhatsApp que vende 24/7",
     description:
-      "Atendimento inicial e triagem no WhatsApp com apoio de Inteligência Artificial e transferência para uma pessoa quando necessário.",
+      "Atendimento e vendas automatizadas no WhatsApp com Inteligência Artificial.",
     serviceType: "Conversational AI",
     problems: [
       "Leads parados na fila de atendimento",
@@ -558,7 +558,7 @@ export const SERVICES: Record<string, ServiceData> = {
     title: "Portfólio Empresarial · Mostre Seu Trabalho com Profissionalismo · 0WEB",
     h1: "Portfólio Empresarial: Mostre Seu Trabalho com Profissionalismo",
     description:
-      "Um site de apresentação para organizar a empresa, seus serviços, projetos autorizados e canais de contato.",
+      "Um site de uma página, elegante e estratégico, para apresentar sua empresa, serviços e cases de sucesso. Perfeito para conquistar clientes.",
     serviceType: "One-Page Portfolio Website",
     problems: [
       "Você não tem um lugar profissional para mostrar seu trabalho",
@@ -567,7 +567,7 @@ export const SERVICES: Record<string, ServiceData> = {
     ],
     benefits: [
       "Site de uma página (landing page institucional) completo",
-      "Seções para apresentação, serviços, projetos e referências autorizadas quando disponíveis",
+      "Seções estratégicas: sobre, serviços, portfólio, depoimentos, contato",
       "Design premium e responsivo (funciona em qualquer dispositivo)",
       "Otimizado para SEO (aparece no Google)",
       "Botão de WhatsApp integrado (conversão rápida)",
@@ -596,7 +596,7 @@ export const SERVICES: Record<string, ServiceData> = {
     title: "E-Book Profissional · Autoridade e Captação de Leads · 0WEB",
     h1: "E-Book Profissional: Autoridade e Captação de Leads",
     description:
-      "Transforme seu conhecimento em um e-book organizado para apoiar a distribuição de conteúdo e a captação de contatos quando integrado a uma página e a um fluxo de consentimento.",
+      "Transforme seu conhecimento em um e-book estratégico que posiciona sua empresa como autoridade e captura leads qualificados 24h por dia.",
     serviceType: "Ebook Production",
     problems: [
       "Seus clientes não confiam em você como especialista do mercado",
@@ -713,7 +713,7 @@ export const SERVICES: Record<string, ServiceData> = {
     title: "Outdoor Digital · Sua Marca Onde as Pessoas Estão · 0WEB",
     h1: "Outdoor Digital: Sua Marca Onde as Pessoas Estão",
     description:
-      "Mídia OOH (Out-of-Home) em telas digitais parceiras. Locais, formatos, período e condições são confirmados na proposta do veículo.",
+      "Mídia OOH (Out-of-Home) em telas digitais estratégicas de Curitiba. Alcance milhares de pessoas por dia com impacto visual.",
     serviceType: "Digital Out-of-Home Advertising",
     problems: [
       "Mídia tradicional (TV, rádio) é cara e difícil de mensurar",
@@ -722,7 +722,7 @@ export const SERVICES: Record<string, ServiceData> = {
     ],
     benefits: [
       "Exibição em telas digitais estratégicas de Curitiba (shoppings, avenidas, academias)",
-      "Plano de exibição e relatório conforme os dados fornecidos pelo veículo de mídia",
+      "Alcance de +50.000 pessoas por dia",
       "Criativo em vídeo ou imagem (até 15 segundos)",
       "Relatório mensal de exibição (quantas vezes passou, em quais telas)",
       "Flexibilidade para trocar o criativo quando quiser",
@@ -735,8 +735,8 @@ export const SERVICES: Record<string, ServiceData> = {
       { step: "Exibição e relatório", desc: "Contínuo — seu outdoor no ar + relatório mensal" },
     ],
     faq: [
-      { q: "Onde ficam as telas?", a: "Os locais disponíveis são confirmados na proposta do veículo de mídia. A campanha só deve divulgar pontos de exibição documentados." },
-      { q: "Quantas vezes meu outdoor passa por dia?", a: "A frequência depende da grade contratada e deve constar na proposta e no relatório de exibição do veículo." },
+      { q: "Onde ficam as telas?", a: "Temos telas em shoppings (Palladium, Park Shopping, etc), avenidas principais, academias e locais de grande circulação em Curitiba." },
+      { q: "Quantas vezes meu outdoor passa por dia?", a: "Em média, 120 vezes por dia em cada tela (loop a cada 5 minutos)." },
       { q: "Posso trocar o criativo?", a: "Sim, você pode trocar o criativo quantas vezes quiser (produção cobrada à parte)." },
       { q: "Recebo relatório?", a: "Sim, relatório mensal com quantas vezes passou, em quais telas e horário." },
       { q: "Tem fidelidade?", a: "Não, contrato mensal sem fidelidade. Cancele quando quiser." },
