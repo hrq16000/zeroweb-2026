@@ -1,6 +1,6 @@
 import {
   normalizeGeoIntelligenceMunicipalities,
-  resolveGeoIntelligenceIpHintFromCatalog,
+  findExactGeoIntelligenceMunicipality,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
@@ -40,12 +40,10 @@ export async function resolveGeoIntelligenceIpHint(headers: {
   region: string | null;
   city: string | null;
 }): Promise<GeoIntelligenceLocation | null> {
-  // City and UF come from the same Vercel GeoIP result and must also
-  // resolve to one official IBGE municipality before they are preselected.
+  // City and UF are delivered together by the same Vercel GeoIP result.
+  // Do not block the automatic suggestion on a second network lookup.
   const hint = parseVercelGeoIntelligenceHint(headers);
-  if (!hint) return null;
-  const municipalities = await loadMunicipalities(hint.state);
-  return resolveGeoIntelligenceIpHintFromCatalog(headers, municipalities);
+  return hint ? { id: null, ...hint, source: "ip" } : null;
 }
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
