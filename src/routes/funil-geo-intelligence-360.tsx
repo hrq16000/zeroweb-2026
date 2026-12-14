@@ -125,8 +125,8 @@ function GeoIntelligenceFunnelPage() {
       { label: "Segmento", value: answers.segment, max: 160 },
       { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
     ])) return false;
-    const localityVerified = Boolean(answers.municipalityIbgeId) &&
-      (answers.locationSource === "ip" || answers.locationSource === "ibge");
+    const localityVerified = answers.locationSource === "ip" ||
+      (answers.locationSource === "ibge" && Boolean(answers.municipalityIbgeId));
     if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !localityVerified || !answers.coverage)) {
       setError("Selecione uma cidade e UF compatíveis na lista oficial, ou mantenha a sugestão automática detectada.");
       document.getElementById("geo-city")?.focus();
@@ -205,12 +205,27 @@ function GeoIntelligenceFunnelPage() {
       return;
     }
 
+    if (answers.locationSource !== "ip" && answers.locationSource !== "ibge") {
+      setError("Confirme uma cidade e UF detectadas ou selecione uma combinação oficial.");
+      return;
+    }
+    if (answers.locationSource === "ibge" && !answers.municipalityIbgeId) {
+      setError("Selecione a cidade e a UF na lista oficial.");
+      return;
+    }
+
+    const submittedAnswers = {
+      ...answers,
+      municipalityIbgeId: answers.locationSource === "ip" ? null : answers.municipalityIbgeId,
+      locationSource: answers.locationSource,
+      consent: true as const,
+    };
     setSubmitting(true);
     setError(null);
     try {
       const result = await submitLead({
         data: {
-          answers: { ...answers, consent: true },
+          answers: submittedAnswers,
           attribution: readAttribution(),
           consentedAt: new Date().toISOString(),
         },
