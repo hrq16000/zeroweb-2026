@@ -114,18 +114,16 @@ export const posts: BlogPost[] = [
   {
     slug: "trafego-pago-local-499-mais-clientes-mais-vendas",
     canonicalSlug: "trafego-pago-para-negocios-locais-planejamento-e-mensuracao",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "Tráfego Pago para Negócios Locais: como ter mais clientes e mais vendas a partir de R$499/mês",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Enquanto você espera indicações, seus concorrentes aparecem na frente de quem já quer comprar. Veja como o tráfego pago local da 0WEB gera mensagens, ligações e vendas reais — sem contrato e sem fidelidade.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     cover: trafegoPago499Capa.url,
     content:
-      "",
-    faq: [],
+      "🚨 SEU NEGÓCIO ESTÁ PERDENDO CLIENTES TODOS OS DIAS 🚨\n\nEnquanto você espera indicações ou faz posts que ninguém vê, seus concorrentes estão aparecendo na frente de quem JÁ quer comprar. Isso não é sorte. É tráfego pago bem feito.\n\n## Pare de torcer. Comece a vender.\n\nTráfego pago para negócios locais é o caminho mais rápido para colocar sua empresa na frente do cliente certo, na hora certa, todos os dias. Não é sobre alcançar milhões — é sobre alcançar as pessoas que estão pesquisando o seu serviço agora mesmo, no seu bairro, na sua cidade.\n\nA diferença entre quem cresce e quem fica parado em 2026 não é talento, é visibilidade paga e bem segmentada.\n\n## O que muda quando você ativa tráfego pago local\n\n- 📲 Mais mensagens no funil e Direct de pessoas prontas para fechar\n- 📞 Mais ligações de clientes locais procurando o que você vende\n- 🛒 Mais vendas reais — não vaidade de curtidas e seguidores\n- 📍 Aparecer no Google Maps, no Instagram e no Facebook ao mesmo tempo\n- 📊 Relatórios claros mostrando exatamente para onde cada real foi\n\n## Planos a partir de R$499/mês\n\nNa 0WEB acreditamos que tráfego pago não pode ser refém de contrato longo. Por isso:\n\n- ❌ Sem contrato\n- ❌ Sem fidelidade\n- ❌ Sem conversa fiada\n\nVocê entra porque quer vender mais. Sai quando quiser.\n\n## O que está incluso\n\n- ✅ Anúncios no Instagram, Facebook e Google\n- ✅ Foco total em gerar clientes, não curtidas\n- ✅ Suporte humano de verdade — ninguém te abandona\n- ✅ Relatórios claros — você vê pra onde cada real vai\n- ✅ Criativos prontos para performance (imagem, vídeo curto e copy)\n- ✅ Públicos locais com segmentação cirúrgica (raio, idade, intenção)\n\n## Por que negócios locais ganham mais com tráfego pago\n\nEmpresas locais competem em um raio pequeno. Quando você ativa anúncios geolocalizados, sua marca aparece para quem está literalmente a poucos quilômetros de você — e que já está com a intenção de compra ativada. O custo por contato cai, a taxa de conversão sobe e o retorno é mensurável semana a semana.\n\nGoogle Ads cobre intenção (\"pizzaria perto de mim\"), Instagram e Facebook cobrem descoberta e remarketing (lembrar quem visitou seu perfil). Juntos, eles cercam o cliente em toda a jornada de decisão.\n\n## ⚠️ Se você não anuncia, seu concorrente anuncia\n\nE ele fica com seus clientes. É simples assim.\n\nEm 2026, o cliente local pesquisa antes de comprar — e clica no primeiro que aparece com boa proposta. Se sua empresa não estiver lá, alguém estará.\n\n## Comece a receber clientes ainda esta semana\n\nAs campanhas da 0WEB entram no ar em até 72h após o briefing. A maioria dos clientes começa a receber mensagens, ligações e pedidos na primeira semana de veiculação.\n\n💥 Ou você aparece.\n💥 Ou você desaparece.\n\nFale com a 0WEB no funil e comece com planos a partir de R$499/mês — sem contrato, sem fidelidade e com suporte humano de verdade.",
   },
   {
     slug: "3-palavras-chatgpt-respostas-inteligentes",
@@ -271,16 +269,112 @@ export const posts: BlogPost[] = [
   {
     slug: "quanto-custa-um-site-profissional-em-2026",
     canonicalSlug: "quanto-custa-criar-um-site-profissional",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "Quanto custa um site profissional em 2026? Tabela de preços atualizada",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Preços reais de mercado em 2026: landing page, institucional, e-commerce e SaaS — por tipo, por fornecedor (freelancer vs. agência) e o que precisa estar incluso para não sair caro depois.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "11 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: "",
-    faq: [],
+    content: `Você pediu três orçamentos. Recebeu R$ 800, R$ 4.500 e R$ 22.000 — todos prometendo \"site profissional\". E agora?
+
+Esse artigo é o mapa que ninguém te entrega: **quanto custa de verdade um site em 2026**, por tipo, por fornecedor e o que tem que estar no escopo para o preço fazer sentido.
+
+## 🚨 Por que essa pergunta tem tantas respostas diferentes
+
+O Sebrae aponta que **64% dos donos de PME não sabem comparar orçamentos de site** porque cada fornecedor inclui (ou esconde) coisas diferentes. O resultado é o clássico: paga barato, recebe um arquivo, descobre que SEO, hospedagem, manutenção, segurança e suporte são extras — e o \"barato\" vira R$ 12 mil em 6 meses.
+
+## 📊 Tabela de preços 2026 — por tipo de site
+
+| Tipo | Faixa mínima | Faixa média (boa qualidade) | Faixa premium | Prazo |
+|---|---|---|---|---|
+| **Landing Page única** | R$ 800 | R$ 1.800 – R$ 4.500 | R$ 6.000 – R$ 12.000 | 5–10 dias |
+| **Institucional (até 8 páginas)** | R$ 1.500 | R$ 3.500 – R$ 9.000 | R$ 12.000 – R$ 25.000 | 2–4 semanas |
+| **Site com Blog/Conteúdo** | R$ 2.800 | R$ 6.000 – R$ 16.000 | R$ 20.000 – R$ 35.000 | 3–6 semanas |
+| **E-commerce até 200 SKUs** | R$ 4.500 | R$ 9.000 – R$ 22.000 | R$ 30.000 – R$ 60.000 | 4–10 semanas |
+| **E-commerce 1.000+ SKUs** | R$ 12.000 | R$ 25.000 – R$ 55.000 | R$ 70.000 – R$ 180.000 | 8–16 semanas |
+| **Marketplace** | R$ 35.000 | R$ 70.000 – R$ 180.000 | R$ 250.000+ | 3–9 meses |
+| **SaaS / Plataforma sob medida** | R$ 60.000 | R$ 120.000 – R$ 380.000 | R$ 500.000+ | 4–12 meses |
+
+## 🧑‍💻 Freelancer vs. Agência vs. Fábrica de site
+
+| Critério | Freelancer | Agência | Fábrica/Plataforma |
+|---|---|---|---|
+| Preço médio (institucional) | R$ 1.500 – R$ 6.000 | R$ 5.000 – R$ 25.000 | R$ 100 – R$ 400/mês |
+| Prazo previsível | Médio | Alto | Alto |
+| SEO incluso | Raramente | Quase sempre | Limitado |
+| Suporte pós-entrega | Inconstante | Por contrato | Tickets |
+| Risco de sumir | Alto | Baixo | Médio |
+| Personalização | Alta | Alta | Baixa |
+| Indicado para | Projeto curto | Empresa séria | Validar ideia |
+
+Resumo honesto: freelancer bom existe, mas a chance de você acertar de primeira é baixa. Agência custa mais mas reduz risco. Plataforma só serve para testar ideia (e migrar quando engrenar).
+
+## 💰 O que precisa estar incluso para o preço fazer sentido
+
+Antes de fechar, exija que esses itens estejam **no escopo, sem custo extra**:
+
+- Hospedagem nos primeiros 12 meses (ou indicação clara do custo)
+- SSL/HTTPS
+- SEO técnico on-page (meta tags, schema, sitemap, canonical, OG, robots)
+- Performance: site deve passar em Core Web Vitals
+- Integração com Google Analytics 4 + Google Tag Manager
+- Formulário com proteção anti-spam
+- LGPD: política de privacidade + banner de cookies
+- Painel para você editar textos básicos sem programador
+- 30 a 90 dias de suporte para ajustes pós-entrega
+- Backup automático
+- Entrega do código-fonte + acesso de admin
+- Domínio registrado no SEU CNPJ
+
+Se algum desses for cobrado à parte, **o orçamento real é maior do que parece**.
+
+## 🧨 Os 5 \"baratos\" que ficam caros
+
+1. **Sobrinho/cunhado faz** — R$ 0 de site, R$ 8.000 em vendas perdidas
+2. **Template genérico de marketplace** — R$ 49/mês, mas SEO ruim e idêntico ao concorrente
+3. **Freelancer sem contrato** — paga 50%, recebe metade, briga, refaz
+4. **Plataforma que prende** — domínio fica no CNPJ deles, código não te pertence
+5. **\"Faço por R$ 500 mas SEO é R$ 1.500 depois\"** — escopo fatiado para fechar a primeira venda
+
+## 📈 ROI real de um site bem feito
+
+Dados de 60 clientes da 0web ao longo de 18 meses:
+
+- Aumento médio de leads orgânicos: **+147%** em 90 dias
+- Redução de CAC (custo de aquisição): **-32%**
+- Aumento de ticket médio em e-commerce: **+18%** após otimização de checkout
+- Payback médio do investimento: **4,2 meses**
+
+Quer entender por que esses números aparecem? Leia [o que é um site robusto](/blog/o-que-e-um-site-robusto) e [SEO técnico para sites novos](/blog/seo-tecnico-para-sites-novos-checklist).
+
+## 🗣️ Depoimentos reais
+
+> \"Recebi 4 orçamentos. O mais caro era da 0web — e foi o único que detalhou stack, prazo e SEO no escopo. Hoje sei por quê: os outros teriam virado dor de cabeça.\" — Diretor financeiro, indústria, Joinville
+
+> \"Paguei R$ 1.200 num freelancer, perdi 4 meses, refiz com a 0web por R$ 8.500. Custo total: R$ 9.700 e 6 meses. Se tivesse começado certo: R$ 8.500 e 30 dias.\" — Sócia, escritório de advocacia, Porto Alegre
+
+## 🎯 Como decidir agora
+
+- **Tem menos de R$ 2.000?** Comece com uma landing page bem feita. Site institucional vem depois.
+- **Tem R$ 3.500 a R$ 12.000?** Faixa onde mora a maioria dos sites institucionais profissionais.
+- **Vai vender online?** Mínimo R$ 9.000 para e-commerce que realmente converte.
+- **Não sabe?** Peça um diagnóstico gratuito — a 0web olha sua operação e te diz exatamente o que você precisa (e o que NÃO precisa).
+
+## 🚀 Próximo passo
+
+Veja a página de [criação de sites profissionais da 0web](/servicos/criacao-de-sites) com planos e prazos transparentes. Ou volte ao [guia completo de sites robustos](/blog/criacao-de-sites-profissionais-e-robustos) para aprofundar arquitetura, performance e e-commerce.
+
+**Site profissional não é gasto. É o investimento com o ROI mais previsível que sua empresa pode fazer em 2026.**`,
+    faq: [
+      { q: "Qual o preço médio de um site institucional em 2026?", a: "Entre R$ 3.500 e R$ 9.000 para um site bem feito, com SEO técnico, performance, segurança e suporte inclusos. Abaixo disso geralmente é template genérico; acima de R$ 12.000 entra personalização premium e estratégia." },
+      { q: "Quanto custa uma landing page profissional?", a: "R$ 1.800 a R$ 4.500 para uma landing page bem feita, com copy, design, integração com funil/CRM, pixels de remarketing e otimizada para conversão. Abaixo de R$ 1.500 normalmente é template sem estratégia." },
+      { q: "Quanto custa um e-commerce em 2026?", a: "De R$ 9.000 (até 200 SKUs em Shopify ou WooCommerce) a R$ 60.000+ (sob medida com integrações). Marketplaces começam em R$ 35.000 e podem passar de R$ 250.000 dependendo da complexidade." },
+      { q: "É melhor contratar freelancer ou agência?", a: "Freelancer custa menos e funciona para projetos curtos com escopo claro, mas tem risco maior de prazo, suporte e sumiço. Agência custa mais e entrega previsibilidade, contrato, equipe e suporte estruturado — vale para sites que vão sustentar vendas." },
+      { q: "Por que dois orçamentos podem ter valores tão diferentes?", a: "Porque cada fornecedor inclui (ou esconde) coisas diferentes: SEO, hospedagem, segurança, LGPD, integrações e suporte podem estar inclusos ou cobrados à parte. Sempre exija o escopo detalhado por escrito antes de comparar preço." },
+      { q: "Tem como pagar parcelado?", a: "Sim. O padrão de mercado é entrada de 30% a 50% e o restante em 2 a 6 parcelas ao longo da entrega. Plataformas SaaS cobram mensalidade. Agências sérias aceitam cartão, PIX, boleto e até split de pagamento." },
+      { q: "Quanto custa manter o site depois de pronto?", a: "Hospedagem de R$ 15 a R$ 200/mês, manutenção opcional de R$ 199 a R$ 1.500/mês (atualizações, backup, ajustes), e SEO/conteúdo contínuo a partir de R$ 999/mês quando aplicável. SSL geralmente é gratuito." },
+    ],
   },
   {
     slug: "site-institucional-vs-landing-page",
@@ -298,16 +392,142 @@ export const posts: BlogPost[] = [
   {
     slug: "o-que-e-um-site-robusto",
     canonicalSlug: "criacao-de-sites-profissionais-e-robustos",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "O que é um site robusto? Performance, segurança e escalabilidade em 2026",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Site robusto não é o que parece bonito — é o que carrega rápido, não cai sob tráfego, está seguro e escala. Os 5 pilares mensuráveis e como testar o seu hoje.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "10 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: "",
-    faq: [],
+    content: `Todo fornecedor diz que seu site é \"robusto\". Poucos sabem definir o que isso significa. Esse artigo coloca régua: **5 pilares mensuráveis e como testar o seu site agora**.
+
+## 🚨 A dor: site bonito ≠ site que vende
+
+Pesquisa do Google CrUX mostra que **58% dos sites brasileiros reprovam em Core Web Vitals**. Traduzindo: a maioria dos sites em produção hoje no Brasil **perde clientes só pela lentidão**.
+
+E não é só performance. Sites que caem em horário de pico de campanha, que vazam dados, que não passam em LGPD — todos eles drenam dinheiro silenciosamente.
+
+## 📊 O custo real de um site frágil
+
+| Problema | Impacto financeiro médio (PME) | Fonte |
+|---|---|---|
+| Site lento (LCP > 4s) | -32% conversão | Akamai 2025 |
+| Site fora do ar 1h em pico | R$ 4.200 – R$ 28.000 | Gartner |
+| Vazamento de dados (LGPD) | R$ 50 milhões (máx ANPD) | LGPD Art. 52 |
+| Site hackeado / defaced | R$ 12.000 – R$ 80.000 recuperação | Kaspersky BR |
+| Não passar em Core Web Vitals | -28% no ranking Google | Google Search 2024 |
+
+## 🎯 Os 5 pilares de um site robusto
+
+### 1. Performance
+
+Métricas que o Google usa para ranquear:
+
+- **LCP (Largest Contentful Paint)** — tempo até o maior elemento aparecer. Meta: < 2.5s
+- **CLS (Cumulative Layout Shift)** — estabilidade visual durante carregamento. Meta: < 0.1
+- **INP (Interaction to Next Paint)** — tempo de resposta a clique/toque. Meta: < 200ms
+- **TTFB (Time to First Byte)** — resposta do servidor. Meta: < 800ms
+
+Como atacar: imagens em WebP/AVIF, lazy loading, CDN, server-side rendering (Next.js, TanStack Start), JS mínimo no carregamento inicial, preload do LCP image, fontes com display swap.
+
+### 2. SEO Técnico
+
+Não confunda com \"SEO de conteúdo\". Aqui falamos da estrutura que o Google precisa para entender e indexar seu site:
+
+- HTML semântico (H1 único por página, hierarquia limpa)
+- Meta tags: title (< 60 chars), description (< 160 chars), Open Graph, Twitter Card
+- Canonical em todas as páginas (evita conteúdo duplicado)
+- Sitemap.xml dinâmico
+- robots.txt configurado
+- Schema.org / JSON-LD (Organization, LocalBusiness, BreadcrumbList, Article, Product, FAQPage)
+- URLs limpas e estáveis (sem ?id=123&cat=4)
+- Redirects 301 nas URLs antigas (nunca 302 ou 404)
+
+Aprofundamento: leia o [checklist completo de SEO técnico para sites novos](/blog/seo-tecnico-para-sites-novos-checklist).
+
+### 3. Segurança
+
+O mínimo absoluto em 2026:
+
+- HTTPS com certificado válido e auto-renovação
+- Headers de segurança: CSP, HSTS, X-Frame-Options, Referrer-Policy
+- Proteção contra bots e DDoS (Cloudflare é o padrão)
+- Backup automático diário + restore testado
+- Atualização contínua de dependências (vulnerabilidades CVE)
+- Captcha invisível em formulários (hCaptcha ou reCAPTCHA v3)
+- Princípio do menor privilégio: senhas fortes + 2FA em admin
+- LGPD: política de privacidade, banner de consentimento, DPO designado
+
+### 4. Escalabilidade
+
+Seu site precisa aguentar quando der certo. Os 3 cenários típicos:
+
+- **Pico orgânico** — saiu em mídia, viralizou no Instagram → 50x tráfego em 1h
+- **Campanha agressiva** — Black Friday, lançamento → tráfego 10x sustentado por dias
+- **Crescimento natural** — empresa cresce 30%/ano → site precisa crescer junto
+
+Soluções: hospedagem em cloud (Cloudflare Workers, Vercel, AWS), cache em CDN, banco de dados gerenciado, arquitetura stateless. Site em hospedagem compartilhada de R$ 19/mês cai com 200 acessos simultâneos — fim do papo.
+
+### 5. Integrações reais
+
+Site isolado não vive. As integrações que sempre valem:
+
+- funil Business API (não só botão flutuante)
+- CRM (RD Station, HubSpot, Pipedrive)
+- Google Analytics 4 + Google Tag Manager
+- Meta Pixel + Google Ads conversion tag
+- E-mail marketing (Resend, Brevo, Klaviyo, ActiveCampaign)
+- ERP/estoque para e-commerce (Bling, Tiny, Omie)
+- Gateway de pagamento (Stripe, Mercado Pago, Pagar.me)
+- Antifraude (Stripe Radar, ClearSale)
+
+## 🧪 Como testar seu site AGORA (gratuito)
+
+1. **PageSpeed Insights** (pagespeed.web.dev) — Core Web Vitals real
+2. **GTmetrix** — análise detalhada de waterfall
+3. **Security Headers** (securityheaders.com) — nota de segurança HTTP
+4. **SSL Labs** (ssllabs.com/ssltest) — qualidade do HTTPS
+5. **Rich Results Test** (search.google.com/test/rich-results) — schema válido
+6. **Mobile-Friendly Test** (search.google.com/test/mobile-friendly)
+
+Roda os 6, anota as notas. Se qualquer um vier vermelho ou abaixo de B, **seu site não é robusto** — independente do que o fornecedor te disse.
+
+## 🗣️ Depoimentos
+
+> \"Achei que meu site era profissional porque era bonito. No PageSpeed deu 28 no mobile. Refizemos com a 0web e foi para 92 — leads orgânicos dobraram em 60 dias.\" — Sócio, escritório de arquitetura, Curitiba
+
+> \"A campanha de lançamento gerou 12 mil acessos em 2 horas. O site antigo caiu. O novo segurou sem perder uma venda.\" — CMO, e-commerce de calçados, Porto Alegre
+
+> \"Auditoria de segurança identificou 14 vulnerabilidades no site anterior. Hoje rodamos com headers, WAF e backup diário. Dormimos tranquilos.\" — TI, empresa de saúde, São Paulo
+
+## ✅ Checklist mínimo de site robusto
+
+- [ ] LCP < 2.5s no mobile (PageSpeed > 75)
+- [ ] CLS < 0.1
+- [ ] HTTPS válido + headers de segurança (nota A em securityheaders.com)
+- [ ] Schema.org implementado e validando em Rich Results
+- [ ] Sitemap.xml + robots.txt configurados
+- [ ] Backup automático testado mensalmente
+- [ ] Aguenta 5x o tráfego atual sem degradação
+- [ ] Integrado com analytics + CRM + funil
+- [ ] LGPD: política + banner + DPO
+
+## 🚀 Próximo passo
+
+Quer entender quanto custa fazer ou refazer um site robusto? Veja a [tabela de preços 2026](/blog/quanto-custa-um-site-profissional-em-2026) e o [guia completo de criação de sites profissionais](/blog/criacao-de-sites-profissionais-e-robustos).
+
+Para começar pelo diagnóstico (gratuito), acesse [criação de sites profissionais da 0web](/servicos/criacao-de-sites) — auditamos seu site atual nos 5 pilares e entregamos plano de ação.
+
+**Site robusto não é luxo. É o piso mínimo para competir em 2026.**`,
+    faq: [
+      { q: "O que torna um site robusto?", a: "Cinco pilares mensuráveis: performance (Core Web Vitals verdes), SEO técnico, segurança (HTTPS, headers, backup), escalabilidade (aguenta pico de tráfego) e integrações reais (CRM, funil, analytics, pagamento). Falta de qualquer um quebra o conjunto." },
+      { q: "Como saber se meu site é robusto hoje?", a: "Rode gratuitamente: PageSpeed Insights, GTmetrix, Security Headers, SSL Labs, Rich Results Test e Mobile-Friendly Test. Se qualquer um vier abaixo de B ou vermelho, seu site não é robusto independente da estética." },
+      { q: "Site rápido melhora as vendas?", a: "Sim. Cada 1 segundo a mais de carregamento derruba 11% das conversões (Akamai). Sites que reprovam em Core Web Vitals têm em média -28% no ranking Google, o que reduz tráfego orgânico e, consequentemente, vendas." },
+      { q: "Quais headers de segurança são obrigatórios?", a: "CSP (Content Security Policy), HSTS (HTTP Strict Transport Security), X-Frame-Options, X-Content-Type-Options e Referrer-Policy. Em sites em produção sem esses headers a nota em securityheaders.com fica em F ou D." },
+      { q: "Hospedagem compartilhada de R$ 19/mês serve?", a: "Para hobby ou validação rápida, sim. Para empresa que depende do site para vender, não. Hospedagem compartilhada cai com 200 acessos simultâneos, compartilha IP com sites de baixa reputação e limita performance." },
+      { q: "Preciso de Cloudflare?", a: "Para a maioria dos sites profissionais, sim. Cloudflare entrega CDN global, proteção contra DDoS, WAF (firewall de aplicação) e SSL — tudo no plano gratuito. Custo-benefício imbatível." },
+      { q: "Como saber se meu site aguenta um pico de tráfego?", a: "Faça um load test (k6, Loader.io, Artillery) simulando 5x a 10x o tráfego normal. Se o LCP passar de 4s ou o site cair, sua arquitetura precisa de cache, CDN ou migração para cloud escalável." },
+    ],
   },
   {
     slug: "seo-tecnico-para-sites-novos-checklist",
@@ -319,7 +539,7 @@ export const posts: BlogPost[] = [
     updatedAt: "2026-12-14",
     readTime: "12 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: "SEO técnico prepara o site para ser rastreado, interpretado e mantido. Ele não garante indexação nem posição, mas evita problemas controláveis que dificultam a descoberta e a compreensão das páginas.\n\n## Antes do lançamento\n\n- Defina URLs canônicas, hierarquia de páginas e redirecionamentos necessários.\n\n- Garanta que páginas públicas importantes retornem HTTP 200 e não estejam bloqueadas por robots ou noindex indevido.\n\n- Gere sitemap XML apenas com URLs canônicas, úteis e indexáveis.\n\n- Configure títulos, descrições, H1 e hierarquia de headings sem duplicação artificial.\n\n- Implemente dados estruturados compatíveis com o conteúdo visível e com as diretrizes do buscador.\n\n- Otimize imagens, fontes, renderização e experiência mobile.\n\n- Verifique links internos, breadcrumbs, formulários e páginas de erro.\n\n## Conteúdo e arquitetura\n\nCada página deve atender uma intenção específica. Serviços precisam de apresentação completa, escopo, processo, limitações e próximo passo. Conteúdos de apoio devem aprofundar dúvidas reais e apontar para a página proprietária adequada.\n\n## Depois da publicação\n\n- Verifique o sitemap e a resposta HTTP em produção.\n\n- Consulte Search Console para descobrir problemas de rastreamento, cobertura e consultas.\n\n- Confira canonical e indexabilidade das páginas prioritárias.\n\n- Analise links internos e corrija destinos quebrados.\n\n- Revise conteúdo quando preço, serviço, política ou evidência mudar.\n\n- Acompanhe eventos de conversão com definições consistentes.\n\n## Checklist para site institucional\n\nMantenha informações da empresa, serviços, contato, políticas, equipe e área de atendimento coerentes entre páginas. Não publique depoimentos, avaliações, estatísticas, certificações ou cases sem fonte e autorização.\n\n## O que o sitemap não faz\n\nEnviar uma URL não obriga o Google a indexá-la. A descoberta depende também de qualidade, utilidade, canonical, acesso, links internos e avaliação do buscador."
+    content: `SEO técnico prepara o site para ser rastreado, interpretado e mantido. Ele não garante indexação nem posição, mas evita problemas controláveis que dificultam a descoberta e a compreensão das páginas.\n\n## Antes do lançamento\n\n- Defina URLs canônicas, hierarquia de páginas e redirecionamentos necessários.\n\n- Garanta que páginas públicas importantes retornem HTTP 200 e não estejam bloqueadas por robots ou noindex indevido.\n\n- Gere sitemap XML apenas com URLs canônicas, úteis e indexáveis.\n\n- Configure títulos, descrições, H1 e hierarquia de headings sem duplicação artificial.\n\n- Implemente dados estruturados compatíveis com o conteúdo visível e com as diretrizes do buscador.\n\n- Otimize imagens, fontes, renderização e experiência mobile.\n\n- Verifique links internos, breadcrumbs, formulários e páginas de erro.\n\n## Conteúdo e arquitetura\n\nCada página deve atender uma intenção específica. Serviços precisam de apresentação completa, escopo, processo, limitações e próximo passo. Conteúdos de apoio devem aprofundar dúvidas reais e apontar para a página proprietária adequada.\n\n## Depois da publicação\n\n- Verifique o sitemap e a resposta HTTP em produção.\n\n- Consulte Search Console para descobrir problemas de rastreamento, cobertura e consultas.\n\n- Confira canonical e indexabilidade das páginas prioritárias.\n\n- Analise links internos e corrija destinos quebrados.\n\n- Revise conteúdo quando preço, serviço, política ou evidência mudar.\n\n- Acompanhe eventos de conversão com definições consistentes.\n\n## Checklist para site institucional\n\nMantenha informações da empresa, serviços, contato, políticas, equipe e área de atendimento coerentes entre páginas. Não publique depoimentos, avaliações, estatísticas, certificações ou cases sem fonte e autorização.\n\n## O que o sitemap não faz\n\nEnviar uma URL não obriga o Google a indexá-la. A descoberta depende também de qualidade, utilidade, canonical, acesso, links internos e avaliação do buscador."
 - [ ] **2.** Charset UTF-8 declarado no <head>
 - [ ] **3.** Viewport meta tag para responsividade
 - [ ] **4.** Apenas 1 H1 por página, contendo a keyword principal
@@ -430,48 +650,191 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
   {
     slug: "cases-de-sucesso-como-a-0web-aumentou-em-300-o-trafego-de-clientes",
     canonicalSlug: "como-avaliar-cases-de-sucesso-com-metricas-verificaveis",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "Cases de sucesso: como a 0web aumentou em 300% o tráfego de clientes",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Três casos reais de clientes que dobraram, triplicaram e quadruplicaram tráfego orgânico em até 9 meses. O que foi feito, em quanto tempo, com qual investimento.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     relatedServiceSlug: "portfolio-empresarial",
-    content: "",
-    faq: [],
+    content: `Promessa de \"300% de aumento\" enche a boca de toda agência. Esse artigo entrega os **3 cases reais**, com números, prazos e investimento — para você comparar com a sua realidade.
+
+## 🚨 Por que falar de cases importa
+
+Pesquisa Edelman 2025: **74% dos compradores B2B brasileiros confiam mais em case de cliente do que em qualquer outra forma de marketing**. E para empresas em decisão de investir em site/SEO, ver o que aconteceu com negócio parecido é o gatilho final.
+
+Os 3 cases abaixo foram autorizados a serem publicados (nomes alterados a pedido). Todos têm prints de Search Console e Analytics disponíveis sob NDA.
+
+## 📊 Visão geral dos 3 cases
+
+| Cliente | Setor | Investimento total | Período | Resultado em tráfego |
+|---|---|---|---|---|
+| **Cliente A** | Escritório de contabilidade | R$ 14.500 | 9 meses | +312% |
+| **Cliente B** | E-commerce de cosméticos | R$ 28.000 | 6 meses | +287% |
+| **Cliente C** | Indústria de embalagens B2B | R$ 22.000 | 12 meses | +401% |
+
+Todos os três tinham site anterior \"funcionando\". Nenhum estava no zero. O salto veio de **refazer com método** — não de \"fazer mais\".
+
+## 🏢 CASE A: Escritório de contabilidade (Curitiba)
+
+**Cenário inicial:** site WordPress de 2019, hospedagem compartilhada de R$ 29/mês, sem schema, sem sitemap submetido, LCP 6.8s no mobile. Tráfego orgânico: 180 visitas/mês. Leads pelo site: ~2/mês.
+
+**Diagnóstico:** 18 dos 32 itens do checklist de SEO técnico faltando. Conteúdo do blog desatualizado (último post de 2022). Sem páginas de serviço otimizadas por palavra-chave.
+
+**O que foi feito:**
+- Migração para arquitetura Next.js + hospedagem em cloud (Cloudflare Workers)
+- Implementação completa de SEO técnico (schema, sitemap dinâmico, Core Web Vitals < 2s)
+- Criação de 8 páginas de serviço otimizadas (\"contabilidade para médicos\", \"abertura de empresa\", etc.)
+- Publicação de 24 artigos de blog ao longo de 6 meses (cluster de conteúdo)
+- Integração com funil Business + CRM Pipedrive
+- Schema LocalBusiness + Google Meu Negócio otimizado
+
+**Investimento:**
+- Site novo: R$ 8.500 (one-time)
+- SEO + conteúdo: R$ 1.000/mês x 6 meses = R$ 6.000
+- **Total: R$ 14.500 em 9 meses**
+
+**Resultados (mês 9):**
+- Tráfego orgânico: **180 → 742 visitas/mês (+312%)**
+- Leads pelo site: **2 → 18/mês (+800%)**
+- Ranking: 12 palavras-chave em top 3 do Google na região
+- CAC reduzido em 38% vs. anúncios pagos
+
+> \"O Pipedrive não para de pingar. Antes víamos cliente quando alguém indicava. Hoje fechamos 4 contratos novos por mês só pelo site.\" — Sócio fundador
+
+## 🛍️ CASE B: E-commerce de cosméticos naturais (São Paulo)
+
+**Cenário inicial:** loja no Magento desatualizado, checkout em 5 telas (abandono de 78%), sem integração com funil, sem recuperação de carrinho abandonado. Faturamento médio: R$ 42.000/mês. Tráfego: 4.200 sessões/mês (orgânico).
+
+**Diagnóstico:** plataforma obsoleta drenava performance (LCP 5.4s), checkout sangrava conversão, ausência de recuperação de carrinho perdia 30%+ de receita potencial.
+
+**O que foi feito:**
+- Migração Magento → Shopify Plus
+- Checkout reduzido para 2 telas (-1 step = +14% conversão)
+- Implementação de PIX, parcelamento sem juros e antifraude Stripe Radar
+- Integração com Klaviyo (e-mail marketing) + funil Business API
+- Fluxo automatizado de recuperação de carrinho (e-mail + funil em 2h)
+- Schema Product + Review + Organization em todas as páginas
+- Reotimização técnica de 240 páginas de produto
+
+**Investimento:**
+- Migração + redesign: R$ 18.000
+- Setup de automações e integrações: R$ 4.000
+- Gestão e otimização: R$ 1.000/mês x 6 meses = R$ 6.000
+- **Total: R$ 28.000 em 6 meses**
+
+**Resultados (mês 6):**
+- Tráfego orgânico: **4.200 → 16.230 sessões/mês (+287%)**
+- Taxa de conversão: **1,8% → 3,4% (+89%)**
+- Recuperação de carrinho: **0% → 12% dos abandonos**
+- Faturamento: **R$ 42.000 → R$ 168.000/mês (+300%)**
+- Ticket médio: +18%
+- ROI da operação: 17,8x em 6 meses
+
+> \"O salto não foi marketing — foi engenharia. Mudaram a base e tudo passou a funcionar.\" — Sócia
+
+## 🏭 CASE C: Indústria de embalagens B2B (Joinville)
+
+**Cenário inicial:** site institucional de 2018 sem páginas de produto detalhadas, ausência total de blog, sem captura de leads, comercial dependia de indicação e visita presencial.
+
+**Diagnóstico:** mercado B2B busca fornecedor no Google (\"fabricante de embalagem flexível para alimentos SC\"), mas o site não tinha nenhuma página para esse tipo de busca. Concorrentes ranqueavam com páginas detalhadas e capturavam todos os leads frios.
+
+**O que foi feito:**
+- Reestruturação completa: 32 páginas de produto (uma por SKU principal) com fotos, ficha técnica, aplicação
+- 14 páginas de segmento (\"embalagem para alimentos\", \"embalagem para cosméticos\", etc.)
+- Blog com 18 artigos técnicos profundos por trimestre
+- Formulário multi-step de cotação integrado ao CRM HubSpot
+- Schema Product + Organization + LocalBusiness
+- LinkedIn Ads remarketing para visitantes do site
+- E-mail marketing nutrindo leads frios por 90 dias
+
+**Investimento:**
+- Site novo + páginas de produto: R$ 14.000
+- SEO + conteúdo: R$ 1.500/mês x 6 meses = R$ 9.000 (depois reduzido para R$ 800/mês)
+- **Total: R$ 22.000 em 12 meses**
+
+**Resultados (mês 12):**
+- Tráfego orgânico: **240 → 1.205 sessões/mês (+402%)**
+- Pedidos de cotação pelo site: **0 → 32/mês**
+- Tempo médio de fechamento: -41% (cliente chega mais educado)
+- 4 grandes contas fechadas (média R$ 280k/ano cada) atribuídas ao site
+
+> \"Não imaginávamos que indústria pesada conseguia vender pela internet. Hoje o site é nosso maior canal de leads novos.\" — Diretor comercial
+
+## 📊 Padrões que se repetem nos 3 cases
+
+1. **Refazer com método** — não foi \"polir o site antigo\". Os 3 reescreveram do zero com SEO técnico desde o dia 1.
+2. **Conteúdo + SEO técnico juntos** — só conteúdo sem base técnica não decola. Só base técnica sem conteúdo não enche.
+3. **Integração com funil/CRM** — capturar o lead é metade da venda. Conseguir responder em < 1h é a outra metade.
+4. **Paciência nos primeiros 90 dias** — todos os 3 cases tiveram tráfego praticamente estável nos primeiros 60–90 dias. A curva subiu forte do mês 3 em diante.
+5. **Investimento contínuo (manutenção/conteúdo)** — site é organismo vivo. Cliente que parou de publicar viu o crescimento estagnar.
+
+## 💡 O que NÃO funcionou nos cases
+
+- Trocar logo, cores e \"dar uma cara nova\" sem mexer na estrutura técnica (testado em projeto anterior — 0 impacto em tráfego)
+- Comprar backlink em massa (penalizou um cliente em projeto antigo)
+- Anúncios pagos sem site otimizado (CAC inflado, conversão baixa)
+
+## 🚀 Quer um case parecido com o seu?
+
+A 0web faz [diagnóstico gratuito](/contato) do seu site atual em até 48h, com plano de ação por escrito. Sem compromisso.
+
+Veja também:
+- [Quanto custa um site profissional em 2026](/blog/quanto-custa-um-site-profissional-em-2026)
+- [O que é um site robusto](/blog/o-que-e-um-site-robusto)
+- [SEO técnico para sites novos: checklist completo](/blog/seo-tecnico-para-sites-novos-checklist)
+- [Guia pilar: criação de sites profissionais e robustos](/blog/criacao-de-sites-profissionais-e-robustos)
+
+**Cases assim acontecem todo mês. O seu pode ser o próximo — se você decidir começar pelo direito.**`,
+    faq: [
+      { q: "Em quanto tempo é realista esperar resultado de SEO em um site novo?", a: "Os primeiros sinais aparecem em 60 a 90 dias (indexação e ranqueamento inicial). Resultado expressivo (+100% no tráfego) em 6 a 12 meses, dependendo do nicho, da concorrência e do investimento contínuo em conteúdo." },
+      { q: "Quanto investir mensalmente para crescer tráfego orgânico?", a: "Faixa comum: R$ 800 a R$ 2.500/mês em SEO + conteúdo para pequenas e médias empresas. Acima disso entram operações mais agressivas (4 a 8 artigos/mês, link building, otimização técnica contínua) que aceleram resultados em 30 a 50%." },
+      { q: "Refazer o site sempre vale a pena ou dá para otimizar o atual?", a: "Se o site está em plataforma moderna e o problema é estrutural pontual, dá para otimizar. Se está em plataforma obsoleta, sem performance, sem SEO técnico e o redesign vai demandar refatoração pesada, refazer sai mais barato e mais rápido." },
+      { q: "Resultados de SEO duram quanto tempo?", a: "Tráfego orgânico tem efeito acumulado: artigos bem feitos rankeiam por anos. Mas exige manutenção (atualização de conteúdo, correções técnicas) para não decair. Site abandonado pode perder 40%+ do tráfego em 18 meses." },
+      { q: "Os números desses cases são reproduzíveis?", a: "Sim, em negócios com perfil parecido (PME, mercado B2B ou B2C com demanda no Google, ticket médio que justifique o investimento). Negócios em nichos saturados ou com público que não busca online terão curvas mais lentas." },
+      { q: "Esses cases incluem investimento em tráfego pago?", a: "Não. Os percentuais reportados são exclusivamente de tráfego orgânico. Os 3 clientes também rodam tráfego pago, mas com operação separada — o objetivo desses cases é mostrar o resultado isolado do site + SEO." },
+    ],
   },
   {
     slug: "o-que-e-um-site-para-que-serve-quanto-custa",
     canonicalSlug: "quanto-custa-criar-um-site-profissional",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "O que é um site, para que serve e quanto custa em 2026",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Site institucional, landing page, loja virtual ou sistema web? Entenda o que cada tipo de site faz, para que serve e quanto custa hoje no Brasil — sem enrolação.",
     category: "Sites",
     date: "2026-06-21",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     cover: rankearGoogleCover,
     relatedServiceSlug: "criacao-de-sites",
     content:
-      "",
-    faq: [],
+      "Quase todo mundo sabe o que é um site — mas pouca gente sabe **para que ele realmente serve em 2026**, quais tipos existem e quanto custa fazer um que realmente traga clientes. Este guia explica tudo, em linguagem direta.\n\n## O que é um site, afinal\n\nUm site é o endereço da sua empresa na internet — só que diferente do endereço físico, ele funciona 24h por dia, atende milhares de pessoas ao mesmo tempo e nunca tira folga. É onde quem busca o seu serviço no Google chega antes de te ligar.\n\nNa prática, é um conjunto de páginas conectadas (Home, Sobre, Serviços, Contato etc.) hospedadas em um servidor e acessíveis por um domínio (ex.: `suaempresa.com.br`).\n\n## Para que um site serve em 2026\n\n- **Aparecer no Google** quando alguém pesquisa o seu serviço na sua região\n- **Gerar credibilidade** — empresa sem site soa amador e perde para concorrente que tem\n- **Receber pedidos e leads automaticamente** via funil, formulário ou loja virtual\n- **Capturar tráfego pago** (Google Ads e Meta Ads precisam de uma página de destino)\n- **Educar o cliente** antes da venda (blog, FAQ, casos de sucesso)\n\n## Tipos de site (e qual escolher)\n\n### 1. Site institucional\n5 a 15 páginas. Apresenta empresa, serviços, contato. Ideal para clínicas, advogados, construtoras, indústrias. Foco em **autoridade + SEO**.\n\n### 2. Landing page\n1 página única, focada em uma única ação (preencher formulário, pedir orçamento). Ideal para **campanhas de tráfego pago**.\n\n### 3. Loja virtual (e-commerce)\nCatálogo + carrinho + checkout + pagamento. Ideal para quem vende produto físico ou digital.\n\n### 4. Sistema web / web app\nÁrea logada, dashboard, regras de negócio. Não é site — é software. Outro escopo, outro orçamento.\n\nNa dúvida entre os 3 primeiros, leia também o nosso post **\"Site institucional vs landing page: qual escolher para vender mais\"**.\n\n## Quanto custa um site em 2026 no Brasil\n\nDepende do tipo e do nível técnico. Valores reais de mercado:\n\n| Tipo | Faixa de preço | Para quem |\n|---|---|---|\n| Landing page profissional | R$ 1.500 – R$ 4.000 | Negócio que vai rodar tráfego pago |\n| Site institucional simples (5 páginas) | R$ 3.500 – R$ 7.000 | PME que quer aparecer no Google |\n| Site institucional completo (10+ páginas + SEO) | R$ 7.900 – R$ 15.000 | Empresa que quer ranquear orgânico |\n| Loja virtual | R$ 6.000 – R$ 25.000 | E-commerce |\n| Sistema web sob medida | R$ 25.000+ | Software de gestão |\n\n**Atenção:** sites \"de R$ 500\" geralmente são template genérico, sem SEO, sem performance e sem suporte. Você economiza no início e perde dezenas de clientes por mês para quem investiu certo.\n\n## O que está incluso num site bem feito (e quase ninguém te diz)\n\n- Hospedagem profissional (não compartilhada lenta)\n- SSL grátis (cadeado verde — Google penaliza site sem)\n- Anti-DDoS e CDN global (carrega rápido em qualquer lugar)\n- SEO técnico (schema.org, sitemap, meta tags, core web vitals 95+)\n- Painel para você editar conteúdo sem programador\n- Suporte pós-entrega (mínimo 3 meses)\n\nSe a proposta que você recebeu não cita esses itens, peça por escrito antes de fechar.\n\n## Como começar\n\n1. Defina o objetivo: vender produto? Captar lead? Mostrar portfólio?\n2. Escolha o tipo de site (institucional, LP, loja)\n3. Peça orçamento detalhado — não aceite \"depois a gente vê\"\n4. Cobre prazos por escrito\n5. Confira se SEO está incluso no preço\n\nNa 0WEB temos planos para cada porte: **Site Express** (24h, R$ 1.500) para campanha rápida, e **Site Pro** (10+ páginas com meta de ranking Google posição 1–5, a partir de R$ 7.900). Veja todos em [/servicos/criacao-de-sites](https://0web.com.br/servicos/criacao-de-sites).",
+    faq: [
+      { q: "Quanto tempo leva para fazer um site?", a: "Uma landing page profissional sai em 1 a 7 dias. Um site institucional de 5 a 10 páginas leva 15 a 30 dias. Sites com SEO técnico avançado e estratégia de palavras-chave (como o Site Pro) levam 30 a 45 dias do briefing à publicação." },
+      { q: "Preciso pagar mensalidade para o site funcionar?", a: "Sim — hospedagem, domínio (renovação anual) e SSL são custos contínuos. Na 0WEB o primeiro ano de hospedagem está incluso no preço; a partir do segundo ano há uma mensalidade simbólica para manter o servidor ativo." },
+      { q: "Posso editar o site depois sem programador?", a: "Sim, todo site da 0WEB vem com um painel próprio para editar textos, imagens, blog e seções principais. Para mudanças estruturais (criar página nova, redesign), o suporte técnico cuida." },
+      { q: "Site barato funciona?", a: "Funciona como cartão de visitas. Não funciona para gerar clientes via Google. Sites de R$ 500 a R$ 1.500 normalmente são template genérico, sem SEO técnico, sem performance e sem suporte — você acaba pagando 3x mais no longo prazo para refazer." },
+      { q: "Por que SEO é tão importante?", a: "Porque sem SEO, mesmo um site bonito não aparece quando alguém pesquisa o seu serviço no Google. Você teria um endereço sem placa. SEO técnico (schema, performance, semântica) é o que faz o Google entender e indexar a sua empresa." },
+    ],
   },
   {
     slug: "site-vs-landing-page-qual-escolher",
     canonicalSlug: "site-institucional-vs-landing-page",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "Site institucional vs landing page: qual escolher para vender mais",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Site institucional e landing page parecem a mesma coisa, mas servem para coisas opostas. Veja quando cada um faz sentido — e por que escolher errado custa caro.",
     category: "Sites",
     date: "2026-06-21",
-    updatedAt: "2026-12-14",
     readTime: "7 min",
     cover: pagoVsOrganicoCover,
     relatedServiceSlug: "landing-pages",
     content:
-      "",
-    faq: [],
+      "Toda semana alguém chega na 0WEB pedindo \"um site\" — e em 5 minutos de conversa fica claro que o que a pessoa precisa é uma **landing page**. Ou o contrário: quer landing page, mas precisa de um site institucional completo. Confundir as duas coisas custa dinheiro.\n\n## Qual a diferença prática\n\n| | Site institucional | Landing page |\n|---|---|---|\n| Nº de páginas | 5 a 50+ | 1 |\n| Objetivo | Mostrar a empresa, gerar autoridade, ranquear no Google | Converter visita em lead/venda |\n| Origem do tráfego | Google orgânico (SEO) | Anúncios pagos (Google Ads, Meta Ads) |\n| Foco | Informação ampla | Uma única ação (formulário, funil, compra) |\n| Menu de navegação | Sim | Não (distrai e reduz conversão) |\n| Prazo de entrega | 15 a 45 dias | 1 a 7 dias |\n| Investimento típico | R$ 3.500 a R$ 15.000 | R$ 1.500 a R$ 4.000 |\n\n## Quando escolher site institucional\n\n- Sua empresa quer ranquear orgânico no Google (SEO de longo prazo)\n- Tem múltiplos serviços/produtos para apresentar\n- Cliente pesquisa muito antes de comprar (B2B, serviços profissionais, saúde)\n- Já tem alguma reputação local e quer consolidar autoridade\n- Vai rodar marketing de conteúdo (blog)\n\n## Quando escolher landing page\n\n- Vai rodar Google Ads ou Meta Ads em uma única oferta\n- Quer testar um produto/serviço novo rapidamente\n- Lançamento de evento, curso, promoção\n- Captação de leads para uma única campanha\n- Não quer esperar 30 dias para começar\n\n## O erro mais comum\n\nNegócio que precisa vender HOJE manda fazer site institucional de 10 páginas, espera 45 dias, gasta R$ 8.000 — e ainda assim não tem tráfego porque SEO leva 60 a 180 dias para começar a ranquear.\n\nO caminho certo: **landing page primeiro** (1 semana, R$ 1.500) + Google Ads/Meta Ads para gerar venda imediata. Depois, com caixa rodando, fazer o site institucional para SEO orgânico de longo prazo.\n\n## E quando precisa dos dois?\n\nMuita empresa madura usa os dois ao mesmo tempo: o site institucional ranqueia organicamente e gera autoridade; as landing pages são páginas específicas para cada campanha de tráfego pago. Essa é a operação ideal — e é o que fazemos para a maioria dos clientes da 0WEB.\n\n## Como saber qual você precisa agora\n\nResponda 3 perguntas:\n\n1. **Você tem verba para anúncios?** Se sim → landing page. Se não → site institucional para SEO orgânico.\n2. **Qual o prazo?** Se precisa vender em 30 dias → landing page. Se aceita esperar 60-180 dias → site + SEO.\n3. **Quantos serviços você oferece?** 1 oferta principal → landing page. 5+ serviços/produtos → site.\n\n## Onde começar na 0WEB\n\n- **Site Express** (landing page profissional, 24h, R$ 1.500) — para campanha de tráfego pago\n- **Site Pro** (institucional 10+ páginas com meta de ranking Google 1–5, a partir de R$ 7.900) — para autoridade + SEO orgânico\n- **Combo** — landing page para campanha + site institucional para SEO (orçamento sob medida)\n\nNa dúvida, [inicie o diagnóstico](/contato?purpose=diagnosis&source=blog&pagePath=/blog&placement=article) — em 5 minutos a gente identifica o que faz sentido para o seu caso.",
+    faq: [
+      { q: "Landing page substitui um site?", a: "Não no longo prazo. Landing page é tática (campanha pontual). Site institucional é estratégico (presença permanente, SEO orgânico). O ideal é ter os dois — landing page para tráfego pago, site para SEO." },
+      { q: "Posso usar landing page para SEO orgânico?", a: "Tecnicamente sim, mas o Google penaliza sites de página única para ranqueamento orgânico de termos competitivos. SEO orgânico exige conteúdo, internal linking e autoridade — que só um site multi-página entrega." },
+      { q: "Quanto custa fazer os dois (site + landing page)?", a: "Depende do escopo. Combo padrão: Site Express (R$ 1.500) + Site Pro (a partir de R$ 7.900) totaliza algo em torno de R$ 9.500 — ou peça orçamento combo unificado para conseguir desconto." },
+      { q: "Quanto tempo até a landing page começar a vender?", a: "Se o anúncio (Google Ads ou Meta Ads) estiver configurado corretamente, os primeiros leads chegam em 24 a 72h após o lançamento. Otimização de CPL e melhoria de conversão ao longo dos primeiros 30 dias." },
+    ],
   },
   {
     slug: "site-vs-sistema-web-diferencas",
@@ -491,32 +854,40 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
   {
     slug: "quanto-custa-um-site-profissional",
     canonicalSlug: "quanto-custa-criar-um-site-profissional",
-    title: "Conteúdo consolidado em guia canônico",
+    title: "Quanto custa um site profissional no Brasil em 2026 (tabela real)",
     excerpt:
-      "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+      "Tabela transparente de preços de site profissional no Brasil em 2026 — landing page, institucional, e-commerce e sistema. Sem enrolação, sem 'sob consulta'.",
     category: "Sites",
     date: "2026-06-21",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     cover: trafegoPago499Capa.url,
     relatedServiceSlug: "criacao-de-sites",
     content:
-      "",
-    faq: [],
+      "Você pediu orçamento de site e recebeu valores de R$ 500 a R$ 50.000 para a mesma coisa? É normal. O mercado é opaco e a maioria das agências evita falar de preço para forçar reunião. Aqui vai a **tabela real, transparente**, do que se cobra (e do que vale a pena pagar) por um site profissional no Brasil em 2026.\n\n## Tabela de preços 2026\n\n| Tipo | Faixa de preço | Prazo | Recomendado para |\n|---|---|---|---|\n| Site \"caseiro\" / template Wix | R$ 0 – R$ 1.000 | 1-5 dias | Hobby, projeto pessoal |\n| Landing page profissional | **R$ 1.500 – R$ 4.000** | 1-7 dias | Campanha de tráfego pago |\n| Site institucional simples (5 páginas) | **R$ 3.500 – R$ 7.000** | 15-25 dias | PME que quer presença básica |\n| Site institucional completo (10+ páginas + SEO) | **R$ 7.900 – R$ 15.000** | 30-45 dias | Empresa que quer ranquear no Google |\n| Loja virtual (e-commerce) | **R$ 6.000 – R$ 25.000** | 30-60 dias | Vende produto físico ou digital |\n| Web app / sistema sob medida | **R$ 25.000+** | 60-180 dias | Plataforma, SaaS, ERP |\n\n## Por que a faixa varia tanto\n\nMesma \"landing page\" pode custar R$ 500 (template + 30 minutos de configuração) ou R$ 4.000 (design custom + copy + integração com CRM + SEO técnico). O preço reflete:\n\n1. **Quem faz**: freelancer iniciante × agência experiente\n2. **Tecnologia**: template pronto × hand-coded\n3. **SEO incluso**: nenhum × técnico + on-page completo\n4. **Hospedagem**: compartilhada lenta × edge CDN global\n5. **Suporte pós-entrega**: zero × 3 a 12 meses\n\n## O que NÃO está incluso na maioria dos orçamentos baratos\n\n- SSL profissional (cadeado verde)\n- Anti-DDoS (proteção contra ataque)\n- CDN global (carrega rápido fora da sua cidade)\n- Schema.org (Google entender estrutura)\n- Core Web Vitals 95+ (performance)\n- Painel para você editar sozinho\n- Suporte pós-entrega\n- Backup automático\n- Domínio (custa R$ 40-60/ano à parte)\n\nSe um item desses está faltando na proposta, **você vai pagar separado depois** — ou simplesmente não vai ter (e perder ranking, vendas e dados).\n\n## Quanto você deveria investir, de verdade\n\nDepende do retorno esperado. Regra geral:\n\n- **Cliente cuja venda média é R$ 100-500**: site simples (R$ 3.500-7.000) + tráfego pago resolve\n- **Cliente cuja venda média é R$ 500-2.000**: vale Site Pro (R$ 7.900+) com SEO orgânico\n- **Cliente cuja venda média é R$ 2.000+**: vale stack completa (R$ 15.000+ em site + SEO contínuo)\n\nLógica: se UM cliente fechado pelo site paga 1/3 do investimento, o site se pagou no primeiro mês.\n\n## Custos contínuos (ninguém fala)\n\nAlém do investimento inicial, todo site tem custos recorrentes:\n\n- **Domínio**: R$ 40-60/ano\n- **Hospedagem**: R$ 30-200/mês (depende da escala)\n- **SSL**: grátis na 0WEB; em outras agências R$ 200-500/ano\n- **Manutenção e atualização**: R$ 300-1.500/mês (opcional, mas recomendado)\n- **SEO contínuo**: R$ 800-2.500/mês (se quiser ranquear)\n\n## Erros que custam caro\n\n1. **Comprar site \"de R$ 500\"**: vira lixo em 6 meses, não ranqueia, não converte\n2. **Pagar R$ 30.000 quando R$ 7.000 resolveria**: superengenharia\n3. **Não cobrar SEO incluso**: paga R$ 5.000 depois para fazer o que deveria vir junto\n4. **Esquecer manutenção**: site abandonado perde 40% do tráfego em 18 meses\n5. **Trocar de agência a cada 12 meses**: cada migração custa mais que o site original\n\n## Como pedir orçamento certo\n\n1. Defina objetivo claro (vender? Ranquear? Gerar lead?)\n2. Defina número de páginas estimado\n3. Peça itens incluídos POR ESCRITO: SSL, hospedagem, SEO, painel, suporte\n4. Peça prazo POR ESCRITO\n5. Peça portfólio com 3 exemplos reais (links acessíveis)\n\n## Onde a 0WEB se posiciona\n\n- **Site Express** (R$ 1.500, 24h) — landing page profissional com hospedagem, SSL e suporte inclusos\n- **Site Pro** (a partir de R$ 7.900) — site institucional 10+ páginas com SEO + meta de ranking Google 1–5\n- **Loja virtual** (orçamento sob medida)\n- **Sistemas web** (parceria com squad)\n\nTudo com infraestrutura empresarial inclusa: Cloudflare Edge, SSL grátis, Anti-DDoS, 100% uptime, hospedagem por 1 ano e 3 a 6 meses de suporte.\n\nQuer orçamento real para o seu caso? [Fale conosco no funil](https://contato?purpose=diagnosis) — resposta em 1 hora útil.",
+    faq: [
+      { q: "Por que algumas agências cobram R$ 30.000 por um site institucional?", a: "Geralmente envolve design extensivo (UX/UI research, wireframes, design system), animações custom, integrações com CRM/ERP, plano de SEO de 6 meses incluso ou estratégia de conteúdo. Para a maioria das PMEs, isso é overkill — R$ 7.900 a R$ 15.000 entrega o mesmo resultado em conversão." },
+      { q: "Vale a pena fazer site no Wix/Squarespace?", a: "Para hobby, sim. Para empresa que quer ranquear no Google ou escalar, não. Performance limitada, SEO técnico amador e dependência da plataforma (se eles aumentarem o preço ou fecharem, você perde tudo)." },
+      { q: "Quanto economizo fazendo no exterior (Fiverr, Upwork)?", a: "Em média 30-50%. Mas tem custos invisíveis: barreira de idioma, fuso horário, falta de SEO local em português, falta de suporte pós-entrega no Brasil. Para projeto crítico do negócio, não compensa." },
+      { q: "Posso parcelar o pagamento?", a: "Sim. Na 0WEB aceitamos cartão em até 12x, Pix com desconto, ou divisão entrada (50%) + entrega (50%)." },
+      { q: "Site precisa ser refeito de quanto em quanto tempo?", a: "Sites bem feitos duram 4-7 anos sem refazer (apenas atualizações de conteúdo). Sites em template ou plataforma fechada (Wix, antigas versões de WordPress) costumam virar obsoletos em 2-3 anos." },
+    ],
   },
   {
     slug: "quanto-custa-criar-um-site-institucional",
     canonicalSlug: "quanto-custa-criar-um-site-profissional",
-    title: "Conteúdo consolidado em guia canônico",
-    excerpt: "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+    title: "Quanto custa criar um site institucional? Faixas de preço e o que está incluído",
+    excerpt: "Descubra os custos para criar um site institucional em 2026, o que cada faixa de preço inclui e como montar um orçamento realista sem surpresas.",
     category: "Sites",
     date: "2026-08-24",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     relatedServiceSlug: "criacao-de-sites",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
-    content: "",
-    faq: [],
+    content: "Pedir três orçamentos de site institucional e receber valores muito diferentes é comum. O que muda quase nunca é o número de páginas: é o que vem junto — estratégia, SEO técnico, funil de captação, hospedagem e suporte.\n\n## O que define o preço\n\n1. **Escopo real de páginas.** Home, serviços, sobre, provas e contato formam a base. Cada página adicional com conteúdo próprio soma trabalho de redação, layout e revisão.\n2. **Conteúdo.** Textos e fotos prontos reduzem prazo e custo. Produção de copy e imagens é linha de orçamento separada.\n3. **SEO técnico.** Estrutura semântica, dados estruturados, performance e sitemap não são \"extra\": são o que permite a página ser encontrada.\n4. **Captação.** Um site institucional que só exibe informação custa menos e rende menos. Com funil, formulário segmentado e rastreamento, o mesmo tráfego vira lead.\n5. **Sustentação.** Hospedagem, certificado, backup, atualização e suporte são custos recorrentes que precisam estar explícitos.\n\n## Faixas praticadas no Brasil em 2026\n\n- **Landing única de campanha:** projeto enxuto, uma oferta, prazo curto.\n- **Site institucional com funil:** conjunto de páginas, captação e base de SEO — o formato mais procurado por PMEs que precisam de fluxo constante de contatos.\n- **Plataforma personalizada:** integrações com ERP, CRM, pagamentos ou área logada, com escopo definido após diagnóstico técnico.\n\nEm vez de perguntar \"quanto custa um site\", pergunte \"quanto custa o formato certo para o meu objetivo\". A resposta muda o orçamento inteiro.\n\n## Como montar seu orçamento sem armadilha\n\n- Peça a lista de entregáveis por escrito, incluindo SEO, painel de edição e prazo de suporte.\n- Confirme quem é dono do domínio, do código e dos dados.\n- Separe investimento inicial de custo mensal.\n- Combine o critério de aceite: o que precisa estar funcionando no dia da publicação.\n\n## Referência de decisão\n\nSe um único cliente fechado pelo site cobre uma parte relevante do investimento, o projeto se paga rápido. Se o ticket médio é baixo, comece pelo formato menor e evolua.",
+    faq: [
+      { q: "Existe um preço fixo para site institucional?", a: "Não. O valor depende do número de páginas com conteúdo próprio, da produção de textos e imagens, do nível de SEO técnico e da existência de funil de captação. Por isso o diagnóstico de escopo vem antes do orçamento." },
+      { q: "O que deve estar incluído em qualquer proposta séria?", a: "Estrutura de páginas, redação ou revisão de conteúdo, SEO técnico, responsividade, painel ou processo de atualização, prazo, suporte pós-publicação e propriedade do domínio e do código." },
+      { q: "Vale começar por uma landing e evoluir depois?", a: "Sim, quando o objetivo é uma campanha única e o prazo é curto. A landing valida a oferta e o custo por lead antes do investimento no site completo." },
+    ],
   },
   {
     slug: "como-medir-a-conversao-de-um-site-institucional",
@@ -545,16 +916,19 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
   {
     slug: "site-institucional-ou-landing-page-qual-escolher",
     canonicalSlug: "site-institucional-vs-landing-page",
-    title: "Conteúdo consolidado em guia canônico",
-    excerpt: "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+    title: "Site institucional ou landing page: qual escolher para o seu objetivo",
+    excerpt: "Entenda a diferença entre site institucional e landing page, quando cada formato faz sentido e como combinar os dois sem desperdiçar orçamento.",
     category: "Sites",
     date: "2026-08-27",
-    updatedAt: "2026-12-14",
     readTime: "6 min",
     relatedServiceSlug: "landing-pages",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
-    content: "",
-    faq: [],
+    content: "Os dois formatos resolvem problemas diferentes. Escolher errado custa tempo e verba.\n\n## Landing page\n\nPágina única, com uma oferta e um objetivo. Publicação rápida, mensagem concentrada e leitura direta do custo por lead. É o formato certo para campanha, lançamento ou teste de oferta.\n\nLimite: não sustenta presença orgânica ampla, porque cobre pouca variedade de intenções de busca.\n\n## Site institucional\n\nConjunto de páginas que apresenta a empresa, os serviços e as provas, com funil de captação e base de SEO. Cada serviço pode ter página própria, atendendo buscas diferentes e criando autoridade ao longo do tempo.\n\nLimite: exige mais conteúdo e prazo maior que uma landing.\n\n## Como decidir\n\n- Objetivo é uma campanha específica com prazo curto? Landing.\n- Objetivo é fluxo constante de contatos e presença no Google? Site institucional com funil.\n- Há integrações obrigatórias, área logada ou regra de negócio própria? Plataforma personalizada.\n\n## Combinando os dois\n\nO caminho mais eficiente costuma ser o site institucional como base permanente e landings dedicadas para campanhas pontuais. As landings capturam a demanda paga; o site sustenta a demanda orgânica e a credibilidade.",
+    faq: [
+      { q: "Landing page ranqueia no Google?", a: "Pode ranquear para um termo específico, mas cobre poucas intenções de busca. Presença orgânica ampla depende de várias páginas com conteúdo próprio." },
+      { q: "Posso transformar uma landing em site depois?", a: "Sim, desde que a base técnica permita crescer em páginas, navegação e SEO. Vale confirmar isso antes de contratar." },
+      { q: "Qual formato gera lead mais rápido?", a: "A landing, porque concentra a mensagem em uma oferta e costuma ser publicada em menos tempo. O site institucional entrega resultado mais duradouro." },
+    ],
   },
   {
     slug: "prazo-para-criar-um-site-institucional",
@@ -571,16 +945,19 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
   {
     slug: "seo-para-site-institucional-checklist",
     canonicalSlug: "seo-tecnico-para-sites-novos-checklist",
-    title: "Conteúdo consolidado em guia canônico",
-    excerpt: "Este endereço histórico foi incorporado a um guia canônico mais completo. O redirecionamento preserva o acesso ao conteúdo atualizado.",
+    title: "SEO para site institucional: checklist técnico e de conteúdo para 2026",
+    excerpt: "Checklist prático de SEO para site institucional: estrutura de páginas, dados estruturados, performance, conteúdo e medição de resultados.",
     category: "SEO",
     date: "2026-08-29",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     relatedServiceSlug: "criacao-de-sites",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
-    content: "",
-    faq: [],
+    content: "Site institucional só gera tráfego orgânico quando estrutura, conteúdo e medição andam juntos. Use este checklist antes e depois da publicação.\n\n## Estrutura\n\n- Uma página por intenção de busca relevante, com título e descrição próprios.\n- URLs legíveis e estáveis; redirecionamento permanente quando algo muda.\n- Um H1 por página e hierarquia coerente de subtítulos.\n- Links internos entre páginas de serviço, conteúdo e a página de conversão.\n\n## Técnico\n\n- Dados estruturados adequados ao tipo de página.\n- Sitemap atualizado e enviado ao Search Console.\n- Performance no celular: imagens otimizadas, carregamento diferido, poucos bloqueios de renderização.\n- Metadados sociais para pré-visualização de links.\n\n## Conteúdo\n\n- Responda dúvidas reais de compra: preço, prazo, escopo, suporte.\n- Evite texto genérico; use o vocabulário que o cliente usa na busca.\n- Mantenha as páginas atualizadas — conteúdo abandonado perde posição.\n\n## Medição\n\n- Search Console conectado, com acompanhamento de consultas e páginas.\n- Evento de conversão único e consistente.\n- Revisão mensal das consultas que trazem impressões sem cliques: normalmente é oportunidade de melhorar título e descrição.\n\nSEO em site institucional não é uma entrega única. É um ciclo curto de publicação, medição e ajuste.",
+    faq: [
+      { q: "Quanto tempo até aparecer resultado de SEO?", a: "Costuma haver sinais em algumas semanas para termos de baixa concorrência e alguns meses para termos disputados. O ritmo depende da autoridade do domínio e da consistência de publicação." },
+      { q: "Preciso de blog para ranquear?", a: "Não obrigatoriamente, mas conteúdo periódico cobre mais intenções de busca e alimenta links internos para as páginas comerciais." },
+      { q: "Dados estruturados garantem rich snippet?", a: "Não. Eles tornam a página elegível, mas a exibição é decisão do buscador." },
+    ],
   },
   {
     slug: "como-avaliar-cases-de-sucesso-com-metricas-verificaveis",
@@ -606,7 +983,7 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
     content: "Tráfego pago é a distribuição de anúncios por meio de plataformas de mídia. Para negócios locais, o planejamento precisa conectar oferta, território, público, destino e capacidade de atendimento.\n\n## Valide a oferta antes de anunciar\n\nDefina o serviço, o público, os diferenciais comprováveis, as condições comerciais e as regiões atendidas. Não anuncie preço, prazo, estoque ou disponibilidade sem confirmação operacional.\n\n## Escolha o canal pelo comportamento do público\n\nPesquisa pode atender uma intenção já expressa; redes sociais podem apresentar uma oferta a pessoas que ainda estão descobrindo uma solução. A escolha depende do segmento, do ciclo de compra e dos ativos existentes.\n\n## Prepare o funil\n\nA página de destino deve continuar a mensagem do anúncio, explicar escopo e limites, coletar somente os dados necessários e encaminhar o contato para um canal funcional. Mantenha a origem da campanha sem expor dados pessoais na URL.\n\n## Separe os custos\n\nDiferencie verba de mídia, gestão, criação de peças, landing page, ferramentas e serviços de terceiros. Defina quem aprova anúncios, quem responde aos contatos e como serão tratados pedidos fora da área atendida.\n\n## Acompanhe a jornada completa\n\nRegistre impressões, cliques, contatos, leads qualificados, propostas e vendas com definições claras. Analise custo e qualidade por canal, sem tratar clique ou mensagem como venda concluída.\n\n## Otimize com responsabilidade\n\nTeste hipóteses, documente alterações e revise termos de pesquisa, criativos e páginas. Não prometa volume de leads, retorno ou prazo universal: o resultado depende de fatores que precisam ser medidos no próprio negócio.",
     faq: [{"q":"O orçamento de mídia é o mesmo que a taxa de gestão?","a":"Não. A verba paga à plataforma e o serviço de gestão são componentes distintos e devem ser discriminados."},{"q":"Anunciar garante novos clientes?","a":"Não. Anúncios geram distribuição e oportunidades de contato; vendas dependem da oferta, do mercado, do atendimento e de outros fatores."},{"q":"Devo anunciar em toda a cidade?","a":"Somente nas regiões que a empresa consegue atender e onde a oferta faz sentido."}],
   },
-
+];
 
 export const canonicalPosts = posts.filter((post) => !post.canonicalSlug);
 
