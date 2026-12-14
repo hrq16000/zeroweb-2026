@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
@@ -8,7 +8,7 @@ import { persistLead } from "@/lib/persistence";
 import { ThankYouModal } from "@/components/site/ThankYouModal";
 import { getLeadAttribution, attributionToEventParams } from "@/lib/lead-attribution";
 import { saveAttributionSnapshot } from "@/lib/lead-attribution-snapshot";
-import { getIpGeo, requestGpsThenFallback, formatLocation, type GeoInfo } from "@/lib/geo-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { GpsConsentModal, getStoredGpsDecision } from "@/components/site/GpsConsentModal";
 
 const schema = z.object({
@@ -45,25 +45,20 @@ export function ContactFormWhatsApp({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [geo, setGeo] = useState<GeoInfo | null>(null);
+  const { location, status: locationStatus, requestGpsFallback } = useGeoLocation();
   const [gpsStatus, setGpsStatus] = useState<"idle" | "asking" | "ok" | "denied">("idle");
   const [gpsConsentOpen, setGpsConsentOpen] = useState(false);
   const [consent, setConsent] = useState(false);
   const shouldUseModal = useModal ?? !redirectTo;
 
-  // Subliminal IP geo on mount
-  useEffect(() => {
-    void getIpGeo().then((g) => { if (g) setGeo(g); });
-  }, []);
-
   const performGps = async () => {
     setGpsStatus("asking");
-    const g = await requestGpsThenFallback();
-    if (g) { setGeo(g); setGpsStatus(g.source.includes("gps") ? "ok" : "denied"); }
-    else setGpsStatus("denied");
+    const detected = await requestGpsFallback();
+    setGpsStatus(detected ? "ok" : "denied");
   };
 
   const askGps = () => {
+    if (location || locationStatus !== "resolved") return;
     const prev = getStoredGpsDecision();
     if (prev === "granted") { void performGps(); return; }
     setGpsConsentOpen(true);
@@ -129,16 +124,15 @@ export function ContactFormWhatsApp({
               utm_content: attr.utm_content,
               gclid: attr.gclid,
               fbclid: attr.fbclid,
-              geo_city: geo?.city,
-              geo_region: geo?.region,
-              geo_country: geo?.country,
-              geo_lat: geo?.latitude,
-              geo_lng: geo?.longitude,
-              geo_source: geo?.source,
+              geo_city: location?.city,
+              geo_region: location?.state,
+              geo_country: location ? "BR" : undefined,
+              geo_municipality_ibge_id: location?.id,
+              geo_source: location?.source,
             },
           });
           const ctaUrl = `${ORIGIN}${content.finalCtaTo}`;
-          const loc = formatLocation(geo);
+          const loc = location ? `${location.city}/${location.state}` : "";
           const interest = defaultMessage.replace(/\.$/, "");
           const lines = [
             `Olá! Sou ${d.name}.`,
@@ -213,10 +207,14 @@ export function ContactFormWhatsApp({
         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-primary" />
-            {geo?.city ? <>Detectamos <strong className="text-foreground">{formatLocation(geo)}</strong></> : <>Localização não detectada</>}
-            {geo?.source.includes("gps") && <span className="ml-1 text-emerald-600">· confirmado por GPS</span>}
+            {location
+              ? <>Região <strong className="text-foreground">{location.city}/{location.state}</strong></>
+              : locationStatus === "resolving"
+                ? <>Detectando município e UF…</>
+                : <>Localização não detectada</>}
+            {location?.source === "gps" && <span className="ml-1 text-emerald-600">· confirmado por GPS</span>}
           </span>
-          {gpsStatus !== "ok" && (
+          {!location && locationStatus === "resolved" && gpsStatus !== "ok" && (
             <button type="button" onClick={askGps} className="underline hover:text-primary" aria-label="Confirmar localização por GPS">
               {gpsStatus === "asking" ? "Localizando…" : "Confirmar por GPS"}
             </button>
