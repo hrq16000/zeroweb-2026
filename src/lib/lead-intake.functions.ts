@@ -207,7 +207,16 @@ const homeChatbotLeadSchema = z.object({
   profile: z.string().max(120).nullable().optional(),
   deadline: z.string().max(120).nullable().optional(),
   consent: z.literal(true),
-  attribution: z.record(z.string(), z.string().max(500)).optional(),
+  attribution: z.object({
+    page_path: z.string().max(1000),
+    page_url: z.string().max(2000),
+    referrer: z.string().max(2000).optional(),
+    utm_source: z.string().max(500),
+    utm_medium: z.string().max(500),
+    utm_campaign: z.string().max(500),
+    utm_term: z.string().max(500).optional(),
+    utm_content: z.string().max(500).optional(),
+  }).optional(),
   sourceUrl: z.string().max(2000).optional(),
   geoLocation: z.object({
     city: z.string().trim().min(2).max(120),
