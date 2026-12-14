@@ -55,4 +55,4 @@ jobs:
             seo-reports/doce-coracao-visual/*
             tests/visual/baseline/panificadora-doce-coracao-santo-antonio-*.png
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 2
