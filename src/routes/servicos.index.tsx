@@ -10,6 +10,7 @@ import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { parseCampaignSearch, type CampaignSearch } from "@/lib/site-config";
 import { COMMERCIAL_SCOPE_RULE, normalizeCatalogText } from "@/lib/service-commercial-scope";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 
 const ServicesWebMcpRegistration = lazy(() =>
   import("@/components/site/ServicesWebMcpRegistration").then(({ ServicesWebMcpRegistration }) => ({ default: ServicesWebMcpRegistration })),
@@ -253,6 +254,22 @@ function ServicosHub() {
               <Link to="/presenca-web-essencial" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                 Ver serviço <ArrowRight className="h-4 w-4" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="pb-6 sm:pb-8" aria-labelledby="geo-featured-title" data-geo-crosslink="services-catalog">
+          <div className="mx-auto max-w-6xl px-5 lg:px-8">
+            <div className="flex flex-col gap-5 rounded-3xl border border-cyan-500/25 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-5 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Estratégia em destaque · SEO e IA</p>
+                <h2 id="geo-featured-title" className="mt-2 text-2xl font-bold tracking-tight">GEO Intelligence 360°</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-200">Conecte pesquisa, conteúdo e referências públicas para preparar a presença digital da sua empresa para experiências de busca com inteligência artificial.</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <a href={geoCampaignHref("services-catalog")} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-cyan-100">Conhecer estratégia</a>
+                <a href={geoFunnelHref("services-catalog")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-200 hover:text-cyan-100">Preencher briefing</a>
+              </div>
             </div>
           </div>
         </section>

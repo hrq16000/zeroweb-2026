@@ -62,3 +62,13 @@ O GSC ainda lista submissões antigas de `sitemap-blog.xml`, `sitemap-skyscraper
 A leitura foi realizada pela conexão Advanced GSC (plano Free, somente leitura). A conexão GSC Wizard está sem assinatura ativa; portanto, a submissão/remoção de sitemaps não foi executada pelo conector. Após a publicação, executar essa etapa no Search Console ou reativar a integração de escrita.
 
 **Regra:** sitemap é descoberta, não garantia de indexação. Priorizar conteúdo útil, links internos rastreáveis, canonical, HTTP 200, index,follow e inspeção posterior das páginas proprietárias.
+
+
+## R4 — Interligação GEO e navegação contextual (14/12/2026)
+
+- A página independente `/posicionamento-ia` recebe breadcrumb visual, BreadcrumbList JSON-LD e navegação contextual para Home, Soluções, SEO e Conteúdo, Inteligência Artificial, catálogo e briefing.
+- O funil `/funil-geo-intelligence-360` recebe breadcrumb visual e estruturado, com retorno explícito à apresentação e caminhos para serviços, categorias e soluções. Continua `noindex,nofollow` por ser etapa de conversão.
+- Home, catálogo de serviços, categorias SEO/IA, hub de soluções e páginas de serviços relacionados passam a apontar para a campanha e/ou briefing com UTMs internos consistentes.
+- As categorias SEO/IA reutilizam o breadcrumb visual já centralizado pelo layout `/servicos`; não duplicar o componente.
+- Os links de campanha mantêm a apresentação como destino indexável; o briefing permanece fora do sitemap.
+- Não há promessa de ranking/citação em IA. O texto mantém GEO como estratégia complementar ao SEO.

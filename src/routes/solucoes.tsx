@@ -8,6 +8,7 @@ import { ServiceImageFallback } from "@/components/site/ServiceImageFallback";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { MotionReveal, MotionScope } from "@/components/motion";
 import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -326,6 +327,21 @@ function SolucoesPage() {
                     </MotionReveal>
                   );
                 })}
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="solutions-geo-title" className="bg-[#0a1b31] px-5 py-12 text-white sm:px-8 sm:py-16" data-geo-crosslink="solutions-hub">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-cyan-200"><Sparkles className="size-4" /> Visibilidade nas buscas com IA</span>
+                <h2 id="solutions-geo-title" className="mt-3 font-display text-3xl font-semibold tracking-[-.04em] sm:text-4xl">GEO Intelligence 360°</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Uma frente especializada que conecta estratégia, perguntas do mercado, conteúdo e referências públicas para organizar a presença da sua empresa nas experiências de busca com inteligência artificial.</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <a href={geoCampaignHref("solutions-hub")} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">Conhecer estratégia</a>
+                <a href={geoFunnelHref("solutions-hub")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-200 hover:text-cyan-100">Preencher briefing</a>
+                <Link to="/servicos/categoria/seo" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-white/50">SEO e Conteúdo</Link>
               </div>
             </div>
           </section>
