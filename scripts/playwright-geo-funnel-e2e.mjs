@@ -118,6 +118,7 @@ try {
   await page.locator("#geo-city").fill("Bom Jesus");
   await page.getByRole("listbox").waitFor({ state: "visible", timeout: 15000 });
   await page.keyboard.press("Escape");
+  await page.getByRole("listbox").waitFor({ state: "hidden", timeout: 5000 });
   assert.equal(await page.getByRole("listbox").count(), 0);
 
   // Restore the verified IP suggestion before testing back/forward preservation.
