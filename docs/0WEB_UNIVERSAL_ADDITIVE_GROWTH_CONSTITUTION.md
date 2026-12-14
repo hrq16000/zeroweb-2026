@@ -449,3 +449,37 @@ Mais autonomia.
 Mais qualidade.
 
 Sem transformar evolução em apagamento.
+
+
+---
+
+## Adendo normativo — localidade automática e CTA contextual (14/12/2026)
+
+### Localidade automática, seleção e semântica
+
+A localização do visitante deve ser resolvida automaticamente desde a entrada no portal, sem exigir que a pessoa digite cidade e UF ou selecione manualmente um estado que já possa ser determinado com segurança.
+
+- Detectar a região por GeoIP/rede/edge quando houver sinal confiável.
+- Resolver **cidade + UF como um único par canônico**, validado contra o catálogo municipal oficial do IBGE e acompanhado do identificador municipal.
+- Quando a localidade do visitante for pertinente ao campo, preencher e deixar a cidade/UF **previamente selecionadas** no primeiro momento útil da interface.
+- Em campos que perguntam onde a empresa atende, usar a localidade detectada do visitante como valor inicial já selecionado, mas manter o campo editável para a empresa escolher outra cidade ou região.
+- A localização do visitante não comprova sede, endereço nem cobertura operacional da empresa. Não inferir esses dados a partir do IP.
+- Em endereço de entrega, sugerir/preencher apenas município e UF; nunca inventar rua, número, bairro ou CEP. Os demais dados e a confirmação continuam explícitos.
+- Uma escolha ou correção manual confirmada tem precedência sobre a detecção em segundo plano e não pode ser sobrescrita silenciosamente.
+- GPS é último recurso: não solicitar permissão ao carregar a página, ao rolar ou ao abrir um formulário. Só oferecer a ação quando GeoIP não resolver a localidade e houver necessidade real.
+- Nunca usar cidade aleatória, cidade sem UF coerente ou pares incompatíveis.
+
+O servidor deve validar novamente o par município/UF e o identificador IBGE antes de aceitar cadastros, leads, cobertura, pedidos ou qualquer dado operacional.
+
+### Destino universal dos CTAs
+
+Todo CTA deve ter um destino contextual válido, limitado a duas classes:
+
+1. **Navegação informativa/comercial:** página específica e relevante de serviço, produto, categoria ou solução.
+2. **Conversão:** funil próprio e dedicado à intenção daquela página, serviço ou produto.
+
+É proibido usar uma página genérica de contato (incluindo `/contato`) como destino padrão de CTA. Não criar novos CTAs que levem a essa página. O contato deve acontecer dentro do fluxo contextual, com o serviço/intenção já identificados e sem obrigar a pessoa a recomeçar a solicitação.
+
+CTAs de conversão devem preservar a origem, a rota, os parâmetros de atribuição e os dados já confirmados. O funil não deve repetir perguntas respondidas nem encaminhar para um funil genérico incompatível com a oferta.
+
+Uma rota antiga de contato, se ainda existir, não deve ser usada como destino de CTA. Sua eventual remoção exige auditoria de referências e escopo próprio; esta norma não autoriza apagar rotas automaticamente.

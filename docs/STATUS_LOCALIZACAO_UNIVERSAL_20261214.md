@@ -9,21 +9,33 @@
 
 A política já existe no repositório do Encontre um Técnico e também há regras parciais nos AGENTS de 0WEB e OTI. O problema não é ausência total de decisão: é a falta de adoção uniforme e a divergência entre os contratos e o runtime.
 
-A regra passa a ser obrigatória em todo portal, página, cadastro, formulário, busca, assistente, funil e checkout, respeitando o significado do campo. A região do visitante é detectada silenciosamente por IP/rede quando confiável; cidade e UF são resolvidas como um par canônico; GPS só é solicitado como último recurso e nunca por carregamento ou rolagem automática.
+A regra é obrigatória em todo portal, página, cadastro, formulário, busca, assistente, funil e checkout, respeitando o significado do campo. A região do visitante deve ser detectada silenciosamente por IP/rede quando confiável; cidade e UF são resolvidas como um par canônico e devem ficar **preenchidas e previamente selecionadas** desde a entrada, quando o campo tiver relação com a localidade do visitante. GPS só é solicitado como último recurso e nunca por carregamento ou rolagem automática.
+
+
+### Regra operacional confirmada em R2 pelo responsável
+
+- A cidade e a UF detectadas devem aparecer preenchidas e selecionadas automaticamente; não basta oferecer uma sugestão para o visitante clicar.
+- Quando o campo perguntar onde a empresa atende, iniciar com a cidade/UF do visitante já selecionada, mantendo edição para outra cidade/UF.
+- A localidade do visitante não deve ser confundida com sede ou cobertura real da empresa.
+- Preservar a seleção manual e não sobrescrevê-la por atualização IP posterior.
+- Validar o par completo com o catálogo IBGE no cliente e no servidor.
+- GPS permanece como fallback explícito, nunca como solicitação automática.
 
 ## Inventário confirmado em `main`
 
 ### 0WEB
 
-**Base inspecionada:** `18befad2b846c9814236267a11a3a50b8674c7b1`
+**Base atual inspecionada:** `fcc80774b4e502e64cf83c5764d16de8b7587916` (main, 14/12/2026).
 
-- O formulário da imagem é a etapa 2 de `/funil-geo-intelligence-360`, em `src/routes/funil-geo-intelligence-360.tsx`.
-- A cidade e a UF são dois inputs livres e independentes. A validação aceita uma UF brasileira, mas não verifica se ela corresponde ao município.
-- A rota não chama o helper de localização automática.
-- `src/lib/geo-location.ts` já possui consulta IP (ipwho.is), mas a resposta atual não fornece/valida um código UF canônico para esse formulário e o objeto de sessão inclui latitude/longitude.
-- A implementação GEO deve usar a região IP somente como sugestão inicial para o território da empresa, porque o visitante pode estar em local diferente da sede ou da área real de atendimento. O par deve ser corrigível e validado.
+- `src/components/site/GeoIntelligenceLocationField.tsx` já resolve GeoIP e valida município/UF pelo catálogo IBGE no fluxo GEO dedicado.
+- `src/routes/funil-geo-intelligence-360.tsx` monta esse campo somente na etapa 2 de `/funil-geo-intelligence-360`; a detecção não começa de forma universal na entrada do portal.
+- `src/components/funnel/FunnelRunner.tsx` possui captura de localidade/metadados de sessão, mas não fornece um contexto único que preencha e selecione a cidade/UF em todos os campos visíveis dos demais funis.
+- `src/lib/geo-location.ts` mantém um helper legado separado. Ele não substitui o campo GEO validado nem constitui, sozinho, um contrato universal.
+- A main não possui ainda um resolvedor compartilhado no shell que propague município/UF para todas as páginas, formulários, buscas e funis.
 
-**Correção focal:** trocar cidade/UF independentes por uma seleção atômica de município/UF; inicializar em segundo plano com GeoIP confiável; validar novamente no servidor; não alterar as quatro etapas, a oferta, UTMs, consentimento ou CRM.
+**Implementação necessária em R2:** criar/reutilizar um único contexto de localidade no shell, inicializado silenciosamente por GeoIP; resolver cidade/UF como par IBGE; preencher e selecionar automaticamente os campos pertinentes desde o primeiro momento útil; preservar correção manual; distinguir localidade do visitante de sede/cobertura da empresa; validar novamente no servidor. No campo de área atendida pela empresa, a localidade do visitante é o valor inicial selecionado, mas permanece editável.
+
+A Home `/` e a página `/solucoes` não fazem parte dessa implementação e permanecem protegidas contra alterações nesta campanha.
 
 ### OTI
 
@@ -91,3 +103,8 @@ Frentes independentes, sem editar os mesmos arquivos em paralelo:
 A frente só estará concluída quando os quatro portais resolverem município + UF de forma coerente, automática quando confiável, corrigível e sem prompt de GPS desnecessário; quando os servidores rejeitarem pares incompatíveis; e quando os fluxos preservarem seus objetivos específicos (território empresarial, atendimento técnico ou entrega).
 
 **Estimativa:** 3 rodadas de trabalho, sendo R2 paralelizável em até quatro frentes após as dependências de PR. A R3 é uma rodada própria de integração e homologação; não deve ser misturada à implementação.
+
+
+## Limite de validade do inventário interportais
+
+As seções OTI, Encontre um Técnico e PapeLemi acima preservam o inventário R1 e suas evidências históricas. Elas não foram revalidadas nesta rodada 0WEB; antes de implementar nesses repositórios, confirmar novamente suas respectivas `main`, PRs e contratos. Não tratar os SHAs/estados R1 como estado atual.

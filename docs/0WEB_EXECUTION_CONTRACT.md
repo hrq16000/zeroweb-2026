@@ -129,3 +129,14 @@ Se a tarefa pedir "delivery", "cardápio com pedido", "pizzaria com compra" ou s
 Novo projeto com escopo transacional pode receber `--delivery-transactional` no scaffold para gerar somente um **manifesto de readiness BLOCKED**, sem pedidos, gateway ou loja ativa. `--funnel-type pedido` isoladamente continua registrando intenção de contato. Nunca declarar delivery publicado/homologado a partir de CI geral verde ou preenchimento manual de `PASS`; exigir implementação real de preço/quote/order, banco, painel/cozinha, autorização entre lojas, pagamento conforme configuração e E2E homologado, por estabelecimento. As regras antigas de funil e SEO não são afrouxadas por esta adição.
 
 As 8 rodadas de documentação não equivalem à implementação dos módulos. Não habilitar `orderEnabled` sem autorização de implantação e gate de produção comprovado.
+
+
+## Decisões protegidas de navegação e escopo — 14/12/2026
+
+Aplicar o adendo normativo de localidade e CTA em
+`docs/0WEB_UNIVERSAL_ADDITIVE_GROWTH_CONSTITUTION.md`.
+
+- A Home oficial em `/` é uma superfície protegida: não alterar layout, composição, conteúdo, navegação ou destino de CTA sem autorização expressa e específica. Experimentos de Home devem permanecer em landing isolada, sem substituir a Home.
+- A página `/solucoes` está registrada como pendência de qualidade visual/estrutural. Ela está **congelada nesta campanha**: não editar layout, texto, imagens, menus, CTAs ou estrutura até existir autorização específica para uma frente própria.
+- A rodada de limpeza e alinhamento GEO não autoriza alterações de runtime nessas duas superfícies. Seu escopo é documentação, política de retenção do CI e remoção de artefatos comprovadamente descartáveis.
+- Nenhum CTA deve encaminhar para uma página genérica de contato. Deve navegar para a página específica de serviço/produto ou abrir o funil dedicado, conforme a intenção.
