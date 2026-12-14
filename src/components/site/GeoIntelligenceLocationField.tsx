@@ -43,7 +43,7 @@ export function GeoIntelligenceLocationField({
   variant = "dark",
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
-  const { location, status: locationStatus, setManualLocation, requestGpsFallback } = useGeoLocation();
+  const { location, status: locationStatus, requestGpsFallback } = useGeoLocation();
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
@@ -83,9 +83,8 @@ export function GeoIntelligenceLocationField({
     setSuggestions([]);
     setActiveIndex(-1);
     setLookupFailed(false);
-    setManualLocation(municipality);
     onChangeRef.current({ ...municipality, source: "ibge" });
-  }, [setManualLocation]);
+  }, []);
 
   useEffect(() => {
     if (!edited.current || query.trim().length < 2) {
