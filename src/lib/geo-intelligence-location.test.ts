@@ -61,6 +61,8 @@ describe("GEO Intelligence municipality/UF contract", () => {
       { id: 4106902, city: "Curitiba", state: "PR" },
     ]);
     expect(suggestGeoIntelligenceMunicipalities("palmas/RS", municipalities)).toEqual([]);
+    expect(suggestGeoIntelligenceMunicipalities("Curitiba - XX", municipalities)).toEqual([]);
+    expect(suggestGeoIntelligenceMunicipalities("Curitiba/XX", municipalities)).toEqual([]);
   });
 
   it("normalizes IBGE hierarchy records and ignores malformed values", () => {
