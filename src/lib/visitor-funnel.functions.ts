@@ -1,6 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
+import {
+  verifySubmittedGeoIntelligenceLocation,
+  slugifyGeoIntelligenceCity,
+} from "@/lib/geo-intelligence-location.server";
 
 /**
  * Persistência anônima do pré-lead / funnel session.
@@ -200,21 +204,35 @@ export const updateVisitorFunnelSession = createServerFn({ method: "POST" })
     if (typeof data.last_step === "number") patch.last_step = data.last_step;
     if (data.protocol) patch.protocol = data.protocol;
     if (data.geo_location) {
-      const { data: existing, error: readError } = await supabaseAdmin
-        .from("visitor_funnel_sessions" as never)
-        .select("origin_snapshot")
-        .eq("session_id", data.session_id)
-        .maybeSingle();
-      if (readError) {
-        console.error("[updateVisitorFunnelSession] origin read error", readError.message);
-        return { ok: false as const, error: readError.message };
+      const verifiedLocation = await verifySubmittedGeoIntelligenceLocation(data.geo_location);
+      const citySlug = verifiedLocation
+        ? slugifyGeoIntelligenceCity(verifiedLocation.city)
+        : "";
+      if (verifiedLocation && citySlug) {
+        const { data: existing, error: readError } = await supabaseAdmin
+          .from("visitor_funnel_sessions" as never)
+          .select("origin_snapshot")
+          .eq("session_id", data.session_id)
+          .maybeSingle();
+        if (readError) {
+          // Geo metadata is optional: a read failure must not block the funnel transition.
+          console.warn("[updateVisitorFunnelSession] origin read skipped", readError.message);
+        } else {
+          const rawOrigin = (existing as { origin_snapshot?: unknown } | null)?.origin_snapshot;
+          const existingOrigin = rawOrigin && typeof rawOrigin === "object" && !Array.isArray(rawOrigin)
+            ? rawOrigin as Record<string, unknown>
+            : {};
+          const canonicalGeo = {
+            city_slug: citySlug,
+            geo_city: verifiedLocation.city,
+            geo_region: verifiedLocation.state,
+            geo_municipality_ibge_id: verifiedLocation.id,
+            geo_source: verifiedLocation.source,
+          };
+          patch.origin_snapshot = { ...existingOrigin, ...canonicalGeo };
+          patch.city_slug = citySlug;
+        }
       }
-      const rawOrigin = (existing as { origin_snapshot?: unknown } | null)?.origin_snapshot;
-      const existingOrigin = rawOrigin && typeof rawOrigin === "object" && !Array.isArray(rawOrigin)
-        ? rawOrigin as Record<string, unknown>
-        : {};
-      patch.origin_snapshot = { ...existingOrigin, ...data.geo_location };
-      patch.city_slug = data.geo_location.city_slug;
     }
 
     const now = new Date().toISOString();
