@@ -1,15 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   getGeoIntelligenceLocation,
   searchGeoIntelligenceMunicipalities,
 } from "@/lib/geo-intelligence-location.functions";
-import type { GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
+import {
+  normalizeGeoIntelligenceText,
+  parseGeoIntelligenceLocationQuery,
+  type GeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location";
+
+type LocationSelection = {
+  id: number | null;
+  city: string;
+  state: string;
+};
 
 type Props = {
   city: string;
   state: string;
-  onChange: (municipality: GeoIntelligenceMunicipality | null) => void;
+  onChange: (municipality: LocationSelection | null) => void;
 };
 
 export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
@@ -18,21 +28,32 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
-  const [hint, setHint] = useState("");
   const edited = useRef(false);
   const requestId = useRef(0);
+  const onChangeRef = useRef(onChange);
+  const getLocationRef = useRef(getLocation);
+  const searchRef = useRef(searchMunicipalities);
+  onChangeRef.current = onChange;
+  getLocationRef.current = getLocation;
+  searchRef.current = searchMunicipalities;
 
-  // Resolve the visitor's city/UF silently. A manual edit always wins over a late GeoIP response.
+  // GeoIP is silent and approximate. Never overwrite a visitor's manual correction.
   useEffect(() => {
     if (city && state) return;
     let active = true;
-    void getLocation().then((location) => {
+    void getLocationRef.current().then((location) => {
       if (!active || edited.current || !location) return;
       setQuery(`${location.city}/${location.state}`);
-      onChange(location);
-      setHint("Região aproximada detectada automaticamente.");
+      onChangeRef.current(location);
     }).catch(() => undefined);
     return () => { active = false; };
+  }, [city, state]);
+
+  const selectMunicipality = useCallback((municipality: GeoIntelligenceMunicipality) => {
+    edited.current = false;
+    setQuery(`${municipality.city}/${municipality.state}`);
+    setSuggestions([]);
+    onChangeRef.current(municipality);
   }, []);
 
   useEffect(() => {
@@ -43,22 +64,22 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
     }
 
     const currentRequest = ++requestId.current;
-    const controller = new AbortController();
+    let active = true;
     const timer = window.setTimeout(() => {
       setSearching(true);
-      void searchMunicipalities({ data: { query: query.trim() } }).then((matches) => {
-        if (controller.signal.aborted || currentRequest !== requestId.current) return;
+      void searchRef.current({ data: { query: query.trim() } }).then((matches) => {
+        if (!active || currentRequest !== requestId.current) return;
         setSuggestions(matches);
         setSearching(false);
 
-        const normalizedQuery = query.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-        const exact = matches.filter((item) => {
-          const cityKey = item.city.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-          return normalizedQuery === cityKey || normalizedQuery === `${cityKey}/${item.state.toLowerCase()}`;
-        });
+        const parsed = parseGeoIntelligenceLocationQuery(query);
+        const exact = matches.filter((item) =>
+          normalizeGeoIntelligenceText(item.city) === normalizeGeoIntelligenceText(parsed.city) &&
+          (!parsed.state || item.state === parsed.state),
+        );
         if (exact.length === 1) selectMunicipality(exact[0]);
       }).catch(() => {
-        if (!controller.signal.aborted && currentRequest === requestId.current) {
+        if (active && currentRequest === requestId.current) {
           setSuggestions([]);
           setSearching(false);
         }
@@ -66,25 +87,23 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
     }, 220);
 
     return () => {
+      active = false;
       window.clearTimeout(timer);
-      controller.abort();
     };
-  }, [query]);
-
-  function selectMunicipality(municipality: GeoIntelligenceMunicipality) {
-    edited.current = false;
-    setQuery(`${municipality.city}/${municipality.state}`);
-    setSuggestions([]);
-    setHint("");
-    onChange(municipality);
-  }
+  }, [query, selectMunicipality]);
 
   function handleEdit(value: string) {
     edited.current = true;
     setQuery(value);
     setSuggestions([]);
-    setHint("");
-    onChange(null);
+    const parsed = parseGeoIntelligenceLocationQuery(value);
+    // A manually entered combined pair can proceed even if autocomplete is offline;
+    // the server still validates it against IBGE before any lead is stored.
+    if (parsed.state && parsed.city.length >= 2) {
+      onChangeRef.current({ id: null, city: parsed.city, state: parsed.state });
+    } else {
+      onChangeRef.current(null);
+    }
   }
 
   return (
@@ -126,7 +145,6 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
           ))}
         </ul>
       )}
-      {hint && <p className="mt-1.5 text-xs text-slate-300" role="status">{hint}</p>}
     </div>
   );
 }
