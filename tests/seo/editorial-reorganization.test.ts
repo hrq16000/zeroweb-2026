@@ -54,10 +54,10 @@ describe("0WEB editorial information architecture R1", () => {
     const invalid = blocks
       .map((item) => item.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((service) => service && !serviceSlugs.has(service));
-    const slugs = new Set(blocks.map((item) => item.match(/slug:\s*"([^"]+)"/)?.[1] ?? ""));
+    const canonicalSlugs = new Set(canonical.map((item) => item.match(/slug:\s*"([^"]+)"/)?.[1] ?? ""));
     const invalidAliases = aliases
       .map((item) => item.match(/canonicalSlug:\s*"([^"]+)"/)?.[1] ?? "")
-      .filter((target) => !slugs.has(target));
+      .filter((target) => !canonicalSlugs.has(target));
     const contentRecords = blocks.filter((item) => /content:\s*"/.test(item));
     expect(blocks).toHaveLength(32);
     expect(canonical).toHaveLength(22);
