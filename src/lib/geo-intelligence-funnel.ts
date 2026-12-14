@@ -21,6 +21,7 @@ export type GeoIntelligenceFormAnswers = {
   city: string;
   state: string;
   municipalityIbgeId: number | null;
+  locationSource: "" | "ip" | "ibge" | "manual";
   coverage: string;
   website: string;
   instagram: string;
@@ -100,6 +101,7 @@ export function buildGeoIntelligenceLeadRecord(
         cidade: clean(answers.city, 120),
         uf: clean(answers.state, 2).toUpperCase(),
         municipio_ibge_id: answers.municipalityIbgeId,
+        origem_localidade: answers.locationSource,
         abrangencia: clean(answers.coverage, 80),
         site: optional(answers.website, 500),
         instagram: optional(answers.instagram, 160),
