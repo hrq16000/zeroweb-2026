@@ -16,6 +16,7 @@ const aboutPage = read("../../src/routes/sobre.tsx");
 const thankYouContent = read("../../src/lib/thank-you-content.ts");
 const portfolioIndex = read("../../src/routes/portfolio.index.tsx");
 const socialProof = read("../../src/components/site/SocialProof.tsx");
+const socialProofFn = read("../../src/lib/social-proof.functions.ts");
 const localPageEnrichment = read("../../src/lib/local-page-enrichment.ts");
 const cityCwb = read("../../src/routes/bairros-cwb.$slug.tsx");
 const cityBh = read("../../src/routes/bairros-bh.$slug.tsx");
@@ -124,6 +125,9 @@ describe("0WEB editorial information architecture R1", () => {
     expect(portfolioIndex).not.toContain("Promoção R$ 100");
     expect(socialProof).toContain("data?.items ?? []");
     expect(socialProof).toContain("sem evento real, não existe prova social para exibir");
+    expect(socialProofFn).toContain('return "Visitante"');
+    expect(socialProofFn).toContain("demonstrou interesse em");
+    expect(socialProofFn).not.toContain("solicitou proposta de");
     expect(localPageEnrichment).toContain("nada de métrica, depoimento ou resultado inventado");
     for (const claim of ["+287%", "+312%", "ROI 4,8x", "ROI 5,2x", "Top 3"]) {
       expect(cityCwb + cityBh + localPageEnrichment).not.toContain(claim);
