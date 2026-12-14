@@ -112,6 +112,37 @@ export function findExactGeoIntelligenceMunicipality(
   return matches.length === 1 ? matches[0] : null;
 }
 
+export function findUnambiguousGeoIntelligenceSelection(
+  query: string,
+  matches: GeoIntelligenceMunicipality[],
+): GeoIntelligenceMunicipality | null {
+  const parsed = parseGeoIntelligenceLocationQuery(query);
+  const normalizedCity = normalizeGeoIntelligenceText(parsed.city);
+  if (!normalizedCity) return null;
+  const exact = matches.filter((item) =>
+    normalizeGeoIntelligenceText(item.city) === normalizedCity &&
+    (!parsed.state || item.state === parsed.state),
+  );
+  const hasLongerPrefix = matches.some((item) => {
+    const candidate = normalizeGeoIntelligenceText(item.city);
+    return candidate.startsWith(normalizedCity) && candidate !== normalizedCity;
+  });
+  return exact.length === 1 && (parsed.state !== null || !hasLongerPrefix)
+    ? exact[0]
+    : null;
+}
+
+/** GeoIP may prefill only when its city/UF pair resolves to one official IBGE municipality. */
+export function resolveGeoIntelligenceIpHintFromCatalog(
+  headers: { country: string | null; region: string | null; city: string | null },
+  municipalities: GeoIntelligenceMunicipality[],
+): GeoIntelligenceLocation | null {
+  const hint = parseVercelGeoIntelligenceHint(headers);
+  if (!hint) return null;
+  const municipality = findExactGeoIntelligenceMunicipality(hint.city, hint.state, municipalities);
+  return municipality ? { ...municipality, source: "ip" } : null;
+}
+
 export function suggestGeoIntelligenceMunicipalities(
   query: string,
   municipalities: GeoIntelligenceMunicipality[],
