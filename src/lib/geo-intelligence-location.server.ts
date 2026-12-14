@@ -1,3 +1,4 @@
+import { getRequestHeader } from "@tanstack/react-start/server";
 import {
   normalizeGeoIntelligenceMunicipalities,
   findExactGeoIntelligenceMunicipality,
@@ -78,4 +79,80 @@ export async function resolveGeoIntelligenceMunicipality(
   const uf = state.trim().toUpperCase();
   const municipalities = await loadMunicipalities(uf);
   return findExactGeoIntelligenceMunicipality(city, uf, municipalities);
+}
+
+
+export type VerifiedGeoIntelligenceLocation = GeoIntelligenceMunicipality & {
+  source: "ip" | "manual" | "gps";
+};
+
+function requestGeoIntelligenceHint() {
+  try {
+    return parseVercelGeoIntelligenceHint({
+      country: getRequestHeader("x-vercel-ip-country") ?? null,
+      region: getRequestHeader("x-vercel-ip-country-region") ?? null,
+      city: getRequestHeader("x-vercel-ip-city") ?? null,
+    });
+  } catch {
+    return null;
+  }
+}
+
+/** Request-scoped GeoIP, accepted only after exact IBGE municipality/UF resolution. */
+export async function resolveRequestGeoIntelligenceLocation(): Promise<VerifiedGeoIntelligenceLocation | null> {
+  const hint = requestGeoIntelligenceHint();
+  if (!hint) return null;
+  try {
+    const municipality = await resolveGeoIntelligenceMunicipality(hint.city, hint.state);
+    return municipality ? { ...municipality, source: "ip" } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Validate client locality against IBGE; IP claims must also match the current request headers. */
+export async function verifySubmittedGeoIntelligenceLocation(value: unknown): Promise<VerifiedGeoIntelligenceLocation | null> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const rawCity = raw.city ?? raw.geo_city;
+  const rawState = raw.state ?? raw.geo_region;
+  const rawId = raw.municipality_ibge_id ?? raw.municipalityIbgeId ?? raw.geo_municipality_ibge_id;
+  const city = typeof rawCity === "string" ? rawCity.trim() : "";
+  const state = normalizeGeoIntelligenceUF(typeof rawState === "string" ? rawState : null);
+  const id = Number(rawId);
+  const source = raw.source ?? raw.geo_source;
+  if (!city || !state || !Number.isSafeInteger(id) || id <= 0 ||
+    (source !== "ip" && source !== "manual" && source !== "gps")) return null;
+
+  try {
+    const municipality = await resolveGeoIntelligenceMunicipality(city, state);
+    if (!municipality || municipality.id !== id) return null;
+    if (source === "ip") {
+      const hint = requestGeoIntelligenceHint();
+      if (!hint || hint.state !== municipality.state ||
+        normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(municipality.city)) return null;
+    }
+    return { ...municipality, source };
+  } catch {
+    return null;
+  }
+}
+
+/** Stable slug generated from the verified IBGE municipality, never from client text. */
+export function slugifyGeoIntelligenceCity(value: string): string {
+  return value.normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Safe metadata shape: municipality only, no raw IP, coordinates, or street address. */
+export function serializeGeoIntelligenceLocation(location: VerifiedGeoIntelligenceLocation) {
+  return {
+    city: location.city,
+    state: location.state,
+    municipality_ibge_id: location.id,
+    source: location.source,
+  };
 }
