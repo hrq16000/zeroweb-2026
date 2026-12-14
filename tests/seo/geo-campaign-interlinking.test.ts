@@ -11,6 +11,8 @@ const category = read("../../src/routes/servicos.categoria.$slug.tsx");
 const serviceDetail = read("../../src/routes/servicos.$slug.tsx");
 const solutions = read("../../src/routes/solucoes.tsx");
 const servicesLayout = read("../../src/routes/servicos.tsx");
+const pagesSitemap = read("../../src/routes/sitemap-pages[.]xml.ts");
+const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
 
 describe("GEO campaign — interligação institucional e breadcrumbs", () => {
   test("landing GEO injeta breadcrumb visível, schema e rotas contextuais", () => {
@@ -55,6 +57,12 @@ describe("GEO campaign — interligação institucional e breadcrumbs", () => {
     expect(serviceDetail).toContain('geoFunnelHref("service-" + slug)');
     expect(serviceDetail).toContain('"automacao-com-ia"');
     expect(serviceDetail).toContain('"google-meu-negocio"');
+  });
+
+  test("campanha GEO é indexável no sitemap, mas o briefing continua fora dele", () => {
+    expect(pagesSitemap).toContain('path: "/posicionamento-ia"');
+    expect(pagesSitemap).not.toContain('path: "/funil-geo-intelligence-360"');
+    expect(sitemapIndex).toContain("sitemap-pages.xml");
   });
 
   test("entrada direta no briefing preserva UTMs internos e placement", () => {
