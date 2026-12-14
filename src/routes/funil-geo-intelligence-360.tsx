@@ -223,7 +223,7 @@ function GeoIntelligenceFunnelPage() {
     const submittedAnswers = {
       ...answers,
       coverage: validCoverage,
-      municipalityIbgeId: answers.locationSource === "ip" ? null : answers.municipalityIbgeId,
+      municipalityIbgeId: answers.municipalityIbgeId,
       locationSource: answers.locationSource,
       consent: true as const,
     };
