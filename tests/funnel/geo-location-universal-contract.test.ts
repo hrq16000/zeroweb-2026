@@ -95,11 +95,15 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(source("src/lib/geo-intelligence-location.test.ts")).toContain("matches a detected city to the configured value");
   });
 
-  test("direct funnel sessions are enriched after asynchronous GeoIP resolution", () => {
+  test("direct funnel sessions persist only server-verified locality after asynchronous GeoIP resolution", () => {
     expect(funnelRunner).toContain("setSessionReady(true)");
     expect(funnelRunner).toContain("geo_location:");
+    expect(visitorFunnel).toContain("verifySubmittedGeoIntelligenceLocation(data.geo_location)");
+    expect(visitorFunnel).toContain("slugifyGeoIntelligenceCity(verifiedLocation.city)");
     expect(visitorFunnel).toContain("patch.origin_snapshot =");
-    expect(visitorFunnel).toContain("patch.city_slug = data.geo_location.city_slug");
+    expect(visitorFunnel).toContain("patch.city_slug = citySlug");
+    expect(visitorFunnel).not.toContain("patch.city_slug = data.geo_location.city_slug");
+    expect(visitorFunnel).toContain("Geo metadata is optional");
   });
 
   test("business locality remains editable and the Chilean portfolio keeps its manual city field", () => {
