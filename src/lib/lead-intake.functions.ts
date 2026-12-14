@@ -2,10 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.server";
+import {
+  resolveGeoIntelligenceMunicipality,
+  resolveRequestGeoIntelligenceLocation,
+  verifySubmittedGeoIntelligenceLocation,
+  serializeGeoIntelligenceLocation,
+} from "@/lib/geo-intelligence-location.server";
 import {
   normalizeGeoIntelligenceText,
-  normalizeGeoIntelligenceUF,
   parseVercelGeoIntelligenceHint,
   type GeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
@@ -52,63 +56,9 @@ async function requestFingerprint() {
   return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-type VerifiedLeadGeoLocation = GeoIntelligenceMunicipality & {
-  source: "ip" | "manual" | "gps";
-};
-
-function requestGeoIntelligenceHint() {
-  return parseVercelGeoIntelligenceHint({
-    country: getRequestHeader("x-vercel-ip-country") ?? null,
-    region: getRequestHeader("x-vercel-ip-country-region") ?? null,
-    city: getRequestHeader("x-vercel-ip-city") ?? null,
-  });
-}
-
-/** Resolve only a canonical city/UF pair from the current request; never stores IP or coordinates. */
-async function resolveRequestGeoLocation(): Promise<VerifiedLeadGeoLocation | null> {
-  const hint = requestGeoIntelligenceHint();
-  if (!hint) return null;
-  try {
-    const municipality = await resolveGeoIntelligenceMunicipality(hint.city, hint.state);
-    return municipality ? { ...municipality, source: "ip" } : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Client locality is accepted only after IBGE validation; an IP claim must also match this request. */
-async function verifySubmittedGeoLocation(value: unknown): Promise<VerifiedLeadGeoLocation | null> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  const raw = value as Record<string, unknown>;
-  const city = typeof raw.city === "string" ? raw.city.trim() : "";
-  const state = normalizeGeoIntelligenceUF(typeof raw.state === "string" ? raw.state : null);
-  const id = Number(raw.municipality_ibge_id ?? raw.municipalityIbgeId);
-  const source = raw.source;
-  if (!city || !state || !Number.isSafeInteger(id) || id <= 0 ||
-    (source !== "ip" && source !== "manual" && source !== "gps")) return null;
-
-  try {
-    const municipality = await resolveGeoIntelligenceMunicipality(city, state);
-    if (!municipality || municipality.id !== id) return null;
-    if (source === "ip") {
-      const hint = requestGeoIntelligenceHint();
-      if (!hint || hint.state !== municipality.state ||
-        normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(municipality.city)) return null;
-    }
-    return { ...municipality, source };
-  } catch {
-    return null;
-  }
-}
-
-function serializeLeadGeoLocation(location: VerifiedLeadGeoLocation) {
-  return {
-    city: location.city,
-    state: location.state,
-    municipality_ibge_id: location.id,
-    source: location.source,
-  };
-}
+const resolveRequestGeoLocation = resolveRequestGeoIntelligenceLocation;
+const verifySubmittedGeoLocation = verifySubmittedGeoIntelligenceLocation;
+const serializeLeadGeoLocation = serializeGeoIntelligenceLocation;
 
 /** Sanitize optional locality metadata without blocking lead capture when GeoIP/IBGE is unavailable. */
 async function sanitizePublicLeadGeoPayload(value: unknown): Promise<unknown> {
