@@ -11,6 +11,7 @@ const geoLegacy = source("src/lib/geo-location.ts");
 const funnelRunner = source("src/components/funnel/FunnelRunner.tsx");
 const dynamicFunnels = source("src/lib/dynamic-funnel.functions.ts");
 const geoLead = source("src/lib/lead-intake.functions.ts");
+const geoServer = source("src/lib/geo-intelligence-location.server.ts");
 const portfolioDialog = source("src/components/site/PortfolioHostLeadDialog.tsx");
 const portfolioLead = source("src/lib/portfolio-host-leads.functions.ts");
 const visitorFunnel = source("src/lib/visitor-funnel.functions.ts");
@@ -58,6 +59,13 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(funnelRunner).toContain("buildGeoIntelligenceLocationPrefill");
     expect(funnelRunner).toContain("editedAnswerKeys.current.has(key)");
     expect(funnelRunner).toContain("geo_municipality_ibge_id: geoLocation?.id");
+  });
+
+  test("shared server verifier accepts IBGE/manual/GPS and binds IP locality to request headers", () => {
+    expect(geoServer).toContain('source !== "ip" && source !== "ibge" && source !== "manual" && source !== "gps"');
+    expect(geoServer).toContain('if (source === "ip")');
+    expect(geoServer).toContain("resolveGeoIntelligenceMunicipality(city, state)");
+    expect(geoServer).toContain("slugifyGeoIntelligenceCity");
   });
 
   test("Brazilian municipality/UF pairs are revalidated on the server", () => {
