@@ -172,7 +172,7 @@ const homeChatbotLeadSchema = z.object({
     city: z.string().trim().min(2).max(120),
     state: z.string().trim().length(2),
     municipalityIbgeId: z.number().int().positive(),
-    source: z.enum(["ip", "manual", "gps"]),
+    source: z.enum(["ip", "ibge", "manual", "gps"]),
   }).nullable().optional(),
 });
 
