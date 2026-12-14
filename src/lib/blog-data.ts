@@ -50,6 +50,7 @@ export const inlineImages = {
   "3-palavras-chatgpt-respostas-inteligentes": chatgpt3PalavrasInline,
 } as const;
 
+export const posts: BlogPost[] = [
   {
     slug: "seus-clientes-estao-no-google-e-a-sua-empresa",
     title: "Seus clientes estão no Google: como fortalecer a presença digital da empresa",
