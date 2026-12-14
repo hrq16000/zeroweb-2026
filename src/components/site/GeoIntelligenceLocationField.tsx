@@ -43,12 +43,13 @@ export function GeoIntelligenceLocationField({
   variant = "dark",
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
-  const { location, status: locationStatus, setManualLocation } = useGeoLocation();
+  const { location, status: locationStatus, setManualLocation, requestGpsFallback } = useGeoLocation();
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [gpsPending, setGpsPending] = useState(false);
   const edited = useRef(false);
   const autoDetected = useRef<GeoIntelligenceLocation | null>(
     locationSource === "ip" && city && state && municipalityIbgeId
@@ -150,6 +151,30 @@ export function GeoIntelligenceLocationField({
     }
   }
 
+  async function handleGpsFallback() {
+    if (location || locationStatus !== "resolved" || gpsPending) return;
+    edited.current = false;
+    setQuery("");
+    setSuggestions([]);
+    setActiveIndex(-1);
+    onChangeRef.current(null);
+    setGpsPending(true);
+    try {
+      const detected = await requestGpsFallback();
+      if (detected) {
+        setQuery(`${detected.city}/${detected.state}`);
+        onChangeRef.current({
+          id: detected.id,
+          city: detected.city,
+          state: detected.state,
+          source: "ibge",
+        });
+      }
+    } finally {
+      setGpsPending(false);
+    }
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape" && suggestions.length > 0) {
       event.preventDefault();
@@ -213,6 +238,16 @@ export function GeoIntelligenceLocationField({
         <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
           Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
         </p>
+      )}
+      {locationStatus === "resolved" && !location && (
+        <button
+          type="button"
+          onClick={() => void handleGpsFallback()}
+          disabled={gpsPending}
+          className={light ? "mt-1.5 text-xs text-muted-foreground underline underline-offset-2 disabled:opacity-50" : "mt-1.5 text-xs text-slate-300 underline underline-offset-2 disabled:opacity-50"}
+        >
+          {gpsPending ? "Localizando…" : "Não detectamos sua região? Tentar GPS"}
+        </button>
       )}
       {searching && <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">Localizando município…</p>}
       {!searching && locationSource === "manual" && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
