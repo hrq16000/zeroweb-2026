@@ -74,7 +74,7 @@ describe("escopo E2E de portfólios no CI", () => {
   });
 
   test("os três E2E específicos de portfólio usam o novo gate de impacto", () => {
-    expect(workflow.match(/outputs\\.portfolio_e2e == 'true'/g) ?? []).toHaveLength(3);
+    expect(workflow.split("outputs.portfolio_e2e == 'true'").length - 1).toBe(3);
   });
 
   test("funil aceita CSV de slugs sem quebrar variável singular legada", () => {
