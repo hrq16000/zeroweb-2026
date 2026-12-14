@@ -19,13 +19,16 @@ const browser = await chromium.launch({
 });
 
 try {
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-    extraHTTPHeaders: {
-      "x-vercel-ip-country": "BR",
-      "x-vercel-ip-country-region": "PR",
-      "x-vercel-ip-city": "Curitiba",
-    },
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.route("**/_serverFn/**", async (route) => {
+    await route.continue({
+      headers: {
+        ...route.request().headers(),
+        "x-vercel-ip-country": "BR",
+        "x-vercel-ip-country-region": "PR",
+        "x-vercel-ip-city": "Curitiba",
+      },
+    });
   });
   const page = await context.newPage();
   const pageErrors = [];
