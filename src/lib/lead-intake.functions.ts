@@ -107,7 +107,7 @@ const geoAnswersSchema = z.object({
   mainOffer: z.string().trim().min(1).max(1000),
   city: z.string().trim().min(1).max(120),
   state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
-  municipalityIbgeId: z.number().int().positive(),
+  municipalityIbgeId: z.number().int().positive().nullable(),
   locationSource: z.enum(["ip", "ibge"]),
   coverage: z.enum(["local", "regional", "nacional", "internacional"]),
   website: z.string().trim().max(500).default(""),
@@ -147,6 +147,7 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const submittedAnswers = data.answers as GeoIntelligenceFormAnswers;
     const attribution = data.attribution as GeoIntelligenceAttribution;
+    let answers: GeoIntelligenceFormAnswers;
 
     if (submittedAnswers.locationSource === "ip") {
       const hint = parseVercelGeoIntelligenceHint({
@@ -154,6 +155,45 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
         region: getRequestHeader("x-vercel-ip-country-region") ?? null,
         city: getRequestHeader("x-vercel-ip-city") ?? null,
       });
+      if (!hint || submittedAnswers.municipalityIbgeId !== null ||
+        hint.state !== submittedAnswers.state ||
+        normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: hint.city,
+        state: hint.state,
+        municipalityIbgeId: null,
+        locationSource: "ip",
+      };
+    } else if (submittedAnswers.locationSource === "ibge" && submittedAnswers.municipalityIbgeId !== null) {
+      let municipality: GeoIntelligenceMunicipality | null;
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(
+          submittedAnswers.city,
+          submittedAnswers.state,
+        );
+      } catch {
+        return { ok: false as const, reason: "location_unavailable" as const };
+      }
+      if (!municipality || municipality.id !== submittedAnswers.municipalityIbgeId) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: municipality.city,
+        state: municipality.state,
+        municipalityIbgeId: municipality.id,
+        locationSource: "ibge",
+      };
+    } else {
+      return { ok: false as const, reason: "invalid_location" as const };
+    }
+
+    const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
+    return persistPublicLead(record);
+  });
       if (!hint ||
         hint.state !== submittedAnswers.state ||
         normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
