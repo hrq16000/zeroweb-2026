@@ -86,6 +86,9 @@ describe("0WEB editorial information architecture R1", () => {
   test("editorial knowledge is rendered as semantic headings, lists and working contextual links", () => {
     expect(blogContent).toContain("parseBlogMarkdown");
     expect(blogContent).toContain("normalizeEditorialHref");
+    expect(blogContent).toContain("resolveEditorialContactIntent(href, context)");
+    expect(blogContent).toContain("<FunnelCTAButton");
+    expect(markdownParser).toContain('params.set("pagePath", context.pagePath)');
     expect(markdownParser).toContain('type: "heading"');
     expect(markdownParser).toContain('type: "unordered-list"');
     expect(markdownParser).toContain('type: "table"');
