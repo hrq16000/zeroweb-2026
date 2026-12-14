@@ -6,12 +6,11 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MotionChoreo, MotionScope } from "@/components/motion";
 import {
-  HomeAgencyFinalCTA,
-  HomeAgencyHero,
-  HomeAgencyProcess,
-  HomeAgencySolutions,
-} from "@/components/site/HomeAgencyExperienceR1";
-import { HomeAgencyPageProgress } from "@/components/site/HomeAgencyMotion";
+  HomeFinalCTAV2,
+  HomeHeroV2,
+  HomePositioningV2,
+  HomeProcessV2,
+} from "@/components/site/HomeExperienceV2";
 import { getPageSections } from "@/lib/site-sections.functions";
 import { servicesNavQuery } from "@/lib/services-nav-query";
 import { geoCampaignHref } from "@/lib/geo-campaign-links";
@@ -42,9 +41,9 @@ const homeSectionsQuery = queryOptions({
   staleTime: 60_000,
 });
 
-const TITLE = "0WEB | Agência Digital Integrada para Pequenas Empresas";
+const TITLE = "0WEB · Criação de Sites, IA e Marketing Digital";
 const DESC =
-  "Agência digital integrada para pequenas empresas, MEIs e negócios locais. Conectamos sites, redes sociais, Google, campanhas e automações para fortalecer sua presença digital e facilitar novos contatos.";
+  "Criamos sites, automações, sistemas e estratégias digitais que atraem clientes, aumentam vendas e transformam empresas em máquinas de crescimento.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +53,7 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "agência digital integrada, pequenas empresas, MEI, negócios locais, criação de sites, landing pages, redes sociais, SEO local, Google Meu Negócio, tráfego pago, automação empresarial, inteligência artificial",
+          "criação de sites, desenvolvimento web, landing pages, lojas virtuais, SEO, marketing digital, automação, IA, chatbot, SaaS, hospedagem, tráfego pago",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
@@ -65,18 +64,18 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: "https://0web.com.br/og-default.jpg" },
       {
         property: "og:image:alt",
-        content: "0WEB — Agência digital integrada para pequenas empresas, MEIs e negócios locais",
+        content: "0WEB — Sites otimizados para anúncios, IA e marketing digital",
       },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "article:section", content: "Agência Digital Integrada · Soluções · Projetos · Presença Digital" },
+      { property: "article:section", content: "Home · Serviços · Portfólio · Processo" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: "https://0web.com.br/og-default.jpg" },
       {
         name: "twitter:image:alt",
-        content: "0WEB — Agência digital integrada para pequenas empresas, MEIs e negócios locais",
+        content: "0WEB — Sites otimizados para anúncios, IA e marketing digital",
       },
     ],
     links: [{ rel: "canonical", href: "https://0web.com.br/" }],
@@ -137,12 +136,6 @@ export const Route = createFileRoute("/")({
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: "Soluções sob medida",
-                  url: "https://0web.com.br/solucoes",
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
                   name: "Projetos publicados",
                   url: "https://0web.com.br/portfolio",
                 },
@@ -214,13 +207,12 @@ function Index() {
         <ScrollTracker />
       </Suspense>
       <Header />
-      <HomeAgencyPageProgress />
 
       <MotionScope intensity="BALANCED">
         <main>
           {on("hero") ? (
             <MotionChoreo surface="root-editorial" role="hero">
-              <HomeAgencyHero />
+              <HomeHeroV2 />
             </MotionChoreo>
           ) : null}
 
@@ -276,7 +268,7 @@ function Index() {
 
           {on("solutions") ? (
             <MotionChoreo surface="root-editorial" role="answer">
-              <HomeAgencySolutions />
+              <HomePositioningV2 />
             </MotionChoreo>
           ) : null}
 
@@ -284,8 +276,8 @@ function Index() {
             <MotionChoreo surface="root-editorial" role="offer">
               <Suspense key="featured-services-v2" fallback={<Skel />}>
                 <FeaturedServices
-                  title="Soluções para começar"
-                  subtitle="Produtos digitais com escopo claro para você começar pelo que precisa e ampliar a presença digital no seu ritmo."
+                  title="Serviços para contratar"
+                  subtitle="Uma seleção da loja 0WEB com produtos digitais de escopo claro. O catálogo completo fica em /servicos."
                   limit={4}
                 />
               </Suspense>
@@ -302,15 +294,16 @@ function Index() {
 
           {on("process") ? (
             <MotionChoreo surface="root-editorial" role="signal">
-              <HomeAgencyProcess />
+              <HomeProcessV2 />
             </MotionChoreo>
           ) : null}
 
           {on("cta") ? (
             <MotionChoreo surface="root-editorial" role="closing">
-              <HomeAgencyFinalCTA />
+              <HomeFinalCTAV2 />
             </MotionChoreo>
           ) : null}
+
           <section aria-labelledby="home-social-title" className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
             <h2 id="home-social-title" className="text-xl font-bold">Acompanhe a 0WEB</h2>
             <div className="mt-4 flex flex-wrap gap-3">
