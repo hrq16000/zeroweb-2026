@@ -102,7 +102,8 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(portfolioDialog).toContain("<GeoIntelligenceLocationField");
     expect(portfolioDialog).toContain("{spanish ? (");
     expect(portfolioDialog).toContain("onChange={setLocation}");
-  });  
+  });
+
   test("Home chatbot stores the verified visitor municipality with the lead", () => {
     expect(homeChatbot).toContain("useGeoLocation");
     expect(homeChatbot).toContain("localidade_visitante");

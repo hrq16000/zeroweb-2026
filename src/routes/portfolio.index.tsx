@@ -562,7 +562,7 @@ function PortfolioPage() {
   const [projectType, setProjectType] = useState(routeSearch.type ?? "todos");
   const [region, setRegion] = useState("todas");
   const regionManuallySelectedRef = useRef(false);
-  const [visibleCount, setVisibleCount = useState(6);
+  const [visibleCount, setVisibleCount] = useState(6);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const deferredSearch = useDeferredValue(search);

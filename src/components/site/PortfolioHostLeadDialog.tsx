@@ -70,7 +70,6 @@ export function PortfolioHostLeadDialog({
       cityEditedRef.current = false;
       return;
     }
-    cityEditedRef.current = false;
     startedAtRef.current = Date.now();
     setStatus("idle");
     setError(null);
