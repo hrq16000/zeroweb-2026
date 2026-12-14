@@ -81,7 +81,7 @@ async function verifySubmittedGeoLocation(value: unknown): Promise<VerifiedLeadG
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const raw = value as Record<string, unknown>;
   const city = typeof raw.city === "string" ? raw.city.trim() : "";
-  const state = normalizeGeoIntelligenceUF(raw.state);
+  const state = normalizeGeoIntelligenceUF(typeof raw.state === "string" ? raw.state : null);
   const id = Number(raw.municipality_ibge_id ?? raw.municipalityIbgeId);
   const source = raw.source;
   if (!city || !state || !Number.isSafeInteger(id) || id <= 0 ||
