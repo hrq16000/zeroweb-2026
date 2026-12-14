@@ -231,7 +231,7 @@ function existingCityMatchesLocation(value: unknown, location: GeoIntelligenceMu
   if (typeof value !== "string" || !value.trim()) return true;
   const raw = value.trim();
   const parsed = parseGeoIntelligenceLocationQuery(raw);
-  const suffix = /^(.*?)(?:\\s*\\/\\s*|\\s*,\\s*|\\s+-\\s+)([a-z]{2})$/i.exec(raw);
+  const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(raw);
   const city = parsed.state ? parsed.city : suffix ? suffix[1].trim() : raw;
   const embeddedState = parsed.state ?? suffix?.[2]?.toUpperCase();
   return normalizeGeoIntelligenceText(city) === normalizeGeoIntelligenceText(location.city) &&

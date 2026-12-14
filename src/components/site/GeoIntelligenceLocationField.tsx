@@ -66,7 +66,7 @@ export function GeoIntelligenceLocationField({
   useEffect(() => {
     if (edited.current || !location) return;
     const parsedCity = parseGeoIntelligenceLocationQuery(city);
-    const suffix = /^(.*?)(?:\\s*\\/\\s*|\\s*,\\s*|\\s+-\\s+)([a-z]{2})$/i.exec(city.trim());
+    const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(city.trim());
     const candidateCity = parsedCity.state ? parsedCity.city : suffix ? suffix[1].trim() : city.trim();
     const embeddedState = parsedCity.state ?? suffix?.[2]?.toUpperCase();
     const cityMatches = !city.trim() ||
