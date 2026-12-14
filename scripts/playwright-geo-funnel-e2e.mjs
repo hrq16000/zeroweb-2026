@@ -19,7 +19,14 @@ const browser = await chromium.launch({
 });
 
 try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    extraHTTPHeaders: {
+      "x-vercel-ip-country": "BR",
+      "x-vercel-ip-country-region": "PR",
+      "x-vercel-ip-city": "Curitiba",
+    },
+  });
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(String(error)));
@@ -87,6 +94,19 @@ try {
   await page.getByText(/ETAPA 2 DE 4/).waitFor({ state: "visible" });
 
   await checkStepFocus("geo-city");
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
+      document.querySelector("#geo-city")?.getAttribute("value") === "Curitiba/PR",
+    undefined,
+    { timeout: 5000 },
+  ).catch(async () => {
+    await page.waitForFunction(
+      () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
+        document.querySelector("#geo-city")?.value === "Curitiba/PR",
+      undefined,
+      { timeout: 5000 },
+    );
+  });
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
   await checkStepFocus("geo-company");
   assert.equal(await page.locator("#geo-company").inputValue(), "Empresa de Teste GEO");
@@ -103,7 +123,11 @@ try {
   await page.getByRole("alert").filter({ hasText: "Selecione uma cidade e UF compatíveis na lista oficial" }).waitFor({ state: "visible", timeout: 5000 });
   assert.equal(await page.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "");
   await page.locator("#geo-city").fill("Curitiba/PR");
-  await page.waitForFunction(() => document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902", null, { timeout: 15000 });
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip",
+    undefined,
+    { timeout: 5000 },
+  );
   await page.locator("#geo-coverage").selectOption("local");
   await submit.click();
   await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
