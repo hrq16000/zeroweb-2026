@@ -6,20 +6,29 @@
 
 ## Arquitetura canônica
 
-Os 30 registros editoriais de `src/lib/blog-data.ts` pertencem a sete páginas proprietárias:
+O catálogo mantém 32 registros versionados: 22 guias canônicos e 10 aliases históricos. Os 22 guias pertencem a sete páginas proprietárias:
 
 | Página canônica | Artigos |
 |---|---:|
-| `/servicos/criacao-de-sites` | 12 |
+| `/servicos/criacao-de-sites` | 6 |
 | `/servicos/marketing-digital` | 8 |
-| `/servicos/landing-pages` | 4 |
+| `/servicos/landing-pages` | 2 |
 | `/servicos/automacao-com-ia` | 2 |
 | `/servicos/sistemas-web` | 2 |
 | `/servicos/chatbot-whatsapp` | 1 |
 | `/servicos/portfolio-empresarial` | 1 |
-| **Total** | **30** |
+| **Total canônico** | **22** |
 
-Cada artigo é incorporado à página proprietária com âncora estável `#guia-<slug>`. As antigas rotas `/blog/:slug` preservam o endereço histórico por 301, mas encaminham diretamente ao conteúdo incorporado. As URLs antigas não devem voltar ao sitemap.
+Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 slugs redundantes ou antigos mantêm registros de alias com `canonicalSlug`, sem corpo editorial público. As rotas `/blog/:slug` preservam o endereço histórico por 301 e encaminham diretamente à âncora do guia canônico, preservando query string e UTMs. Aliases não aparecem no índice, na vitrine nem no sitemap.
+
+## Saneamento editorial e consolidação — 14/12/2026
+
+- Conteúdo público reescrito para remover depoimentos sem autorização, cases sem documentação, percentuais atribuídos sem fonte verificável, preços antigos e promessas de ranking, leads ou prazo.
+- A matéria de cases foi substituída por um guia de metodologia de evidências: contexto, escopo, período, fonte, atribuição, limitações e autorização.
+- Guias equivalentes de preço, site institucional versus landing page, sites robustos e checklists SEO foram consolidados em páginas canônicas; os endereços antigos continuam redirecionando.
+- Os conteúdos de ROI usam fórmulas e dados do próprio negócio, sem apresentar exemplos inventados como resultados reais.
+- Preços e condições comerciais só podem ser divulgados quando constarem na oferta aprovada e vigente. Fee, mídia, produção e terceiros devem permanecer discriminados.
+- A regra editorial proíbe publicar depoimentos, métricas, clientes, certificações ou resultados sem evidência identificável e autorização adequada.
 
 ## Renderização e interligação
 
