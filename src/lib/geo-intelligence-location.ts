@@ -111,7 +111,7 @@ export function suggestGeoIntelligenceMunicipalities(
 ): GeoIntelligenceMunicipality[] {
   const parsed = parseGeoIntelligenceLocationQuery(query);
   const term = normalizeGeoIntelligenceText(parsed.city);
-  const suffix = /^(.*?)(?:\\s*\\/\\s*|\\s*,\\s*|\\s+-\\s+)([a-z]{2})$/i.exec(query.trim());
+  const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(query.trim());
   if (term.length < 2 || (suffix && !normalizeGeoIntelligenceUF(suffix[2]))) return [];
 
   return municipalities
