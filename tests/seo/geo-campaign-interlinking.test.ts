@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { geoFunnelHref } from "../../src/lib/geo-campaign-links";
+import { buildServicosBreadcrumbs } from "../../src/components/site/ServicosBreadcrumbs";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const campaign = read("../../src/routes/posicionamento-ia.ts");
@@ -50,6 +51,17 @@ describe("GEO campaign — interligação institucional e breadcrumbs", () => {
     expect(category).toContain('geoCampaignHref("category-" + hub.slug)');
     expect(category).toContain('geoFunnelHref("category-" + hub.slug)');
     expect(servicesLayout).toContain("<ServicosBreadcrumbs />");
+  });
+
+  test("breadcrumb visual de categoria omite segmento de URL sem destino e corresponde ao schema", () => {
+    expect(buildServicosBreadcrumbs("/servicos/categoria/seo")).toEqual([
+      { name: "Serviços", path: "/servicos" },
+      { name: "SEO e Conteúdo", path: "/servicos/categoria/seo" },
+    ]);
+    expect(buildServicosBreadcrumbs("/servicos/categoria/ia")).toEqual([
+      { name: "Serviços", path: "/servicos" },
+      { name: "Inteligência Artificial", path: "/servicos/categoria/ia" },
+    ]);
   });
 
   test("breadcrumbs de categorias usam os nomes canônicos, sem capitalização genérica dos slugs", () => {
