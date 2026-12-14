@@ -8,9 +8,9 @@ import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { FloatingFunnelCTA } from "@/components/funnel/FloatingFunnelCTA";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
-const TITLE = "Sobre a 0WEB · Tecnologia que gera crescimento desde 2006";
+const TITLE = "Sobre a 0WEB · Estratégia, design e tecnologia";
 const DESC =
-  "Conheça a 0WEB: agência de tecnologia e marketing digital com mais de 18 anos de mercado, especializada em sites, sistemas, IA e crescimento previsível.";
+  "Conheça a 0WEB: estratégia, design e tecnologia para organizar a presença digital, os serviços e os canais de atendimento de empresas.";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -48,7 +48,6 @@ export const Route = createFileRoute("/sobre")({
               mainEntity: {
                 "@type": "Organization",
                 name: "0WEB",
-                foundingDate: "2006",
                 taxID: "41.723.708/0001-58",
                 url: "https://0web.com.br/",
                 logo: "https://0web.com.br/favicon.ico",
@@ -89,7 +88,7 @@ function SobrePage() {
             transition={{ delay: 0.05 }}
             className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-bold font-display leading-[1.05]"
           >
-            Tecnologia que gera <span className="text-gradient">crescimento</span> desde 2006.
+            Estratégia, design e <span className="text-gradient">tecnologia</span> para o seu negócio.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -97,29 +96,22 @@ function SobrePage() {
             transition={{ delay: 0.1 }}
             className="mt-5 text-lg text-muted-foreground max-w-3xl"
           >
-            A 0WEB nasceu para resolver um problema simples: empresas perdem dinheiro todos os dias
-            por causa de presença digital fraca. Em mais de 18 anos no mercado, ajudamos centenas de
-            negócios — de prestadores locais a operações nacionais — a transformar cliques em clientes
-            usando uma combinação de design, performance, automação e inteligência artificial.
+            A 0WEB combina estratégia, design, desenvolvimento e automação para ajudar empresas
+            a organizar sua presença digital e seus canais de atendimento. Cada projeto parte do
+            contexto do negócio e define escopo, entregáveis, responsabilidades e critérios de aceite
+            antes da execução.
           </motion.p>
 
           <div className="mt-14 grid sm:grid-cols-3 gap-4">
             {[
-              { k: "18+", v: "anos atuando com Marketing Digital" },
-              { k: "300+", v: "projetos entregues no Brasil" },
-              { k: "1M+", v: "leads gerados para nossos clientes" },
-            ].map((s, i) => (
-              <motion.div
-                key={s.k}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-6"
-              >
-                <p className="text-4xl font-bold font-display text-gradient">{s.k}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{s.v}</p>
-              </motion.div>
+              { title: "Estratégia e arquitetura", desc: "Objetivos, públicos, serviços e jornadas organizados antes da implementação." },
+              { title: "Experiência e tecnologia", desc: "Interfaces responsivas, acessíveis e preparadas para a operação real." },
+              { title: "Medição e evolução", desc: "Indicadores definidos com o cliente, documentação e melhorias conforme o escopo." },
+            ].map((item) => (
+              <article key={item.title} className="rounded-2xl border border-border bg-card p-6">
+                <h2 className="font-semibold">{item.title}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
+              </article>
             ))}
           </div>
         </section>
@@ -128,12 +120,12 @@ function SobrePage() {
           <h2 className="text-3xl font-bold font-display">Nossos valores</h2>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { i: <Target className="w-5 h-5" />, t: "Resultado primeiro", d: "Métricas claras de ROI, não vaidade." },
-              { i: <Sparkles className="w-5 h-5" />, t: "Design com propósito", d: "Bonito porque converte, não apenas porque é bonito." },
-              { i: <Rocket className="w-5 h-5" />, t: "Velocidade", d: "Entregas em sprints curtos, sem promessas vazias." },
-              { i: <Heart className="w-5 h-5" />, t: "Parceria longa", d: "Crescemos junto. Não somos fornecedor, somos time." },
-              { i: <Award className="w-5 h-5" />, t: "Padrão internacional", d: "Tecnologia, UX e SEO no nível das melhores do mundo." },
-              { i: <Users className="w-5 h-5" />, t: "Transparência", d: "Painel aberto, números reais, decisões orientadas a dados." },
+              { i: <Target className="w-5 h-5" />, t: "Resultado primeiro", d: "Indicadores e critérios de acompanhamento definidos no escopo." },
+              { i: <Sparkles className="w-5 h-5" />, t: "Design com propósito", d: "Design que prioriza clareza, acessibilidade e usabilidade." },
+              { i: <Rocket className="w-5 h-5" />, t: "Velocidade", d: "Etapas, responsabilidades e prazos definidos antes do início." },
+              { i: <Heart className="w-5 h-5" />, t: "Parceria longa", d: "Comunicação transparente ao longo de cada etapa do projeto." },
+              { i: <Award className="w-5 h-5" />, t: "Padrão internacional", d: "Boas práticas de UX, acessibilidade, segurança e SEO." },
+              { i: <Users className="w-5 h-5" />, t: "Transparência", d: "Escopo documentado, critérios de aceite e decisões rastreáveis." },
             ].map((v) => (
               <div key={v.t} className="rounded-2xl border border-border bg-card p-6 hover:shadow-elegant transition">
                 <div className="grid place-items-center w-10 h-10 rounded-xl bg-primary/10 text-primary">{v.i}</div>
@@ -150,7 +142,7 @@ function SobrePage() {
             <div className="relative">
               <h2 className="text-3xl sm:text-4xl font-bold font-display">Vamos conversar?</h2>
               <p className="mt-3 text-background/70 max-w-xl">
-                Conte seu desafio e devolvemos um diagnóstico em até 24 horas, sem compromisso.
+                Conte seu desafio. Vamos entender o contexto e indicar o próximo passo adequado.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <FunnelCTAButton
@@ -164,11 +156,11 @@ function SobrePage() {
                   to="/cases"
                   className="inline-flex items-center gap-2 rounded-full glass-dark text-background font-semibold px-6 py-3 hover:bg-background/10"
                 >
-                  Ver cases de clientes
+                  Ver projetos e aplicações
                 </Link>
               </div>
               <p className="mt-6 text-xs text-background/50">
-                0WEB · CNPJ 41.723.708/0001-58 · Atuando com Marketing Digital desde 2006.
+                0WEB · CNPJ 41.723.708/0001-58 · Estratégia, design e tecnologia.
               </p>
             </div>
           </div>
