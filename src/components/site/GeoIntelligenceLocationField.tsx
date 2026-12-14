@@ -5,6 +5,7 @@ import {
   searchGeoIntelligenceMunicipalities,
 } from "@/lib/geo-intelligence-location.functions";
 import {
+  findUnambiguousGeoIntelligenceSelection,
   normalizeGeoIntelligenceText,
   parseGeoIntelligenceLocationQuery,
   type GeoIntelligenceLocation,
@@ -88,22 +89,10 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         setActiveIndex(-1);
         setLookupFailed(false);
 
-        const parsed = parseGeoIntelligenceLocationQuery(query);
-        const normalizedCity = normalizeGeoIntelligenceText(parsed.city);
-        const exact = matches.filter((item) =>
-          normalizeGeoIntelligenceText(item.city) === normalizedCity &&
-          (!parsed.state || item.state === parsed.state),
-        );
-        const hasLongerPrefix = matches.some((item) => {
-          const candidate = normalizeGeoIntelligenceText(item.city);
-          return candidate.startsWith(normalizedCity) && candidate !== normalizedCity;
-        });
-
         // Do not replace a city prefix while the visitor may still be typing.
         // A complete city/UF pair can be selected automatically when unique.
-        if (exact.length === 1 && (parsed.state !== null || !hasLongerPrefix)) {
-          selectMunicipality(exact[0]);
-        }
+        const selection = findUnambiguousGeoIntelligenceSelection(query, matches);
+        if (selection) selectMunicipality(selection);
       }).catch(() => {
         if (active && currentRequest === requestId.current) {
           setSuggestions([]);
