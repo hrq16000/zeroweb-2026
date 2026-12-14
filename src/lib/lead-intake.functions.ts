@@ -3,6 +3,7 @@ import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.functions";
+import type { GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { z } from "zod";
 import {
   buildGeoIntelligenceLeadRecord,
@@ -141,7 +142,7 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const submittedAnswers = data.answers as GeoIntelligenceFormAnswers;
     const attribution = data.attribution as GeoIntelligenceAttribution;
-    let municipality;
+    let municipality: GeoIntelligenceMunicipality | null;
     try {
       municipality = await resolveGeoIntelligenceMunicipality(
         submittedAnswers.city,
