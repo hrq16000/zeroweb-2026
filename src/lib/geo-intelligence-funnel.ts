@@ -3,6 +3,8 @@ export const GEO_INTELLIGENCE_LEAD_SOURCE = "geo-intelligence-360";
 export const GEO_INTELLIGENCE_OFFER_SLUG = "posicionamento-ia";
 export const GEO_INTELLIGENCE_PRICE_CENTS = 99_799;
 export const GEO_INTELLIGENCE_LANDING_URL = "https://0web.com.br/posicionamento-ia";
+export const GEO_INTELLIGENCE_COVERAGE_OPTIONS = ["nacional", "local", "regional", "internacional"] as const;
+export type GeoIntelligenceCoverage = typeof GEO_INTELLIGENCE_COVERAGE_OPTIONS[number];
 
 // Format check only. It does not verify ownership or WhatsApp availability.
 export function isGeoIntelligencePhone(value: string): boolean {
