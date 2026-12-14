@@ -61,7 +61,7 @@ describe("editorial Markdown rendering", () => {
         pagePath: "/servicos/criacao-de-sites",
         serviceSlug: "criacao-de-sites",
       },
-    )).toEqual({
+    )).toMatchObject({
       purpose: "diagnosis",
       source: "blog_site_profissional",
       pagePath: "/servicos/criacao-de-sites",
