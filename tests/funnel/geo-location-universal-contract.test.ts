@@ -59,6 +59,11 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(portfolioLead).toContain("municipality.id !== data.municipalityIbgeId");
   });
 
+  test("manual municipality selections are persisted in the root context across route changes", () => {
+    expect(geoField).toContain("setManualLocation(municipality)");
+    expect(geoField).toContain('onChangeRef.current({ ...municipality, source: "manual" })');
+  });
+
   test("business locality remains editable and the Chilean portfolio keeps its manual city field", () => {
     expect(portfolioDialog).toContain("<GeoIntelligenceLocationField");
     expect(portfolioDialog).toContain("{spanish ? (");
