@@ -23,15 +23,10 @@ export const getGeoIntelligenceLocation = createServerFn({ method: "GET" })
   });
 
 /** Search the official IBGE municipality catalogue for the single combined locality field. */
-export const searchGeoIntelligenceMunicipalities = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) =>
-    z.object({ query: z.string().trim().min(2).max(100) }).parse(input),
-  )
+/** Search text travels in the POST body, never in a request URL. */
+export const searchGeoIntelligenceMunicipalities = createServerFn({ method: "POST" })
+  .validator(z.object({ query: z.string().trim().min(2).max(100) }))
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "private, no-store");
-    try {
-      return await searchGeoIntelligenceMunicipalityOptions(data.query);
-    } catch {
-      return [];
-    }
+    return await searchGeoIntelligenceMunicipalityOptions(data.query);
   });
