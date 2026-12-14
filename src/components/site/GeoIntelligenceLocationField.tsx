@@ -127,6 +127,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         aria-autocomplete="list"
         aria-expanded={suggestions.length > 0}
         aria-controls="geo-city-suggestions"
+        data-municipality-ibge-id={municipalityIbgeId ?? ""}
         value={query}
         onChange={(event) => handleEdit(event.target.value)}
         placeholder="Ex.: Curitiba/PR"
