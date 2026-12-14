@@ -1,0 +1,67 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "fs";
+import { resolve } from "path";
+
+const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
+const rootShell = source("src/routes/__root.tsx");
+const provider = source("src/components/site/GeoLocationProvider.tsx");
+const geoField = source("src/components/site/GeoIntelligenceLocationField.tsx");
+const contactForm = source("src/components/site/ContactFormWhatsApp.tsx");
+const geoLegacy = source("src/lib/geo-location.ts");
+const funnelRunner = source("src/components/funnel/FunnelRunner.tsx");
+const dynamicFunnels = source("src/lib/dynamic-funnel.functions.ts");
+const geoLead = source("src/lib/lead-intake.functions.ts");
+const portfolioDialog = source("src/components/site/PortfolioHostLeadDialog.tsx");
+const portfolioLead = source("src/lib/portfolio-host-leads.functions.ts");
+
+describe("0WEB universal municipality and UF contract", () => {
+  test("the provider is mounted at the root shell, including routes outside GlobalAppShell", () => {
+    expect(rootShell).toContain("<GeoLocationProvider>{children}</GeoLocationProvider>");
+  });
+
+  test("a confirmed manual or GPS municipality cannot be overwritten by a late GeoIP result", () => {
+    expect(provider).toContain("manualOverride.current = true;");
+    expect(provider).toContain("if (!active || manualOverride.current) return;");
+    expect(provider).toContain('value.source !== "manual" && value.source !== "gps"');
+    expect(provider).toContain("sessionStorage.setItem(STORAGE_KEY, JSON.stringify(location))");
+  });
+
+  test("GPS is an explicit last resort, never part of provider initialization", () => {
+    const mountEffect = provider.slice(
+      provider.indexOf("useEffect(() => {"),
+      provider.indexOf("const setManualLocation"),
+    );
+    expect(mountEffect).not.toContain("requestGps");
+    expect(provider).toContain('if (status !== "resolved" || location) return null;');
+    expect(geoField).toContain("onClick={() => void handleGpsFallback()}");
+    expect(contactForm).toContain('!location && locationStatus === "resolved"');
+  });
+
+  test("lead payloads do not store raw coordinates or dynamic-funnel IP metadata", () => {
+    expect(contactForm).not.toContain("geo_lat");
+    expect(contactForm).not.toContain("geo_lng");
+    expect(dynamicFunnels).not.toContain("ipwho.is");
+    expect(dynamicFunnels).not.toContain("ip, user_agent");
+    expect(dynamicFunnels).toContain("resolveGeoIntelligenceIpHint");
+    expect(geoLegacy).toContain("delete safe.latitude");
+    expect(geoLegacy).toContain("delete safe.longitude");
+  });
+
+  test("dynamic funnels prefill locality questions without overwriting visitor edits", () => {
+    expect(funnelRunner).toContain("buildGeoIntelligenceLocationPrefill");
+    expect(funnelRunner).toContain("editedAnswerKeys.current.has(key)");
+    expect(funnelRunner).toContain("geo_municipality_ibge_id: geoLocation?.id");
+  });
+
+  test("Brazilian municipality/UF pairs are revalidated on the server", () => {
+    expect(geoLead).toContain("submittedAnswers.municipalityIbgeId !== municipality.id");
+    expect(dynamicFunnels).toContain("resolveGeoIntelligenceMunicipality(pair.city, state)");
+    expect(portfolioLead).toContain("municipality.id !== data.municipalityIbgeId");
+  });
+
+  test("business locality remains editable and the Chilean portfolio keeps its manual city field", () => {
+    expect(portfolioDialog).toContain("<GeoIntelligenceLocationField");
+    expect(portfolioDialog).toContain("{spanish ? (");
+    expect(portfolioDialog).toContain("onChange={setLocation}");
+  });
+});
