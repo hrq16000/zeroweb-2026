@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   getGeoIntelligenceLocation,
@@ -26,6 +26,8 @@ type Props = {
   onChange: (municipality: LocationSelection | null) => void;
 };
 
+const optionId = (id: number) => `geo-city-option-${id}`;
+
 export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, locationSource, onChange }: Props) {
   const getLocation = useServerFn(getGeoIntelligenceLocation);
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
@@ -33,6 +35,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const edited = useRef(false);
   const autoDetected = useRef<GeoIntelligenceLocation | null>(null);
   const requestId = useRef(0);
@@ -43,7 +46,8 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   getLocationRef.current = getLocation;
   searchRef.current = searchMunicipalities;
 
-  // GeoIP is silent and approximate. Never overwrite a visitor's manual correction.
+  // GeoIP is silent, approximate and already IBGE-validated by the server.
+  // Never overwrite a visitor's manual correction.
   useEffect(() => {
     if (city && state) return;
     let active = true;
@@ -60,6 +64,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     edited.current = false;
     setQuery(`${municipality.city}/${municipality.state}`);
     setSuggestions([]);
+    setActiveIndex(-1);
     setLookupFailed(false);
     onChangeRef.current({ ...municipality, source: "ibge" });
   }, []);
@@ -68,6 +73,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     if (!edited.current || query.trim().length < 2) {
       setSuggestions([]);
       setSearching(false);
+      setActiveIndex(-1);
       return;
     }
 
@@ -79,17 +85,30 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         if (!active || currentRequest !== requestId.current) return;
         setSuggestions(matches);
         setSearching(false);
+        setActiveIndex(-1);
+        setLookupFailed(false);
 
         const parsed = parseGeoIntelligenceLocationQuery(query);
+        const normalizedCity = normalizeGeoIntelligenceText(parsed.city);
         const exact = matches.filter((item) =>
-          normalizeGeoIntelligenceText(item.city) === normalizeGeoIntelligenceText(parsed.city) &&
+          normalizeGeoIntelligenceText(item.city) === normalizedCity &&
           (!parsed.state || item.state === parsed.state),
         );
-        if (exact.length === 1) selectMunicipality(exact[0]);
+        const hasLongerPrefix = matches.some((item) => {
+          const candidate = normalizeGeoIntelligenceText(item.city);
+          return candidate.startsWith(normalizedCity) && candidate !== normalizedCity;
+        });
+
+        // Do not replace a city prefix while the visitor may still be typing.
+        // A complete city/UF pair can be selected automatically when unique.
+        if (exact.length === 1 && (parsed.state !== null || !hasLongerPrefix)) {
+          selectMunicipality(exact[0]);
+        }
       }).catch(() => {
         if (active && currentRequest === requestId.current) {
           setSuggestions([]);
           setSearching(false);
+          setActiveIndex(-1);
           setLookupFailed(true);
         }
       });
@@ -109,6 +128,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
       edited.current = false;
       setQuery(value);
       setSuggestions([]);
+      setActiveIndex(-1);
       setLookupFailed(false);
       onChangeRef.current(detected);
       return;
@@ -117,11 +137,32 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     edited.current = true;
     setQuery(value);
     setSuggestions([]);
+    setActiveIndex(-1);
     setLookupFailed(false);
     if (parsed.state && parsed.city.length >= 2) {
       onChangeRef.current({ id: null, city: parsed.city, state: parsed.state, source: "manual" });
     } else {
       onChangeRef.current(null);
+    }
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape" && suggestions.length > 0) {
+      event.preventDefault();
+      setSuggestions([]);
+      setActiveIndex(-1);
+      return;
+    }
+    if (suggestions.length === 0) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((current) => current < 0 ? 0 : (current + 1) % suggestions.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((current) => current < 0 ? suggestions.length - 1 : (current - 1 + suggestions.length) % suggestions.length);
+    } else if (event.key === "Enter" && activeIndex >= 0) {
+      event.preventDefault();
+      selectMunicipality(suggestions[activeIndex]);
     }
   }
 
@@ -141,10 +182,12 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         aria-autocomplete="list"
         aria-expanded={suggestions.length > 0}
         aria-controls="geo-city-suggestions"
+        aria-activedescendant={activeIndex >= 0 ? optionId(suggestions[activeIndex].id) : undefined}
         data-municipality-ibge-id={municipalityIbgeId ?? ""}
         data-location-source={locationSource}
         value={query}
         onChange={(event) => handleEdit(event.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder="Ex.: Curitiba/PR"
       />
       {searching && <p className="mt-1.5 text-xs text-slate-300" role="status">Localizando município…</p>}
@@ -157,14 +200,16 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
       )}
       {suggestions.length > 0 && (
         <ul id="geo-city-suggestions" role="listbox" className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-white/20 bg-[#13243a] p-1 shadow-xl">
-          {suggestions.map((item) => (
+          {suggestions.map((item, index) => (
             <li key={item.id} role="presentation">
               <button
+                id={optionId(item.id)}
                 type="button"
                 role="option"
-                aria-selected={false}
-                className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                aria-selected={activeIndex === index}
+                className={`min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${activeIndex === index ? "bg-white/10" : ""}`}
                 onMouseDown={(event) => event.preventDefault()}
+                onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => selectMunicipality(item)}
               >
                 {item.city}/{item.state}
