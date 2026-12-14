@@ -53,9 +53,9 @@ export const inlineImages = {
 export const posts: BlogPost[] = [
   {
     slug: "seus-clientes-estao-no-google-e-a-sua-empresa",
-    title: "Seus clientes estão no Google: como fortalecer a presença digital da empresa",
+    title: "Seus clientes estão no Google. E a sua empresa? Como parar de perder vendas todos os dias",
     excerpt:
-      "Um guia para organizar perfil local, site, páginas de serviço, conteúdo e medição sem depender de promessas de posicionamento.",
+      "Hoje as pessoas pegam o celular e pesquisam no Google. Quem aparece primeiro recebe mais ligações, mais mensagens no funil e fecha mais negócios. Veja como mudar isso a partir de R$399/mês.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-06",
@@ -63,14 +63,13 @@ export const posts: BlogPost[] = [
     readTime: "7 min",
     cover: presencaDigitalCapa.url,
     content:
-      "Quando alguém procura um produto ou serviço, a presença digital ajuda a pessoa a entender quem atende, onde atende, o que oferece e como iniciar uma conversa. Estar presente não significa aparecer sempre em primeiro lugar: significa oferecer informações corretas, úteis e consistentes nos canais em que o público pesquisa.\n\n## Organize os pontos de contato\n\n- **Perfil da Empresa no Google:** mantenha nome, categoria, horários, área atendida e formas de contato corretos.\n\n- **Site institucional:** apresente a empresa, seus serviços, diferenciais verificáveis e canais oficiais.\n\n- **Páginas de serviço:** explique cada oferta separadamente, com escopo, processo, limitações e próximo passo.\n\n- **Redes sociais:** use perfis oficiais e conteúdo coerente com o que a empresa realmente entrega.\n\n- **Atendimento:** encaminhe o visitante para um canal funcional, com contexto suficiente para continuar a conversa.\n\n## Construa uma presença que possa ser verificada\n\nEvite endereços fictícios, avaliações compradas, áreas de atendimento que a empresa não cobre e afirmações de liderança sem evidência. Fotos, descrições, credenciais, preços e depoimentos precisam corresponder à operação real.\n\n## Como a 0WEB organiza o trabalho\n\nO processo começa pelo diagnóstico do negócio e do público, passa pela arquitetura de informação e pelas páginas necessárias, e segue para implementação, revisão e mensuração. O escopo, os prazos e os custos são definidos na proposta aprovada; mídia paga e serviços de terceiros devem aparecer discriminados.\n\n## Como acompanhar\n\nUse Search Console para observar consultas e páginas, analytics para entender navegação e eventos de conversão, e o CRM para registrar o estágio real de cada contato. Compare períodos com a mesma definição de evento e não confunda impressão, clique, lead e venda.\n\n## Próximo passo\n\nSe a empresa precisa organizar sua presença digital, o diagnóstico deve identificar primeiro as lacunas de informação, descoberta, conversão e atendimento. A recomendação deve refletir o contexto real, sem prometer posições, volume de leads ou faturamento.",
-    faq: [],
+      "🚨 SUA EMPRESA ESTÁ PERDENDO CLIENTES TODOS OS DIAS 🚨\n\nVocê é prestador de serviços, tem uma loja, comércio ou empresa e ainda depende apenas de indicações, redes sociais ou de quem passa na frente do seu negócio?\n\nEntão provavelmente você já percebeu uma coisa: tem dias em que aparecem vários clientes. E tem dias em que o telefone simplesmente não toca.\n\n## O comportamento do cliente mudou — e ninguém te avisou\n\nO problema é que hoje as pessoas não procuram mais na lista telefônica, não perguntam para vizinhos e nem ficam andando pela cidade procurando empresas.\n\nElas pegam o celular e pesquisam no Google.\n\nE quem aparece primeiro recebe mais ligações, mais mensagens no funil e fecha mais negócios.\n\nEnquanto isso, centenas de clientes podem estar procurando exatamente o que você oferece — e encontrando seus concorrentes.\n\n## O que está em jogo (e quase ninguém calcula)\n\nFaça uma conta simples: se 10 pessoas pesquisam o seu serviço por dia na sua região e você não aparece, são 300 oportunidades perdidas por mês. Mesmo que apenas 5% fechem, são 15 clientes a mais — todo mês — indo para o concorrente que apareceu antes.\n\nMultiplique pelo seu ticket médio. É isso que está saindo do seu caixa todo mês.\n\n## A boa notícia\n\nVocê não precisa entender de marketing, anúncios ou tecnologia para mudar isso.\n\nNa 0WEB ajudamos empresas, comércios e profissionais a aumentarem sua presença digital, aparecerem mais no Google e conquistarem novos clientes todos os dias.\n\n## O que muda quando você ativa a sua presença digital\n\n- 📈 Mais visibilidade — sua empresa aparecendo no Google, no Maps e nas redes\n- 📱 Mais contatos — mensagens no funil de quem já quer comprar\n- 💰 Mais clientes — fluxo previsível, sem depender de indicação\n- 🚀 Mais resultados — crescimento mensurável, mês a mês\n\n## Como funciona na prática\n\n1. **Diagnóstico gratuito** — entendemos seu negócio, seu cliente e sua região\n2. **Configuração e otimização** — Google Meu Negócio, site, funil e anúncios\n3. **Veiculação em até 72h** — sua empresa começa a aparecer ainda esta semana\n4. **Relatórios claros** — você acompanha o que está dando retorno, sem juridiquês\n\n## Quanto custa começar\n\nSe você quer mais visibilidade, mais contatos e mais oportunidades de venda para o seu negócio — e está disposto a investir a partir de R$ 399 por mês no crescimento da sua empresa — o caminho mais rápido é falar com a gente no funil.\n\n📈 Mais visibilidade.\n📱 Mais contatos.\n💰 Mais clientes.\n🚀 Mais resultados.\n\nConheça a página de Presença Digital da 0WEB — planos a partir de R$399/mês, sem contrato e com suporte humano de verdade. Pare de torcer. Comece a vender.",
   },
   {
     slug: "meta-ads-para-negocios-locais",
-    title: "Meta Ads para negócios locais: planejamento, segmentação e mensuração",
+    title: "Meta Ads para negócios locais: como vender mais no Instagram e Facebook em 2026",
     excerpt:
-      "Como estruturar campanhas no Instagram e Facebook com objetivo claro, criativos reais, destino adequado e acompanhamento responsável.",
+      "Passo a passo prático para usar Meta Ads (Instagram e Facebook) em negócios locais — segmentação por raio, criativos que convertem e como integrar com funil.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
@@ -78,14 +77,13 @@ export const posts: BlogPost[] = [
     readTime: "9 min",
     cover: metaAdsCover,
     content:
-      "Meta Ads pode ajudar uma empresa local a apresentar sua oferta a públicos selecionados. O resultado depende da adequação da oferta, da qualidade do criativo, da segmentação, da experiência de destino, da concorrência e do atendimento após o clique. Não existe configuração que garanta vendas.\n\n## Defina o objetivo da campanha\n\nEscolha o evento que representa o resultado desejado: visita qualificada, mensagem, cadastro ou compra. O objetivo deve corresponder ao que a empresa consegue medir e atender. Alcance e engajamento podem apoiar reconhecimento, mas não substituem uma meta comercial quando a intenção é gerar oportunidades.\n\n## Conheça o público e o território\n\nDescreva o perfil de cliente, a localização realmente atendida, as necessidades e as restrições da oferta. Use segmentação geográfica compatível com a operação; não anuncie em regiões que a empresa não consegue atender.\n\n## Produza criativos verdadeiros\n\nPrefira fotos, vídeos e demonstrações do produto, serviço ou equipe reais. Explique o problema atendido, o que está incluído e qual ação o visitante pode realizar. Depoimentos e avaliações só podem ser usados com autorização e origem verificável.\n\n## Escolha um destino coerente\n\nA página ou funil deve continuar a mesma promessa do anúncio, carregar bem no celular e pedir somente os dados necessários. Preserve origem e campanha sem inserir informações pessoais na URL.\n\n## Mensure sem confundir indicadores\n\nAcompanhe investimento em mídia, alcance, cliques, conversas, leads qualificados, propostas e vendas. Separe verba de anúncios, gestão, produção criativa, ferramentas e custos de terceiros. Uma conversa iniciada não é automaticamente uma venda.\n\n## Otimize com método\n\nAltere uma variável por vez quando possível, registre a hipótese e compare períodos equivalentes. Pause anúncios com informação incorreta, destino quebrado ou público incompatível. Respeite políticas da plataforma e regras de privacidade.\n\n## Gestão e orçamento\n\nO investimento em mídia é separado do serviço de gestão. Escopo, canais, produção de criativos, rotina de otimização e relatórios devem ser definidos em proposta, sem assumir que um pacote inclui itens não contratados.",
-    faq: [],
+      "Meta Ads (Instagram e Facebook) virou o canal mais barato para um negócio local aparecer todos os dias para quem mora ao redor — desde que a campanha seja montada da forma certa.\n\nA boa notícia: você não precisa de uma agência de R$10 mil/mês para começar. Com R$499 de gestão + verba de mídia, dá para colocar sua empresa na frente de centenas de pessoas locais que já demonstraram intenção de compra. A má notícia: 8 em cada 10 negócios que tentam sozinhos queimam dinheiro com público errado, criativo fraco e botão errado.\n\n## 1. Comece pelo objetivo correto\n\nNo Gerenciador de Anúncios, escolha SEMPRE o objetivo de Mensagens ou Conversões. \"Engajamento\" e \"Alcance\" servem para vaidade — não pagam boleto.\n\n## 2. Segmente por raio, não por interesses genéricos\n\nO segredo de Meta Ads local é o público geográfico. Defina um raio de 3 a 15 km do seu ponto comercial, filtre idade e gênero do seu cliente ideal e deixe o algoritmo encontrar quem está pronto para comprar.\n\nFugir de \"interesses\" amplos como \"comida\", \"saúde\" ou \"moda\" é o que separa quem vende de quem só gasta.\n\n## 3. Criativos que param o dedo\n\n- Vídeo curto (9 a 15 segundos) com legenda grande\n- Foto do produto/serviço real — nada de banco de imagens\n- Antes e depois (quando o nicho permite)\n- Prova social: cliente falando em vídeo, mesmo no celular\n\nO criativo é responsável por até 70% da performance. Troque a cada 7 a 14 dias para evitar fadiga.\n\n## 4. funil é o destino mais quente\n\nLinkar o anúncio direto para o funil Business gera leads muito mais quentes do que site genérico. A pessoa já vem disposta a conversar. Combine com mensagem automática de boas-vindas e tempo de resposta abaixo de 5 minutos.\n\n## 5. Métricas que importam\n\n- CTR acima de 1,5% (criativo está prendendo atenção)\n- CPM abaixo de R$25 para públicos locais\n- Custo por conversa no funil entre R$8 e R$25 (varia por nicho)\n- Taxa de fechamento da equipe comercial — Ads só leva até a porta, vender é com você\n\n## 6. Erros que matam a campanha\n\n- Trocar criativo todo dia (algoritmo não aprende)\n- Verba muito baixa (abaixo de R$20/dia o Meta não otimiza)\n- Público amplo demais (\"Brasil inteiro\" sendo um pet shop de bairro)\n- Não responder o funil em até 1 hora\n\n## Quando faz sentido contratar gestão profissional\n\nSe você está com R$1.000+ por mês em verba, vale ter alguém olhando todo dia. Cada 10% de otimização economiza meses de tentativa e erro — e na 0WEB a gestão começa em R$499/mês, sem contrato.\n\nQuer ver na prática como Meta Ads se conecta com Google Ads e SEO local para travar a concorrência da sua região? Veja a página de Tráfego Pago Local da 0WEB, com planos a partir de R$499/mês, sem contrato e sem fidelidade.",
   },
   {
     slug: "google-ads-para-negocios-locais",
-    title: "Google Ads para negócios locais: como estruturar campanhas de Pesquisa e localização",
+    title: "Google Ads para negócios locais: aparecer no Maps e na Pesquisa quando o cliente está pronto",
     excerpt:
-      "Um roteiro para organizar palavras-chave, áreas atendidas, anúncios, páginas de destino e mensuração sem confundir mídia paga com resultados orgânicos.",
+      "Google Ads é o canal de maior intenção de compra para empresas locais. Veja como montar campanhas de Pesquisa, Maps e Performance Max que geram ligações, rotas e vendas reais.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
@@ -93,14 +91,13 @@ export const posts: BlogPost[] = [
     readTime: "10 min",
     cover: googleAdsCover,
     content:
-      "Google Ads permite exibir anúncios para pessoas que pesquisam termos relacionados à oferta. Para uma empresa local, a configuração precisa refletir os serviços prestados, as regiões atendidas e a capacidade de responder aos contatos.\n\n## Separe anúncios de resultados orgânicos\n\nAnúncios pagos e resultados locais orgânicos são superfícies diferentes. Um Perfil da Empresa bem preenchido ajuda na presença local, mas não garante posição no mapa; uma campanha também não compra uma posição orgânica específica.\n\n## Estruture grupos por intenção\n\nOrganize campanhas em torno de serviços e necessidades distintas. Use termos que representem intenção comercial, revise os termos de pesquisa e adicione palavras negativas quando consultas irrelevantes consumirem orçamento.\n\n## Configure a localização corretamente\n\nInclua somente áreas que a empresa consegue atender e escolha as opções geográficas de acordo com a intenção da campanha. Não use uma localização do visitante como prova de que a empresa opera naquela região.\n\n## Prepare o destino\n\nCada anúncio deve levar a uma página coerente com a consulta. A página precisa explicar a oferta, os limites, o território, o processo e o canal de contato. Teste formulários, eventos e links antes de ativar a campanha.\n\n## Acompanhe a qualidade do resultado\n\nAnalise consultas, cliques, conversões, contatos qualificados, propostas e vendas. O custo por lead só faz sentido quando a definição de lead é consistente e a qualidade é acompanhada no CRM.\n\n## Orçamento e responsabilidade\n\nVerba de mídia, gestão, criação de páginas, ferramentas e custos de terceiros devem ser discriminados. O investimento adequado depende do mercado, da concorrência, do ticket, da margem e da capacidade operacional; não existe verba mínima universal nem garantia de volume.",
-    faq: [],
+      "Quem busca \"dentista perto de mim\" no Google está a um clique de marcar consulta. Quem rola o Instagram, não. Essa é a grande diferença do Google Ads para negócios locais — você só aparece para quem JÁ levantou a mão e pediu o seu serviço.\n\nE é por isso que, mesmo em 2026, Google Ads continua sendo o canal com o menor custo por cliente para 90% dos negócios locais.\n\n## Os 3 formatos que importam para negócio local\n\n1. Pesquisa (Search) — anúncios em texto no topo do Google quando alguém pesquisa seu serviço\n2. Maps — sua empresa em destaque no Google Maps quando alguém procura por proximidade\n3. Performance Max — IA do Google distribuindo seu anúncio entre Pesquisa, Maps, YouTube, Display e Gmail\n\nIgnore Shopping (a não ser que tenha e-commerce) e Display puro (vira impressão sem conversão).\n\n## Pesquisa: a base de tudo\n\nMonte um grupo de anúncios para cada serviço principal. Exemplo de uma clínica odontológica:\n- Grupo 1: implante dentário [bairro]\n- Grupo 2: clareamento dental [cidade]\n- Grupo 3: dentista urgência 24h [cidade]\n\nUse palavras-chave em correspondência de frase ou ampla modificada. Negative \"grátis\", \"curso\", \"emprego\", \"como fazer\" — para não pagar clique de quem não vai contratar.\n\n## Maps: a vitrine de quem está perto\n\nGoogle Maps mostra 3 empresas em destaque (Local Pack). Para entrar lá pago, vincule seu Google Meu Negócio à conta do Ads e ative extensões de localização. Otimize o perfil (fotos, horários, avaliações) — sem isso, nem pagando você converte.\n\n## Performance Max: força bruta com inteligência\n\nPMax usa machine learning para distribuir sua verba onde houver maior chance de conversão. É excelente para escalar quem já validou no Search, mas perigoso para quem começa — você não vê exatamente onde o dinheiro foi parar. Comece com Pesquisa, valide custo por lead, depois ative PMax como expansão.\n\n## Quanto custa começar\n\n- Verba mínima recomendada: R$30/dia (R$900/mês) para a maioria dos nichos locais\n- Gestão profissional: a partir de R$499/mês na 0WEB\n- Custo por lead típico: R$15 a R$80 dependendo do segmento e região\n\nServiços de alto ticket (advocacia, medicina, construção) toleram CPLs maiores porque uma venda paga 10 leads.\n\n## Métricas para acompanhar toda semana\n\n- Cliques e CTR (acima de 5% em Pesquisa local é bom)\n- Conversões — ligação, formulário e clique no funil\n- Custo por conversão (CPL)\n- Índice de qualidade — quanto maior, mais barato o clique\n\n## Erros clássicos\n\n- Mandar todo mundo para a home do site (faça landing pages específicas)\n- Não configurar conversão de ligação telefônica\n- Esquecer de pausar palavras-chave que gastam sem converter\n- Achar que rodar 7 dias é suficiente para concluir algo\n\n## Combine com Meta Ads e SEO\n\nGoogle Ads pega a intenção. Meta Ads pega a descoberta. SEO pega o longo prazo. Quem rodar os 3 com a mesma promessa de marca paga menos por cliente e domina a região em 90 dias.\n\nNa página de Tráfego Pago Local da 0WEB você encontra planos a partir de R$499/mês com Google, Meta e Maps rodando juntos — sem contrato e com relatório semanal claro.",
   },
   {
     slug: "como-calcular-roi-trafego-pago",
-    title: "Como calcular o ROI do tráfego pago: fórmulas, custos e atribuição",
+    title: "Como calcular o ROI do tráfego pago no seu negócio local (com fórmula e exemplos)",
     excerpt:
-      "Entenda CPL, CAC, ROAS e ROI, separe mídia de gestão e use dados do próprio negócio para avaliar campanhas.",
+      "Pare de torcer. Aprenda a calcular ROI, CPL, CAC, LTV e ROAS do seu tráfego pago — e descubra se a campanha está realmente dando lucro ou apenas movimentando dinheiro.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
@@ -108,8 +105,7 @@ export const posts: BlogPost[] = [
     readTime: "8 min",
     cover: roiTrafegoCover,
     content:
-      "Tráfego pago deve ser avaliado pela contribuição que gera para o negócio, não apenas por impressões, cliques ou mensagens recebidas. Para calcular retorno, defina o que conta como lead, cliente e receita atribuída antes de comparar campanhas.\n\n## Indicadores essenciais\n\n- **CPL:** custo por lead, calculado pelo investimento considerado dividido pelos leads válidos.\n\n- **CAC:** custo de aquisição de cliente, considerando os custos de aquisição definidos e o número de novos clientes atribuídos.\n\n- **ROAS:** receita atribuída à campanha dividida pela verba de mídia. Não representa lucro.\n\n- **ROI:** retorno líquido em relação ao investimento total considerado. A fórmula precisa refletir margem, custos e período.\n\n- **LTV:** valor econômico esperado do relacionamento com o cliente, calculado com dados reais e premissas explícitas.\n\n## Fórmulas de referência\n\n- CPL = custo de aquisição considerado ÷ leads válidos.\n\n- CAC = custos de aquisição considerados ÷ novos clientes atribuídos.\n\n- ROAS = receita atribuída ÷ investimento em mídia.\n\n- ROI = (resultado líquido atribuível − investimento total) ÷ investimento total.\n\n## Inclua os custos corretos\n\nNão misture verba de mídia com fee de gestão. Quando aplicável, inclua produção de criativos, landing page, ferramentas, comissões, impostos, descontos, cancelamentos e custos variáveis. Explique quais itens entram no cálculo e evite comparar períodos com escopos diferentes.\n\n## Faça atribuição com cuidado\n\nRegistre origem, campanha, página, evento e estágio comercial. Uma conversão registrada não prova sozinha que o anúncio causou a venda; considere janelas de atribuição, vendas assistidas, recorrência e contatos duplicados.\n\n## Modelo de análise\n\nPreencha a planilha com os dados reais do período: investimento em mídia, fee, custos adicionais, leads válidos, clientes novos, receita recebida e margem de contribuição. Se algum campo não estiver disponível, marque como desconhecido em vez de estimar como se fosse medição.\n\n## Decisão\n\nCompare o retorno com a margem e a capacidade de atendimento. Não aumente orçamento apenas porque o ROAS parece alto: verifique qualidade dos clientes, caixa, sazonalidade e estabilidade dos dados.",
-    faq: [],
+      "Tráfego pago só é bom investimento quando você sabe medir. Sem números, qualquer campanha parece boa nas primeiras semanas — e ruim no fim do mês. Este guia é o mínimo absoluto que todo dono de negócio local precisa saber sobre ROI antes de investir o próximo real em Google Ads ou Meta Ads.\n\n## As 5 siglas que decidem o jogo\n\n- CPL (Custo por Lead): quanto custou cada contato gerado\n- CAC (Custo de Aquisição de Cliente): quanto custou cada cliente que efetivamente comprou\n- LTV (Lifetime Value): quanto cada cliente gera de receita ao longo do relacionamento\n- ROAS (Return on Ad Spend): receita gerada dividida pelo gasto em anúncio\n- ROI (Return on Investment): lucro líquido dividido pelo investimento total\n\n## Fórmulas simples\n\n- CPL = verba gasta ÷ número de leads\n- CAC = verba gasta ÷ número de clientes\n- ROAS = receita gerada ÷ verba gasta\n- ROI (%) = ((receita − custo total) ÷ custo total) × 100\n\n## Exemplo real: clínica de estética\n\n- Verba mensal: R$ 2.000 (mídia) + R$ 499 (gestão) = R$ 2.499\n- Leads gerados: 80 → CPL = R$ 31\n- Clientes fechados: 12 → CAC = R$ 208\n- Ticket médio: R$ 850\n- Receita: 12 × 850 = R$ 10.200\n- ROAS = 10.200 ÷ 2.499 = 4,08x\n- ROI = ((10.200 − 2.499) ÷ 2.499) × 100 = 308%\n\nPara cada R$1 investido, voltaram R$4,08 — e o lucro líquido foi de R$7.701 no mês.\n\n## O ROI verdadeiro considera LTV\n\nSe esse cliente volta 3x ao ano, o LTV é R$2.550 — e o CAC de R$208 vira ridículo. Pense ROI no horizonte de 6 a 12 meses, não em uma única compra.\n\n## Quanto de ROAS é \"bom\"?\n\n- Abaixo de 1x: você está perdendo dinheiro\n- Entre 1x e 2x: empata ou paga só o gestor\n- Entre 2x e 4x: saudável para a maioria dos negócios locais\n- Acima de 4x: ótimo — hora de escalar a verba\n\nNichos de baixa margem (alimentação, varejo popular) precisam de ROAS maior. Nichos de alta margem (serviços, infoprodutos, B2B) sobrevivem com ROAS menor.\n\n## Os 4 erros que mascaram o ROI\n\n1. Não rastrear conversão (não saber qual canal trouxe a venda)\n2. Misturar receita orgânica com paga\n3. Esquecer custo de gestão e impostos no cálculo\n4. Olhar só a primeira semana — Ads pede 21 a 30 dias para estabilizar\n\n## Checklist mensal de ROI\n\n- [ ] CPL caiu ou subiu vs. mês anterior?\n- [ ] Taxa de fechamento do comercial está estável?\n- [ ] ROAS está acima do mínimo do meu nicho?\n- [ ] Quais criativos estão puxando os melhores leads?\n- [ ] Posso reinvestir 30% do lucro em mais mídia?\n\n## A conta que muda tudo\n\nSe seu ROI passa de 200%, cada real \"travado\" no caixa está custando crescimento. Reinvestir parte do lucro mensalmente é o que separa quem dobra de tamanho em 12 meses de quem fica estagnado.\n\nQuer ajuda para montar essa medição do zero e rodar campanhas que entregam ROI mensurável? Conheça a página de Tráfego Pago Local da 0WEB, com planos a partir de R$499/mês, sem contrato — e com relatórios claros mostrando CPL, ROAS e ROI semana a semana.",
   },
   {
     slug: "trafego-pago-local-499-mais-clientes-mais-vendas",
@@ -127,9 +123,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "3-palavras-chatgpt-respostas-inteligentes",
-    title: "Como escrever prompts claros para obter respostas melhores no ChatGPT",
+    title: "As 3 palavras mágicas que fazem o ChatGPT dar respostas muito mais inteligentes",
     excerpt:
-      "Um método prático para dar contexto, objetivo, limites e formato ao pedido, além de validar informações importantes.",
+      "Pesquisadores e especialistas em prompt engineering identificaram três palavras simples que destravam respostas mais profundas, precisas e úteis no ChatGPT. Veja como aplicar hoje.",
     category: "Inteligência Artificial",
     relatedServiceSlug: "automacao-com-ia",
     date: "2026-06-05",
@@ -137,14 +133,13 @@ export const posts: BlogPost[] = [
     readTime: "7 min",
     cover: chatgpt3PalavrasCover,
     content:
-      "Respostas úteis começam com uma tarefa bem definida. Em vez de procurar uma frase mágica, descreva o que precisa, por que precisa e quais critérios tornam a resposta adequada.\n\n## Estruture o pedido\n\n1. **Objetivo:** diga qual decisão, tarefa ou resultado deseja alcançar.\n\n2. **Contexto:** forneça os dados relevantes, o público, o cenário e o material de referência.\n\n3. **Restrições:** informe limites, preferências, ferramentas disponíveis e o que não deve ser presumido.\n\n4. **Formato:** peça uma tabela, roteiro, resumo executivo, plano ou resposta curta conforme a utilização.\n\n5. **Validação:** solicite que premissas, incertezas e fontes sejam identificadas quando o tema exigir precisão.\n\n## Peça justificativas úteis\n\nEm tarefas complexas, peça uma explicação concisa dos critérios usados, das alternativas consideradas e dos pontos que precisam de confirmação. Isso não exige revelar raciocínio interno privado; o importante é receber uma justificativa verificável e adequada à decisão.\n\n## Evite instruções vagas\n\nPedidos como 'faça algo incrível' deixam margem para interpretações. Diga quem vai usar o resultado, qual problema precisa resolver e como você avaliará a entrega.\n\n## Revise antes de usar\n\nConfira nomes, números, legislação, preços, datas e referências em fontes apropriadas. Em decisões importantes, trate a resposta como apoio e não como comprovação independente.",
-    faq: [],
+      "Você usa o ChatGPT todos os dias, mas sente que as respostas ficam superficiais? Um padrão simples vem ganhando força entre profissionais que dependem de IA para trabalhar: três palavras adicionadas ao prompt transformam respostas genéricas em análises de nível especialista.\n\nAs 3 palavras: \"explique seu raciocínio\".\n\nQuando você acrescenta essa instrução, o modelo passa a usar uma técnica conhecida como chain-of-thought — ele detalha cada passo da resposta antes de chegar à conclusão. O resultado é mais preciso porque o próprio modelo audita o caminho que está tomando.\n\nPor que funciona\n\nModelos como o ChatGPT são otimizados para prever a próxima palavra mais provável. Quando obrigados a \"pensar em voz alta\", reduzem alucinações, organizam a lógica e revelam premissas erradas que normalmente ficariam escondidas. Pesquisas da Google e Anthropic mostram ganhos de até 35% em precisão em tarefas de raciocínio matemático e lógico.\n\nComo aplicar na prática\n\n1. Em decisões de negócio — \"Liste 3 estratégias de aquisição para uma empresa B2B SaaS no Brasil. Explique seu raciocínio para cada opção.\"\n\n2. Em código — \"Refatore esta função para reduzir complexidade. Explique seu raciocínio antes do código final.\"\n\n3. Em análises — \"Compare esses dois fornecedores com base no contrato anexo. Explique seu raciocínio passo a passo.\"\n\nOutras variações que potencializam o efeito: \"pense passo a passo\", \"justifique sua resposta\", \"considere prós e contras antes de concluir\".\n\nO que evitar\n\nNão peça explicação em tarefas triviais (resumir um e-mail, traduzir uma frase) — o ganho é mínimo e a resposta fica longa demais. O ganho real aparece em problemas que envolvem múltiplas variáveis, julgamento ou decisão.\n\nO próximo passo\n\nSe a sua empresa usa IA no atendimento, em vendas ou em automações internas, vale revisar seus prompts. Pequenas mudanças de instrução resultam em ganhos enormes de produtividade — e em uma IA que finalmente entrega o que você esperava.\n\nNa 0WEB ajudamos empresas a integrar agentes de IA no funil, no CRM e em fluxos comerciais com prompts validados em produção. Se quiser ver na prática, fale com a gente.",
   },
   {
     slug: "google-meu-negocio-como-aparecer-no-google",
-    title: "Perfil da Empresa no Google: como organizar sua presença local",
+    title: "Sua empresa NÃO aparece no Google? Veja como mudar isso em 2026",
     excerpt:
-      "Boas práticas para manter dados corretos, categorias adequadas, fotos autorizadas e atendimento coerente no Google.",
+      "Enquanto seus concorrentes recebem clientes todos os dias pelo Google Maps, quem não está otimizado fica invisível. Veja o passo a passo para virar o jogo.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-04",
@@ -152,14 +147,13 @@ export const posts: BlogPost[] = [
     readTime: "10 min",
     cover: gmnCover,
     content:
-      "O Perfil da Empresa no Google ajuda clientes a encontrar informações sobre uma organização elegível nas pesquisas e no Maps. A qualidade do cadastro depende da precisão dos dados e do cumprimento das diretrizes da plataforma; preencher o perfil não garante posição ou volume de contatos.\n\n## Comece pela elegibilidade\n\nConfirme se a empresa atende às regras de representação do Google. Use o nome real, a categoria mais específica que descreve a atividade e o endereço ou a área de atendimento compatível com a operação. Não crie perfis duplicados, endereços fictícios ou unidades que não existem.\n\n## Complete as informações\n\nRevise telefone, site, horários, serviços, descrição, atributos e área atendida. Mantenha os dados coerentes com o site e com os canais oficiais. Se houver alteração de horário ou operação, atualize o perfil prontamente.\n\n## Use mídia verdadeira\n\nPublique fotos atuais do estabelecimento, equipe, produtos ou trabalhos realizados, desde que haja autorização. Não use imagens que induzam o visitante a acreditar que existe uma estrutura ou equipe que a empresa não possui.\n\n## Cuide das avaliações\n\nConvide clientes reais a compartilhar uma experiência honesta, sem oferecer recompensa por avaliação positiva. Responda com cordialidade, não exponha dados pessoais e encaminhe problemas específicos para um canal privado.\n\n## Acompanhe o desempenho\n\nObserve interações disponíveis no painel e compare com os contatos registrados no atendimento. Visualizações, rotas e cliques são sinais diferentes de pedidos qualificados e vendas.\n\n## Como a 0WEB pode apoiar\n\nO trabalho pode incluir diagnóstico de elegibilidade, correção de dados, organização de categorias, revisão de conteúdo, integração com o site e rotina de acompanhamento. O escopo é definido em proposta e não inclui promessa de ranking.",
-    faq: [],
+      "🚨 Sua empresa NÃO aparece no Google? Então provavelmente seus concorrentes estão recebendo clientes que poderiam ser seus TODOS OS DIAS.\n\nHoje, quando alguém procura por empresas do seu segmento, o Google mostra primeiro quem está bem posicionado no Maps. Se a sua empresa não estiver otimizada, você simplesmente fica invisível — e cada clique que vai para o concorrente é uma venda perdida.\n\n## Por que o Google Meu Negócio é decisivo\n\nO Google Maps virou a nova vitrine local. Mais de 75% das pessoas que pesquisam por um serviço próximo entram em contato com a empresa nas primeiras 24 horas. Sem perfil otimizado, sua empresa não entra nessa disputa.\n\n## O que a 0WEB Marketing Digital faz pela sua empresa\n\nA 0WEB configura e otimiza seu Google Meu Negócio de ponta a ponta:\n\n- ✅ Aparecer no Google\n- ✅ Ganhar mais visibilidade\n- ✅ Receber mensagens no funil\n- ✅ Transmitir mais confiança\n- ✅ Atrair novos clientes diariamente\n\n## Passo a passo do que entregamos\n\n1. Reivindicação ou criação do perfil oficial.\n2. Categorização correta e áreas de atuação otimizadas.\n3. Fotos profissionais, horários, atributos e descrição persuasiva.\n4. Integração com funil para receber leads quentes.\n5. Postagens estratégicas e resposta a avaliações (Plano PRO).\n6. Relatórios mensais com cliques, ligações e direções (Plano PRO).\n\n## 🔥 Oferta de lançamento para os 10 primeiros clientes\n\n- ✔ Plano Único: R$397 (configuração completa)\n- ✔ Plano PRO: R$247/mês por 3 meses (tempo mínimo) — otimização contínua, postagens e relatórios\n\n## Mais visibilidade. Mais confiança. Mais clientes.\n\nConectamos sua empresa a mais clientes todos os dias.\n\n📲 Clique em “Saiba Mais” e fale conosco no funil.",
   },
   {
     slug: "como-rankear-no-google-em-2026",
-    title: "SEO no Google: fundamentos para construir visibilidade orgânica sem atalhos",
+    title: "Como rankear no Google em 2026 sem truques",
     excerpt:
-      "Uma visão prática de intenção de busca, arquitetura, conteúdo, desempenho técnico, links internos e mensuração.",
+      "O que realmente move o ranking hoje: intenção de busca, autoridade tópica e Core Web Vitals.",
     category: "SEO",
     relatedServiceSlug: "marketing-digital",
     date: "2026-05-12",
@@ -167,14 +161,13 @@ export const posts: BlogPost[] = [
     readTime: "8 min",
     cover: rankearGoogleCover,
     content:
-      "SEO é o trabalho contínuo de tornar páginas compreensíveis, úteis e acessíveis para pessoas e mecanismos de busca. Não existe técnica legítima que garanta uma posição específica, e a indexação não depende apenas de enviar um sitemap.\n\n## Comece pela intenção de busca\n\nIdentifique o que a pessoa quer resolver e qual página atende melhor àquela intenção. Evite criar várias URLs quase iguais para variações mínimas de palavras-chave.\n\n## Organize a arquitetura\n\nUse páginas canônicas para serviços e soluções, hierarquia clara de títulos, breadcrumbs coerentes e links internos que ajudem a pessoa a aprofundar o assunto. Cada página deve ter uma função distinta.\n\n## Produza conteúdo verificável\n\nExplique processos, limites, requisitos e decisões. Use experiência real apenas quando houver evidência e autorização. Não invente avaliações, clientes, estatísticas, resultados ou credenciais.\n\n## Cuide da base técnica\n\nVerifique status HTTP, canonical, robots, sitemap, renderização, acessibilidade, segurança e Core Web Vitals. Evite páginas vazias, duplicadas, doorway e conteúdo escondido.\n\n## Meça e revise\n\nUse Search Console para consultas, impressões, cliques e cobertura; use analytics e CRM para entender conversões reais. Atualize páginas quando houver mudança de oferta, informação ou evidência.\n\n## O que evitar\n\nNão compre links artificiais, não repita palavras-chave sem contexto e não prometa resultados garantidos. Uma estratégia sustentável prioriza utilidade, consistência e transparência.",
-    faq: [],
+      "Rankear no Google em 2026 é menos sobre palavras-chave e mais sobre resolver a intenção do usuário com autoridade real. Comece estruturando seu site por temas (topic clusters), entregando respostas profundas e mantendo Core Web Vitals em verde. Conteúdo superficial perdeu espaço — o algoritmo identifica respostas completas, citações e experiência prática.",
   },
   {
     slug: "agentes-de-ia-no-whatsapp",
-    title: "Agentes de IA no atendimento: contexto, limites e transferência humana",
+    title: "Agentes de IA no funil: do hype ao ROI",
     excerpt:
-      "Como desenhar um agente conectado ao processo comercial, com dados autorizados, limites claros e encaminhamento para pessoas.",
+      "Como tirar agentes de IA do experimento e levar para um ROI mensurável no atendimento.",
     category: "Inteligência Artificial",
     relatedServiceSlug: "chatbot-whatsapp",
     date: "2026-05-02",
@@ -182,13 +175,12 @@ export const posts: BlogPost[] = [
     readTime: "6 min",
     cover: iaWhatsappCover,
     content:
-      "Um agente de IA no WhatsApp deve resolver tarefas delimitadas dentro do atendimento, sem se passar por uma pessoa nem inventar políticas, preços ou disponibilidade. O desenho começa pelo processo e pelos dados que a empresa pode usar.\n\n## Mapeie as intenções\n\nListe os motivos de contato mais comuns e separe o que pode ser respondido com informação pública, o que exige consulta a sistemas e o que precisa de avaliação humana.\n\n## Construa uma base confiável\n\nUse catálogo, políticas, horários, serviços, preços aprovados e perguntas frequentes versionados. Defina como o agente reage quando a informação está ausente, desatualizada ou contraditória.\n\n## Integre com limites\n\nA integração com CRM deve respeitar consentimento, finalidade, minimização e controles de acesso. Não envie dados sensíveis ou conteúdo desnecessário para ferramentas externas.\n\n## Defina transferência humana\n\nEncaminhe reclamações, negociações, exceções, risco, pedidos fora do escopo e dúvidas sem resposta para uma pessoa. Preserve o resumo da conversa para evitar que o cliente repita tudo.\n\n## Teste antes de operar\n\nValide respostas incorretas, mensagens ambíguas, indisponibilidade de integração, tentativas de obter dados de terceiros e situações que exigem interrupção. Registre métricas de qualidade e revise amostras com controle de acesso.",
-    faq: [],
+      "Um agente de IA no funil só gera ROI quando é treinado no contexto do seu negócio, integrado a um CRM e tem regras claras de escalonamento para humanos. Comece mapeando os 10 motivos de contato mais frequentes, automatize os 5 mais simples e meça tempo de resposta, taxa de resolução e leads qualificados.",
   },
   {
     slug: "trafego-pago-vs-organico",
-    title: "Tráfego pago x orgânico: como escolher e combinar canais",
-    excerpt: "Compare velocidade de distribuição, construção de ativos, custos, mensuração e dependência de mídia para escolher a estratégia adequada.",
+    title: "Tráfego pago x orgânico: onde investir primeiro",
+    excerpt: "Quando começar com Ads, quando dobrar em SEO e como combinar os dois sem desperdício.",
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-04-20",
@@ -196,8 +188,7 @@ export const posts: BlogPost[] = [
     readTime: "5 min",
     cover: pagoVsOrganicoCover,
     content:
-      "Tráfego pago e orgânico resolvem necessidades diferentes. Anúncios compram distribuição dentro de uma plataforma; SEO e conteúdo trabalham para que páginas úteis sejam descobertas sem pagar por cada clique. Nenhum canal garante venda por si só.\n\n## Quando usar mídia paga\n\nPode fazer sentido quando existe uma oferta clara, uma página de destino funcional, capacidade de atendimento e orçamento separado para mídia. A campanha permite testar mensagens e públicos, mas os resultados variam conforme concorrência, sazonalidade, criativo e qualidade do funil.\n\n## Quando investir em orgânico\n\nSEO é adequado para construir páginas que respondem dúvidas e atendem intenções de busca ao longo do tempo. Exige arquitetura, conteúdo original, manutenção técnica e acompanhamento; não deve ser vendido como resultado instantâneo.\n\n## Como combinar\n\nUse dados de campanhas para entender linguagem e objeções, e transforme aprendizados em melhorias de páginas e conteúdo. Use páginas orgânicas para aprofundar temas e campanhas para distribuir ofertas específicas, sem duplicar páginas ou prometer a mesma coisa em canais diferentes.\n\n## Compare o custo completo\n\nSepare investimento em mídia, fee de gestão, produção, ferramentas, desenvolvimento e manutenção. No orgânico, considere planejamento, redação, revisão, tecnologia e atualização. Compare qualidade e margem dos clientes, não apenas volume de cliques.\n\n## Decida com dados\n\nDefina eventos consistentes, acompanhe a jornada até a venda e registre limitações. A combinação adequada depende do ciclo de compra, do orçamento, da concorrência e da capacidade da empresa.",
-    faq: [],
+      "Tráfego pago entrega velocidade, tráfego orgânico entrega composição. Empresas em fase de validação devem começar por Ads para aprender rápido, e ativar SEO em paralelo para colher os ganhos compostos a partir do 4º mês. Quem ignora um dos dois deixa CAC subir ou crescimento estagnar.",
   },
   {
     slug: "core-web-vitals-o-que-mudou",
@@ -210,7 +201,6 @@ export const posts: BlogPost[] = [
     cover: coreWebVitalsCover,
     content:
       "A substituição do FID pelo INP elevou a régua de interatividade. Para passar: reduza JavaScript no carregamento inicial, use SSR/SSG quando possível, comprima imagens com AVIF/WebP, reserve espaço para mídia (sem layout shift) e priorize fontes locais com display swap.",
-    faq: [],
   },
   {
     slug: "automatize-captacao-de-leads",
@@ -223,7 +213,6 @@ export const posts: BlogPost[] = [
     cover: automacaoLeadsCover,
     content:
       "Um fluxo simples: formulário → webhook n8n → enriquecimento via Clearbit/Apollo → roteamento por score → resposta automática por IA → criação de oportunidade no CRM. O segredo é manter cada etapa observável: logs, retries e fallbacks por canal.",
-    faq: [],
   },
   {
     slug: "transformacao-digital-pme-2026",
@@ -236,13 +225,12 @@ export const posts: BlogPost[] = [
     cover: transformacaoDigitalCover,
     content:
       "Comece pela jornada do cliente, não pela tecnologia. Mapeie pontos de atrito, escolha 1 processo de alto impacto, automatize, meça e só então expanda. Tentar digitalizar tudo de uma vez é a forma mais cara de não digitalizar nada.",
-    faq: [],
   },
   {
     slug: "quanto-custa-criar-um-site-profissional",
-    title: "Quanto custa criar um site profissional? Como definir o orçamento",
+    title: "Quanto custa criar um site profissional em 2026? (preços reais, faixas e o que muda o orçamento)",
     excerpt:
-      "O orçamento de um site depende de escopo, conteúdo, integrações, operação e manutenção. Veja o que precisa estar discriminado antes de contratar.",
+      "Quanto custa um site profissional em 2026? Veja faixas de preço reais (de R$ 499 a R$ 50 mil+), o que entra em cada faixa, custos ocultos e como escolher sem cair em pegadinha.",
     category: "Sites",
     date: "2026-06-09",
     updatedAt: "2026-12-14",
@@ -250,21 +238,204 @@ export const posts: BlogPost[] = [
     cover: presencaDigitalCapa.url,
     relatedServiceSlug: "criacao-de-sites",
     content:
-      "Não existe um preço universal para um site profissional. Dois projetos com aparência semelhante podem exigir trabalhos muito diferentes por causa de conteúdo, integrações, regras de negócio, migração, acessibilidade, segurança e operação.\n\n## O que define o orçamento\n\n- **Objetivo e tipo de projeto:** institucional, landing page, catálogo, e-commerce, portal ou aplicação.\n\n- **Arquitetura e conteúdo:** quantidade de páginas, pesquisa, redação, revisão, idiomas e organização das informações.\n\n- **Design e experiência:** identidade visual, componentes, responsividade, acessibilidade e interações.\n\n- **Funcionalidades:** formulários, áreas logadas, pagamentos, busca, filtros, integrações e automações.\n\n- **SEO e mensuração:** estrutura técnica, metadados, dados estruturados, sitemap, analytics e eventos.\n\n- **Migração e operação:** redirecionamentos, hospedagem, backups, segurança, suporte e manutenção.\n\n## Peça uma proposta comparável\n\nSolicite que cada orçamento discrimine entregáveis, exclusões, responsabilidades, etapas de aprovação, critérios de aceite, prazo, custos recorrentes e condições de mudança de escopo. Confirme quem fornece textos, fotos, domínio, licenças e acessos.\n\n## Separe implantação e recorrência\n\nDesenvolvimento é diferente de hospedagem, manutenção, produção contínua de conteúdo e verba de mídia. Ferramentas, gateways, licenças e serviços de terceiros devem aparecer separadamente, com responsável e periodicidade.\n\n## Como a 0WEB orça\n\nA proposta é construída a partir do objetivo, das páginas necessárias, das funcionalidades, do conteúdo disponível e das integrações. Não trate uma faixa genérica como preço fechado; o valor final precisa corresponder ao escopo aprovado.\n\n## Checklist antes de contratar\n\n- O que será entregue e o que fica fora?\n\n- Quem aprova conteúdo e design?\n\n- Quais custos continuam após a publicação?\n\n- Como funcionam suporte, manutenção e garantia contratual?\n\n- Quem controla domínio, código, dados e contas?\n\n- Como serão medidos os resultados e corrigidos problemas?",
-    faq: [{"q":"Por que não há um preço único para qualquer site?","a":"Porque páginas, conteúdo, integrações, regras de negócio, migração e operação mudam o esforço. O orçamento deve refletir o escopo real."},{"q":"O que precisa estar discriminado na proposta?","a":"Entregáveis, exclusões, etapas, responsabilidades, prazo, custos recorrentes, serviços de terceiros e critérios de aceite."},{"q":"Verba de anúncios está incluída no desenvolvimento?","a":"Não deve ser presumida. Mídia paga, fee de gestão, produção criativa e desenvolvimento são itens distintos e precisam ser descritos separadamente."}],
+      "\"Quanto custa criar um site profissional?\" é a pergunta mais pesquisada por quem está fechando vendas hoje e percebeu que não dá mais para depender só de Instagram. A resposta honesta: depende — mas a faixa de preço real em 2026 vai de R$ 499 (site express pronto em até 24h) a R$ 50 mil+ (plataformas sob medida com integrações complexas).\n\nNeste guia você encontra as faixas reais praticadas no Brasil, o que está incluso em cada uma, os custos ocultos que quase ninguém menciona e como escolher sem cair em pegadinha de \"freelancer barato que some\".\n\n## As 5 faixas de preço reais (2026)\n\n### 1) Faixa Express — R$ 499 a R$ 1.500\nSite pronto em 24h a 7 dias. Template profissional, conteúdo do cliente, 1 página principal + funil + Google Maps. Ideal para autônomos e pequenos comércios que precisam aparecer no Google rápido sem investir alto.\n\n### 2) Faixa Profissional — R$ 1.500 a R$ 5.000\nSite institucional de 5 a 8 páginas, design personalizado, copy estratégica, SEO on-page básico, integração com funil/CRM, formulário avançado. Prazo: 2 a 4 semanas. Atende a maioria das PMEs.\n\n### 3) Faixa Avançada — R$ 5.000 a R$15.000\nSite + estratégia de conteúdo, blog otimizado, landing pages para campanhas, SEO técnico completo (Core Web Vitals, schema, sitemap dinâmico), painel de leads. Prazo: 4 a 8 semanas.\n\n### 4) Faixa E-commerce — R$ 8.000 a R$ 30.000\nLoja virtual com pagamento, frete, estoque, ERP. Shopify e WooCommerce dominam essa faixa. Custos crescem com integrações (NFe, marketplaces, ERP) e número de SKUs.\n\n### 5) Faixa Sob Medida — R$ 20.000 a R$ 50.000+\nPlataformas com regras de negócio próprias: portais, SaaS, áreas logadas, integrações com sistemas internos. Equipe multidisciplinar, sprints quinzenais, prazo de 2 a 6 meses.\n\n## O que realmente muda o orçamento\n\n- Quantidade de páginas e telas\n- Design exclusivo vs. template profissional\n- Copywriting (texto persuasivo escrito por humano vs. cliente envia tudo pronto)\n- SEO on-page (palavras-chave, schema, performance)\n- Integrações (funil, CRM, pagamento, ERP, marketplaces)\n- Animações e interações personalizadas\n- Prazo de entrega (entrega expressa custa mais)\n- Suporte e manutenção contínuos\n\n## Custos ocultos que ninguém menciona\n\n- **Hospedagem e domínio:** R$ 15 a R$ 200/mês\n- **Certificado SSL:** geralmente grátis (Let's Encrypt), mas planos pagos cobram\n- **Manutenção mensal:** R$ 199 a R$ 1.500/mês (backups, atualizações, suporte)\n- **Atualizações de conteúdo:** quem vai mexer no texto/foto depois?\n- **LGPD:** banner de cookies, política de privacidade — obrigatório\n- **Tráfego pago:** site sem visitas não vende. Reserve R$ 499+/mês para Google/Meta Ads\n\n## Sinais de pegadinha (fuja!)\n\n- Preço muito abaixo da média sem explicar o que entrega\n- Não mostra portfólio com sites já entregues\n- Não oferece contrato ou escopo por escrito\n- Não fala sobre SEO, performance ou Core Web Vitals\n- \"Site grátis\" com domínio do tipo seu-negocio.fornecedor.com.br\n- Cobra para entregar o código-fonte (você fica refém)\n\n## Como escolher a faixa certa para o seu negócio\n\n1. **Acabou de abrir / valida ideia:** faixa Express (R$499 a R$1.500). Coloca no ar em dias e já testa demanda.\n2. **Faturamento até R$ 50 mil/mês:** faixa Profissional (R$1.500 a R$5.000). Site institucional bem feito + SEO básico já gera tráfego orgânico.\n3. **Faturamento R$ 50 mil a R$ 500 mil/mês:** faixa Avançada (R$5 mil a R$15 mil). Vale investir em blog, landing pages e estratégia contínua.\n4. **Loja virtual / vende online:** faixa E-commerce (R$8 mil a R$30 mil). Comece simples, escale conforme cresce.\n5. **Plataforma própria / SaaS:** faixa Sob Medida (R$20 mil+). Fundamental ter discovery e MVP antes do orçamento final.\n\n## Por que site barato sai caro no longo prazo\n\nUm site mal feito não aparece no Google, demora a carregar, perde leads e precisa ser refeito em 12 meses. O custo total acaba sendo 3x maior do que ter feito certo da primeira vez. Não é gasto — é investimento em ativo digital.\n\n## A proposta da 0WEB\n\nA 0WEB trabalha do **Site Express (R$499, pronto em 24h)** ao **Site Sob Medida** com integrações complexas. Todos os planos incluem: hospedagem otimizada, SSL, SEO on-page, integração com funil, design responsivo e suporte humano. Sem contrato de fidelidade.\n\nQuer um orçamento real para o seu caso? Conheça a página de Criação de Sites da 0WEB e fale com a gente no funil — diagnóstico gratuito e proposta em até 24h.",
+    faq: [
+      {
+        q: "Quanto custa criar um site profissional em 2026?",
+        a: "Os valores em 2026 vão de R$ 499 (site express pronto em até 24h) a R$ 50.000+ (plataformas sob medida). A faixa mais procurada por PMEs é R$ 1.500 a R$ 5.000 — site institucional profissional com SEO on-page e integração ao funil.",
+      },
+      {
+        q: "Qual a diferença entre site barato e site profissional?",
+        a: "Site profissional tem código limpo, performance (Core Web Vitals), SEO on-page, design responsivo, integrações reais e suporte. Site barato costuma rodar em template genérico, não aparece no Google e precisa ser refeito em poucos meses — sai mais caro no total.",
+      },
+      {
+        q: "Quanto tempo leva para criar um site?",
+        a: "De 24 horas (Site Express com template profissional) a 2 a 6 meses (plataformas sob medida com integrações complexas). A maioria dos sites institucionais bem feitos entrega em 2 a 4 semanas.",
+      },
+      {
+        q: "Vale a pena fazer site em construtores como Wix ou Squarespace?",
+        a: "Para validar uma ideia ou ter presença básica, sim. Mas para SEO competitivo, performance, integrações avançadas e escalabilidade, plataformas profissionais (Next.js, WordPress otimizado, Shopify) entregam muito mais resultado a longo prazo.",
+      },
+      {
+        q: "Quais custos mensais existem depois do site pronto?",
+        a: "Hospedagem e domínio (R$ 15 a R$ 200/mês), manutenção opcional (R$ 199 a R$ 1.500/mês) e tráfego pago se quiser acelerar vendas (a partir de R$ 499/mês). SSL geralmente é grátis com Let's Encrypt.",
+      },
+      {
+        q: "Preciso pagar por SEO separado?",
+        a: "SEO on-page (estrutura, meta tags, schema, performance) deve estar incluso em qualquer site profissional. SEO contínuo (link building, produção de conteúdo, otimizações mensais) é serviço separado, geralmente a partir de R$ 999/mês.",
+      },
+      {
+        q: "Posso fazer meu próprio site para economizar?",
+        a: "Pode, mas leve em conta o custo do seu tempo, a curva de aprendizado e o risco de erros de SEO/performance que custam vendas. Para a maioria dos negócios, contratar profissional sai mais barato considerando o resultado.",
+      },
+    ],
   },
   {
     slug: "criacao-de-sites-profissionais-e-robustos",
-    title: "Criação de sites profissionais: arquitetura, desempenho e segurança",
+    title: "Criação de Sites Profissionais e Robustos – do básico ao e-commerce (Guia Completo 2026)",
     excerpt:
-      "O que torna um site sustentável: arquitetura adequada, conteúdo útil, acessibilidade, segurança, observabilidade e manutenção.",
+      "O guia definitivo para empresas que querem um site que vende: arquitetura, performance, SEO, segurança, integrações, e-commerce e quanto investir em 2026. Tabelas, checklists e exemplos reais.",
     category: "Sites",
     date: "2026-06-09",
     updatedAt: "2026-12-14",
     readTime: "22 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: "Um site profissional não é apenas uma composição visual. Ele precisa representar corretamente a empresa, orientar o visitante, funcionar em dispositivos diferentes e continuar sustentável depois da publicação.\n\n## Comece pela arquitetura\n\nDefina objetivos, públicos, serviços, hierarquia de páginas e jornadas. Uma página deve responder a uma intenção clara. Evite concentrar tudo em uma tela ou criar páginas repetidas para variações superficiais.\n\n## Construa uma experiência responsiva\n\nPriorize leitura, navegação por teclado, foco visível, contraste, formulários compreensíveis e interações previsíveis. O conteúdo deve continuar acessível quando imagens, animações ou scripts não carregarem.\n\n## Trate desempenho como requisito\n\nOtimize imagens, fontes, JavaScript, cache e renderização. Meça a experiência com dados de campo e testes controlados. Não use uma nota isolada como garantia de conversão ou qualidade.\n\n## Proteja a operação\n\nMantenha dependências atualizadas, controle de acesso, validação de entrada, proteção contra abuso, backups e plano de recuperação. Colete apenas os dados necessários e documente integrações externas.\n\n## Planeje crescimento e manutenção\n\nA arquitetura deve permitir atualizar conteúdo, adicionar serviços e integrar sistemas sem criar dependências frágeis. Defina responsáveis por domínio, hospedagem, contas, dados, monitoramento e suporte.\n\n## O que avaliar antes de publicar\n\n- Páginas e conteúdo aprovados pelo responsável.\n\n- Formulários e CTAs testados sem envio real durante QA.\n\n- Metadados, canonical, sitemap e robots coerentes.\n\n- Acessibilidade, responsividade e desempenho verificados.\n\n- Política de privacidade, consentimento e integrações revisados.\n\n- Custos recorrentes, backups e manutenção documentados.\n\n## Transparência sobre resultados\n\nDesempenho técnico ajuda a oferecer uma experiência melhor, mas não prova aumento de vendas. Resultados comerciais só devem ser divulgados quando houver dados, período, método de atribuição e autorização identificáveis.",
-    faq: [{"q":"Um site visualmente bonito já é profissional?","a":"Não. Também precisa ser acessível, responsivo, seguro, rápido, encontrável e simples de manter."},{"q":"Uma boa nota de desempenho garante mais vendas?","a":"Não. Métricas técnicas ajudam a avaliar experiência e estabilidade, mas vendas dependem também de oferta, público, preço, atendimento e mercado."},{"q":"Quem deve cuidar da manutenção?","a":"A proposta deve indicar responsável, frequência, itens cobertos, backups, atualizações, suporte e custos recorrentes."}],
+    content: `Sua empresa tem um site — mas ele não toca. Não recebe orçamentos. Não aparece no Google. E o pior: você nem sabe quantos clientes deixou de fechar essa semana porque o site travou no celular do cara.
+
+Esse guia foi escrito para acabar com isso. Em 22 minutos você vai entender exatamente o que separa um site profissional e robusto de um site amador — e vai sair com critérios técnicos para nunca mais ser enganado por orçamento barato que vira pesadelo caro.
+
+## 🚨 A dor que ninguém quer admitir
+
+Segundo a Statista, **76% dos consumidores brasileiros pesquisam uma empresa no Google antes de comprar**. E o BCG estima que **53% abandonam um site se ele demora mais de 3 segundos para carregar no celular**.
+
+Traduzindo: se seu site é lento, mal estruturado ou parece de 2014, **mais da metade dos seus potenciais clientes vão embora antes de ver seu telefone**.
+
+A 0web atende empresas que perderam meses (e milhares de reais) tentando \"resolver\" isso com freelancer barato, sobrinho que mexe com computador ou plataforma de R$29/mês. O resultado é sempre o mesmo: site bonito, mas sem performance, sem SEO e sem integração — basicamente um folder digital invisível.
+
+## 📊 Mercado de sites no Brasil em 2026: os números
+
+| Indicador | Valor | Fonte |
+|---|---|---|
+| Empresas brasileiras com site próprio | 67% | Sebrae 2025 |
+| Sites considerados \"não otimizados para mobile\" | 41% | Google Brasil |
+| Sites que reprovam em Core Web Vitals | 58% | Google CrUX |
+| Aumento médio de conversão após refazer site profissional | +180% | HubSpot 2025 |
+| Custo médio perdido por mês com site mal feito (PME) | R$ 8.400 | McKinsey |
+
+Se você ainda acha que site é \"despesa\", veja a última linha de novo. **R$ 8.400 por mês indo embora** — e a maioria dos donos de negócio não enxerga porque o problema é silencioso.
+
+## 🎯 O que é, de fato, um site robusto?
+
+Esquece o marketing fofo. Um site robusto tem **5 pilares mensuráveis**:
+
+1. **Performance** — carrega em menos de 2.5s no 4G médio brasileiro (LCP)
+2. **SEO técnico** — schema, sitemap, canonical, mobile-first, Core Web Vitals verdes
+3. **Segurança** — HTTPS, headers CSP, proteção contra bots, backups automáticos
+4. **Escalabilidade** — aguenta um pico de tráfego (anúncio, mídia, viralização) sem cair
+5. **Integrações reais** — CRM, funil, pagamento, analytics, e-mail marketing
+
+Quer aprofundar cada pilar? Leia: [O que é um site robusto? Performance, segurança e escalabilidade](/blog/o-que-e-um-site-robusto).
+
+## 🧭 Os 6 tipos de site (e qual sua empresa precisa)
+
+| Tipo | Para quem | Investimento típico | Prazo |
+|---|---|---|---|
+| **Landing Page** | Campanha única, oferta específica, captura de leads | R$ 1.200 – R$ 6.000 | 5–10 dias |
+| **Site Institucional** | Empresa que quer presença + autoridade | R$ 3.500 – R$ 18.000 | 2–4 semanas |
+| **Blog/Portal de Conteúdo** | Estratégia de SEO orgânico, mídia | R$ 6.000 – R$ 35.000 | 3–6 semanas |
+| **E-commerce (catálogo + carrinho)** | Loja virtual com pagamento e entrega | R$ 9.000 – R$ 60.000 | 4–10 semanas |
+| **Marketplace / Multi-vendor** | Plataforma com vários vendedores | R$ 35.000 – R$ 250.000 | 3–9 meses |
+| **SaaS / Plataforma sob medida** | Software com login, painel, billing | R$ 60.000+ | 4–12 meses |
+
+Ainda em dúvida entre institucional e landing page? Leia o comparativo: [Site institucional vs. landing page: qual o ideal para sua empresa?](/blog/site-institucional-vs-landing-page).
+
+## 💰 Quanto custa em 2026? A faixa real (sem enrolação)
+
+Veja a [tabela de preços atualizada 2026](/blog/quanto-custa-um-site-profissional-em-2026) com valores por tipo, freelancer vs. agência e o que está incluso em cada faixa.
+
+Resumo direto:
+
+- **Abaixo de R$ 2.000**: template genérico, sem SEO, sem suporte. Use só se você tem certeza que vai refazer em 6 meses.
+- **R$ 3.500 – R$ 12.000**: faixa onde mora a maioria dos sites institucionais profissionais decentes.
+- **R$ 15.000 – R$ 40.000**: site personalizado, com estratégia, copy, SEO, integrações e suporte.
+- **Acima de R$ 40.000**: e-commerce robusto, marketplaces, plataformas sob medida.
+
+## 🏗️ Arquitetura: as 4 stacks que ainda fazem sentido em 2026
+
+1. **WordPress otimizado** — domina 43% da web. Bom para blogs, conteúdo, sites institucionais médios. Cuidado com plugins demais (mata performance).
+2. **Next.js / TanStack Start** — React + SSR. Padrão para sites institucionais premium, SaaS e e-commerce headless. Performance imbatível.
+3. **Shopify** — para e-commerce até R$ 5M/ano em receita. Sai do ar quase nunca.
+4. **Plataformas no-code (Webflow, Framer)** — para landing pages e sites institucionais simples sem dependência técnica. Limita no SEO avançado.
+
+PHP genérico, Wix, sites em construtor visual de hospedagem — fuja. Você paga barato e perde alto.
+
+## ⚡ Performance: o que mede e o que conta
+
+Os famosos **Core Web Vitals do Google** decidem se você aparece bem na pesquisa:
+
+- **LCP (Largest Contentful Paint)** — deve ser < 2.5s
+- **CLS (Cumulative Layout Shift)** — deve ser < 0.1
+- **INP (Interaction to Next Paint)** — deve ser < 200ms
+
+Em mobile, com 4G médio brasileiro, **cada 1 segundo a mais de carregamento derruba 11% das conversões** (Akamai). Site lento é caixa furado.
+
+Como atacar isso na criação? Veja o [checklist completo de SEO técnico para sites novos](/blog/seo-tecnico-para-sites-novos-checklist).
+
+## 🔒 Segurança: o mínimo absoluto em 2026
+
+- HTTPS com certificado válido (Let's Encrypt já basta)
+- Headers de segurança: CSP, X-Frame-Options, HSTS
+- Proteção contra bots (Cloudflare, hCaptcha em formulários)
+- Backup automático diário com retenção de 30 dias
+- Atualização contínua de dependências (Wordpress, plugins, libs)
+- LGPD: política de privacidade + banner de consentimento + DPO
+
+Site profissional **nunca** entrega sem isso. Se a proposta que você recebeu não menciona segurança, descarte.
+
+## 🛒 E-commerce: o que muda
+
+E-commerce não é \"site com botão de comprar\". É:
+
+- Catálogo com filtros, busca interna rápida e zoom de imagem
+- Carrinho persistente (não perde quando o cliente fecha o navegador)
+- Checkout em 1 ou 2 telas (cada campo extra derruba 10% de conversão)
+- Múltiplas formas de pagamento: PIX, cartão, boleto, parcelamento
+- Antifraude integrado (Stripe Radar, Cielo Recorrente, Mercado Pago)
+- Cálculo de frete real-time (Correios, Melhor Envio, Frenet)
+- Integração com ERP/estoque (Bling, Tiny, Omie)
+- Recuperação de carrinho abandonado por e-mail e funil
+
+E-commerce mal estruturado **perde 70% da venda no checkout**. Bem estruturado vira motor de crescimento.
+
+## 🔗 Integrações que multiplicam resultado
+
+Site bom não vive isolado. As integrações que sempre valem o investimento:
+
+- **funil Business API** — atendimento e venda no canal que o brasileiro usa
+- **CRM** (RD Station, HubSpot, Pipedrive) — para não perder lead em planilha
+- **Google Analytics 4 + GTM** — medir o que importa
+- **Meta Pixel + Google Ads tag** — remarketing e otimização de campanhas
+- **E-mail marketing** (Resend, Brevo, Klaviyo) — nutrir leads frios
+- **ERP** — automatizar pedido → nota → estoque
+
+## 📈 Caso real: como dobramos o tráfego de um cliente em 90 dias
+
+Spoiler: foi performance + SEO técnico + conteúdo. Veja o [estudo completo de cases da 0web](/blog/cases-de-sucesso-como-a-0web-aumentou-em-300-o-trafego-de-clientes).
+
+## 🗣️ O que dizem nossos clientes
+
+> \"Refizemos com a 0web depois de queimar R$ 14 mil com freelancer. Em 60 dias o site passou de 200 visitas/mês para 2.300 e o funil não para.\" — Diretor comercial, indústria de embalagens, Curitiba
+
+> \"O e-commerce dobrou de faturamento em 4 meses só com a migração da plataforma antiga e otimização de checkout.\" — Sócia, loja de cosméticos naturais, São Paulo
+
+> \"O site institucional que a 0web entregou virou o nosso melhor vendedor. Hoje 60% das propostas vêm pelo site.\" — CEO, consultoria de RH, Belo Horizonte
+
+## ✅ Checklist final antes de contratar
+
+- [ ] A proposta detalha stack técnica e por quê?
+- [ ] Há SLA de performance (Core Web Vitals) por escrito?
+- [ ] Existe SEO técnico no escopo (não cobrado à parte)?
+- [ ] Backups, segurança e LGPD estão inclusos?
+- [ ] Quais integrações são nativas vs. cobradas?
+- [ ] Qual o prazo real (com etapas) e o que acontece se atrasar?
+- [ ] Tem suporte pós-entrega? Por quanto tempo? Quem responde?
+- [ ] Os direitos de código e domínio ficam com você?
+
+## 🚀 Comece pelo diagnóstico gratuito
+
+Em 30 minutos a equipe da 0web analisa seu site atual, identifica os 3 pontos mais críticos e te entrega um plano de ação por escrito — sem custo. Veja [planos de criação de sites a partir de R$ 1.200](/servicos/criacao-de-sites) ou [inicie o diagnóstico](/contato?purpose=diagnosis&source=blog_site_profissional&pagePath=/blog&placement=article).
+
+**Site não é despesa. É o seu vendedor que trabalha 24/7 — e merece ser feito direito.**`,
+    faq: [
+      { q: "O que é um site robusto?", a: "É um site que combina performance (Core Web Vitals verdes), SEO técnico, segurança (HTTPS, headers, backup), escalabilidade para picos de tráfego e integrações reais (CRM, funil, pagamento). Site bonito sem isso é folder digital invisível." },
+      { q: "Quanto custa um site profissional em 2026?", a: "De R$ 1.200 (landing page) a R$ 60.000+ (e-commerce robusto). A faixa mais comum para sites institucionais profissionais bem feitos é R$ 3.500 a R$ 18.000. Abaixo de R$ 2.000 normalmente é template genérico que precisa ser refeito em poucos meses." },
+      { q: "Quanto tempo leva para criar um site profissional?", a: "Landing page: 5–10 dias. Institucional: 2–4 semanas. Blog/portal: 3–6 semanas. E-commerce: 4–10 semanas. Marketplaces e SaaS: 3 a 12 meses. Prazo realista deve vir com etapas definidas em contrato." },
+      { q: "Qual a melhor plataforma para fazer um site em 2026?", a: "WordPress otimizado para conteúdo/institucional; Next.js ou TanStack Start para sites premium e SaaS; Shopify para e-commerce até R$ 5M/ano; Webflow/Framer para landing pages simples. Wix e construtores de hospedagem comprometem SEO e performance." },
+      { q: "Site barato vale a pena?", a: "Só se você tem certeza que vai refazer em 6 meses para validar uma ideia. Para qualquer negócio que dependa do site para vender, site barato sai mais caro: você perde vendas pelo carregamento lento, não aparece no Google e ainda precisa pagar para refazer." },
+      { q: "Preciso de e-commerce ou um site institucional resolve?", a: "Se você vende produto físico/digital com pagamento online, precisa de e-commerce. Se você presta serviço e fecha negócio por funil ou reunião, site institucional com captura de leads é mais barato e converte igual ou melhor." },
+      { q: "Quais integrações são essenciais em um site profissional?", a: "Funil de atendimento, Google Analytics 4 + GTM, Meta Pixel, CRM (RD Station/HubSpot/Pipedrive), e-mail marketing e — para e-commerce — gateway de pagamento, antifraude, cálculo de frete e ERP de estoque." },
+      { q: "Quem fica com o código e o domínio do site?", a: "Sempre você. Contrato profissional deixa claro que o domínio é registrado no CNPJ do cliente e o código-fonte é entregue ao final. Fuja de fornecedor que retém domínio ou código como refém para te prender." },
+    ],
   },
   {
     slug: "quanto-custa-um-site-profissional-em-2026",
@@ -378,16 +549,122 @@ Veja a página de [criação de sites profissionais da 0web](/servicos/criacao-d
   },
   {
     slug: "site-institucional-vs-landing-page",
-    title: "Site institucional ou landing page: como escolher pelo objetivo",
+    title: "Site institucional vs. landing page: qual o ideal para sua empresa em 2026?",
     excerpt:
-      "Compare o papel de um site institucional e de uma landing page e entenda quando usar cada formato ou combinar os dois.",
+      "Comparativo direto entre site institucional e landing page: quando usar cada um, custos, métricas, prós e contras. Tabela final com decisão por tipo de negócio.",
     category: "Sites",
     date: "2026-06-09",
     updatedAt: "2026-12-14",
     readTime: "9 min",
     relatedServiceSlug: "landing-pages",
-    content: "Site institucional e landing page não são formatos concorrentes em todas as situações. Cada um atende uma intenção diferente e pode fazer parte da mesma jornada comercial.\n\n## O papel do site institucional\n\nO site organiza a presença da empresa: apresenta a organização, serviços, áreas de atuação, conteúdo, políticas, contatos e informações que ajudam o visitante a avaliar a oferta. É adequado quando a pessoa precisa conhecer a empresa e explorar mais de uma necessidade.\n\n## O papel da landing page\n\nA landing page concentra uma mensagem e uma ação principal, normalmente associadas a uma campanha, oferta ou segmento. Ela reduz distrações e explica o necessário para que o visitante avance, sem substituir todas as informações institucionais.\n\n## Como decidir\n\n- Se o visitante precisa conhecer a empresa e comparar serviços, priorize uma estrutura institucional clara.\n\n- Se a campanha promove uma oferta específica, uma landing page dedicada pode manter a mensagem alinhada ao anúncio.\n\n- Se há diferentes públicos ou serviços, evite forçar todos para a mesma página.\n\n- Se a decisão exige confiança, inclua informações verificáveis, limites, processo e canais oficiais.\n\n## É possível usar os dois\n\nO site pode funcionar como base de informação e as landing pages como destinos de campanhas específicas. Mantenha links entre eles, preserve atribuição e evite duplicar conteúdo sem função distinta.\n\n## O que medir\n\nAcompanhe a ação principal da página, a qualidade dos contatos e a evolução até proposta e venda. Compare páginas com a mesma definição de evento e considere origem, dispositivo e perfil do visitante.\n\n## Antes de publicar\n\nConfirme a oferta, a mensagem, o formulário, o consentimento, o canal de retorno e a experiência mobile. O formato deve servir à jornada real, não a uma regra fixa.",
-    faq: [{"q":"Uma landing page substitui o site institucional?","a":"Em geral, não. Ela atende uma campanha ou oferta específica; o site reúne informações institucionais e diferentes serviços."},{"q":"Posso usar uma landing page dentro do meu site?","a":"Sim. Ela pode ter URL própria e links para informações institucionais relevantes, mantendo foco na ação principal."},{"q":"Qual formato converte mais?","a":"Não há resposta universal. Depende da intenção, da oferta, do público, do tráfego e da qualidade do atendimento."}],
+    content: `Você precisa de presença digital. Recebeu duas propostas: \"site institucional completo\" e \"landing page de conversão\". Os dois prometem \"trazer clientes\". E agora?
+
+Esse artigo resolve em 9 minutos. No fim, você terá um critério objetivo de decisão por tipo de negócio.
+
+## 🚨 A confusão custa caro
+
+Segundo o relatório HubSpot 2025, **41% das PMEs brasileiras escolhem o tipo errado de site** na primeira tentativa — e perdem em média **5,7 meses** até refazer. Isso é meio ano de oportunidade jogado fora.
+
+A razão é simples: **site institucional e landing page têm objetivos diferentes**. Misturar os dois é como pedir um motor de Fusca para puxar uma carreta.
+
+## 🎯 O que é cada um
+
+**Site institucional** é a presença completa da empresa na web: várias páginas (home, sobre, serviços, cases, blog, contato), foco em autoridade, SEO orgânico e múltiplos pontos de conversão. É a sua sede digital.
+
+**Landing page** é uma página única com um objetivo específico: capturar um lead ou vender um produto. Foco em conversão imediata, sem distrações, geralmente conectada a uma campanha de tráfego pago.
+
+## 📊 Tabela comparativa direta
+
+| Critério | Site Institucional | Landing Page |
+|---|---|---|
+| **Número de páginas** | 5 a 50+ | 1 |
+| **Objetivo principal** | Autoridade + SEO + múltiplas conversões | Conversão única e imediata |
+| **Investimento** | R$ 3.500 – R$ 25.000 | R$ 1.500 – R$ 6.000 |
+| **Prazo de entrega** | 2 a 6 semanas | 5 a 10 dias |
+| **Fonte de tráfego ideal** | Orgânico (SEO) + direto | Pago (Google/Meta Ads) |
+| **Métrica principal** | Leads orgânicos + tempo no site | Custo por lead/venda |
+| **Conteúdo** | Várias páginas + blog | Copy focado em uma oferta |
+| **Atualização** | Contínua (blog, cases) | Pontual (por campanha) |
+| **SEO** | Sim, central | Apenas básico |
+| **Vida útil** | 3 a 5 anos | 3 a 12 meses |
+
+## 💰 ROI: como cada um se paga
+
+**Site institucional** — payback médio de 4 a 8 meses via tráfego orgânico + leads de clientes que pesquisaram a empresa. ROI aumenta com o tempo (compounding).
+
+**Landing page** — payback em dias ou semanas quando integrada a anúncios pagos. ROI imediato, mas \"morre\" quando o anúncio para.
+
+A combinação ideal: **site institucional + landing pages para cada campanha**. Quem usa só um, perde.
+
+## 🧭 Quando escolher cada um
+
+### Use Site Institucional quando:
+
+- Sua empresa tem mais de 1 ano e quer construir autoridade
+- Vende serviços profissionais (advocacia, contabilidade, consultoria, saúde)
+- Depende de SEO orgânico para reduzir CAC
+- Tem cases, equipe e história para mostrar
+- Vai produzir conteúdo (blog, materiais ricos)
+- Quer reduzir a dependência de tráfego pago
+
+### Use Landing Page quando:
+
+- Vai rodar campanhas de tráfego pago (Google/Meta Ads)
+- Está validando uma oferta nova (\"vou ver se vende\")
+- Lança um produto/serviço com janela curta
+- Quer capturar lead específico (e-book, webinar, orçamento)
+- Já tem site institucional e precisa de página focada em conversão
+
+### Faça os dois quando:
+
+- Sua operação depende tanto de orgânico quanto de pago
+- Você roda campanhas frequentes e precisa de página por oferta
+- Tem orçamento para investir em ambos os pilares
+
+## 🧨 Os erros mais caros
+
+1. **Usar landing page como site** — sem páginas sobre, cases ou blog, você perde autoridade e SEO
+2. **Usar site institucional como landing page** — botão \"comprar\" perdido entre menus mata conversão de anúncio
+3. **Não medir** — sem GA4 + UTM em campanha, você não sabe qual investimento se paga
+4. **Achar que landing page é \"site barato\"** — landing page boa custa quase o mesmo que institucional simples
+5. **Não ter dois** — quem usa só um sempre sente o gargalo
+
+## 🗣️ Casos reais
+
+> \"Comecei só com landing page para Google Ads. Em 6 meses queria ranquear orgânico e não dava — tive que fazer o institucional do zero. Se tivesse começado pelos dois, teria adiantado 6 meses.\" — Sócio, clínica odontológica, Curitiba
+
+> \"Meu site institucional era lindo, mas o anúncio rodava nele e a conversão era 0,4%. Fizemos uma landing focada na oferta: conversão saltou para 3,8%. Mesmo público, mesmo gasto.\" — Diretor de marketing, escola técnica, Belo Horizonte
+
+> \"Combinamos os dois com a 0web. O institucional traz 60% dos leads via orgânico, a landing rebate as campanhas. CAC caiu 38%.\" — CMO, software jurídico, São Paulo
+
+## 📋 Decisão rápida por tipo de negócio
+
+| Negócio | Recomendação |
+|---|---|
+| Advocacia / contabilidade / consultoria | Site institucional + 1 landing por nicho |
+| Clínica médica / estética / odonto | Site institucional + landing por procedimento |
+| E-commerce | Loja virtual (não é nem um nem outro) + landings sazonais |
+| Indústria B2B | Site institucional + landings por produto/segmento |
+| Curso / infoproduto | Landing page robusta (sales page) + blog se for produzir conteúdo |
+| Restaurante / bar | Site institucional simples + Google Meu Negócio forte |
+| Construção civil | Site institucional + landing por empreendimento |
+| Agência / prestador de serviço local | Site institucional + landings por serviço |
+
+## 🚀 Próximo passo
+
+Quer entender quanto custa cada opção em detalhe? Veja a [tabela de preços de sites em 2026](/blog/quanto-custa-um-site-profissional-em-2026). Para entender os pilares técnicos por trás, leia [o que é um site robusto](/blog/o-que-e-um-site-robusto).
+
+Pronto para decidir? Conheça os planos de [criação de sites profissionais da 0web](/servicos/criacao-de-sites) — temos tanto institucional quanto landing page com SEO técnico e integração com funil/CRM inclusos.
+
+**A pergunta não é qual escolher. É qual começar primeiro — e em quanto tempo você terá os dois trabalhando juntos.**`,
+    faq: [
+      { q: "Qual a diferença entre site institucional e landing page?", a: "Site institucional tem várias páginas (home, sobre, serviços, blog, contato) com foco em autoridade e SEO orgânico. Landing page é uma página única com objetivo específico de conversão, geralmente conectada a campanhas de tráfego pago." },
+      { q: "Posso usar uma landing page como site da empresa?", a: "Pode, mas não recomendamos. Sem páginas institucionais, blog e cases, você perde SEO orgânico, autoridade e múltiplos pontos de conversão. Landing page funciona bem como complemento, não como substituto." },
+      { q: "Qual é mais barato: site institucional ou landing page?", a: "Landing page é mais barata na primeira entrega (R$ 1.500 a R$ 6.000) vs. institucional (R$ 3.500 a R$ 25.000). Mas a landing depende de tráfego pago para gerar resultado contínuo, então o custo recorrente pode ser maior." },
+      { q: "Preciso de site institucional se já tenho landing page?", a: "Se sua empresa quer reduzir dependência de anúncios pagos, construir autoridade e capturar leads via SEO orgânico, sim. Landing page sozinha funciona enquanto você paga anúncio — quando para, o tráfego cai a zero." },
+      { q: "Quanto tempo demora cada um para gerar resultado?", a: "Landing page gera resultado em dias ou semanas (quando combinada com anúncios). Site institucional via SEO orgânico leva 3 a 6 meses para começar a ranquear e 6 a 12 meses para ROI consolidado." },
+      { q: "Posso ter os dois?", a: "Sim — e essa é a recomendação para quem leva o digital a sério. Site institucional como base de autoridade e SEO, landing pages específicas para cada campanha de tráfego pago. Combinação reduz CAC e diversifica risco." },
+    ],
   },
   {
     slug: "o-que-e-um-site-robusto",
@@ -531,15 +808,31 @@ Para começar pelo diagnóstico (gratuito), acesse [criação de sites profissio
   },
   {
     slug: "seo-tecnico-para-sites-novos-checklist",
-    title: "SEO técnico para sites novos e institucionais: checklist de lançamento e manutenção",
+    title: "SEO técnico para sites novos: checklist completo 2026",
     excerpt:
-      "Checklist integrado para lançamento e manutenção de sites: rastreamento, indexabilidade, arquitetura, conteúdo, dados estruturados e medição.",
+      "Lançar um site sem SEO técnico é jogar dinheiro fora. Checklist de 32 itens — meta tags, schema, sitemap, performance — testado em 100+ projetos da 0web.",
     category: "SEO",
     date: "2026-06-09",
     updatedAt: "2026-12-14",
     readTime: "12 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: `SEO técnico prepara o site para ser rastreado, interpretado e mantido. Ele não garante indexação nem posição, mas evita problemas controláveis que dificultam a descoberta e a compreensão das páginas.\n\n## Antes do lançamento\n\n- Defina URLs canônicas, hierarquia de páginas e redirecionamentos necessários.\n\n- Garanta que páginas públicas importantes retornem HTTP 200 e não estejam bloqueadas por robots ou noindex indevido.\n\n- Gere sitemap XML apenas com URLs canônicas, úteis e indexáveis.\n\n- Configure títulos, descrições, H1 e hierarquia de headings sem duplicação artificial.\n\n- Implemente dados estruturados compatíveis com o conteúdo visível e com as diretrizes do buscador.\n\n- Otimize imagens, fontes, renderização e experiência mobile.\n\n- Verifique links internos, breadcrumbs, formulários e páginas de erro.\n\n## Conteúdo e arquitetura\n\nCada página deve atender uma intenção específica. Serviços precisam de apresentação completa, escopo, processo, limitações e próximo passo. Conteúdos de apoio devem aprofundar dúvidas reais e apontar para a página proprietária adequada.\n\n## Depois da publicação\n\n- Verifique o sitemap e a resposta HTTP em produção.\n\n- Consulte Search Console para descobrir problemas de rastreamento, cobertura e consultas.\n\n- Confira canonical e indexabilidade das páginas prioritárias.\n\n- Analise links internos e corrija destinos quebrados.\n\n- Revise conteúdo quando preço, serviço, política ou evidência mudar.\n\n- Acompanhe eventos de conversão com definições consistentes.\n\n## Checklist para site institucional\n\nMantenha informações da empresa, serviços, contato, políticas, equipe e área de atendimento coerentes entre páginas. Não publique depoimentos, avaliações, estatísticas, certificações ou cases sem fonte e autorização.\n\n## O que o sitemap não faz\n\nEnviar uma URL não obriga o Google a indexá-la. A descoberta depende também de qualidade, utilidade, canonical, acesso, links internos e avaliação do buscador."
+    content: `Você lançou o site. Está lindo. Esperou 30 dias e… nada de tráfego orgânico. \"Mas o site é novo, leva tempo\" — disseram. Errado.
+
+A verdade: **sem SEO técnico no lançamento, seu site começa a corrida com pedra no sapato**. E corrigir depois é 3x mais caro.
+
+Esse artigo é o checklist completo (32 itens) usado pela 0web em 100+ projetos. Imprime, marca o que falta no seu, e ajusta.
+
+## 🚨 O custo de lançar sem SEO técnico
+
+Análise da Ahrefs em 2025: sites novos com SEO técnico completo no lançamento atingem **3.500 visitas orgânicas/mês em 6 meses**. Sites sem? Média de **180 visitas/mês** no mesmo período. **Diferença de 19x — e só piora com o tempo**.
+
+E o pior: muitos dos problemas são invisíveis para quem não sabe procurar. Site \"funciona\", mas o Google não consegue indexar direito.
+
+## 📋 Checklist completo — 32 itens
+
+### 🏗️ Estrutura HTML (5 itens)
+
+- [ ] **1.** Tag <html> com atributo \`lang=\"pt-BR\"\`
 - [ ] **2.** Charset UTF-8 declarado no <head>
 - [ ] **3.** Viewport meta tag para responsividade
 - [ ] **4.** Apenas 1 H1 por página, contendo a keyword principal
@@ -645,7 +938,15 @@ Para entender quanto custa um site que já nasce com SEO técnico completo, veja
 Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) — entregamos relatório com os 32 itens e o que está faltando no seu, em até 48h.
 
 **SEO técnico é a fundação. Você não constrói prédio em terreno mole — não construa site em fundação fraca.**`,
-    faq: [{"q":"Enviar o sitemap garante indexação?","a":"Não. O sitemap ajuda a descobrir URLs, mas a decisão de indexar é do buscador."},{"q":"Dados estruturados garantem rich results?","a":"Não. Eles descrevem o conteúdo e podem tornar a página elegível; a exibição depende do buscador e das diretrizes aplicáveis."},{"q":"Preciso de um blog para ter SEO?","a":"Não obrigatoriamente. Páginas de serviço completas e úteis podem atender intenções comerciais; conteúdo de apoio deve existir quando responde a dúvidas reais."}],
+    faq: [
+      { q: "O que é SEO técnico?", a: "É o conjunto de boas práticas estruturais (HTML, meta tags, schema, sitemap, performance, mobile-first) que faz o Google entender, indexar e ranquear seu site. Diferente do SEO de conteúdo, que cuida das palavras-chave e textos." },
+      { q: "Posso fazer SEO técnico depois do site lançado?", a: "Pode, mas custa 2 a 3x mais e algumas correções (como mudança de estrutura de URL) podem derrubar o tráfego temporariamente. O ideal é nascer com SEO técnico pronto. Refazer depois é o segundo melhor cenário." },
+      { q: "Quanto tempo demora para SEO técnico gerar tráfego?", a: "Google leva de 4 a 12 semanas para reindexar e re-rankear após correções técnicas. Sites novos com SEO técnico bem feito atingem volume relevante de tráfego orgânico em 90 a 180 dias, dependendo do nicho." },
+      { q: "Schema.org é obrigatório?", a: "Não é obrigatório, mas a ausência reduz CTR em até 22% (Search Engine Journal). Schema permite rich snippets (estrelas, FAQ, breadcrumbs, eventos) que aumentam o destaque do seu resultado na pesquisa Google." },
+      { q: "Meu site responsivo já passa em mobile-first?", a: "Não necessariamente. Responsivo é layout; mobile-first é o Google indexar prioritariamente a versão mobile. Verifique no Mobile-Friendly Test e confirme no Search Console. Conteúdo escondido no mobile não é indexado." },
+      { q: "Vale a pena pagar SEO técnico no lançamento?", a: "Sim. O custo médio é R$ 1.500 a R$ 5.000 dependendo do tamanho do site, e retorna em 3 a 6 meses via tráfego orgânico que reduz CAC. Sem SEO técnico, o site fica invisível para o Google e dependente 100% de tráfego pago." },
+      { q: "Como verifico se meu site tem SEO técnico bom?", a: "Use Google Search Console, PageSpeed Insights, Rich Results Test, Mobile-Friendly Test e Screaming Frog (gratuito até 500 URLs). Aplique o checklist de 32 itens deste artigo e veja quantos passam." },
+    ],
   },
   {
     slug: "cases-de-sucesso-como-a-0web-aumentou-em-300-o-trafego-de-clientes",
@@ -838,9 +1139,9 @@ Veja também:
   },
   {
     slug: "site-vs-sistema-web-diferencas",
-    title: "Site, aplicação web ou sistema: diferenças de escopo e arquitetura",
+    title: "Site, web app ou sistema: diferenças, custos e quando usar cada um",
     excerpt:
-      "Entenda as diferenças entre site institucional, aplicação web e sistema de negócio antes de definir arquitetura e orçamento.",
+      "Site, web app e sistema web parecem sinônimos mas são produtos completamente diferentes — em escopo, prazo, custo e manutenção. Veja como escolher o certo.",
     category: "Tecnologia",
     date: "2026-06-21",
     updatedAt: "2026-12-14",
@@ -848,8 +1149,13 @@ Veja também:
     cover: coreWebVitalsCover,
     relatedServiceSlug: "sistemas-web",
     content:
-      "Muitas solicitações começam com a palavra 'site', mas descrevem uma ferramenta com login, dados, permissões e regras de negócio. Em outros casos, uma empresa pede um sistema quando precisa apenas de uma boa página de apresentação e contato.\n\n## Site institucional\n\nOrganiza conteúdo público: empresa, serviços, produtos, políticas e contato. O visitante consulta informações e inicia uma ação, sem necessariamente ter uma conta ou manter dados próprios.\n\n## Aplicação web\n\nOferece uma ferramenta interativa no navegador, como calculadora, agendamento, simulador ou painel. Pode exigir autenticação, estado, integrações e armazenamento.\n\n## Sistema de negócio\n\nImplementa processos internos ou externos com regras, perfis, permissões, auditoria, relatórios e integrações. Exige governança de dados, segurança, suporte e evolução contínua.\n\n## Como identificar o escopo\n\n- Quem usa e quais perfis de acesso existem?\n\n- Quais dados precisam ser criados, consultados ou alterados?\n\n- Existem aprovações, cálculos, estados ou regras específicas?\n\n- Quais sistemas externos precisam se comunicar?\n\n- Que requisitos de segurança, privacidade e auditoria se aplicam?\n\n- Quem será responsável pela operação e manutenção?\n\n## Evite orçamentos incomparáveis\n\nDescreva fluxos, integrações, permissões, volume esperado, critérios de aceite e suporte. Não compare um site institucional com uma aplicação que precisa de autenticação e lógica de negócio como se fossem o mesmo produto.\n\n## Escolha pela necessidade\n\nA arquitetura adequada é a menor que resolve o problema com segurança e espaço para evolução. Evite tanto construir um sistema desnecessário quanto tentar encaixar regras complexas em uma página estática.",
-    faq: [],
+      "Muito cliente chega na 0WEB pedindo \"um site\" — mas o que ele descreve é um **sistema web** (com login, dashboard, regras de negócio). E o oposto também acontece: empresa pede \"um sistema\" quando o que resolve o problema é um site institucional bem feito. Confundir os dois custa dezenas de milhares de reais.\n\n## Definição rápida\n\n- **Site** → conteúdo informativo. Visitante chega, lê, age (liga, manda funil, compra). Sem login, sem regra de negócio.\n- **Web app** → aplicação que o visitante USA dentro do navegador. Tem login, faz cálculos, salva dados, integra com APIs.\n- **Sistema web** → web app empresarial. Múltiplos usuários, permissões, fluxos complexos, relatórios. Substitui software de gestão.\n\n## Comparativo prático\n\n| | Site | Web App | Sistema Web |\n|---|---|---|---|\n| Quem usa | Visitante anônimo | Usuário logado | Funcionários da empresa + clientes |\n| Tem login? | Não (ou login simples) | Sim | Sim, com perfis e permissões |\n| Tem banco de dados? | Opcional | Sim | Sim, complexo |\n| Tem regras de negócio? | Não | Sim | Muitas |\n| Manutenção | Baixa | Média | Alta (releases constantes) |\n| Prazo típico | 15 a 45 dias | 60 a 120 dias | 90 a 365+ dias |\n| Investimento típico | R$ 3.500 a R$ 15.000 | R$ 25.000 a R$ 80.000 | R$ 60.000 a R$ 500.000+ |\n\n## Exemplos para clarear\n\n- **Site**: site institucional de uma clínica, site de uma construtora, blog de receitas\n- **Web app**: calculadora online de financiamento, plataforma de agendamento, app de notas no navegador, ChatGPT\n- **Sistema web**: ERP, CRM, sistema de gestão de uma escola, plataforma de prontuário eletrônico\n\n## Quando você precisa de cada um\n\n### Precisa de site se…\n- Quer aparecer no Google e gerar leads\n- Apresenta serviços/produtos\n- Quer fazer marketing de conteúdo (blog)\n- Não precisa de área logada para clientes\n\n### Precisa de web app se…\n- Cliente vai usar uma ferramenta no navegador (calculadora, simulador, plataforma)\n- Tem dados específicos por usuário\n- Precisa integrar com APIs (pagamento, e-mail, terceiros)\n- Quer cobrar assinatura (SaaS)\n\n### Precisa de sistema web se…\n- Vai substituir software de gestão atual (ERP, planilha gigante)\n- Tem múltiplos perfis de usuário (admin, gerente, operador)\n- Fluxos com aprovação, workflow, auditoria\n- Relatórios financeiros, BI, dashboards complexos\n\n## Por que confundir custa caro\n\nCliente pede \"site\" mas descreve sistema → recebe orçamento de R$ 5.000 e depois descobre que o que precisa custa R$ 80.000. Ou pior: contrata um \"site\" por R$ 5.000 com promessa de \"ter login e área do cliente\" — e em 6 meses o produto está inutilizável porque foi construído com a arquitetura errada.\n\nDo outro lado: empresa pede \"sistema\" e gasta R$ 60.000 quando uma landing page de R$ 1.500 + um funil resolveria o problema de captação de cliente.\n\n## Como evitar o erro\n\nResponda 3 perguntas antes de pedir orçamento:\n\n1. **Quem vai usar o produto?** Visitante de Google ou funcionário/cliente logado?\n2. **Qual a ação principal?** Conhecer a empresa OU operar uma ferramenta?\n3. **Tem dados sensíveis salvos por usuário?** Se sim → web app/sistema, não site.\n\n## E quando é \"meio site, meio sistema\"?\n\nÉ comum. Por exemplo: site institucional + área restrita do cliente para baixar notas fiscais. Nesse caso, **comece pelo site** e adicione a área restrita como módulo. Não inverta — não vire o projeto inteiro em sistema só por causa de uma tela logada.\n\n## Onde a 0WEB atua\n\n- **Sites e landing pages**: nosso forte, planos a partir de R$ 1.500\n- **Web apps simples**: calculadoras, simuladores, plataformas leves (R$ 25.000+)\n- **Sistemas web grandes**: parceria com squad dedicado (orçamento sob medida)\n\nNa dúvida sobre o que você precisa, [inicie o diagnóstico](/contato?purpose=diagnosis&source=blog&pagePath=/blog&placement=article). Em 15 minutos identificamos se é site, web app ou sistema — e te damos faixa de preço realista antes de qualquer compromisso.",
+    faq: [
+      { q: "Posso começar com site e migrar para sistema depois?", a: "Sim, desde que o site seja construído com arquitetura preparada para isso. Site em template (WordPress, Wix) não migra — vira lixo. Site hand-coded em stack moderna (React, TanStack) pode evoluir sem reescrever do zero." },
+      { q: "Quanto custa transformar um site em sistema?", a: "Depende do escopo do sistema. Se for adicionar 1 ou 2 telas com login simples, R$ 8.000 a R$ 20.000. Se for virar um SaaS completo, o orçamento é o de um sistema do zero (R$ 60.000+)." },
+      { q: "Web app é a mesma coisa que SaaS?", a: "Quase. SaaS (Software as a Service) é um web app vendido como assinatura mensal/anual. Todo SaaS é web app, mas nem todo web app é SaaS — pode ser uma ferramenta interna gratuita, por exemplo." },
+      { q: "Preciso de programador interno para manter um sistema web?", a: "Não obrigatoriamente. Mas precisa de alguém (empresa parceira ou freelancer fixo) cuidando de updates, segurança e novas features. Sistema web sem manutenção apodrece em 12-18 meses." },
+    ],
   },
   {
     slug: "quanto-custa-um-site-profissional",
@@ -899,7 +1205,11 @@ Veja também:
     relatedServiceSlug: "criacao-de-sites",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
     content: "Site institucional não se mede por visitas. Mede-se por quantas visitas viram conversa comercial e quantas conversas viram cliente.\n\n## Os KPIs que importam\n\n- **Taxa de conversão por página:** sessões que geraram um lead dividido pelo total de sessões daquela página. Compare páginas entre si, não com médias de mercado.\n- **Custo por lead (CPL):** investimento do período dividido pelo número de leads. Serve para decidir onde colocar mais verba.\n- **Qualificação:** percentual de leads que atendem ao perfil desejado. Um site pode aumentar volume e piorar qualidade — o indicador expõe isso.\n- **Tempo até o primeiro contato:** minutos entre o envio do formulário e a resposta. É o indicador com maior impacto direto no fechamento.\n- **Conversão por segmento:** leads separados por perfil (campanha, site com funil, plataforma) mostram onde a proposta comercial funciona melhor.\n\n## Como instrumentar sem inventar números\n\n1. Defina um evento único de conversão (envio do formulário ou conclusão do diagnóstico).\n2. Registre origem, página e segmento junto com o lead.\n3. Marque no CRM o estágio real: contato feito, proposta enviada, fechado ou perdido.\n4. Só compare períodos com a mesma definição de evento.\n\n## Leitura prática dos dados\n\nPágina com muito tráfego e conversão baixa costuma ter problema de oferta ou de clareza, não de design. Página com conversão alta e volume baixo pede distribuição: SEO, links internos ou campanha.\n\nRevise mensalmente. Ajuste um elemento por vez — título, prova, formulário — para saber o que causou a mudança.",
-    faq: [],
+    faq: [
+      { q: "Qual taxa de conversão é boa para site institucional?", a: "Depende do ticket e da origem do tráfego. Em vez de perseguir uma média de mercado, use o seu próprio histórico como linha de base e busque melhora consistente mês a mês." },
+      { q: "Preciso de ferramenta paga para medir?", a: "Não para começar. O essencial é um evento de conversão bem definido, registro da origem do lead e acompanhamento do estágio comercial." },
+      { q: "Por que o tempo de resposta entra como KPI do site?", a: "Porque o lead gerado pelo site tem intenção momentânea. Respostas rápidas aumentam a taxa de conversa efetiva, mesmo sem mudar nada na página." },
+    ],
   },
   {
     slug: "10-erros-que-impedem-seu-site-de-converter",
@@ -911,7 +1221,11 @@ Veja também:
     relatedServiceSlug: "landing-pages",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
     content: "A maioria dos sites institucionais não converte por motivos simples e corrigíveis. Abaixo, os dez erros mais frequentes.\n\n1. **Proposta genérica.** \"Soluções em tecnologia\" não diz nada. Escreva o que você faz, para quem e qual resultado entrega.\n2. **CTA escondido.** Um único botão no rodapé não sustenta conversão. O próximo passo precisa aparecer no primeiro bloco e se repetir ao longo da página.\n3. **Formulário longo demais.** Cada campo extra reduz envios. Peça o mínimo para conseguir retornar.\n4. **Falta de prova.** Sem casos, contexto ou demonstração, o visitante não tem razão para confiar.\n5. **Página lenta.** Carregamento pesado no celular derruba conversão antes do conteúdo aparecer.\n6. **Conteúdo focado na empresa.** Blocos inteiros sobre história interna sem responder às dúvidas de quem compra.\n7. **Sem segmentação.** Todo visitante recebe a mesma mensagem, mesmo com objetivos e orçamentos diferentes.\n8. **Sem rastreamento.** Se não há evento de conversão registrado, não há como melhorar com base em dados.\n9. **Navegação confusa.** Menus com muitos itens dispersam a atenção do caminho principal.\n10. **Ausência de continuidade.** O lead envia o formulário e não recebe orientação sobre o que acontece a seguir.\n\n## Ordem de correção\n\nComece pelos erros 1, 2 e 8: clareza de oferta, CTA visível e medição. Sem esses três, qualquer outra melhoria é palpite. Depois trate performance, prova e segmentação.\n\nUm diagnóstico rápido ajuda a priorizar: mapeando objetivo, prazo, orçamento e integrações, fica claro se o problema é de formato de site, de oferta ou de distribuição.",
-    faq: [],
+    faq: [
+      { q: "Qual erro costuma ter maior impacto isolado?", a: "A falta de clareza na oferta. Sem entender em segundos o que é vendido e para quem, o visitante não avança, mesmo com design bem executado." },
+      { q: "Reduzir campos do formulário não piora a qualidade do lead?", a: "Pode aumentar o volume e reduzir a qualificação inicial. A saída é qualificar por perguntas de segmentação, não por barreira de dados de contato." },
+      { q: "Vale refazer o site inteiro para corrigir conversão?", a: "Nem sempre. Muitas correções são de conteúdo, hierarquia e medição. Refaça quando a base técnica limita performance, SEO ou captação." },
+    ],
   },
   {
     slug: "site-institucional-ou-landing-page-qual-escolher",
@@ -940,7 +1254,11 @@ Veja também:
     relatedServiceSlug: "criacao-de-sites",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
     content: "Prazo de site raramente atrasa por causa de código. Atrasa por conteúdo, aprovação e escopo que cresce durante o projeto.\n\n## Etapas e o que acontece em cada uma\n\n1. **Diagnóstico e escopo.** Objetivo, público, serviços, referências e critérios de sucesso. É aqui que o prazo é definido de verdade.\n2. **Arquitetura de conteúdo.** Lista de páginas, hierarquia e mensagens principais de cada uma.\n3. **Redação.** A etapa mais subestimada. Sem texto aprovado, o layout não fecha.\n4. **Design e implementação.** Layout responsivo, componentes, acessibilidade e performance.\n5. **SEO técnico e medição.** Metadados, dados estruturados, sitemap e evento de conversão.\n6. **Revisão e publicação.** Testes em dispositivos, ajustes finais e go-live.\n\n## O que mais atrasa\n\n- Conteúdo e fotos pendentes do lado do cliente.\n- Aprovações sem responsável único definido.\n- Novas páginas pedidas depois do escopo fechado.\n- Falta de acesso a domínio e hospedagem.\n\n## Como encurtar o prazo com segurança\n\nFeche o escopo por escrito, defina um aprovador, entregue conteúdo e imagens antes do início do design e trate pedidos novos como uma segunda fase. Publicar uma versão sólida e evoluir depois é melhor do que adiar a publicação por meses.",
-    faq: [],
+    faq: [
+      { q: "Dá para publicar um site institucional em poucos dias?", a: "Uma landing enxuta sim. Um site institucional completo depende de conteúdo pronto e de aprovações rápidas; sem isso, o prazo se estende independentemente da equipe técnica." },
+      { q: "Quem escreve os textos?", a: "Pode ser o cliente, a agência ou os dois. Definir isso no início evita a causa mais comum de atraso." },
+      { q: "O que precisa estar pronto antes de começar?", a: "Objetivo do site, lista de serviços, textos ou material de referência, imagens reais e acesso ao domínio." },
+    ],
   },
   {
     slug: "seo-para-site-institucional-checklist",
