@@ -227,20 +227,52 @@ export function findGeoIntelligenceLocationFields(questions: GeoIntelligenceLoca
   return { cityKeys, stateKeys, combinedKeys };
 }
 
+function existingCityMatchesLocation(value: unknown, location: GeoIntelligenceMunicipality): boolean {
+  if (typeof value !== "string" || !value.trim()) return true;
+  const raw = value.trim();
+  const parsed = parseGeoIntelligenceLocationQuery(raw);
+  const suffix = /^(.*?)(?:\\s*\\/\\s*|\\s*,\\s*|\\s+-\\s+)([a-z]{2})$/i.exec(raw);
+  const city = parsed.state ? parsed.city : suffix ? suffix[1].trim() : raw;
+  const embeddedState = parsed.state ?? suffix?.[2]?.toUpperCase();
+  return normalizeGeoIntelligenceText(city) === normalizeGeoIntelligenceText(location.city) &&
+    (!embeddedState || normalizeGeoIntelligenceUF(embeddedState) === location.state);
+}
+
+function existingStateMatchesLocation(value: unknown, location: GeoIntelligenceMunicipality): boolean {
+  if (typeof value !== "string" || !value.trim()) return true;
+  return normalizeGeoIntelligenceUF(value) === location.state;
+}
+
 export function buildGeoIntelligenceLocationPrefill(
   questions: GeoIntelligenceLocationQuestion[],
   location: GeoIntelligenceMunicipality,
+  existingAnswers: Record<string, unknown> = {},
 ): Record<string, string> {
   const fields = findGeoIntelligenceLocationFields(questions);
   const result: Record<string, string> = {};
   const combined = `${location.city}/${location.state}`;
-  for (const key of fields.combinedKeys) result[key] = combined;
-  if (fields.cityKeys.length && fields.stateKeys.length) {
-    for (const key of fields.cityKeys) result[key] = location.city;
-    for (const key of fields.stateKeys) result[key] = location.state;
-  } else if (fields.cityKeys.length) {
-    for (const key of fields.cityKeys) result[key] = combined;
+
+  for (const key of fields.combinedKeys) {
+    if (existingCityMatchesLocation(existingAnswers[key], location)) result[key] = combined;
   }
+
+  for (const cityKey of fields.cityKeys) {
+    const group = locationQuestionGroup(cityKey);
+    const stateKey = fields.stateKeys.find((key) => locationQuestionGroup(key) === group) ??
+      (fields.stateKeys.length === 1 ? fields.stateKeys[0] : undefined);
+    const existingCity = existingAnswers[cityKey];
+    const existingState = stateKey ? existingAnswers[stateKey] : undefined;
+    if (!existingCityMatchesLocation(existingCity, location) ||
+      !existingStateMatchesLocation(existingState, location)) continue;
+
+    if (stateKey) {
+      if (typeof existingCity !== "string" || !existingCity.trim()) result[cityKey] = location.city;
+      if (typeof existingState !== "string" || !existingState.trim()) result[stateKey] = location.state;
+    } else {
+      result[cityKey] = combined;
+    }
+  }
+
   return result;
 }
 

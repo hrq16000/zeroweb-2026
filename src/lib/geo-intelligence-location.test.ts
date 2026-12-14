@@ -120,6 +120,24 @@ describe("universal locality context for dynamic forms", () => {
     ], detected)).toEqual({ service_city: "Curitiba/PR" });
   });
 
+  it("fills a missing UF only when an explicit city matches the detected municipality", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], detected, { cidade: "Curitiba" })).toEqual({ uf: "PR" });
+  });
+
+  it("never combines an explicit city with an incompatible detected UF", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], { id: 3550308, city: "São Paulo", state: "SP" }, { cidade: "Curitiba" })).toEqual({});
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], detected, { cidade: "Curitiba", uf: "SP" })).toEqual({});
+  });
+
   it("recognizes a combined city/UF answer for server-side IBGE validation", () => {
     expect(collectGeoIntelligenceLocationAnswerPairs([
       { key: "cidade_uf", label: "Cidade/UF" },

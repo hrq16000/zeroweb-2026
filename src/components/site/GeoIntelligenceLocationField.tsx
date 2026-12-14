@@ -44,7 +44,7 @@ export function GeoIntelligenceLocationField({
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
   const { location, status: locationStatus, requestGpsFallback } = useGeoLocation();
-  const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
+  const [query, setQuery] = useState(city && state ? `${city}/${state}` : city || "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
@@ -64,7 +64,17 @@ export function GeoIntelligenceLocationField({
 
   // The root provider resolves once. A confirmed manual/GPS selection wins over later IP results.
   useEffect(() => {
-    if ((city && state) || edited.current || !location) return;
+    if (edited.current || !location) return;
+    const parsedCity = parseGeoIntelligenceLocationQuery(city);
+    const suffix = /^(.*?)(?:\\s*\\/\\s*|\\s*,\\s*|\\s+-\\s+)([a-z]{2})$/i.exec(city.trim());
+    const candidateCity = parsedCity.state ? parsedCity.city : suffix ? suffix[1].trim() : city.trim();
+    const embeddedState = parsedCity.state ?? suffix?.[2]?.toUpperCase();
+    const cityMatches = !city.trim() ||
+      (normalizeGeoIntelligenceText(candidateCity) === normalizeGeoIntelligenceText(location.city) &&
+        (!embeddedState || normalizeGeoIntelligenceUF(embeddedState) === location.state));
+    const stateMatches = !state.trim() || normalizeGeoIntelligenceUF(state) === location.state;
+    if (!cityMatches || !stateMatches) return;
+
     autoDetected.current = location.source === "ip"
       ? { id: location.id, city: location.city, state: location.state, source: "ip" }
       : null;

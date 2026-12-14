@@ -157,19 +157,28 @@ export function FunnelRunner({
   // GeoIP preenche apenas campos municipais vazios; respostas explícitas e edições do visitante prevalecem.
   useEffect(() => {
     if (!geoLocation) return;
-    const locationPrefill = buildGeoIntelligenceLocationPrefill(ordered, geoLocation);
-    const entries = Object.entries(locationPrefill);
-    if (!entries.length) return;
     setAnswers((currentAnswers) => {
+      const answersForCompatibility = { ...currentAnswers };
+      for (const key of autoLocationKeys.current) {
+        if (!editedAnswerKeys.current.has(key)) delete answersForCompatibility[key];
+      }
+      const locationPrefill = buildGeoIntelligenceLocationPrefill(
+        ordered,
+        geoLocation,
+        answersForCompatibility,
+      );
+      const entries = Object.entries(locationPrefill);
+      if (!entries.length) return currentAnswers;
       const next = { ...currentAnswers };
       let changed = false;
       for (const [key, value] of entries) {
         if (editedAnswerKeys.current.has(key)) continue;
-        if (next[key] == null || next[key] === "" || autoLocationKeys.current.has(key)) {
+        const wasEmpty = next[key] == null || next[key] === "";
+        if (next[key] !== value) {
           next[key] = value;
-          autoLocationKeys.current.add(key);
           changed = true;
         }
+        if (wasEmpty || autoLocationKeys.current.has(key)) autoLocationKeys.current.add(key);
       }
       return changed ? next : currentAnswers;
     });
