@@ -7,6 +7,7 @@ import {
 import {
   normalizeGeoIntelligenceText,
   parseGeoIntelligenceLocationQuery,
+  type GeoIntelligenceLocation,
   type GeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
 
@@ -14,16 +15,18 @@ type LocationSelection = {
   id: number | null;
   city: string;
   state: string;
+  source: "ip" | "ibge" | "manual";
 };
 
 type Props = {
   city: string;
   state: string;
   municipalityIbgeId: number | null;
+  locationSource: "" | "ip" | "ibge" | "manual";
   onChange: (municipality: LocationSelection | null) => void;
 };
 
-export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, onChange }: Props) {
+export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, locationSource, onChange }: Props) {
   const getLocation = useServerFn(getGeoIntelligenceLocation);
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
@@ -31,6 +34,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   const [searching, setSearching] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
   const edited = useRef(false);
+  const autoDetected = useRef<GeoIntelligenceLocation | null>(null);
   const requestId = useRef(0);
   const onChangeRef = useRef(onChange);
   const getLocationRef = useRef(getLocation);
@@ -45,6 +49,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     let active = true;
     void getLocationRef.current().then((location) => {
       if (!active || edited.current || !location) return;
+      autoDetected.current = location;
       setQuery(`${location.city}/${location.state}`);
       onChangeRef.current(location);
     }).catch(() => undefined);
@@ -56,7 +61,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     setQuery(`${municipality.city}/${municipality.state}`);
     setSuggestions([]);
     setLookupFailed(false);
-    onChangeRef.current(municipality);
+    onChangeRef.current({ ...municipality, source: "ibge" });
   }, []);
 
   useEffect(() => {
@@ -97,15 +102,24 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   }, [query, selectMunicipality]);
 
   function handleEdit(value: string) {
+    const parsed = parseGeoIntelligenceLocationQuery(value);
+    const detected = autoDetected.current;
+    if (detected && parsed.state === detected.state &&
+      normalizeGeoIntelligenceText(parsed.city) === normalizeGeoIntelligenceText(detected.city)) {
+      edited.current = false;
+      setQuery(value);
+      setSuggestions([]);
+      setLookupFailed(false);
+      onChangeRef.current(detected);
+      return;
+    }
+
     edited.current = true;
     setQuery(value);
     setSuggestions([]);
     setLookupFailed(false);
-    const parsed = parseGeoIntelligenceLocationQuery(value);
-    // A manually entered combined pair can proceed even if autocomplete is offline;
-    // the server still validates it against IBGE before any lead is stored.
     if (parsed.state && parsed.city.length >= 2) {
-      onChangeRef.current({ id: null, city: parsed.city, state: parsed.state });
+      onChangeRef.current({ id: null, city: parsed.city, state: parsed.state, source: "manual" });
     } else {
       onChangeRef.current(null);
     }
@@ -128,12 +142,13 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         aria-expanded={suggestions.length > 0}
         aria-controls="geo-city-suggestions"
         data-municipality-ibge-id={municipalityIbgeId ?? ""}
+        data-location-source={locationSource}
         value={query}
         onChange={(event) => handleEdit(event.target.value)}
         placeholder="Ex.: Curitiba/PR"
       />
       {searching && <p className="mt-1.5 text-xs text-slate-300" role="status">Localizando município…</p>}
-      {!searching && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
+      {!searching && query.trim().length >= 2 && locationSource === "manual" && !municipalityIbgeId && suggestions.length === 0 && (
         <p className="mt-1.5 text-xs text-slate-300" role="status">
           {lookupFailed
             ? "Catálogo temporariamente indisponível. Tente novamente."
