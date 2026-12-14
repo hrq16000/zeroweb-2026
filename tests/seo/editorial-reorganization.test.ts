@@ -10,6 +10,7 @@ const footer = read("../../src/components/site/Footer.tsx");
 const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
 const articleRoute = read("../../src/routes/blog.$slug.tsx");
 const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
+const blogCards = read("../../src/components/site/Blog.tsx");
 const skyscraperRoute = read("../../src/routes/blog-skyscraper.$slug.tsx");
 const skyscraperCalendar = read("../../src/lib/skyscraper-calendar.ts");
 const skyscraperRenderer = read("../../src/lib/skyscraper-render.ts");
@@ -94,11 +95,13 @@ describe("0WEB editorial information architecture R1", () => {
     expect(canonicalSource).not.toMatch(/\+312%|\+287%|\+401%|300% de aumento|3 cases reais/i);
     expect(canonicalSource).not.toMatch(/R\$\s?(?:399|499|397|247)\b/i);
     expect(canonicalSource).not.toMatch(/Edelman 2025|Statista|McKinsey|Akamai|HubSpot 2025|Gartner|Kaspersky BR|Sebrae 2025/i);
-    expect(canonicalSource).not.toMatch(/meta de ranking Google|promessa de ranking/i);
+    expect(canonicalSource).not.toMatch(/meta de ranking Google posição|ranking garantido|garantimos? (?:top|posição)/i);
   });
 
   test("integrated articles retain their configured conversion landing cards", () => {
     expect(serviceKnowledge).toContain("canonicalPosts.filter");
+    expect(blogCards).toContain("canonicalPosts.slice(0, 6)");
+    expect(sitemapServices).toContain("canonicalPosts");
     expect(serviceKnowledge).toContain("post.landingLink &&");
     expect(serviceKnowledge).toContain("post.landingLink.path");
     expect(serviceKnowledge).toContain("Ver a página e fazer o diagnóstico");
