@@ -153,11 +153,11 @@ export function GeoIntelligenceLocationField({
 
   async function handleGpsFallback() {
     if (location || locationStatus !== "resolved" || gpsPending) return;
+    const previousQuery = query;
+    const wasEdited = edited.current;
     edited.current = false;
-    setQuery("");
     setSuggestions([]);
     setActiveIndex(-1);
-    onChangeRef.current(null);
     setGpsPending(true);
     try {
       const detected = await requestGpsFallback();
@@ -169,6 +169,9 @@ export function GeoIntelligenceLocationField({
           state: detected.state,
           source: "ibge",
         });
+      } else {
+        edited.current = wasEdited;
+        setQuery(previousQuery);
       }
     } finally {
       setGpsPending(false);
