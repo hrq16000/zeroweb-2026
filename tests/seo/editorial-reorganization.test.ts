@@ -90,7 +90,9 @@ describe("0WEB editorial information architecture R1", () => {
     expect(articleRoute).toContain("getCanonicalPost(params.slug)");
     expect(serviceKnowledge).toContain("canonicalPosts.filter");
     expect(blogCards).toContain("canonicalPosts.slice(0, 6)");
-    expect(blogCards).toContain('`/servicos/${p.relatedServiceSlug}#guia-${p.slug}`');
+    expect(blogCards).toContain('to="/servicos/$slug"');
+    expect(blogCards).toContain("params={{ slug: p.relatedServiceSlug! }}");
+    expect(blogCards).toContain("hash={`guia-${p.slug}`}");
     expect(blogCards).not.toContain('to="/blog"');
     expect(blogCards).not.toContain('to="/blog/$slug"');
     expect(blogCards).toContain("Ver todos os serviços e guias");
