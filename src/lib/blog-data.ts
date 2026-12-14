@@ -1303,7 +1303,30 @@ Veja também:
   },
 ];
 
-export const canonicalPosts = posts.filter((post) => !post.canonicalSlug);
+const canonicalRecords = posts.filter((post) => !post.canonicalSlug);
+
+/**
+ * Consolida o conteúdo dos slugs históricos dentro do guia proprietário.
+ * Os aliases deixam de ser páginas independentes, mas seus textos e FAQs
+ * continuam visíveis na página de serviço, sob uma seção identificada.
+ */
+export const canonicalPosts = canonicalRecords.map((post) => {
+  const legacyPosts = posts.filter((legacy) => legacy.canonicalSlug === post.slug);
+  if (legacyPosts.length === 0) return post;
+
+  const preservedContent = legacyPosts
+    .filter((legacy) => legacy.content.trim().length > 0)
+    .map((legacy) => `\n\n## Conteúdo histórico preservado: ${legacy.title}\n\n${legacy.content}`)
+    .join("");
+
+  const preservedFaq = legacyPosts.flatMap((legacy) => legacy.faq ?? []);
+
+  return {
+    ...post,
+    content: `${post.content}${preservedContent}`,
+    faq: [...(post.faq ?? []), ...preservedFaq],
+  };
+});
 
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
@@ -1312,5 +1335,6 @@ export function getPost(slug: string) {
 export function getCanonicalPost(slug: string) {
   const post = getPost(slug);
   if (!post) return undefined;
-  return post.canonicalSlug ? getPost(post.canonicalSlug) : post;
+  const canonicalSlug = post.canonicalSlug ?? post.slug;
+  return canonicalPosts.find((candidate) => candidate.slug === canonicalSlug);
 }
