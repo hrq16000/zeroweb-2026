@@ -4,6 +4,8 @@ import {
   findExactGeoIntelligenceMunicipality,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
+  normalizeGeoIntelligenceText,
+  normalizeGeoIntelligenceUF,
   suggestGeoIntelligenceMunicipalities,
   type GeoIntelligenceLocation,
   type GeoIntelligenceMunicipality,
