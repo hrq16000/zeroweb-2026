@@ -53,6 +53,8 @@ Os itens abaixo permanecem publicados e sem alteração nesta rodada. O inventá
 
 Nenhum item recebe selo de verificado ou de falso por esta documentação. A revisão futura deverá registrar fonte, período, autorização e responsável, sem alterar a publicação até existir decisão específica.
 
+**Verificação de preservação:** comparação automatizada dos 30 slugs existentes na `main` confirmou igualdade integral dos campos `title`, `excerpt`, `content` e `faq` nos registros históricos da branch. Os 10 aliases mantêm esses campos e são incorporados aos guias de destino; os outros dois registros são guias adicionais.
+
 ## Renderização e interligação
 
 - O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
