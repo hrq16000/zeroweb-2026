@@ -20,5 +20,5 @@ export function geoFunnelHref(placement: string): string {
       .replace(/^-+|-+$/g, "")
       .slice(0, 64) || "institutional";
 
-  return \`/funil-geo-intelligence-360?utm_source=0web&utm_medium=internal&utm_campaign=geo-intelligence-360&utm_content=briefing-\${encodeURIComponent(content)}\`;
+  return "/funil-geo-intelligence-360?utm_source=0web&utm_medium=internal&utm_campaign=geo-intelligence-360&utm_content=briefing-" + encodeURIComponent(content);
 }
