@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   findExactGeoIntelligenceMunicipality,
+  findUnambiguousGeoIntelligenceSelection,
+  resolveGeoIntelligenceIpHintFromCatalog,
   normalizeGeoIntelligenceMunicipalities,
   normalizeGeoIntelligenceUF,
   parseGeoIntelligenceLocationQuery,
@@ -63,6 +65,28 @@ describe("GEO Intelligence municipality/UF contract", () => {
     expect(suggestGeoIntelligenceMunicipalities("palmas/RS", municipalities)).toEqual([]);
     expect(suggestGeoIntelligenceMunicipalities("Curitiba - XX", municipalities)).toEqual([]);
     expect(suggestGeoIntelligenceMunicipalities("Curitiba/XX", municipalities)).toEqual([]);
+  });
+
+
+  it("only preselects a complete unambiguous query, not a shorter city prefix", () => {
+    const matches = [
+      { id: 3550308, city: "São Paulo", state: "SP" },
+      { id: 1303908, city: "São Paulo de Olivença", state: "AM" },
+    ];
+    expect(findUnambiguousGeoIntelligenceSelection("São Paulo", matches)).toBeNull();
+    expect(findUnambiguousGeoIntelligenceSelection("São Paulo/SP", matches)).toEqual(matches[0]);
+    expect(findUnambiguousGeoIntelligenceSelection("Curitiba/PR", [
+      { id: 4106902, city: "Curitiba", state: "PR" },
+    ])).toEqual({ id: 4106902, city: "Curitiba", state: "PR" });
+  });
+
+  it("accepts an IP city/UF hint only when it exists in the official IBGE catalogue", () => {
+    const headers = { country: "BR", region: "BR-PR", city: "Curitiba" };
+    expect(resolveGeoIntelligenceIpHintFromCatalog(headers, municipalities))
+      .toEqual({ id: 4106902, city: "Curitiba", state: "PR", source: "ip" });
+    expect(resolveGeoIntelligenceIpHintFromCatalog(
+      { ...headers, region: "BR-SP" }, municipalities,
+    )).toBeNull();
   });
 
   it("normalizes IBGE hierarchy records and ignores malformed values", () => {
