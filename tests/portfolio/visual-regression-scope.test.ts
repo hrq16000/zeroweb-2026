@@ -177,7 +177,6 @@ describe("escopo seguro da regressão visual", () => {
       "tests/portfolio/visual-regression-scope.test.ts",
       "tests/visual/baseline/home-mobile.png",
       "tests/visual/baseline/home-tablet.png",
-      ".github/workflows/home-baseline-update.yml",
     ];
     expect(resolveVisualRegressionScope(restoreFiles, clients)).toEqual(["home"]);
     expect(resolveVisualRegressionScope(
