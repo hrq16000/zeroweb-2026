@@ -165,6 +165,35 @@ describe("escopo seguro da regressão visual", () => {
     expect(workflow).toContain('VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual');
   });
 
+  test("restauração da Home com backup isolado executa apenas os gates institucionais", () => {
+    const restoreFiles = [
+      "src/routes/index.tsx",
+      "src/routes/landingpage-home-agencia-integrada-r1.tsx",
+      "src/components/site/HomeAgencyExperienceR1Backup.tsx",
+      "src/components/site/HomeAgencyMotionR1Backup.tsx",
+      "src/components/site/home-agency-motion-r1-backup.css",
+      "src/routeTree.gen.ts",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/portfolio/visual-regression-scope.test.ts",
+    ];
+    expect(resolveVisualRegressionScope(restoreFiles, clients)).toEqual(["home"]);
+    expect(resolveVisualRegressionScope(
+      [...restoreFiles, "src/components/site/Header.tsx"],
+      clients,
+    )).toEqual([]);
+  });
+
+  test("backup isolado da Home permanece noindex e usa componentes e CSS próprios", () => {
+    const route = readFileSync("src/routes/landingpage-home-agencia-integrada-r1.tsx", "utf8");
+    const component = readFileSync("src/components/site/HomeAgencyExperienceR1Backup.tsx", "utf8");
+    const motion = readFileSync("src/components/site/HomeAgencyMotionR1Backup.tsx", "utf8");
+    expect(route).toContain('createFileRoute("/landingpage-home-agencia-integrada-r1")');
+    expect(route).toContain("noindex, nofollow");
+    expect(route).toContain("HomeAgencyExperienceR1Backup");
+    expect(component).toContain("HomeAgencyMotionR1Backup");
+    expect(motion).toContain("home-agency-motion-r1-backup.css");
+  });
+
   test("reformulação editorial isolada da Home usa escopo Home + índice e não dispara funis de portfólio", () => {
     const homeFiles = [
       "src/routes/index.tsx",
