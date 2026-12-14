@@ -34,7 +34,7 @@ Cada guia canônico é incorporado à página proprietária com âncora estável
 
 - **Home:** removidos contadores de projetos, anos de mercado, aprovação, crescimento de tráfego, leads e preço/prazo genérico sem fonte. O hero agora descreve capacidades e encaminha para proposta com escopo.
 - **Sobre:** removidas quantidades de projetos/leads, tempo de mercado e prazo fixo de diagnóstico sem evidência. O JSON-LD não declara foundingDate sem fonte documental.
-- **Prova social flutuante:** mantém somente eventos reais retornados pelo feed do servidor; não existe fallback com nomes, avaliações ou compras fabricadas.
+- **Prova social flutuante:** mantém somente eventos reais retornados pelo feed do servidor; a identidade pública é sempre genérica ("Visitante"), sem expor nome de lead nem inferir contratação. Não existe fallback com avaliações ou compras fabricadas.
 - **Pós-conversão:** removidas referências de preço mensal e resultado comercial sem vínculo com oferta vigente. O preço único do Site Express permanece alinhado ao catálogo do serviço.
 - **Portfólio e cases:** removido o percentual de cliques atribuído a um projeto sem evidência; a página de cases explicita que demonstrações e referências não comprovam contrato, faturamento ou ROI. Rating sem fonte foi removido do catálogo.
 - **Páginas locais:** o enriquecimento usa dados do bairro e projetos publicados com correspondência geográfica estrita; não gera cases, depoimentos ou resultados sintéticos.
