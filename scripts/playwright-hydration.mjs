@@ -30,7 +30,14 @@ const browser = await chromium.launch({
 
 try {
   for (const route of routes) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 1800 } });
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 1800 },
+      extraHTTPHeaders: {
+        "x-vercel-ip-country": "BR",
+        "x-vercel-ip-country-region": "PR",
+        "x-vercel-ip-city": "Curitiba",
+      },
+    });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
