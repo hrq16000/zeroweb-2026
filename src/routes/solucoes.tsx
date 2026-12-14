@@ -341,7 +341,7 @@ function SolucoesPage() {
               <div className="flex shrink-0 flex-wrap gap-2">
                 <a href={geoCampaignHref("solutions-hub")} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">Conhecer estratégia</a>
                 <a href={geoFunnelHref("solutions-hub")} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-200 hover:text-cyan-100">Preencher briefing</a>
-                <Link to="/servicos/categoria/seo" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-white/50">SEO e Conteúdo</Link>
+                <Link to="/servicos/categoria/$slug" params={{ slug: "seo" }} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-white/50">SEO e Conteúdo</Link>
               </div>
             </div>
           </section>

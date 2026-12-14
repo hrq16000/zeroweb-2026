@@ -274,8 +274,8 @@ function Index() {
             </a>
             <div className="mx-auto mt-3 flex max-w-7xl flex-wrap items-center gap-2 px-1 text-xs">
               <a href={geoFunnelHref("home-briefing")} className="inline-flex min-h-9 items-center rounded-full border border-primary/30 px-4 py-2 font-semibold text-primary hover:bg-primary/5">Preencher briefing GEO</a>
-              <Link to="/servicos/categoria/seo" className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">SEO e Conteúdo</Link>
-              <Link to="/servicos/categoria/ia" className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">Inteligência Artificial</Link>
+              <Link to="/servicos/categoria/$slug" params={{ slug: "seo" }} className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">SEO e Conteúdo</Link>
+              <Link to="/servicos/categoria/$slug" params={{ slug: "ia" }} className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">Inteligência Artificial</Link>
               <Link to="/solucoes" className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">Soluções 0WEB</Link>
             </div>
           </section>

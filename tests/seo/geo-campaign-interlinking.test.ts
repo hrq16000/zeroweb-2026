@@ -32,8 +32,8 @@ describe("GEO campaign — interligação institucional e breadcrumbs", () => {
   test("Home oferece acesso à campanha, briefing, categorias e soluções", () => {
     expect(home).toContain('geoCampaignHref("home-feature")');
     expect(home).toContain('geoFunnelHref("home-briefing")');
-    expect(home).toContain('to="/servicos/categoria/seo"');
-    expect(home).toContain('to="/servicos/categoria/ia"');
+    expect(home).toContain('params={{ slug: "seo" }}');
+    expect(home).toContain('params={{ slug: "ia" }}');
     expect(home).toContain('to="/solucoes"');
   });
 
