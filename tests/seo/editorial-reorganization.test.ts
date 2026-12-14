@@ -11,6 +11,18 @@ const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
 const articleRoute = read("../../src/routes/blog.$slug.tsx");
 const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
 const blogCards = read("../../src/components/site/Blog.tsx");
+const hero = read("../../src/components/site/Hero.tsx");
+const aboutPage = read("../../src/routes/sobre.tsx");
+const thankYouContent = read("../../src/lib/thank-you-content.ts");
+const portfolioIndex = read("../../src/routes/portfolio.index.tsx");
+const socialProof = read("../../src/components/site/SocialProof.tsx");
+const localPageEnrichment = read("../../src/lib/local-page-enrichment.ts");
+const cityCwb = read("../../src/routes/bairros-cwb.$slug.tsx");
+const cityBh = read("../../src/routes/bairros-bh.$slug.tsx");
+const casesPage = read("../../src/routes/cases.index.tsx");
+const portfolioAuthority = read("../../src/lib/portfolio-authority.ts");
+const portfolioCatalog = read("../../src/config/portfolio-catalog.json");
+const socialMediaOffers = read("../../src/lib/social-media-offers.ts");
 const skyscraperRoute = read("../../src/routes/blog-skyscraper.$slug.tsx");
 const skyscraperCalendar = read("../../src/lib/skyscraper-calendar.ts");
 const skyscraperRenderer = read("../../src/lib/skyscraper-render.ts");
@@ -96,6 +108,23 @@ describe("0WEB editorial information architecture R1", () => {
     expect(canonicalSource).not.toMatch(/R\$\s?(?:399|499|397|247)\b/i);
     expect(canonicalSource).not.toMatch(/Edelman 2025|Statista|McKinsey|Akamai|HubSpot 2025|Gartner|Kaspersky BR|Sebrae 2025/i);
     expect(canonicalSource).not.toMatch(/meta de ranking Google posição|ranking garantido|garantimos? (?:top|posição)/i);
+  });
+
+  test("public proof surfaces contain no unverified metrics and retain only grounded commercial offers", () => {
+    expect(hero).not.toMatch(/\\+500|\\+20|95%|\\+312%|2\\.8k|R\\$\\s*99,99|72 horas/i);
+    expect(aboutPage).not.toMatch(/18\\+|300\\+|1M\\+|centenas de|em até 24 horas|desde 2006|foundingDate/i);
+    expect(thankYouContent).not.toMatch(/R\\$499\\/mês|a partir de R\\$499\\/mês|Tráfego pago a partir/i);
+    expect(portfolioIndex).not.toMatch(/\\+300% cliques no WhatsApp|Promoção R\\$ 100/i);
+    expect(socialProof).toContain("data?.items ?? []");
+    expect(socialProof).toContain("sem evento real, não existe prova social para exibir");
+    expect(localPageEnrichment).toContain("nada de métrica, depoimento ou resultado inventado");
+    expect(cityCwb + cityBh + localPageEnrichment).not.toMatch(/\\+287%|\\+312%|ROI 4,8x|ROI 5,2x|Top 3/i);
+    expect(casesPage).toContain("não comprova contratação comercial");
+    expect(portfolioAuthority).toContain("não de um contrato pago ou ROI");
+    expect(portfolioCatalog).not.toContain("Nota 5,0 no Google");
+    expect(servicesData).not.toMatch(/4x maior|Topo do Google|60-90 dias|R\\$ 3\\.000\\/mês|50\\.000 pessoas por dia|120 vezes por dia|Performance 95\\+/i);
+    expect(servicesData).toContain("R$499 à vista.");
+    expect(socialMediaOffers).toContain("4 artes estáticas por R$ 150/mês");
   });
 
   test("integrated articles retain their configured conversion landing cards", () => {
