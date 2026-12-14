@@ -4,6 +4,7 @@ import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-loca
 import {
   findUnambiguousGeoIntelligenceSelection,
   normalizeGeoIntelligenceText,
+  normalizeGeoIntelligenceUF,
   parseGeoIntelligenceLocationQuery,
   type GeoIntelligenceLocation,
   type GeoIntelligenceMunicipality,
