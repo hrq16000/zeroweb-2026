@@ -83,7 +83,7 @@ export async function resolveGeoIntelligenceMunicipality(
 
 
 export type VerifiedGeoIntelligenceLocation = GeoIntelligenceMunicipality & {
-  source: "ip" | "manual" | "gps";
+  source: "ip" | "ibge" | "manual" | "gps";
 };
 
 function requestGeoIntelligenceHint() {
@@ -122,7 +122,7 @@ export async function verifySubmittedGeoIntelligenceLocation(value: unknown): Pr
   const id = Number(rawId);
   const source = raw.source ?? raw.geo_source;
   if (!city || !state || !Number.isSafeInteger(id) || id <= 0 ||
-    (source !== "ip" && source !== "manual" && source !== "gps")) return null;
+    (source !== "ip" && source !== "ibge" && source !== "manual" && source !== "gps")) return null;
 
   try {
     const municipality = await resolveGeoIntelligenceMunicipality(city, state);
