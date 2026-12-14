@@ -6,7 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { motion, AnimatePresence } from "motion/react";
 import { MessageCircle, X, Send, ArrowRight, AlertTriangle, Pencil } from "lucide-react";
 import { listServicesNav } from "@/lib/services-nav.functions";
-import { supabase } from "@/integrations/supabase/client";
+import { submitHomeChatbotLead } from "@/lib/lead-intake.functions";
 import { FLOATING_SLOT, FLOATING_Z } from "@/lib/floating-stack";
 import { trackEvent, trackConversion } from "@/lib/analytics";
 import { useNearFooter } from "@/hooks/useNearFooter";
@@ -23,8 +23,6 @@ import {
   type Msg,
 } from "./chatbot-utils";
 
-// FK to dynamic_forms.id (slug 'home-chatbot')
-const FORM_ID = "c2fc4661-b5c1-4bd9-92b0-fc6b803fe686";
 const TYPING_MS = 600;
 void STORAGE_KEY;
 
@@ -56,6 +54,7 @@ export function HomeChatbot() {
   const navigate = useNavigate();
 
   const fetchNav = useServerFn(listServicesNav);
+  const submitHomeChatbot = useServerFn(submitHomeChatbotLead);
   const { data: nav } = useQuery({
     queryKey: ["services-nav-chatbot"],
     queryFn: () => fetchNav(),
@@ -235,54 +234,37 @@ export function HomeChatbot() {
 
 
     const attribution = getAttribution();
-    const payload = {
-      form_id: FORM_ID,
-      contact_name: nome,
-      contact_phone: whatsapp,
-      answers_json: {
-        servico_escolhido: state.servico ?? null,
-        perfil: state.perfil ?? null,
-        prazo: state.prazo ?? null,
-        nome,
-        whatsapp,
-        localidade_visitante: visitorLocation ? visitorLocation.city + "/" + visitorLocation.state : null,
-        consent_lgpd: true,
-        consent_at: new Date().toISOString(),
-      },
-      metadata_json: {
-        source: "home-chatbot",
-        source_url: typeof window !== "undefined" ? window.location.href : null,
-        user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
-        submitted_at: new Date().toISOString(),
-        attribution,
-        geo_location: visitorLocation ? {
-          city: visitorLocation.city,
-          state: visitorLocation.state,
-          municipality_ibge_id: visitorLocation.id,
-          source: visitorLocation.source,
-        } : null,
-      },
-    };
 
     try {
-      const { error } = await supabase.from("dynamic_form_leads").insert(payload);
-      if (error) {
-        console.error("[HomeChatbot] insert error", error);
-        const isNetwork =
-          /network|failed to fetch|load failed/i.test(error.message || "");
-        const friendly = isNetwork
-          ? "Sem conexão com o servidor. Verifique sua internet e tente novamente."
+      const result = await submitHomeChatbot({
+        data: {
+          name: nome,
+          phone: whatsapp,
+          service: state.servico ?? null,
+          profile: state.perfil ?? null,
+          deadline: state.prazo ?? null,
+          consent: true,
+          attribution,
+          sourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
+          geoLocation: visitorLocation ? {
+            city: visitorLocation.city,
+            state: visitorLocation.state,
+            municipalityIbgeId: visitorLocation.id,
+            source: visitorLocation.source,
+          } : null,
+        },
+      });
+      if (!result.ok) {
+        const friendly = result.reason === "rate_limited"
+          ? "Muitos envios seguidos. Aguarde alguns minutos e tente novamente."
           : "Não conseguimos registrar agora. Tente novamente em instantes.";
         setSubmitError(friendly);
-        trackEvent("chatbot_submit_error", {
-          reason: isNetwork ? "network" : "insert_error",
-          message: error.message,
-        });
+        trackEvent("chatbot_submit_error", { reason: result.reason });
         setSubmitting(false);
         return;
       }
     } catch (err) {
-      console.error("[HomeChatbot] insert exception", err);
+      console.error("[HomeChatbot] server submit exception", err);
       const msg = err instanceof Error ? err.message : String(err);
       const isNetwork = /network|failed to fetch|load failed/i.test(msg);
       setSubmitError(
