@@ -180,8 +180,13 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         onKeyDown={handleKeyDown}
         placeholder="Ex.: Curitiba/PR"
       />
+      {locationSource === "ip" && (
+        <p className="mt-1.5 text-xs text-slate-300" role="status">
+          Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
+        </p>
+      )}
       {searching && <p className="mt-1.5 text-xs text-slate-300" role="status">Localizando município…</p>}
-      {!searching && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
+      {!searching && locationSource === "manual" && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
         <p className="mt-1.5 text-xs text-slate-300" role="status">
           {lookupFailed
             ? "Catálogo temporariamente indisponível. Tente novamente."
