@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -34,6 +35,7 @@ function uid() {
 
 
 export function HomeChatbot() {
+  const { location: visitorLocation } = useGeoLocation();
   const [open, setOpen] = useState(false);
   const nearFooter = useNearFooter();
   const [pulse, setPulse] = useState(true);
@@ -243,6 +245,7 @@ export function HomeChatbot() {
         prazo: state.prazo ?? null,
         nome,
         whatsapp,
+        localidade_visitante: visitorLocation ? visitorLocation.city + "/" + visitorLocation.state : null,
         consent_lgpd: true,
         consent_at: new Date().toISOString(),
       },
@@ -252,6 +255,12 @@ export function HomeChatbot() {
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
         submitted_at: new Date().toISOString(),
         attribution,
+        geo_location: visitorLocation ? {
+          city: visitorLocation.city,
+          state: visitorLocation.state,
+          municipality_ibge_id: visitorLocation.id,
+          source: visitorLocation.source,
+        } : null,
       },
     };
 

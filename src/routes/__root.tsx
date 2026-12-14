@@ -238,10 +238,9 @@ function RootComponent() {
   const needsAuthGuard = pathname.startsWith("/app") || pathname.startsWith("/painel");
   const showSpacingDebug = new URLSearchParams(searchStr ?? "").get("debug") === "spacing";
 
-  // A estimativa de localidade por IP passou a ser resolvida sob demanda
-  // (no início do funil), evitando uma chamada de terceiros no carregamento
-  // de todas as páginas — o serviço responde 429 com frequência e sujava o
-  // console/Best Practices sem benefício algum na primeira renderização.
+  // A localidade do visitante é resolvida globalmente pelo GeoLocationProvider a partir dos
+  // cabeçalhos GeoIP da Vercel e validada no catálogo oficial do IBGE. GPS permanece como
+  // último recurso, somente após ação explícita do visitante.
 
 
 

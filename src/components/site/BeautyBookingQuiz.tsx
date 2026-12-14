@@ -15,6 +15,7 @@ import {
   type PortfolioFunnelIntent,
 } from "@/lib/portfolio-funnel-context";
 import { formatLocation, getGeoForLead } from "@/lib/geo-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import {
   applyPortfolioFunnelIntentCopy,
   buildPortfolioQuizPreviewMessage,
@@ -179,6 +180,23 @@ export function BeautyBookingQuiz({
   const [redirecting, setRedirecting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [previewLocation, setPreviewLocation] = useState("");
+  const { location: visitorLocation, status: visitorLocationStatus } = useGeoLocation();
+  useEffect(() => {
+    if (!open || visitorLocationStatus !== "resolved") return;
+    if (visitorLocation) {
+      setPreviewLocation(visitorLocation.city + "/" + visitorLocation.state);
+      return;
+    }
+    let active = true;
+    void getGeoForLead().then((geo) => {
+      if (!active || !geo?.city) return;
+      const country = (geo.country ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (country && country !== "brazil" && country !== "brasil") {
+        setPreviewLocation(formatLocation(geo));
+      }
+    });
+    return () => { active = false; };
+  }, [open, visitorLocation, visitorLocationStatus]);
   const [savedProtocol, setSavedProtocol] = useState<string | null>(null);
   // Quando este projeto ainda não tem atendimento direto configurado, pedimos
   // um WhatsApp de retorno antes de concluir — assim o pedido nunca se perde.
@@ -246,7 +264,6 @@ export function BeautyBookingQuiz({
     setContactNameError(null);
     setRecoveryContact("");
     setNeedsRecoveryContact(false);
-    void getGeoForLead().then((geo) => setPreviewLocation(formatLocation(geo)));
     setOpen(true);
     // Telemetria fora do caminho crítico: o modal abre no mesmo frame do clique.
     queueTelemetry(() => {

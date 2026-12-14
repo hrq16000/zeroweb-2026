@@ -15,6 +15,9 @@ const portfolioDialog = source("src/components/site/PortfolioHostLeadDialog.tsx"
 const portfolioLead = source("src/lib/portfolio-host-leads.functions.ts");
 const visitorFunnel = source("src/lib/visitor-funnel.functions.ts");
 const geoBusinessFunnel = source("src/routes/funil-geo-intelligence-360.tsx");
+const homeChatbot = source("src/components/chatbot/HomeChatbot.tsx");
+const portfolioIndex = source("src/routes/portfolio.index.tsx");
+const beautyQuiz = source("src/components/site/BeautyBookingQuiz.tsx");
 
 describe("0WEB universal municipality and UF contract", () => {
   test("the provider is mounted at the root shell, including routes outside GlobalAppShell", () => {
@@ -99,5 +102,27 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(portfolioDialog).toContain("<GeoIntelligenceLocationField");
     expect(portfolioDialog).toContain("{spanish ? (");
     expect(portfolioDialog).toContain("onChange={setLocation}");
+  });  
+  test("Home chatbot stores the verified visitor municipality with the lead", () => {
+    expect(homeChatbot).toContain("useGeoLocation");
+    expect(homeChatbot).toContain("localidade_visitante");
+    expect(homeChatbot).toContain("geo_location: visitorLocation ?");
   });
+
+  test("portfolio catalog preselects only a matching visitor city and UF", () => {
+    expect(portfolioIndex).toContain("matchPortfolioRegionForVisitor");
+    expect(portfolioIndex).toContain("regionManuallySelectedRef.current");
+  });
+
+  test("beauty booking uses shared Brazil locality and foreign-only fallback", () => {
+    expect(beautyQuiz).toContain("visitorLocationStatus");
+    expect(beautyQuiz).toContain('country !== "brazil" && country !== "brasil"');
+  });
+
+  test("Spanish hosted lead pre-fills city without overwriting a manual edit", () => {
+    const hostDialog = source("src/components/site/PortfolioHostLeadDialog.tsx");
+    expect(hostDialog).toContain("cityEditedRef.current");
+    expect(hostDialog).toContain("getGeoForLead");
+  });
+
 });

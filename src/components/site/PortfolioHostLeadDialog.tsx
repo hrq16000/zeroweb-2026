@@ -3,6 +3,8 @@ import { Loader2, X } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitPortfolioHostLead } from "@/lib/portfolio-host-leads.functions";
 import { GeoIntelligenceLocationField, type GeoIntelligenceLocationSelection } from "@/components/site/GeoIntelligenceLocationField";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { getGeoForLead } from "@/lib/geo-location";
 import { readClientAttribution } from "@/lib/portfolio-host-leads";
 import { trackEvent, trackConversion } from "@/lib/analytics";
 
@@ -32,6 +34,7 @@ export function PortfolioHostLeadDialog({
   locale?: "es-CL";
 }) {
   const spanish = locale === "es-CL";
+  const { location: visitorLocation, status: visitorLocationStatus } = useGeoLocation();
   const submit = useServerFn(submitPortfolioHostLead);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -41,6 +44,7 @@ export function PortfolioHostLeadDialog({
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const startedAtRef = useRef<number>(Date.now());
+  const cityEditedRef = useRef(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   // Lock de scroll: com o painel de proposta aberto a página de trás não pode
@@ -63,8 +67,10 @@ export function PortfolioHostLeadDialog({
     if (!open) {
       setCity("");
       setLocation(null);
+      cityEditedRef.current = false;
       return;
     }
+    cityEditedRef.current = false;
     startedAtRef.current = Date.now();
     setStatus("idle");
     setError(null);
@@ -77,6 +83,21 @@ export function PortfolioHostLeadDialog({
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
   }, [open, onClose, slug]);
+
+  useEffect(() => {
+    if (!open || !spanish || cityEditedRef.current || visitorLocationStatus !== "resolved") return;
+    if (visitorLocation) {
+      setCity(visitorLocation.city);
+      return;
+    }
+    let active = true;
+    void getGeoForLead().then((geo) => {
+      if (!active || cityEditedRef.current || !geo?.city) return;
+      const country = (geo.country ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (country && country !== "brazil" && country !== "brasil") setCity(geo.city);
+    });
+    return () => { active = false; };
+  }, [open, spanish, visitorLocation, visitorLocationStatus]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -202,7 +223,10 @@ export function PortfolioHostLeadDialog({
               <span className="text-foreground font-medium">Ciudad</span>
               <input
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => {
+                  cityEditedRef.current = true;
+                  setCity(e.target.value);
+                }}
                 required
                 minLength={2}
                 maxLength={120}
