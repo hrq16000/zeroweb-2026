@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { resolveBaseUrl, renderSitemap } from "@/lib/sitemap-utils";
 import { ALL_SERVICE_SLUGS, SERVICES } from "@/lib/services-data";
-import { posts } from "@/lib/blog-data";
+import { canonicalPosts } from "@/lib/blog-data";
 import { listServicesNav } from "@/lib/services-nav.functions";
 import { selectEditorialServiceSitemapSlugs } from "@/lib/sitemap-publication-policy";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sitemap-services.xml")({
         try {
           const nav = await listServicesNav();
           const editorialOwnerSlugs = [...new Set(
-            posts
+            canonicalPosts
               .map((post) => post.relatedServiceSlug)
               .filter((slug): slug is string => Boolean(slug && SERVICES[slug])),
           )];
