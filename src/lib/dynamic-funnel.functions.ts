@@ -5,6 +5,15 @@ import { PORTFOLIO_CLIENT_KEYS, isPortfolioClientKey } from "@/lib/portfolio-cli
 import { PORTFOLIO_FUNNEL_INTENTS } from "@/lib/portfolio-funnel-context";
 import { DONA_GARIMPEIRA_CLIENT_KEY } from "@/lib/dona-garimpeira-funnel-guard";
 import { scoreLead } from "./lead-scoring";
+import {
+  collectGeoIntelligenceLocationAnswerPairs,
+  normalizeGeoIntelligenceUF,
+  type GeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location";
+import {
+  resolveGeoIntelligenceIpHint,
+  resolveGeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location.server";
 
 // ============ Types (also used by the client UI) ============
 export type FunnelQuestionType =
@@ -184,20 +193,24 @@ const submitSchema = z.object({
   recovery_contact: z.string().max(40).optional(),
 });
 
-async function lookupGeo(ip: string | null): Promise<Record<string, unknown>> {
-  if (!ip || ip === "127.0.0.1" || ip === "::1") return {};
+async function lookupGeo(): Promise<Record<string, unknown>> {
   try {
-    const r = await fetch(`https://ipwho.is/${ip}`, { signal: AbortSignal.timeout(2500) });
-    if (!r.ok) return {};
-    const j = (await r.json()) as Record<string, unknown>;
-    if (j && j.success === false) return {};
+    const location = await resolveGeoIntelligenceIpHint({
+      country: getRequestHeader("x-vercel-ip-country") ?? null,
+      region: getRequestHeader("x-vercel-ip-country-region") ?? null,
+      city: getRequestHeader("x-vercel-ip-city") ?? null,
+    });
+    if (!location) return {};
     return {
-      city: j.city, region: j.region, country: j.country,
-      neighborhood: j.district ?? j.suburb ?? j.neighborhood,
-      isp: (j.connection as Record<string, unknown> | undefined)?.isp,
-      org: (j.connection as Record<string, unknown> | undefined)?.org,
+      city: location.city,
+      region: location.state,
+      country: "Brasil",
+      municipality_ibge_id: location.id,
+      geo_source: "ip",
     };
-  } catch { return {}; }
+  } catch {
+    return {};
+  }
 }
 
 function fmtAnswers(answers: Record<string, unknown>, questions: { key: string; label: string; options: FunnelOption[] }[]): string {
@@ -216,8 +229,6 @@ function fmtAnswers(answers: Record<string, unknown>, questions: { key: string; 
 function fmtMetadata(meta: Record<string, unknown>): string {
   const lines: string[] = [];
   if (meta.city || meta.region) lines.push(`📍 ${meta.city ?? "?"} - ${meta.region ?? "?"} ${meta.country ? `(${meta.country})` : ""}`);
-  if (meta.isp) lines.push(`🌐 ISP: ${meta.isp}`);
-  if (meta.ip) lines.push(`🔢 IP: ${meta.ip}`);
   if (meta.page_url) lines.push(`📄 Página: ${meta.page_url}`);
   if (meta.referrer) lines.push(`↩️ Referrer: ${meta.referrer}`);
   const utm = meta.utm as Record<string, string> | undefined;
@@ -240,6 +251,7 @@ export const submitFunnel = createServerFn({ method: "POST" })
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const submittedAnswers: Record<string, unknown> = { ...data.answers };
 
     const { data: form, error: fErr } = await supabaseAdmin
       .from("dynamic_forms")
@@ -292,6 +304,33 @@ export const submitFunnel = createServerFn({ method: "POST" })
       options: Array.isArray(q.options_json) ? (q.options_json as unknown as FunnelOption[]) : [],
     }));
 
+    // Validate recognizable Brazilian municipality/UF answers against IBGE before persistence.
+    const locationPairs = collectGeoIntelligenceLocationAnswerPairs(questions, submittedAnswers);
+    const requestCountry = (getRequestHeader("x-vercel-ip-country") ?? "").trim().toUpperCase();
+    let answerMunicipality: GeoIntelligenceMunicipality | null = null;
+    for (const pair of locationPairs) {
+      const state = normalizeGeoIntelligenceUF(pair.state);
+      if (!state) {
+        if (requestCountry === "BR" && /^[a-z]{2}$/i.test(pair.state)) {
+          throw new Error("Informe uma UF brasileira válida para a cidade selecionada.");
+        }
+        continue; // Foreign jurisdictions remain manually editable.
+      }
+      let municipality: GeoIntelligenceMunicipality | null = null;
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(pair.city, state);
+      } catch {
+        throw new Error("Não foi possível validar o município agora. Tente novamente.");
+      }
+      if (!municipality) {
+        throw new Error("A cidade e a UF informadas não correspondem a um município brasileiro.");
+      }
+      if (pair.cityKey) submittedAnswers[pair.cityKey] = municipality.city;
+      if (pair.stateKey) submittedAnswers[pair.stateKey] = municipality.state;
+      if (pair.combinedKey) submittedAnswers[pair.combinedKey] = `${municipality.city}/${municipality.state}`;
+      answerMunicipality = municipality;
+    }
+
     // ---- metadata ----
     let ip: string | null = null;
     try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no req ctx */ }
@@ -308,9 +347,9 @@ export const submitFunnel = createServerFn({ method: "POST" })
       throw new Error("Muitos envios seguidos. Aguarde alguns minutos e tente novamente.");
     }
 
-    const geo = await lookupGeo(ip);
+    const geo = await lookupGeo();
     const metadata: Record<string, unknown> = {
-      ip, user_agent,
+      user_agent,
       referrer: data.client_metadata?.referrer ?? referrer,
       page_url: data.client_metadata?.page_url,
       utm: data.client_metadata?.utm ?? {},
@@ -329,12 +368,19 @@ export const submitFunnel = createServerFn({ method: "POST" })
         : {}),
       completed_at: new Date().toISOString(),
       ...geo,
+      ...(answerMunicipality ? {
+        submitted_location: {
+          city: answerMunicipality.city,
+          state: answerMunicipality.state,
+          municipality_ibge_id: answerMunicipality.id,
+        },
+      } : {}),
     };
 
     // pull contact fields
-    const contact_name = (data.answers.nome ?? data.answers.name ?? null) as string | null;
-    const contact_email = (data.answers.email ?? null) as string | null;
-    const answeredPhone = (data.answers.telefone ?? data.answers.phone ?? data.answers.whatsapp ?? null) as string | null;
+    const contact_name = (submittedAnswers.nome ?? submittedAnswers.name ?? null) as string | null;
+    const contact_email = (submittedAnswers.email ?? null) as string | null;
+    const answeredPhone = (submittedAnswers.telefone ?? submittedAnswers.phone ?? submittedAnswers.whatsapp ?? null) as string | null;
 
     const { normalizeRecoveryPhone, RECOVERY_CONTACT_PURPOSE } = await import(
       "@/lib/lead-recoverability"
@@ -358,19 +404,19 @@ export const submitFunnel = createServerFn({ method: "POST" })
       form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
         ? resolveOperationalWhatsAppContact()
         : null;
-    const answersText = fmtAnswers(data.answers, questions);
+    const answersText = fmtAnswers(submittedAnswers, questions);
     const metadataText = fmtMetadata(metadata);
     const whatsapp_user_url: string | null = null;
 
     // ---- Scoring + tags ----
-    const scoring = scoreLead(data.answers);
+    const scoring = scoreLead(submittedAnswers);
 
     // ---- Insert lead: sempre antes da decisão de redirect ----
     const { data: lead, error: insErr } = await supabaseAdmin
       .from("dynamic_form_leads")
       .insert({
         form_id: form.id,
-        answers_json: data.answers,
+        answers_json: submittedAnswers,
         metadata_json: metadata as any,
         contact_name, contact_email, contact_phone,
         whatsapp_user_url,
@@ -699,7 +745,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       throw new Error("Muitos envios seguidos. Aguarde alguns minutos e tente novamente.");
     }
 
-    const geo = await lookupGeo(ip);
+    const geo = await lookupGeo();
     const { normalizeRecoveryPhone, decideLeadRecoverability, RECOVERY_CONTACT_PURPOSE } =
       await import("@/lib/lead-recoverability");
     const recoveryPhone = normalizeRecoveryPhone(data.recoveryContact ?? null, data.locale ?? "pt-BR");
@@ -729,8 +775,8 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       ...(data.visitorId ? { visitor_id: data.visitorId } : {}),
       ...(geo.city ? { city: geo.city } : {}),
       ...(geo.region ? { region: geo.region } : {}),
-      ...(geo.neighborhood ? { neighborhood: geo.neighborhood } : {}),
-      ...(geo.isp ? { isp: geo.isp } : {}),
+      ...(geo.municipality_ibge_id ? { municipality_ibge_id: geo.municipality_ibge_id } : {}),
+      ...(geo.geo_source ? { geo_source: geo.geo_source } : {}),
       ...(recoveryPhone
         ? {
             recovery_contact_kind: "whatsapp",
