@@ -7,17 +7,17 @@ import heroDashboard from "@/assets/hero-dashboard.webp";
 import { MotionParallax } from "@/components/motion";
 
 const stats = [
-  { label: "Projetos", value: "+500" },
-  { label: "Anos de experiência", value: "+20" },
-  { label: "Aprovação", value: "95%" },
-  { label: "Suporte", value: "Nacional" },
+  { label: "Sites e landing pages", value: "Web" },
+  { label: "Busca orgânica", value: "SEO" },
+  { label: "Mídia e campanhas", value: "Ads" },
+  { label: "Processos inteligentes", value: "IA" },
 ];
 
 // Título e CTA unificados: uma única promessa, um único caminho (funil).
 const HERO_COPY = {
-  headline: "Site profissional que traz clientes",
-  accent: "a partir de R$ 99,99/mês.",
-  sub: "Criação de site, automações e marketing digital em um só time. Você fala com um especialista e recebe o orçamento com escopo e prazo antes de fechar.",
+  headline: "Tecnologia para organizar sua presença digital",
+  accent: "e conectar seu negócio.",
+  sub: "Sites, páginas de serviço, SEO, mídia e automações. Definimos o escopo a partir do seu objetivo e apresentamos entregáveis, prazo e investimento antes da contratação.",
 } as const;
 
 const PRIMARY_CTA_LABEL = "Pedir meu orçamento";
@@ -124,8 +124,7 @@ export function Hero() {
               />
             </button>
             <p className="text-sm text-muted-foreground">
-              Planos a partir de R$ 99,99/mês, com entrega em até 72 horas após a confirmação do
-              pagamento. Escopo e valor confirmados no orçamento, sem compromisso.
+              Você recebe uma proposta com escopo, prazo e investimento antes de decidir.
             </p>
           </motion.div>
 
@@ -157,7 +156,7 @@ export function Hero() {
             <picture>
               <img
                 src={heroDashboard}
-                alt="Dashboard 0WEB mostrando crescimento de tráfego orgânico e leads qualificados"
+                alt="Composição ilustrativa de uma interface digital da 0WEB, sem representar métricas de clientes"
                 width={1280}
                 height={960}
                 fetchPriority="high"
@@ -166,17 +165,7 @@ export function Hero() {
                 className="relative w-full h-auto rounded-3xl shadow-elegant border border-border/40"
               />
             </picture>
-            <div className="absolute -bottom-4 -left-4 sm:-left-6 glass rounded-2xl px-4 py-3 shadow-elegant hidden sm:flex items-center gap-3">
-              <span className="grid place-items-center w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-600 font-bold" aria-hidden="true">↑</span>
-              <div>
-                <p className="text-xs text-muted-foreground">Tráfego orgânico</p>
-                <p className="text-lg font-bold font-display">+312%</p>
-              </div>
-            </div>
-            <div className="absolute -top-3 -right-3 sm:-right-6 glass rounded-2xl px-4 py-3 shadow-elegant hidden sm:block">
-              <p className="text-xs text-muted-foreground">Leads/mês</p>
-              <p className="text-lg font-bold font-display text-gradient">2.8k</p>
-            </div>
+
           </MotionParallax>
         </motion.div>
       </div>
