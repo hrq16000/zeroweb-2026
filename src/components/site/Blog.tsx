@@ -36,7 +36,9 @@ export function Blog() {
           {featured.map((p) => (
             <Link
               key={p.slug}
-              to={p.relatedServiceSlug ? `/servicos/${p.relatedServiceSlug}#guia-${p.slug}` : "/servicos"}
+              to="/servicos/$slug"
+              params={{ slug: p.relatedServiceSlug! }}
+              hash={`guia-${p.slug}`}
               className="group rounded-3xl bg-background border border-border overflow-hidden hover:shadow-elegant transition"
             >
               <div className="aspect-[16/10] relative overflow-hidden bg-muted">
