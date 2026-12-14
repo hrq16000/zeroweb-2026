@@ -125,8 +125,8 @@ function GeoIntelligenceFunnelPage() {
       { label: "Segmento", value: answers.segment, max: 160 },
       { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
     ])) return false;
-    const localityVerified = answers.locationSource === "ip" ||
-      (answers.locationSource === "ibge" && Boolean(answers.municipalityIbgeId));
+    const localityVerified = Boolean(answers.municipalityIbgeId) &&
+      (answers.locationSource === "ip" || answers.locationSource === "ibge");
     if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !localityVerified || !answers.coverage)) {
       setError("Selecione uma cidade e UF compatíveis na lista oficial, ou mantenha a sugestão automática detectada.");
       document.getElementById("geo-city")?.focus();
