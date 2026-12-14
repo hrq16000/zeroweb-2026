@@ -1,6 +1,6 @@
 import {
-  findExactGeoIntelligenceMunicipality,
   normalizeGeoIntelligenceMunicipalities,
+  resolveGeoIntelligenceIpHintFromCatalog,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
@@ -45,8 +45,7 @@ export async function resolveGeoIntelligenceIpHint(headers: {
   const hint = parseVercelGeoIntelligenceHint(headers);
   if (!hint) return null;
   const municipalities = await loadMunicipalities(hint.state);
-  const municipality = findExactGeoIntelligenceMunicipality(hint.city, hint.state, municipalities);
-  return municipality ? { ...municipality, source: "ip" } : null;
+  return resolveGeoIntelligenceIpHintFromCatalog(headers, municipalities);
 }
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
