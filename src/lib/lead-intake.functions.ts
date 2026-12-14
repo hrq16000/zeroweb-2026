@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
+import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.server";
@@ -244,13 +244,12 @@ export const submitHomeChatbotLead = createServerFn({ method: "POST" })
       return { ok: false as const, reason: "form_unavailable" as const };
     }
 
-    const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
-      p_scope: "home_chatbot_submit",
-      p_ip_hash: await requestFingerprint(),
-      p_window_seconds: 300,
-      p_max_hits: 12,
-    });
-    if (allowed === false) return { ok: false as const, reason: "rate_limited" as const };
+    let ip: string | null = null;
+    try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no request context */ }
+    const { allowPublicIntake } = await import("@/lib/public-intake-throttle.server");
+    if (!(await allowPublicIntake("funnel_submit", ip))) {
+      return { ok: false as const, reason: "rate_limited" as const };
+    }
 
     const location = data.geoLocation == null
       ? await resolveRequestGeoLocation()
