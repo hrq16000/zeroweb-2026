@@ -140,6 +140,33 @@ function institutionalNavigationScope(files) {
   return ["home", "portfolio-index"];
 }
 
+const HOME_RESTORE_ALLOWED_FILES = new Set([
+  "src/routes/index.tsx",
+  "src/routes/landingpage-home-agencia-integrada-r1.tsx",
+  "src/components/site/HomeAgencyExperienceR1Backup.tsx",
+  "src/components/site/HomeAgencyMotionR1Backup.tsx",
+  "src/components/site/home-agency-motion-r1-backup.css",
+  "src/routeTree.gen.ts",
+]);
+
+// Restauração da Home com snapshot isolado: os gates institucionais continuam
+// ativos, mas não reexecutam os 109 pop-ups/funis de portfólios não afetados.
+function homeRestoreScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+
+  const required = [
+    "src/routes/index.tsx",
+    "src/routes/landingpage-home-agencia-integrada-r1.tsx",
+    "src/routeTree.gen.ts",
+  ];
+  if (!required.every((file) => relevant.includes(file))) return null;
+  if (!relevant.every((file) => HOME_RESTORE_ALLOWED_FILES.has(file))) return null;
+  return ["home"];
+}
+
 const HOME_EDITORIAL_ALLOWED_FILES = new Set([
   "src/routes/index.tsx",
   "src/components/site/HomeAgencyExperienceR1.tsx",
@@ -389,6 +416,9 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
 
   const geoFunnel = geoFunnelScope(files);
   if (geoFunnel) return geoFunnel;
+
+  const homeRestore = homeRestoreScope(files);
+  if (homeRestore) return homeRestore;
 
   const homeMotion = homeMotionScope(files);
   if (homeMotion) return homeMotion;
