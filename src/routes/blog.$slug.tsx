@@ -34,7 +34,7 @@ export const Route = createFileRoute("/blog/$slug")({
       import("@/lib/blog-data"),
       import("@/lib/blog-seo.functions"),
     ]);
-    const post = getPost(params.slug);
+    const post = getCanonicalPost(params.slug);
     if (!post) throw notFound();
     // Ajuste editável em /app/seo. Leitura pública; falha vira null e a página
     // continua servindo o conteúdo versionado.
