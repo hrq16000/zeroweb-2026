@@ -11,6 +11,7 @@ const category = read("../../src/routes/servicos.categoria.$slug.tsx");
 const serviceDetail = read("../../src/routes/servicos.$slug.tsx");
 const solutions = read("../../src/routes/solucoes.tsx");
 const servicesLayout = read("../../src/routes/servicos.tsx");
+const servicesBreadcrumbs = read("../../src/components/site/ServicosBreadcrumbs.tsx");
 const pagesSitemap = read("../../src/routes/sitemap-pages[.]xml.ts");
 const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
 
@@ -49,6 +50,15 @@ describe("GEO campaign — interligação institucional e breadcrumbs", () => {
     expect(category).toContain('geoCampaignHref("category-" + hub.slug)');
     expect(category).toContain('geoFunnelHref("category-" + hub.slug)');
     expect(servicesLayout).toContain("<ServicosBreadcrumbs />");
+  });
+
+  test("breadcrumbs de categorias usam os nomes canônicos, sem capitalização genérica dos slugs", () => {
+    expect(servicesBreadcrumbs).toContain('categoria: "Categoria"');
+    expect(servicesBreadcrumbs).toContain('seo: "SEO e Conteúdo"');
+    expect(servicesBreadcrumbs).toContain('ia: "Inteligência Artificial"');
+    expect(servicesBreadcrumbs).toContain('automacao: "Automação e Integrações"');
+    expect(servicesBreadcrumbs).toContain('"trafego-pago": "Tráfego Pago e Mídia"');
+    expect(servicesBreadcrumbs).toContain('"criacao-de-sites": "Criação de Sites e Presença Digital"');
   });
 
   test("soluções e serviços relacionados oferecem acesso à campanha e ao funil", () => {
