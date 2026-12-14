@@ -24,6 +24,23 @@ function renderInline(value: string, context: InlineContext): ReactNode[] {
     if (token.type === "link") {
       const href = normalizeEditorialHref(token.href, EDITORIAL_POST_LINKS);
       if (!href) return <Fragment key={index}>{token.value}</Fragment>;
+
+      const contactIntent = resolveEditorialContactIntent(href, context);
+      if (contactIntent) {
+        return (
+          <FunnelCTAButton
+            key={index}
+            pageType={context.serviceSlug ? "service" : "post"}
+            serviceSlug={context.serviceSlug}
+            intent={contactIntent}
+            label={token.value}
+            location={\`editorial-\${context.postSlug}\`}
+            showArrow={false}
+            className="inline font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-sm"
+          />
+        );
+      }
+
       const external = /^https?:\/\//i.test(href);
       return (
         <a
@@ -40,7 +57,8 @@ function renderInline(value: string, context: InlineContext): ReactNode[] {
   });
 }
 
-function renderMarkdown(content: string, context: InlineContext): ReactNode[] {\n  const embeddedInService = Boolean(context.serviceSlug);
+function renderMarkdown(content: string, context: InlineContext): ReactNode[] {
+  const embeddedInService = Boolean(context.serviceSlug);
   return parseBlogMarkdown(content).map((block, index) => {
     if (block.type === "heading") {
       const level = Math.min(6, block.level + (embeddedInService ? 2 : 0));
