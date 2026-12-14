@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { posts } from "@/lib/blog-data";
+import { canonicalPosts } from "@/lib/blog-data";
 import { Picture } from "@/components/site/Picture";
 import blogSeo from "@/assets/blog-seo.webp";
 import blogIa from "@/assets/blog-ia.webp";
@@ -16,7 +16,7 @@ export function coverForCategory(cat: string): string {
 }
 
 export function Blog() {
-  const featured = posts.slice(0, 6);
+  const featured = canonicalPosts.slice(0, 6);
   return (
     <section id="blog" className="py-24 bg-surface">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
