@@ -236,7 +236,7 @@ export function resolveEditorialContactIntent(
         : "diagnosis";
 
   const rawSource = target.searchParams.get("source") ?? "";
-  const fallbackSource = \`editorial_\${context.postSlug}\`
+  const fallbackSource = ("editorial_" + context.postSlug)
     .replace(/[^a-z0-9_.:/-]/gi, "-")
     .slice(0, 120);
   const source = EDITORIAL_SOURCE_RE.test(rawSource) ? rawSource : fallbackSource;
