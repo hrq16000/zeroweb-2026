@@ -99,7 +99,32 @@ try {
   await checkStepFocus("geo-city");
   await page.waitForFunction(
     () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
-      document.querySelector("#geo-city")?.value === "Curitiba/PR",
+      document.querySelector("#geo-city")?.value === "Curitiba/PR" &&
+      document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902",
+    undefined,
+    { timeout: 15000 },
+  );
+
+  // Prefix ambiguity must keep the visitor's text; selection must be keyboard-accessible.
+  await page.locator("#geo-city").fill("São Paulo");
+  await page.getByRole("option", { name: "São Paulo/SP" }).waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#geo-city").inputValue(), "São Paulo");
+  assert.equal(await page.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "");
+  await page.keyboard.press("ArrowDown");
+  assert.ok(await page.locator("#geo-city").getAttribute("aria-activedescendant"));
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => Boolean(document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id")));
+
+  await page.locator("#geo-city").fill("Bom Jesus");
+  await page.getByRole("listbox").waitFor({ state: "visible", timeout: 15000 });
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("listbox").count(), 0);
+
+  // Restore the verified IP suggestion before testing back/forward preservation.
+  await page.locator("#geo-city").fill("Curitiba/PR");
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
+      document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902",
     undefined,
     { timeout: 5000 },
   );
