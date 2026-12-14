@@ -1,3 +1,5 @@
+import { parseContactIntent, type ContactIntent, type ContactPurpose } from "@/lib/contact-intent";
+
 export type BlogMarkdownInline =
   | { type: "text"; value: string }
   | { type: "bold"; value: string }
@@ -185,4 +187,67 @@ export function normalizeEditorialHref(
   if (local.startsWith("/") || local.startsWith("#")) return local;
   if (/^https?:\/\//i.test(local)) return local;
   return null;
+}
+
+
+export type EditorialContactContext = {
+  postSlug: string;
+  pagePath: string;
+  serviceSlug?: string;
+};
+
+const EDITORIAL_CONTACT_PURPOSES = new Set<ContactPurpose>([
+  "commercial",
+  "diagnosis",
+  "proposal",
+  "partnership",
+  "lgpd",
+  "order-support",
+]);
+const EDITORIAL_SOURCE_RE = /^[a-z0-9_\\-.:/]{1,120}$/i;
+
+/**
+ * Converts only first-party contact links into a validated funnel intent.
+ * The current canonical page always replaces stale legacy pagePath values.
+ */
+export function resolveEditorialContactIntent(
+  href: string,
+  context: EditorialContactContext,
+): ContactIntent | null {
+  let target: URL;
+  try {
+    target = new URL(href.trim(), "https://0web.com.br");
+  } catch {
+    return null;
+  }
+
+  const hostname = target.hostname.toLowerCase();
+  if (hostname !== "0web.com.br" && hostname !== "www.0web.com.br") return null;
+
+  const path = target.pathname.replace(/\\/+$/, "") || "/";
+  if (path !== "/contato" && path !== "/lgpd") return null;
+
+  const rawPurpose = target.searchParams.get("purpose");
+  const purpose =
+    rawPurpose && EDITORIAL_CONTACT_PURPOSES.has(rawPurpose as ContactPurpose)
+      ? (rawPurpose as ContactPurpose)
+      : path === "/lgpd"
+        ? "lgpd"
+        : "diagnosis";
+
+  const rawSource = target.searchParams.get("source") ?? "";
+  const fallbackSource = `editorial_${context.postSlug}`
+    .replace(/[^a-z0-9_.:/-]/gi, "-")
+    .slice(0, 120);
+  const source = EDITORIAL_SOURCE_RE.test(rawSource) ? rawSource : fallbackSource;
+
+  const params = new URLSearchParams(target.searchParams);
+  params.set("purpose", purpose);
+  params.set("source", source);
+  params.set("placement", "article");
+  params.set("pagePath", context.pagePath);
+  params.set("contentSlug", context.postSlug);
+  if (context.serviceSlug) params.set("serviceSlug", context.serviceSlug);
+
+  return parseContactIntent(params);
 }
