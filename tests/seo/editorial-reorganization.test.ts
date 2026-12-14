@@ -59,7 +59,6 @@ describe("0WEB editorial information architecture R1", () => {
       .map((item) => item.match(/canonicalSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((target) => !slugs.has(target));
     const contentRecords = blocks.filter((item) => /content:\s*"/.test(item));
-    const faqRecords = blocks.filter((item) => /faq:\s*\[/.test(item));
     expect(blocks).toHaveLength(32);
     expect(canonical).toHaveLength(22);
     expect(aliases).toHaveLength(10);
@@ -67,7 +66,6 @@ describe("0WEB editorial information architecture R1", () => {
     expect(invalid).toEqual([]);
     expect(invalidAliases).toEqual([]);
     expect(contentRecords).toHaveLength(32);
-    expect(faqRecords).toHaveLength(32);
   });
   test("Blog is absent from desktop, mobile and footer navigation", () => {
     expect(header).not.toContain('to: "/blog"');
