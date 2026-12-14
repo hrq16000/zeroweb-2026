@@ -376,7 +376,7 @@ function GeoIntelligenceFunnelPage() {
                         </div>
                         <label className={labelClass} htmlFor="geo-company">
                           Nome da empresa *
-                          <input id="geo-company" className={fieldClass} maxLength={200} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Como seus clientes conhecem sua empresa?" />
+                          <input id="geo-company" className={fieldClass} maxLength={200} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Ex.: 0WEB Tecnologia" />
                         </label>
                         <label className={labelClass} htmlFor="geo-segment">
                           Segmento de atuação *
