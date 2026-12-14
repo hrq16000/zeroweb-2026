@@ -98,7 +98,7 @@ export function GeoIntelligenceLocationField({
     // changes and remounts cannot replace it with a later GeoIP response.
     setManualLocation(municipality);
     onChangeRef.current({ ...municipality, source: "manual" });
-  }, []);
+  }, [setManualLocation]);
 
   useEffect(() => {
     if (!edited.current || query.trim().length < 2) {
