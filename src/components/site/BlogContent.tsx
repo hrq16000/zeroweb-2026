@@ -34,7 +34,7 @@ function renderInline(value: string, context: InlineContext): ReactNode[] {
             serviceSlug={context.serviceSlug}
             intent={contactIntent}
             label={token.value}
-            location={\`editorial-\${context.postSlug}\`}
+            location={"editorial-" + context.postSlug}
             showArrow={false}
             className="inline font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-sm"
           />
