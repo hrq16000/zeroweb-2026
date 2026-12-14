@@ -37,3 +37,27 @@
 [data-portfolio-slug="your-brutus-burguer"] main {
   animation: none;
 }
+
+/* Lighthouse CI 2026-12-14: keep the first viewport paintable immediately.
+   The affected routes retain all below-the-fold motion and the original visual
+   composition; only the critical hero reveal is made static for LCP. */
+.portfolio-standard-shell[data-portfolio-slug="dyzpromo"] main,
+[data-client-slug="centro-mega"] main {
+  animation: none !important;
+}
+
+[data-client-slug="centro-mega"] #inicio [data-motion="reveal"],
+[data-blueprint="moreira-auto-mecanica"] #inicio-oficina [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] #inicio [data-motion="reveal"] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] #inicio [data-motion="imageReveal"] > div {
+  clip-path: inset(0) !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
