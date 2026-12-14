@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import {
   normalizeEditorialHref,
   parseBlogMarkdown,
-  parseBlogMarkdownInline,\n  resolveEditorialContactIntent,
+  parseBlogMarkdownInline,
+  resolveEditorialContactIntent,
 } from "../../src/lib/blog-markdown";
 
 describe("editorial Markdown rendering", () => {
