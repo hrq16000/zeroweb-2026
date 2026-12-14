@@ -17,7 +17,6 @@ import {
   normalizeGeoIntelligenceUF,
   type GeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
-import { requestGpsThenFallback } from "@/lib/geo-location";
 
 export type SharedGeoLocation = GeoIntelligenceMunicipality & {
   source: "ip" | "manual" | "gps";
@@ -148,6 +147,8 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     // GPS is never requested automatically and cannot replace an existing selection.
     if (status !== "resolved" || locationRef.current) return null;
     const versionAtStart = selectionVersion.current;
+    // Keep the legacy GPS/reverse-geocoding module out of the global entry chunk.
+    const { requestGpsThenFallback } = await import("@/lib/geo-location");
     const gps = await requestGpsThenFallback(null);
     if (selectionVersion.current !== versionAtStart || locationRef.current) return null;
     const state = normalizeGeoIntelligenceUF(gps?.stateCode ?? gps?.region ?? null);
