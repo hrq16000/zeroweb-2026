@@ -10,10 +10,7 @@ export type GeoIntelligenceMunicipality = {
   state: string;
 };
 
-export type GeoIntelligenceLocation = {
-  id: null;
-  city: string;
-  state: string;
+export type GeoIntelligenceLocation = GeoIntelligenceMunicipality & {
   source: "ip";
 };
 
