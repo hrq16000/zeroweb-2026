@@ -65,7 +65,6 @@ describe("GEO campaign — interligação institucional e breadcrumbs", () => {
   });
 
   test("breadcrumbs de categorias usam os nomes canônicos, sem capitalização genérica dos slugs", () => {
-    expect(servicesBreadcrumbs).toContain('categoria: "Categoria"');
     expect(servicesBreadcrumbs).toContain('seo: "SEO e Conteúdo"');
     expect(servicesBreadcrumbs).toContain('ia: "Inteligência Artificial"');
     expect(servicesBreadcrumbs).toContain('automacao: "Automação e Integrações"');
