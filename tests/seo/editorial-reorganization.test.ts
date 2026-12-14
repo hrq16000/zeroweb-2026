@@ -82,7 +82,11 @@ describe("0WEB editorial information architecture R1", () => {
   });
 
   test("public editorial discovery surfaces use canonical records and preserve legacy aliases", () => {
-    expect(blogData).toContain("export const canonicalPosts = posts.filter((post) => !post.canonicalSlug)");
+    expect(blogData).toContain("const canonicalRecords = posts.filter((post) => !post.canonicalSlug)");
+    expect(blogData).toContain("const legacyPosts = posts.filter((legacy) => legacy.canonicalSlug === post.slug)");
+    expect(blogData).toContain("Conteúdo histórico preservado");
+    expect(blogData).toContain("legacy.content");
+    expect(blogData).toContain("legacy.faq ?? []");
     expect(articleRoute).toContain("getCanonicalPost(params.slug)");
     expect(serviceKnowledge).toContain("canonicalPosts.filter");
     expect(blogCards).toContain("canonicalPosts.slice(0, 6)");
