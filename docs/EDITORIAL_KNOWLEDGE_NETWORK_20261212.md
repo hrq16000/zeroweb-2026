@@ -36,6 +36,23 @@ Esses elementos podem ser inventariados e documentados como pendências de revis
 
 Os testes desta rodada protegem a integridade estrutural do catálogo: quantidade de registros, relação entre aliases e destinos canônicos, associação aos serviços, presença dos corpos editoriais e FAQs, uso de registros canônicos nas superfícies de descoberta e preservação dos redirecionamentos. Não há gate que proíba métricas, depoimentos, preços ou alegações já existentes.
 
+## Inventário de conteúdo preservado para revisão futura
+
+Os itens abaixo permanecem publicados e sem alteração nesta rodada. O inventário não classifica a veracidade de cada afirmação; registra apenas onde a revisão documental poderá ocorrer depois, se autorizada.
+
+| Fonte | Conteúdo a inventariar | Tratamento nesta rodada |
+|---|---|---|
+| `src/lib/blog-data.ts` | Títulos, preços, métricas, depoimentos, exemplos, cases e FAQs dos 30 artigos históricos | Corpos e metadados originais preservados; 10 URLs funcionam como aliases canônicos |
+| `src/components/site/Hero.tsx` | Métricas, diferenciais e ofertas da Home | Sem alteração |
+| `src/routes/sobre.tsx` | Histórico, números e afirmações institucionais | Sem alteração |
+| `src/lib/thank-you-content.ts` | Preços, pacotes, condições e mensagens pós-conversão | Sem alteração |
+| `src/lib/services-data.ts` | Preços, entregáveis, prazos, especificações e afirmações de serviço | Sem alteração |
+| `src/config/portfolio-catalog.json` e `src/routes/portfolio.index.tsx` | Ratings, badges, métricas e narrativas de portfólio | Sem alteração |
+| `src/routes/cases.index.tsx` | Cases, exemplos e resultados apresentados | Sem alteração |
+| `src/lib/local-page-enrichment.ts`, `src/routes/bairros-cwb.$slug.tsx` e `src/routes/bairros-bh.$slug.tsx` | Conteúdo local, exemplos e indicadores por bairro | Sem alteração |
+
+Nenhum item recebe selo de verificado ou de falso por esta documentação. A revisão futura deverá registrar fonte, período, autorização e responsável, sem alterar a publicação até existir decisão específica.
+
 ## Renderização e interligação
 
 - O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
