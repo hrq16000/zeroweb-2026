@@ -37,6 +37,7 @@ const originSnapshotSchema = z
     neighborhood_slug: z.string().max(120).optional(),
     geo_city: z.string().max(120).optional(),
     geo_region: z.string().max(120).optional(),
+    geo_municipality_ibge_id: z.number().int().positive().optional(),
     geo_source: z.string().max(20).optional(),
     intent_purpose: z.string().max(60).optional(),
     intent_source: z.string().max(255).optional(),
