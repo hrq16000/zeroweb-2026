@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.functions";
 import { z } from "zod";
 import {
   buildGeoIntelligenceLeadRecord,
@@ -101,6 +102,7 @@ const geoAnswersSchema = z.object({
   mainOffer: z.string().trim().min(1).max(1000),
   city: z.string().trim().min(1).max(120),
   state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
+  municipalityIbgeId: z.number().int().positive().nullable().optional().default(null),
   coverage: z.enum(["local", "regional", "nacional", "internacional"]),
   website: z.string().trim().max(500).default(""),
   instagram: z.string().trim().max(160).default(""),
@@ -137,8 +139,30 @@ const geoIntelligenceLeadSchema = z.object({
 export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => geoIntelligenceLeadSchema.parse(input))
   .handler(async ({ data }) => {
-    const answers = data.answers as GeoIntelligenceFormAnswers;
+    const submittedAnswers = data.answers as GeoIntelligenceFormAnswers;
     const attribution = data.attribution as GeoIntelligenceAttribution;
+    let municipality;
+    try {
+      municipality = await resolveGeoIntelligenceMunicipality(
+        submittedAnswers.city,
+        submittedAnswers.state,
+      );
+    } catch {
+      return { ok: false as const, reason: "location_unavailable" as const };
+    }
+    if (!municipality ||
+      (submittedAnswers.municipalityIbgeId !== null &&
+        submittedAnswers.municipalityIbgeId !== undefined &&
+        submittedAnswers.municipalityIbgeId !== municipality.id)) {
+      return { ok: false as const, reason: "invalid_location" as const };
+    }
+
+    const answers: GeoIntelligenceFormAnswers = {
+      ...submittedAnswers,
+      city: municipality.city,
+      state: municipality.state,
+      municipalityIbgeId: municipality.id,
+    };
     const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
     return persistPublicLead(record);
   });
