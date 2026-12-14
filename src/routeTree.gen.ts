@@ -34,6 +34,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GoogleMeuNegocioRouteImport } from './routes/google-meu-negocio'
 import { Route as Home2RouteImport } from './routes/home2'
 import { Route as Home3RouteImport } from './routes/home3'
+import { Route as LandingpageHomeAgenciaIntegradaR1RouteImport } from './routes/landingpage-home-agencia-integrada-r1'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as InfraestruturaRouteImport } from './routes/infraestrutura'
 import { Route as LandingPagesRouteImport } from './routes/landing-pages'
@@ -416,6 +417,11 @@ const Home2Route = Home2RouteImport.update({
 const Home3Route = Home3RouteImport.update({
   id: '/home3',
   path: '/home3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingpageHomeAgenciaIntegradaR1Route = LandingpageHomeAgenciaIntegradaR1RouteImport.update({
+  id: '/landingpage-home-agencia-integrada-r1',
+  path: '/landingpage-home-agencia-integrada-r1',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IaRoute = IaRouteImport.update({
@@ -1850,6 +1856,7 @@ export interface FileRoutesByFullPath {
   '/google-meu-negocio': typeof GoogleMeuNegocioRoute
   '/home2': typeof Home2Route
   '/home3': typeof Home3Route
+  '/landingpage-home-agencia-integrada-r1': typeof LandingpageHomeAgenciaIntegradaR1Route
   '/ia': typeof IaRoute
   '/infraestrutura': typeof InfraestruturaRoute
   '/landing-pages': typeof LandingPagesRoute
@@ -2133,6 +2140,7 @@ export interface FileRoutesByTo {
   '/google-meu-negocio': typeof GoogleMeuNegocioRoute
   '/home2': typeof Home2Route
   '/home3': typeof Home3Route
+  '/landingpage-home-agencia-integrada-r1': typeof LandingpageHomeAgenciaIntegradaR1Route
   '/ia': typeof IaRoute
   '/infraestrutura': typeof InfraestruturaRoute
   '/landing-pages': typeof LandingPagesRoute
@@ -2416,6 +2424,7 @@ export interface FileRoutesById {
   '/google-meu-negocio': typeof GoogleMeuNegocioRoute
   '/home2': typeof Home2Route
   '/home3': typeof Home3Route
+  '/landingpage-home-agencia-integrada-r1': typeof LandingpageHomeAgenciaIntegradaR1Route
   '/ia': typeof IaRoute
   '/infraestrutura': typeof InfraestruturaRoute
   '/landing-pages': typeof LandingPagesRoute
@@ -2702,6 +2711,7 @@ export interface FileRouteTypes {
     | '/google-meu-negocio'
     | '/home2'
     | '/home3'
+    | '/landingpage-home-agencia-integrada-r1'
     | '/ia'
     | '/infraestrutura'
     | '/landing-pages'
@@ -2983,6 +2993,7 @@ export interface FileRouteTypes {
     | '/google-meu-negocio'
     | '/home2'
     | '/home3'
+    | '/landingpage-home-agencia-integrada-r1'
     | '/ia'
     | '/infraestrutura'
     | '/landing-pages'
@@ -3263,6 +3274,7 @@ export interface FileRouteTypes {
     | '/google-meu-negocio'
     | '/home2'
     | '/home3'
+    | '/landingpage-home-agencia-integrada-r1'
     | '/ia'
     | '/infraestrutura'
     | '/landing-pages'
@@ -3547,6 +3559,7 @@ export interface RootRouteChildren {
   GoogleMeuNegocioRoute: typeof GoogleMeuNegocioRoute
   Home2Route: typeof Home2Route
   Home3Route: typeof Home3Route
+  LandingpageHomeAgenciaIntegradaR1Route: typeof LandingpageHomeAgenciaIntegradaR1Route
   IaRoute: typeof IaRoute
   InfraestruturaRoute: typeof InfraestruturaRoute
   LandingPagesRoute: typeof LandingPagesRoute
@@ -3876,6 +3889,13 @@ declare module '@tanstack/react-router' {
       path: '/home3'
       fullPath: '/home3'
       preLoaderRoute: typeof Home3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landingpage-home-agencia-integrada-r1': {
+      id: '/landingpage-home-agencia-integrada-r1'
+      path: '/landingpage-home-agencia-integrada-r1'
+      fullPath: '/landingpage-home-agencia-integrada-r1'
+      preLoaderRoute: typeof LandingpageHomeAgenciaIntegradaR1RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ia': {
@@ -6073,6 +6093,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleMeuNegocioRoute: GoogleMeuNegocioRoute,
   Home2Route: Home2Route,
   Home3Route: Home3Route,
+  LandingpageHomeAgenciaIntegradaR1Route: LandingpageHomeAgenciaIntegradaR1Route,
   IaRoute: IaRoute,
   InfraestruturaRoute: InfraestruturaRoute,
   LandingPagesRoute: LandingPagesRoute,
