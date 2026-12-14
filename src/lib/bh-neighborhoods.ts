@@ -7,7 +7,7 @@ export type BHNeighborhood = {
   region: "Centro-Sul" | "Sul" | "Pampulha" | "Oeste" | "Leste" | "Noroeste" | "Norte" | "Nordeste" | "Barreiro" | "Venda Nova";
   /** Perfil curto do bairro para H1/intro. */
   vibe: string;
-  /** Negócios típicos do bairro (para cases fictícios e prova). */
+  /** Perfis de negócio usados apenas para contextualizar conteúdo local; não representam clientes nem prova social. */
   typicalBusinesses: string[];
   /** [lat, lng] WGS84. */
   geo: [number, number];
