@@ -58,6 +58,7 @@ Nenhum item recebe selo de verificado ou de falso por esta documentação. A rev
 - O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
 - HTML arbitrário e protocolos inseguros não são executados.
 - Links internos antigos para `/blog/:slug` são normalizados para o serviço canônico e sua âncora, evitando saltos 301 internos.
+- Cards editoriais usam diretamente `/servicos/<serviço>#guia-<slug>`; `/blog` e `/blog/:slug` ficam apenas como compatibilidade para acessos históricos externos.
 - Cada página de serviço expõe um índice de seus guias.
 - Cada guia liga a outros artigos relevantes, dentro da mesma página ou em páginas proprietárias relacionadas.
 - CTAs e links de diagnóstico permanecem no funil canônico da página de serviço.
