@@ -66,6 +66,7 @@ describe("0WEB editorial information architecture R1", () => {
     expect(invalid).toEqual([]);
     expect(invalidAliases).toEqual([]);
     expect(contentRecords).toHaveLength(32);
+    expect(emptyContentRecords).toEqual([]);
   });
   test("Blog is absent from desktop, mobile and footer navigation", () => {
     expect(header).not.toContain('to: "/blog"');
