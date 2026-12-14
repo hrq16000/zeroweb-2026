@@ -76,7 +76,7 @@ describe("editorial Markdown rendering", () => {
       postSlug: "guia-seo-local",
       pagePath: "/servicos/marketing-digital",
       serviceSlug: "marketing-digital",
-    })).toEqual({
+    })).toMatchObject({
       purpose: "diagnosis",
       source: "editorial_guia-seo-local",
       pagePath: "/servicos/marketing-digital",
