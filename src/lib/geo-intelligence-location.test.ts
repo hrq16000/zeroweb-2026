@@ -146,6 +146,12 @@ describe("universal locality context for dynamic forms", () => {
     ]);
   });
 
+  it("does not treat a city-only answer as a complete municipality/UF pair", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade", label: "Cidade" },
+    ], { cidade: "Curitiba" })).toEqual([]);
+  });
+
   it("pairs separate city and UF answers without losing a mismatched UF", () => {
     expect(collectGeoIntelligenceLocationAnswerPairs([
       { key: "cidade", label: "Cidade" },
