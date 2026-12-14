@@ -106,6 +106,7 @@ jobs:
         run: |
           ONLY=""
           SERVICE_IMAGES_ONLY=false
+          PORTFOLIO_E2E_REQUIRED=true
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE_REF="$PR_BASE_REF"
             HEAD="$PR_HEAD_SHA"
@@ -113,6 +114,7 @@ jobs:
             BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
             FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
             ONLY="$(printf '%s\n' "$FILES" | node scripts/resolve-visual-regression-scope.mjs)"
+            PORTFOLIO_E2E_REQUIRED="$(printf '%s\n' "$FILES" | node scripts/resolve-portfolio-e2e-scope.mjs)"
             if [ "$(node scripts/resolve-framework-compat-scope.mjs "$BASE" "$HEAD" || true)" = "framework" ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
@@ -192,6 +194,7 @@ jobs:
           echo "pwe_only=$PWE_ONLY" >> "$GITHUB_OUTPUT"
           echo "services_only=$SERVICE_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
           echo "admin_images_only=$ADMIN_IMAGES_ONLY" >> "$GITHUB_OUTPUT"
+          echo "portfolio_e2e=$PORTFOLIO_E2E_REQUIRED" >> "$GITHUB_OUTPUT"
           if [ "$PWE_ONLY" = true ]; then
             echo "escopo E2E: PWE-only (portfolio popups/funnels skipped; responsive E2E 375/390/768/1440)"
           elif [ "$NAVIGATION_ONLY" = true ]; then
@@ -200,6 +203,7 @@ jobs:
             echo "escopo E2E: ${ONLY:-global}"
           fi
           echo "exclusivo imagens-servicos=$SERVICE_IMAGES_ONLY"
+          echo "E2E portfólios=$PORTFOLIO_E2E_REQUIRED"
 
       - name: GEO Intelligence 360° — quatro etapas e validações (sem envio)
         # Shared lead validation also changes the funnel in global runs.
@@ -213,18 +217,18 @@ jobs:
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-geo-funnel-e2e.mjs
 
       - name: Pop-up único em /portfolio/$slug
-        if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
+        if: steps.e2e-scope.outputs.portfolio_e2e == 'true' && steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
         env:
           POPUP_CONCURRENCY: 4
           POPUP_SLUGS: ${{ steps.e2e-scope.outputs.only }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-popup
 
       - name: Distribuição compartilhada — cópia, Web Share, fallback e pop-up
-        if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
+        if: steps.e2e-scope.outputs.portfolio_e2e == 'true' && steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-portfolio-distribution.mjs
 
       - name: Funis individuais de portfólio
-        if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
+        if: steps.e2e-scope.outputs.portfolio_e2e == 'true' && steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
         env:
           E2E_ONLY_SLUGS: ${{ steps.e2e-scope.outputs.only }}
           # Dois contextos independentes; o gate de PR nunca grava leads externos.
