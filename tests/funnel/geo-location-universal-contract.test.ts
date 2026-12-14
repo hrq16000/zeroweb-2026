@@ -64,6 +64,9 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(geoLead).toContain("submittedAnswers.municipalityIbgeId !== municipality.id");
     expect(dynamicFunnels).toContain("resolveGeoIntelligenceMunicipality(pair.city, state)");
     expect(portfolioLead).toContain("municipality.id !== data.municipalityIbgeId");
+    expect(geoLead).toContain("sanitizePublicLeadGeoPayload");
+    expect(geoLead).toContain("verifySubmittedGeoLocation");
+    expect(geoLead).toContain("resolveRequestGeoLocation");
   });
 
   test("manual municipality selections update visitor context only for visitor-scoped fields", () => {
@@ -79,6 +82,7 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(contactForm).toContain("<GeoIntelligenceLocationField");
     expect(contactForm).toContain("onChange={handleLocationChange}");
     expect(contactForm).toContain("geo_municipality_ibge_id: verifiedLocation?.id");
+    expect(contactForm).toContain("geo_location: verifiedLocation ?");
   });
 
   test("GPS cannot replace a newer manual edit inside the location field", () => {
@@ -106,8 +110,12 @@ describe("0WEB universal municipality and UF contract", () => {
 
   test("Home chatbot stores the verified visitor municipality with the lead", () => {
     expect(homeChatbot).toContain("useGeoLocation");
-    expect(homeChatbot).toContain("localidade_visitante");
-    expect(homeChatbot).toContain("geo_location: visitorLocation ?");
+    expect(homeChatbot).toContain("submitHomeChatbotLead");
+    expect(homeChatbot).toContain("geoLocation: visitorLocation ?");
+    expect(homeChatbot).not.toContain('supabase.from("dynamic_form_leads").insert');
+    expect(geoLead).toContain("export const submitHomeChatbotLead");
+    expect(geoLead).toContain("localidade_visitante:");
+    expect(geoLead).toContain("geo_location: location ? serializeLeadGeoLocation(location) : null");
   });
 
   test("portfolio catalog preselects only a matching visitor city and UF", () => {
