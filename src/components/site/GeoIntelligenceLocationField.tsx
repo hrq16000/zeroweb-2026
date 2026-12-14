@@ -38,7 +38,11 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   const [lookupFailed, setLookupFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const edited = useRef(false);
-  const autoDetected = useRef<GeoIntelligenceLocation | null>(null);
+  const autoDetected = useRef<GeoIntelligenceLocation | null>(
+    locationSource === "ip" && city && state && municipalityIbgeId
+      ? { id: municipalityIbgeId, city, state, source: "ip" }
+      : null,
+  );
   const requestId = useRef(0);
   const onChangeRef = useRef(onChange);
   const getLocationRef = useRef(getLocation);
