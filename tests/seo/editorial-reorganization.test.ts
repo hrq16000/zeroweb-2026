@@ -45,17 +45,17 @@ const retiredSitemaps = [
 describe("0WEB editorial information architecture R1", () => {
   test("32 editorial records resolve to 22 canonical guides and 10 legacy aliases", () => {
     const postSource = blogData.slice(blogData.indexOf("export const posts: BlogPost[]"));
-    const blocks = [...postSource.matchAll(/^  \\{\\n([\\s\\S]*?)^  \\},/gm)].map((match) => match[1] ?? "");
-    const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \\{/gm)].map((match) => match[1]));
-    const aliases = blocks.filter((item) => /canonicalSlug:\\s*"[^"]+"/.test(item));
-    const canonical = blocks.filter((item) => !/canonicalSlug:\\s*"[^"]+"/.test(item));
-    const unmapped = blocks.filter((item) => !/relatedServiceSlug:\\s*"[^"]+"/.test(item));
+    const blocks = [...postSource.matchAll(/^  \{\n([\s\S]*?)^  \},/gm)].map((match) => match[1] ?? "");
+    const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \{/gm)].map((match) => match[1]));
+    const aliases = blocks.filter((item) => /canonicalSlug:\s*"[^"]+"/.test(item));
+    const canonical = blocks.filter((item) => !/canonicalSlug:\s*"[^"]+"/.test(item));
+    const unmapped = blocks.filter((item) => !/relatedServiceSlug:\s*"[^"]+"/.test(item));
     const invalid = blocks
-      .map((item) => item.match(/relatedServiceSlug:\\s*"([^"]+)"/)?.[1] ?? "")
+      .map((item) => item.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((service) => service && !serviceSlugs.has(service));
-    const slugs = new Set(blocks.map((item) => item.match(/slug:\\s*"([^"]+)"/)?.[1] ?? ""));
+    const slugs = new Set(blocks.map((item) => item.match(/slug:\s*"([^"]+)"/)?.[1] ?? ""));
     const invalidAliases = aliases
-      .map((item) => item.match(/canonicalSlug:\\s*"([^"]+)"/)?.[1] ?? "")
+      .map((item) => item.match(/canonicalSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((target) => !slugs.has(target));
     expect(blocks).toHaveLength(32);
     expect(canonical).toHaveLength(22);
@@ -64,7 +64,6 @@ describe("0WEB editorial information architecture R1", () => {
     expect(invalid).toEqual([]);
     expect(invalidAliases).toEqual([]);
   });
-
   test("Blog is absent from desktop, mobile and footer navigation", () => {
     expect(header).not.toContain('to: "/blog"');
     expect(footer).not.toContain('to: "/blog"');
@@ -89,11 +88,11 @@ describe("0WEB editorial information architecture R1", () => {
 
   test("public editorial corpus excludes unsupported case metrics, testimonial blocks and legacy price promises", () => {
     const postSource = blogData.slice(blogData.indexOf("export const posts: BlogPost[]"));
-    const blocks = [...postSource.matchAll(/^  \\{\\n([\\s\\S]*?)^  \\},/gm)].map((match) => match[1] ?? "");
-    const canonicalSource = blocks.filter((item) => !/canonicalSlug:\\s*"[^"]+"/.test(item)).join("\\n");
-    expect(canonicalSource).not.toMatch(/^\\s*>\\s*["“]/m);
-    expect(canonicalSource).not.toMatch(/\\+312%|\\+287%|\\+401%|300% de aumento|3 cases reais/i);
-    expect(canonicalSource).not.toMatch(/R\\$\\s?(?:399|499|397|247)\\b/i);
+    const blocks = [...postSource.matchAll(/^  \{\n([\s\S]*?)^  \},/gm)].map((match) => match[1] ?? "");
+    const canonicalSource = blocks.filter((item) => !/canonicalSlug:\s*"[^"]+"/.test(item)).join("\n");
+    expect(canonicalSource).not.toMatch(/^\s*>\s*["“]/m);
+    expect(canonicalSource).not.toMatch(/\+312%|\+287%|\+401%|300% de aumento|3 cases reais/i);
+    expect(canonicalSource).not.toMatch(/R\$\s?(?:399|499|397|247)\b/i);
     expect(canonicalSource).not.toMatch(/Edelman 2025|Statista|McKinsey|Akamai|HubSpot 2025|Gartner|Kaspersky BR|Sebrae 2025/i);
     expect(canonicalSource).not.toMatch(/meta de ranking Google|promessa de ranking/i);
   });
