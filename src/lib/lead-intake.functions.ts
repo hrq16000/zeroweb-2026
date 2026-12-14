@@ -284,7 +284,7 @@ export const submitHomeChatbotLead = createServerFn({ method: "POST" })
         contact_phone: data.phone,
         answers_json: answers,
         metadata_json: metadata,
-      } as any);
+      } as Database["public"]["Tables"]["dynamic_form_leads"]["Insert"]);
     if (insertError) return { ok: false as const, reason: "db_error" as const };
     return { ok: true as const };
   });
