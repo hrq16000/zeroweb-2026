@@ -10,7 +10,6 @@ import { Breadcrumbs, type Crumb } from "@/components/site/Breadcrumbs";
  */
 const LABELS: Record<string, string> = {
   servicos: "Serviços",
-  categoria: "Categoria",
   seo: "SEO e Conteúdo",
   ia: "Inteligência Artificial",
   automacao: "Automação e Integrações",
@@ -34,17 +33,27 @@ function labelFor(slug: string): string {
     .join(" ");
 }
 
-export function ServicosBreadcrumbs() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (!pathname.startsWith("/servicos")) return null;
+export function buildServicosBreadcrumbs(pathname: string): Crumb[] {
+  if (pathname !== "/servicos" && !pathname.startsWith("/servicos/")) return [];
 
-  const segments = pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
-  // segments[0] === "servicos"
+  const segments = pathname.replace(/^\\/+|\\/+$/g, "").split("/").filter(Boolean);
   const items: Crumb[] = [];
   let acc = "";
+
   for (const seg of segments) {
     acc += `/${seg}`;
+    // "categoria" is a route namespace, not a real destination or breadcrumb level.
+    // Skip it so the visible trail matches the page's BreadcrumbList JSON-LD.
+    if (seg === "categoria") continue;
     items.push({ name: labelFor(seg), path: acc });
   }
+
+  return items;
+}
+
+export function ServicosBreadcrumbs() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const items = buildServicosBreadcrumbs(pathname);
+  if (!items.length) return null;
   return <Breadcrumbs compact="auto" items={items} />;
 }
