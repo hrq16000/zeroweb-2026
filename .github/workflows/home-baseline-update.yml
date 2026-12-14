@@ -1,0 +1,58 @@
+name: temporary-home-v2-baseline-refresh
+
+on:
+  push:
+    branches:
+      - fix/restore-home-v2-backup-home-agencia-r1-20261214
+
+permissions:
+  contents: write
+
+concurrency:
+  group: temporary-home-v2-baseline-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-home-baselines:
+    if: ${{ !contains(github.event.head_commit.message, '[visual-baseline-update]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Build production preview
+        env:
+          VERCEL: "1"
+          VITE_E2E_GEO_FIXTURE: "1"
+        run: bun run build
+
+      - name: Refresh only Home V2 tablet and mobile baselines
+        env:
+          VISUAL_ONLY: home
+          VISUAL_VIEWPORTS: tablet:834x1112,mobile:393x852
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-visual-regression.mjs --update
+
+      - name: Commit inspected Home baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/baseline/home-mobile.png tests/visual/baseline/home-tablet.png
+          if git diff --cached --quiet; then
+            echo "No baseline changes to commit."
+            exit 0
+          fi
+          git commit -m "[visual-baseline-update] refresh Home V2 tablet/mobile references"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
