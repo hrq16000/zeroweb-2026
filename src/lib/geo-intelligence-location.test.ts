@@ -4,6 +4,8 @@ import {
   findUnambiguousGeoIntelligenceSelection,
   normalizeGeoIntelligenceMunicipalities,
   normalizeGeoIntelligenceUF,
+  buildGeoIntelligenceLocationPrefill,
+  collectGeoIntelligenceLocationAnswerPairs,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,

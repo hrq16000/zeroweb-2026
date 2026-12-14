@@ -176,7 +176,7 @@ export function FunnelRunner({
   }, [geoLocation, ordered]);
 
   // Fire-and-forget: cria a visitor_funnel_session ao abrir o funil.
-  // A sessão não espera GeoIP; quando disponível, o par municipal é anexado ao snapshot inicial.
+  // A sessão não espera GeoIP; inclui o par municipal quando já está resolvido na abertura.
   useEffect(() => {
     if (typeof window === "undefined" || sessionCreated.current) return;
     sessionCreated.current = true;

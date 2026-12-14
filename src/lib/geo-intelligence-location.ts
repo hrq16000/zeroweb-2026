@@ -23,10 +23,23 @@ export function normalizeGeoIntelligenceText(value: string): string {
     .trim();
 }
 
+const GEO_INTELLIGENCE_STATE_NAMES: Record<string, string> = {
+  acre: "AC", alagoas: "AL", amapa: "AP", amazonas: "AM", bahia: "BA",
+  ceara: "CE", "distrito federal": "DF", "espirito santo": "ES", goias: "GO",
+  maranhao: "MA", "mato grosso": "MT", "mato grosso do sul": "MS",
+  "minas gerais": "MG", para: "PA", paraiba: "PB", parana: "PR",
+  pernambuco: "PE", piaui: "PI", "rio de janeiro": "RJ",
+  "rio grande do norte": "RN", "rio grande do sul": "RS", rondonia: "RO",
+  roraima: "RR", "santa catarina": "SC", "sao paulo": "SP", sergipe: "SE",
+  tocantins: "TO",
+};
+
 export function normalizeGeoIntelligenceUF(value: string | null | undefined): string | null {
   const raw = value?.trim().toUpperCase() ?? "";
   const uf = raw.startsWith("BR-") ? raw.slice(3) : raw;
-  return GEO_INTELLIGENCE_UFS.has(uf) ? uf : null;
+  if (GEO_INTELLIGENCE_UFS.has(uf)) return uf;
+  const stateName = normalizeGeoIntelligenceText(value ?? "").replace(/^estado(?: de)?\s+/, "");
+  return GEO_INTELLIGENCE_STATE_NAMES[stateName] ?? null;
 }
 
 export function isGeoIntelligenceUF(value: string): boolean {
