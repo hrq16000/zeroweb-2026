@@ -18,8 +18,8 @@ import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/blog/$slug")({
   beforeLoad: async ({ params, location }) => {
-    const { getPost } = await import("@/lib/blog-data");
-    const post = getPost(params.slug);
+    const { getCanonicalPost } = await import("@/lib/blog-data");
+    const post = getCanonicalPost(params.slug);
     if (!post) throw notFound();
     const target = post.relatedServiceSlug ? `/servicos/${post.relatedServiceSlug}` : "/servicos";
     const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : "";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/$slug")({
     });
   },
   loader: async ({ params }) => {
-    const [{ getPost, posts, inlineImages }, { getBlogSeoOverride }] = await Promise.all([
+    const [{ getCanonicalPost, canonicalPosts, inlineImages }, { getBlogSeoOverride }] = await Promise.all([
       import("@/lib/blog-data"),
       import("@/lib/blog-seo.functions"),
     ]);
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/blog/$slug")({
     // Ajuste editável em /app/seo. Leitura pública; falha vira null e a página
     // continua servindo o conteúdo versionado.
     const override = await getBlogSeoOverride({ data: { slug: params.slug } }).catch(() => null);
-    const relatedPosts = posts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
+    const relatedPosts = canonicalPosts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3);
     const inlineImage = inlineImages[post.slug as keyof typeof inlineImages] ?? null;
     return { post, override, relatedPosts, inlineImage };
   },
