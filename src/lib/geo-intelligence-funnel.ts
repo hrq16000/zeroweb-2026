@@ -22,7 +22,7 @@ export type GeoIntelligenceFormAnswers = {
   state: string;
   municipalityIbgeId: number | null;
   locationSource: "" | "ip" | "ibge" | "manual";
-  coverage: string;
+  coverage: GeoIntelligenceCoverage | "";
   website: string;
   instagram: string;
   customerQuestion: string;
