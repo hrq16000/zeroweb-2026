@@ -50,7 +50,6 @@ export const inlineImages = {
   "3-palavras-chatgpt-respostas-inteligentes": chatgpt3PalavrasInline,
 } as const;
 
-export const posts: BlogPost[] = [
   {
     slug: "seus-clientes-estao-no-google-e-a-sua-empresa",
     title: "Seus clientes estão no Google: como fortalecer a presença digital da empresa",
@@ -319,112 +318,7 @@ export const posts: BlogPost[] = [
     updatedAt: "2026-12-14",
     readTime: "12 min",
     relatedServiceSlug: "criacao-de-sites",
-    content: "SEO técnico prepara o site para ser rastreado, interpretado e mantido. Ele não garante indexação nem posição, mas evita problemas controláveis que dificultam a descoberta e a compreensão das páginas.\n\n## Antes do lançamento\n\n- Defina URLs canônicas, hierarquia de páginas e redirecionamentos necessários.\n\n- Garanta que páginas públicas importantes retornem HTTP 200 e não estejam bloqueadas por robots ou noindex indevido.\n\n- Gere sitemap XML apenas com URLs canônicas, úteis e indexáveis.\n\n- Configure títulos, descrições, H1 e hierarquia de headings sem duplicação artificial.\n\n- Implemente dados estruturados compatíveis com o conteúdo visível e com as diretrizes do buscador.\n\n- Otimize imagens, fontes, renderização e experiência mobile.\n\n- Verifique links internos, breadcrumbs, formulários e páginas de erro.\n\n## Conteúdo e arquitetura\n\nCada página deve atender uma intenção específica. Serviços precisam de apresentação completa, escopo, processo, limitações e próximo passo. Conteúdos de apoio devem aprofundar dúvidas reais e apontar para a página proprietária adequada.\n\n## Depois da publicação\n\n- Verifique o sitemap e a resposta HTTP em produção.\n\n- Consulte Search Console para descobrir problemas de rastreamento, cobertura e consultas.\n\n- Confira canonical e indexabilidade das páginas prioritárias.\n\n- Analise links internos e corrija destinos quebrados.\n\n- Revise conteúdo quando preço, serviço, política ou evidência mudar.\n\n- Acompanhe eventos de conversão com definições consistentes.\n\n## Checklist para site institucional\n\nMantenha informações da empresa, serviços, contato, políticas, equipe e área de atendimento coerentes entre páginas. Não publique depoimentos, avaliações, estatísticas, certificações ou cases sem fonte e autorização.\n\n## O que o sitemap não faz\n\nEnviar uma URL não obriga o Google a indexá-la. A descoberta depende também de qualidade, utilidade, canonical, acesso, links internos e avaliação do buscador."
-- [ ] **2.** Charset UTF-8 declarado no <head>
-- [ ] **3.** Viewport meta tag para responsividade
-- [ ] **4.** Apenas 1 H1 por página, contendo a keyword principal
-- [ ] **5.** Hierarquia limpa H1 → H2 → H3 (sem pular níveis)
-
-### 🏷️ Meta tags (5 itens)
-
-- [ ] **6.** Title único por página, 50–60 caracteres, com keyword no início
-- [ ] **7.** Meta description única, 140–160 caracteres, persuasiva (CTR)
-- [ ] **8.** Open Graph: og:title, og:description, og:image (1200x630), og:url, og:type
-- [ ] **9.** Twitter Card: summary_large_image
-- [ ] **10.** Canonical em TODA página (mesmo na home: aponta para si mesma)
-
-### 🗂️ Indexação e crawl (4 itens)
-
-- [ ] **11.** sitemap.xml dinâmico, atualizado a cada deploy
-- [ ] **12.** sitemap-index quando o site tem múltiplas seções
-- [ ] **13.** robots.txt liberando o que indexar e bloqueando o privado
-- [ ] **14.** Verificação de indexação no Google Search Console (configurada antes do lançamento)
-
-### 🧠 Dados estruturados (Schema.org) (5 itens)
-
-- [ ] **15.** Schema Organization na home
-- [ ] **16.** Schema WebSite + SearchAction (sitelinks search box)
-- [ ] **17.** Schema BreadcrumbList em páginas internas
-- [ ] **18.** Schema Article em posts de blog (com author, datePublished, image)
-- [ ] **19.** Schema FAQPage onde houver perguntas frequentes
-
-Bonus: LocalBusiness para empresa local, Product para e-commerce, Service para páginas de serviço.
-
-### ⚡ Performance (Core Web Vitals) (6 itens)
-
-- [ ] **20.** LCP < 2.5s no mobile (testar com PageSpeed Insights real)
-- [ ] **21.** CLS < 0.1 (width/height em todas imagens e iframes)
-- [ ] **22.** INP < 200ms (debounce em handlers pesados)
-- [ ] **23.** Imagens em WebP/AVIF com fallback, lazy loading nativo (loading=\"lazy\")
-- [ ] **24.** Fonte com font-display: swap, preconnect ao CDN da fonte
-- [ ] **25.** JS crítico inline; resto com defer/async
-
-### 🔗 URLs e navegação (3 itens)
-
-- [ ] **26.** URLs limpas (slug-com-palavras vs ?id=123&cat=4)
-- [ ] **27.** Redirects 301 (nunca 302) para URLs antigas após migração
-- [ ] **28.** Menu HTML semântico (<nav>), não JS-only
-
-### 📱 Mobile-first (2 itens)
-
-- [ ] **29.** Site passa no Mobile-Friendly Test do Google
-- [ ] **30.** Conteúdo idêntico mobile/desktop (não esconder texto crítico)
-
-### 🌍 Internacional e local (2 itens)
-
-- [ ] **31.** hreflang quando o site tem versões por idioma/região
-- [ ] **32.** NAP (Nome, Endereço, Telefone) consistente em todo o site + Google Meu Negócio
-
-## 📊 Tabela: impacto de cada falha em tráfego orgânico
-
-| Item faltando | Queda média no tráfego orgânico (90 dias) |
-|---|---|
-| Sem schema.org | -22% |
-| Sem sitemap.xml | -31% |
-| LCP > 4s | -28% |
-| Mobile não responsivo | -47% |
-| Sem meta description | -15% |
-| Sem canonical (conteúdo duplicado) | -38% |
-| URLs sujas (?id=) | -19% |
-| Sem H1 ou múltiplos H1 | -12% |
-
-Combine 3 desses e seu site nasce **morto para o Google**. É o que acontece com 6 em cada 10 sites lançados sem revisão técnica.
-
-## 🧨 Erros que matam SEO de site novo
-
-1. **Esquecer o robots.txt em \"Disallow: /\"** (vem assim de muitos templates) — bloqueia o site inteiro do Google
-2. **Não submeter sitemap no Search Console** — Google demora meses para descobrir o site
-3. **Lançar com domínio sem HTTPS** — Google reduz ranking automaticamente
-4. **Migrar de URL e esquecer redirects 301** — perde 100% do histórico de SEO
-5. **Imagens gigantes (5MB+)** — LCP estourado, mobile sangra
-6. **Conteúdo idêntico em 10 páginas** — Google penaliza por duplicação
-7. **JavaScript bloqueando renderização** — Google não enxerga o conteúdo
-
-## 🗣️ Depoimentos reais
-
-> \"Fizemos o site com freelancer. 4 meses depois, 0 tráfego orgânico. Auditoria da 0web identificou 19 itens do checklist faltando — incluindo sitemap nunca submetido e robots bloqueando tudo. Após correção, atingimos 1.200 visitas/mês em 90 dias.\" — Sócio, escritório de contabilidade, Curitiba
-
-> \"O e-commerce migrou de plataforma sem 301. Perdemos 70% do tráfego em 1 semana. Levou 5 meses para recuperar. Custou caro o que teria sido grátis se feito certo.\" — Diretor, e-commerce de moda, Florianópolis
-
-> \"Lancei o site novo já com schema, sitemap, canonical e LCP em 1.8s. Em 45 dias estava ranqueando palavras-chave que o concorrente leva 1 ano para ranquear.\" — Fundadora, agência de viagens, Belo Horizonte
-
-## ✅ Como aplicar esse checklist
-
-1. **Imprima** ou abra no celular ao lado do desenvolvedor
-2. **Marque o que está ok** — você vai se surpreender com quanto falta
-3. **Priorize** os itens com maior impacto na tabela acima
-4. **Reteste** em 30 dias com PageSpeed, Rich Results Test e Search Console
-5. **Não aceite \"depois a gente arruma\"** — depois é 3x mais caro
-
-## 🚀 Próximo passo
-
-Quer entender por que SEO técnico anda junto com performance e segurança? Leia [o que é um site robusto](/blog/o-que-e-um-site-robusto).
-
-Para entender quanto custa um site que já nasce com SEO técnico completo, veja a [tabela de preços 2026](/blog/quanto-custa-um-site-profissional-em-2026) ou o [guia pilar de criação de sites profissionais](/blog/criacao-de-sites-profissionais-e-robustos).
-
-Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) — entregamos relatório com os 32 itens e o que está faltando no seu, em até 48h.
-
-**SEO técnico é a fundação. Você não constrói prédio em terreno mole — não construa site em fundação fraca.**`,
+    content: "SEO técnico prepara o site para ser rastreado, interpretado e mantido. Ele não garante indexação nem posição, mas evita problemas controláveis que dificultam a descoberta e a compreensão das páginas.\n\n## Antes do lançamento\n\n- Defina URLs canônicas, hierarquia de páginas e redirecionamentos necessários.\n\n- Garanta que páginas públicas importantes retornem HTTP 200 e não estejam bloqueadas por robots ou noindex indevido.\n\n- Gere sitemap XML apenas com URLs canônicas, úteis e indexáveis.\n\n- Configure títulos, descrições, H1 e hierarquia de headings sem duplicação artificial.\n\n- Implemente dados estruturados compatíveis com o conteúdo visível e com as diretrizes do buscador.\n\n- Otimize imagens, fontes, renderização e experiência mobile.\n\n- Verifique links internos, breadcrumbs, formulários e páginas de erro.\n\n## Conteúdo e arquitetura\n\nCada página deve atender uma intenção específica. Serviços precisam de apresentação completa, escopo, processo, limitações e próximo passo. Conteúdos de apoio devem aprofundar dúvidas reais e apontar para a página proprietária adequada.\n\n## Depois da publicação\n\n- Verifique o sitemap e a resposta HTTP em produção.\n\n- Consulte Search Console para descobrir problemas de rastreamento, cobertura e consultas.\n\n- Confira canonical e indexabilidade das páginas prioritárias.\n\n- Analise links internos e corrija destinos quebrados.\n\n- Revise conteúdo quando preço, serviço, política ou evidência mudar.\n\n- Acompanhe eventos de conversão com definições consistentes.\n\n## Checklist para site institucional\n\nMantenha informações da empresa, serviços, contato, políticas, equipe e área de atendimento coerentes entre páginas. Não publique depoimentos, avaliações, estatísticas, certificações ou cases sem fonte e autorização.\n\n## O que o sitemap não faz\n\nEnviar uma URL não obriga o Google a indexá-la. A descoberta depende também de qualidade, utilidade, canonical, acesso, links internos e avaliação do buscador.",
     faq: [{"q":"Enviar o sitemap garante indexação?","a":"Não. O sitemap ajuda a descobrir URLs, mas a decisão de indexar é do buscador."},{"q":"Dados estruturados garantem rich results?","a":"Não. Eles descrevem o conteúdo e podem tornar a página elegível; a exibição depende do buscador e das diretrizes aplicáveis."},{"q":"Preciso de um blog para ter SEO?","a":"Não obrigatoriamente. Páginas de serviço completas e úteis podem atender intenções comerciais; conteúdo de apoio deve existir quando responde a dúvidas reais."}],
   },
   {
@@ -606,16 +500,3 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
     content: "Tráfego pago é a distribuição de anúncios por meio de plataformas de mídia. Para negócios locais, o planejamento precisa conectar oferta, território, público, destino e capacidade de atendimento.\n\n## Valide a oferta antes de anunciar\n\nDefina o serviço, o público, os diferenciais comprováveis, as condições comerciais e as regiões atendidas. Não anuncie preço, prazo, estoque ou disponibilidade sem confirmação operacional.\n\n## Escolha o canal pelo comportamento do público\n\nPesquisa pode atender uma intenção já expressa; redes sociais podem apresentar uma oferta a pessoas que ainda estão descobrindo uma solução. A escolha depende do segmento, do ciclo de compra e dos ativos existentes.\n\n## Prepare o funil\n\nA página de destino deve continuar a mensagem do anúncio, explicar escopo e limites, coletar somente os dados necessários e encaminhar o contato para um canal funcional. Mantenha a origem da campanha sem expor dados pessoais na URL.\n\n## Separe os custos\n\nDiferencie verba de mídia, gestão, criação de peças, landing page, ferramentas e serviços de terceiros. Defina quem aprova anúncios, quem responde aos contatos e como serão tratados pedidos fora da área atendida.\n\n## Acompanhe a jornada completa\n\nRegistre impressões, cliques, contatos, leads qualificados, propostas e vendas com definições claras. Analise custo e qualidade por canal, sem tratar clique ou mensagem como venda concluída.\n\n## Otimize com responsabilidade\n\nTeste hipóteses, documente alterações e revise termos de pesquisa, criativos e páginas. Não prometa volume de leads, retorno ou prazo universal: o resultado depende de fatores que precisam ser medidos no próprio negócio.",
     faq: [{"q":"O orçamento de mídia é o mesmo que a taxa de gestão?","a":"Não. A verba paga à plataforma e o serviço de gestão são componentes distintos e devem ser discriminados."},{"q":"Anunciar garante novos clientes?","a":"Não. Anúncios geram distribuição e oportunidades de contato; vendas dependem da oferta, do mercado, do atendimento e de outros fatores."},{"q":"Devo anunciar em toda a cidade?","a":"Somente nas regiões que a empresa consegue atender e onde a oferta faz sentido."}],
   },
-
-
-export const canonicalPosts = posts.filter((post) => !post.canonicalSlug);
-
-export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
-}
-
-export function getCanonicalPost(slug: string) {
-  const post = getPost(slug);
-  if (!post) return undefined;
-  return post.canonicalSlug ? getPost(post.canonicalSlug) : post;
-}
