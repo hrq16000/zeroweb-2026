@@ -10,6 +10,12 @@ import { Breadcrumbs, type Crumb } from "@/components/site/Breadcrumbs";
  */
 const LABELS: Record<string, string> = {
   servicos: "Serviços",
+  categoria: "Categoria",
+  seo: "SEO e Conteúdo",
+  ia: "Inteligência Artificial",
+  automacao: "Automação e Integrações",
+  "trafego-pago": "Tráfego Pago e Mídia",
+  "criacao-de-sites": "Criação de Sites e Presença Digital",
   marketplace: "Marketplace",
   parceiros: "Parceiros",
   consultoria: "Consultoria",
