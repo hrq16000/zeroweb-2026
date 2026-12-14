@@ -140,6 +140,12 @@ export function ContactFormWhatsApp({
               utm_content: attr.utm_content,
               gclid: attr.gclid,
               fbclid: attr.fbclid,
+              geo_location: verifiedLocation ? {
+                city: verifiedLocation.city,
+                state: verifiedLocation.state,
+                municipality_ibge_id: verifiedLocation.id,
+                source: verifiedLocation.source,
+              } : null,
               geo_city: verifiedLocation?.city,
               geo_region: verifiedLocation?.state,
               geo_country: verifiedLocation ? "BR" : undefined,
