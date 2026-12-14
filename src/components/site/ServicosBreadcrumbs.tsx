@@ -23,7 +23,6 @@ const LABELS: Record<string, string> = {
   "presenca-digital": "Presença Digital",
   "google-meu-negocio": "Google Meu Negócio",
   "gestao-redes-sociais": "Gestão de Redes Sociais",
-  "trafego-pago": "Tráfego Pago",
   "trafego-pago-local": "Tráfego Pago Local",
 };
 
