@@ -155,16 +155,25 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
         region: getRequestHeader("x-vercel-ip-country-region") ?? null,
         city: getRequestHeader("x-vercel-ip-city") ?? null,
       });
-      if (!hint || submittedAnswers.municipalityIbgeId !== null ||
+      let municipality: GeoIntelligenceMunicipality | null = null;
+      try {
+        municipality = hint
+          ? await resolveGeoIntelligenceMunicipality(hint.city, hint.state)
+          : null;
+      } catch {
+        return { ok: false as const, reason: "location_unavailable" as const };
+      }
+      if (!hint || !municipality ||
+        submittedAnswers.municipalityIbgeId !== municipality.id ||
         hint.state !== submittedAnswers.state ||
         normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
         return { ok: false as const, reason: "invalid_location" as const };
       }
       answers = {
         ...submittedAnswers,
-        city: hint.city,
-        state: hint.state,
-        municipalityIbgeId: null,
+        city: municipality.city,
+        state: municipality.state,
+        municipalityIbgeId: municipality.id,
         locationSource: "ip",
       };
     } else if (submittedAnswers.locationSource === "ibge" && submittedAnswers.municipalityIbgeId !== null) {

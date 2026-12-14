@@ -154,3 +154,130 @@ export function suggestGeoIntelligenceMunicipalities(
     })
     .slice(0, Math.max(1, Math.min(limit, 12)));
 }
+
+
+export type GeoIntelligenceLocationQuestion = {
+  key: string;
+  label?: string;
+};
+
+export type GeoIntelligenceLocationAnswerPair = {
+  cityKey?: string;
+  stateKey?: string;
+  combinedKey?: string;
+  city: string;
+  state: string;
+};
+
+function normalizeLocationQuestionKey(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+function isCombinedLocationQuestion(question: GeoIntelligenceLocationQuestion): boolean {
+  const key = normalizeLocationQuestionKey(question.key);
+  const label = normalizeGeoIntelligenceText(question.label ?? "");
+  return /^(city|cidade|municipio|municipality|localidade)_?(state|uf)$/.test(key) ||
+    /\b(cidade|municipio|municipality)\s*(?:\/|e)\s*(?:uf|estado)\b/.test(label) ||
+    /\blocalizacao\b/.test(label);
+}
+
+function isCityLocationQuestion(question: GeoIntelligenceLocationQuestion): boolean {
+  if (isCombinedLocationQuestion(question)) return false;
+  const key = normalizeLocationQuestionKey(question.key);
+  const label = normalizeGeoIntelligenceText(question.label ?? "");
+  return /(^|_)(city|cidade|municipio|municipality|localidade)(_|$)/.test(key) ||
+    /\b(cidade|municipio|municipality|localidade)\b/.test(label);
+}
+
+function isStateLocationQuestion(question: GeoIntelligenceLocationQuestion): boolean {
+  if (isCombinedLocationQuestion(question)) return false;
+  const key = normalizeLocationQuestionKey(question.key);
+  const label = normalizeGeoIntelligenceText(question.label ?? "");
+  return /(^|_)(state|estado|uf)(_|$)/.test(key) ||
+    (/\b(uf|estado)\b/.test(label) && !/estado civil/.test(label));
+}
+
+export function findGeoIntelligenceLocationFields(questions: GeoIntelligenceLocationQuestion[]) {
+  const combinedKeys: string[] = [];
+  const cityKeys: string[] = [];
+  const stateKeys: string[] = [];
+  for (const question of questions) {
+    if (isCombinedLocationQuestion(question)) combinedKeys.push(question.key);
+    else if (isCityLocationQuestion(question)) cityKeys.push(question.key);
+    else if (isStateLocationQuestion(question)) stateKeys.push(question.key);
+  }
+  return { cityKeys, stateKeys, combinedKeys };
+}
+
+export function buildGeoIntelligenceLocationPrefill(
+  questions: GeoIntelligenceLocationQuestion[],
+  location: GeoIntelligenceMunicipality,
+): Record<string, string> {
+  const fields = findGeoIntelligenceLocationFields(questions);
+  const result: Record<string, string> = {};
+  const combined = `${location.city}/${location.state}`;
+  for (const key of fields.combinedKeys) result[key] = combined;
+  if (fields.cityKeys.length && fields.stateKeys.length) {
+    for (const key of fields.cityKeys) result[key] = location.city;
+    for (const key of fields.stateKeys) result[key] = location.state;
+  } else if (fields.cityKeys.length) {
+    for (const key of fields.cityKeys) result[key] = combined;
+  }
+  return result;
+}
+
+function locationQuestionGroup(key: string): string {
+  return normalizeLocationQuestionKey(key)
+    .replace(/city|cidade|municipio|municipality|localidade|state|estado|uf/g, "")
+    .replace(/^_+|_+$/g, "");
+}
+
+export function collectGeoIntelligenceLocationAnswerPairs(
+  questions: GeoIntelligenceLocationQuestion[],
+  answers: Record<string, unknown>,
+): GeoIntelligenceLocationAnswerPair[] {
+  const fields = findGeoIntelligenceLocationFields(questions);
+  const pairs: GeoIntelligenceLocationAnswerPair[] = [];
+  const seen = new Set<string>();
+
+  for (const key of fields.combinedKeys) {
+    const raw = answers[key];
+    if (typeof raw !== "string" || !raw.trim()) continue;
+    const parsed = parseGeoIntelligenceLocationQuery(raw);
+    const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(raw.trim());
+    const state = parsed.state ?? suffix?.[2]?.toUpperCase() ?? "";
+    const city = parsed.state ? parsed.city : suffix ? suffix[1].trim() : raw.trim();
+    if (!city || !state) continue;
+    const signature = `combined:${key}`;
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    pairs.push({ combinedKey: key, city, state });
+  }
+
+  for (const cityKey of fields.cityKeys) {
+    const rawCity = answers[cityKey];
+    if (typeof rawCity !== "string" || !rawCity.trim()) continue;
+    const parsed = parseGeoIntelligenceLocationQuery(rawCity);
+    const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(rawCity.trim());
+    const city = parsed.state ? parsed.city : suffix ? suffix[1].trim() : rawCity.trim();
+    const group = locationQuestionGroup(cityKey);
+    const stateKey = fields.stateKeys.find((key) => locationQuestionGroup(key) === group) ??
+      (fields.stateKeys.length === 1 ? fields.stateKeys[0] : undefined);
+    const rawState = stateKey ? answers[stateKey] : undefined;
+    const state = typeof rawState === "string" && rawState.trim()
+      ? rawState.trim()
+      : parsed.state ?? suffix?.[2]?.toUpperCase() ?? "";
+    if (!city || !state) continue;
+    const signature = `${cityKey}:${stateKey ?? ""}`;
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    pairs.push({ cityKey, stateKey, city, state });
+  }
+
+  return pairs;
+}

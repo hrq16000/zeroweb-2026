@@ -95,3 +95,43 @@ describe("GEO Intelligence municipality/UF contract", () => {
     expect(normalizeGeoIntelligenceUF("BR-RS")).toBe("RS");
   });
 });
+
+
+describe("universal locality context for dynamic forms", () => {
+  const detected = { id: 4106902, city: "Curitiba", state: "PR" };
+
+  it("normalizes a full Brazilian state name returned by reverse geocoding", () => {
+    expect(normalizeGeoIntelligenceUF("Paraná")).toBe("PR");
+    expect(normalizeGeoIntelligenceUF("BR-SP")).toBe("SP");
+  });
+
+  it("prefills separate municipality and UF questions as one canonical pair", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade de atendimento" },
+      { key: "uf", label: "Estado/UF" },
+    ], detected)).toEqual({ cidade: "Curitiba", uf: "PR" });
+  });
+
+  it("prefills a single municipality field with city and UF together", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "service_city", label: "Cidade principal" },
+    ], detected)).toEqual({ service_city: "Curitiba/PR" });
+  });
+
+  it("recognizes a combined city/UF answer for server-side IBGE validation", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade_uf", label: "Cidade/UF" },
+    ], { cidade_uf: "Curitiba/SP" })).toEqual([
+      { combinedKey: "cidade_uf", city: "Curitiba", state: "SP" },
+    ]);
+  });
+
+  it("pairs separate city and UF answers without losing a mismatched UF", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], { cidade: "Curitiba", uf: "SP" })).toEqual([
+      { cityKey: "cidade", stateKey: "uf", city: "Curitiba", state: "SP" },
+    ]);
+  });
+});

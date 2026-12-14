@@ -15,6 +15,7 @@ import servicesCss from "../styles/services.css?url";
 import faviconAsset from "../assets/favicon-0web.png.asset.json";
 import { AnalyticsBootstrap } from "../components/site/AnalyticsBootstrap";
 import { RouteLoader } from "../components/site/RouteLoader";
+import { GeoLocationProvider } from "../components/site/GeoLocationProvider";
 import { HYDRATION_GUARD_SCRIPT } from "@/lib/hydration-guard";
 import { FUNNEL_EARLY_CLICK_SCRIPT } from "@/lib/funnel-early-click";
 
@@ -204,7 +205,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {/* GTM noscript fallback is injected client-side by AnalyticsBootstrap when a valid GTM ID is configured. */}
-        {children}
+        <GeoLocationProvider>{children}</GeoLocationProvider>
         <Scripts />
       </body>
     </html>
