@@ -29,10 +29,10 @@ A regra passa a ser obrigatória em todo portal, página, cadastro, formulário,
 
 **Base inspecionada:** `64508c7d4e951f3c0f6f43544c0207c541db0461`
 
-- `src/lib/geoContext.ts` possui `detectByIp()` e mantém contexto em memória, mas a resposta consultada usa cidade/região textual, sem garantir o par cidade/UF IBGE.
-- `src/components/GeoAutoDetect.tsx` está desativado e retorna `null`.
-- `src/hooks/useGeolocation.ts` contém fallback de cidade aleatória da RMC, que não pode ser tratado como localização real.
-- `src/components/GeolocationTrigger.tsx` contém solicitação de GPS ao entrar na viewport; esse padrão contraria a regra de GPS somente por último recurso/ação autorizada. Confirmar callsites antes de remover.
+- `src/lib/geoContext.ts` possui `detectByIp()` e mantém contexto em memória, mas a busca no código atual encontrou apenas a definição; não foi localizado um consumidor ativo desse helper. A resposta usa cidade/região textual e não garante o par município/UF IBGE.
+- `src/components/GeoAutoDetect.tsx` está montado no shell, mas retorna `null`; portanto não executa detecção IP no runtime atual.
+- `src/hooks/useGeolocation.ts` inicializa uma cidade aleatória da RMC. O hook é consumido por `CoverageMapSection` para escolher regiões do mapa; isso não é detecção do visitante e não pode ser apresentado como tal.
+- `src/components/GeolocationTrigger.tsx` contém código legado que solicita GPS ao entrar na viewport, mas não foi localizado callsite ativo na busca da main. Não reativar esse padrão; GPS somente por último recurso e ação autorizada/permissão já concedida.
 - `LocalidadeInput` mantém seleção manual/CEP e o contexto do funil. A PR #754 está aberta e altera essa superfície; a integração GeoIP deve ser sequenciada sobre a base reconciliada para não conflitar.
 
 **Correção:** reaproveitar o contexto existente, substituir qualquer fallback aleatório, remover prompts automáticos de GPS e resolver cidade/UF de forma coerente com o catálogo territorial. Não inferir cobertura operacional a partir da localização.
@@ -65,8 +65,10 @@ A regra passa a ser obrigatória em todo portal, página, cadastro, formulário,
 
 - [x] Identificar o contrato canônico existente no EUT.
 - [x] Inspecionar os quatro repositórios e localizar os pontos divergentes.
-- [ ] Consolidar a referência universal nos AGENTS de 0WEB, OTI e PapeLemi.
+- [x] Consolidar a referência universal nos AGENTS de 0WEB, OTI e PapeLemi, em branches dedicadas.
 - [ ] Integrar os PRs documentais e manter este status como checkpoint.
+
+PRs documentais abertas: [0WEB #646](https://github.com/hrq16000/zeroweb-2026/pull/646), [OTI #755](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/755) e [PapeLemi #38](https://github.com/hrq16000-a11y/papelemi-2026/pull/38). Elas não alteram runtime.
 
 ### R2 — Implementação funcional
 
