@@ -42,4 +42,4 @@ jobs:
           name: agropet-filt-visual-390-1440
           path: seo-reports/agropet-visual/*.png
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 2

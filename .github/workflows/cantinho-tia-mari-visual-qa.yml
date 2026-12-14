@@ -37,4 +37,4 @@ jobs:
           name: cantinho-tia-mari-visual-390-1440
           path: seo-reports/cantinho-tia-mari-visual/*.png
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 2

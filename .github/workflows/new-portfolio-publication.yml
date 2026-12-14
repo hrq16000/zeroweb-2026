@@ -84,6 +84,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: new-portfolio-publication-evidence
           include-hidden-files: true
           path: |
