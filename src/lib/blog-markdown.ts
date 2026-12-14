@@ -204,7 +204,7 @@ const EDITORIAL_CONTACT_PURPOSES = new Set<ContactPurpose>([
   "lgpd",
   "order-support",
 ]);
-const EDITORIAL_SOURCE_RE = /^[a-z0-9_\\-.:/]{1,120}$/i;
+const EDITORIAL_SOURCE_RE = /^[a-z0-9_.:/-]{1,120}$/i;
 
 /**
  * Converts only first-party contact links into a validated funnel intent.
@@ -224,7 +224,7 @@ export function resolveEditorialContactIntent(
   const hostname = target.hostname.toLowerCase();
   if (hostname !== "0web.com.br" && hostname !== "www.0web.com.br") return null;
 
-  const path = target.pathname.replace(/\\/+$/, "") || "/";
+  const path = target.pathname.replace(/\/+$/, "") || "/";
   if (path !== "/contato" && path !== "/lgpd") return null;
 
   const rawPurpose = target.searchParams.get("purpose");
@@ -236,7 +236,7 @@ export function resolveEditorialContactIntent(
         : "diagnosis";
 
   const rawSource = target.searchParams.get("source") ?? "";
-  const fallbackSource = `editorial_${context.postSlug}`
+  const fallbackSource = \`editorial_\${context.postSlug}\`
     .replace(/[^a-z0-9_.:/-]/gi, "-")
     .slice(0, 120);
   const source = EDITORIAL_SOURCE_RE.test(rawSource) ? rawSource : fallbackSource;
