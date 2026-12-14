@@ -214,7 +214,7 @@ function GeoIntelligenceFunnelPage() {
       return;
     }
 
-    const validCoverage = ["nacional", "local", "regional", "internacional"]
+    const validCoverage = GEO_INTELLIGENCE_COVERAGE_OPTIONS
       .find((value) => value === answers.coverage);
     if (!validCoverage) {
       setError("Selecione a abrangência de atendimento.");
@@ -222,7 +222,7 @@ function GeoIntelligenceFunnelPage() {
     }
     const submittedAnswers = {
       ...answers,
-      coverage: validCoverage as "nacional" | "local" | "regional" | "internacional",
+      coverage: validCoverage,
       municipalityIbgeId: answers.locationSource === "ip" ? null : answers.municipalityIbgeId,
       locationSource: answers.locationSource,
       consent: true as const,
@@ -409,7 +409,7 @@ function GeoIntelligenceFunnelPage() {
                         />
                         <label className={labelClass} htmlFor="geo-coverage">
                           Abrangência de atendimento *
-                          <select id="geo-coverage" className={fieldClass} value={answers.coverage} onChange={(event) => update("coverage", event.target.value)}>
+                          <select id="geo-coverage" className={fieldClass} value={answers.coverage} onChange={(event) => update("coverage", event.target.value as GeoIntelligenceFormAnswers["coverage"])}>
                             <option value="local">Minha cidade</option>
                             <option value="regional">Região / várias cidades</option>
                             <option value="nacional">Todo o Brasil</option>
