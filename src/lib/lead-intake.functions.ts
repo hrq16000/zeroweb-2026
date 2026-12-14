@@ -107,8 +107,8 @@ const geoAnswersSchema = z.object({
   mainOffer: z.string().trim().min(1).max(1000),
   city: z.string().trim().min(1).max(120),
   state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
-  municipalityIbgeId: z.number().int().positive().nullable().optional().default(null),
-  locationSource: z.enum(["ip", "ibge", "manual"]),
+  municipalityIbgeId: z.number().int().positive(),
+  locationSource: z.enum(["ip", "ibge"]),
   coverage: z.enum(["local", "regional", "nacional", "internacional"]),
   website: z.string().trim().max(500).default(""),
   instagram: z.string().trim().max(160).default(""),
@@ -143,13 +143,12 @@ const geoIntelligenceLeadSchema = z.object({
 
 /** Dedicated, server-validated intake for the GEO Intelligence 360° offer. */
 export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => geoIntelligenceLeadSchema.parse(input))
+  .validator(geoIntelligenceLeadSchema)
   .handler(async ({ data }) => {
     const submittedAnswers = data.answers as GeoIntelligenceFormAnswers;
     const attribution = data.attribution as GeoIntelligenceAttribution;
-    let answers: GeoIntelligenceFormAnswers;
 
-    if (submittedAnswers.locationSource === "ip" && submittedAnswers.municipalityIbgeId === null) {
+    if (submittedAnswers.locationSource === "ip") {
       const hint = parseVercelGeoIntelligenceHint({
         country: getRequestHeader("x-vercel-ip-country") ?? null,
         region: getRequestHeader("x-vercel-ip-country-region") ?? null,
@@ -160,37 +159,28 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
         normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
         return { ok: false as const, reason: "invalid_location" as const };
       }
-      answers = {
-        ...submittedAnswers,
-        city: hint.city,
-        state: hint.state,
-        municipalityIbgeId: null,
-        locationSource: "ip",
-      };
-    } else if (submittedAnswers.locationSource === "ibge" && submittedAnswers.municipalityIbgeId) {
-      let municipality: GeoIntelligenceMunicipality | null;
-      try {
-        municipality = await resolveGeoIntelligenceMunicipality(
-          submittedAnswers.city,
-          submittedAnswers.state,
-        );
-      } catch {
-        return { ok: false as const, reason: "location_unavailable" as const };
-      }
-      if (!municipality || municipality.id !== submittedAnswers.municipalityIbgeId) {
-        return { ok: false as const, reason: "invalid_location" as const };
-      }
-      answers = {
-        ...submittedAnswers,
-        city: municipality.city,
-        state: municipality.state,
-        municipalityIbgeId: municipality.id,
-        locationSource: "ibge",
-      };
-    } else {
+    }
+
+    let municipality: GeoIntelligenceMunicipality | null;
+    try {
+      municipality = await resolveGeoIntelligenceMunicipality(
+        submittedAnswers.city,
+        submittedAnswers.state,
+      );
+    } catch {
+      return { ok: false as const, reason: "location_unavailable" as const };
+    }
+    if (!municipality || municipality.id !== submittedAnswers.municipalityIbgeId) {
       return { ok: false as const, reason: "invalid_location" as const };
     }
 
+    const answers: GeoIntelligenceFormAnswers = {
+      ...submittedAnswers,
+      city: municipality.city,
+      state: municipality.state,
+      municipalityIbgeId: municipality.id,
+      locationSource: submittedAnswers.locationSource,
+    };
     const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
     return persistPublicLead(record);
   });
