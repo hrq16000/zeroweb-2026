@@ -36,6 +36,7 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(mountEffect).not.toContain("requestGps");
     expect(provider).toContain('if (status !== "resolved" || locationRef.current) return null;');
     expect(provider).toContain("selectionVersion.current !== versionAtStart");
+    expect(provider).toContain("setDetectedLocation");
     expect(geoField).toContain("onClick={() => void handleGpsFallback()}");
     expect(contactForm).toContain('!location && locationStatus === "resolved"');
   });
@@ -65,13 +66,15 @@ describe("0WEB universal municipality and UF contract", () => {
   test("manual municipality selections update visitor context only for visitor-scoped fields", () => {
     expect(geoField).toContain('locationScope === "visitor"');
     expect(geoField).toContain("setManualLocation(municipality)");
+    expect(geoField).toContain("setDetectedLocation(detected)");
+    expect(geoField).not.toContain("autoDetected.current = null;");
     expect(geoField).toContain('onChangeRef.current({ ...municipality, source: "manual" })');
     expect(geoBusinessFunnel).toContain('locationScope="business"');
   });
 
   test("the contact form exposes a canonical manual correction path", () => {
     expect(contactForm).toContain("<GeoIntelligenceLocationField");
-    expect(contactForm).toContain("onChange={setSelectedLocation}");
+    expect(contactForm).toContain("onChange={handleLocationChange}");
     expect(contactForm).toContain("geo_municipality_ibge_id: verifiedLocation?.id");
   });
 

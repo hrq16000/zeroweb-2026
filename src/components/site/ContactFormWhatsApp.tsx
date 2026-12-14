@@ -68,6 +68,11 @@ export function ContactFormWhatsApp({
     setGpsStatus(detected ? "ok" : "denied");
   };
 
+  const handleLocationChange = (next: GeoIntelligenceLocationSelection | null) => {
+    setSelectedLocation(next);
+    if (next?.source !== "ibge") setGpsStatus("idle");
+  };
+
   const askGps = () => {
     if (location || locationStatus !== "resolved") return;
     const prev = getStoredGpsDecision();
@@ -241,7 +246,7 @@ export function ContactFormWhatsApp({
             state={selectedLocation?.id ? selectedLocation.state : ""}
             municipalityIbgeId={selectedLocation?.id ?? null}
             locationSource={selectedLocation?.source ?? ""}
-            onChange={setSelectedLocation}
+            onChange={handleLocationChange}
             showGpsFallback={false}
           />
         </div>

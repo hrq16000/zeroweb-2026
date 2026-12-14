@@ -49,7 +49,7 @@ export function GeoIntelligenceLocationField({
   showGpsFallback = true,
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
-  const { location, status: locationStatus, setManualLocation, requestGpsFallback } = useGeoLocation();
+  const { location, status: locationStatus, setManualLocation, setDetectedLocation, requestGpsFallback } = useGeoLocation();
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : city || "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
@@ -82,9 +82,9 @@ export function GeoIntelligenceLocationField({
     const stateMatches = !state.trim() || normalizeGeoIntelligenceUF(state) === location.state;
     if (!cityMatches || !stateMatches) return;
 
-    autoDetected.current = location.source === "ip"
-      ? { id: location.id, city: location.city, state: location.state, source: "ip" }
-      : null;
+    if (location.source === "ip") {
+      autoDetected.current = { id: location.id, city: location.city, state: location.state, source: "ip" };
+    }
     setQuery(`${location.city}/${location.state}`);
     onChangeRef.current({
       id: location.id,
@@ -97,7 +97,6 @@ export function GeoIntelligenceLocationField({
   const selectMunicipality = useCallback((municipality: GeoIntelligenceMunicipality) => {
     interactionVersion.current += 1;
     edited.current = false;
-    autoDetected.current = null;
     setQuery(municipality.city + "/" + municipality.state);
     setSuggestions([]);
     setActiveIndex(-1);
@@ -158,6 +157,7 @@ export function GeoIntelligenceLocationField({
       setSuggestions([]);
       setActiveIndex(-1);
       setLookupFailed(false);
+      if (locationScope === "visitor") setDetectedLocation(detected);
       onChangeRef.current(detected);
       return;
     }

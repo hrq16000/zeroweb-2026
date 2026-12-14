@@ -27,6 +27,7 @@ type GeoLocationContextValue = {
   location: SharedGeoLocation | null;
   status: "resolving" | "resolved";
   setManualLocation: (municipality: GeoIntelligenceMunicipality) => void;
+  setDetectedLocation: (municipality: GeoIntelligenceMunicipality) => void;
   requestGpsFallback: () => Promise<SharedGeoLocation | null>;
 };
 
@@ -133,6 +134,16 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     setStatus("resolved");
   }, []);
 
+  const setDetectedLocation = useCallback((municipality: GeoIntelligenceMunicipality) => {
+    // The visitor explicitly restored the canonical IP suggestion after editing.
+    const next: SharedGeoLocation = { ...municipality, source: "ip" };
+    selectionVersion.current += 1;
+    manualOverride.current = true;
+    locationRef.current = next;
+    setLocation(next);
+    setStatus("resolved");
+  }, []);
+
   const requestGpsFallback = useCallback(async (): Promise<SharedGeoLocation | null> => {
     // GPS is never requested automatically and cannot replace an existing selection.
     if (status !== "resolved" || locationRef.current) return null;
@@ -161,7 +172,7 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
   }, [status]);
 
   return (
-    <GeoLocationContext.Provider value={{ location, status, setManualLocation, requestGpsFallback }}>
+    <GeoLocationContext.Provider value={{ location, status, setManualLocation, setDetectedLocation, requestGpsFallback }}>
       {children}
     </GeoLocationContext.Provider>
   );
