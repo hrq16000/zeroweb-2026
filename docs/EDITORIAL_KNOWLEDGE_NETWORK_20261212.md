@@ -6,7 +6,7 @@
 
 ## Arquitetura canônica
 
-O catálogo mantém 32 registros versionados: 22 guias canônicos e 10 aliases históricos. Os 22 guias pertencem a sete páginas proprietárias:
+O catálogo mantém **32 registros editoriais**: **22 guias canônicos** e **10 aliases históricos**. Todos os 32 registros e seus conteúdos permanecem preservados em `src/lib/blog-data.ts`. Os 22 guias canônicos pertencem a sete páginas proprietárias:
 
 | Página canônica | Artigos |
 |---|---:|
@@ -19,27 +19,22 @@ O catálogo mantém 32 registros versionados: 22 guias canônicos e 10 aliases h
 | `/servicos/portfolio-empresarial` | 1 |
 | **Total canônico** | **22** |
 
-Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 slugs redundantes ou antigos mantêm registros de alias com `canonicalSlug`, sem corpo editorial público. As rotas `/blog/:slug` preservam o endereço histórico por 301 e encaminham diretamente à âncora do guia canônico, preservando query string e UTMs. Aliases não aparecem no índice, na vitrine nem no sitemap.
+Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 aliases preservam os slugs históricos e são resolvidos pelo destino canônico; as rotas `/blog/:slug` redirecionam por 301 para a página proprietária e âncora correspondentes, preservando query string e UTMs. Os aliases não são publicados como páginas independentes nem incluídos no sitemap.
 
-## Saneamento editorial e consolidação — 14/12/2026
+## Limite editorial desta rodada — preservação integral
 
-- Conteúdo público reescrito para remover depoimentos sem autorização, cases sem documentação, percentuais atribuídos sem fonte verificável, preços antigos e promessas de ranking, leads ou prazo.
-- A matéria de cases foi substituída por um guia de metodologia de evidências: contexto, escopo, período, fonte, atribuição, limitações e autorização.
-- Guias equivalentes de preço, site institucional versus landing page, sites robustos e checklists SEO foram consolidados em páginas canônicas; os endereços antigos continuam redirecionando.
-- Os conteúdos de ROI usam fórmulas e dados do próprio negócio, sem apresentar exemplos inventados como resultados reais.
-- Preços e condições comerciais só podem ser divulgados quando constarem na oferta aprovada e vigente. Fee, mídia, produção e terceiros devem permanecer discriminados.
-- A regra editorial proíbe publicar depoimentos, métricas, clientes, certificações ou resultados sem evidência identificável e autorização adequada.
+Esta rodada altera somente a arquitetura de descoberta, consolidação e interligação. **Não autoriza saneamento, exclusão, reescrita ou validação comercial do conteúdo público.**
 
-## Prova social e afirmações comerciais — auditoria R5 (14/12/2026)
+Permanecem preservados, sem alteração nesta rodada:
+- avaliações, depoimentos e prova social;
+- métricas, percentuais, números e resultados publicados;
+- cases, exemplos e narrativas de projetos;
+- preços antigos, preços atuais e condições comerciais;
+- promessas, ofertas e afirmações comerciais existentes.
 
-- **Home:** removidos contadores de projetos, anos de mercado, aprovação, crescimento de tráfego, leads e preço/prazo genérico sem fonte. O hero agora descreve capacidades e encaminha para proposta com escopo.
-- **Sobre:** removidas quantidades de projetos/leads, tempo de mercado e prazo fixo de diagnóstico sem evidência. O JSON-LD não declara foundingDate sem fonte documental.
-- **Prova social flutuante:** mantém somente eventos reais retornados pelo feed do servidor; a identidade pública é sempre genérica ("Visitante"), sem expor nome de lead nem inferir contratação. Não existe fallback com avaliações ou compras fabricadas.
-- **Pós-conversão:** removidas referências de preço mensal e resultado comercial sem vínculo com oferta vigente. O preço único do Site Express permanece alinhado ao catálogo do serviço.
-- **Portfólio e cases:** removido o percentual de cliques atribuído a um projeto sem evidência; a página de cases explicita que demonstrações e referências não comprovam contrato, faturamento ou ROI. Rating sem fonte foi removido do catálogo.
-- **Páginas locais:** o enriquecimento usa dados do bairro e projetos publicados com correspondência geográfica estrita; não gera cases, depoimentos ou resultados sintéticos.
-- **Catálogo de serviços:** removidas promessas de conversão multiplicada, topo do Google, prazo de resultado SEO, verba mínima universal e alcance/frequência de mídia sem relatório do veículo. Preços de ofertas explícitas, especificações de produto e entregáveis contratados permanecem separados de resultados de marketing.
-- **Gate:** os testes estáticos verificam as superfícies públicas auditadas e preservam explicitamente ofertas comerciais existentes para evitar que a regra remova preços ou especificações legítimas.
+Esses elementos podem ser inventariados e documentados como pendências de revisão. Nenhum deles deve ser removido, substituído, ocultado ou bloqueado por testes sem autorização específica posterior. A existência de um registro nesta documentação não representa validação factual ou comercial; significa apenas que o conteúdo foi mantido conforme o escopo aprovado.
+
+Os testes desta rodada protegem a integridade estrutural do catálogo: quantidade de registros, relação entre aliases e destinos canônicos, associação aos serviços, presença dos corpos editoriais e FAQs, uso de registros canônicos nas superfícies de descoberta e preservação dos redirecionamentos. Não há gate que proíba métricas, depoimentos, preços ou alegações já existentes.
 
 ## Renderização e interligação
 
