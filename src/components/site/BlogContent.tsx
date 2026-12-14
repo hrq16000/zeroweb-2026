@@ -1,7 +1,7 @@
 import { Fragment, useMemo, type ReactNode } from "react";
 import { posts } from "@/lib/blog-data";
 import { parseBlogContent } from "@/lib/blog-cta-marker";
-import { normalizeEditorialHref, parseBlogMarkdown, parseBlogMarkdownInline } from "@/lib/blog-markdown";
+import { normalizeEditorialHref, parseBlogMarkdown, parseBlogMarkdownInline, resolveEditorialContactIntent } from "@/lib/blog-markdown";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 
 type Props = {
@@ -14,7 +14,9 @@ type Props = {
 
 const EDITORIAL_POST_LINKS = posts.map(({ slug, relatedServiceSlug }) => ({ slug, relatedServiceSlug }));
 
-function renderInline(value: string): ReactNode[] {
+type InlineContext = Pick<Props, "postSlug" | "pagePath" | "serviceSlug">;
+
+function renderInline(value: string, context: InlineContext): ReactNode[] {
   return parseBlogMarkdownInline(value).map((token, index) => {
     if (token.type === "bold") return <strong key={index}>{token.value}</strong>;
     if (token.type === "italic") return <em key={index}>{token.value}</em>;
@@ -38,36 +40,36 @@ function renderInline(value: string): ReactNode[] {
   });
 }
 
-function renderMarkdown(content: string, embeddedInService: boolean): ReactNode[] {
+function renderMarkdown(content: string, context: InlineContext): ReactNode[] {\n  const embeddedInService = Boolean(context.serviceSlug);
   return parseBlogMarkdown(content).map((block, index) => {
     if (block.type === "heading") {
       const level = Math.min(6, block.level + (embeddedInService ? 2 : 0));
       const className = "mt-7 mb-3 text-lg sm:text-xl font-semibold leading-snug text-foreground";
-      if (level === 2) return <h2 key={index} className={className}>{renderInline(block.value)}</h2>;
-      if (level === 3) return <h3 key={index} className={className}>{renderInline(block.value)}</h3>;
-      if (level === 4) return <h4 key={index} className={className}>{renderInline(block.value)}</h4>;
-      if (level === 5) return <h5 key={index} className={className}>{renderInline(block.value)}</h5>;
-      return <h6 key={index} className={className}>{renderInline(block.value)}</h6>;
+      if (level === 2) return <h2 key={index} className={className}>{renderInline(block.value, context)}</h2>;
+      if (level === 3) return <h3 key={index} className={className}>{renderInline(block.value, context)}</h3>;
+      if (level === 4) return <h4 key={index} className={className}>{renderInline(block.value, context)}</h4>;
+      if (level === 5) return <h5 key={index} className={className}>{renderInline(block.value, context)}</h5>;
+      return <h6 key={index} className={className}>{renderInline(block.value, context)}</h6>;
     }
     if (block.type === "paragraph") {
-      return <p key={index} className="my-4 leading-relaxed">{renderInline(block.value)}</p>;
+      return <p key={index} className="my-4 leading-relaxed">{renderInline(block.value, context)}</p>;
     }
     if (block.type === "unordered-list") {
       return (
         <ul key={index} className="my-5 list-disc space-y-2 pl-6 marker:text-primary">
-          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
+          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item, context)}</li>)}
         </ul>
       );
     }
     if (block.type === "ordered-list") {
       return (
         <ol key={index} className="my-5 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary">
-          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}
+          {block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item, context)}</li>)}
         </ol>
       );
     }
     if (block.type === "blockquote") {
-      return <blockquote key={index} className="my-5 border-l-2 border-primary/50 pl-4 italic text-muted-foreground">{renderInline(block.value)}</blockquote>;
+      return <blockquote key={index} className="my-5 border-l-2 border-primary/50 pl-4 italic text-muted-foreground">{renderInline(block.value, context)}</blockquote>;
     }
     if (block.type === "table") {
       const columnCount = Math.max(block.headers.length, ...block.rows.map((row) => row.length), 0);
@@ -78,7 +80,7 @@ function renderMarkdown(content: string, embeddedInService: boolean): ReactNode[
               <tr>
                 {Array.from({ length: columnCount }, (_, column) => (
                   <th key={column} scope="col" className="border-b border-border px-4 py-3 text-left font-semibold">
-                    {renderInline(block.headers[column] ?? "")}
+                    {renderInline(block.headers[column] ?? "", context)}
                   </th>
                 ))}
               </tr>
@@ -88,7 +90,7 @@ function renderMarkdown(content: string, embeddedInService: boolean): ReactNode[
                 <tr key={rowIndex} className="odd:bg-card even:bg-muted/20">
                   {Array.from({ length: columnCount }, (_, column) => (
                     <td key={column} className="border-b border-border/70 px-4 py-3 align-top">
-                      {renderInline(row[column] ?? "")}
+                      {renderInline(row[column] ?? "", context)}
                     </td>
                   ))}
                 </tr>
@@ -113,7 +115,7 @@ export function BlogContent({ content, postSlug, pagePath, serviceSlug }: Props)
     <div className="mt-6 text-base leading-relaxed text-foreground/90">
       {segments.map((seg, index) =>
         seg.kind === "text" ? (
-          <Fragment key={`t-${index}`}>{renderMarkdown(seg.text, Boolean(serviceSlug))}</Fragment>
+          <Fragment key={`t-${index}`}>{renderMarkdown(seg.text, { postSlug, pagePath, serviceSlug })}</Fragment>
         ) : (
           <div key={`c-${index}`} className="my-8 flex justify-center" data-testid="blog-inline-cta">
             <FunnelCTAButton
