@@ -151,7 +151,7 @@ export function GeoIntelligenceLocationField({
   }
 
   async function handleGpsFallback() {
-    if (location || locationStatus !== "resolved" || gpsPending) return;
+    if (location || locationStatus !== "resolved" || gpsPending || (city && state)) return;
     const previousQuery = query;
     const wasEdited = edited.current;
     edited.current = false;
@@ -241,7 +241,7 @@ export function GeoIntelligenceLocationField({
           Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
         </p>
       )}
-      {locationStatus === "resolved" && !location && (
+      {locationStatus === "resolved" && !location && !city && !state && (
         <button
           type="button"
           onClick={() => void handleGpsFallback()}
