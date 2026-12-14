@@ -36,7 +36,7 @@ function labelFor(slug: string): string {
 export function buildServicosBreadcrumbs(pathname: string): Crumb[] {
   if (pathname !== "/servicos" && !pathname.startsWith("/servicos/")) return [];
 
-  const segments = pathname.replace(/^\\/+|\\/+$/g, "").split("/").filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean);
   const items: Crumb[] = [];
   let acc = "";
 
