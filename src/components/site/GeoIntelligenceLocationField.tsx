@@ -47,7 +47,8 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   getLocationRef.current = getLocation;
   searchRef.current = searchMunicipalities;
 
-  // GeoIP is silent, approximate and already IBGE-validated by the server.
+  // GeoIP is one approximate city/UF pair from the same source; the lead server
+  // rechecks it against the request headers. Manual edits require an IBGE choice.
   // Never overwrite a visitor's manual correction.
   useEffect(() => {
     if (city && state) return;
