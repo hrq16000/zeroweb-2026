@@ -43,6 +43,7 @@ const INITIAL_ANSWERS: GeoIntelligenceFormAnswers = {
   city: "",
   state: "",
   municipalityIbgeId: null,
+  locationSource: "",
   coverage: "local",
   website: "",
   instagram: "",
@@ -124,8 +125,10 @@ function GeoIntelligenceFunnelPage() {
       { label: "Segmento", value: answers.segment, max: 160 },
       { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
     ])) return false;
-    if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !answers.municipalityIbgeId || !answers.coverage)) {
-      setError("Selecione uma cidade e UF compatíveis na lista oficial, e informe a abrangência de atendimento.");
+    const localityVerified = answers.locationSource === "ip" ||
+      (answers.locationSource === "ibge" && Boolean(answers.municipalityIbgeId));
+    if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !localityVerified || !answers.coverage)) {
+      setError("Selecione uma cidade e UF compatíveis na lista oficial, ou mantenha a sugestão automática detectada.");
       document.getElementById("geo-city")?.focus();
       return false;
     }
@@ -373,11 +376,13 @@ function GeoIntelligenceFunnelPage() {
                           city={answers.city}
                           state={answers.state}
                           municipalityIbgeId={answers.municipalityIbgeId}
+                          locationSource={answers.locationSource}
                           onChange={(municipality) => setAnswers((current) => ({
                             ...current,
                             city: municipality?.city ?? "",
                             state: municipality?.state ?? "",
                             municipalityIbgeId: municipality?.id ?? null,
+                            locationSource: municipality?.source ?? "",
                           }))}
                         />
                         <label className={labelClass} htmlFor="geo-coverage">
