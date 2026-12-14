@@ -16,6 +16,7 @@ import { dispatchCrmLead } from "@/lib/crm-intake.functions";
 import { GeoIntelligenceLocationField } from "@/components/site/GeoIntelligenceLocationField";
 import logoAsset from "@/assets/logo-0web.png.asset.json";
 import {
+  GEO_INTELLIGENCE_COVERAGE_OPTIONS,
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
   isGeoIntelligenceUF,
