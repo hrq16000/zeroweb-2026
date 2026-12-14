@@ -365,10 +365,14 @@ function SolucoesPage() {
                     const problems = service.problems?.slice(0, 2) ?? [];
                     const benefits = service.benefits?.slice(0, 2) ?? [];
                     return (
-                      <article
+                      <MotionReveal
                         key={service.slug}
-                        className="group grid overflow-hidden border border-[#dce6ef] bg-white shadow-[0_18px_50px_-38px_rgba(12,40,72,.45)] transition-shadow duration-300 hover:shadow-[0_28px_65px_-38px_rgba(12,40,72,.5)] lg:grid-cols-2"
+                        variant={reverse ? "left" : "right"}
+                        delay={Math.min(index * 70, 210)}
                       >
+                        <article
+                          className="group grid overflow-hidden border border-[#dce6ef] bg-white shadow-[0_18px_50px_-38px_rgba(12,40,72,.45)] transition-shadow duration-300 hover:shadow-[0_28px_65px_-38px_rgba(12,40,72,.5)] lg:grid-cols-2"
+                        >
                         <div className={`relative min-h-[250px] overflow-hidden bg-[#dceaf5] sm:min-h-[340px] ${reverse ? "lg:order-2" : ""}`}>
                           <Link
                             to="/servicos/$slug"
@@ -460,7 +464,8 @@ function SolucoesPage() {
                             />
                           </div>
                         </div>
-                      </article>
+                        </article>
+                      </MotionReveal>
                     );
                   })}
                 </div>
@@ -526,12 +531,6 @@ function SolucoesPage() {
                 className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-[#0e6eaf] px-6 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#09578e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168bd0]"
               >
                 Explorar catálogo <ArrowRight className="size-4" />
-              </Link>
-            </div>
-            <div className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
-              <span>Prefere conversar antes de escolher?</span>
-              <Link to="/contato" className="inline-flex items-center gap-2 font-semibold text-[#126eb4] hover:text-[#084b82]">
-                Conhecer os canais de contato <ArrowUpRight className="size-4" />
               </Link>
             </div>
           </section>
