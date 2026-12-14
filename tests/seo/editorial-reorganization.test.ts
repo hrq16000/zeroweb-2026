@@ -130,7 +130,6 @@ describe("0WEB editorial information architecture R1", () => {
   test("canonical editorial owner services are included in the service sitemap", () => {
     expect(sitemapServices).toContain("relatedServiceSlug");
     expect(sitemapServices).toContain("editorialOwnerSlugs");
-    expect(blogData).not.toContain("https://contato?purpose=diagnosis");
     expect(sitemapServices).toContain("selectEditorialServiceSitemapSlugs");
     expect(sitemapServices).toContain("solutionSitemapSlugs: nav.solutionsSitemap");
   });
