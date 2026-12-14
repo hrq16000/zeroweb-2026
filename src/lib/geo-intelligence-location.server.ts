@@ -4,7 +4,7 @@ import {
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
-  type GeoIntelligenceMunicipality,
+  type GeoIntelligenceLocation,
 } from "./geo-intelligence-location";
 
 const IBGE_API = "https://servicodados.ibge.gov.br/api/v1/localidades";
@@ -38,12 +38,11 @@ export async function resolveGeoIntelligenceIpHint(headers: {
   country: string | null;
   region: string | null;
   city: string | null;
-}): Promise<(GeoIntelligenceMunicipality & { source: "ip" }) | null> {
+}): Promise<GeoIntelligenceLocation | null> {
+  // City and UF come from the same Vercel GeoIP result, not independent fields.
+  // Keep the pair together and editable; do not block initial detection on a catalogue fetch.
   const hint = parseVercelGeoIntelligenceHint(headers);
-  if (!hint) return null;
-  const municipalities = await loadMunicipalities(hint.state);
-  const municipality = findExactGeoIntelligenceMunicipality(hint.city, hint.state, municipalities);
-  return municipality ? { ...municipality, source: "ip" } : null;
+  return hint ? { id: null, ...hint, source: "ip" } : null;
 }
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
