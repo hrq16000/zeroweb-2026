@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { requiresPortfolioE2E } from "../../scripts/resolve-portfolio-e2e-scope.mjs";
 
 describe("escopo E2E de portfólios no CI", () => {
   const workflow = readFileSync(".github/workflows/portfolio-gates.yml", "utf8");
@@ -30,6 +31,50 @@ describe("escopo E2E de portfólios no CI", () => {
   test("push em main preserva escopo global", () => {
     expect(workflow).toContain('if [ "${{ github.event_name }}" = "pull_request" ]');
     expect(workflow).toContain('echo "escopo E2E: ${ONLY:-global}"');
+  });
+
+  test("pula os 109 funis de clientes em PRs editoriais/GEO sem tocar no runtime dos portfólios", () => {
+    expect(requiresPortfolioE2E([
+      "docs/EDITORIAL_KNOWLEDGE_NETWORK_20261212.md",
+      "src/components/site/BlogContent.tsx",
+      "src/components/site/ServiceKnowledge.tsx",
+      "src/lib/blog-markdown.ts",
+      "src/lib/geo-campaign-links.ts",
+      "src/routes/funil-geo-intelligence-360.tsx",
+      "src/routes/posicionamento-ia.ts",
+      "src/routes/servicos.$slug.tsx",
+      "src/routes/servicos.categoria.$slug.tsx",
+      "src/routes/index.tsx",
+      ".github/workflows/portfolio-gates.yml",
+      "scripts/resolve-visual-regression-scope.mjs",
+      "tests/seo/geo-campaign-interlinking.test.ts",
+    ])).toBe(false);
+  });
+
+  test("mantém os funis completos quando muda rota, componente, cadastro ou infraestrutura compartilhada", () => {
+    for (const file of [
+      "src/routes/portfolio.dyzpromo.tsx",
+      "src/routes/portfolio.$slug.tsx",
+      "src/components/portfolio/PortfolioStandardShell.tsx",
+      "src/components/site/PortfolioUpsell.tsx",
+      "src/components/funnel/FunnelCTAButton.tsx",
+      "src/hooks/useFunnel.ts",
+      "src/lib/contact-intent.ts",
+      "src/lib/lead-intake.functions.ts",
+      "src/config/portfolio-clients.json",
+    ]) {
+      expect(requiresPortfolioE2E([file])).toBe(true);
+    }
+  });
+
+  test("falha fechada quando o diff não está disponível e mantém execução global na main", () => {
+    expect(requiresPortfolioE2E([])).toBe(true);
+    expect(workflow).toContain("PORTFOLIO_E2E_REQUIRED=true");
+    expect(workflow).toContain('echo "portfolio_e2e=$PORTFOLIO_E2E_REQUIRED"');
+  });
+
+  test("os três E2E específicos de portfólio usam o novo gate de impacto", () => {
+    expect(workflow.match(/outputs\\.portfolio_e2e == 'true'/g) ?? []).toHaveLength(3);
   });
 
   test("funil aceita CSV de slugs sem quebrar variável singular legada", () => {
