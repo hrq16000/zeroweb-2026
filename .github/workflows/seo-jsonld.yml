@@ -64,4 +64,4 @@ jobs:
           name: seo-report-${{ github.run_id }}
           path: seo-reports/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 2
