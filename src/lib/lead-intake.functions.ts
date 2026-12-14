@@ -155,6 +155,46 @@ export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
         region: getRequestHeader("x-vercel-ip-country-region") ?? null,
         city: getRequestHeader("x-vercel-ip-city") ?? null,
       });
+      if (!hint || submittedAnswers.municipalityIbgeId !== null ||
+        hint.state !== submittedAnswers.state ||
+        normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: hint.city,
+        state: hint.state,
+        municipalityIbgeId: null,
+        locationSource: "ip",
+      };
+    } else if (submittedAnswers.locationSource === "ibge" && submittedAnswers.municipalityIbgeId !== null) {
+      let municipality: GeoIntelligenceMunicipality | null;
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(
+          submittedAnswers.city,
+          submittedAnswers.state,
+        );
+      } catch {
+        return { ok: false as const, reason: "location_unavailable" as const };
+      }
+      if (!municipality || municipality.id !== submittedAnswers.municipalityIbgeId) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: municipality.city,
+        state: municipality.state,
+        municipalityIbgeId: municipality.id,
+        locationSource: "ibge",
+      };
+    } else {
+      return { ok: false as const, reason: "invalid_location" as const };
+    }
+
+    const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
+    return persistPublicLead(record);
+  });
+
 /** Only exposes availability, never the operational destination. */
 export const getInfinitoSpaWhatsAppAvailability = createServerFn({ method: "GET" })
   .handler(async () => {
