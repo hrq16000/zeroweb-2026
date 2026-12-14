@@ -42,10 +42,12 @@ A regra passa a ser obrigatória em todo portal, página, cadastro, formulário,
 **Base inspecionada:** `09f30012458f21db1c30225e46e3eea05e3e28ec`
 
 - O contrato universal já existe em `docs/CONTRATO_UNIVERSAL_LOCALIZACAO_AUTOMATICA.md` e está referenciado em `AGENTS.md`.
-- A implementação principal encontrada em `src/lib/customer-location.ts` usa GPS do dispositivo; não foi encontrada uma resolução GeoIP integrada nesse fluxo.
-- A PR #442 (`feat/location-field-ibge-phase2-20261121`) está aberta e não integrada. Ela contém `LocationField`, sugestão por IP e validação IBGE; precisa ser reconciliada com a main atual, não reconstruída do zero.
+- A detecção GeoIP já funciona em parte do produto: `src/lib/regional-hint.functions.ts` lê os cabeçalhos Vercel de país, UF e cidade; `parseVercelRegion()` rejeita país diferente de BR e UF inválida. Não lê IP bruto nem coordenadas.
+- `src/hooks/use-regional-suggestion.ts` reutiliza o sinal por seis horas em sessão. `use-service-locality.ts` prioriza localidade escolhida e depois a sugestão IP. Home e LP3 reaproveitam a cidade/UF e permitem correção; o fluxo de área do técnico também consome a sugestão. A Home/seletores usam catálogo municipal IBGE para escolha canônica.
+- A cobertura ainda não é uniforme em todos os formulários. `src/lib/customer-location.ts` e `CustomerLocationButton` são o complemento GPS, com clique ou permissão já concedida; não substituem a detecção IP. O componente não deve disparar nova permissão automaticamente.
+- A PR #442 (`feat/location-field-ibge-phase2-20261121`) está aberta e não integrada. Ela contém `LocationField`, sugestão IP e validação IBGE para outras superfícies; precisa ser reconciliada com a main atual, não reconstruída do zero.
 
-**Correção:** revisar/reaproveitar a PR #442 e alinhar o fluxo público de busca/atendimento à precedência do contrato, sem exigir GPS quando GeoIP ou contexto já resolvem município/UF.
+**Correção:** preservar o GeoIP Vercel e a sessão já existentes, completar a associação da sugestão ao município IBGE e estender o mesmo contexto às superfícies ainda manuais. Não duplicar provedores nem exigir GPS quando GeoIP/contexto já resolvem município/UF.
 
 ### PapeLemi
 
