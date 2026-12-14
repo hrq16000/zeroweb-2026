@@ -19,15 +19,17 @@ type LocationSelection = {
 type Props = {
   city: string;
   state: string;
+  municipalityIbgeId: number | null;
   onChange: (municipality: LocationSelection | null) => void;
 };
 
-export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
+export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, onChange }: Props) {
   const getLocation = useServerFn(getGeoIntelligenceLocation);
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
+  const [lookupFailed, setLookupFailed] = useState(false);
   const edited = useRef(false);
   const requestId = useRef(0);
   const onChangeRef = useRef(onChange);
@@ -53,6 +55,7 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
     edited.current = false;
     setQuery(`${municipality.city}/${municipality.state}`);
     setSuggestions([]);
+    setLookupFailed(false);
     onChangeRef.current(municipality);
   }, []);
 
@@ -82,6 +85,7 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
         if (active && currentRequest === requestId.current) {
           setSuggestions([]);
           setSearching(false);
+          setLookupFailed(true);
         }
       });
     }, 220);
@@ -96,6 +100,7 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
     edited.current = true;
     setQuery(value);
     setSuggestions([]);
+    setLookupFailed(false);
     const parsed = parseGeoIntelligenceLocationQuery(value);
     // A manually entered combined pair can proceed even if autocomplete is offline;
     // the server still validates it against IBGE before any lead is stored.
@@ -127,6 +132,13 @@ export function GeoIntelligenceLocationField({ city, state, onChange }: Props) {
         placeholder="Ex.: Curitiba/PR"
       />
       {searching && <p className="mt-1.5 text-xs text-slate-300" role="status">Localizando município…</p>}
+      {!searching && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
+        <p className="mt-1.5 text-xs text-slate-300" role="status">
+          {lookupFailed
+            ? "Catálogo temporariamente indisponível. Tente novamente."
+            : "Não encontramos essa combinação. Confira a cidade e a UF."}
+        </p>
+      )}
       {suggestions.length > 0 && (
         <ul id="geo-city-suggestions" role="listbox" className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-white/20 bg-[#13243a] p-1 shadow-xl">
           {suggestions.map((item) => (
