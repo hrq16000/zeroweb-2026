@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { posts, type BlogPost } from "@/lib/blog-data";
+import { canonicalPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogContent } from "@/components/site/BlogContent";
 import { relatedServices } from "@/lib/services-data";
 
@@ -7,9 +7,9 @@ type Props = { serviceSlug: string };
 
 function relatedKnowledge(post: BlogPost, serviceSlug: string, relatedServiceSlugs: ReadonlySet<string>) {
   const candidates = [
-    ...posts.filter((item) => item.slug !== post.slug && item.category === post.category),
-    ...posts.filter((item) => item.slug !== post.slug && item.relatedServiceSlug === post.relatedServiceSlug),
-    ...posts.filter((item) => item.slug !== post.slug && item.relatedServiceSlug && relatedServiceSlugs.has(item.relatedServiceSlug)),
+    ...canonicalPosts.filter((item) => item.slug !== post.slug && item.category === post.category),
+    ...canonicalPosts.filter((item) => item.slug !== post.slug && item.relatedServiceSlug === post.relatedServiceSlug),
+    ...canonicalPosts.filter((item) => item.slug !== post.slug && item.relatedServiceSlug && relatedServiceSlugs.has(item.relatedServiceSlug)),
   ];
   const seen = new Set<string>();
   return candidates
@@ -29,7 +29,7 @@ function relatedKnowledge(post: BlogPost, serviceSlug: string, relatedServiceSlu
 
 /** Integra os artigos versionados à página do serviço que resolve a intenção. */
 export function ServiceKnowledge({ serviceSlug }: Props) {
-  const relatedPosts = posts.filter((post) => post.relatedServiceSlug === serviceSlug);
+  const relatedPosts = canonicalPosts.filter((post) => post.relatedServiceSlug === serviceSlug);
   if (relatedPosts.length === 0) return null;
 
   const relatedServiceSlugs = new Set(relatedServices(serviceSlug, 4).map((service) => service.slug));
