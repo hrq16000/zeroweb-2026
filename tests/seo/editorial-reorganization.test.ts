@@ -111,18 +111,29 @@ describe("0WEB editorial information architecture R1", () => {
   });
 
   test("public proof surfaces contain no unverified metrics and retain only grounded commercial offers", () => {
-    expect(hero).not.toMatch(/\\+500|\\+20|95%|\\+312%|2\\.8k|R\\$\\s*99,99|72 horas/i);
-    expect(aboutPage).not.toMatch(/18\\+|300\\+|1M\\+|centenas de|em até 24 horas|desde 2006|foundingDate/i);
-    expect(thankYouContent).not.toMatch(/R\\$499\\/mês|a partir de R\\$499\\/mês|Tráfego pago a partir/i);
-    expect(portfolioIndex).not.toMatch(/\\+300% cliques no WhatsApp|Promoção R\\$ 100/i);
+    for (const claim of ["+500", "+20", "95%", "+312%", "2.8k", "R$ 99,99", "72 horas"]) {
+      expect(hero).not.toContain(claim);
+    }
+    for (const claim of ["18+", "300+", "1M+", "centenas de", "em até 24 horas", "desde 2006", "foundingDate"]) {
+      expect(aboutPage).not.toContain(claim);
+    }
+    for (const claim of ["R$499/mês", "a partir de R$499/mês", "Tráfego pago a partir"]) {
+      expect(thankYouContent).not.toContain(claim);
+    }
+    expect(portfolioIndex).not.toContain("+300% cliques no WhatsApp");
+    expect(portfolioIndex).not.toContain("Promoção R$ 100");
     expect(socialProof).toContain("data?.items ?? []");
     expect(socialProof).toContain("sem evento real, não existe prova social para exibir");
     expect(localPageEnrichment).toContain("nada de métrica, depoimento ou resultado inventado");
-    expect(cityCwb + cityBh + localPageEnrichment).not.toMatch(/\\+287%|\\+312%|ROI 4,8x|ROI 5,2x|Top 3/i);
+    for (const claim of ["+287%", "+312%", "ROI 4,8x", "ROI 5,2x", "Top 3"]) {
+      expect(cityCwb + cityBh + localPageEnrichment).not.toContain(claim);
+    }
     expect(casesPage).toContain("não comprova contratação comercial");
-    expect(portfolioAuthority).toContain("não de um contrato pago ou ROI");
+    expect(portfolioAuthority).toContain("not of a paid contract or ROI");
     expect(portfolioCatalog).not.toContain("Nota 5,0 no Google");
-    expect(servicesData).not.toMatch(/4x maior|Topo do Google|60-90 dias|R\\$ 3\\.000\\/mês|50\\.000 pessoas por dia|120 vezes por dia|Performance 95\\+/i);
+    for (const claim of ["4x maior", "Topo do Google", "60-90 dias", "R$ 3.000/mês", "50.000 pessoas por dia", "120 vezes por dia", "Performance 95+"]) {
+      expect(servicesData).not.toContain(claim);
+    }
     expect(servicesData).toContain("R$499 à vista.");
     expect(socialMediaOffers).toContain("4 artes estáticas por R$ 150/mês");
   });
