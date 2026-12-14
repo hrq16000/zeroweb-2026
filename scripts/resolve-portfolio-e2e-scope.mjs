@@ -49,13 +49,9 @@ function normalize(file) {
 export function requiresPortfolioE2E(files) {
   const changed = [...(files ?? [])].map(normalize).filter(Boolean);
   if (changed.length === 0) return true;
-  return changed.some((file) =>
-    REQUIRED_PREFIXES.some((prefix) =>
-      prefix.endsWith("/") || prefix.includes("*")
-        ? file.startsWith(prefix.replace("*", ""))
-        : file === prefix || file.startsWith(prefix),
-    ),
-  );
+  return changed.some((file) => REQUIRED_PREFIXES.some((prefix) =>
+    file === prefix || file.startsWith(prefix),
+  ));
 }
 
 const invokedAsScript =
@@ -63,6 +59,6 @@ const invokedAsScript =
   pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
 
 if (invokedAsScript) {
-  const files = readFileSync(0, "utf8").split(/\\r?\\n/);
+  const files = readFileSync(0, "utf8").split(/\r?\n/);
   process.stdout.write(requiresPortfolioE2E(files) ? "true" : "false");
 }
