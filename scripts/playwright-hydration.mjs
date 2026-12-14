@@ -94,8 +94,12 @@ try {
       await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
       await page.getByRole("button", { name: "Continuar" }).click();
 
-      await page.locator("#geo-city").fill("Curitiba");
-      await page.locator("#geo-state").fill("PR");
+      await page.locator("#geo-city").fill("Curitiba/PR");
+      await page.waitForFunction(
+        () => document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902",
+        undefined,
+        { timeout: 15_000 },
+      );
       await page.getByRole("button", { name: "Continuar" }).click();
 
       await page.locator("#geo-question").fill("Quem oferece este serviço em Curitiba?");
