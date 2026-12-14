@@ -128,7 +128,7 @@ describe("0WEB editorial information architecture R1", () => {
     for (const claim of ["+287%", "+312%", "ROI 4,8x", "ROI 5,2x", "Top 3"]) {
       expect(cityCwb + cityBh + localPageEnrichment).not.toContain(claim);
     }
-    expect(casesPage).toContain("não comprova contratação comercial");
+    expect(casesPage).toContain("não provas de contratação, faturamento ou ranking");
     expect(portfolioAuthority).toContain("not of a paid contract or ROI");
     expect(portfolioCatalog).not.toContain("Nota 5,0 no Google");
     for (const claim of ["4x maior", "Topo do Google", "60-90 dias", "R$ 3.000/mês", "50.000 pessoas por dia", "120 vezes por dia", "Performance 95+"]) {
