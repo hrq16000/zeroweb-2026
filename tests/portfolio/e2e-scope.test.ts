@@ -15,7 +15,8 @@ describe("escopo E2E de portfólios no CI", () => {
 
   test("navegação institucional pula somente os E2E de funil específicos de portfólio", () => {
     expect(workflow).toContain('echo "nav_only=$NAVIGATION_ONLY"');
-    expect(workflow).toContain("if: steps.e2e-scope.outputs.nav_only != 'true'");
+    expect(workflow).toContain("outputs.nav_only != 'true'");
+    expect(workflow).toContain("outputs.portfolio_e2e == 'true'");
   });
 
   test("PWE-only pula popups/funis individuais e limita a regressão visual às superfícies institucionais", () => {
