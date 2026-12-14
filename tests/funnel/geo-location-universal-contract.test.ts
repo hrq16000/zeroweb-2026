@@ -13,6 +13,8 @@ const dynamicFunnels = source("src/lib/dynamic-funnel.functions.ts");
 const geoLead = source("src/lib/lead-intake.functions.ts");
 const portfolioDialog = source("src/components/site/PortfolioHostLeadDialog.tsx");
 const portfolioLead = source("src/lib/portfolio-host-leads.functions.ts");
+const visitorFunnel = source("src/lib/visitor-funnel.functions.ts");
+const geoBusinessFunnel = source("src/routes/funil-geo-intelligence-360.tsx");
 
 describe("0WEB universal municipality and UF contract", () => {
   test("the provider is mounted at the root shell, including routes outside GlobalAppShell", () => {
@@ -32,7 +34,8 @@ describe("0WEB universal municipality and UF contract", () => {
       provider.indexOf("const setManualLocation"),
     );
     expect(mountEffect).not.toContain("requestGps");
-    expect(provider).toContain('if (status !== "resolved" || location) return null;');
+    expect(provider).toContain('if (status !== "resolved" || locationRef.current) return null;');
+    expect(provider).toContain("selectionVersion.current !== versionAtStart");
     expect(geoField).toContain("onClick={() => void handleGpsFallback()}");
     expect(contactForm).toContain('!location && locationStatus === "resolved"');
   });
@@ -59,9 +62,34 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(portfolioLead).toContain("municipality.id !== data.municipalityIbgeId");
   });
 
-  test("manual municipality selections are persisted in the root context across route changes", () => {
+  test("manual municipality selections update visitor context only for visitor-scoped fields", () => {
+    expect(geoField).toContain('locationScope === "visitor"');
     expect(geoField).toContain("setManualLocation(municipality)");
     expect(geoField).toContain('onChangeRef.current({ ...municipality, source: "manual" })');
+    expect(geoBusinessFunnel).toContain('locationScope="business"');
+  });
+
+  test("the contact form exposes a canonical manual correction path", () => {
+    expect(contactForm).toContain("<GeoIntelligenceLocationField");
+    expect(contactForm).toContain("onChange={setSelectedLocation}");
+    expect(contactForm).toContain("geo_municipality_ibge_id: verifiedLocation?.id");
+  });
+
+  test("GPS cannot replace a newer manual edit inside the location field", () => {
+    expect(geoField).toContain("interactionVersion.current !== interactionAtStart");
+    expect(geoField).toContain("showGpsFallback");
+  });
+
+  test("choice-based locality questions only receive values present in their configured options", () => {
+    expect(source("src/lib/geo-intelligence-location.ts")).toContain('question.type === "radio" || question.type === "select"');
+    expect(source("src/lib/geo-intelligence-location.test.ts")).toContain("matches a detected city to the configured value");
+  });
+
+  test("direct funnel sessions are enriched after asynchronous GeoIP resolution", () => {
+    expect(funnelRunner).toContain("setSessionReady(true)");
+    expect(funnelRunner).toContain("geo_location:");
+    expect(visitorFunnel).toContain("patch.origin_snapshot =");
+    expect(visitorFunnel).toContain("patch.city_slug = data.geo_location.city_slug");
   });
 
   test("business locality remains editable and the Chilean portfolio keeps its manual city field", () => {

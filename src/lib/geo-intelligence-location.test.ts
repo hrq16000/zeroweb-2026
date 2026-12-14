@@ -120,6 +120,55 @@ describe("universal locality context for dynamic forms", () => {
     ], detected)).toEqual({ service_city: "Curitiba/PR" });
   });
 
+  it("matches a detected city to the configured value of a radio question", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "radio",
+      options: [
+        { value: "pinhais", label: "Pinhais" },
+        { value: "curitiba", label: "Curitiba" },
+        { value: "confirmar", label: "Confirmar" },
+      ],
+    }], detected)).toEqual({ cidade: "curitiba" });
+  });
+
+  it("leaves choice questions unanswered when no unique canonical option matches", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "select",
+      options: [
+        { value: "pinhais", label: "Pinhais" },
+        { value: "confirmar", label: "Confirmar" },
+      ],
+    }], detected)).toEqual({});
+  });
+
+  it("matches UF select options by code or official state name", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      {
+        key: "uf",
+        label: "Estado/UF",
+        type: "select",
+        options: [
+          { value: "SP", label: "São Paulo" },
+          { value: "PR", label: "Paraná" },
+        ],
+      },
+    ], detected)).toEqual({ cidade: "Curitiba", uf: "PR" });
+  });
+
+  it("does not guess a municipality for multi-select checkbox questions", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "checkbox",
+      options: [{ value: "curitiba", label: "Curitiba" }],
+    }], detected)).toEqual({});
+  });
+
   it("fills a missing UF only when an explicit city matches the detected municipality", () => {
     expect(buildGeoIntelligenceLocationPrefill([
       { key: "cidade", label: "Cidade" },

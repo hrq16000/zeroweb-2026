@@ -28,6 +28,9 @@ type Props = {
   label?: string;
   placeholder?: string;
   variant?: "dark" | "light";
+  /** Business territory may be prefilled from the visitor but must not replace visitor context. */
+  locationScope?: "visitor" | "business";
+  showGpsFallback?: boolean;
 };
 
 const optionId = (fieldId: string, id: number) => `${fieldId}-option-${id}`;
@@ -42,6 +45,8 @@ export function GeoIntelligenceLocationField({
   label = "Cidade principal *",
   placeholder = "Ex.: Curitiba/PR",
   variant = "dark",
+  locationScope = "visitor",
+  showGpsFallback = true,
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
   const { location, status: locationStatus, setManualLocation, requestGpsFallback } = useGeoLocation();
@@ -52,6 +57,7 @@ export function GeoIntelligenceLocationField({
   const [activeIndex, setActiveIndex] = useState(-1);
   const [gpsPending, setGpsPending] = useState(false);
   const edited = useRef(false);
+  const interactionVersion = useRef(0);
   const autoDetected = useRef<GeoIntelligenceLocation | null>(
     locationSource === "ip" && city && state && municipalityIbgeId
       ? { id: municipalityIbgeId, city, state, source: "ip" }
@@ -84,21 +90,24 @@ export function GeoIntelligenceLocationField({
       id: location.id,
       city: location.city,
       state: location.state,
-      source: location.source === "ip" ? "ip" : "ibge",
+      source: location.source === "ip" ? "ip" : location.source === "manual" ? "manual" : "ibge",
     });
   }, [city, state, location]);
 
   const selectMunicipality = useCallback((municipality: GeoIntelligenceMunicipality) => {
+    interactionVersion.current += 1;
     edited.current = false;
-    setQuery(`${municipality.city}/${municipality.state}`);
+    autoDetected.current = null;
+    setQuery(municipality.city + "/" + municipality.state);
     setSuggestions([]);
     setActiveIndex(-1);
     setLookupFailed(false);
-    // Persist the visitor's explicit catalogue choice in the root context so route
-    // changes and remounts cannot replace it with a later GeoIP response.
-    setManualLocation(municipality);
+    if (locationScope === "visitor") {
+      // Only a visitor-locality choice may update the session-wide visitor context.
+      setManualLocation(municipality);
+    }
     onChangeRef.current({ ...municipality, source: "manual" });
-  }, [setManualLocation]);
+  }, [locationScope, setManualLocation]);
 
   useEffect(() => {
     if (!edited.current || query.trim().length < 2) {
@@ -139,6 +148,7 @@ export function GeoIntelligenceLocationField({
   }, [query, selectMunicipality]);
 
   function handleEdit(value: string) {
+    interactionVersion.current += 1;
     const parsed = parseGeoIntelligenceLocationQuery(value);
     const detected = autoDetected.current;
     if (detected && parsed.state === detected.state &&
@@ -166,6 +176,7 @@ export function GeoIntelligenceLocationField({
 
   async function handleGpsFallback() {
     if (location || locationStatus !== "resolved" || gpsPending || (city && state)) return;
+    const interactionAtStart = interactionVersion.current;
     const previousQuery = query;
     const wasEdited = edited.current;
     edited.current = false;
@@ -174,8 +185,10 @@ export function GeoIntelligenceLocationField({
     setGpsPending(true);
     try {
       const detected = await requestGpsFallback();
+      // A manual edit/selection made while GPS or IBGE lookup was pending wins.
+      if (interactionVersion.current !== interactionAtStart) return;
       if (detected) {
-        setQuery(`${detected.city}/${detected.state}`);
+        setQuery(detected.city + "/" + detected.state);
         onChangeRef.current({
           id: detected.id,
           city: detected.city,
@@ -255,7 +268,7 @@ export function GeoIntelligenceLocationField({
           Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
         </p>
       )}
-      {locationStatus === "resolved" && !location && !city && !state && (
+      {showGpsFallback && locationStatus === "resolved" && !location && !city && !state && (
         <button
           type="button"
           onClick={() => void handleGpsFallback()}

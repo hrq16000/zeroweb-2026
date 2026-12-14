@@ -60,12 +60,14 @@ export function PortfolioHostLeadDialog({
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setCity("");
+      setLocation(null);
+      return;
+    }
     startedAtRef.current = Date.now();
     setStatus("idle");
     setError(null);
-    setCity("");
-    setLocation(null);
     trackEvent("host_lead_form_open", { slug: slug ?? "", event_category: "engagement" });
     const first = cardRef.current?.querySelector<HTMLInputElement>("input");
     first?.focus();

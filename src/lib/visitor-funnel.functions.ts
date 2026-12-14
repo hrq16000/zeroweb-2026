@@ -69,8 +69,17 @@ const updateStatus = z.enum([
   "abandoned",
 ]);
 
+const geoLocationSchema = z.object({
+  city_slug: z.string().min(1).max(120),
+  geo_city: z.string().min(1).max(120),
+  geo_region: z.string().min(2).max(20),
+  geo_municipality_ibge_id: z.number().int().positive(),
+  geo_source: z.enum(["ip", "manual", "gps"]),
+}).strict();
+
 const updateSchema = z.object({
   session_id: z.string().min(4).max(120),
+  geo_location: geoLocationSchema.optional(),
   status: updateStatus.optional(),
   partial_answers: z.record(z.string(), z.unknown()).optional(),
   cart_snapshot_final: z.array(z.record(z.string(), z.unknown())).max(50).optional(),
@@ -190,6 +199,23 @@ export const updateVisitorFunnelSession = createServerFn({ method: "POST" })
     if (data.cart_snapshot_final) patch.cart_snapshot_final = data.cart_snapshot_final;
     if (typeof data.last_step === "number") patch.last_step = data.last_step;
     if (data.protocol) patch.protocol = data.protocol;
+    if (data.geo_location) {
+      const { data: existing, error: readError } = await supabaseAdmin
+        .from("visitor_funnel_sessions" as never)
+        .select("origin_snapshot")
+        .eq("session_id", data.session_id)
+        .maybeSingle();
+      if (readError) {
+        console.error("[updateVisitorFunnelSession] origin read error", readError.message);
+        return { ok: false as const, error: readError.message };
+      }
+      const rawOrigin = (existing as { origin_snapshot?: unknown } | null)?.origin_snapshot;
+      const existingOrigin = rawOrigin && typeof rawOrigin === "object" && !Array.isArray(rawOrigin)
+        ? rawOrigin as Record<string, unknown>
+        : {};
+      patch.origin_snapshot = { ...existingOrigin, ...data.geo_location };
+      patch.city_slug = data.geo_location.city_slug;
+    }
 
     const now = new Date().toISOString();
     if (data.status === "funnel_started") patch.started_at = now;

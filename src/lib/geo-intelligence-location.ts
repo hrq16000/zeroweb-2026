@@ -172,6 +172,8 @@ export function suggestGeoIntelligenceMunicipalities(
 export type GeoIntelligenceLocationQuestion = {
   key: string;
   label?: string;
+  type?: string;
+  options?: Array<{ value: string; label?: string }>;
 };
 
 export type GeoIntelligenceLocationAnswerPair = {
@@ -215,6 +217,33 @@ function isStateLocationQuestion(question: GeoIntelligenceLocationQuestion): boo
     (/\b(uf|estado)\b/.test(label) && !/estado civil/.test(label));
 }
 
+function normalizeLocationOptionToken(value: string): string {
+  return normalizeGeoIntelligenceText(value).replace(/[^a-z0-9]/g, "");
+}
+
+function stateNameForUF(state: string): string | null {
+  return Object.entries(GEO_INTELLIGENCE_STATE_NAMES).find(([, uf]) => uf === state)?.[0] ?? null;
+}
+
+function resolveLocationQuestionValue(
+  question: GeoIntelligenceLocationQuestion | undefined,
+  aliases: string[],
+  fallback: string,
+): string | null {
+  if (!question) return fallback;
+  if (question.type === "checkbox") return null;
+  if (question.type === "radio" || question.type === "select") {
+    const expected = new Set(aliases.map(normalizeLocationOptionToken).filter(Boolean));
+    const matches = (question.options ?? []).filter((option) =>
+      expected.has(normalizeLocationOptionToken(option.value)) ||
+      expected.has(normalizeLocationOptionToken(option.label ?? "")),
+    );
+    const values = [...new Set(matches.map((option) => option.value))];
+    return values.length === 1 ? values[0] : null;
+  }
+  return fallback;
+}
+
 export function findGeoIntelligenceLocationFields(questions: GeoIntelligenceLocationQuestion[]) {
   const combinedKeys: string[] = [];
   const cityKeys: string[] = [];
@@ -249,11 +278,15 @@ export function buildGeoIntelligenceLocationPrefill(
   existingAnswers: Record<string, unknown> = {},
 ): Record<string, string> {
   const fields = findGeoIntelligenceLocationFields(questions);
+  const questionByKey = new Map(questions.map((question) => [question.key, question]));
   const result: Record<string, string> = {};
-  const combined = `${location.city}/${location.state}`;
+  const combined = location.city + "/" + location.state;
+  const stateName = stateNameForUF(location.state);
 
   for (const key of fields.combinedKeys) {
-    if (existingCityMatchesLocation(existingAnswers[key], location)) result[key] = combined;
+    if (!existingCityMatchesLocation(existingAnswers[key], location)) continue;
+    const value = resolveLocationQuestionValue(questionByKey.get(key), [combined, location.city], combined);
+    if (value !== null) result[key] = value;
   }
 
   for (const cityKey of fields.cityKeys) {
@@ -266,10 +299,18 @@ export function buildGeoIntelligenceLocationPrefill(
       !existingStateMatchesLocation(existingState, location)) continue;
 
     if (stateKey) {
-      if (typeof existingCity !== "string" || !existingCity.trim()) result[cityKey] = location.city;
-      if (typeof existingState !== "string" || !existingState.trim()) result[stateKey] = location.state;
+      if (typeof existingCity !== "string" || !existingCity.trim()) {
+        const value = resolveLocationQuestionValue(questionByKey.get(cityKey), [location.city], location.city);
+        if (value !== null) result[cityKey] = value;
+      }
+      if (typeof existingState !== "string" || !existingState.trim()) {
+        const aliases = stateName ? [location.state, stateName] : [location.state];
+        const value = resolveLocationQuestionValue(questionByKey.get(stateKey), aliases, location.state);
+        if (value !== null) result[stateKey] = value;
+      }
     } else {
-      result[cityKey] = combined;
+      const value = resolveLocationQuestionValue(questionByKey.get(cityKey), [combined, location.city], combined);
+      if (value !== null) result[cityKey] = value;
     }
   }
 

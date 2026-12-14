@@ -9,6 +9,7 @@ import { ThankYouModal } from "@/components/site/ThankYouModal";
 import { getLeadAttribution, attributionToEventParams } from "@/lib/lead-attribution";
 import { saveAttributionSnapshot } from "@/lib/lead-attribution-snapshot";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { GeoIntelligenceLocationField, type GeoIntelligenceLocationSelection } from "@/components/site/GeoIntelligenceLocationField";
 import { GpsConsentModal, getStoredGpsDecision } from "@/components/site/GpsConsentModal";
 
 const schema = z.object({
@@ -46,6 +47,8 @@ export function ContactFormWhatsApp({
   const [sent, setSent] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const { location, status: locationStatus, requestGpsFallback } = useGeoLocation();
+  const [selectedLocation, setSelectedLocation] = useState<GeoIntelligenceLocationSelection | null>(null);
+  const verifiedLocation = selectedLocation?.id ? selectedLocation : null;
   const [gpsStatus, setGpsStatus] = useState<"idle" | "asking" | "ok" | "denied">("idle");
   const [gpsConsentOpen, setGpsConsentOpen] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -54,6 +57,14 @@ export function ContactFormWhatsApp({
   const performGps = async () => {
     setGpsStatus("asking");
     const detected = await requestGpsFallback();
+    if (detected) {
+      setSelectedLocation({
+        id: detected.id,
+        city: detected.city,
+        state: detected.state,
+        source: "ibge",
+      });
+    }
     setGpsStatus(detected ? "ok" : "denied");
   };
 
@@ -124,15 +135,15 @@ export function ContactFormWhatsApp({
               utm_content: attr.utm_content,
               gclid: attr.gclid,
               fbclid: attr.fbclid,
-              geo_city: location?.city,
-              geo_region: location?.state,
-              geo_country: location ? "BR" : undefined,
-              geo_municipality_ibge_id: location?.id,
-              geo_source: location?.source,
+              geo_city: verifiedLocation?.city,
+              geo_region: verifiedLocation?.state,
+              geo_country: verifiedLocation ? "BR" : undefined,
+              geo_municipality_ibge_id: verifiedLocation?.id ?? undefined,
+              geo_source: verifiedLocation?.source,
             },
           });
           const ctaUrl = `${ORIGIN}${content.finalCtaTo}`;
-          const loc = location ? `${location.city}/${location.state}` : "";
+          const loc = verifiedLocation ? verifiedLocation.city + "/" + verifiedLocation.state : "";
           const interest = defaultMessage.replace(/\.$/, "");
           const lines = [
             `Olá! Sou ${d.name}.`,
@@ -204,21 +215,35 @@ export function ContactFormWhatsApp({
             <p id="cf-message-err" className="mt-1 text-xs text-destructive">{errors.message}</p>
           )}
         </div>
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-primary" />
-            {location
-              ? <>Região <strong className="text-foreground">{location.city}/{location.state}</strong></>
-              : locationStatus === "resolving"
-                ? <>Detectando município e UF…</>
-                : <>Localização não detectada</>}
-            {location?.source === "gps" && <span className="ml-1 text-emerald-600">· confirmado por GPS</span>}
-          </span>
-          {!location && locationStatus === "resolved" && gpsStatus !== "ok" && (
-            <button type="button" onClick={askGps} className="underline hover:text-primary" aria-label="Confirmar localização por GPS">
-              {gpsStatus === "asking" ? "Localizando…" : "Confirmar por GPS"}
-            </button>
-          )}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-primary" />
+              {verifiedLocation
+                ? <>Região <strong className="text-foreground">{verifiedLocation.city}/{verifiedLocation.state}</strong></>
+                : locationStatus === "resolving"
+                  ? <>Detectando município e UF…</>
+                  : <>Selecione seu município e UF</>}
+              {gpsStatus === "ok" && verifiedLocation && <span className="ml-1 text-emerald-600">· confirmado por GPS</span>}
+            </span>
+            {!location && locationStatus === "resolved" && gpsStatus !== "ok" && (
+              <button type="button" onClick={askGps} className="underline hover:text-primary" aria-label="Confirmar localização por GPS">
+                {gpsStatus === "asking" ? "Localizando…" : "Confirmar por GPS"}
+              </button>
+            )}
+          </div>
+          <GeoIntelligenceLocationField
+            id="cf-city"
+            label="Sua cidade e UF"
+            placeholder="Ex.: Curitiba/PR"
+            variant="light"
+            city={selectedLocation?.id ? selectedLocation.city : ""}
+            state={selectedLocation?.id ? selectedLocation.state : ""}
+            municipalityIbgeId={selectedLocation?.id ?? null}
+            locationSource={selectedLocation?.source ?? ""}
+            onChange={setSelectedLocation}
+            showGpsFallback={false}
+          />
         </div>
         {requireConsent && (
           <div className="pt-1">

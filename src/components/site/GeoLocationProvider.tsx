@@ -84,6 +84,9 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
   const [location, setLocation] = useState<SharedGeoLocation | null>(null);
   const [status, setStatus] = useState<"resolving" | "resolved">("resolving");
   const manualOverride = useRef(false);
+  const locationRef = useRef<SharedGeoLocation | null>(location);
+  const selectionVersion = useRef(0);
+  locationRef.current = location;
   const getLocationRef = useRef(getLocation);
   const searchRef = useRef(searchMunicipalities);
   getLocationRef.current = getLocation;
@@ -93,6 +96,7 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     const stored = readStoredLocation();
     if (stored) {
       manualOverride.current = true;
+      locationRef.current = stored;
       setLocation(stored);
       setStatus("resolved");
       return;
@@ -102,11 +106,14 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     void getLocationRef.current()
       .then((detected) => {
         if (!active || manualOverride.current) return;
-        setLocation(detected ? { ...detected, source: "ip" } : null);
+        const next: SharedGeoLocation | null = detected ? { ...detected, source: "ip" } : null;
+        locationRef.current = next;
+        setLocation(next);
         setStatus("resolved");
       })
       .catch(() => {
         if (!active || manualOverride.current) return;
+        locationRef.current = null;
         setLocation(null);
         setStatus("resolved");
       });
@@ -118,7 +125,9 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
 
   const setManualLocation = useCallback((municipality: GeoIntelligenceMunicipality) => {
     const next: SharedGeoLocation = { ...municipality, source: "manual" };
+    selectionVersion.current += 1;
     manualOverride.current = true;
+    locationRef.current = next;
     persistLocation(next);
     setLocation(next);
     setStatus("resolved");
@@ -126,17 +135,22 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
 
   const requestGpsFallback = useCallback(async (): Promise<SharedGeoLocation | null> => {
     // GPS is never requested automatically and cannot replace an existing selection.
-    if (status !== "resolved" || location) return null;
+    if (status !== "resolved" || locationRef.current) return null;
+    const versionAtStart = selectionVersion.current;
     const gps = await requestGpsThenFallback(null);
+    if (selectionVersion.current !== versionAtStart || locationRef.current) return null;
     const state = normalizeGeoIntelligenceUF(gps?.stateCode ?? gps?.region ?? null);
     if (!gps?.city || !state || !isBrazil(gps.country)) return null;
 
     try {
-      const matches = await searchRef.current({ data: { query: `${gps.city}/${state}` } });
+      const matches = await searchRef.current({ data: { query: gps.city + "/" + state } });
+      if (selectionVersion.current !== versionAtStart || locationRef.current) return null;
       const municipality = findExactGeoIntelligenceMunicipality(gps.city, state, matches);
       if (!municipality) return null;
       const next: SharedGeoLocation = { ...municipality, source: "gps" };
+      selectionVersion.current += 1;
       manualOverride.current = true;
+      locationRef.current = next;
       persistLocation(next);
       setLocation(next);
       setStatus("resolved");
@@ -144,7 +158,7 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     } catch {
       return null;
     }
-  }, [location, status]);
+  }, [status]);
 
   return (
     <GeoLocationContext.Provider value={{ location, status, setManualLocation, requestGpsFallback }}>

@@ -150,9 +150,13 @@ export function FunnelRunner({
   const [startedAt] = useState(() => new Date().toISOString());
   const [funnelSessionId] = useState<string>(() => newFunnelSessionId());
   const [sessionStarted, setSessionStarted] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
   const autoLocationKeys = useRef(new Set<string>());
   const editedAnswerKeys = useRef(new Set<string>());
   const sessionCreated = useRef(false);
+  const geoEnrichmentKeyRef = useRef<string | null>(null);
+  const geoEnrichmentQueuedRef = useRef(new Set<string>());
+  const geoEnrichmentQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   // GeoIP preenche apenas campos municipais vazios; respostas explícitas e edições do visitante prevalecem.
   useEffect(() => {
@@ -227,10 +231,48 @@ export function FunnelRunner({
         technical_context: collectTechnicalContext(),
         cart_snapshot_open: cartSnap.length ? cartSnap : undefined,
       },
+    }).then((result) => {
+      if (result.ok) setSessionReady(true);
+      else console.warn("[FunnelRunner] visitor funnel session was not created", result);
     }).catch((err) => {
       console.warn("[FunnelRunner] createVisitorFunnelSession failed", err);
     });
   }, [createSession, funnel.slug, funnelSessionId, geoLocation, context]);
+
+  // GeoIP can resolve after a direct funnel visit has already created its session.
+  // Enrich the existing origin snapshot without replacing page attribution or answers.
+  useEffect(() => {
+    if (!sessionReady || !geoLocation) return;
+    const citySlug = slugifyGeo(geoLocation.city);
+    if (!citySlug) return;
+    const key = [geoLocation.id, geoLocation.state, geoLocation.source].join(":");
+    if (geoEnrichmentKeyRef.current === key || geoEnrichmentQueuedRef.current.has(key)) return;
+
+    geoEnrichmentQueuedRef.current.add(key);
+    geoEnrichmentQueueRef.current = geoEnrichmentQueueRef.current.then(async () => {
+      try {
+        if (geoEnrichmentKeyRef.current === key) return;
+        const result = await updateSession({
+          data: {
+            session_id: funnelSessionId,
+            geo_location: {
+              city_slug: citySlug,
+              geo_city: geoLocation.city,
+              geo_region: geoLocation.state,
+              geo_municipality_ibge_id: geoLocation.id,
+              geo_source: geoLocation.source,
+            },
+          },
+        });
+        if (result.ok) geoEnrichmentKeyRef.current = key;
+        else console.warn("[FunnelRunner] geo session enrichment failed", result);
+      } catch (err) {
+        console.warn("[FunnelRunner] geo session enrichment failed", err);
+      } finally {
+        geoEnrichmentQueuedRef.current.delete(key);
+      }
+    });
+  }, [sessionReady, geoLocation, updateSession, funnelSessionId]);
 
 
 
