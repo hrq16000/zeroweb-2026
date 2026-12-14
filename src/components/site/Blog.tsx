@@ -18,17 +18,17 @@ export function coverForCategory(cat: string): string {
 export function Blog() {
   const featured = canonicalPosts.slice(0, 6);
   return (
-    <section id="blog" className="py-24 bg-surface">
+    <section id="conteudo" className="py-24 bg-surface">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex items-end justify-between flex-wrap gap-6">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Blog</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Guias e orientações</p>
             <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold">
               Conteúdo que <span className="text-gradient">faz crescer.</span>
             </h2>
           </div>
-          <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-            Ver todos os artigos <ArrowUpRight className="w-4 h-4" />
+          <Link to="/servicos" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+            Ver todos os serviços e guias <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -36,8 +36,7 @@ export function Blog() {
           {featured.map((p) => (
             <Link
               key={p.slug}
-              to="/blog/$slug"
-              params={{ slug: p.slug }}
+              to={p.relatedServiceSlug ? `/servicos/${p.relatedServiceSlug}#guia-${p.slug}` : "/servicos"}
               className="group rounded-3xl bg-background border border-border overflow-hidden hover:shadow-elegant transition"
             >
               <div className="aspect-[16/10] relative overflow-hidden bg-muted">
