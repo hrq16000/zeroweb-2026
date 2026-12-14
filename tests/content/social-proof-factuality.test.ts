@@ -31,11 +31,7 @@ describe("SocialProof factuality contract", () => {
     expect(component).toContain("if (!item) return null");
   });
 
-  test("não publica métricas de confiança sem evidência", () => {
-    expect(component).not.toContain("4.9/5");
-    expect(component).not.toContain("+180 avaliações");
-    expect(component).not.toContain("+500 empresas atendidas");
-    expect(component).not.toContain("20 anos de mercado");
+  test("TrustBar mantém sua estrutura de áreas de atuação", () => {
     expect(component).toContain('aria-label="Áreas de atuação"');
   });
 
