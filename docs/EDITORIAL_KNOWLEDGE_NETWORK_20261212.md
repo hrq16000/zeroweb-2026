@@ -30,6 +30,17 @@ Cada guia canônico é incorporado à página proprietária com âncora estável
 - Preços e condições comerciais só podem ser divulgados quando constarem na oferta aprovada e vigente. Fee, mídia, produção e terceiros devem permanecer discriminados.
 - A regra editorial proíbe publicar depoimentos, métricas, clientes, certificações ou resultados sem evidência identificável e autorização adequada.
 
+## Prova social e afirmações comerciais — auditoria R5 (14/12/2026)
+
+- **Home:** removidos contadores de projetos, anos de mercado, aprovação, crescimento de tráfego, leads e preço/prazo genérico sem fonte. O hero agora descreve capacidades e encaminha para proposta com escopo.
+- **Sobre:** removidas quantidades de projetos/leads, tempo de mercado e prazo fixo de diagnóstico sem evidência. O JSON-LD não declara foundingDate sem fonte documental.
+- **Prova social flutuante:** mantém somente eventos reais retornados pelo feed do servidor; não existe fallback com nomes, avaliações ou compras fabricadas.
+- **Pós-conversão:** removidas referências de preço mensal e resultado comercial sem vínculo com oferta vigente. O preço único do Site Express permanece alinhado ao catálogo do serviço.
+- **Portfólio e cases:** removido o percentual de cliques atribuído a um projeto sem evidência; a página de cases explicita que demonstrações e referências não comprovam contrato, faturamento ou ROI. Rating sem fonte foi removido do catálogo.
+- **Páginas locais:** o enriquecimento usa dados do bairro e projetos publicados com correspondência geográfica estrita; não gera cases, depoimentos ou resultados sintéticos.
+- **Catálogo de serviços:** removidas promessas de conversão multiplicada, topo do Google, prazo de resultado SEO, verba mínima universal e alcance/frequência de mídia sem relatório do veículo. Preços de ofertas explícitas, especificações de produto e entregáveis contratados permanecem separados de resultados de marketing.
+- **Gate:** os testes estáticos verificam as superfícies públicas auditadas e preservam explicitamente ofertas comerciais existentes para evitar que a regra remova preços ou especificações legítimas.
+
 ## Renderização e interligação
 
 - O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
