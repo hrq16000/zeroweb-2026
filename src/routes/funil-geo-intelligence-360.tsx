@@ -214,8 +214,15 @@ function GeoIntelligenceFunnelPage() {
       return;
     }
 
+    const validCoverage = ["nacional", "local", "regional", "internacional"]
+      .find((value) => value === answers.coverage);
+    if (!validCoverage) {
+      setError("Selecione a abrangência de atendimento.");
+      return;
+    }
     const submittedAnswers = {
       ...answers,
+      coverage: validCoverage as "nacional" | "local" | "regional" | "internacional",
       municipalityIbgeId: answers.locationSource === "ip" ? null : answers.municipalityIbgeId,
       locationSource: answers.locationSource,
       consent: true as const,
