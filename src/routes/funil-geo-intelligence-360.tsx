@@ -124,8 +124,8 @@ function GeoIntelligenceFunnelPage() {
       { label: "Segmento", value: answers.segment, max: 160 },
       { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
     ])) return false;
-    if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !answers.coverage)) {
-      setError("Selecione uma cidade com sua UF correspondente e informe a abrangência de atendimento.");
+    if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !answers.municipalityIbgeId || !answers.coverage)) {
+      setError("Selecione uma cidade e UF compatíveis na lista oficial, e informe a abrangência de atendimento.");
       document.getElementById("geo-city")?.focus();
       return false;
     }
@@ -372,6 +372,7 @@ function GeoIntelligenceFunnelPage() {
                         <GeoIntelligenceLocationField
                           city={answers.city}
                           state={answers.state}
+                          municipalityIbgeId={answers.municipalityIbgeId}
                           onChange={(municipality) => setAnswers((current) => ({
                             ...current,
                             city: municipality?.city ?? "",
