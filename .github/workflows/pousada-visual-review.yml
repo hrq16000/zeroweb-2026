@@ -17,21 +17,27 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install chromium --with-deps
+      - run: bunx playwright install chromium
       - name: Capturas e abertura do funil sem envio
         run: |
           mkdir review
-          bun run dev --host 127.0.0.1 --port 5173 > /tmp/pousada-vite.log 2>&1 &
+          bunx vite dev --host 127.0.0.1 --port 5173 > /tmp/pousada-vite.log 2>&1 &
           trap 'kill $! || true' EXIT
-          curl --retry 30 --retry-delay 2 --retry-connrefused -sS -o /dev/null http://127.0.0.1:5173/
+          curl --retry 30 --retry-delay 2 --retry-connrefused -sS -o /dev/null http://127.0.0.1:5173/@vite/client
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
           const browser = await chromium.launch();
           try {
             for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
+              page.on("pageerror",e=>console.log(e.message.slice(0,350)));
+              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150))});
               await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
-              await page.locator('.paa-hero').waitFor({timeout:60000});
+              await page.locator('.paa-hero').waitFor({timeout:25000}).catch(async err=>{
+                console.log((await page.locator('body').innerText()).slice(0,500));
+                await page.screenshot({path:'review/error.png'});
+                throw err;
+              });
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
@@ -42,6 +48,8 @@ jobs:
             }
           } finally { await browser.close() }
           JS
+      - if: failure()
+        run: tail -60 /tmp/pousada-vite.log | cut -c1-220
       - uses: actions/upload-artifact@v4
         if: always()
         with:
