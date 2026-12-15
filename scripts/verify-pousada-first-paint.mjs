@@ -1,0 +1,209 @@
+import { chromium } from "playwright";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const baseUrl = (process.env.POUSADA_LCP_BASE_URL || "http://127.0.0.1:5173").replace(/\/$/, "");
+const targetUrl = `${baseUrl}/portfolio/pousada-azul-atlantica?0web_preview=1`;
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  reducedMotion: "no-preference",
+});
+await mkdir("review", { recursive: true });
+await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+
+let report;
+let failed = false;
+const fail = (message) => {
+  console.error("[pousada-lcp] FAIL:", message);
+  failed = true;
+};
+
+try {
+  const page = await context.newPage();
+  page.on("pageerror", (error) => console.error("[pousada-lcp] pageerror:", error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") console.error("[pousada-lcp] console:", message.text().slice(0, 600));
+  });
+
+  await page.addInitScript(() => {
+    const diagnostic = {
+      lcp: [],
+      samples: [],
+      mainHeroRemovals: 0,
+      blankFramesAfterFirstHero: 0,
+      firstHeroSeen: false,
+    };
+    Object.defineProperty(window, "__paaLcpDiagnostic", { value: diagnostic });
+
+    try {
+      const observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const element = entry.element;
+          diagnostic.lcp.push({
+            startTime: Math.round(entry.startTime),
+            size: entry.size,
+            tagName: element?.tagName || null,
+            id: element?.id || null,
+            className: typeof element?.className === "string" ? element.className : null,
+            url: element instanceof HTMLImageElement ? element.currentSrc : null,
+          });
+        }
+      });
+      observer.observe({ type: "largest-contentful-paint", buffered: true });
+    } catch (error) {
+      diagnostic.lcpObserverError = String(error);
+    }
+
+    const sampleHero = () => {
+      const mainImage = document.querySelector(".paa-page .paa-hero-photo img");
+      const fallbackImage = document.querySelector(".paa-intro-splash--loading .paa-intro-splash__fallback-visual img");
+      const image = mainImage || fallbackImage;
+      if (image) diagnostic.firstHeroSeen = true;
+      const style = image ? getComputedStyle(image) : null;
+      const rect = image?.getBoundingClientRect();
+      const visible = Boolean(
+        image &&
+        rect &&
+        rect.width > 0 &&
+        rect.height > 0 &&
+        style?.display !== "none" &&
+        style?.visibility === "visible" &&
+        Number(style?.opacity || 0) > 0
+      );
+      if (diagnostic.firstHeroSeen && !visible) diagnostic.blankFramesAfterFirstHero += 1;
+
+      const state = {
+        at: Math.round(performance.now()),
+        source: mainImage ? "page" : fallbackImage ? "fallback" : "none",
+        visible,
+        width: rect ? Math.round(rect.width) : 0,
+        height: rect ? Math.round(rect.height) : 0,
+        opacity: style?.opacity || null,
+        visibility: style?.visibility || null,
+      };
+      const previous = diagnostic.samples[diagnostic.samples.length - 1];
+      if (
+        !previous ||
+        previous.source !== state.source ||
+        previous.visible !== state.visible ||
+        previous.width !== state.width ||
+        previous.opacity !== state.opacity
+      ) diagnostic.samples.push(state);
+
+      if (performance.now() < 5000) requestAnimationFrame(sampleHero);
+    };
+    requestAnimationFrame(sampleHero);
+
+    const containsMainHero = (node) => {
+      if (!(node instanceof Element)) return false;
+      return node.matches(".paa-page .paa-hero-photo img") || Boolean(node.querySelector(".paa-page .paa-hero-photo img"));
+    };
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (containsMainHero(node)) diagnostic.mainHeroRemovals += 1;
+        }
+      }
+    });
+    mutations.observe(document.documentElement, { childList: true, subtree: true });
+  });
+
+  const response = await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 90000 });
+  if (!response || response.status() >= 400) fail(`Route respondeu ${response?.status() ?? "sem resposta"}`);
+
+  const checkpoints = [100, 300, 600, 900, 1300, 1800, 2400];
+  let previous = 0;
+  for (const checkpoint of checkpoints) {
+    await page.waitForTimeout(checkpoint - previous);
+    await page.screenshot({ path: `review/pousada-first-paint-${checkpoint}ms.png` });
+    previous = checkpoint;
+  }
+
+  await page.locator('.paa-page[data-interactive="true"]').waitFor({ state: "visible", timeout: 60000 });
+  await page.waitForFunction(() => {
+    const image = document.querySelector(".paa-page .paa-hero-photo img");
+    return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+  }, undefined, { timeout: 30000 });
+  await page.waitForTimeout(350);
+
+  report = await page.evaluate(() => {
+    const image = document.querySelector(".paa-page .paa-hero-photo img");
+    const ancestors = [];
+    for (let element = image; element instanceof HTMLElement; element = element.parentElement) {
+      const style = getComputedStyle(element);
+      ancestors.push({
+        tagName: element.tagName,
+        className: typeof element.className === "string" ? element.className : "",
+        display: style.display,
+        visibility: style.visibility,
+        opacity: Number(style.opacity),
+        transform: style.transform,
+        animationName: style.animationName,
+        clipPath: style.clipPath,
+        filter: style.filter,
+        willChange: style.willChange,
+      });
+      if (element.classList.contains("paa-page")) break;
+    }
+
+    const rect = image?.getBoundingClientRect();
+    const hit = rect ? document.elementFromPoint(rect.left + rect.width * 0.25, rect.top + rect.height * 0.25) : null;
+    const overlay = document.querySelector(".paa-intro-splash--opening");
+    const overlayStyle = overlay ? getComputedStyle(overlay) : null;
+    const diagnostic = window.__paaLcpDiagnostic || {};
+
+    return {
+      pageInteractive: Boolean(document.querySelector('.paa-page[data-interactive="true"]')),
+      heroImage: image ? {
+        present: true,
+        complete: image.complete,
+        naturalWidth: image.naturalWidth,
+        naturalHeight: image.naturalHeight,
+        loading: image.loading,
+        decoding: image.decoding,
+        fetchPriority: image.fetchPriority,
+        transform: getComputedStyle(image).transform,
+        animationName: getComputedStyle(image).animationName,
+        hitTargetInsideHero: Boolean(hit?.closest(".paa-hero-photo")),
+      } : { present: false },
+      ancestors,
+      overlay: overlayStyle ? {
+        pointerEvents: overlayStyle.pointerEvents,
+        backgroundColor: overlayStyle.backgroundColor,
+        backgroundImage: overlayStyle.backgroundImage,
+        animationName: overlayStyle.animationName,
+        sweepAnimation: getComputedStyle(overlay, "::before").animationName,
+      } : null,
+      lcp: diagnostic.lcp || [],
+      samples: diagnostic.samples || [],
+      mainHeroRemovals: diagnostic.mainHeroRemovals || 0,
+      blankFramesAfterFirstHero: diagnostic.blankFramesAfterFirstHero || 0,
+    };
+  });
+
+  await writeFile("review/pousada-lcp-diagnostics.json", JSON.stringify(report, null, 2));
+  console.log("[pousada-lcp] diagnostics:", JSON.stringify(report));
+
+  if (!report.pageInteractive) fail("A página não chegou ao estado interativo.");
+  if (!report.heroImage.present || !report.heroImage.complete || report.heroImage.naturalWidth === 0) fail("Fotografia principal não ficou pronta para pintura.");
+  if (report.heroImage.loading !== "eager" || report.heroImage.decoding !== "sync" || report.heroImage.fetchPriority !== "high") fail("Prioridade/decodificação da fotografia LCP incorreta.");
+  if (report.heroImage.transform !== "none" || report.heroImage.animationName !== "none") fail("A fotografia LCP está transformada ou animada.");
+  if (!report.heroImage.hitTargetInsideHero) fail("A camada de abertura está interceptando a área da fotografia.");
+  if (report.mainHeroRemovals > 0) fail("A hidratação removeu o nó SSR da fotografia principal.");
+  if (report.blankFramesAfterFirstHero > 0) fail("Foi detectado quadro vazio após a primeira pintura do hero.");
+  if (!report.overlay || report.overlay.pointerEvents !== "none" || report.overlay.backgroundColor !== "rgba(0, 0, 0, 0)" || report.overlay.backgroundImage !== "none") fail("A abertura cinematográfica voltou a encobrir o conteúdo.");
+  if (report.ancestors.some((item) => item.display === "none" || item.visibility !== "visible" || item.opacity <= 0)) fail("Um ancestral do LCP impede a pintura.");
+  const finalLcp = report.lcp[report.lcp.length - 1];
+  if (!finalLcp) fail("PerformanceObserver não registrou LCP.");
+  else if (finalLcp.startTime > 2500) fail(`LCP local acima de 2.500 ms: ${finalLcp.startTime} ms`);
+} catch (error) {
+  fail(error instanceof Error ? error.stack || error.message : String(error));
+} finally {
+  await context.tracing.stop({ path: "review/pousada-lcp-hydration-trace.zip" }).catch((error) => {
+    console.error("[pousada-lcp] trace save failed:", String(error));
+  });
+  await browser.close();
+}
+
+if (failed) process.exitCode = 1;
+else console.log("[pousada-lcp] PASS: hero SSR, hidratação, estilos computados e LCP verificados.");
