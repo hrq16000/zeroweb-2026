@@ -199,12 +199,12 @@ export function PousadaAzulAtlanticaPage(){
     if(!audio||ambientStartingRef.current||!audio.paused)return;
     ambientStartingRef.current=true;
     try{
-      audio.volume=0.04;
+      audio.volume=0.025;
       await audio.play();
       if(audio.paused)return;
       ambientOptOutRef.current=false;
       setSoundStatus("playing");
-      fadeAmbient(0.22,4200);
+      fadeAmbient(0.16,3800);
     }catch{
       setSoundStatus("blocked");
     }finally{
@@ -226,7 +226,7 @@ export function PousadaAzulAtlanticaPage(){
     ambientOptOutRef.current=false;
     void startAmbient();
   },[startAmbient]);
-  const soundLabel=soundStatus==="playing"?"Som do mar ligado":soundStatus==="blocked"?"Ativar som do mar":soundStatus==="error"?"Tentar som do mar":soundStatus==="paused"?"Som do mar pausado":"Som do mar";
+  const soundLabel=soundStatus==="playing"?"Pausar som do mar":soundStatus==="blocked"?"O navegador bloqueou o início automático; toque para reproduzir":soundStatus==="error"?"Reproduzir som do mar":soundStatus==="paused"?"Reproduzir som do mar":"Som do mar";
   const openBooking=useCallback(()=>{setMenuOpen(false);setBookingOpen(true);},[]);
   const closeBooking=useCallback(()=>setBookingOpen(false),[]);
   const openGallery=useCallback((index:number)=>setGalleryIndex(index),[]);
@@ -273,7 +273,7 @@ export function PousadaAzulAtlanticaPage(){
   useEffect(()=>{
     const audio=ambientAudioRef.current;
     if(!audio)return;
-    const autoplayAttempt=window.setTimeout(()=>{void startAmbient();},180);
+    void startAmbient();
     const resumeOnFirstGesture=(event:Event)=>{
       const target=event.target;
       if(target instanceof Element&&target.closest(".paa-sound-control"))return;
@@ -283,7 +283,6 @@ export function PousadaAzulAtlanticaPage(){
     document.addEventListener("pointerdown",resumeOnFirstGesture,true);
     document.addEventListener("keydown",resumeOnFirstGesture,true);
     return()=>{
-      window.clearTimeout(autoplayAttempt);
       document.removeEventListener("pointerdown",resumeOnFirstGesture,true);
       document.removeEventListener("keydown",resumeOnFirstGesture,true);
       if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
@@ -294,12 +293,12 @@ export function PousadaAzulAtlanticaPage(){
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
   return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
-    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="none" aria-hidden="true" tabIndex={-1} onError={()=>setSoundStatus("error")}/>
+    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="auto" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
       <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img loading="lazy" decoding="async" width="195" height="105" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
       <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar disponibilidade</button></nav>
-      <div className="paa-header-actions"><button type="button" className={"paa-sound-control "+(soundStatus==="blocked"?"is-prompt":soundStatus==="playing"?"is-playing":"")} onClick={toggleAmbient} aria-label={soundStatus==="playing"?"Desativar som do mar":soundLabel} aria-pressed={soundStatus==="playing"} title={soundLabel}>{soundStatus==="playing"?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>{soundStatus==="blocked"?"Ativar som":soundStatus==="playing"?"Som do mar":"Som"}</span></button><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
+      <div className="paa-header-actions"><button type="button" className={"paa-sound-control "+(soundStatus==="blocked"?"is-blocked":soundStatus==="playing"?"is-playing":"")} onClick={toggleAmbient} aria-label={soundStatus==="playing"?"Pausar som do mar":"Reproduzir som do mar"} aria-pressed={soundStatus==="playing"} title={soundLabel}>{soundStatus==="playing"?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>Som do mar</span></button><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
     </header>
     <main data-section-graph={bookingExperience.sectionGraph}>
       <MotionFirstPaint>
