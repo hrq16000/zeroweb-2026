@@ -85,7 +85,7 @@ jobs:
                 const soundLabel=await soundControl.getAttribute('aria-label');
                 if(soundText!=='Som do mar'||!['Pausar som do mar','Reproduzir som do mar'].includes(soundLabel||'')){console.log('Controle deve oferecer pausa/retomada, sem CTA de ativação',soundText,soundLabel);process.exitCode=1;}
                 const contrastReport=await page.evaluate(()=>{
-                  const luminance=rgb=>{const c=rgb.match(/[\\d.]+/g)?.slice(0,3).map(Number)||[0,0,0];const v=c.map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+                  const luminance=rgb=>{const c=rgb.match(/[0-9.]+/g)?.slice(0,3).map(Number)||[0,0,0];const v=c.map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2];};
                   const checks=[
                     ['intro','.paa-intro-grid>div:nth-child(2)>p:not(.paa-kicker)',[246,243,235]],
                     ['rooms','.paa-rooms-copy>div>p:not(.paa-kicker)',[255,255,255]],
