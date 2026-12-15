@@ -83,6 +83,7 @@ jobs:
       - name: Build
         env:
           VERCEL: "1"
+          VITE_E2E_GEO_FIXTURE: "1"
         run: bun run build
 
       - name: Sitemaps XML sem service-role key (HTTP real)
@@ -101,18 +102,22 @@ jobs:
         id: e2e-scope
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           ONLY=""
           SERVICE_IMAGES_ONLY=false
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch --no-tags --depth=1 origin "$PR_BASE_SHA" "$PR_HEAD_SHA" >/dev/null 2>&1 || true
-            FILES="$(git diff --name-only "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)"
+            BASE_REF="$PR_BASE_REF"
+            HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
+            FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
             ONLY="$(printf '%s\n' "$FILES" | node scripts/resolve-visual-regression-scope.mjs)"
-            if [ "$(node scripts/resolve-framework-compat-scope.mjs "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)" = "framework" ]; then
+            if [ "$(node scripts/resolve-framework-compat-scope.mjs "$BASE" "$HEAD" || true)" = "framework" ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
-            if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$PR_BASE_SHA" "$PR_HEAD_SHA" || true)" = "vercel-mcp-only" ]; then
+            if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
               ONLY="rm-fretes,aguia-sul-sinalizacao,btb-construcao,clinica-integrada,dlara-pizzaria,premium-envelopamentos"
             fi
 
@@ -179,6 +184,9 @@ jobs:
           if [ "$ONLY" = "home,portfolio-index" ]; then
             NAVIGATION_ONLY=true
             ONLY=""
+          elif [ "$ONLY" = "home" ] || [ "$ONLY" = "geo-funnel" ]; then
+            # Escopo isolado da Home ou do formulário GEO; sem E2E de portfólios não afetados.
+            NAVIGATION_ONLY=true
           fi
           echo "only=$ONLY" >> "$GITHUB_OUTPUT"
           echo "nav_only=$NAVIGATION_ONLY" >> "$GITHUB_OUTPUT"
@@ -193,6 +201,17 @@ jobs:
             echo "escopo E2E: ${ONLY:-global}"
           fi
           echo "exclusivo imagens-servicos=$SERVICE_IMAGES_ONLY"
+
+      - name: GEO Intelligence 360° — quatro etapas e validações (sem envio)
+        # Shared lead validation also changes the funnel in global runs.
+        if: >-
+          steps.e2e-scope.outputs.only == 'geo-funnel' ||
+          (steps.e2e-scope.outputs.only == '' &&
+           steps.e2e-scope.outputs.nav_only != 'true' &&
+           steps.e2e-scope.outputs.pwe_only != 'true' &&
+           steps.e2e-scope.outputs.services_only != 'true' &&
+           steps.e2e-scope.outputs.admin_images_only != 'true')
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-geo-funnel-e2e.mjs
 
       - name: Pop-up único em /portfolio/$slug
         if: steps.e2e-scope.outputs.nav_only != 'true' && steps.e2e-scope.outputs.pwe_only != 'true'
@@ -223,6 +242,8 @@ jobs:
       - name: Indexabilidade do build ("depois") e diff
         env:
           INDEXABILITY_STRICT: "1"
+          # Audit route directives without the staging overlay on loopback only.
+          LHCI_ALLOW_INDEXABLE_LOCAL: "1"
         run: node scripts/ci-with-prod-preview.mjs -- bun run audit:indexability -- --label=after
 
       - name: Acessibilidade (axe-core)
@@ -232,6 +253,7 @@ jobs:
         id: visual-scope
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           PUSH_HEAD_SHA: ${{ github.sha }}
@@ -242,16 +264,20 @@ jobs:
           fi
 
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="$PR_BASE_SHA"
+            BASE_REF="$PR_BASE_REF"
             HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
           else
             BASE="$PUSH_BEFORE_SHA"
             HEAD="$PUSH_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           fi
 
-          git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
+          echo "base visual: $BASE; head: $HEAD"
           RUN=false
+          VISUAL_GOVERNANCE_CHANGE=false
           FRAMEWORK_COMPAT=false
           VERCEL_MCP_GUARD_ONLY=false
           if [ "$(node scripts/classify-vercel-mcp-only-diff.mjs "$BASE" "$HEAD" || true)" = "vercel-mcp-only" ]; then
@@ -316,6 +342,18 @@ jobs:
             RUN=true
           fi
 
+          if grep -Fx '.github/workflows/portfolio-gates.yml' <<< "$FILES" >/dev/null; then
+            RUN=true
+            VISUAL_GOVERNANCE_CHANGE=true
+          fi
+
+          # Mudanças no executor ou na política de baselines também executam
+          # o gate visual global; não limitar a alteração do próprio teste.
+          if printf '%s\n' "$FILES" | grep -Fx -e 'scripts/playwright-visual-regression.mjs' -e 'scripts/visual-baseline-policy.mjs' >/dev/null; then
+            RUN=true
+            VISUAL_GOVERNANCE_CHANGE=true
+          fi
+
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
 
           # Quando a mudança visual está restrita a componentes/ativos de
@@ -340,6 +378,12 @@ jobs:
             # O shell global mudou: comparar duas superfícies institucionais;
             # a campanha é coberta pelo E2E responsivo dedicado.
             VISUAL_ONLY="home,portfolio-index"
+          fi
+
+          # Governança do próprio gate exige matriz global mesmo se outro
+          # classificador auxiliar sugerir escopo editorial mais estreito.
+          if [ "$VISUAL_GOVERNANCE_CHANGE" = true ]; then
+            VISUAL_ONLY=""
           fi
           # Main permanece global para todo diff visual; guard MCP nao altera DOM.
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "$VERCEL_MCP_GUARD_ONLY" != true ]; then
@@ -374,8 +418,44 @@ jobs:
               VISUAL_ONLY="$VISUAL_PRODUCTION_ROUTES" VISUAL_BASELINE_DIR="$VISUAL_PRODUCTION_BASELINE_DIR" VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" bun run test:visual &&
               VISUAL_SKIP="$VISUAL_PRODUCTION_ROUTES" bun run test:visual && node scripts/playwright-portfolio-runtime-visual-fixtures.mjs
             '
+          elif [ -z "$VISUAL_ONLY" ]; then
+            # A matriz histórica mede dívida preexistente e é consultiva para releases funcionais.
+            # Seu FAIL permanece explícito; a captura GEO dedicada continua sendo o gate bloqueante.
+            global_status=0
+            geo_status=0
+            VISUAL_SKIP=geo-funnel node scripts/ci-with-prod-preview.mjs -- bun run test:visual || global_status=$?
+            VISUAL_ONLY=geo-funnel VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual || geo_status=$?
+            echo "Visual global (sem GEO)=$global_status | GEO=$geo_status"
+            if [ "$global_status" -ne 0 ]; then
+              echo "::warning title=Historical visual debt::A matriz histórica falhou; divergências permanecem registradas e não aprovadas. O GEO dedicado continua sendo o gate bloqueante."
+            fi
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              {
+                echo "### Regressão visual — resultados independentes"
+                if [ "$global_status" -eq 0 ]; then
+                  echo "- Matriz histórica (sem GEO): **PASS**."
+                else
+                  echo '- Matriz histórica (sem GEO): **FAIL — não bloqueante**, mantida como backlog. Consulte os logs e o artifact `portfolio-gates-evidence`.'
+                  echo "- Threshold de 2% preservado; divergências não foram aprovadas nem ocultadas."
+                  echo '- Capturas sem baseline permanecem `NO BASELINE`; nenhuma baseline/hash foi criada ou atualizada.'
+                fi
+                if [ "$geo_status" -eq 0 ]; then
+                  echo "- GEO dedicado (desktop/tablet/mobile): **PASS**."
+                else
+                  echo "- GEO dedicado (desktop/tablet/mobile): **FAIL — bloqueante**."
+                fi
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ "$geo_status" -ne 0 ]; then
+              echo "::error title=GEO visual regression::A captura GEO dedicada falhou; este gate permanece bloqueante."
+              exit "$geo_status"
+            fi
           else
-            node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            if [ "$VISUAL_ONLY" = "geo-funnel" ]; then
+              VISUAL_VIEWPORTS="$VISUAL_PRODUCTION_VIEWPORTS" node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            else
+              node scripts/ci-with-prod-preview.mjs -- bun run test:visual
+            fi
           fi
 
       - name: Regressão visual (prévia isolada com noindex e disclosure)

@@ -1133,6 +1133,40 @@
         "lenha para lareira Curitiba",
         "lenha para fogão Curitiba"
       ]
+    },
+    "pousada-azul-atlantica": {
+      "aliases": [
+        "Azul Atlântica",
+        "Pousada Azul Atlântica"
+      ],
+      "categories": [
+        "Pousada",
+        "Hospedagem"
+      ],
+      "services": [
+        "Hospedagem em Guarapari",
+        "Hospedagem pet friendly",
+        "Café da manhã incluso"
+      ],
+      "products": [],
+      "equipment": [],
+      "problems": [],
+      "useCases": [
+        "Consultar datas de hospedagem",
+        "Viajar com pet",
+        "Hospedagem para famílias"
+      ],
+      "locality": [
+        "Praia do Morro",
+        "Guarapari",
+        "ES"
+      ],
+      "keywords": [
+        "Pousada na Praia do Morro",
+        "Pousada pet friendly em Guarapari",
+        "Hospedagem com café da manhã",
+        "Pousada Azul Atlântica Guarapari ES"
+      ]
     }
   }
 }

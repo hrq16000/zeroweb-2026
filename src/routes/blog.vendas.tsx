@@ -1,11 +1,14 @@
 // Sprint 12 — Hub dedicado /blog/vendas
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { HubPage, buildHubHead } from "@/components/site/HubPage";
 import { findCluster } from "@/lib/content-taxonomy";
 
 const CLUSTER_SLUG = "vendas";
 
 export const Route = createFileRoute("/blog/vendas")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos/marketing-digital${location.searchStr}`, statusCode: 301, replace: true });
+  },
   loader: () => {
     const cluster = findCluster(CLUSTER_SLUG);
     if (!cluster) throw notFound();

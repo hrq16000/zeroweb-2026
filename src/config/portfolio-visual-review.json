@@ -781,5 +781,15 @@
       "y": 0.45
     },
     "notes": "Capa editorial 16:10 com fotografia própria tratada e marca do studio; sem telefone, e-mail, QR code ou preços legíveis. Revisão visual mobile/desktop realizada."
+  },
+  "pousada-azul-atlantica": {
+    "coverReview": "APPROVED",
+    "coverSource": "public/images/pousada-azul-atlantica/quarto.webp",
+    "coverDecision": "REAL_PHOTO",
+    "coverOrigin": "OFFICIAL_WEBSITE",
+    "coverMaterial": "HAS_SAFE_REAL_MATERIAL",
+    "coverMaterialEvidence": "Imagem 184 da galeria oficial incluída na seção de acomodações aprovada pelo operador.",
+    "reviewedAt": "2026-12-14",
+    "notes": "Quarto da pousada, sem telefone, endereço ou preço na foto."
   }
 }

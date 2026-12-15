@@ -2,13 +2,13 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-15",
   "summary": {
-    "total": 110,
-    "valid": 53,
+    "total": 111,
+    "valid": 54,
     "pending": 57,
     "byStatus": {
-      "VALID": 53,
+      "VALID": 54,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
@@ -1136,6 +1136,19 @@
       "cardValid": false,
       "businessName": "POPYS Conservação e Limpeza",
       "segment": "servicos"
+    },
+    {
+      "slug": "pousada-azul-atlantica",
+      "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+      "catalogImage": "/images/pousada-azul-atlantica/quarto.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "OFFICIAL_WEBSITE",
+      "reviewedAt": "2026-12-14",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "Pousada Azul Atlântica",
+      "segment": "hospedagem"
     },
     {
       "slug": "premium-envelopamentos",

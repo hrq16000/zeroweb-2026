@@ -55,6 +55,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Hoje as pessoas pegam o celular e pesquisam no Google. Quem aparece primeiro recebe mais ligações, mais mensagens no funil e fecha mais negócios. Veja como mudar isso a partir de R$399/mês.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-06",
     readTime: "7 min",
     cover: presencaDigitalCapa.url,
@@ -67,6 +68,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Passo a passo prático para usar Meta Ads (Instagram e Facebook) em negócios locais — segmentação por raio, criativos que convertem e como integrar com funil.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
     readTime: "9 min",
     cover: metaAdsCover,
@@ -79,6 +81,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Google Ads é o canal de maior intenção de compra para empresas locais. Veja como montar campanhas de Pesquisa, Maps e Performance Max que geram ligações, rotas e vendas reais.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
     readTime: "10 min",
     cover: googleAdsCover,
@@ -91,6 +94,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Pare de torcer. Aprenda a calcular ROI, CPL, CAC, LTV e ROAS do seu tráfego pago — e descubra se a campanha está realmente dando lucro ou apenas movimentando dinheiro.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
     readTime: "8 min",
     cover: roiTrafegoCover,
@@ -104,6 +108,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Enquanto você espera indicações, seus concorrentes aparecem na frente de quem já quer comprar. Veja como o tráfego pago local da 0WEB gera mensagens, ligações e vendas reais — sem contrato e sem fidelidade.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
     readTime: "8 min",
     cover: trafegoPago499Capa.url,
@@ -116,6 +121,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Pesquisadores e especialistas em prompt engineering identificaram três palavras simples que destravam respostas mais profundas, precisas e úteis no ChatGPT. Veja como aplicar hoje.",
     category: "Inteligência Artificial",
+    relatedServiceSlug: "automacao-com-ia",
     date: "2026-06-05",
     readTime: "7 min",
     cover: chatgpt3PalavrasCover,
@@ -128,6 +134,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Enquanto seus concorrentes recebem clientes todos os dias pelo Google Maps, quem não está otimizado fica invisível. Veja o passo a passo para virar o jogo.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-06-04",
     readTime: "10 min",
     cover: gmnCover,
@@ -140,6 +147,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "O que realmente move o ranking hoje: intenção de busca, autoridade tópica e Core Web Vitals.",
     category: "SEO",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-05-12",
     readTime: "8 min",
     cover: rankearGoogleCover,
@@ -152,6 +160,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Como tirar agentes de IA do experimento e levar para um ROI mensurável no atendimento.",
     category: "Inteligência Artificial",
+    relatedServiceSlug: "chatbot-whatsapp",
     date: "2026-05-02",
     readTime: "6 min",
     cover: iaWhatsappCover,
@@ -163,6 +172,7 @@ export const posts: BlogPost[] = [
     title: "Tráfego pago x orgânico: onde investir primeiro",
     excerpt: "Quando começar com Ads, quando dobrar em SEO e como combinar os dois sem desperdício.",
     category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
     date: "2026-04-20",
     readTime: "5 min",
     cover: pagoVsOrganicoCover,
@@ -174,6 +184,7 @@ export const posts: BlogPost[] = [
     title: "Core Web Vitals: o que mudou e como passar",
     excerpt: "INP, LCP e CLS na prática — checklist técnico para passar nas métricas do Google.",
     category: "Sites",
+    relatedServiceSlug: "criacao-de-sites",
     date: "2026-04-08",
     readTime: "7 min",
     cover: coreWebVitalsCover,
@@ -185,6 +196,7 @@ export const posts: BlogPost[] = [
     title: "Automatize a captação de leads com n8n + IA",
     excerpt: "Fluxo passo a passo para captar, enriquecer e qualificar leads sem intervenção manual.",
     category: "Automação",
+    relatedServiceSlug: "automacao-com-ia",
     date: "2026-03-28",
     readTime: "9 min",
     cover: automacaoLeadsCover,
@@ -196,6 +208,7 @@ export const posts: BlogPost[] = [
     title: "Transformação digital para PMEs em 2026",
     excerpt: "Um roteiro pragmático para PMEs digitalizarem operações sem queimar caixa.",
     category: "Negócios",
+    relatedServiceSlug: "sistemas-web",
     date: "2026-03-15",
     readTime: "6 min",
     cover: transformacaoDigitalCover,
@@ -540,7 +553,7 @@ Veja a página de [criação de sites profissionais da 0web](/servicos/criacao-d
     category: "Sites",
     date: "2026-06-09",
     readTime: "9 min",
-    relatedServiceSlug: "criacao-de-sites",
+    relatedServiceSlug: "landing-pages",
     content: `Você precisa de presença digital. Recebeu duas propostas: \"site institucional completo\" e \"landing page de conversão\". Os dois prometem \"trazer clientes\". E agora?
 
 Esse artigo resolve em 9 minutos. No fim, você terá um critério objetivo de decisão por tipo de negócio.
@@ -801,7 +814,7 @@ Para começar pelo diagnóstico (gratuito), acesse [criação de sites profissio
     category: "SEO",
     date: "2026-06-09",
     readTime: "12 min",
-    relatedServiceSlug: "seo",
+    relatedServiceSlug: "criacao-de-sites",
     content: `Você lançou o site. Está lindo. Esperou 30 dias e… nada de tráfego orgânico. \"Mas o site é novo, leva tempo\" — disseram. Errado.
 
 A verdade: **sem SEO técnico no lançamento, seu site começa a corrida com pedra no sapato**. E corrigir depois é 3x mais caro.
@@ -944,7 +957,7 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
     category: "Sites",
     date: "2026-06-09",
     readTime: "8 min",
-    relatedServiceSlug: "criacao-de-sites",
+    relatedServiceSlug: "portfolio-empresarial",
     content: `Promessa de \"300% de aumento\" enche a boca de toda agência. Esse artigo entrega os **3 cases reais**, com números, prazos e investimento — para você comparar com a sua realidade.
 
 ## 🚨 Por que falar de cases importa
@@ -1112,7 +1125,7 @@ Veja também:
     date: "2026-06-21",
     readTime: "7 min",
     cover: pagoVsOrganicoCover,
-    relatedServiceSlug: "site-express",
+    relatedServiceSlug: "landing-pages",
     content:
       "Toda semana alguém chega na 0WEB pedindo \"um site\" — e em 5 minutos de conversa fica claro que o que a pessoa precisa é uma **landing page**. Ou o contrário: quer landing page, mas precisa de um site institucional completo. Confundir as duas coisas custa dinheiro.\n\n## Qual a diferença prática\n\n| | Site institucional | Landing page |\n|---|---|---|\n| Nº de páginas | 5 a 50+ | 1 |\n| Objetivo | Mostrar a empresa, gerar autoridade, ranquear no Google | Converter visita em lead/venda |\n| Origem do tráfego | Google orgânico (SEO) | Anúncios pagos (Google Ads, Meta Ads) |\n| Foco | Informação ampla | Uma única ação (formulário, funil, compra) |\n| Menu de navegação | Sim | Não (distrai e reduz conversão) |\n| Prazo de entrega | 15 a 45 dias | 1 a 7 dias |\n| Investimento típico | R$ 3.500 a R$ 15.000 | R$ 1.500 a R$ 4.000 |\n\n## Quando escolher site institucional\n\n- Sua empresa quer ranquear orgânico no Google (SEO de longo prazo)\n- Tem múltiplos serviços/produtos para apresentar\n- Cliente pesquisa muito antes de comprar (B2B, serviços profissionais, saúde)\n- Já tem alguma reputação local e quer consolidar autoridade\n- Vai rodar marketing de conteúdo (blog)\n\n## Quando escolher landing page\n\n- Vai rodar Google Ads ou Meta Ads em uma única oferta\n- Quer testar um produto/serviço novo rapidamente\n- Lançamento de evento, curso, promoção\n- Captação de leads para uma única campanha\n- Não quer esperar 30 dias para começar\n\n## O erro mais comum\n\nNegócio que precisa vender HOJE manda fazer site institucional de 10 páginas, espera 45 dias, gasta R$ 8.000 — e ainda assim não tem tráfego porque SEO leva 60 a 180 dias para começar a ranquear.\n\nO caminho certo: **landing page primeiro** (1 semana, R$ 1.500) + Google Ads/Meta Ads para gerar venda imediata. Depois, com caixa rodando, fazer o site institucional para SEO orgânico de longo prazo.\n\n## E quando precisa dos dois?\n\nMuita empresa madura usa os dois ao mesmo tempo: o site institucional ranqueia organicamente e gera autoridade; as landing pages são páginas específicas para cada campanha de tráfego pago. Essa é a operação ideal — e é o que fazemos para a maioria dos clientes da 0WEB.\n\n## Como saber qual você precisa agora\n\nResponda 3 perguntas:\n\n1. **Você tem verba para anúncios?** Se sim → landing page. Se não → site institucional para SEO orgânico.\n2. **Qual o prazo?** Se precisa vender em 30 dias → landing page. Se aceita esperar 60-180 dias → site + SEO.\n3. **Quantos serviços você oferece?** 1 oferta principal → landing page. 5+ serviços/produtos → site.\n\n## Onde começar na 0WEB\n\n- **Site Express** (landing page profissional, 24h, R$ 1.500) — para campanha de tráfego pago\n- **Site Pro** (institucional 10+ páginas com meta de ranking Google 1–5, a partir de R$ 7.900) — para autoridade + SEO orgânico\n- **Combo** — landing page para campanha + site institucional para SEO (orçamento sob medida)\n\nNa dúvida, [inicie o diagnóstico](/contato?purpose=diagnosis&source=blog&pagePath=/blog&placement=article) — em 5 minutos a gente identifica o que faz sentido para o seu caso.",
     faq: [
@@ -1131,7 +1144,7 @@ Veja também:
     date: "2026-06-21",
     readTime: "9 min",
     cover: coreWebVitalsCover,
-    relatedServiceSlug: "criacao-de-sites",
+    relatedServiceSlug: "sistemas-web",
     content:
       "Muito cliente chega na 0WEB pedindo \"um site\" — mas o que ele descreve é um **sistema web** (com login, dashboard, regras de negócio). E o oposto também acontece: empresa pede \"um sistema\" quando o que resolve o problema é um site institucional bem feito. Confundir os dois custa dezenas de milhares de reais.\n\n## Definição rápida\n\n- **Site** → conteúdo informativo. Visitante chega, lê, age (liga, manda funil, compra). Sem login, sem regra de negócio.\n- **Web app** → aplicação que o visitante USA dentro do navegador. Tem login, faz cálculos, salva dados, integra com APIs.\n- **Sistema web** → web app empresarial. Múltiplos usuários, permissões, fluxos complexos, relatórios. Substitui software de gestão.\n\n## Comparativo prático\n\n| | Site | Web App | Sistema Web |\n|---|---|---|---|\n| Quem usa | Visitante anônimo | Usuário logado | Funcionários da empresa + clientes |\n| Tem login? | Não (ou login simples) | Sim | Sim, com perfis e permissões |\n| Tem banco de dados? | Opcional | Sim | Sim, complexo |\n| Tem regras de negócio? | Não | Sim | Muitas |\n| Manutenção | Baixa | Média | Alta (releases constantes) |\n| Prazo típico | 15 a 45 dias | 60 a 120 dias | 90 a 365+ dias |\n| Investimento típico | R$ 3.500 a R$ 15.000 | R$ 25.000 a R$ 80.000 | R$ 60.000 a R$ 500.000+ |\n\n## Exemplos para clarear\n\n- **Site**: site institucional de uma clínica, site de uma construtora, blog de receitas\n- **Web app**: calculadora online de financiamento, plataforma de agendamento, app de notas no navegador, ChatGPT\n- **Sistema web**: ERP, CRM, sistema de gestão de uma escola, plataforma de prontuário eletrônico\n\n## Quando você precisa de cada um\n\n### Precisa de site se…\n- Quer aparecer no Google e gerar leads\n- Apresenta serviços/produtos\n- Quer fazer marketing de conteúdo (blog)\n- Não precisa de área logada para clientes\n\n### Precisa de web app se…\n- Cliente vai usar uma ferramenta no navegador (calculadora, simulador, plataforma)\n- Tem dados específicos por usuário\n- Precisa integrar com APIs (pagamento, e-mail, terceiros)\n- Quer cobrar assinatura (SaaS)\n\n### Precisa de sistema web se…\n- Vai substituir software de gestão atual (ERP, planilha gigante)\n- Tem múltiplos perfis de usuário (admin, gerente, operador)\n- Fluxos com aprovação, workflow, auditoria\n- Relatórios financeiros, BI, dashboards complexos\n\n## Por que confundir custa caro\n\nCliente pede \"site\" mas descreve sistema → recebe orçamento de R$ 5.000 e depois descobre que o que precisa custa R$ 80.000. Ou pior: contrata um \"site\" por R$ 5.000 com promessa de \"ter login e área do cliente\" — e em 6 meses o produto está inutilizável porque foi construído com a arquitetura errada.\n\nDo outro lado: empresa pede \"sistema\" e gasta R$ 60.000 quando uma landing page de R$ 1.500 + um funil resolveria o problema de captação de cliente.\n\n## Como evitar o erro\n\nResponda 3 perguntas antes de pedir orçamento:\n\n1. **Quem vai usar o produto?** Visitante de Google ou funcionário/cliente logado?\n2. **Qual a ação principal?** Conhecer a empresa OU operar uma ferramenta?\n3. **Tem dados sensíveis salvos por usuário?** Se sim → web app/sistema, não site.\n\n## E quando é \"meio site, meio sistema\"?\n\nÉ comum. Por exemplo: site institucional + área restrita do cliente para baixar notas fiscais. Nesse caso, **comece pelo site** e adicione a área restrita como módulo. Não inverta — não vire o projeto inteiro em sistema só por causa de uma tela logada.\n\n## Onde a 0WEB atua\n\n- **Sites e landing pages**: nosso forte, planos a partir de R$ 1.500\n- **Web apps simples**: calculadoras, simuladores, plataformas leves (R$ 25.000+)\n- **Sistemas web grandes**: parceria com squad dedicado (orçamento sob medida)\n\nNa dúvida sobre o que você precisa, [inicie o diagnóstico](/contato?purpose=diagnosis&source=blog&pagePath=/blog&placement=article). Em 15 minutos identificamos se é site, web app ou sistema — e te damos faixa de preço realista antes de qualquer compromisso.",
     faq: [
@@ -1200,7 +1213,7 @@ Veja também:
     category: "Sites",
     date: "2026-08-26",
     readTime: "9 min",
-    relatedServiceSlug: "criacao-de-sites",
+    relatedServiceSlug: "landing-pages",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
     content: "A maioria dos sites institucionais não converte por motivos simples e corrigíveis. Abaixo, os dez erros mais frequentes.\n\n1. **Proposta genérica.** \"Soluções em tecnologia\" não diz nada. Escreva o que você faz, para quem e qual resultado entrega.\n2. **CTA escondido.** Um único botão no rodapé não sustenta conversão. O próximo passo precisa aparecer no primeiro bloco e se repetir ao longo da página.\n3. **Formulário longo demais.** Cada campo extra reduz envios. Peça o mínimo para conseguir retornar.\n4. **Falta de prova.** Sem casos, contexto ou demonstração, o visitante não tem razão para confiar.\n5. **Página lenta.** Carregamento pesado no celular derruba conversão antes do conteúdo aparecer.\n6. **Conteúdo focado na empresa.** Blocos inteiros sobre história interna sem responder às dúvidas de quem compra.\n7. **Sem segmentação.** Todo visitante recebe a mesma mensagem, mesmo com objetivos e orçamentos diferentes.\n8. **Sem rastreamento.** Se não há evento de conversão registrado, não há como melhorar com base em dados.\n9. **Navegação confusa.** Menus com muitos itens dispersam a atenção do caminho principal.\n10. **Ausência de continuidade.** O lead envia o formulário e não recebe orientação sobre o que acontece a seguir.\n\n## Ordem de correção\n\nComece pelos erros 1, 2 e 8: clareza de oferta, CTA visível e medição. Sem esses três, qualquer outra melhoria é palpite. Depois trate performance, prova e segmentação.\n\nUm diagnóstico rápido ajuda a priorizar: mapeando objetivo, prazo, orçamento e integrações, fica claro se o problema é de formato de site, de oferta ou de distribuição.",
     faq: [
@@ -1216,7 +1229,7 @@ Veja também:
     category: "Sites",
     date: "2026-08-27",
     readTime: "6 min",
-    relatedServiceSlug: "criacao-de-sites",
+    relatedServiceSlug: "landing-pages",
     landingLink: { path: "/criacao-de-site-institucional", label: "Criação de site institucional", description: "Landing com diagnóstico gratuito, escopo, prazos e formatos de projeto." },
     content: "Os dois formatos resolvem problemas diferentes. Escolher errado custa tempo e verba.\n\n## Landing page\n\nPágina única, com uma oferta e um objetivo. Publicação rápida, mensagem concentrada e leitura direta do custo por lead. É o formato certo para campanha, lançamento ou teste de oferta.\n\nLimite: não sustenta presença orgânica ampla, porque cobre pouca variedade de intenções de busca.\n\n## Site institucional\n\nConjunto de páginas que apresenta a empresa, os serviços e as provas, com funil de captação e base de SEO. Cada serviço pode ter página própria, atendendo buscas diferentes e criando autoridade ao longo do tempo.\n\nLimite: exige mais conteúdo e prazo maior que uma landing.\n\n## Como decidir\n\n- Objetivo é uma campanha específica com prazo curto? Landing.\n- Objetivo é fluxo constante de contatos e presença no Google? Site institucional com funil.\n- Há integrações obrigatórias, área logada ou regra de negócio própria? Plataforma personalizada.\n\n## Combinando os dois\n\nO caminho mais eficiente costuma ser o site institucional como base permanente e landings dedicadas para campanhas pontuais. As landings capturam a demanda paga; o site sustenta a demanda orgânica e a credibilidade.",
     faq: [

@@ -1,21 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { resolveBaseUrl, renderSitemap } from "@/lib/sitemap-utils";
-import { posts } from "@/lib/blog-data";
+import type {} from "@tanstack/react-start";
 
+// sitemap-blog.xml foi descontinuado na reorganização editorial 0WEB R1.
+// As URLs antigas recebem redirecionamentos 301 para as páginas de serviço.
 export const Route = createFileRoute("/sitemap-blog.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        return renderSitemap(resolveBaseUrl(request), [
-          { path: "/blog", changefreq: "daily" as const, priority: "0.9" },
-          ...posts.map((p) => ({
-            path: `/blog/${p.slug}`,
-            lastmod: p.date,
-            changefreq: "weekly" as const,
-            priority: "0.7",
-          })),
-        ]);
-      },
+      GET: async () =>
+        new Response(null, {
+          status: 410,
+          headers: { "Cache-Control": "public, max-age=86400" },
+        }),
     },
   },
 });

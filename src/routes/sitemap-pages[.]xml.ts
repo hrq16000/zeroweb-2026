@@ -13,6 +13,7 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
           { path: "/sobre", changefreq: "monthly", priority: "0.7" },
           { path: "/contato", changefreq: "monthly", priority: "0.8" },
           { path: "/presenca-web-essencial", changefreq: "monthly", priority: "0.9" },
+          { path: "/posicionamento-ia", changefreq: "monthly", priority: "0.9" },
           { path: "/infraestrutura", changefreq: "monthly", priority: "0.8" },
           { path: "/sites", changefreq: "weekly", priority: "0.85" },
           { path: "/sites/restaurantes", changefreq: "monthly", priority: "0.75" },
@@ -51,7 +52,6 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
           { path: "/lgpd", changefreq: "yearly", priority: "0.3" },
 
           { path: "/termos", changefreq: "yearly", priority: "0.2" },
-          { path: "/rss.xml", changefreq: "daily", priority: "0.5" },
         ]);
       },
     },

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -14,6 +14,9 @@ const DESC =
   "Conteúdo prático sobre marketing digital, SEO, criação de sites, IA, automação e crescimento de negócios.";
 
 export const Route = createFileRoute("/blog/")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos${location.searchStr}`, statusCode: 301, replace: true });
+  },
   head: () => ({
     meta: [
       { title: TITLE },

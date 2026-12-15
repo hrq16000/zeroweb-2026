@@ -1365,6 +1365,21 @@
         "delayMs": 6000,
         "autoDismissMs": 3500
       }
+    },
+    "pousada-azul-atlantica": {
+      "icon": "/images/pousada-azul-atlantica/icone.svg",
+      "socialImage": "/images/pousada-azul-atlantica/social.jpg",
+      "socialVersion": "paa-cinematic-r2-20261214",
+      "proof": {
+        "enabled": true,
+        "eyebrow": "Travelmyth · 2023",
+        "title": "Referência Dog-Friendly",
+        "description": "Conheça a referência histórica e consulte as condições atuais para levar seu pet.",
+        "ctaLabel": "Ver condições",
+        "ctaHref": "#pet-friendly",
+        "delayMs": 6000,
+        "autoDismissMs": 6000
+      }
     }
   }
 }

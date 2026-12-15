@@ -38,6 +38,7 @@ export const compositionPages: Record<string, LazyExoticComponent<ComponentType>
   "bpl-locacoes-de-brinquedos": lazy(() => import("@/components/site/BplLocacoesBrinquedosPage").then((m) => ({ default: m.BplLocacoesBrinquedosPage }))),
   "toop-assados": lazy(() => import("@/components/site/ToopAssadosPreviewPage").then((m) => ({ default: m.ToopAssadosLivePage }))),
   // "<slug>": lazy(() => import("@/components/site/<Componente>").then((m) => ({ default: m.<Componente> }))),
+  "pousada-azul-atlantica": lazy(() => import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({ default: m.PousadaAzulAtlanticaPage }))),
   "infinito-spa": lazy(() => import("@/components/site/InfinitoSpaPage").then((m) => ({ default: m.InfinitoSpaPage }))),
 };
 

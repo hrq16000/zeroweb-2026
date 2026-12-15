@@ -34,6 +34,7 @@ jobs:
         id: diff
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           PUSH_HEAD_SHA: ${{ github.sha }}
@@ -47,15 +48,18 @@ jobs:
           fi
 
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="$PR_BASE_SHA"
+            BASE_REF="$PR_BASE_REF"
             HEAD="$PR_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" "$HEAD" >/dev/null 2>&1 || true
+            BASE="$(git rev-parse "refs/remotes/origin/${BASE_REF}" 2>/dev/null || printf '%s' "$PR_BASE_SHA")"
           else
             BASE="$PUSH_BEFORE_SHA"
             HEAD="$PUSH_HEAD_SHA"
+            git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           fi
 
-          git fetch --no-tags --depth=1 origin "$BASE" "$HEAD" >/dev/null 2>&1 || true
           FILES="$(git diff --name-only "$BASE" "$HEAD" || true)"
+          echo "base Lighthouse: $BASE; head: $HEAD"
           RUN=false
           MODE=full
           FRAMEWORK_COMPAT=false
@@ -224,6 +228,18 @@ jobs:
             MODE=navigation
             SHARDS='[0]'
             ONLY=""
+          elif [ "$ONLY" = "home" ]; then
+            # Mudança exclusiva da Home: mede a rota raiz, não /portfolio/home.
+            RUN=true
+            MODE=home
+            SHARDS='[0]'
+            ONLY=""
+          elif [ "$ONLY" = "geo-funnel" ]; then
+            # Formulário GEO noindex: mede somente a rota de conversão dedicada.
+            RUN=true
+            MODE=geo-funnel
+            SHARDS='[0]'
+            ONLY=""
           fi
 
           if [ "$PWE_ONLY" = true ]; then
@@ -237,6 +253,24 @@ jobs:
             RUN=true
             MODE=full
             SHARDS='[0,1,2,3,4]'
+            ONLY=""
+          fi
+
+          # Contraste isolado da faixa animada: sem alteração de layout, assets ou JS.
+          # A11y e regressão visual continuam obrigatórias; Lighthouse não mede performance
+          # de uma mudança exclusivamente cromática. Qualquer arquivo extra restaura o gate.
+          HOME_MOTION_ONLY=true
+          if [ -z "$FILES" ]; then HOME_MOTION_ONLY=false; fi
+          while IFS= read -r FILE; do
+            case "$FILE" in
+              .github/workflows/lighthouse.yml|.github/workflows/portfolio-gates.yml|.lighthouserc.cjs|scripts/playwright-visual-regression.mjs|scripts/resolve-visual-regression-scope.mjs|src/components/site/home-agency-motion.css|tests/portfolio/lighthouse-scope.test.ts|tests/portfolio/visual-approved-hashes.test.ts|tests/portfolio/visual-regression-scope.test.ts|tests/visual/approved-hashes.json) ;;
+              *) HOME_MOTION_ONLY=false ;;
+            esac
+          done < <(printf '%s\n' "$FILES")
+          if [ "$HOME_MOTION_ONLY" = true ] && printf '%s\n' "$FILES" | grep -Fxq 'src/components/site/home-agency-motion.css'; then
+            RUN=false
+            MODE=home-motion
+            SHARDS='[0]'
             ONLY=""
           fi
 

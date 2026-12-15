@@ -12,6 +12,7 @@ const routes = [
   "/sobre",
   "/lgpd",
   "/politica-privacidade",
+  "/funil-geo-intelligence-360",
 ];
 const invariant = /Expected to find a dehydrated data|Invariant failed.*dehydrated|\$_TSR\.router/i;
 const bundledExecutable = chromium.executablePath();
@@ -30,6 +31,16 @@ const browser = await chromium.launch({
 try {
   for (const route of routes) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 1800 } });
+    await context.route("**/_serverFn/**", async (route) => {
+      await route.continue({
+        headers: {
+          ...route.request().headers(),
+          "x-vercel-ip-country": "BR",
+          "x-vercel-ip-country-region": "PR",
+          "x-vercel-ip-city": "Curitiba",
+        },
+      });
+    });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
@@ -86,6 +97,23 @@ try {
     );
     if (actionableConsoleErrors.length) throw new Error(`${route}: console errors: ${actionableConsoleErrors.join(" | ")}`);
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
+
+    if (route === "/funil-geo-intelligence-360") {
+      await page.locator("#geo-company").fill("Empresa de Teste");
+      await page.locator("#geo-segment").fill("Serviços profissionais");
+      await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
+      await page.getByRole("button", { name: "Continuar" }).click();
+
+      // This gate validates hydration, not the live external IBGE dependency.
+      // Full four-step locality selection and server acceptance are covered by
+      // the dedicated GEO funnel E2E in build-validate.
+      await page.locator("#geo-city").fill("Curitiba/PR");
+      if (await page.locator("#geo-city").inputValue() !== "Curitiba/PR") {
+        throw new Error("Funil GEO: campo combinado cidade/UF não aceitou edição.");
+      }
+      await page.locator("#geo-coverage").waitFor({ state: "visible" });
+      console.log("✓ /funil-geo-intelligence-360 hydrated=ok combined-locality=editable");
+    }
 
     console.log(
       `✓ ${route} ssrPayload=${hasSsrPayload} runtimePayload=${state.hasRouterPayload} mode=${state.renderMode}`,

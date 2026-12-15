@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -17,6 +17,18 @@ import { BlogContent } from "@/components/site/BlogContent";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/blog/$slug")({
+  beforeLoad: async ({ params, location }) => {
+    const { getPost } = await import("@/lib/blog-data");
+    const post = getPost(params.slug);
+    if (!post) throw notFound();
+    const target = post.relatedServiceSlug ? `/servicos/${post.relatedServiceSlug}` : "/servicos";
+    const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : "";
+    throw redirect({
+      href: `${target}${location.searchStr}${anchor}`,
+      statusCode: 301,
+      replace: true,
+    });
+  },
   loader: async ({ params }) => {
     const [{ getPost, posts, inlineImages }, { getBlogSeoOverride }] = await Promise.all([
       import("@/lib/blog-data"),
@@ -131,8 +143,8 @@ export const Route = createFileRoute("/blog/$slug")({
         <p className="mt-4 text-muted-foreground">
           O conteúdo que você procura pode ter sido movido ou removido.
         </p>
-        <Link to="/blog" className="mt-8 inline-flex items-center gap-2 text-primary font-semibold">
-          <ArrowLeft className="w-4 h-4" /> Voltar para o blog
+        <Link to="/servicos" className="mt-8 inline-flex items-center gap-2 text-primary font-semibold">
+          <ArrowLeft className="w-4 h-4" /> Ver catálogo de serviços
         </Link>
       </main>
       <Footer />
