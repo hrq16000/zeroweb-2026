@@ -117,3 +117,10 @@
   transform: none !important;
   will-change: auto !important;
 }
+
+/* O reveal global do elemento <main> atrasava o LCP de páginas de clientes.
+   O movimento editorial permanece nas seções e componentes Motion individuais;
+   somente a animação redundante da página inteira deixa de bloquear o primeiro paint. */
+.portfolio-standard-shell main {
+  animation: none !important;
+}
