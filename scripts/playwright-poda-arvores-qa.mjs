@@ -34,6 +34,13 @@ try {
     };
     await open("poda-arvores-curitiba");
     await page.locator('[data-poda-ready="true"]').waitFor({state:"attached",timeout:90000});
+    const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+    assert.equal(ogImage, "https://0web.com.br/images/poda-arvores-curitiba/social-og.svg");
+    assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute("content"), "1200");
+    assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute("content"), "630");
+    const ogAsset = await page.request.get(new URL(new URL(ogImage).pathname, base).toString());
+    assert.equal(ogAsset.status(), 200, "imagem Open Graph deve existir no preview");
+    assert.match(ogAsset.headers()["content-type"] ?? "", /image\/svg\+xml/i, "content-type da imagem Open Graph");
     await dismiss();
     await page.getByRole("button",{name:"Abrir atendimento lateral"}).click();
     await page.locator('dialog[data-funnel-provider="assisted_contact"]').waitFor({state:"visible"});

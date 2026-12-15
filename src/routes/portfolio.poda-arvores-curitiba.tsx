@@ -8,7 +8,7 @@ const slug = "poda-arvores-curitiba";
 const url = "https://0web.com.br/portfolio/poda-arvores-curitiba";
 const title = "Poda de Árvores e Lenha de Eucalipto em Curitiba | Demonstração 0WEB";
 const description = "Poda de árvores e lenha seca de eucalipto em pacotes para lareira, fogão e churrasqueira, anunciadas em Curitiba. Demonstração independente 0WEB.";
-const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og-og.jpg";
+const social = "https://0web.com.br/images/poda-arvores-curitiba/social-og.svg";
 export const composition: PortfolioComposition = {
   slug, motionIntensity: "BALANCED",
   renderCta: ({ children, placement }) => <a href="#servicos" data-cta-placement={placement}>{children}</a>,
@@ -74,7 +74,7 @@ export const composition: PortfolioComposition = {
 };
 export const Route = createFileRoute("/portfolio/poda-arvores-curitiba")({
   head: () => ({
-    meta: [{ title }, { name: "description", content: description }, { name: "robots", content: "index,follow,max-image-preview:large" }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:url", content: url }, { property: "og:type", content: "website" }, { property: "og:locale", content: "pt_BR" }, { property: "og:site_name", content: "Poda & Lenha Curitiba — demonstração 0WEB" }, { property: "og:image", content: social }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: title }, { name: "twitter:description", content: description }, { name: "twitter:image", content: social }],
+    meta: [{ title }, { name: "description", content: description }, { name: "robots", content: "index,follow,max-image-preview:large" }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:url", content: url }, { property: "og:type", content: "website" }, { property: "og:locale", content: "pt_BR" }, { property: "og:site_name", content: "Poda & Lenha Curitiba — demonstração 0WEB" }, { property: "og:image", content: social }, { property: "og:image:type", content: "image/svg+xml" }, { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" }, { property: "og:image:alt", content: "Arte editorial independente 0WEB para Poda & Lenha em Curitiba" }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: title }, { name: "twitter:description", content: description }, { name: "twitter:image", content: social }],
     links: [{ rel: "canonical", href: url }, { rel: "alternate", hrefLang: "pt-BR", href: url }, { rel: "icon", type: "image/svg+xml", href: "/images/poda-arvores-curitiba/logo.svg" }],
     scripts: [{ type: "application/ld+json", children: graph([organizationNode(), { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description, image: social, inLanguage: "pt-BR", genre: "Demonstração editorial independente 0WEB" }, breadcrumbNode([{ name: "Início", path: "/" }, { name: "Portfólio", path: "/portfolio" }, { name: "Poda e lenha em Curitiba", path: "/portfolio/poda-arvores-curitiba" }])]) }]
   }),
