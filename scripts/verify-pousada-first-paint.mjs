@@ -206,9 +206,36 @@ try {
   const previewButton = catalogPage.getByRole("button", { name: "Abrir preview de Pousada Azul Atlântica" });
   await previewButton.waitFor({ state: "visible", timeout: 60000 });
   await previewButton.click();
-
-  const iframeLocator = catalogPage.locator('iframe[title="Preview de Pousada Azul Atlântica"]');
-  await iframeLocator.waitFor({ state: "visible", timeout: 30000 });
+  await catalogPage.waitForTimeout(500);
+  await catalogPage.screenshot({ path: "review/pousada-catalog-preview-click.png" });
+  const afterClick = await catalogPage.evaluate(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    const frames = Array.from(document.querySelectorAll("iframe")).map((frame) => {
+      const rect = frame.getBoundingClientRect();
+      const style = getComputedStyle(frame);
+      return {
+        title: frame.title,
+        src: frame.getAttribute("src"),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+        display: style.display,
+        visibility: style.visibility,
+        opacity: style.opacity,
+      };
+    });
+    return {
+      url: location.href,
+      dialogText: dialog?.textContent?.trim()?.slice(0, 300) || null,
+      dialogVisible: Boolean(dialog && getComputedStyle(dialog).display !== "none" && getComputedStyle(dialog).visibility === "visible"),
+      frames,
+    };
+  });
+  console.log("[pousada-embed] after-click:", JSON.stringify(afterClick));
+  const dialog = catalogPage.getByRole("dialog");
+  await dialog.waitFor({ state: "visible", timeout: 15000 });
+  const iframeLocator = dialog.locator('iframe[title="Preview de Pousada Azul Atlântica"]');
+  await iframeLocator.waitFor({ state: "attached", timeout: 15000 });
+  await iframeLocator.waitFor({ state: "visible", timeout: 15000 });
   const embeddedPage = catalogPage.frameLocator('iframe[title="Preview de Pousada Azul Atlântica"]');
   await embeddedPage.locator('.paa-page[data-interactive="true"]').waitFor({ state: "visible", timeout: 60000 });
   const embeddedImageReady = await embeddedPage.locator(".paa-hero-photo img").evaluate(async (image) => {
