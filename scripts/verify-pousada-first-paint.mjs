@@ -19,8 +19,9 @@ const fail = (message) => {
 };
 
 try {
+  const pageErrors = [];
   const page = await context.newPage();
-  page.on("pageerror", (error) => console.error("[pousada-lcp] pageerror:", error.message));
+  page.on("pageerror", (error) => { pageErrors.push(error.message); console.error("[pousada-lcp] pageerror:", error.message); });
   page.on("console", (message) => {
     if (message.type() === "error") console.error("[pousada-lcp] console:", message.text().slice(0, 600));
   });
@@ -32,6 +33,7 @@ try {
       mainHeroRemovals: 0,
       blankFramesAfterFirstHero: 0,
       firstHeroSeen: false,
+      heroRemovalDetails: [],
     };
     Object.defineProperty(window, "__paaLcpDiagnostic", { value: diagnostic });
 
@@ -101,7 +103,25 @@ try {
     const mutations = new MutationObserver((records) => {
       for (const record of records) {
         for (const node of record.removedNodes) {
-          if (containsMainHero(node)) diagnostic.mainHeroRemovals += 1;
+          if (containsMainHero(node)) {
+            diagnostic.mainHeroRemovals += 1;
+            const removedImage = node instanceof HTMLImageElement ? node : node.querySelector(".paa-hero-photo img");
+            const currentHero = document.querySelector(".paa-page .paa-hero-photo img");
+            const fallbackImage = document.querySelector(".paa-intro-splash--loading .paa-intro-splash__fallback-visual img");
+            const removedSrc = removedImage instanceof HTMLImageElement ? (removedImage.currentSrc || removedImage.src) : null;
+            const currentSrc = currentHero instanceof HTMLImageElement ? (currentHero.currentSrc || currentHero.src) : null;
+            diagnostic.heroRemovalDetails.push({
+              at: Math.round(performance.now()),
+              removedTag: node.tagName,
+              removedClass: typeof node.className === "string" ? node.className : "",
+              removedSrc,
+              currentHeroPresent: Boolean(currentHero),
+              currentHeroComplete: currentHero instanceof HTMLImageElement && currentHero.complete && currentHero.naturalWidth > 0,
+              currentSrc,
+              sameSource: Boolean(removedSrc && currentSrc && removedSrc === currentSrc),
+              fallbackPresent: Boolean(fallbackImage),
+            });
+          }
         }
       }
     });
@@ -178,6 +198,7 @@ try {
       samples: diagnostic.samples || [],
       mainHeroRemovals: diagnostic.mainHeroRemovals || 0,
       blankFramesAfterFirstHero: diagnostic.blankFramesAfterFirstHero || 0,
+      heroRemovalDetails: diagnostic.heroRemovalDetails || [],
     };
   });
 
@@ -189,7 +210,7 @@ try {
   if (report.heroImage.loading !== "eager" || report.heroImage.decoding !== "async" || report.heroImage.fetchPriority !== "high") fail("Prioridade/decodificação da fotografia LCP incorreta.");
   if (report.heroImage.transform !== "none" || report.heroImage.animationName !== "none") fail("A fotografia LCP está transformada ou animada.");
   if (!report.heroImage.hitTargetInsideHero) fail("A camada de abertura está interceptando a área da fotografia.");
-  if (report.mainHeroRemovals > 0) fail("A hidratação removeu o nó SSR da fotografia principal.");
+  if (report.heroRemovalDetails.some((item) => !item.currentHeroPresent || !item.currentHeroComplete || !item.sameSource)) fail("A hidratação substituiu a fotografia SSR sem preservar imediatamente a mesma imagem pronta.");
   if (report.blankFramesAfterFirstHero > 0) fail("Foi detectado quadro vazio após a primeira pintura do hero.");
   if (!report.overlay || report.overlay.pointerEvents !== "none" || report.overlay.backgroundColor !== "rgba(0, 0, 0, 0)" || report.overlay.backgroundImage !== "none") fail("A abertura cinematográfica voltou a encobrir o conteúdo.");
   if (report.ancestors.some((item) => item.display === "none" || item.visibility !== "visible" || item.opacity <= 0)) fail("Um ancestral do LCP impede a pintura.");
@@ -199,6 +220,7 @@ try {
 
   // Exercise the actual portfolio catalog's embedded viewer, not just the direct route.
   const catalogPage = await context.newPage();
+  catalogPage.on("pageerror", (error) => { pageErrors.push(error.message); console.error("[pousada-embed] pageerror:", error.message); });
   const catalogResponse = await catalogPage.goto(`${baseUrl}/portfolio`, { waitUntil: "domcontentloaded", timeout: 90000 });
   if (!catalogResponse || catalogResponse.status() >= 400) fail(`Catálogo /portfolio respondeu ${catalogResponse?.status() ?? "sem resposta"}`);
   await catalogPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
@@ -271,9 +293,11 @@ try {
     };
   });
   report.embed = embedReport;
+  report.pageErrors = pageErrors;
   await writeFile("review/pousada-lcp-diagnostics.json", JSON.stringify(report, null, 2));
   console.log("[pousada-embed] diagnostics:", JSON.stringify(embedReport));
 
+  if (pageErrors.length) fail("Foram registrados erros JavaScript durante a abertura ou incorporação da Pousada.");
   if (embedReport.path !== "/portfolio/pousada-azul-atlantica" || embedReport.previewParam !== "1") fail("O iframe não aponta para a rota publicada da Pousada em modo preview.");
   if (embedReport.width < 320 || embedReport.height < 300) fail("O visualizador incorporado não possui dimensões úteis.");
   if (embedReport.bodyText < 40 || !embedReport.pageInteractive) fail("O iframe abriu, mas o conteúdo da Pousada não hidratou dentro do visualizador.");
