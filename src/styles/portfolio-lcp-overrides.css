@@ -61,3 +61,59 @@
   transition: none !important;
   will-change: auto !important;
 }
+
+/* Lighthouse follow-up 2026-12-14: the measured render delay came from the
+   global main reveal and first-section scroll/reveal motion. Keep motion in
+   later sections; only the initial viewport is rendered immediately. */
+.portfolio-standard-shell[data-portfolio-slug="dyzpromo"] main,
+.portfolio-standard-shell[data-portfolio-slug="r_beauty"] main,
+.portfolio-standard-shell[data-portfolio-slug="renata-beauty"] main,
+.portfolio-standard-shell[data-portfolio-slug="paraiso-do-hot-dog"] main,
+.portfolio-standard-shell[data-portfolio-slug="papelemi-personalizados"] main,
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] main,
+.portfolio-standard-shell[data-portfolio-slug="moreira-auto-mecanica"] main,
+[data-blueprint="moreira-auto-mecanica"] main {
+  animation: none !important;
+}
+
+.portfolio-standard-shell[data-portfolio-slug="dyzpromo"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="r_beauty"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="renata-beauty"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="paraiso-do-hot-dog"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="papelemi-personalizados"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] main > section:first-of-type,
+.portfolio-standard-shell[data-portfolio-slug="moreira-auto-mecanica"] main > section:first-of-type,
+[data-blueprint="moreira-auto-mecanica"] #inicio-oficina {
+  animation: none !important;
+}
+
+.portfolio-standard-shell[data-portfolio-slug="dyzpromo"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="r_beauty"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="renata-beauty"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="paraiso-do-hot-dog"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="papelemi-personalizados"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] main > section:first-of-type [data-motion="reveal"],
+.portfolio-standard-shell[data-portfolio-slug="moreira-auto-mecanica"] main > section:first-of-type [data-motion="reveal"],
+[data-blueprint="moreira-auto-mecanica"] #inicio-oficina [data-motion="reveal"] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+.portfolio-standard-shell[data-portfolio-slug="dyzpromo"] main > section:first-of-type [data-motion="reveal"] > div,
+.portfolio-standard-shell[data-portfolio-slug="r_beauty"] main > section:first-of-type [data-motion="reveal"] > div,
+.portfolio-standard-shell[data-portfolio-slug="renata-beauty"] main > section:first-of-type [data-motion="reveal"] > div,
+.portfolio-standard-shell[data-portfolio-slug="paraiso-do-hot-dog"] main > section:first-of-type [data-motion="reveal"] > div,
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] main > section:first-of-type [data-motion="reveal"] > div,
+[data-blueprint="moreira-auto-mecanica"] #inicio-oficina [data-motion="reveal"] > div,
+.portfolio-standard-shell[data-portfolio-slug="autoescola-aptos"] #inicio [data-motion="imageReveal"] > div {
+  clip-path: inset(0) !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+[data-blueprint="moreira-auto-mecanica"] #inicio-oficina [data-motion="parallax"] {
+  transform: none !important;
+  will-change: auto !important;
+}
