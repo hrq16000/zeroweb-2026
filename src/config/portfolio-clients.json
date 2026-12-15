@@ -1582,7 +1582,7 @@
     "siteName": "Pousada Azul Atlântica",
     "routeFile": "src/routes/portfolio.$slug.tsx",
     "componentFile": "src/components/site/PousadaAzulAtlanticaPage.tsx",
-    "assetsDir": "Cloudinary: 0web/pousada-azul-atlantica",
+    "assetsDir": "public/images/pousada-azul-atlantica",
     "ctaMode": "booking",
     "funnelType": "reservas",
     "contactMode": "funnelOnly",

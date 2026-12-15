@@ -1532,9 +1532,9 @@ function PortfolioPrototypePage() {
   // Projeto criado pelo painel: mesma casca comercial, conteúdo 100% do cliente.
   if (slug === "pousada-azul-atlantica") {
     return (
-      <PortfolioRuntimeProvider slug={slug}>
+      <PortfolioRuntimeProvider value={effective}>
         <PortfolioStandardShell slug={slug} includePlatformFooter={false} contactFloatingEnabled={false}>
-          <Suspense fallback={<PortfolioPrototypeFallback siteName={siteName} />}>
+          <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
             <PousadaAzulAtlanticaPage />
           </Suspense>
         </PortfolioStandardShell>

@@ -1,3 +1,4 @@
+import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Wifi, X } from "lucide-react";
@@ -144,7 +145,7 @@ export function PousadaAzulAtlanticaPage(){
 
       <section className="paa-closing"><div className="paa-container"><p className="paa-kicker paa-kicker-light">SUA PRÓXIMA PAUSA TEM ENDEREÇO</p><h2>O mar está perto.<br/><em>Falta só escolher a data.</em></h2><p>Consulte sua estadia na Pousada Azul Atlântica e organize sua viagem a Guarapari com as informações essenciais desde o primeiro contato.</p><button className="paa-btn paa-btn-gold paa-btn-large" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={19}/></button><small>Reservas sujeitas à confirmação de disponibilidade e valores.</small></div></section>
     </main>
-    <footer className="paa-footer"><div className="paa-container"><a className="paa-brand" href="#inicio"><img src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a><span>© {new Date().getFullYear()} Pousada Azul Atlântica · Guarapari — ES</span><a href="https://www.facebook.com/pousadaazulatlantica/" target="_blank" rel="noreferrer">Facebook oficial</a></div></footer>
+    <footer className="paa-footer"><div className="paa-container"><a className="paa-brand" href="#inicio"><img src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a><span>© {new Date().getFullYear()} Pousada Azul Atlântica · Guarapari — ES</span><a href="https://www.facebook.com/pousadaazulatlantica/" target="_blank" rel="noreferrer">Facebook oficial</a><PortfolioHostCredit /></div></footer>
     <button className="paa-floating" onClick={openBooking}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
     {bookingOpen?<BookingModal onClose={closeBooking}/>:null}
   </div></MotionScope>;
