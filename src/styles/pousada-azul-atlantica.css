@@ -44,9 +44,9 @@
 .paa-breakfast-art{transform-style:preserve-3d}
 .paa-breakfast-art>.paa-tile{transform:translateZ(20px)}
 .paa-gallery-item{min-width:0;min-height:100%;transform-style:preserve-3d;perspective:1200px;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-.paa-gallery-item .paa-tile{height:100%;min-height:100%;transform-style:preserve-3d}
-.paa-gallery-item:hover{transform:translate3d(0,-8px,0) rotateX(2deg) rotateY(-2deg)}
-.paa-gallery-item:hover .paa-tile{box-shadow:0 30px 60px #072b4540}
+.paa-gallery-item .paa-tile{height:100%;min-height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s}
+
+.paa-gallery-item:hover .paa-tile{transform:perspective(1000px) rotateX(2deg) rotateY(-2deg) translate3d(0,-6px,0);box-shadow:0 30px 60px #072b4540}
 .paa-pet-seal-reveal{display:grid;place-items:center;perspective:1000px}
 .paa-pet-seal{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s}
 .paa-pet-seal:hover{transform:rotateY(7deg) rotateX(3deg) translate3d(0,-7px,0);box-shadow:0 34px 70px #05264b2a}
