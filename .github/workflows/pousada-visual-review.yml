@@ -32,8 +32,8 @@ jobs:
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
               page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
               page.on("pageerror",e=>console.log(e.message.slice(0,2600)));
-              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150));if(/openstreetmap|tile\.openstreetmap/i.test(r.url()))console.log("Mapa response",r.status(),r.url().slice(0,180))});
-              page.on("requestfailed",r=>{if(/openstreetmap|tile\.openstreetmap/i.test(r.url()))console.log("Mapa request failed",r.failure()?.errorText,r.url().slice(0,180))});
+              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150));if(/maps\.google\.com|maps\.googleapis\.com|maps\.gstatic\.com/i.test(r.url()))console.log("Mapa response",r.status(),r.url().slice(0,180))});
+              page.on("requestfailed",r=>{if(/maps\.google\.com|maps\.googleapis\.com|maps\.gstatic\.com/i.test(r.url()))console.log("Mapa request failed",r.failure()?.errorText,r.url().slice(0,180))});
               await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
               await page.locator('.paa-page[data-interactive=true] .paa-hero').waitFor({timeout:100000}).catch(async err=>{
                 console.log((await page.locator('body').innerText()).slice(0,500));
