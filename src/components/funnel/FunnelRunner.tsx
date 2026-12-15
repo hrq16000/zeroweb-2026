@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -24,7 +24,9 @@ import { getLeadAttribution } from "@/lib/lead-attribution";
 import { saveAttributionSnapshot } from "@/lib/lead-attribution-snapshot";
 import { getVisitorId, newFunnelSessionId, collectTechnicalContext } from "@/lib/visitor-id";
 import { readCart } from "@/lib/cart";
-import { getGeoForLead, inferNeighborhoodSlug, slugifyGeo } from "@/lib/geo-location";
+import { inferNeighborhoodSlug, slugifyGeo } from "@/lib/geo-location";
+import { buildGeoIntelligenceLocationPrefill } from "@/lib/geo-intelligence-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 
 function readUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -104,6 +106,7 @@ export function FunnelRunner({
   const submit = useServerFn(submitFunnel);
   const createSession = useServerFn(createVisitorFunnelSession);
   const updateSession = useServerFn(updateVisitorFunnelSession);
+  const { location: geoLocation } = useGeoLocation();
   const ordered = useMemo(
     () => [...funnel.questions].sort((a, b) => a.order_index - b.order_index),
     [funnel.questions],
@@ -117,8 +120,7 @@ export function FunnelRunner({
       if (keys.has(k) && v != null && v !== "") out[k] = v;
     }
     return out;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ordered]);
+  }, [ordered, prefill]);
   const initialIdx = useMemo(() => {
     const idx = ordered.findIndex((q) => initialAnswers[q.key] === undefined);
     return idx < 0 ? 0 : idx;
@@ -148,10 +150,49 @@ export function FunnelRunner({
   const [startedAt] = useState(() => new Date().toISOString());
   const [funnelSessionId] = useState<string>(() => newFunnelSessionId());
   const [sessionStarted, setSessionStarted] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
+  const autoLocationKeys = useRef(new Set<string>());
+  const editedAnswerKeys = useRef(new Set<string>());
+  const sessionCreated = useRef(false);
+  const geoEnrichmentKeyRef = useRef<string | null>(null);
+  const geoEnrichmentQueuedRef = useRef(new Set<string>());
+  const geoEnrichmentQueueRef = useRef<Promise<void>>(Promise.resolve());
+
+  // GeoIP preenche apenas campos municipais vazios; respostas explícitas e edições do visitante prevalecem.
+  useEffect(() => {
+    if (!geoLocation) return;
+    setAnswers((currentAnswers) => {
+      const answersForCompatibility = { ...currentAnswers };
+      for (const key of autoLocationKeys.current) {
+        if (!editedAnswerKeys.current.has(key)) delete answersForCompatibility[key];
+      }
+      const locationPrefill = buildGeoIntelligenceLocationPrefill(
+        ordered,
+        geoLocation,
+        answersForCompatibility,
+      );
+      const entries = Object.entries(locationPrefill);
+      if (!entries.length) return currentAnswers;
+      const next = { ...currentAnswers };
+      let changed = false;
+      for (const [key, value] of entries) {
+        if (editedAnswerKeys.current.has(key)) continue;
+        const wasEmpty = next[key] == null || next[key] === "";
+        if (next[key] !== value) {
+          next[key] = value;
+          changed = true;
+        }
+        if (wasEmpty || autoLocationKeys.current.has(key)) autoLocationKeys.current.add(key);
+      }
+      return changed ? next : currentAnswers;
+    });
+  }, [geoLocation, ordered]);
 
   // Fire-and-forget: cria a visitor_funnel_session ao abrir o funil.
+  // A sessão não espera GeoIP; inclui o par municipal quando já está resolvido na abertura.
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || sessionCreated.current) return;
+    sessionCreated.current = true;
     const url = new URL(window.location.href);
     const utm = readUtm();
     const cartSnap = readCart().map((c) => ({
@@ -161,18 +202,18 @@ export function FunnelRunner({
       qty: c.qty,
     }));
     const neighborhoodSlug = inferNeighborhoodSlug(window.location.pathname);
-    void getGeoForLead().then((geo) =>
-    createSession({
+    void createSession({
       data: {
         visitor_id: getVisitorId(),
         session_id: funnelSessionId,
         funnel_slug: funnel.slug,
         origin: {
-          city_slug: slugifyGeo(geo?.city),
+          city_slug: slugifyGeo(geoLocation?.city),
           neighborhood_slug: neighborhoodSlug,
-          geo_city: geo?.city,
-          geo_region: geo?.region,
-          geo_source: geo?.source,
+          geo_city: geoLocation?.city,
+          geo_region: geoLocation?.state,
+          geo_source: geoLocation?.source,
+          geo_municipality_ibge_id: geoLocation?.id,
           page_path: window.location.pathname,
           page_url: window.location.href,
           referrer: document.referrer || undefined,
@@ -187,15 +228,52 @@ export function FunnelRunner({
           page_title: document.title?.slice(0, 200) || undefined,
           page_context: context && Object.keys(context).length ? context : undefined,
         },
-
         technical_context: collectTechnicalContext(),
         cart_snapshot_open: cartSnap.length ? cartSnap : undefined,
       },
+    }).then((result) => {
+      if (result.ok) setSessionReady(true);
+      else console.warn("[FunnelRunner] visitor funnel session was not created", result);
     }).catch((err) => {
       console.warn("[FunnelRunner] createVisitorFunnelSession failed", err);
-    }));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [createSession, funnel.slug, funnelSessionId]);
+    });
+  }, [createSession, funnel.slug, funnelSessionId, geoLocation, context]);
+
+  // GeoIP can resolve after a direct funnel visit has already created its session.
+  // Enrich the existing origin snapshot without replacing page attribution or answers.
+  useEffect(() => {
+    if (!sessionReady || !geoLocation) return;
+    const citySlug = slugifyGeo(geoLocation.city);
+    if (!citySlug) return;
+    const key = [geoLocation.id, geoLocation.state, geoLocation.source].join(":");
+    if (geoEnrichmentKeyRef.current === key || geoEnrichmentQueuedRef.current.has(key)) return;
+
+    geoEnrichmentQueuedRef.current.add(key);
+    geoEnrichmentQueueRef.current = geoEnrichmentQueueRef.current.then(async () => {
+      try {
+        if (geoEnrichmentKeyRef.current === key) return;
+        const result = await updateSession({
+          data: {
+            session_id: funnelSessionId,
+            geo_location: {
+              city_slug: citySlug,
+              geo_city: geoLocation.city,
+              geo_region: geoLocation.state,
+              geo_municipality_ibge_id: geoLocation.id,
+              geo_source: geoLocation.source,
+            },
+          },
+        });
+        if (result.ok) geoEnrichmentKeyRef.current = key;
+        else console.warn("[FunnelRunner] geo session enrichment failed", result);
+      } catch (err) {
+        console.warn("[FunnelRunner] geo session enrichment failed", err);
+      } finally {
+        geoEnrichmentQueuedRef.current.delete(key);
+      }
+    });
+  }, [sessionReady, geoLocation, updateSession, funnelSessionId]);
+
 
 
   const currentIdx = stack[stack.length - 1];
@@ -367,6 +445,7 @@ export function FunnelRunner({
     const value = overrideValue !== undefined ? overrideValue : answers[current.key];
     const err = validate(current, value);
     if (err) { setError(err); return; }
+    editedAnswerKeys.current.add(current.key);
     const nextAnswers = overrideValue !== undefined
       ? { ...answers, [current.key]: overrideValue as Answers[string] }
       : answers;
@@ -424,7 +503,10 @@ export function FunnelRunner({
     if (stack.length > 1) setStack(stack.slice(0, -1));
   };
 
-  const setValue = (val: Answers[string]) => setAnswers((a) => ({ ...a, [current.key]: val }));
+  const setValue = (val: Answers[string]) => {
+    editedAnswerKeys.current.add(current.key);
+    setAnswers((a) => ({ ...a, [current.key]: val }));
+  };
 
   // keyboard: Enter to advance (except in textarea)
   useEffect(() => {

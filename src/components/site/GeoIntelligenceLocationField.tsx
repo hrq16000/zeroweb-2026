@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  getGeoIntelligenceLocation,
-  searchGeoIntelligenceMunicipalities,
-} from "@/lib/geo-intelligence-location.functions";
+import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
 import {
   findUnambiguousGeoIntelligenceSelection,
   normalizeGeoIntelligenceText,
+  normalizeGeoIntelligenceUF,
   parseGeoIntelligenceLocationQuery,
   type GeoIntelligenceLocation,
   type GeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 
-type LocationSelection = {
+export type GeoIntelligenceLocationSelection = {
   id: number | null;
   city: string;
   state: string;
@@ -24,20 +23,41 @@ type Props = {
   state: string;
   municipalityIbgeId: number | null;
   locationSource: "" | "ip" | "ibge" | "manual";
-  onChange: (municipality: LocationSelection | null) => void;
+  onChange: (municipality: GeoIntelligenceLocationSelection | null) => void;
+  id?: string;
+  label?: string;
+  placeholder?: string;
+  variant?: "dark" | "light";
+  /** Business territory may be prefilled from the visitor but must not replace visitor context. */
+  locationScope?: "visitor" | "business";
+  showGpsFallback?: boolean;
 };
 
-const optionId = (id: number) => `geo-city-option-${id}`;
+const optionId = (fieldId: string, id: number) => `${fieldId}-option-${id}`;
 
-export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, locationSource, onChange }: Props) {
-  const getLocation = useServerFn(getGeoIntelligenceLocation);
+export function GeoIntelligenceLocationField({
+  city,
+  state,
+  municipalityIbgeId,
+  locationSource,
+  onChange,
+  id = "geo-city",
+  label = "Cidade principal *",
+  placeholder = "Ex.: Curitiba/PR",
+  variant = "dark",
+  locationScope = "visitor",
+  showGpsFallback = true,
+}: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
-  const [query, setQuery] = useState(city && state ? `${city}/${state}` : "");
+  const { location, status: locationStatus, setManualLocation, setDetectedLocation, requestGpsFallback } = useGeoLocation();
+  const [query, setQuery] = useState(city && state ? `${city}/${state}` : city || "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
   const [searching, setSearching] = useState(false);
   const [lookupFailed, setLookupFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [gpsPending, setGpsPending] = useState(false);
   const edited = useRef(false);
+  const interactionVersion = useRef(0);
   const autoDetected = useRef<GeoIntelligenceLocation | null>(
     locationSource === "ip" && city && state && municipalityIbgeId
       ? { id: municipalityIbgeId, city, state, source: "ip" }
@@ -45,35 +65,48 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   );
   const requestId = useRef(0);
   const onChangeRef = useRef(onChange);
-  const getLocationRef = useRef(getLocation);
   const searchRef = useRef(searchMunicipalities);
   onChangeRef.current = onChange;
-  getLocationRef.current = getLocation;
   searchRef.current = searchMunicipalities;
 
-  // GeoIP is one approximate city/UF pair from the same source; the lead server
-  // rechecks it against the request headers. Manual edits require an IBGE choice.
-  // Never overwrite a visitor's manual correction.
+  // The root provider resolves once. A confirmed manual/GPS selection wins over later IP results.
   useEffect(() => {
-    if (city && state) return;
-    let active = true;
-    void getLocationRef.current().then((location) => {
-      if (!active || edited.current || !location) return;
-      autoDetected.current = location;
-      setQuery(`${location.city}/${location.state}`);
-      onChangeRef.current(location);
-    }).catch(() => undefined);
-    return () => { active = false; };
-  }, [city, state]);
+    if (edited.current || !location) return;
+    const parsedCity = parseGeoIntelligenceLocationQuery(city);
+    const suffix = /^(.*?)(?:\s*\/\s*|\s*,\s*|\s+-\s+)([a-z]{2})$/i.exec(city.trim());
+    const candidateCity = parsedCity.state ? parsedCity.city : suffix ? suffix[1].trim() : city.trim();
+    const embeddedState = parsedCity.state ?? suffix?.[2]?.toUpperCase();
+    const cityMatches = !city.trim() ||
+      (normalizeGeoIntelligenceText(candidateCity) === normalizeGeoIntelligenceText(location.city) &&
+        (!embeddedState || normalizeGeoIntelligenceUF(embeddedState) === location.state));
+    const stateMatches = !state.trim() || normalizeGeoIntelligenceUF(state) === location.state;
+    if (!cityMatches || !stateMatches) return;
+
+    if (location.source === "ip") {
+      autoDetected.current = { id: location.id, city: location.city, state: location.state, source: "ip" };
+    }
+    setQuery(`${location.city}/${location.state}`);
+    onChangeRef.current({
+      id: location.id,
+      city: location.city,
+      state: location.state,
+      source: location.source === "ip" ? "ip" : location.source === "manual" ? "manual" : "ibge",
+    });
+  }, [city, state, location]);
 
   const selectMunicipality = useCallback((municipality: GeoIntelligenceMunicipality) => {
+    interactionVersion.current += 1;
     edited.current = false;
-    setQuery(`${municipality.city}/${municipality.state}`);
+    setQuery(municipality.city + "/" + municipality.state);
     setSuggestions([]);
     setActiveIndex(-1);
     setLookupFailed(false);
-    onChangeRef.current({ ...municipality, source: "ibge" });
-  }, []);
+    if (locationScope === "visitor") {
+      // Only a visitor-locality choice may update the session-wide visitor context.
+      setManualLocation(municipality);
+    }
+    onChangeRef.current({ ...municipality, source: "manual" });
+  }, [locationScope, setManualLocation]);
 
   useEffect(() => {
     if (!edited.current || query.trim().length < 2) {
@@ -94,8 +127,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         setActiveIndex(-1);
         setLookupFailed(false);
 
-        // Do not replace a city prefix while the visitor may still be typing.
-        // A complete city/UF pair can be selected automatically when unique.
+        // A complete, unambiguous city/UF pair is selected without an extra click.
         const selection = findUnambiguousGeoIntelligenceSelection(query, matches);
         if (selection) selectMunicipality(selection);
       }).catch(() => {
@@ -115,6 +147,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
   }, [query, selectMunicipality]);
 
   function handleEdit(value: string) {
+    interactionVersion.current += 1;
     const parsed = parseGeoIntelligenceLocationQuery(value);
     const detected = autoDetected.current;
     if (detected && parsed.state === detected.state &&
@@ -124,6 +157,7 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
       setSuggestions([]);
       setActiveIndex(-1);
       setLookupFailed(false);
+      if (locationScope === "visitor") setDetectedLocation(detected);
       onChangeRef.current(detected);
       return;
     }
@@ -137,6 +171,36 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
       onChangeRef.current({ id: null, city: parsed.city, state: parsed.state, source: "manual" });
     } else {
       onChangeRef.current(null);
+    }
+  }
+
+  async function handleGpsFallback() {
+    if (location || locationStatus !== "resolved" || gpsPending || (city && state)) return;
+    const interactionAtStart = interactionVersion.current;
+    const previousQuery = query;
+    const wasEdited = edited.current;
+    edited.current = false;
+    setSuggestions([]);
+    setActiveIndex(-1);
+    setGpsPending(true);
+    try {
+      const detected = await requestGpsFallback();
+      // A manual edit/selection made while GPS or IBGE lookup was pending wins.
+      if (interactionVersion.current !== interactionAtStart) return;
+      if (detected) {
+        setQuery(detected.city + "/" + detected.state);
+        onChangeRef.current({
+          id: detected.id,
+          city: detected.city,
+          state: detected.state,
+          source: "ibge",
+        });
+      } else {
+        edited.current = wasEdited;
+        setQuery(previousQuery);
+      }
+    } finally {
+      setGpsPending(false);
     }
   }
 
@@ -160,14 +224,24 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
     }
   }
 
+  const light = variant === "light";
+  const inputClass = light
+    ? "mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    : "mt-2 min-h-12 w-full rounded-xl border border-white/30 bg-[#13243a] px-4 py-3 text-base text-white placeholder:text-slate-200 outline-none transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25";
+  const labelClass = light ? "block text-sm font-medium text-foreground" : "block text-sm font-semibold text-white";
+  const listClass = light
+    ? "mt-2 max-h-48 overflow-y-auto rounded-xl border border-border bg-card p-1 shadow-xl"
+    : "mt-2 max-h-48 overflow-y-auto rounded-xl border border-white/20 bg-[#13243a] p-1 shadow-xl";
+  const optionClass = light
+    ? "min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    : "min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300";
+
   return (
     <div className="min-w-0">
-      <label className="block text-sm font-semibold text-white" htmlFor="geo-city">
-        Cidade principal *
-      </label>
+      <label className={labelClass} htmlFor={id}>{label}</label>
       <input
-        id="geo-city"
-        className="mt-2 min-h-12 w-full rounded-xl border border-white/30 bg-[#13243a] px-4 py-3 text-base text-white placeholder:text-slate-200 outline-none transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25"
+        id={id}
+        className={inputClass}
         maxLength={120}
         autoComplete="address-level2"
         autoCapitalize="words"
@@ -175,38 +249,53 @@ export function GeoIntelligenceLocationField({ city, state, municipalityIbgeId, 
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={suggestions.length > 0}
-        aria-controls="geo-city-suggestions"
-        aria-activedescendant={activeIndex >= 0 ? optionId(suggestions[activeIndex].id) : undefined}
+        aria-controls={`${id}-suggestions`}
+        aria-activedescendant={activeIndex >= 0 ? optionId(id, suggestions[activeIndex].id) : undefined}
         data-municipality-ibge-id={municipalityIbgeId ?? ""}
         data-location-source={locationSource}
         value={query}
         onChange={(event) => handleEdit(event.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Ex.: Curitiba/PR"
+        placeholder={placeholder}
       />
+      {locationStatus === "resolving" && !city && !state && (
+        <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
+          Detectando município e UF…
+        </p>
+      )}
       {locationSource === "ip" && (
-        <p className="mt-1.5 text-xs text-slate-300" role="status">
+        <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
           Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
         </p>
       )}
-      {searching && <p className="mt-1.5 text-xs text-slate-300" role="status">Localizando município…</p>}
+      {showGpsFallback && locationStatus === "resolved" && !location && !city && !state && (
+        <button
+          type="button"
+          onClick={() => void handleGpsFallback()}
+          disabled={gpsPending}
+          className={light ? "mt-1.5 text-xs text-muted-foreground underline underline-offset-2 disabled:opacity-50" : "mt-1.5 text-xs text-slate-300 underline underline-offset-2 disabled:opacity-50"}
+        >
+          {gpsPending ? "Localizando…" : "Não detectamos sua região? Tentar GPS"}
+        </button>
+      )}
+      {searching && <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">Localizando município…</p>}
       {!searching && locationSource === "manual" && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
-        <p className="mt-1.5 text-xs text-slate-300" role="status">
+        <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
           {lookupFailed
             ? "Catálogo temporariamente indisponível. Tente novamente."
             : "Não encontramos essa combinação. Confira a cidade e a UF."}
         </p>
       )}
       {suggestions.length > 0 && (
-        <ul id="geo-city-suggestions" role="listbox" className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-white/20 bg-[#13243a] p-1 shadow-xl">
+        <ul id={`${id}-suggestions`} role="listbox" className={listClass}>
           {suggestions.map((item, index) => (
             <li key={item.id} role="presentation">
               <button
-                id={optionId(item.id)}
+                id={optionId(id, item.id)}
                 type="button"
                 role="option"
                 aria-selected={activeIndex === index}
-                className={`min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${activeIndex === index ? "bg-white/10" : ""}`}
+                className={`${optionClass} ${activeIndex === index ? (light ? "bg-muted" : "bg-white/10") : ""}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => selectMunicipality(item)}

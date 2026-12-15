@@ -476,10 +476,17 @@ const CarecasInfotecPage = lazy(() =>
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
+    // Resolve the Pousada hero composition before the Suspense boundary renders.
+    // This keeps the page code-split by slug while preventing a streamed fallback
+    // from delaying the route's LCP image.
+    const criticalCompositionPreload = params.slug === "pousada-azul-atlantica"
+      ? import("@/components/site/PousadaAzulAtlanticaPage")
+      : null;
     const [{ findPortfolioPrototype }, { VERTICALS }] = await Promise.all([
       import("@/lib/portfolio-site-registry"),
       import("./sites.$vertical"),
     ]);
+    await criticalCompositionPreload;
     const site = findPortfolioPrototype(params.slug);
     // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -534,7 +541,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
         {"@type":"FAQPage","mainEntity":[["Onde fica a Pousada Azul Atlântica?","Na Avenida Atlântica, 656, Praia do Morro, Guarapari — Espírito Santo."],["A pousada fica perto da Praia do Morro?","Sim. A referência de localização é de aproximadamente 200 metros da praia."],["O café da manhã está incluso?","Sim. O café da manhã está incluso na hospedagem."],["A pousada aceita pets?","Sim. Pets são aceitos; confirme as condições atuais diretamente com a pousada."],["Como consultar disponibilidade e valores?","Envie uma consulta com as datas e a quantidade de hóspedes. A pousada confirma disponibilidade e valores antes de qualquer reserva."]].map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://0web.com.br/"},{"@type":"ListItem","position":2,"name":"Portfólio","item":"https://0web.com.br/portfolio"},{"@type":"ListItem","position":3,"name":"Pousada Azul Atlântica","item":canonical}]}
       ]};
-      return {meta:[{title},{name:"description",content:description},{name:"keywords",content:"pousada na Praia do Morro, pousada em Guarapari ES, hospedagem perto da Praia do Morro, pousada pet friendly em Guarapari, hospedagem com café da manhã em Guarapari, pousada para casais e famílias em Guarapari, reservar pousada Praia do Morro"},{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:type",content:"website"},{property:"og:site_name",content:"Pousada Azul Atlântica"},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:url",content:canonical},{property:"og:image",content:socialImage},{property:"og:image:alt",content:"Pousada Azul Atlântica na Praia do Morro, Guarapari"},{name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:title},{name:"twitter:description",content:description},{name:"twitter:image",content:socialImage}],links:[{rel:"canonical",href:canonical},{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"},{rel:"preload",as:"image",href:"/images/pousada-azul-atlantica/hero.webp",fetchpriority:"high"}],scripts:[{type:"application/ld+json",children:JSON.stringify(schema)}]};
+      return {meta:[{title},{name:"description",content:description},{name:"keywords",content:"pousada na Praia do Morro, pousada em Guarapari ES, hospedagem perto da Praia do Morro, pousada pet friendly em Guarapari, hospedagem com café da manhã em Guarapari, pousada para casais e famílias em Guarapari, reservar pousada Praia do Morro"},{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:type",content:"website"},{property:"og:site_name",content:"Pousada Azul Atlântica"},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:url",content:canonical},{property:"og:image",content:socialImage},{property:"og:image:alt",content:"Pousada Azul Atlântica na Praia do Morro, Guarapari"},{name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:title},{name:"twitter:description",content:description},{name:"twitter:image",content:socialImage}],links:[{rel:"canonical",href:canonical},{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"},{rel:"preload",as:"image",href:"/images/pousada-azul-atlantica/hero.webp",fetchPriority:"high"}],scripts:[{type:"application/ld+json",children:JSON.stringify(schema)}]};
     }
 
     // Descoberta editorial autorizada; sem promover o funil ou a aprovação comercial.

@@ -31,6 +31,7 @@ import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { InternalLinkCluster } from "@/components/site/InternalLinkCluster";
 import { portfolioCityHubs } from "@/lib/portfolio-places";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import portfolioCatalogStandalone from "@/config/portfolio-catalog-standalone.json";
 import portfolioCoverPlan from "@/config/portfolio-cover-plan.json";
@@ -38,7 +39,7 @@ import portfolioCoverPlan from "@/config/portfolio-cover-plan.json";
 import type { ManagedProject } from "@/lib/portfolio-managed";
 import { resolvePortfolioAssets } from "@/lib/portfolio-assets";
 import { getProjectManifest } from "@/lib/portfolio-project-lifecycle";
-import { normalizeText, searchItems } from "@/lib/portfolio-search";
+import { matchPortfolioRegionForVisitor, normalizeText, searchItems } from "@/lib/portfolio-search";
 import { isPublicPortfolioCatalogItem } from "@/lib/portfolio-public-catalog";
 import { parseCatalogSort, sortCatalog } from "@/lib/portfolio-catalog-sort";
 import { trackEvent } from "@/lib/analytics";
@@ -519,6 +520,7 @@ export const Route = createFileRoute("/portfolio/")({
 
 function PortfolioPage() {
   const routeSearch = Route.useSearch();
+  const { location: visitorLocation } = useGeoLocation();
   const [activeCategory, setActiveCategory] = useState(routeSearch.segment ?? "todos");
   const [activeBranch, setActiveBranch] = useState(routeSearch.ramo ?? "todos");
   const [search, setSearch] = useState(routeSearch.q ?? "");
@@ -559,6 +561,7 @@ function PortfolioPage() {
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [projectType, setProjectType] = useState(routeSearch.type ?? "todos");
   const [region, setRegion] = useState("todas");
+  const regionManuallySelectedRef = useRef(false);
   const [visibleCount, setVisibleCount] = useState(6);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
@@ -574,6 +577,15 @@ function PortfolioPage() {
       ).sort((a, b) => a.localeCompare(b, "pt-BR")),
     [catalogItems],
   );
+  const detectedRegion = useMemo(
+    () => visitorLocation
+      ? matchPortfolioRegionForVisitor(visitorLocation.city, visitorLocation.state, availableRegions) ?? "todas"
+      : "todas",
+    [availableRegions, visitorLocation],
+  );
+  useEffect(() => {
+    if (!regionManuallySelectedRef.current) setRegion(detectedRegion);
+  }, [detectedRegion]);
 
   const { filteredItems, outsideFilterCount } = useMemo(() => {
     const query = deferredSearch.trim();
@@ -644,7 +656,8 @@ function PortfolioPage() {
   const hasActiveFilters = Boolean(search || activeCategory !== "todos" || activeBranch !== "todos" || projectType !== "todos" || region !== "todas");
   const clearFilters = () => {
     setSearch("");
-    setRegion("todas");
+    regionManuallySelectedRef.current = false;
+    setRegion(detectedRegion);
     setActiveCategory("todos");
     setActiveBranch("todos");
     setProjectType("todos");
@@ -695,7 +708,7 @@ function PortfolioPage() {
       <Header />
 
       <MotionScope intensity="SUBTLE">
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-20" style={{ animation: "none" }}>
         {/* Breadcrumbs */}
         <div className="border-b border-border/40 bg-muted/20">
           <div className="container mx-auto max-w-6xl px-4 py-2">
@@ -786,7 +799,14 @@ function PortfolioPage() {
                     <option value="catalog">Catálogos</option>
                     <option value="institutional">Institucionais</option>
                   </select>
-                  <PortfolioRegionFilter regions={availableRegions} value={region} onChange={setRegion} />
+                  <PortfolioRegionFilter
+                    regions={availableRegions}
+                    value={region}
+                    onChange={(next) => {
+                      regionManuallySelectedRef.current = true;
+                      setRegion(next);
+                    }}
+                  />
                   <select
                     aria-label="Ordenar projetos"
                     value={sort}

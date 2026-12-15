@@ -4,6 +4,8 @@ import {
   findUnambiguousGeoIntelligenceSelection,
   normalizeGeoIntelligenceMunicipalities,
   normalizeGeoIntelligenceUF,
+  buildGeoIntelligenceLocationPrefill,
+  collectGeoIntelligenceLocationAnswerPairs,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
@@ -93,5 +95,118 @@ describe("GEO Intelligence municipality/UF contract", () => {
       { id: "bad", nome: "Cidade", microrregiao: { mesorregiao: { UF: { sigla: "PR" } } } },
     ])).toEqual([{ id: 4106902, city: "Curitiba", state: "PR" }]);
     expect(normalizeGeoIntelligenceUF("BR-RS")).toBe("RS");
+  });
+});
+
+
+describe("universal locality context for dynamic forms", () => {
+  const detected = { id: 4106902, city: "Curitiba", state: "PR" };
+
+  it("normalizes a full Brazilian state name returned by reverse geocoding", () => {
+    expect(normalizeGeoIntelligenceUF("Paraná")).toBe("PR");
+    expect(normalizeGeoIntelligenceUF("BR-SP")).toBe("SP");
+  });
+
+  it("prefills separate municipality and UF questions as one canonical pair", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade de atendimento" },
+      { key: "uf", label: "Estado/UF" },
+    ], detected)).toEqual({ cidade: "Curitiba", uf: "PR" });
+  });
+
+  it("prefills a single municipality field with city and UF together", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "service_city", label: "Cidade principal" },
+    ], detected)).toEqual({ service_city: "Curitiba/PR" });
+  });
+
+  it("matches a detected city to the configured value of a radio question", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "radio",
+      options: [
+        { value: "pinhais", label: "Pinhais" },
+        { value: "curitiba", label: "Curitiba" },
+        { value: "confirmar", label: "Confirmar" },
+      ],
+    }], detected)).toEqual({ cidade: "curitiba" });
+  });
+
+  it("leaves choice questions unanswered when no unique canonical option matches", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "select",
+      options: [
+        { value: "pinhais", label: "Pinhais" },
+        { value: "confirmar", label: "Confirmar" },
+      ],
+    }], detected)).toEqual({});
+  });
+
+  it("matches UF select options by code or official state name", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      {
+        key: "uf",
+        label: "Estado/UF",
+        type: "select",
+        options: [
+          { value: "SP", label: "São Paulo" },
+          { value: "PR", label: "Paraná" },
+        ],
+      },
+    ], detected)).toEqual({ cidade: "Curitiba", uf: "PR" });
+  });
+
+  it("does not guess a municipality for multi-select checkbox questions", () => {
+    expect(buildGeoIntelligenceLocationPrefill([{
+      key: "cidade",
+      label: "Qual a cidade?",
+      type: "checkbox",
+      options: [{ value: "curitiba", label: "Curitiba" }],
+    }], detected)).toEqual({});
+  });
+
+  it("fills a missing UF only when an explicit city matches the detected municipality", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], detected, { cidade: "Curitiba" })).toEqual({ uf: "PR" });
+  });
+
+  it("never combines an explicit city with an incompatible detected UF", () => {
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], { id: 3550308, city: "São Paulo", state: "SP" }, { cidade: "Curitiba" })).toEqual({});
+    expect(buildGeoIntelligenceLocationPrefill([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], detected, { cidade: "Curitiba", uf: "SP" })).toEqual({});
+  });
+
+  it("recognizes a combined city/UF answer for server-side IBGE validation", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade_uf", label: "Cidade/UF" },
+    ], { cidade_uf: "Curitiba/SP" })).toEqual([
+      { combinedKey: "cidade_uf", city: "Curitiba", state: "SP" },
+    ]);
+  });
+
+  it("does not treat a city-only answer as a complete municipality/UF pair", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade", label: "Cidade" },
+    ], { cidade: "Curitiba" })).toEqual([]);
+  });
+
+  it("pairs separate city and UF answers without losing a mismatched UF", () => {
+    expect(collectGeoIntelligenceLocationAnswerPairs([
+      { key: "cidade", label: "Cidade" },
+      { key: "uf", label: "UF" },
+    ], { cidade: "Curitiba", uf: "SP" })).toEqual([
+      { cityKey: "cidade", stateKey: "uf", city: "Curitiba", state: "SP" },
+    ]);
   });
 });

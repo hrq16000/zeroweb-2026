@@ -74,12 +74,24 @@ try {
       waitUntil: "domcontentloaded",
       timeout: 30_000,
     });
+    if (route === "/funil-geo-intelligence-360") {
+      // The route chunk can still be resolving after the bootstrap flag is set.
+      // Wait for the actual first-step control before checking or interacting.
+      await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
+      await page.locator("#geo-company").waitFor({ state: "visible", timeout: 10_000 });
+    }
     await page.waitForFunction(
       () => Boolean(window.__0WEB_RENDER_MODE__),
       undefined,
       { timeout: 10_000 },
     );
-    await page.waitForTimeout(250);
+    // The bootstrap flag is emitted before lazy route chunks finish rendering.
+    // Wait for meaningful page content rather than relying on an arbitrary 250ms delay.
+    await page.waitForFunction(
+      () => (document.body?.innerText.trim().length ?? 0) >= 40,
+      undefined,
+      { timeout: 10_000 },
+    ).catch(() => {});
 
     const state = await page.evaluate(() => ({
       bodyText: document.body?.innerText.trim() || "",
@@ -88,13 +100,16 @@ try {
     }));
     const hydrationErrors = [...consoleErrors, ...pageErrors].filter((message) => invariant.test(message));
 
-    if (!response?.ok()) throw new Error(`${route}: HTTP ${response?.status() ?? "sem resposta"}`);
-    if (hydrationErrors.length) throw new Error(`${route}: invariant de hidratação: ${hydrationErrors.join(" | ")}`);
-    if (state.bodyText.length < 40) throw new Error(`${route}: blank screen (${state.bodyText.length} caracteres)`);
-    if (state.renderMode === "unknown") throw new Error(`${route}: bootstrap não concluiu`);
     const actionableConsoleErrors = consoleErrors.filter(
       (message) => !message.startsWith("Failed to load resource: the server responded with a status of 404"),
     );
+    if (!response?.ok()) throw new Error(`${route}: HTTP ${response?.status() ?? "sem resposta"}`);
+    if (hydrationErrors.length) throw new Error(`${route}: invariant de hidratação: ${hydrationErrors.join(" | ")}`);
+    if (state.renderMode === "unknown") throw new Error(`${route}: bootstrap não concluiu`);
+    if (state.bodyText.length < 40) {
+      const diagnostics = [...actionableConsoleErrors, ...pageErrors, ...failedResponses].join(" | ");
+      throw new Error(`${route}: blank screen (${state.bodyText.length} caracteres)${diagnostics ? `: ${diagnostics}` : ""}`);
+    }
     if (actionableConsoleErrors.length) throw new Error(`${route}: console errors: ${actionableConsoleErrors.join(" | ")}`);
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
 
@@ -103,6 +118,10 @@ try {
       await page.locator("#geo-segment").fill("Serviços profissionais");
       await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
       await page.getByRole("button", { name: "Continuar" }).click();
+      // Confirm React handled the submit and AnimatePresence mounted step 2;
+      // do not race the transition by querying the next field immediately.
+      await page.getByText(/ETAPA 2 DE 4/).waitFor({ state: "visible", timeout: 10_000 });
+      await page.locator("#geo-city").waitFor({ state: "visible", timeout: 10_000 });
 
       // This gate validates hydration, not the live external IBGE dependency.
       // Full four-step locality selection and server acceptance are covered by

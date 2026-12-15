@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Sparkles, X } from "lucid
 import { trackConversion, trackEvent } from "@/lib/analytics";
 import { trackQuiz } from "@/lib/quiz-pixel";
 import { persistLead } from "@/lib/persistence";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 
 /** Identificador do quiz no pixel próprio (tela /app/leads). */
 const QUIZ_KEY = "diagnostico-institucional";
@@ -148,6 +149,7 @@ export function InstitutionalDiagnosticQuiz({
   city?: string;
   onClose?: () => void;
 }) {
+  const { location } = useGeoLocation();
   const qk = quizKey?.slice(0, 64) || QUIZ_KEY;
   const baseId = useId();
   const [index, setIndex] = useState(0);
@@ -197,6 +199,7 @@ export function InstitutionalDiagnosticQuiz({
       return;
     }
     setSending(true);
+    const visitorCity = city?.trim() || (location ? `${location.city}/${location.state}` : null);
     try {
       await persistLead({
         name: contact.name.trim(),
@@ -206,7 +209,18 @@ export function InstitutionalDiagnosticQuiz({
         source: `quiz:${source}`,
         offer_slug: "criacao-de-site-institucional",
         audience_tag: segment,
-        payload: { segment, answers, quiz: qk, city: city ?? null } as never,
+        payload: {
+          segment,
+          answers,
+          quiz: qk,
+          city: visitorCity,
+          geo_location: location ? {
+            city: location.city,
+            state: location.state,
+            municipality_ibge_id: location.id,
+            source: location.source,
+          } : null,
+        } as never,
       });
       // Despacho para o CRM (planilha da equipe) + notificação interna.
       // Best-effort: falha aqui não pode impedir a confirmação ao visitante.

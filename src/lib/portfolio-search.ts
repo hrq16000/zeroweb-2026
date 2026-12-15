@@ -58,6 +58,25 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
+export function matchPortfolioRegionForVisitor(
+  city: string,
+  state: string,
+  regions: string[],
+): string | null {
+  const cityKey = normalizeText(city);
+  const stateKey = normalizeText(state);
+  if (!cityKey || !stateKey) return null;
+
+  const candidates = regions.filter((region) => {
+    const tokens = normalizeText(region).split(" ").filter(Boolean);
+    const regionState = tokens.pop();
+    const regionCity = tokens.join(" ");
+    return regionState === stateKey && regionCity.includes(cityKey);
+  });
+  const exact = candidates.find((region) => normalizeText(region) === normalizeText(city + " " + state));
+  return exact ?? [...candidates].sort((a, b) => a.length - b.length || a.localeCompare(b, "pt-BR"))[0] ?? null;
+}
+
 /** Radical simples: remove plural e sufixos frequentes do português. */
 export function stem(token: string): string {
   let t = token;

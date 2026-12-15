@@ -455,9 +455,12 @@ export function MotionParallax({
   children: ReactNode;
 }) {
   const reduced = usePrefersReducedMotion();
+  const firstPaint = useContext(FirstPaintContext);
   const isDesktop = useDesktopViewport();
+  // O hero crítico mantém o primeiro frame estático; o parallax continua nas
+  // demais seções, depois que a composição inicial já pode ser pintada.
   // Mobile/touch e reduced motion nunca recebem parallax (contrato global).
-  const enabled = !reduced && (!desktopOnly || isDesktop) && MOTION_MOBILE.parallax !== undefined;
+  const enabled = !firstPaint && !reduced && (!desktopOnly || isDesktop) && MOTION_MOBILE.parallax !== undefined;
   const capped = Math.min(speed, MOTION_LIMITS.maxParallaxOffsetPx);
   const active = enabled && (isDesktop || !desktopOnly);
   const { ref, progress } = useScrollProgress<HTMLDivElement>(active);
