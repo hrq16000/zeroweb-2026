@@ -3,7 +3,7 @@
   "slug": "poda-arvores-curitiba",
   "matrixVersion": 2,
   "contractVersion": 4,
-  "evaluatedAt": "2026-12-11",
+  "evaluatedAt": "2026-12-15",
   "technicalPass": false,
   "editorialPass": false,
   "dimensions": {
@@ -36,8 +36,8 @@
       "notes": "Head, canonical, robots e WebPage/Breadcrumb JSON-LD confirmados em código; host/catalog público observado, sitemap/robots/SSR da landing não reconfirmados na R2."
     },
     "CONVERSION": {
-      "status": "WARNING",
-      "notes": "QA focal R1 aprovado; 8/8 cenários diretos da função de gate R2 aprovados; Bun/CI do novo commit ainda não confirmado. Sem envio real."
+      "status": "PASS",
+      "notes": "QA Playwright no novo HEAD: revisão/edição, clique explícito em Preparar WhatsApp/Abrir WhatsApp, rota tokenizada exclusiva /r/whatsapp/portfolio-poda-arvores-curitiba e redirect HTTP 302 para wa.me/5541998145163 com contexto selecionado. Nenhuma mensagem foi enviada e não há persistência central. Run 49623970168."
     },
     "PROOF": {
       "status": "WARNING",
@@ -56,8 +56,8 @@
       "notes": "Lighthouse individual R1 1.00, não confundir com audit global Home: https://github.com/hrq16000/zeroweb-2026/actions/runs/48624546203"
     },
     "QA": {
-      "status": "WARNING",
-      "notes": "QA focal histórico aprovado; validação oficial do novo HEAD e filtros públicos ainda pendentes."
+      "status": "PASS",
+      "notes": "QA Playwright focal no novo HEAD 28e99f78480981e7a994c90f8258284b2e1bb315: run 49623970168 SUCCESS; poda/lenha, CTAs, duas jornadas, revisão/edição, handoff e ausência de overflow em 390/768/1440. Artifact 16920925456."
     },
     "CONTENT_DEPTH": {
       "status": "PASS",
