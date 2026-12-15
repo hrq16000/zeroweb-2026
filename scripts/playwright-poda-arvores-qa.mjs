@@ -4,9 +4,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const base = process.env.E2E_BASE_URL || "http://127.0.0.1:4179";
 const out = "qa-poda-arvores";
+const SEARCH_QUERIES = [
+  "Poda de árvores",
+  "Lenha de eucalipto",
+  "Lenha para churrasqueira",
+  "Lenha para lareira",
+  "Serviços de poda em Curitiba",
+  "Anita Garibaldi",
+  "poda Anita Garibaldi",
+];
 mkdirSync(out,{recursive:true});
 const browser = await chromium.launch({headless:true});
-const evidence = {head:process.env.GITHUB_SHA ?? null,mode:"local browser development preview",widths:[],perceptualReview:"PENDING_MANUAL_REVIEW"};
+const evidence = {head:process.env.GITHUB_SHA ?? null,mode:"local browser development preview",widths:[],perceptualReview:"PENDING_MANUAL_REVIEW",searchQueries:[]};
 try {
   for (const width of [390,768,1440]) {
     const context=await browser.newContext({viewport:{width,height:width===390?844:900},reducedMotion:"reduce"});
@@ -93,6 +102,30 @@ try {
     await dialog.getByRole("heading",{name:"Consulta preparada"}).waitFor();
     await page.keyboard.press("Escape");
     await dialog.waitFor({state:"hidden"});
+
+    const searchEvidence = [];
+    for (const query of SEARCH_QUERIES) {
+      const response = await page.goto(base + "/portfolio?q=" + encodeURIComponent(query), { waitUntil: "domcontentloaded", timeout: 90000 });
+      assert.equal(response?.status(), 200, "Catálogo indisponível para a busca: " + query);
+      await dismiss();
+      const input = page.getByRole("textbox", { name: "Buscar projetos do portfólio" });
+      await input.waitFor({ state: "visible", timeout: 30000 });
+      await page.waitForFunction(({ query, title }) => {
+        const field = document.querySelector('input[aria-label="Buscar projetos do portfólio"]');
+        const first = document.querySelector("#catalogo .grid.grid-cols-1 > div");
+        const titleButton = first?.querySelector("button:not([aria-label])");
+        return field?.value === query && titleButton?.textContent?.trim() === title;
+      }, { query, title: "Poda de Árvores e Lenha de Eucalipto" }, { timeout: 30000 });
+      const firstCard = page.locator("#catalogo .grid.grid-cols-1 > div").first();
+      await firstCard.getByRole("button", { name: "Poda de Árvores e Lenha de Eucalipto", exact: true }).waitFor({ state: "visible" });
+      const href = await firstCard.getByRole("link", { name: /Ver site/ }).getAttribute("href");
+      assert.equal(href, "/portfolio/poda-arvores-curitiba", "O primeiro resultado não abre a página da Poda: " + query);
+      const countLine = await page.locator("#catalogo p[aria-live='polite']").filter({ hasText: /projetos? encontrados?/ }).first().innerText();
+      const resultCount = Number.parseInt(countLine, 10) || 0;
+      assert.ok(resultCount > 0, "A busca não retornou resultados: " + query);
+      searchEvidence.push({ query, rank: 1, resultCount, href, status: "PASS" });
+    }
+    evidence.searchQueries.push({ width, results: searchEvidence });
     assert.deepEqual(failures,[]);
     const neutralize=async()=>{
       await page.addStyleTag({content:"html { filter: grayscale(1); } header img, header a:first-child, [data-portfolio-host-credit] { visibility:hidden!important; } img { visibility:hidden!important; }"});

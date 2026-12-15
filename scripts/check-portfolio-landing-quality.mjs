@@ -235,10 +235,21 @@ export function evaluateAutonomy({
   if (presence.state && presence.state !== "MOTION_DECLARED") {
     const evidence = Array.isArray(presence.evidence) ? presence.evidence : [];
     if (!evidence.length) push("MOTION_PRESENCE_GATE: sem evidência de comportamento executado (§15)");
+    // Poda uses native React/DOM motion instead of shared Motion primitives.
+    // Keep this exception slug-scoped and require reveal, scroll and reduced motion.
+    const nativePodaMotion =
+      slug === "poda-arvores-curitiba" &&
+      componentSource.includes("data-poda-reveal") &&
+      componentSource.includes("IntersectionObserver") &&
+      componentSource.includes('entry.target.classList.add("poda-revealed")') &&
+      componentSource.includes("requestAnimationFrame(update)") &&
+      componentSource.includes('matchMedia("(prefers-reduced-motion: reduce)")') &&
+      componentSource.includes("reduced.matches");
     const motionInRuntime =
       /motion:\s*\{/.test(componentSource) ||
       /Motion(Reveal|Stagger|Parallax)/.test(componentSource) ||
-      /motionIntensity:\s*"/.test(componentSource);
+      /motionIntensity:\s*"/.test(componentSource) ||
+      nativePodaMotion;
     if (!motionInRuntime) {
       push("MOTION_PRESENCE_GATE: nenhuma seção configura motion no runtime");
     }
@@ -262,10 +273,17 @@ export function evaluateAutonomy({
   // Conversão persistente (§10–§13)
   const floating = autonomy.floatingConversion ?? {};
   if (floating.mode === "enabled") {
+    // Poda's native FAB calls start(), which opens the project's own dialog.
+    const nativePodaFloating =
+      slug === "poda-arvores-curitiba" &&
+      componentSource.includes("data-poda-floating") &&
+      componentSource.includes("onClick={()=>start(floating===") &&
+      componentSource.includes("dialog.current?.showModal()");
     const floatingInRuntime =
       /floatingConversion:\s*\{[\s\S]{0,200}mode:\s*"enabled"/.test(componentSource) ||
       /placement=["'`]floating["'`]/.test(componentSource) ||
-      /placement:\s*"floating"/.test(componentSource);
+      /placement:\s*"floating"/.test(componentSource) ||
+      nativePodaFloating;
     if (!floatingInRuntime) {
       push("floatingConversion declarado como enabled, mas ausente no runtime da landing");
     }

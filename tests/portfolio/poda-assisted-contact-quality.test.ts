@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
-import { evaluatePolicyGates } from "../../scripts/check-portfolio-landing-quality.mjs";
+import { evaluateAutonomy, evaluatePolicyGates } from "../../scripts/check-portfolio-landing-quality.mjs";
 
 const slug = "poda-arvores-curitiba";
 const read = (path: string) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
@@ -12,6 +12,12 @@ const proof = {
   contacts: JSON.parse(read("src/config/portfolio-whatsapp.json")).contacts,
   evidence: JSON.parse(read("docs/portfolio/enrichment/poda-arvores-curitiba.json")),
 };
+const matrix = JSON.parse(read("docs/portfolio/quality-matrix/poda-arvores-curitiba.json"));
+const catalogItem = JSON.parse(read("src/config/portfolio-catalog.json")).find((item: { slug: string }) => item.slug === slug);
+const manifest = JSON.parse(read("src/config/portfolio-project-manifests.json")).projects[slug];
+const runAutonomy = (source = componentSource) => evaluateAutonomy({
+  slug, matrix, componentSource: source, catalogItem, manifest, peers: [], contractVersion: 4,
+});
 const run = (override = {}) => evaluatePolicyGates({ slug, client, componentSource, assistedContact: proof, ...override });
 const fail = (override: object) => expect(run(override).failures.join("\n")).toContain("CONTACT_FUNNEL_GATE");
 
@@ -48,5 +54,27 @@ describe("Poda ASSISTED_CONTACT quality policy", () => {
   it("preserves conventional funnel requirements", () => {
     fail({ client: { ...client, funnelVariant: undefined }, componentSource: "<div />" });
     expect(run({ client: { ...client, funnelVariant: undefined }, componentSource: "<FunnelCTAButton />" }).failures).toEqual([]);
+  });
+});
+
+
+describe("Poda native motion and floating conversion autonomy", () => {
+  it("recognizes the native motion and floating CTA as real runtime behavior", () => {
+    const failures = runAutonomy().failures.filter((failure: string) => /MOTION_PRESENCE_GATE|floatingConversion/.test(failure));
+    expect(failures).toEqual([]);
+  });
+
+  it("fails closed when native motion evidence is removed", () => {
+    const withoutNativeMotion = componentSource.replaceAll("data-poda-reveal", "data-other-reveal");
+    expect(runAutonomy(withoutNativeMotion).failures).toContain(
+      "MOTION_PRESENCE_GATE: nenhuma seção configura motion no runtime",
+    );
+  });
+
+  it("fails closed when the floating CTA is no longer marked as a funnel trigger", () => {
+    const withoutFloatingTrigger = componentSource.replaceAll("data-poda-floating", "data-other-floating");
+    expect(runAutonomy(withoutFloatingTrigger).failures).toContain(
+      "floatingConversion declarado como enabled, mas ausente no runtime da landing",
+    );
   });
 });
