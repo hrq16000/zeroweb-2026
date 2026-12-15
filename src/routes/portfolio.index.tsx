@@ -708,7 +708,7 @@ function PortfolioPage() {
       <Header />
 
       <MotionScope intensity="SUBTLE">
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-20" style={{ animation: "none" }}>
         {/* Breadcrumbs */}
         <div className="border-b border-border/40 bg-muted/20">
           <div className="container mx-auto max-w-6xl px-4 py-2">
