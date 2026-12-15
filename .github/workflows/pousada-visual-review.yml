@@ -40,6 +40,8 @@ jobs:
                 await page.screenshot({path:"review/error-"+width+".png"});
                 console.log('Interação indisponível',width);
               });
+              const tilesAreLazy=await page.locator('.paa-tile>img').evaluateAll(images=>images.length>0&&images.every(image=>image.loading==='lazy'));
+              if(!tilesAreLazy){console.log('Imagens de galeria não estão em lazy loading',width);process.exitCode=1;}
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
@@ -90,7 +92,7 @@ jobs:
                 const depth=page.locator('.paa-cinematic-depth');
                 const depthBox=await depth.boundingBox();
                 const heroReveal=page.locator('.paa-hero-visual [data-motion="imageReveal"]');
-                if(await heroReveal.count()!==1){console.log('Reveal cinematográfico da imagem principal ausente');process.exitCode=1;}
+                if(await heroReveal.count()!==0){console.log('A imagem LCP do hero não pode ficar mascarada por reveal');process.exitCode=1;}
                 if(!depthBox){console.log('Camada 3D indisponível');process.exitCode=1;}
                 else{
                   await page.waitForFunction(()=>document.querySelector('.paa-cinematic-depth')?.classList.contains('is-motion-active'),undefined,{timeout:3000}).catch(()=>{console.log('Profundidade 3D não iniciou na abertura desktop');process.exitCode=1;});
