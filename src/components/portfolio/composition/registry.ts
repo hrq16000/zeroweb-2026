@@ -8,6 +8,20 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS } from "@/config/portfolio-authorial-compositions";
 
+let pousadaPagePromise: Promise<{ default: ComponentType }> | undefined;
+
+function loadPousadaPage() {
+  pousadaPagePromise ??= import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({
+    default: m.PousadaAzulAtlanticaPage,
+  }));
+  return pousadaPagePromise;
+}
+
+/** Preloads only the Pousada chunk; other portfolio routes remain code-split. */
+export async function preloadCompositionPage(slug: string): Promise<void> {
+  if (slug === "pousada-azul-atlantica") await loadPousadaPage();
+}
+
 export const compositionPages: Record<string, LazyExoticComponent<ComponentType>> = {
   "poda-arvores-curitiba": lazy(() => import("@/components/site/PodaArvoresCuritibaPage").then((m) => ({ default: m.PodaArvoresCuritibaPage }))),
   "bruna-oliveira-studio-de-beleza": lazy(() => import("@/components/site/BrunaOliveiraStudioPage").then((m) => ({ default: m.BrunaOliveiraStudioPage }))),
@@ -38,7 +52,7 @@ export const compositionPages: Record<string, LazyExoticComponent<ComponentType>
   "bpl-locacoes-de-brinquedos": lazy(() => import("@/components/site/BplLocacoesBrinquedosPage").then((m) => ({ default: m.BplLocacoesBrinquedosPage }))),
   "toop-assados": lazy(() => import("@/components/site/ToopAssadosPreviewPage").then((m) => ({ default: m.ToopAssadosLivePage }))),
   // "<slug>": lazy(() => import("@/components/site/<Componente>").then((m) => ({ default: m.<Componente> }))),
-  "pousada-azul-atlantica": lazy(() => import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({ default: m.PousadaAzulAtlanticaPage }))),
+  "pousada-azul-atlantica": lazy(loadPousadaPage),
   "infinito-spa": lazy(() => import("@/components/site/InfinitoSpaPage").then((m) => ({ default: m.InfinitoSpaPage }))),
 };
 
