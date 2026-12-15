@@ -176,6 +176,7 @@ export function PousadaAzulAtlanticaPage(){
   const [soundStatus,setSoundStatus]=useState<"starting"|"playing"|"blocked"|"paused"|"error">("starting");
   const progressRef=useRef<HTMLDivElement>(null);
   const ambientAudioRef=useRef<HTMLAudioElement>(null);
+  const galleryDialog=useRef<HTMLDivElement>(null);
   const ambientFadeRef=useRef<number|null>(null);
   const ambientStartingRef=useRef(false);
   const ambientOptOutRef=useRef(false);
@@ -234,14 +235,21 @@ export function PousadaAzulAtlanticaPage(){
   useEffect(()=>{
     if(galleryIndex===null)return;
     const previousOverflow=document.body.style.overflow;
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
     document.body.style.overflow="hidden";
+    galleryDialog.current?.querySelector<HTMLElement>("button")?.focus();
     const key=(event:KeyboardEvent)=>{
-      if(event.key==="Escape")closeGallery();
-      if(event.key==="ArrowRight")moveGallery(1);
-      if(event.key==="ArrowLeft")moveGallery(-1);
+      if(event.key==="Escape"){closeGallery();return;}
+      if(event.key==="ArrowRight"){moveGallery(1);return;}
+      if(event.key==="ArrowLeft"){moveGallery(-1);return;}
+      if(event.key!=="Tab"||!galleryDialog.current)return;
+      const items=Array.from(galleryDialog.current.querySelectorAll<HTMLElement>('button:not([disabled])'));
+      if(!items.length)return;
+      if(event.shiftKey&&document.activeElement===items[0]){event.preventDefault();items[items.length-1].focus();}
+      else if(!event.shiftKey&&document.activeElement===items[items.length-1]){event.preventDefault();items[0].focus();}
     };
     window.addEventListener("keydown",key);
-    return()=>{document.body.style.overflow=previousOverflow;window.removeEventListener("keydown",key);};
+    return()=>{document.body.style.overflow=previousOverflow;window.removeEventListener("keydown",key);previous?.focus();};
   },[galleryIndex,closeGallery,moveGallery]);
   useEffect(()=>{
     setInteractive(true);
@@ -320,7 +328,7 @@ export function PousadaAzulAtlanticaPage(){
     </main>
     <footer className="paa-footer"><div className="paa-container"><a className="paa-brand" href="#inicio"><img loading="lazy" decoding="async" width="195" height="105" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a><span>© {new Date().getFullYear()} Pousada Azul Atlântica · Guarapari — ES</span><a href="https://www.facebook.com/pousadaazulatlantica/" target="_blank" rel="noreferrer">Facebook oficial</a><PortfolioHostCredit /></div></footer>
     <button className={"paa-floating "+(floatingVisible?"is-visible":"")} data-placement={bookingExperience.placement} data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking} aria-hidden={!floatingVisible} tabIndex={floatingVisible?0:-1}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
-    {galleryIndex!==null?<div className="paa-lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos da Pousada Azul Atlântica" onMouseDown={event=>{if(event.target===event.currentTarget)closeGallery();}}><button type="button" className="paa-lightbox-close" onClick={closeGallery} aria-label="Fechar galeria"><X size={22}/></button><button type="button" className="paa-lightbox-nav is-previous" onClick={()=>moveGallery(-1)} aria-label="Foto anterior"><ChevronLeft size={28}/></button><figure><img src={PHOTOS+GALLERY[galleryIndex].photo+".webp"} alt={GALLERY[galleryIndex].label} decoding="async"/><figcaption>{GALLERY[galleryIndex].label}</figcaption></figure><button type="button" className="paa-lightbox-nav is-next" onClick={()=>moveGallery(1)} aria-label="Próxima foto"><ChevronRight size={28}/></button><span className="paa-lightbox-count" aria-live="polite">{galleryIndex+1} / {GALLERY.length}</span></div>:null}
+    {galleryIndex!==null?<div ref={galleryDialog} className="paa-lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos da Pousada Azul Atlântica" onMouseDown={event=>{if(event.target===event.currentTarget)closeGallery();}}><button type="button" className="paa-lightbox-close" onClick={closeGallery} aria-label="Fechar galeria"><X size={22}/></button><button type="button" className="paa-lightbox-nav is-previous" onClick={()=>moveGallery(-1)} aria-label="Foto anterior"><ChevronLeft size={28}/></button><figure><img src={PHOTOS+GALLERY[galleryIndex].photo+".webp"} alt={GALLERY[galleryIndex].label} decoding="async"/><figcaption>{GALLERY[galleryIndex].label}</figcaption></figure><button type="button" className="paa-lightbox-nav is-next" onClick={()=>moveGallery(1)} aria-label="Próxima foto"><ChevronRight size={28}/></button><span className="paa-lightbox-count" aria-live="polite">{galleryIndex+1} / {GALLERY.length}</span></div>:null}
     {bookingOpen?<BookingModal onClose={closeBooking}/>:null}
   </div></MotionScope>;
 }
