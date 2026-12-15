@@ -1,12 +1,13 @@
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Wifi, X } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Volume2, VolumeX, Wifi, X } from "lucide-react";
 import { MotionCard, MotionFirstPaint, MotionImageReveal, MotionParallax, MotionReveal, MotionScope, MotionCounter, useDesktopViewport, usePrefersReducedMotion, useScrollProgress } from "@/components/motion";
 import { submitPortfolioQuiz } from "@/lib/dynamic-funnel.functions";
 import "@/styles/pousada-azul-atlantica.css";
 
 const HERO = "/images/pousada-azul-atlantica/hero.webp";
+const AMBIENCE_AUDIO = "https://res.cloudinary.com/dqnwlodjs/video/upload/v1797307498/pousada-azul-atlantica/audio/mar-e-brisa-ambiente.mp3";
 const PHOTOS = "/images/pousada-azul-atlantica/";
 const LOGO = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp";
 const MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=-20.650104513333%2C-40.481705145833";
@@ -162,7 +163,59 @@ export function PousadaAzulAtlanticaPage(){
   const [scrolled,setScrolled]=useState(false);
   const [heroPassed,setHeroPassed]=useState(false);
   const [closingVisible,setClosingVisible]=useState(false);
+  const [soundStatus,setSoundStatus]=useState<"starting"|"playing"|"blocked"|"paused"|"error">("starting");
   const progressRef=useRef<HTMLDivElement>(null);
+  const ambientAudioRef=useRef<HTMLAudioElement>(null);
+  const ambientFadeRef=useRef<number|null>(null);
+  const ambientStartingRef=useRef(false);
+  const ambientOptOutRef=useRef(false);
+  const fadeAmbient=useCallback((target:number,duration=3200)=>{
+    const audio=ambientAudioRef.current;
+    if(!audio)return;
+    if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
+    const from=audio.volume;
+    const startedAt=performance.now();
+    const step=(now:number)=>{
+      const progress=Math.min(1,(now-startedAt)/duration);
+      audio.volume=Math.max(0,Math.min(1,from+(target-from)*progress));
+      if(progress<1)ambientFadeRef.current=requestAnimationFrame(step);
+      else ambientFadeRef.current=null;
+    };
+    ambientFadeRef.current=requestAnimationFrame(step);
+  },[]);
+  const startAmbient=useCallback(async()=>{
+    const audio=ambientAudioRef.current;
+    if(!audio||ambientStartingRef.current||!audio.paused)return;
+    ambientStartingRef.current=true;
+    try{
+      audio.volume=0;
+      await audio.play();
+      if(audio.paused)return;
+      ambientOptOutRef.current=false;
+      setSoundStatus("playing");
+      fadeAmbient(0.42,3600);
+    }catch{
+      setSoundStatus("blocked");
+    }finally{
+      ambientStartingRef.current=false;
+    }
+  },[fadeAmbient]);
+  const toggleAmbient=useCallback(()=>{
+    const audio=ambientAudioRef.current;
+    if(!audio)return;
+    if(!audio.paused){
+      ambientOptOutRef.current=true;
+      if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
+      ambientFadeRef.current=null;
+      audio.pause();
+      audio.volume=0;
+      setSoundStatus("paused");
+      return;
+    }
+    ambientOptOutRef.current=false;
+    void startAmbient();
+  },[startAmbient]);
+  const soundLabel=soundStatus==="playing"?"Som do mar ligado":soundStatus==="blocked"?"Ativar som do mar":soundStatus==="error"?"Tentar som do mar":soundStatus==="paused"?"Som do mar pausado":"Som do mar";
   const openBooking=useCallback(()=>{setMenuOpen(false);setBookingOpen(true);},[]);
   const closeBooking=useCallback(()=>setBookingOpen(false),[]);
   useEffect(()=>{
@@ -187,15 +240,36 @@ export function PousadaAzulAtlanticaPage(){
     if(closing)observer?.observe(closing);
     return()=>{window.removeEventListener("scroll",onScroll);observer?.disconnect();};
   },[]);
+  useEffect(()=>{
+    const audio=ambientAudioRef.current;
+    if(!audio)return;
+    const autoplayAttempt=window.setTimeout(()=>{void startAmbient();},180);
+    const resumeOnFirstGesture=(event:Event)=>{
+      const target=event.target;
+      if(target instanceof Element&&target.closest(".paa-sound-control"))return;
+      if(ambientOptOutRef.current||!audio.paused)return;
+      void startAmbient();
+    };
+    document.addEventListener("pointerdown",resumeOnFirstGesture,true);
+    document.addEventListener("keydown",resumeOnFirstGesture,true);
+    return()=>{
+      window.clearTimeout(autoplayAttempt);
+      document.removeEventListener("pointerdown",resumeOnFirstGesture,true);
+      document.removeEventListener("keydown",resumeOnFirstGesture,true);
+      if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
+      audio.pause();
+    };
+  },[startAmbient]);
   const floatingVisible=heroPassed&&!closingVisible&&!bookingOpen;
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
-  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive}>
+  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
+    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="none" aria-hidden="true" tabIndex={-1} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
       <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img loading="lazy" decoding="async" width="195" height="105" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
       <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar disponibilidade</button></nav>
-      <div className="paa-header-actions"><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
+      <div className="paa-header-actions"><button type="button" className={"paa-sound-control "+(soundStatus==="blocked"?"is-prompt":soundStatus==="playing"?"is-playing":"")} onClick={toggleAmbient} aria-label={soundStatus==="playing"?"Desativar som do mar":soundLabel} aria-pressed={soundStatus==="playing"} title={soundLabel}>{soundStatus==="playing"?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>{soundStatus==="blocked"?"Ativar som":soundStatus==="playing"?"Som do mar":"Som"}</span></button><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
     </header>
     <main data-section-graph={bookingExperience.sectionGraph}>
       <MotionFirstPaint>
