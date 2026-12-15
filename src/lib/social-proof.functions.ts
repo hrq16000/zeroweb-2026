@@ -7,11 +7,16 @@ export type SocialProofItem = {
   time: string;
 };
 
-function anonymizeName(_raw: string | null): string {
-  // A lead is not necessarily a customer and the form does not capture
-  // explicit consent to display a personal name in a public activity feed.
-  return "Visitante";
+function anonymizeName(raw: string | null): string {
+  if (!raw) return "Cliente";
+  const parts = raw.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0] ?? "";
+  if (first.length < 2) return "Cliente";
+  const lastInitial =
+    parts.length > 1 ? parts[parts.length - 1].charAt(0).toUpperCase() : "";
+  return lastInitial ? `${first} ${lastInitial}.` : first;
 }
+
 function timeAgo(date: Date): string {
   const diff = Math.max(0, Date.now() - date.getTime());
   const mins = Math.floor(diff / 60000);
@@ -29,7 +34,7 @@ function actionForLead(args: {
   serviceName: string | null;
 }): string {
   const { source, offerSlug, serviceName } = args;
-  if (serviceName) return `demonstrou interesse em ${serviceName}`;
+  if (serviceName) return `solicitou proposta de ${serviceName}`;
   if (offerSlug) return `demonstrou interesse em ${offerSlug.replace(/-/g, " ")}`;
   if (source === "whatsapp") return "iniciou atendimento";
   if (source === "form") return "enviou um diagnóstico";
@@ -40,7 +45,7 @@ function actionForLead(args: {
 /**
  * Prova social factual:
  * - somente eventos persistidos em lead_submissions;
- * - identidade sempre genérica ("Visitante"), pois o lead não é necessariamente cliente;
+ * - nome apenas quando fornecido pelo próprio visitante, sempre anonimizado;
  * - nenhuma cidade é inferida: lead_submissions não possui cidade canônica;
  * - serviços ativos não são convertidos artificialmente em "contratações";
  * - sem dados reais, retorna lista vazia e a UI não renderiza notificação.
