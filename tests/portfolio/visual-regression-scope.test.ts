@@ -521,3 +521,20 @@ describe("escopo seguro da regressão visual", () => {
   });
 
 });
+
+
+  test("CSS exclusivo importado por alias @/styles limita o gate ao portfolio proprietário", () => {
+    const pousada = {
+      slug: "pousada-azul-atlantica",
+      componentFile: "src/components/site/PousadaAzulAtlanticaPage.tsx",
+    };
+    expect(resolveVisualRegressionScope(
+      [
+        "src/components/site/PousadaAzulAtlanticaPage.tsx",
+        "src/styles/pousada-azul-atlantica.css",
+        "tests/portfolio/visual-regression-scope.test.ts",
+        "scripts/resolve-visual-regression-scope.mjs",
+      ],
+      [...clients, pousada],
+    )).toEqual(["pousada-azul-atlantica"]);
+  });
