@@ -39,7 +39,7 @@ jobs:
           if printf '%s\\n' "$FILES" | grep -Fx -e 'src/components/site/PanificadoraDoceCoracaoSantoAntonioPage.tsx' -e 'src/components/site/panificadora-doce-coracao.css' -e 'src/routes/portfolio.panificadora-doce-coracao-santo-antonio.tsx' -e 'scripts/verify-doce-coracao.mjs' >/dev/null; then
             RUN=true
           elif printf '%s\\n' "$FILES" | grep -Fx 'src/config/portfolio-project-manifests.json' >/dev/null; then
-            if node - "$BASE_SHA" <<'NODE'
+            MANIFEST_CHANGED="$(node - "$BASE_SHA" <<'NODE'
           const { execFileSync } = require("node:child_process");
           const fs = require("node:fs");
           const baseSha = process.argv[2];
@@ -48,11 +48,10 @@ jobs:
           const head = JSON.parse(fs.readFileSync(path, "utf8"));
           const key = "panificadora-doce-coracao-santo-antonio";
           const canonical = (v) => Array.isArray(v) ? v.map(canonical) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canonical(v[k])])) : v;
-          process.stdout.write(JSON.stringify(canonical(base.projects?.[key] ?? base[key] ?? null)) === JSON.stringify(canonical(head.projects?.[key] ?? head[key] ?? null)) ? "unchanged" : "changed");
+          process.stdout.write(JSON.stringify(canonical(base.projects?.[key] ?? base[key] ?? null)) === JSON.stringify(canonical(head.projects?.[key] ?? head[key] ?? null)) ? "false" : "true");
           NODE
-            then
-              RUN=false
-            else
+            )"
+            if [ "$MANIFEST_CHANGED" = "true" ]; then
               RUN=true
             fi
           fi
@@ -71,8 +70,7 @@ jobs:
         if: steps.scope.outputs.run == 'true'
         run: VERCEL_ENV=preview node scripts/ci-with-prod-preview.mjs -- node scripts/verify-doce-coracao.mjs
       - name: Comparar as tres baselines ja versionadas sem substitui-las
-        if: steps.scope.outputs.run == 'true'
-        if: github.event_name == 'pull_request'
+        if: steps.scope.outputs.run == 'true' && github.event_name == 'pull_request'
         run: |
           set -euo pipefail
           slug="panificadora-doce-coracao-santo-antonio"
