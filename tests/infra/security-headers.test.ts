@@ -6,3 +6,11 @@ describe("security headers", () => {
     expect(SECURITY_HEADERS["content-security-policy"]).toContain("https://www.openstreetmap.org");
   });
 });
+
+
+describe("portfolio map embedding", () => {
+  it("allows the approved Google Maps iframe used by local portfolio pages", () => {
+    expect(SECURITY_HEADERS["content-security-policy"]).toContain("https://maps.google.com");
+    expect(SECURITY_HEADERS["content-security-policy"]).toContain("https://www.google.com");
+  });
+});
