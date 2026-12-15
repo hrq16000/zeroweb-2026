@@ -2771,5 +2771,39 @@
     "summary": "Pousada Azul Atlântica na Praia do Morro, em Guarapari — ES, a aproximadamente 200 metros da praia, com café da manhã incluso e hospedagem pet friendly.",
     "live": true,
     "indexable": true
+  },
+  {
+    "slug": "delicias-da-cami",
+    "clientKey": "delicias-da-cami",
+    "title": "Delícias da Cami",
+    "segment": "restaurantes",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "city": "Caxias do Sul",
+    "state": "RS",
+    "tags": [
+      "doces",
+      "salgados",
+      "tortas",
+      "combos para festas",
+      "combos de doces e salgados",
+      "combos de torta e salgados",
+      "cento de salgados",
+      "cento de doces",
+      "encomendas",
+      "Jardim América",
+      "Caxias do Sul",
+      "tele-entrega",
+      "retirada"
+    ],
+    "subtitle": "Combos de doces, salgados e tortas sob encomenda",
+    "location": "Jardim América · Caxias do Sul — RS",
+    "badge": "Cardápio e pedidos",
+    "image": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+    "fallbackImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+    "metrics": "Combos a partir de R$ 120,00",
+    "summary": "Delícias da Cami, no Jardim América em Caxias do Sul/RS: combos de salgados, doces e tortas, cento de salgados e cento de docinhos. Cardápio digital com quantidades, subtotal e envio assistido da encomenda pelo WhatsApp; tele-entrega e retirada sob confirmação.",
+    "indexable": true
   }
 ]

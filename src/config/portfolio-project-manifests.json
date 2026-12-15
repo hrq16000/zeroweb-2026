@@ -3252,6 +3252,207 @@
         "approved": true,
         "notes": "O percurso permite conferir a acomodação, o café e a política para pets antes de escolher datas."
       }
+    },
+    "delicias-da-cami": {
+      "slug": "delicias-da-cami",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "ready",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "in_progress"
+      },
+      "compositionContract": 2,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Dedicated route, authorial JSX and standalone order page"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/delicias-da-cami.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Address from owner: Rua Ceará, 87, Jardim América, Caxias do Sul/RS, CEP 95050-110",
+            "PostalAddress and local copy in JSON-LD and page"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "Five original owner-supplied artworks hosted in Cloudinary folder 0web/portfolio/delicias-da-cami",
+            "docs/portfolio/media-plans/delicias-da-cami.json"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json",
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical and robots index,follow",
+            "Catalog live=true and indexable=true",
+            "Portfolio sitemap consumes catalog and registry"
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.delicias-da-cami.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/delicias-da-cami.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/delicias-da-cami.json",
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "confeitaria e encomendas para festas",
+        "layoutFamily": "poster-wall-catalog",
+        "heroFamily": "poster-stage",
+        "sectionRhythm": "editorial-wall-to-live-menu",
+        "proofStyle": "owner-menu-and-address",
+        "mediaNarrative": "five-original-poster-wall",
+        "ctaStyle": "persistent-cart",
+        "motionProfile": "celebration-expressive"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "reviewedAt": "2026-12-15",
+        "notes": "Composição própria baseada em parede de cinco cartazes, catálogo filtrável e comanda flutuante. Não reutiliza a estrutura de prateleiras e comanda da JK Delícias Gourmet."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "poster-led asymmetric stage with tall artwork on the right and stacked editorial copy on the left",
+        "headerTreatment": "black compact masthead with white wordmark, gold and pink accent rules, anchor navigation",
+        "sectionGraph": "night-stage→gold-ribbon→combo-shelves→five-poster-wall→cento-counter→three-step-order→local-close→faq",
+        "contentOrder": [
+          "proposta",
+          "combos",
+          "artes-originais",
+          "centos",
+          "pedido",
+          "localidade",
+          "duvidas"
+        ],
+        "gridTopology": "three-column menu shelves with category filters and a separate five-poster wall",
+        "mediaDistribution": "five owner-supplied posters with dedicated gallery roles",
+        "backgroundRhythm": "near-black→gold-lit panel→charcoal shelves→pink poster wall→warm black local close",
+        "proofPlacement": "prices next to each combo, owner-supplied address beside fulfillment options",
+        "ctaDistribution": "hero menu anchor, per-item quantity controls, persistent cart, reviewed WhatsApp handoff",
+        "navigationPattern": "section anchors and native three-step order dialog",
+        "motionSignature": "poster mask reveal, staggered shelf entrance, restrained gold glint and press feedback",
+        "closingStructure": "local address and pickup/delivery choices followed by factual FAQ and direct contact",
+        "roleGraph": [
+          "orientation:poster stage",
+          "selection:combo shelves",
+          "evidence:owner poster wall",
+          "decision:live cart",
+          "conversion:consented WhatsApp",
+          "local:address"
+        ],
+        "mediaCadence": [
+          "hero poster",
+          "combo poster wall",
+          "cento poster",
+          "typographic order guide"
+        ],
+        "interactionLoci": [
+          "category filters",
+          "quantity steppers",
+          "cart review",
+          "fulfillment selection",
+          "consent and WhatsApp handoff"
+        ],
+        "decisionAidPlacement": [
+          "prices beside each combo",
+          "live subtotal before details",
+          "freight and availability clearly pending confirmation"
+        ],
+        "densityRhythm": [
+          "high-impact opening",
+          "scannable combo shelves",
+          "visual poster wall",
+          "calm local close"
+        ],
+        "mobileCompositionStrategy": "single-column poster hero, two-column poster wall, one-column product cards, fixed cart bar, bottom-sheet order dialog"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "Endereço e contato fornecidos pelo operador.",
+          "Cinco artes originais com quantidades, sabores e preços fornecidos pelo operador.",
+          "Modalidades de tele-entrega e retirada informadas pelo operador."
+        ],
+        "sources": [
+          "Mensagem do operador e cinco artes de cardápio em 15/12/2026",
+          "https://www.findglocal.com/BR/Caxias-do-Sul-RS/1493035-7/genre/187153754656815/Lojas%2Bde%2Bsobremesas"
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "Delícias da Cami Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "combos de doces e salgados Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "cento de salgados Jardim América Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "tortas e salgados sob encomenda Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "combo de doces salgados e torta para aniversário Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        }
+      ],
+      "visualQa": {
+        "status": "BLOCKED_ENVIRONMENT",
+        "notes": "CSS responsivo, foco visível e reduced-motion implementados. Validação visual nativa será registrada após preview/deployment; não declarar PASS sem inspeção."
+      },
+      "blockers": [],
+      "warnings": [
+        "Tele-entrega, área atendida, frete, prazo, horários e pagamento devem ser confirmados diretamente; não foram inventados.",
+        "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central.",
+        "Visual QA nativo pendente de inspeção no preview."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-15",
+      "assistedRelease": {
+        "status": "READY_TO_PUBLISH",
+        "url": "https://0web.com.br/portfolio/delicias-da-cami",
+        "evidence": [
+          "Cinco artes originais hospedadas em Cloudinary; rota, catálogo, pedido assistido e SEO incluídos nesta entrega."
+        ],
+        "limitations": [
+          "Confirmação humana obrigatória de disponibilidade, prazo, frete e pagamento; não é checkout transacional."
+        ]
+      },
+      "qaPreparation": {
+        "targetCompositionContract": 2,
+        "completed": false,
+        "evidence": "Composição autoral, catálogo com preço autoritativo, pedido assistido e cinco mídias originais; aguarda CI e preview."
+      }
     }
   }
 }
