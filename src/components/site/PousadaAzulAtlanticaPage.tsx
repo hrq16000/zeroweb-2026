@@ -44,7 +44,7 @@ function CinematicDepth({ children }: { children: ReactNode }) {
     }
     const timer = window.setTimeout(() => setMotionReady(true), 2400);
     return () => window.clearTimeout(timer);
-  }, [active]);
+  }, [desktop, reduced]);
   const active = desktop && !reduced && motionReady;
   const { ref, progress } = useScrollProgress<HTMLDivElement>(active);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
@@ -55,7 +55,7 @@ function CinematicDepth({ children }: { children: ReactNode }) {
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
     const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
     setPointer({ x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) });
-  }, [desktop, reduced]);
+  }, [active]);
 
   const resetPointer = useCallback(() => setPointer({ x: 0, y: 0 }), []);
   const rotateX = (pointer.y * -7 + (progress - 0.5) * 7).toFixed(2);
