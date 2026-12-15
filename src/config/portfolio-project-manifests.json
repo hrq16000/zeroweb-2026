@@ -2813,6 +2813,52 @@
         "reviewer": "Revisão visual ChatGPT das capturas reais",
         "notes": "ZIP do artefato efetivamente baixado e capturas 390 e 1440, incluindo versões neutralizadas de ambos os projetos, inspecionadas. Poda & Lenha preserva hero escuro bipartido, duas rotas comerciais, tríptico de usos, bloco factual e fechamento compacto; JKL Decor tem hierarquia editorial clara, galeria de ambientes, narrativa processual e fechamento distinto. A geometria, a ordem e o ritmo permanecem diferentes em escala de cinza sem imagens/marca no cabeçalho. PASS limitado à originalidade perceptual, não aprovação de performance ou publicação. Card de poda tem mais espaço vazio que card de lenha no desktop; refinamento editorial possível após homologação."
       }
+    },
+    "pousada-azul-atlantica": {
+      "slug": "pousada-azul-atlantica",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "in_progress",
+        "entityResolution": "in_progress",
+        "evidence": "complete",
+        "media": "in_progress",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "in_progress",
+        "blueprint": "in_progress",
+        "seo": "in_progress",
+        "funnel": "in_progress",
+        "cover": "in_progress",
+        "qa": "in_progress",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "in_progress",
+          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
+          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
+        },
+        "evidence": {}
+      },
+      "visualQa": {
+        "status": "NOT_EXECUTED"
+      },
+      "blockers": [
+        "Revisar capturas 390, 768 e 1440 px",
+        "Validar o destino da consulta de hospedagem"
+      ],
+      "warnings": [],
+      "lastUpdatedAt": "2026-12-15",
+      "ownerRequired": true
     }
   }
 }
