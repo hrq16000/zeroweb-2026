@@ -42,6 +42,27 @@ jobs:
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
+              const galleryTile=page.locator('.paa-gallery-grid .paa-tile-button').first();
+              await galleryTile.scrollIntoViewIfNeeded();
+              await galleryTile.click();
+              await page.locator('.paa-lightbox').waitFor({state:'visible',timeout:5000}).catch(()=>{console.log('Galeria não abriu',width);process.exitCode=1;});
+              const firstPhoto=await page.locator('.paa-lightbox img').getAttribute('src').catch(()=>null);
+              if(!firstPhoto?.includes('fachada.webp')){console.log('Primeira foto da galeria incorreta',width,firstPhoto);process.exitCode=1;}
+              await page.keyboard.press('ArrowRight');
+              const nextPhoto=await page.locator('.paa-lightbox img').getAttribute('src').catch(()=>null);
+              if(!nextPhoto?.includes('casal.webp')){console.log('Navegação da galeria não avançou',width,nextPhoto);process.exitCode=1;}
+              await page.keyboard.press('Escape');
+              await page.locator('.paa-lightbox').waitFor({state:'detached',timeout:3000}).catch(()=>{console.log('Escape não fechou a galeria',width);process.exitCode=1;});
+              if(width===1440){
+                const mapFrame=page.locator('.paa-map iframe');
+                await mapFrame.scrollIntoViewIfNeeded();
+                const mapSrc=await mapFrame.getAttribute('src');
+                if(!mapSrc?.includes('openstreetmap.org/export/embed.html')){console.log('Mapa interativo não usa o embed OpenStreetMap',mapSrc);process.exitCode=1;}
+                const mapContent=await mapFrame.contentFrame();
+                await mapContent?.locator('img.leaflet-tile').first().waitFor({state:'visible',timeout:15000}).catch(()=>{console.log('Mapa não carregou tiles visíveis');process.exitCode=1;});
+                const loadedTiles=await mapContent?.locator('img.leaflet-tile').evaluateAll(images=>images.filter(img=>img.complete&&img.naturalWidth>0).length).catch(()=>0)??0;
+                if(loadedTiles<2){console.log('Mapa sem tiles carregados',loadedTiles);process.exitCode=1;}
+              }
               if(width===1440){
                 const ambient=page.locator('.paa-ambient-audio');
                 const soundControl=page.locator('.paa-sound-control');
