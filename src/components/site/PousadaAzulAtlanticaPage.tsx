@@ -188,7 +188,7 @@ export function PousadaAzulAtlanticaPage(){
     if(!audio||ambientStartingRef.current||!audio.paused)return;
     ambientStartingRef.current=true;
     try{
-      audio.volume=0;
+      audio.volume=0.04;
       await audio.play();
       if(audio.paused)return;
       ambientOptOutRef.current=false;
