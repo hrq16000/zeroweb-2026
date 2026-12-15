@@ -71,7 +71,7 @@ export async function resolveCoreGeoIntelligenceMunicipality(
 ):Promise<GeoIntelligenceMunicipality|null>{
   const uf=state.trim().toUpperCase();
   if(!/^[A-Z]{2}$/.test(uf))return null;
-  const params=new URLSearchParams({city,state:uf});
+  const params=new URLSearchParams({city,uf});
   const data=await requestCore("/api/v1/location?"+params.toString(),fetcher,env);
   if(!record(data)||data.apiVersion!=="v1"||data.schemaVersion!==1||data.portal!=="0web"||data.source!=="IBGE")return null;
   return normalizeMunicipality(data.municipality,uf);
