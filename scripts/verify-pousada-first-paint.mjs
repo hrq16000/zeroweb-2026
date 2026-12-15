@@ -196,6 +196,50 @@ try {
   const finalLcp = report.lcp[report.lcp.length - 1];
   if (!finalLcp) fail("PerformanceObserver não registrou LCP.");
   else if (finalLcp.startTime > 2500) fail(`LCP local acima de 2.500 ms: ${finalLcp.startTime} ms`);
+
+  // Exercise the actual portfolio catalog's embedded viewer, not just the direct route.
+  const catalogPage = await context.newPage();
+  const catalogResponse = await catalogPage.goto(`${baseUrl}/portfolio`, { waitUntil: "domcontentloaded", timeout: 90000 });
+  if (!catalogResponse || catalogResponse.status() >= 400) fail(`Catálogo /portfolio respondeu ${catalogResponse?.status() ?? "sem resposta"}`);
+
+  const previewButton = catalogPage.getByRole("button", { name: "Abrir preview de Pousada Azul Atlântica" });
+  await previewButton.waitFor({ state: "visible", timeout: 60000 });
+  await previewButton.click();
+
+  const iframeLocator = catalogPage.locator('iframe[title="Preview de Pousada Azul Atlântica"]');
+  await iframeLocator.waitFor({ state: "visible", timeout: 30000 });
+  const embeddedPage = catalogPage.frameLocator('iframe[title="Preview de Pousada Azul Atlântica"]');
+  await embeddedPage.locator('.paa-page[data-interactive="true"]').waitFor({ state: "visible", timeout: 60000 });
+  await embeddedPage.locator(".paa-hero-photo img").waitFor({ state: "attached", timeout: 30000 });
+  await embeddedPage.locator(".paa-hero-photo img").evaluate((image) => image.complete && image.naturalWidth > 0);
+  await catalogPage.waitForTimeout(250);
+  await catalogPage.screenshot({ path: "review/pousada-embedded-viewer.png" });
+
+  const embedReport = await catalogPage.evaluate(() => {
+    const frame = document.querySelector('iframe[title="Preview de Pousada Azul Atlântica"]');
+    const rect = frame?.getBoundingClientRect();
+    const src = frame?.getAttribute("src") || "";
+    const url = new URL(src, window.location.origin);
+    const bodyText = frame?.contentDocument?.body?.innerText?.trim()?.length || 0;
+    const interactive = Boolean(frame?.contentDocument?.querySelector('.paa-page[data-interactive="true"]'));
+    return {
+      title: frame?.getAttribute("title") || null,
+      src,
+      path: url.pathname,
+      previewParam: url.searchParams.get("preview"),
+      width: rect ? Math.round(rect.width) : 0,
+      height: rect ? Math.round(rect.height) : 0,
+      bodyText,
+      pageInteractive: interactive,
+    };
+  });
+  report.embed = embedReport;
+  await writeFile("review/pousada-lcp-diagnostics.json", JSON.stringify(report, null, 2));
+  console.log("[pousada-embed] diagnostics:", JSON.stringify(embedReport));
+
+  if (embedReport.path !== "/portfolio/pousada-azul-atlantica" || embedReport.previewParam !== "1") fail("O iframe não aponta para a rota publicada da Pousada em modo preview.");
+  if (embedReport.width < 320 || embedReport.height < 300) fail("O visualizador incorporado não possui dimensões úteis.");
+  if (embedReport.bodyText < 40 || !embedReport.pageInteractive) fail("O iframe abriu, mas o conteúdo da Pousada não hidratou dentro do visualizador.");
 } catch (error) {
   fail(error instanceof Error ? error.stack || error.message : String(error));
 } finally {
