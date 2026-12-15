@@ -1,0 +1,38 @@
+{
+  "slug": "delicias-da-cami",
+  "provider": "Cloudinary",
+  "folder": "0web/portfolio/delicias-da-cami",
+  "note": "As cinco artes originais estão hospedadas em Cloudinary; a página usa URLs HTTPS diretas. Este manifesto mantém o diretório exclusivo do cliente no repositório.",
+  "assets": [
+    {
+      "name": "combos-doces-salgados.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376961/0web/portfolio/delicias-da-cami/combos-doces-salgados.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376977/0web/portfolio/delicias-da-cami/combos-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-rosa-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377001/0web/portfolio/delicias-da-cami/combos-rosa-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "cardapio-salgados-doces.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+      "source": "owner-supplied",
+      "used": true
+    }
+  ]
+}

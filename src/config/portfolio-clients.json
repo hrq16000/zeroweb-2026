@@ -1597,7 +1597,7 @@
     "siteName": "Delícias da Cami",
     "routeFile": "src/routes/portfolio.delicias-da-cami.tsx",
     "componentFile": "src/components/site/DeliciasDaCamiPage.tsx",
-    "assetsDir": "Cloudinary:0web/portfolio/delicias-da-cami",
+    "assetsDir": "public/images/delicias-da-cami",
     "ctaMode": "proposal",
     "funnelType": "pedido",
     "contactMode": "funnelOnly",
