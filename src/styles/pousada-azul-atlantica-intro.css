@@ -1,0 +1,85 @@
+/* Critical route fallback: loaded with the route, not with the lazy portfolio page. */
+.paa-intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(19, 113, 139, .42), transparent 44%),
+    linear-gradient(132deg, #02152b 0%, #062b4b 52%, #0b536b 100%);
+}
+.paa-intro-splash--opening {
+  animation: paa-intro-splash-exit 1.45s cubic-bezier(.76, 0, .18, 1) .04s both;
+}
+.paa-intro-splash--loading {
+  animation: none;
+}
+.paa-intro-splash::before {
+  content: "";
+  position: absolute;
+  inset: -35% -45%;
+  background: linear-gradient(112deg, transparent 34%, #9edce022 43%, #f0d28e 49%, #ffffffd9 52%, #9edce066 59%, transparent 69%);
+  transform: translateX(-125%);
+  animation: paa-intro-splash-sweep 1.18s cubic-bezier(.18, .72, .2, 1) both;
+}
+.paa-intro-splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #bcecf42b, transparent 58%);
+  animation: paa-intro-splash-bloom .9s ease-out both;
+}
+.paa-intro-splash__brand {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(18px) scale(.97);
+  animation: paa-intro-brand-in .72s cubic-bezier(.2, .75, .25, 1) .08s both;
+}
+.paa-intro-splash__logo {
+  display: block;
+  width: min(220px, 54vw);
+  height: min(118px, 28vw);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 14px 36px #00101f88);
+}
+.paa-intro-splash__brand span {
+  color: #e6f2f3;
+  font: 700 9px/1.4 "DM Sans", system-ui, sans-serif;
+  letter-spacing: .28em;
+  text-align: center;
+}
+@keyframes paa-intro-splash-exit {
+  0%, 62% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes paa-intro-splash-sweep {
+  0% { transform: translateX(-125%); opacity: 0; }
+  22% { opacity: 1; }
+  100% { transform: translateX(125%); opacity: 0; }
+}
+@keyframes paa-intro-splash-bloom {
+  0% { opacity: 0; transform: scale(.96); }
+  48% { opacity: 1; transform: scale(1); }
+  100% { opacity: .35; transform: scale(1.04); }
+}
+@keyframes paa-intro-brand-in {
+  0% { opacity: 0; transform: translateY(18px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paa-intro-splash--opening { display: none !important; animation: none !important; }
+  .paa-intro-splash::before,
+  .paa-intro-splash::after,
+  .paa-intro-splash__brand { animation: none !important; }
+  .paa-intro-splash__brand { opacity: 1; transform: none; }
+  .paa-intro-splash::before { opacity: .25; transform: none; }
+}

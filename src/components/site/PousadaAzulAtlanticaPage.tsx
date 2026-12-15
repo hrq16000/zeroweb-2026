@@ -18,6 +18,7 @@ const GALLERY = [
   { photo: "cafe", label: "Café da manhã", width: 1032, height: 581 },
   { photo: "hero", label: "Paisagem costeira da Praia do Morro", width: 520, height: 693 },
   { photo: "entrada", label: "Entrada da Pousada Azul Atlântica", width: 1000, height: 662 },
+  { photo: "quarto", label: "Quarto da Pousada Azul Atlântica", width: 1000, height: 732 },
 ] as const;
 
 type Draft = { checkIn: string; checkOut: string; adults: number; children: number; pets: boolean; petDetails: string; name: string; notes: string };
@@ -200,12 +201,12 @@ export function PousadaAzulAtlanticaPage(){
     if(!audio||ambientStartingRef.current||!audio.paused)return;
     ambientStartingRef.current=true;
     try{
-      audio.volume=0.025;
+      audio.volume=0.04;
       await audio.play();
       if(audio.paused)return;
       ambientOptOutRef.current=false;
       setSoundStatus("playing");
-      fadeAmbient(0.16,3800);
+      fadeAmbient(0.22,4200);
     }catch{
       setSoundStatus("blocked");
     }finally{
@@ -318,7 +319,7 @@ export function PousadaAzulAtlanticaPage(){
 
       <section id="cafe" className="paa-section paa-breakfast"><div className="paa-container paa-breakfast-grid"><MotionReveal><p className="paa-kicker paa-kicker-light">BOM DIA, GUARAPARI</p><h2>O dia começa melhor com <em>café da manhã incluso.</em></h2><p>Antes de caminhar pela orla ou aproveitar a Praia do Morro, comece a manhã com a comodidade do café da manhã oferecido pela pousada.</p><button className="paa-btn paa-btn-gold" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Quero consultar datas <ArrowRight size={17}/></button></MotionReveal><MotionParallax className="paa-breakfast-parallax" speed={20}><div className="paa-breakfast-art"><Tile photo="cafe" label="Café da manhã da pousada"/><div className="paa-breakfast-note"><Coffee/><span><strong>Uma manhã mais leve</strong><small>Café da manhã incluso na hospedagem</small></span></div></div></MotionParallax></div></section>
 
-      <section className="paa-section paa-gallery"><div className="paa-container"><div className="paa-gallery-heading"><MotionReveal><p className="paa-kicker">UM POUCO DA AZUL ATLÂNTICA</p><h2>Veja onde sua próxima viagem pode começar.</h2></MotionReveal><MotionReveal delay={100}><p>Fachada, acomodação, café da manhã e paisagens de Guarapari — fotografias fornecidas para apresentar a pousada e o destino com transparência.</p></MotionReveal></div><div className="paa-gallery-grid"><MotionCard index={0} className="paa-gallery-item paa-gallery-large"><Tile photo="fachada" label={GALLERY[0].label} onClick={()=>openGallery(0)}/></MotionCard><MotionCard index={1} className="paa-gallery-item"><Tile photo="casal" label={GALLERY[1].label} onClick={()=>openGallery(1)}/></MotionCard><MotionCard index={2} className="paa-gallery-item"><Tile photo="cafe" label={GALLERY[2].label} onClick={()=>openGallery(2)}/></MotionCard><MotionCard index={3} className="paa-gallery-item"><Tile photo="hero" label={GALLERY[3].label} onClick={()=>openGallery(3)}/></MotionCard><MotionCard index={4} className="paa-gallery-item"><Tile photo="entrada" label={GALLERY[4].label} onClick={()=>openGallery(4)}/></MotionCard></div></div></section>
+      <section className="paa-section paa-gallery"><div className="paa-container"><div className="paa-gallery-heading"><MotionReveal><p className="paa-kicker">UM POUCO DA AZUL ATLÂNTICA</p><h2>Veja onde sua próxima viagem pode começar.</h2></MotionReveal><MotionReveal delay={100}><p>Fachada, acomodação, café da manhã e paisagens de Guarapari — fotografias fornecidas para apresentar a pousada e o destino com transparência.</p></MotionReveal></div><div className="paa-gallery-grid"><MotionCard index={0} className="paa-gallery-item paa-gallery-large"><Tile photo="fachada" label={GALLERY[0].label} onClick={()=>openGallery(0)}/></MotionCard><MotionCard index={1} className="paa-gallery-item"><Tile photo="casal" label={GALLERY[1].label} onClick={()=>openGallery(1)}/></MotionCard><MotionCard index={2} className="paa-gallery-item"><Tile photo="cafe" label={GALLERY[2].label} onClick={()=>openGallery(2)}/></MotionCard><MotionCard index={3} className="paa-gallery-item"><Tile photo="hero" label={GALLERY[3].label} onClick={()=>openGallery(3)}/></MotionCard><MotionCard index={4} className="paa-gallery-item"><Tile photo="entrada" label={GALLERY[4].label} onClick={()=>openGallery(4)}/></MotionCard><MotionCard index={5} className="paa-gallery-item"><Tile photo="quarto" label={GALLERY[5].label} onClick={()=>openGallery(5)}/></MotionCard></div></div></section>
 
       <section id="pet-friendly" className="paa-section paa-pet"><div className="paa-container paa-pet-grid"><MotionReveal variant="scale" className="paa-pet-seal-reveal"><div className="paa-pet-seal"><div><PawPrint size={44}/></div><span>TRAVELMYTH</span><strong>DOG<br/>FRIENDLY</strong><small>CATEGORY · 2023</small></div></MotionReveal><MotionReveal><p className="paa-kicker">A VIAGEM TAMBÉM É DELES</p><h2>Guarapari é ainda melhor quando a família inteira pode vir.</h2><p>A Pousada Azul Atlântica aceita pets e foi incluída na categoria <strong>Dog-Friendly do Travelmyth em 2023</strong>. Esse reconhecimento é apresentado como referência histórica, sem sugerir renovação ou certificação atual.</p><p className="paa-pet-note">Informe no formulário que vai viajar com seu pet para confirmar as condições atuais e eventuais taxas.</p><button className="paa-btn paa-btn-dark" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar hospedagem com pet <ArrowRight size={17}/></button></MotionReveal></div></section>
 

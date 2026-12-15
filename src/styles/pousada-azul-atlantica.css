@@ -145,3 +145,57 @@
 
 /* Keep the critical hero paint immediate; its own cinematic light supplies the entrance. */
 .paa-page main{animation:none!important}
+
+/* R6 — leitura AA consistente nos textos de apoio e no funil. */
+.paa-page .paa-kicker:not(.paa-kicker-light) { color: #3e566a; font-size: 11px; }
+.paa-page .paa-intro-grid>div:nth-child(2)>p:not(.paa-kicker),
+.paa-page .paa-rooms-copy>div>p:not(.paa-kicker),
+.paa-page .paa-pet-grid>div:last-child p:not(.paa-kicker),
+.paa-page .paa-gallery-heading>div:last-child,
+.paa-page .paa-faq-grid>div:first-child>p:last-child,
+.paa-page .paa-faq-list details p { color: #3d5367; }
+.paa-page .paa-amenities strong { color: #082b4d; font-size: 12px; }
+.paa-page .paa-amenities small,
+.paa-page .paa-pet-seal>small,
+.paa-page .paa-modal-intro,
+.paa-page .paa-fields small,
+.paa-page .paa-hint,
+.paa-page .paa-counter small,
+.paa-page .paa-review span,
+.paa-page .paa-review small,
+.paa-page .paa-review>p,
+.paa-page .paa-success p,
+.paa-page .paa-steps>div { color: #40586b; font-size: 11px; }
+.paa-page .paa-amenities small { font-size: 12px; }
+.paa-page .paa-gallery-heading>div:last-child { font-size: 14px; }
+.paa-page .paa-faq-list details p { font-size: 13px; }
+.paa-page .paa-fields label { color: #18364e; font-size: 12px; }
+.paa-page .paa-fields input,
+.paa-page .paa-fields textarea { color: #102c45; font-size: 14px; }
+.paa-page .paa-review strong { color: #082b4d; font-size: 13px; }
+.paa-page .paa-trust { color: #edf6f7; }
+.paa-page .paa-breakfast p:not(.paa-kicker),
+.paa-page .paa-location-grid>div:first-child>p:not(.paa-kicker),
+.paa-page .paa-closing p:not(.paa-kicker) { color: #e4f0f3; }
+
+/* R6 — seis imagens reais, sem esconder a última foto em uma faixa isolada. */
+.paa-page .paa-gallery-grid {
+  grid-template-rows: none;
+  grid-auto-rows: minmax(220px, 245px);
+}
+.paa-page .paa-gallery-item:nth-child(5) {
+  grid-column: auto;
+  min-height: 0;
+}
+.paa-page .paa-gallery-item:nth-child(5) .paa-tile { min-height: 0; }
+
+@media (max-width: 760px) {
+  .paa-page .paa-gallery-grid {
+    grid-template-rows: none;
+    grid-auto-rows: 180px;
+  }
+  .paa-page .paa-gallery-large { grid-row: auto; }
+  .paa-page .paa-gallery-item:nth-child(5),
+  .paa-page .paa-gallery-item:nth-child(6) { grid-column: auto; }
+}
+

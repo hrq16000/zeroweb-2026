@@ -28,6 +28,17 @@ jobs:
           import {chromium} from 'playwright';
           const browser = await chromium.launch();
           try {
+            const introPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+            await introPage.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
+            const opening=introPage.locator('.paa-intro-splash--opening');
+            const loading=introPage.locator('.paa-intro-splash--loading');
+            await opening.waitFor({state:'attached',timeout:100000}).catch(()=>{console.log('Abertura cinematográfica ausente no primeiro paint');process.exitCode=1;});
+            const introStyle=await opening.evaluate(el=>({exit:getComputedStyle(el).animationName,sweep:getComputedStyle(el,'::before').animationName,pointerEvents:getComputedStyle(el).pointerEvents}));
+            if(!introStyle.exit.includes('paa-intro-splash-exit')||!introStyle.sweep.includes('paa-intro-splash-sweep')||introStyle.pointerEvents!=='none'){console.log('Abertura inicial sem transição cinematográfica ou bloqueando interação',introStyle);process.exitCode=1;}
+            await introPage.locator('.paa-page[data-interactive=true]').waitFor({state:'visible',timeout:100000}).catch(()=>{console.log('Página não ficou interativa após o fallback');process.exitCode=1;});
+            if(await loading.count())await loading.waitFor({state:'detached',timeout:100000}).catch(()=>{console.log('Fallback não foi removido quando a página ficou pronta');process.exitCode=1;});
+            await opening.waitFor({state:'hidden',timeout:100000}).catch(()=>{console.log('A abertura não liberou a página após a transição');process.exitCode=1;});
+            await introPage.close();
             for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
               page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
@@ -40,6 +51,8 @@ jobs:
                 await page.screenshot({path:"review/error-"+width+".png"});
                 console.log('Interação indisponível',width);
               });
+              const galleryCount=await page.locator('.paa-gallery-grid .paa-tile-button').count();
+              if(galleryCount!==6){console.log('A galeria deve exibir as seis fotografias locais',width,galleryCount);process.exitCode=1;}
               const tilesAreLazy=await page.locator('.paa-tile>img').evaluateAll(images=>images.length>0&&images.every(image=>image.loading==='lazy'));
               if(!tilesAreLazy){console.log('Imagens de galeria não estão em lazy loading',width);process.exitCode=1;}
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
