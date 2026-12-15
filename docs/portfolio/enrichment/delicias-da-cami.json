@@ -67,13 +67,6 @@
       "sourceType": "OWNER_SUPPLIED",
       "source": "Mensagem do operador em 15/12/2026",
       "confidence": "high"
-    },
-    {
-      "field": "public_listing",
-      "value": "Diretório público lista Delícias da Cami em Caxias do Sul e descreve doces caseiros",
-      "sourceType": "PUBLIC_DIRECTORY",
-      "source": "https://www.findglocal.com/BR/Caxias-do-Sul-RS/1493035-7/genre/187153754656815/Lojas%2Bde%2Bsobremesas",
-      "confidence": "medium"
     }
   ],
   "notPublished": [

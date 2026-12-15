@@ -112,14 +112,12 @@ export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
   submissionLock.current=true;setBusy(true);setError("");
   try{
    const redirect=await assistedHandoff({cart,name:name.trim(),mode,address:mode==="entrega"?{street,number,district,city,extra}:undefined,note,consent:true,pageUrl:window.location.href});
-   const target=new URL(redirect);
-   if(target.protocol!=="https:"||target.hostname!=="wa.me")throw new Error("Destino de atendimento inválido.");
-   window.location.assign(target.href);
+   window.location.assign(redirect);
   }catch(cause){setError(cause instanceof Error?cause.message:"Não foi possível preparar sua encomenda. Tente novamente.");submissionLock.current=false;setBusy(false);}
  }
 
  return <PortfolioCompositionRoot composition={composition}>
-  <div className="dc-page" id="inicio">
+  <div className="dc-page" id="inicio" data-funnel-variant="assisted_order" data-funnel-client="delicias-da-cami">
    <header className="dc-header">
     <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><span>DELÍCIAS</span><strong>DA CAMI</strong></a>
     <nav aria-label="Navegação principal" className="dc-nav"><a href="#cardapio">Cardápio</a><a href="#artes">Combos</a><a href="#como-pedir">Como pedir</a><a href="#localizacao">Localização</a></nav>

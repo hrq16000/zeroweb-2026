@@ -28,6 +28,7 @@ export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+  "delicias-da-cami",
 ] as const;
 
 const AUTHORIAL_SET = new Set<string>(PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS);

@@ -3319,12 +3319,12 @@
       "structuralContract": 1,
       "structuralSignature": {
         "segment": "confeitaria e encomendas para festas",
-        "layoutFamily": "poster-wall-catalog",
-        "heroFamily": "poster-stage",
-        "sectionRhythm": "editorial-wall-to-live-menu",
-        "proofStyle": "owner-menu-and-address",
-        "mediaNarrative": "five-original-poster-wall",
-        "ctaStyle": "persistent-cart",
+        "layoutFamily": "showcase-visual",
+        "heroFamily": "media-led",
+        "sectionRhythm": "alternating-contrast",
+        "proofStyle": "captioned-gallery",
+        "mediaNarrative": "mosaic-gallery",
+        "ctaStyle": "floating-persistent",
         "motionProfile": "celebration-expressive"
       },
       "structuralOriginalityReview": {
@@ -3392,11 +3392,11 @@
         "facts": [
           "Endereço e contato fornecidos pelo operador.",
           "Cinco artes originais com quantidades, sabores e preços fornecidos pelo operador.",
-          "Modalidades de tele-entrega e retirada informadas pelo operador."
+          "Modalidades de tele-entrega e retirada informadas pelo operador.",
+          "Telefone e Instagram foram transcritos das artes enviadas pelo operador."
         ],
         "sources": [
-          "Mensagem do operador e cinco artes de cardápio em 15/12/2026",
-          "https://www.findglocal.com/BR/Caxias-do-Sul-RS/1493035-7/genre/187153754656815/Lojas%2Bde%2Bsobremesas"
+          "Mensagem do operador e cinco artes de cardápio enviadas em 15/12/2026."
         ]
       },
       "searchQa": [
