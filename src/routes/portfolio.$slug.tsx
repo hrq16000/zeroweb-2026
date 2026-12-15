@@ -19,6 +19,7 @@ import type { ManagedProject } from "@/lib/portfolio-managed";
 import { PortfolioManagedView } from "@/components/portfolio/PortfolioManagedView";
 import { getBlueprintPage } from "@/components/portfolio/blueprint/registry";
 import { getCompositionPage } from "@/components/portfolio/composition/registry";
+import { PousadaIntroSplash } from "@/components/site/PousadaIntroSplash";
 import { bookingIntent } from "@/lib/portfolio-funnel-context";
 
 
@@ -1526,7 +1527,7 @@ function PortfolioPrototypePage() {
     return (
       <PortfolioRuntimeProvider value={effective}>
         <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
-          <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+          <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : <div className="min-h-dvh" aria-busy="true" />}>
             <BlueprintPage />
           </Suspense>
         </PortfolioStandardShell>
