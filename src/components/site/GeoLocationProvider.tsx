@@ -69,6 +69,15 @@ function persistLocation(location: SharedGeoLocation) {
   }
 }
 
+export function clearStoredGeoLocationOverride() {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage is optional */
+  }
+}
+
 function isBrazil(country?: string) {
   const normalized = (country ?? "")
     .normalize("NFD")
@@ -139,6 +148,7 @@ export function GeoLocationProvider({ children }: { children: ReactNode }) {
     selectionVersion.current += 1;
     manualOverride.current = true;
     locationRef.current = next;
+    clearStoredGeoLocationOverride();
     setLocation(next);
     setStatus("resolved");
   }, []);
