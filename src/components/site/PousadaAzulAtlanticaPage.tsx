@@ -173,6 +173,7 @@ export function PousadaAzulAtlanticaPage(){
   const [scrolled,setScrolled]=useState(false);
   const [heroPassed,setHeroPassed]=useState(false);
   const [galleryIndex,setGalleryIndex]=useState<number|null>(null);
+  const galleryOpen=galleryIndex!==null;
   const [soundStatus,setSoundStatus]=useState<"starting"|"playing"|"blocked"|"paused"|"error">("starting");
   const progressRef=useRef<HTMLDivElement>(null);
   const ambientAudioRef=useRef<HTMLAudioElement>(null);
@@ -233,7 +234,7 @@ export function PousadaAzulAtlanticaPage(){
   const closeGallery=useCallback(()=>setGalleryIndex(null),[]);
   const moveGallery=useCallback((direction:number)=>setGalleryIndex(current=>current===null?null:(current+direction+GALLERY.length)%GALLERY.length),[]);
   useEffect(()=>{
-    if(galleryIndex===null)return;
+    if(!galleryOpen)return;
     const previousOverflow=document.body.style.overflow;
     const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
     document.body.style.overflow="hidden";
@@ -250,7 +251,7 @@ export function PousadaAzulAtlanticaPage(){
     };
     window.addEventListener("keydown",key);
     return()=>{document.body.style.overflow=previousOverflow;window.removeEventListener("keydown",key);previous?.focus();};
-  },[galleryIndex,closeGallery,moveGallery]);
+  },[galleryOpen,closeGallery,moveGallery]);
   useEffect(()=>{
     setInteractive(true);
     const hero=document.getElementById("inicio");
