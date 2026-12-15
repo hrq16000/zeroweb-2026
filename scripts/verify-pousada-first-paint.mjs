@@ -105,7 +105,7 @@ try {
         }
       }
     });
-    mutations.observe(document.documentElement, { childList: true, subtree: true });
+    mutations.observe(document, { childList: true, subtree: true });
   });
 
   const response = await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 90000 });
