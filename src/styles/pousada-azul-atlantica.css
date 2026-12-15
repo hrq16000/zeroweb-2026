@@ -27,11 +27,9 @@
 .paa-scroll-progress{position:absolute;inset:auto 0 0;height:2px;z-index:2;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#e9c77c,#9edce0);box-shadow:0 0 12px #9edce088;will-change:transform}
 .paa-hero-visual{perspective:1500px;transform-style:preserve-3d}
 .paa-cinematic-depth{position:relative;transform-style:preserve-3d;transition:transform .18s cubic-bezier(.2,.75,.25,1)}
-.paa-hero-photo{transform:none;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .7s ease}
-.paa-hero-photo img{transform:none;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.paa-photo-stamp{transform:none}
-.paa-cinematic-depth.is-motion-active .paa-hero-photo{transform:perspective(1300px) rotateY(-7deg) rotateX(2deg) translateZ(0)}
-.paa-cinematic-depth.is-motion-active .paa-hero-photo img{transform:translateZ(24px) scale(1.035)}
+.paa-hero-photo{transform:perspective(1300px) rotateY(-6deg) rotateX(1.5deg);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .7s ease}
+.paa-hero-photo img{transform:none;transition:none}
+.paa-photo-stamp{transform:translateZ(54px)}
 .paa-cinematic-depth.is-motion-active .paa-photo-stamp{transform:translateZ(68px)}
 .paa-depth-card{position:absolute;z-index:4;left:-34px;bottom:58px;display:grid;gap:5px;min-width:178px;padding:16px 20px;border:1px solid #ffffff75;border-radius:15px;color:#fff;background:#062b48ef;box-shadow:0 20px 55px #00152866;backdrop-filter:blur(16px);transform:translateZ(92px) rotateY(6deg);animation:paa-depth-float 6.5s ease-in-out infinite}
 .paa-depth-card span{color:#b9d9e3;font-size:7px;font-weight:800;letter-spacing:.16em}
@@ -110,3 +108,8 @@
 .paa-lightbox-count{grid-column:1/-1;grid-row:2;color:#b9d4df;font-size:10px;font-weight:800;letter-spacing:.16em;text-align:center}
 @media(max-width:760px){.paa-map-open{left:10px;bottom:10px;padding:10px 12px;font-size:8px}.paa-lightbox{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px;padding:12px}.paa-lightbox figure img{max-height:70svh;border-radius:10px}.paa-lightbox-close{top:12px;right:12px;width:40px;height:40px}.paa-lightbox-nav{width:36px;height:36px}.paa-lightbox-count{padding-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.paa-opening-light:before,.paa-opening-light:after{animation:none!important;opacity:0!important}.paa-lightbox{animation:none!important}.paa-map-open,.paa-tile-button{transition:none!important}}
+
+/* Tile photos use native lazy-loaded images instead of eager CSS backgrounds. */
+.paa-tile>img{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.paa-tile>span{z-index:1}
+.paa-tile:hover>img{transform:scale(1.045)}
