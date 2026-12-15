@@ -59,7 +59,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-06",
-    updatedAt: "2026-12-14",
     readTime: "7 min",
     cover: presencaDigitalCapa.url,
     content:
@@ -73,7 +72,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
-    updatedAt: "2026-12-14",
     readTime: "9 min",
     cover: metaAdsCover,
     content:
@@ -87,7 +85,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
-    updatedAt: "2026-12-14",
     readTime: "10 min",
     cover: googleAdsCover,
     content:
@@ -101,7 +98,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-05",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     cover: roiTrafegoCover,
     content:
@@ -129,7 +125,6 @@ export const posts: BlogPost[] = [
     category: "Inteligência Artificial",
     relatedServiceSlug: "automacao-com-ia",
     date: "2026-06-05",
-    updatedAt: "2026-12-14",
     readTime: "7 min",
     cover: chatgpt3PalavrasCover,
     content:
@@ -143,7 +138,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-06-04",
-    updatedAt: "2026-12-14",
     readTime: "10 min",
     cover: gmnCover,
     content:
@@ -157,7 +151,6 @@ export const posts: BlogPost[] = [
     category: "SEO",
     relatedServiceSlug: "marketing-digital",
     date: "2026-05-12",
-    updatedAt: "2026-12-14",
     readTime: "8 min",
     cover: rankearGoogleCover,
     content:
@@ -171,7 +164,6 @@ export const posts: BlogPost[] = [
     category: "Inteligência Artificial",
     relatedServiceSlug: "chatbot-whatsapp",
     date: "2026-05-02",
-    updatedAt: "2026-12-14",
     readTime: "6 min",
     cover: iaWhatsappCover,
     content:
@@ -184,7 +176,6 @@ export const posts: BlogPost[] = [
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-04-20",
-    updatedAt: "2026-12-14",
     readTime: "5 min",
     cover: pagoVsOrganicoCover,
     content:
@@ -233,7 +224,6 @@ export const posts: BlogPost[] = [
       "Quanto custa um site profissional em 2026? Veja faixas de preço reais (de R$ 499 a R$ 50 mil+), o que entra em cada faixa, custos ocultos e como escolher sem cair em pegadinha.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "11 min",
     cover: presencaDigitalCapa.url,
     relatedServiceSlug: "criacao-de-sites",
@@ -277,7 +267,6 @@ export const posts: BlogPost[] = [
       "O guia definitivo para empresas que querem um site que vende: arquitetura, performance, SEO, segurança, integrações, e-commerce e quanto investir em 2026. Tabelas, checklists e exemplos reais.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "22 min",
     relatedServiceSlug: "criacao-de-sites",
     content: `Sua empresa tem um site — mas ele não toca. Não recebe orçamentos. Não aparece no Google. E o pior: você nem sabe quantos clientes deixou de fechar essa semana porque o site travou no celular do cara.
@@ -554,7 +543,6 @@ Veja a página de [criação de sites profissionais da 0web](/servicos/criacao-d
       "Comparativo direto entre site institucional e landing page: quando usar cada um, custos, métricas, prós e contras. Tabela final com decisão por tipo de negócio.",
     category: "Sites",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "9 min",
     relatedServiceSlug: "landing-pages",
     content: `Você precisa de presença digital. Recebeu duas propostas: \"site institucional completo\" e \"landing page de conversão\". Os dois prometem \"trazer clientes\". E agora?
@@ -813,7 +801,6 @@ Para começar pelo diagnóstico (gratuito), acesse [criação de sites profissio
       "Lançar um site sem SEO técnico é jogar dinheiro fora. Checklist de 32 itens — meta tags, schema, sitemap, performance — testado em 100+ projetos da 0web.",
     category: "SEO",
     date: "2026-06-09",
-    updatedAt: "2026-12-14",
     readTime: "12 min",
     relatedServiceSlug: "criacao-de-sites",
     content: `Você lançou o site. Está lindo. Esperou 30 dias e… nada de tráfego orgânico. \"Mas o site é novo, leva tempo\" — disseram. Errado.
@@ -1144,7 +1131,6 @@ Veja também:
       "Site, web app e sistema web parecem sinônimos mas são produtos completamente diferentes — em escopo, prazo, custo e manutenção. Veja como escolher o certo.",
     category: "Tecnologia",
     date: "2026-06-21",
-    updatedAt: "2026-12-14",
     readTime: "9 min",
     cover: coreWebVitalsCover,
     relatedServiceSlug: "sistemas-web",
@@ -1284,7 +1270,6 @@ Veja também:
     category: "Negócios",
     relatedServiceSlug: "portfolio-empresarial",
     date: "2026-12-14",
-    updatedAt: "2026-12-14",
     readTime: "6 min",
     content: "Um case de sucesso só é útil quando o leitor consegue entender o contexto e avaliar a origem dos resultados. Um percentual isolado, sem período, base de comparação ou método de atribuição, não comprova impacto.\n\n## O que um case precisa informar\n\n- **Contexto:** segmento, desafio e situação anterior, respeitando confidencialidade.\n\n- **Escopo:** o que foi contratado, o que foi executado e o que ficou fora.\n\n- **Período:** datas de início e fim e eventuais mudanças relevantes.\n\n- **Métrica:** definição exata do indicador, unidade, fonte e método de cálculo.\n\n- **Comparação:** baseline, período comparável e fatores externos conhecidos.\n\n- **Atribuição:** como se relaciona a mudança observada com o trabalho realizado, sem atribuir causalidade indevida.\n\n- **Autorização:** consentimento documentado para divulgar nome, marca, imagem, depoimento e dados.\n\n## Preserve a integridade dos dados\n\nNão arredonde números para produzir uma narrativa mais forte, não misture receita com lucro e não apresente correlação como causalidade. Se houver dados ausentes, limitações ou sazonalidade, explique-os.\n\n## Proteja clientes e informações\n\nAnonimização não dispensa autorização quando o contexto permite identificar a organização ou a pessoa. Remova dados pessoais, informações comerciais confidenciais e detalhes operacionais que não tenham sido autorizados.\n\n## Como a 0WEB deve publicar\n\nA publicação de um case depende de documentação identificável, revisão dos números, autorização e aprovação do responsável. Enquanto essa evidência não existir, a página deve explicar metodologia, processo e entregáveis, sem inventar cliente, depoimento ou resultado.\n\n## Checklist editorial\n\n- A fonte original pode ser consultada?\n\n- O período e a base de comparação estão explícitos?\n\n- A métrica é reproduzível?\n\n- Os fatores externos foram considerados?\n\n- Há autorização para cada elemento divulgado?\n\n- O texto evita garantias e generalizações?",
     faq: [{"q":"Um depoimento anônimo pode ser publicado sem autorização?","a":"Não se deve presumir autorização. Se o contexto permitir identificar a pessoa ou organização, a publicação exige autorização adequada."},{"q":"Um aumento percentual prova que o projeto causou o resultado?","a":"Não sozinho. É necessário explicar método, período, fatores externos e limites da atribuição."},{"q":"O que fazer quando não há evidência suficiente?","a":"Não publicar a alegação. Apresente processo, escopo e critérios verificáveis em vez de inventar resultados."}],
@@ -1296,7 +1281,6 @@ Veja também:
     category: "Marketing Digital",
     relatedServiceSlug: "marketing-digital",
     date: "2026-12-14",
-    updatedAt: "2026-12-14",
     readTime: "7 min",
     content: "Tráfego pago é a distribuição de anúncios por meio de plataformas de mídia. Para negócios locais, o planejamento precisa conectar oferta, território, público, destino e capacidade de atendimento.\n\n## Valide a oferta antes de anunciar\n\nDefina o serviço, o público, os diferenciais comprováveis, as condições comerciais e as regiões atendidas. Não anuncie preço, prazo, estoque ou disponibilidade sem confirmação operacional.\n\n## Escolha o canal pelo comportamento do público\n\nPesquisa pode atender uma intenção já expressa; redes sociais podem apresentar uma oferta a pessoas que ainda estão descobrindo uma solução. A escolha depende do segmento, do ciclo de compra e dos ativos existentes.\n\n## Prepare o funil\n\nA página de destino deve continuar a mensagem do anúncio, explicar escopo e limites, coletar somente os dados necessários e encaminhar o contato para um canal funcional. Mantenha a origem da campanha sem expor dados pessoais na URL.\n\n## Separe os custos\n\nDiferencie verba de mídia, gestão, criação de peças, landing page, ferramentas e serviços de terceiros. Defina quem aprova anúncios, quem responde aos contatos e como serão tratados pedidos fora da área atendida.\n\n## Acompanhe a jornada completa\n\nRegistre impressões, cliques, contatos, leads qualificados, propostas e vendas com definições claras. Analise custo e qualidade por canal, sem tratar clique ou mensagem como venda concluída.\n\n## Otimize com responsabilidade\n\nTeste hipóteses, documente alterações e revise termos de pesquisa, criativos e páginas. Não prometa volume de leads, retorno ou prazo universal: o resultado depende de fatores que precisam ser medidos no próprio negócio.",
     faq: [{"q":"O orçamento de mídia é o mesmo que a taxa de gestão?","a":"Não. A verba paga à plataforma e o serviço de gestão são componentes distintos e devem ser discriminados."},{"q":"Anunciar garante novos clientes?","a":"Não. Anúncios geram distribuição e oportunidades de contato; vendas dependem da oferta, do mercado, do atendimento e de outros fatores."},{"q":"Devo anunciar em toda a cidade?","a":"Somente nas regiões que a empresa consegue atender e onde a oferta faz sentido."}],
