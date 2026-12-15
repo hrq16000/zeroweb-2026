@@ -202,6 +202,7 @@ try {
   const catalogResponse = await catalogPage.goto(`${baseUrl}/portfolio`, { waitUntil: "domcontentloaded", timeout: 90000 });
   if (!catalogResponse || catalogResponse.status() >= 400) fail(`Catálogo /portfolio respondeu ${catalogResponse?.status() ?? "sem resposta"}`);
 
+  await catalogPage.getByRole("textbox", { name: "Buscar projetos do portfólio" }).fill("Pousada Azul Atlântica");
   const previewButton = catalogPage.getByRole("button", { name: "Abrir preview de Pousada Azul Atlântica" });
   await previewButton.waitFor({ state: "visible", timeout: 60000 });
   await previewButton.click();
@@ -210,8 +211,11 @@ try {
   await iframeLocator.waitFor({ state: "visible", timeout: 30000 });
   const embeddedPage = catalogPage.frameLocator('iframe[title="Preview de Pousada Azul Atlântica"]');
   await embeddedPage.locator('.paa-page[data-interactive="true"]').waitFor({ state: "visible", timeout: 60000 });
-  await embeddedPage.locator(".paa-hero-photo img").waitFor({ state: "attached", timeout: 30000 });
-  await embeddedPage.locator(".paa-hero-photo img").evaluate((image) => image.complete && image.naturalWidth > 0);
+  const embeddedImageReady = await embeddedPage.locator(".paa-hero-photo img").evaluate(async (image) => {
+    await image.decode();
+    return image.complete && image.naturalWidth > 0;
+  });
+  if (!embeddedImageReady) fail("A fotografia LCP não decodificou dentro do visualizador incorporado.");
   await catalogPage.waitForTimeout(250);
   await catalogPage.screenshot({ path: "review/pousada-embedded-viewer.png" });
 
