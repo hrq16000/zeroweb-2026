@@ -1,4 +1,5 @@
 import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
+import logoAsset from "@/assets/logo-0web.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
@@ -79,7 +80,10 @@ export const Route = createFileRoute("/")({
         content: "0WEB — Agência digital integrada para pequenas empresas, MEIs e negócios locais",
       },
     ],
-    links: [{ rel: "canonical", href: "https://0web.com.br/" }],
+    links: [
+      { rel: "canonical", href: "https://0web.com.br/" },
+      { rel: "preload", as: "image", href: logoAsset.url },
+    ],
     scripts: [
       {
         type: "application/ld+json",
