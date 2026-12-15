@@ -125,8 +125,9 @@
   animation: none !important;
 }
 
-/* Renata Beauty renders its client sections directly, without a <main> wrapper.
-   Keep the hero's high-priority image paintable immediately; later sections retain motion. */
+/* Renata Beauty LCP: Lighthouse measured 1.05–1.89s of render delay on #promocao.
+   The client view has no <main> wrapper, so target its direct hero section.
+   Keep that first paint static while preserving motion in all later sections. */
 .portfolio-standard-shell[data-portfolio-slug="renata-beauty"] .portfolio-theme-renata > section#promocao {
   animation: none !important;
   animation-timeline: auto !important;
