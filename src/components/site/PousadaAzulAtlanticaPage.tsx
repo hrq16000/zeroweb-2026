@@ -11,7 +11,7 @@ const AMBIENCE_AUDIO = "https://res.cloudinary.com/dqnwlodjs/video/upload/v17973
 const PHOTOS = "/images/pousada-azul-atlantica/";
 const LOGO = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp";
 const MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=-20.650104513333%2C-40.481705145833";
-const MAP_EMBED = "https://www.openstreetmap.org/export/embed.html?bbox=-40.491705%2C-20.660105%2C-40.471705%2C-20.640105&layer=mapnik&marker=-20.650105%2C-40.481705";
+const MAP_EMBED = "https://maps.google.com/maps?q=-20.650105%2C-40.481705&z=16&output=embed";
 const GALLERY = [
   { photo: "fachada", label: "Fachada da Pousada Azul Atlântica", width: 1000, height: 616 },
   { photo: "casal", label: "Acomodação da pousada", width: 1000, height: 703 },
