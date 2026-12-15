@@ -186,7 +186,7 @@ try {
 
   if (!report.pageInteractive) fail("A página não chegou ao estado interativo.");
   if (!report.heroImage.present || !report.heroImage.complete || report.heroImage.naturalWidth === 0) fail("Fotografia principal não ficou pronta para pintura.");
-  if (report.heroImage.loading !== "eager" || report.heroImage.decoding !== "sync" || report.heroImage.fetchPriority !== "high") fail("Prioridade/decodificação da fotografia LCP incorreta.");
+  if (report.heroImage.loading !== "eager" || report.heroImage.decoding !== "async" || report.heroImage.fetchPriority !== "high") fail("Prioridade/decodificação da fotografia LCP incorreta.");
   if (report.heroImage.transform !== "none" || report.heroImage.animationName !== "none") fail("A fotografia LCP está transformada ou animada.");
   if (!report.heroImage.hitTargetInsideHero) fail("A camada de abertura está interceptando a área da fotografia.");
   if (report.mainHeroRemovals > 0) fail("A hidratação removeu o nó SSR da fotografia principal.");
