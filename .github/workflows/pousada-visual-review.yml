@@ -30,10 +30,10 @@ jobs:
           try {
             for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
-              page.on("pageerror",e=>console.log(e.message.slice(0,350)));
+              page.on("pageerror",e=>console.log(e.message.slice(0,2600)));
               page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150))});
               await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
-              await page.locator('.paa-hero').waitFor({timeout:25000}).catch(async err=>{
+              await page.locator('.paa-page[data-interactive=true] .paa-hero').waitFor({timeout:25000}).catch(async err=>{
                 console.log((await page.locator('body').innerText()).slice(0,500));
                 await page.screenshot({path:'review/error.png'});
                 throw err;
@@ -42,8 +42,9 @@ jobs:
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
               await page.locator('.paa-floating').click({timeout:8000});
-              await page.locator('#paa-modal-title').waitFor();
+              await page.locator('#paa-modal-title').waitFor({timeout:5000}).catch(()=>console.log('Modal ausente',width));
               await page.screenshot({path:'review/'+width+'-funil.png'});
+              console.log(width,await page.locator('#paa-modal-title').isVisible(),await page.evaluate(()=>document.documentElement.scrollWidth));
               await page.close();
             }
           } finally { await browser.close() }

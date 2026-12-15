@@ -108,15 +108,16 @@ function BookingModal({ onClose }: { onClose: () => void }) {
 }
 
 export function PousadaAzulAtlanticaPage(){
+  const [interactive,setInteractive]=useState(false);
   const [bookingOpen,setBookingOpen]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
   const [scrolled,setScrolled]=useState(false);
   const openBooking=useCallback(()=>{setMenuOpen(false);setBookingOpen(true);},[]);
   const closeBooking=useCallback(()=>setBookingOpen(false),[]);
-  useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>24);onScroll();window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll);},[]);
+  useEffect(()=>{setInteractive(true);const onScroll=()=>setScrolled(window.scrollY>24);onScroll();window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll);},[]);
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
-  return <MotionScope intensity="IMMERSIVE"><div className="paa-page">
+  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive}>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img loading="lazy" decoding="async" width="64" height="64" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
       <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" onClick={openBooking}>Consultar disponibilidade</button></nav>
