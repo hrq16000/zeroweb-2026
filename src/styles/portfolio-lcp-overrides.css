@@ -124,3 +124,11 @@
 .portfolio-standard-shell main {
   animation: none !important;
 }
+
+/* Renata Beauty renders its client sections directly, without a <main> wrapper.
+   Keep the hero's high-priority image paintable immediately; later sections retain motion. */
+.portfolio-standard-shell[data-portfolio-slug="renata-beauty"] .portfolio-theme-renata > section#promocao {
+  animation: none !important;
+  animation-timeline: auto !important;
+  animation-range: normal !important;
+}
