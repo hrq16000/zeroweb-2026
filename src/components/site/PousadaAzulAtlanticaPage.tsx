@@ -1,5 +1,5 @@
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Volume2, VolumeX, Wifi, X } from "lucide-react";
 import { MotionCard, MotionFirstPaint, MotionImageReveal, MotionParallax, MotionReveal, MotionScope, MotionCounter, useDesktopViewport, usePrefersReducedMotion, useScrollProgress } from "@/components/motion";
@@ -61,6 +61,7 @@ function CinematicDepth({ children }: { children: ReactNode }) {
   const rotateX = (pointer.y * -7 + (progress - 0.5) * 7).toFixed(2);
   const rotateY = (-5 + pointer.x * 9 + (0.5 - progress) * 4).toFixed(2);
   const translateY = ((progress - 0.5) * -34).toFixed(2);
+  const translateX = (pointer.x * 10).toFixed(2);
 
   return (
     <div
@@ -69,11 +70,11 @@ function CinematicDepth({ children }: { children: ReactNode }) {
       onPointerMove={onPointerMove}
       onPointerLeave={resetPointer}
       style={{
-        transform: active
-          ? `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, ${translateY}px, 0)`
-          : undefined,
-        willChange: active ? "transform" : undefined,
-      }}
+        "--paa-depth-rotate-x": active ? `${rotateX}deg` : "0deg",
+        "--paa-depth-rotate-y": active ? `${rotateY}deg` : "6deg",
+        "--paa-depth-translate-x": active ? `${translateX}px` : "0px",
+        "--paa-depth-translate-y": active ? `${translateY}px` : "0px",
+      } as CSSProperties}
     >
       {children}
     </div>
