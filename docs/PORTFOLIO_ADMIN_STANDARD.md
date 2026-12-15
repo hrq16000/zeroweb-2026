@@ -174,3 +174,6 @@ submetidos aos gates do projeto.
 A pesquisa usa a infraestrutura server-side existente. Quando não há ficha
 Google, amplia para web e redes sociais; quando não há presença digital, registra
 `footprint=NONE` e segue sem inventar fatos.
+
+## Mandato vigente — 11/12/2026
+Complementa e substitui regras conflitantes deste documento: reutilizar painel/runtime existentes; Master e painel individual com isolamento por cliente, convite ou reivindicação verificada, edição limitada Free e ampliada Bronze/Ouro, prévia, publicar e restaurar versão/composição original. Ouro e Master podem desativar widget/popup institucional; domínio próprio adicional em qualquer plano. Criação assistida autoral com Cinematic Motion 360° inclusive Free, sem preset genérico como entrega final. Free sem expiração enquanto conforme. Infraestrutura compartilhada e independente de provedor, preservando legado funcional; não exigir banco por site. Separar publicação pública, contratação e autorização do titular. Cadastro de contato comercial versionado sem segredo, com mudança autorizada e validada por cliente. Estas são metas normativas, não comprovação de runtime concluído. Ver precedência em AGENTS.md.
