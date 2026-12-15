@@ -32,7 +32,7 @@ describe("0WEB shared core location connector",()=>{
     }));
     expect(await resolveCoreGeoIntelligenceMunicipality("Curitiba","PR",fetcher,env)).toEqual(municipality);
     const [url,options]=fetcher.mock.calls[0];
-    expect(String(url)).toBe("https://ecosistema-servicos-core.vercel.app/api/v1/location?city=Curitiba&state=PR");
+    expect(String(url)).toBe("https://ecosistema-servicos-core.vercel.app/api/v1/location?city=Curitiba&uf=PR");
     expect(options?.method).toBe("GET");
     expect(options?.headers).toMatchObject({
       Authorization:"Bearer "+env.CORE_PORTAL_TOKEN,
