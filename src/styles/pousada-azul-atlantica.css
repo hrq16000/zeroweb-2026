@@ -59,3 +59,5 @@
 @media(max-width:1050px){.paa-depth-card{left:-18px;bottom:36px}}
 @media(max-width:760px){.paa-cinematic-depth{transform:none!important}.paa-depth-card{left:-8px;bottom:24px;min-width:150px;padding:12px 15px}.paa-depth-card strong{font-size:28px}.paa-floating{left:50%;bottom:12px;transform:translate3d(-50%,16px,0) scale(.96)}.paa-floating.is-visible{transform:translate3d(-50%,0,0) scale(1)}.paa-floating.is-visible:hover{transform:translate3d(-50%,-2px,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.paa-cinematic-depth,.paa-hero-photo img,.paa-rooms-visual img,.paa-gallery-item,.paa-pet-seal{transform:none!important;transition:none!important}.paa-depth-card,.paa-orbit-one,.paa-orbit-two,.paa-scroll-note span{animation:none!important}.paa-floating{transition:none!important}}
+
+.paa-rooms-parallax{height:100%;transform-style:preserve-3d}
