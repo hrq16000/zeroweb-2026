@@ -281,9 +281,11 @@ export function PousadaAzulAtlanticaPage(){
       void startAmbient();
     };
     document.addEventListener("pointerdown",resumeOnFirstGesture,true);
+    document.addEventListener("wheel",resumeOnFirstGesture,{passive:true,capture:true});
     document.addEventListener("keydown",resumeOnFirstGesture,true);
     return()=>{
       document.removeEventListener("pointerdown",resumeOnFirstGesture,true);
+      document.removeEventListener("wheel",resumeOnFirstGesture,true);
       document.removeEventListener("keydown",resumeOnFirstGesture,true);
       if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
       audio.pause();
