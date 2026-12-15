@@ -69,11 +69,13 @@ export async function resolveGeoIntelligenceIpHint(headers: {
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
   const parsed = parseGeoIntelligenceLocationQuery(query);
-  if (parsed.state) {
-    const shared = await searchCoreGeoIntelligenceMunicipalityOptions(parsed.city, parsed.state);
-    if (shared) return suggestGeoIntelligenceMunicipalities(query, shared);
-  }
-  const municipalities = await loadMunicipalities(parsed.state ?? undefined);
+  const [shared, local] = await Promise.all([
+    parsed.state
+      ? searchCoreGeoIntelligenceMunicipalityOptions(parsed.city, parsed.state)
+      : Promise.resolve(null),
+    loadMunicipalities(parsed.state ?? undefined).catch(() => null),
+  ]);
+  const municipalities = shared ?? local ?? [];
   return suggestGeoIntelligenceMunicipalities(query, municipalities);
 }
 
@@ -83,10 +85,12 @@ export async function resolveGeoIntelligenceMunicipality(
   state: string,
 ): Promise<GeoIntelligenceMunicipality | null> {
   const uf = normalizeGeoIntelligenceUF(state) ?? state.trim().toUpperCase();
-  const shared = await resolveCoreGeoIntelligenceMunicipality(city, uf);
+  const [shared, local] = await Promise.all([
+    resolveCoreGeoIntelligenceMunicipality(city, uf),
+    loadMunicipalities(uf).catch(() => null),
+  ]);
   if (shared) return shared;
-  const municipalities = await loadMunicipalities(uf);
-  return findExactGeoIntelligenceMunicipality(city, uf, municipalities);
+  return local ? findExactGeoIntelligenceMunicipality(city, uf, local) : null;
 }
 
 
