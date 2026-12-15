@@ -32,7 +32,8 @@ jobs:
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
               page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
               page.on("pageerror",e=>console.log(e.message.slice(0,2600)));
-              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150))});
+              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150));if(/openstreetmap|tile\.openstreetmap/i.test(r.url()))console.log("Mapa response",r.status(),r.url().slice(0,180))});
+              page.on("requestfailed",r=>{if(/openstreetmap|tile\.openstreetmap/i.test(r.url()))console.log("Mapa request failed",r.failure()?.errorText,r.url().slice(0,180))});
               await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
               await page.locator('.paa-page[data-interactive=true] .paa-hero').waitFor({timeout:100000}).catch(async err=>{
                 console.log((await page.locator('body').innerText()).slice(0,500));
@@ -59,8 +60,11 @@ jobs:
                 const mapSrc=await mapFrame.getAttribute('src');
                 if(!mapSrc?.includes('openstreetmap.org/export/embed.html')){console.log('Mapa interativo não usa o embed OpenStreetMap',mapSrc);process.exitCode=1;}
                 const mapContent=await mapFrame.contentFrame();
-                await mapContent?.locator('img.leaflet-tile').first().waitFor({state:'visible',timeout:15000}).catch(()=>{console.log('Mapa não carregou tiles visíveis');process.exitCode=1;});
-                const loadedTiles=await mapContent?.locator('img.leaflet-tile').evaluateAll(images=>images.filter(img=>img.complete&&img.naturalWidth>0).length).catch(()=>0)??0;
+                await mapContent?.waitForLoadState('domcontentloaded',{timeout:20000}).catch(()=>{});
+                await mapContent?.locator('img.leaflet-tile').first().waitFor({state:'visible',timeout:20000}).catch(()=>{console.log('Mapa não carregou tiles visíveis',mapContent?.url());process.exitCode=1;});
+                const tileReport=await mapContent?.locator('img.leaflet-tile').evaluateAll(images=>({total:images.length,loaded:images.filter(img=>img.complete&&img.naturalWidth>0).length,failed:images.filter(img=>img.complete&&img.naturalWidth===0).length,sample:images.slice(0,3).map(img=>img.currentSrc||img.src)})).catch(()=>null);
+                const loadedTiles=tileReport?.loaded??0;
+                console.log('Mapa OpenStreetMap — diagnóstico',JSON.stringify({frame:mapContent?.url(),tiles:tileReport}));
                 if(loadedTiles<2){console.log('Mapa sem tiles carregados',loadedTiles);process.exitCode=1;}
               }
               if(width===1440){
