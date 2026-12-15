@@ -23,15 +23,55 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.0
+      - name: Detectar escopo específico da Doce Coração
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE_SHA" >/dev/null 2>&1
+          FILES="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+          RUN=false
+          if printf '%s\\n' "$FILES" | grep -Fx -e 'src/components/site/PanificadoraDoceCoracaoSantoAntonioPage.tsx' -e 'src/components/site/panificadora-doce-coracao.css' -e 'src/routes/portfolio.panificadora-doce-coracao-santo-antonio.tsx' -e 'scripts/verify-doce-coracao.mjs' >/dev/null; then
+            RUN=true
+          elif printf '%s\\n' "$FILES" | grep -Fx 'src/config/portfolio-project-manifests.json' >/dev/null; then
+            if node - "$BASE_SHA" <<'NODE'
+          const { execFileSync } = require("node:child_process");
+          const fs = require("node:fs");
+          const baseSha = process.argv[2];
+          const path = "src/config/portfolio-project-manifests.json";
+          const base = JSON.parse(execFileSync("git", ["show", `${baseSha}:${path}`], { encoding: "utf8" }));
+          const head = JSON.parse(fs.readFileSync(path, "utf8"));
+          const key = "panificadora-doce-coracao-santo-antonio";
+          const canonical = (v) => Array.isArray(v) ? v.map(canonical) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canonical(v[k])])) : v;
+          process.stdout.write(JSON.stringify(canonical(base.projects?.[key] ?? base[key] ?? null)) === JSON.stringify(canonical(head.projects?.[key] ?? head[key] ?? null)) ? "unchanged" : "changed");
+          NODE
+            then
+              RUN=false
+            else
+              RUN=true
+            fi
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "Doce Coração QA scope: $RUN"
       - name: Dependencias
+        if: steps.scope.outputs.run == 'true'
         run: bun install --frozen-lockfile
       - name: Chromium
+        if: steps.scope.outputs.run == 'true'
         run: bunx playwright install --with-deps chromium
       - name: Build isolado do preview
+        if: steps.scope.outputs.run == 'true'
         run: VERCEL_ENV=preview bunx vite build --mode development
       - name: QA real, modais e capturas NO-BRAND
+        if: steps.scope.outputs.run == 'true'
         run: VERCEL_ENV=preview node scripts/ci-with-prod-preview.mjs -- node scripts/verify-doce-coracao.mjs
       - name: Comparar as tres baselines ja versionadas sem substitui-las
+        if: steps.scope.outputs.run == 'true'
         if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
@@ -47,7 +87,7 @@ jobs:
             node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-visual-regression.mjs
           git diff --exit-code -- tests/visual/baseline/panificadora-doce-coracao-santo-antonio-*.png
       - name: Evidencias
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: doce-coracao-real-qa-390-768-1440-nobrand
