@@ -1,0 +1,28 @@
+{
+  "slug": "pousada-azul-atlantica",
+  "cover": {
+    "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+    "approved": false,
+    "status": "pending_review"
+  },
+  "heroMedia": {
+    "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295019/pousada-azul-atlantica/hero-vista-praia.webp",
+    "approved": false,
+    "status": "pending_review"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295019/pousada-azul-atlantica/hero-vista-praia.webp"
+    },
+    {
+      "role": "gallery",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295106/pousada-azul-atlantica/galeria-real.webp"
+    },
+    {
+      "role": "logo",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp"
+    }
+  ],
+  "performanceImages": []
+}

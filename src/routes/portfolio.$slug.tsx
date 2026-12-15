@@ -473,9 +473,6 @@ const EstruturaNacionalPage = lazy(() =>
 const CarecasInfotecPage = lazy(() =>
   import("@/components/site/CarecasInfotecPage").then((m) => ({ default: m.CarecasInfotecPage })),
 );
-const PousadaAzulAtlanticaPage = lazy(() =>
-  import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({ default: m.PousadaAzulAtlanticaPage })),
-);
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
@@ -1521,7 +1518,7 @@ function PortfolioPrototypePage() {
   if (BlueprintPage) {
     return (
       <PortfolioRuntimeProvider value={effective}>
-        <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
+        <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
           <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
             <BlueprintPage />
           </Suspense>
@@ -1530,17 +1527,6 @@ function PortfolioPrototypePage() {
     );
   }
   // Projeto criado pelo painel: mesma casca comercial, conteúdo 100% do cliente.
-  if (slug === "pousada-azul-atlantica") {
-    return (
-      <PortfolioRuntimeProvider value={effective}>
-        <PortfolioStandardShell slug={slug} includePlatformFooter={false} contactFloatingEnabled={false}>
-          <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
-            <PousadaAzulAtlanticaPage />
-          </Suspense>
-        </PortfolioStandardShell>
-      </PortfolioRuntimeProvider>
-    );
-  }
 
   if (managed) {
     return (

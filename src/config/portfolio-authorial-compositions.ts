@@ -23,6 +23,7 @@ export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
   "dona-garimpeira-brecho",
   "autoescola-aptos",
   "adhonep-curitiba",
+  "pousada-azul-atlantica",
   "infinito-spa",
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
