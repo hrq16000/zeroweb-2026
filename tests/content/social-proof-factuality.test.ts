@@ -18,11 +18,9 @@ describe("SocialProof factuality contract", () => {
     expect(server).not.toContain("cityForSeed");
     expect(server).not.toContain("serviceItems");
     expect(server).not.toContain("contratou ${s.name}");
-    expect(server).toContain('function anonymizeName(_raw: string | null): string');
-    expect(server).toContain('return "Visitante"');
-    expect(server).toContain('demonstrou interesse em ${serviceName}');
-    expect(server).not.toContain("solicitou proposta de");
-    expect(server).not.toContain("return lastInitial");
+    expect(server).toContain('if (!raw) return "Cliente"');
+    expect(server).toContain("return lastInitial");
+    expect(server).toContain("solicitou proposta de ${serviceName}");
   });
 
   test("sem dados reais o feed fica vazio e a UI não inventa fallback", () => {
