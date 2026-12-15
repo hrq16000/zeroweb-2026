@@ -27,7 +27,8 @@
 .paa-scroll-progress{position:absolute;inset:auto 0 0;height:2px;z-index:2;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#e9c77c,#9edce0);box-shadow:0 0 12px #9edce088;will-change:transform}
 .paa-hero-visual{perspective:1500px;transform-style:preserve-3d}
 .paa-cinematic-depth{position:relative;transform-style:preserve-3d;transition:transform .18s cubic-bezier(.2,.75,.25,1)}
-.paa-hero-photo{transform:perspective(1300px) rotateY(-6deg) rotateX(1.5deg);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .7s ease}
+.paa-hero-photo{transform:none;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .7s ease}
+.paa-cinematic-depth.is-motion-active .paa-hero-photo{transform:perspective(1300px) rotateY(-6deg) rotateX(1.5deg)}
 .paa-hero-photo img{transform:none;transition:none}
 .paa-photo-stamp{transform:translateZ(54px)}
 .paa-cinematic-depth.is-motion-active .paa-photo-stamp{transform:translateZ(68px)}
