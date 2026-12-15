@@ -198,10 +198,4 @@
   .paa-page .paa-gallery-item:nth-child(5),
   .paa-page .paa-gallery-item:nth-child(6) { grid-column: auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .paa-intro-splash { display: none !important; animation: none !important; }
-  .paa-intro-splash::before,
-  .paa-intro-splash::after,
-  .paa-intro-splash__brand { animation: none !important; }
-}
 
