@@ -38,6 +38,13 @@ function CinematicDepth({ children }: { children: ReactNode }) {
   const desktop = useDesktopViewport();
   const { ref, progress } = useScrollProgress<HTMLDivElement>(desktop && !reduced);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [motionEngaged, setMotionEngaged] = useState(false);
+
+  useEffect(() => {
+    const engageOnScroll = () => setMotionEngaged(true);
+    window.addEventListener("scroll", engageOnScroll, { passive: true, once: true });
+    return () => window.removeEventListener("scroll", engageOnScroll);
+  }, []);
 
   const onPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
     if (!desktop || reduced || event.pointerType !== "mouse") return;
@@ -45,11 +52,12 @@ function CinematicDepth({ children }: { children: ReactNode }) {
     if (!bounds.width || !bounds.height) return;
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
     const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+    setMotionEngaged(true);
     setPointer({ x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) });
   }, [desktop, reduced]);
 
   const resetPointer = useCallback(() => setPointer({ x: 0, y: 0 }), []);
-  const active = desktop && !reduced;
+  const active = desktop && !reduced && motionEngaged;
   const rotateX = (pointer.y * -7 + (progress - 0.5) * 7).toFixed(2);
   const rotateY = (-5 + pointer.x * 9 + (0.5 - progress) * 4).toFixed(2);
   const translateY = ((progress - 0.5) * -34).toFixed(2);
@@ -57,7 +65,7 @@ function CinematicDepth({ children }: { children: ReactNode }) {
   return (
     <div
       ref={ref}
-      className="paa-cinematic-depth"
+      className={"paa-cinematic-depth" + (motionEngaged ? " is-motion-active" : "")}
       onPointerMove={onPointerMove}
       onPointerLeave={resetPointer}
       style={{
@@ -306,7 +314,7 @@ export function PousadaAzulAtlanticaPage(){
       <MotionFirstPaint>
       <section id="inicio" className="paa-hero"><div className="paa-orbit paa-orbit-one"/><div className="paa-orbit paa-orbit-two"/><div className="paa-opening-light" aria-hidden="true"/><div className="paa-container paa-hero-grid">
         <div className="paa-hero-copy"><MotionReveal><p className="paa-kicker paa-kicker-light"><span/> PRAIA DO MORRO · GUARAPARI — ES</p></MotionReveal><MotionReveal as="h1" variant="mask">Seu descanso começa <em>a poucos passos do mar.</em></MotionReveal><MotionReveal delay={140}><p className="paa-hero-description">Na Praia do Morro, a Pousada Azul Atlântica combina hospedagem prática, café da manhã incluso e uma proposta acolhedora para casais, famílias e quem viaja com seu pet.</p></MotionReveal><MotionReveal delay={220}><div className="paa-hero-actions"><button className="paa-btn paa-btn-gold" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={18}/></button><a href="#experiencia" className="paa-text-link">Conheça a pousada <ArrowDown size={16}/></a></div></MotionReveal><div className="paa-trust"><span><MapPin size={15}/> Cerca de 200 m da praia</span><span><Coffee size={15}/> Café da manhã incluso</span><span><PawPrint size={15}/> Pet friendly</span></div></div>
-        <div className="paa-hero-visual"><CinematicDepth><MotionImageReveal direction="left"><div className="paa-hero-photo"><img loading="eager" decoding="async" width="520" height="693" src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div></MotionImageReveal><div className="paa-depth-card"><span>LOCALIZAÇÃO PRIVILEGIADA</span><strong>200 m</strong><small>da Praia do Morro</small></div></CinematicDepth></div>
+        <div className="paa-hero-visual"><CinematicDepth><div className="paa-hero-photo"><img loading="eager" decoding="async" width="520" height="693" src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div><div className="paa-depth-card"><span>LOCALIZAÇÃO PRIVILEGIADA</span><strong>200 m</strong><small>da Praia do Morro</small></div></CinematicDepth></div>
         <div className="paa-side-note">01 / 04 <i/> A experiência Azul Atlântica</div>
       </div><div className="paa-scroll-note">DESLIZE PARA DESCOBRIR <span/> MAR · CONFORTO · GUARAPARI</div></section>
       </MotionFirstPaint>
