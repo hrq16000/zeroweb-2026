@@ -13,8 +13,10 @@ import {
 } from "lucide-react";
 import { submitGeoIntelligenceLead } from "@/lib/lead-intake.functions";
 import { dispatchCrmLead } from "@/lib/crm-intake.functions";
+import { GeoIntelligenceLocationField } from "@/components/site/GeoIntelligenceLocationField";
 import logoAsset from "@/assets/logo-0web.png.asset.json";
 import {
+  GEO_INTELLIGENCE_COVERAGE_OPTIONS,
   GEO_INTELLIGENCE_LEAD_SOURCE,
   hasGeoIntelligenceContact,
   isGeoIntelligenceUF,
@@ -41,6 +43,8 @@ const INITIAL_ANSWERS: GeoIntelligenceFormAnswers = {
   mainOffer: "",
   city: "",
   state: "",
+  municipalityIbgeId: null,
+  locationSource: "",
   coverage: "local",
   website: "",
   instagram: "",
@@ -136,13 +140,16 @@ function GeoIntelligenceFunnelPage() {
       { label: "Segmento", value: answers.segment, max: 160 },
       { label: "Oferta principal", value: answers.mainOffer, max: 1000 },
     ])) return false;
-    if (step === 1 && (!answers.city.trim() || !/^[a-z]{2}$/i.test(answers.state.trim()) || !answers.coverage)) {
-      setError("Informe a cidade, a UF com duas letras e a abrangência de atendimento.");
+    const localityVerified = answers.locationSource === "ip" ||
+      (answers.locationSource === "ibge" && Boolean(answers.municipalityIbgeId));
+    if (step === 1 && (!answers.city.trim() || !answers.state.trim() || !localityVerified || !answers.coverage)) {
+      setError("Selecione uma cidade e UF compatíveis na lista oficial, ou mantenha a sugestão automática detectada.");
+      document.getElementById("geo-city")?.focus();
       return false;
     }
     if (step === 1 && !isGeoIntelligenceUF(answers.state)) {
-      setError("Informe uma UF válida, como PR, SC ou SP.");
-      document.getElementById("geo-state")?.focus();
+      setError("Selecione uma cidade brasileira válida com a UF correspondente.");
+      document.getElementById("geo-city")?.focus();
       return false;
     }
     if (step === 1 && validateLengths([
@@ -213,12 +220,34 @@ function GeoIntelligenceFunnelPage() {
       return;
     }
 
+    if (answers.locationSource !== "ip" && answers.locationSource !== "ibge") {
+      setError("Confirme uma cidade e UF detectadas ou selecione uma combinação oficial.");
+      return;
+    }
+    if (answers.locationSource === "ibge" && !answers.municipalityIbgeId) {
+      setError("Selecione a cidade e a UF na lista oficial.");
+      return;
+    }
+
+    const validCoverage = GEO_INTELLIGENCE_COVERAGE_OPTIONS
+      .find((value) => value === answers.coverage);
+    if (!validCoverage) {
+      setError("Selecione a abrangência de atendimento.");
+      return;
+    }
+    const submittedAnswers = {
+      ...answers,
+      coverage: validCoverage,
+      municipalityIbgeId: answers.municipalityIbgeId,
+      locationSource: answers.locationSource,
+      consent: true as const,
+    };
     setSubmitting(true);
     setError(null);
     try {
       const result = await submitLead({
         data: {
-          answers: { ...answers, consent: true },
+          answers: submittedAnswers,
           attribution: readAttribution(),
           consentedAt: new Date().toISOString(),
         },
@@ -229,7 +258,11 @@ function GeoIntelligenceFunnelPage() {
             ? "Recebemos muitas tentativas em sequência. Aguarde alguns minutos e tente novamente."
             : result.reason === "missing_contact"
               ? "Informe um WhatsApp ou e-mail válido."
-              : "Não foi possível registrar agora. Seus dados continuam nesta tela; tente novamente.",
+              : result.reason === "invalid_location"
+                ? "A cidade e a UF não correspondem a um município oficial. Corrija a localidade e tente novamente."
+                : result.reason === "location_unavailable"
+                  ? "Não foi possível validar a localidade agora. Seus dados continuam nesta tela; tente novamente em instantes."
+                  : "Não foi possível registrar agora. Seus dados continuam nesta tela; tente novamente.",
         );
         setSubmitting(false);
         return;
@@ -396,19 +429,22 @@ function GeoIntelligenceFunnelPage() {
                           <h2 ref={focusStep} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold">Onde sua empresa quer ser encontrada?</h2>
                           <p className="mt-2 text-sm text-slate-300">A estratégia considera a área em que você realmente atende.</p>
                         </div>
-                        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_110px]">
-                          <label className={labelClass} htmlFor="geo-city">
-                            Cidade principal *
-                            <input id="geo-city" className={fieldClass} maxLength={120} value={answers.city} onChange={(event) => update("city", event.target.value)} placeholder="Ex.: Curitiba" />
-                          </label>
-                          <label className={labelClass} htmlFor="geo-state">
-                            UF *
-                            <input id="geo-state" className={fieldClass + " uppercase"} value={answers.state} maxLength={2} onChange={(event) => update("state", event.target.value.toUpperCase())} placeholder="PR" />
-                          </label>
-                        </div>
+                        <GeoIntelligenceLocationField
+                          city={answers.city}
+                          state={answers.state}
+                          municipalityIbgeId={answers.municipalityIbgeId}
+                          locationSource={answers.locationSource}
+                          onChange={(municipality) => setAnswers((current) => ({
+                            ...current,
+                            city: municipality?.city ?? "",
+                            state: municipality?.state ?? "",
+                            municipalityIbgeId: municipality?.id ?? null,
+                            locationSource: municipality?.source ?? "",
+                          }))}
+                        />
                         <label className={labelClass} htmlFor="geo-coverage">
                           Abrangência de atendimento *
-                          <select id="geo-coverage" className={fieldClass} value={answers.coverage} onChange={(event) => update("coverage", event.target.value)}>
+                          <select id="geo-coverage" className={fieldClass} value={answers.coverage} onChange={(event) => update("coverage", event.target.value as GeoIntelligenceFormAnswers["coverage"])}>
                             <option value="local">Minha cidade</option>
                             <option value="regional">Região / várias cidades</option>
                             <option value="nacional">Todo o Brasil</option>

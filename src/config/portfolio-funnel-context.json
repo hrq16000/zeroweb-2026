@@ -823,5 +823,12 @@
     "whatsappPrompt": "",
     "whatsappSubject": "poda de árvores ou lenha de eucalipto",
     "proposalKind": "service"
+  },
+  "pousada-azul-atlantica": {
+    "intent": "reserva",
+    "nextStepTitle": "Quando você pretende visitar Guarapari?",
+    "nextStepBody": "Informe a chegada, a saída e quem vai viajar. Revise a consulta e confirme a disponibilidade com a pousada pelo WhatsApp.",
+    "primaryCtaLabel": "Consultar disponibilidade",
+    "theme": "gold"
   }
 }

@@ -20,6 +20,16 @@ const browser = await chromium.launch({
 
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.route("**/_serverFn/**", async (route) => {
+    await route.continue({
+      headers: {
+        ...route.request().headers(),
+        "x-vercel-ip-country": "BR",
+        "x-vercel-ip-country-region": "PR",
+        "x-vercel-ip-city": "Curitiba",
+      },
+    });
+  });
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(String(error)));
@@ -87,20 +97,59 @@ try {
   await page.getByText(/ETAPA 2 DE 4/).waitFor({ state: "visible" });
 
   await checkStepFocus("geo-city");
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
+      document.querySelector("#geo-city")?.value === "Curitiba/PR" &&
+      document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902",
+    undefined,
+    { timeout: 15000 },
+  );
+
+  // Prefix ambiguity must keep the visitor's text; selection must be keyboard-accessible.
+  await page.locator("#geo-city").fill("São Paulo");
+  await page.getByRole("option", { name: "São Paulo/SP" }).waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#geo-city").inputValue(), "São Paulo");
+  assert.equal(await page.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "");
+  await page.keyboard.press("ArrowDown");
+  assert.ok(await page.locator("#geo-city").getAttribute("aria-activedescendant"));
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => Boolean(document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id")));
+
+  await page.locator("#geo-city").fill("Bom Jesus");
+  await page.getByRole("listbox").waitFor({ state: "visible", timeout: 15000 });
+  await page.keyboard.press("Escape");
+  await page.getByRole("listbox").waitFor({ state: "hidden", timeout: 5000 });
+  assert.equal(await page.getByRole("listbox").count(), 0);
+
+  // Restore the verified IP suggestion before testing back/forward preservation.
+  await page.locator("#geo-city").fill("Curitiba/PR");
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip" &&
+      document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "4106902",
+    undefined,
+    { timeout: 5000 },
+  );
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
   await checkStepFocus("geo-company");
   assert.equal(await page.locator("#geo-company").inputValue(), "Empresa de Teste GEO");
   await page.setViewportSize({ width: 390, height: 844 });
   await submit.click();
   await checkStepFocus("geo-city");
-  await page.locator("#geo-city").fill("Curitiba");
-  await page.locator("#geo-state").fill("ZZ");
+  await page.locator("#geo-city").fill("Curitiba/SP");
   await submit.click();
-  await page.getByRole("alert").filter({ hasText: "Informe uma UF válida" }).waitFor({ state: "visible", timeout: 5000 });
-  assert.equal(await page.evaluate(() => document.activeElement?.id), "geo-state");
-  assert.equal(await page.locator("#geo-city").inputValue(), "Curitiba");
-  await page.locator("#geo-state").fill("pr");
-  assert.equal(await page.locator("#geo-state").inputValue(), "PR");
+  await page.getByRole("alert").filter({ hasText: "Selecione uma cidade e UF compatíveis na lista oficial" }).waitFor({ state: "visible", timeout: 5000 });
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "geo-city");
+  assert.equal(await page.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "");
+  await page.locator("#geo-city").fill("Palmas/RS");
+  await submit.click();
+  await page.getByRole("alert").filter({ hasText: "Selecione uma cidade e UF compatíveis na lista oficial" }).waitFor({ state: "visible", timeout: 5000 });
+  assert.equal(await page.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "");
+  await page.locator("#geo-city").fill("Curitiba/PR");
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ip",
+    undefined,
+    { timeout: 5000 },
+  );
   await page.locator("#geo-coverage").selectOption("local");
   await submit.click();
   await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });

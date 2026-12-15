@@ -1,0 +1,12 @@
+{
+  "source": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+  "logo": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp",
+  "hero": "hero.webp",
+  "originals": {
+    "fachada.webp": "168.jpg",
+    "entrada.webp": "167.jpg",
+    "quarto.webp": "184.jpg",
+    "casal.webp": "188.jpg",
+    "cafe.webp": "178.jpg"
+  }
+}

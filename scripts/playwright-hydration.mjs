@@ -31,6 +31,16 @@ const browser = await chromium.launch({
 try {
   for (const route of routes) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 1800 } });
+    await context.route("**/_serverFn/**", async (route) => {
+      await route.continue({
+        headers: {
+          ...route.request().headers(),
+          "x-vercel-ip-country": "BR",
+          "x-vercel-ip-country-region": "PR",
+          "x-vercel-ip-city": "Curitiba",
+        },
+      });
+    });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
@@ -94,21 +104,15 @@ try {
       await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
       await page.getByRole("button", { name: "Continuar" }).click();
 
-      await page.locator("#geo-city").fill("Curitiba");
-      await page.locator("#geo-state").fill("PR");
-      await page.getByRole("button", { name: "Continuar" }).click();
-
-      await page.locator("#geo-question").fill("Quem oferece este serviço em Curitiba?");
-      await page.getByRole("button", { name: "Continuar" }).click();
-
-      await page.locator("#geo-contact-name").fill("Teste automatizado");
-      await page.locator("#geo-phone").fill("41999999999");
-      await page.getByRole("button", { name: "Enviar solicitação" }).click();
-      const consentError = await page.getByRole("alert").innerText();
-      if (!consentError.includes("É necessário autorizar")) {
-        throw new Error("Funil GEO: validação obrigatória de consentimento não foi exibida.");
+      // This gate validates hydration, not the live external IBGE dependency.
+      // Full four-step locality selection and server acceptance are covered by
+      // the dedicated GEO funnel E2E in build-validate.
+      await page.locator("#geo-city").fill("Curitiba/PR");
+      if (await page.locator("#geo-city").inputValue() !== "Curitiba/PR") {
+        throw new Error("Funil GEO: campo combinado cidade/UF não aceitou edição.");
       }
-      console.log("✓ /funil-geo-intelligence-360 wizard=4-etapas consent=server-and-client-gated");
+      await page.locator("#geo-coverage").waitFor({ state: "visible" });
+      console.log("✓ /funil-geo-intelligence-360 hydrated=ok combined-locality=editable");
     }
 
     console.log(

@@ -2743,5 +2743,33 @@
     "fallbackImage": "/images/poda-arvores-curitiba/logo.svg",
     "metrics": "Consulta demonstrativa",
     "summary": "Poda de árvores e lenha seca de eucalipto em pacotes para lareira, fogão e churrasqueira, anunciadas em Curitiba. Demonstração independente 0WEB."
+  },
+  {
+    "slug": "pousada-azul-atlantica",
+    "clientKey": "pousada-azul-atlantica",
+    "title": "Pousada Azul Atlântica",
+    "segment": "hospedagem",
+    "projectType": "landing",
+    "status": "published",
+    "city": "Guarapari",
+    "state": "ES",
+    "tags": [
+      "pousada-na-praia-do-morro",
+      "hospedagem-em-guarapari",
+      "pousada-pet-friendly",
+      "cafe-da-manha-incluso",
+      "hospedagem-para-casais",
+      "hospedagem-para-familias",
+      "praia-do-morro-guarapari"
+    ],
+    "subtitle": "Pousada pet friendly na Praia do Morro, em Guarapari",
+    "location": "Praia do Morro, Guarapari — ES",
+    "badge": "Projeto real",
+    "image": "/images/pousada-azul-atlantica/quarto.webp",
+    "fallbackImage": "/images/pousada-azul-atlantica/hero.webp",
+    "metrics": "Consulta de hospedagem pelo funil de reservas",
+    "summary": "Pousada Azul Atlântica na Praia do Morro, em Guarapari — ES, a aproximadamente 200 metros da praia, com café da manhã incluso e hospedagem pet friendly.",
+    "live": true,
+    "indexable": true
   }
 ]
