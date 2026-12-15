@@ -1,0 +1,151 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Wifi, X } from "lucide-react";
+import { MotionImageReveal, MotionParallax, MotionReveal, MotionScope, MotionCounter } from "@/components/motion";
+import { submitPortfolioQuiz } from "@/lib/dynamic-funnel.functions";
+import "@/styles/pousada-azul-atlantica.css";
+
+const HERO = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295019/pousada-azul-atlantica/hero-vista-praia.webp";
+const GALLERY = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295106/pousada-azul-atlantica/galeria-real.webp";
+const LOGO = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp";
+const MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=-20.650104513333%2C-40.481705145833";
+const MAP_EMBED = "https://www.google.com/maps?q=-20.650104513333%2C-40.481705145833&output=embed";
+
+type Draft = { checkIn: string; checkOut: string; adults: number; children: number; pets: boolean; petDetails: string; name: string; notes: string };
+const EMPTY: Draft = { checkIn: "", checkOut: "", adults: 2, children: 0, pets: false, petDetails: "", name: "", notes: "" };
+const localDate = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(v+"T12:00:00")) : "A definir";
+const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
+
+function Tile({ position, label, className="" }: { position: string; label: string; className?: string }) {
+  return <div role="img" aria-label={label} className={"paa-tile "+className} style={{backgroundImage:"url("+GALLERY+")",backgroundPosition:position}}><span>{label}</span></div>;
+}
+
+function BookingModal({ onClose }: { onClose: () => void }) {
+  const [step,setStep]=useState(0);
+  const [draft,setDraft]=useState<Draft>(EMPTY);
+  const [minDate,setMinDate]=useState("");
+  const [error,setError]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [protocol,setProtocol]=useState("");
+  const dialog=useRef<HTMLDivElement>(null);
+  const submitPortfolio=useServerFn(submitPortfolioQuiz);
+
+  useEffect(()=>{
+    setMinDate(localDate());
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    const overflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    dialog.current?.querySelector<HTMLElement>("input,button")?.focus();
+    const key=(event:KeyboardEvent)=>{
+      if(event.key==="Escape") onClose();
+      if(event.key!=="Tab"||!dialog.current) return;
+      const list=Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),textarea:not([disabled])')).filter(x=>x.offsetParent!==null);
+      if(!list.length)return;
+      if(event.shiftKey&&document.activeElement===list[0]){event.preventDefault();list[list.length-1].focus();}
+      else if(!event.shiftKey&&document.activeElement===list[list.length-1]){event.preventDefault();list[0].focus();}
+    };
+    window.addEventListener("keydown",key);
+    return ()=>{document.body.style.overflow=overflow;window.removeEventListener("keydown",key);previous?.focus();};
+  },[onClose]);
+
+  const update=(patch:Partial<Draft>)=>{setDraft(current=>({...current,...patch}));setError("");};
+  const validate=()=>{
+    if(step===0){if(!draft.checkIn||!draft.checkOut)return "Informe as datas de chegada e saída.";if(draft.checkIn<minDate)return "A chegada precisa ser hoje ou em uma data futura.";if(draft.checkOut<=draft.checkIn)return "A saída precisa acontecer depois da chegada.";}
+    if(step===1&&draft.adults<1)return "Informe pelo menos um adulto.";
+    if(step===2&&!draft.name.trim())return "Informe seu nome para identificar a solicitação.";
+    return "";
+  };
+  const next=()=>{const message=validate();if(message){setError(message);return;}setError("");setStep(s=>Math.min(3,s+1));};
+  const back=()=>{setError("");setStep(s=>Math.max(0,s-1));};
+  const send=async()=>{
+    const message=validate();if(message){setError(message);return;}
+    setBusy(true);setError("");
+    const nights=nightsBetween(draft.checkIn,draft.checkOut);
+    const period="Check-in: "+formatDate(draft.checkIn)+" | Check-out: "+formatDate(draft.checkOut)+" | "+nights+(nights===1?" diária":" diárias");
+    const guests=draft.adults+" adulto(s), "+draft.children+" criança(s)";
+    const pet=draft.pets?"Sim — "+(draft.petDetails.trim()||"detalhes a combinar"):"Não";
+    const notes=["Nome: "+draft.name.trim(),"Hóspedes: "+guests,"Pet: "+pet,"Observações: "+(draft.notes.trim()||"Nenhuma")].join(". ");
+    try{
+      const result=await submitPortfolio({data:{
+        clientKey:"pousada-azul-atlantica",studioName:"Pousada Azul Atlântica",recipientName:"equipe da pousada",
+        mode:"booking",proposalKind:"service",contactName:draft.name.trim(),pageUrl:window.location.href,
+        answers:{service:"Consulta de hospedagem na Pousada Azul Atlântica",experience:guests+" | Pet: "+(draft.pets?"Sim":"Não"),period,timing:"Consultar disponibilidade e valores para o período informado",note:notes},
+        orderContext:{order_items:"Hospedagem na Pousada Azul Atlântica — "+guests,fulfillment:period,customer_note:notes}
+      }});
+      if(result.redirectPath){window.location.assign(result.redirectPath);return;}
+      setProtocol(result.protocol||"registrada");
+    }catch{setError("Não foi possível registrar a solicitação agora. Verifique sua conexão e tente novamente.");}
+    finally{setBusy(false);}
+  };
+  const nights=nightsBetween(draft.checkIn,draft.checkOut);
+  const labels=["Datas","Hóspedes","Detalhes","Revisão"];
+
+  return <div className="paa-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <div ref={dialog} className="paa-modal" role="dialog" aria-modal="true" aria-labelledby="paa-modal-title">
+      <div className="paa-modal-top"><span>RESERVAS DIRETAS · AZUL ATLÂNTICA</span><button type="button" className="paa-close" onClick={onClose} aria-label="Fechar"><X size={20}/></button></div>
+      {protocol? <div className="paa-success" role="status"><span><Check size={28}/></span><p className="paa-kicker">SOLICITAÇÃO REGISTRADA</p><h2 id="paa-modal-title">Recebemos os dados da sua estadia.</h2><p>Protocolo <strong>{protocol}</strong></p><p>O encaminhamento automático ao WhatsApp não foi aberto nesta tentativa. Guarde o protocolo e tente novamente mais tarde.</p><button className="paa-btn paa-btn-primary" onClick={onClose}>Fechar</button></div>:
+      <>
+        <div className="paa-steps" aria-label={"Etapa "+(step+1)+" de 4"}>{labels.map((label,i)=><div className={i<=step?"active":""} key={label}><b>{i+1}</b><small>{label}</small></div>)}</div>
+        <h2 id="paa-modal-title">{["Quando você quer chegar?","Quem vem aproveitar Guarapari?","Como podemos identificar sua consulta?","Confira os dados antes de continuar."][step]}</h2>
+        <p className="paa-modal-intro">Informe os dados da viagem. A equipe confirmará disponibilidade, configuração da acomodação e valores antes de qualquer reserva.</p>
+        {step===0?<div className="paa-fields paa-date-fields"><label>Check-in<input type="date" min={minDate||undefined} value={draft.checkIn} onChange={e=>update({checkIn:e.target.value})}/></label><label>Check-out<input type="date" min={draft.checkIn||minDate||undefined} value={draft.checkOut} onChange={e=>update({checkOut:e.target.value})}/></label><p className="paa-hint">As datas são uma consulta inicial e dependem de confirmação da pousada.</p></div>:null}
+        {step===1?<div className="paa-fields">
+          <div className="paa-counter"><div><strong>Adultos</strong><small>13 anos ou mais</small></div><div><button aria-label="Diminuir adultos" onClick={()=>update({adults:Math.max(1,draft.adults-1)})}><ChevronLeft/></button><b>{draft.adults}</b><button aria-label="Aumentar adultos" onClick={()=>update({adults:Math.min(10,draft.adults+1)})}><ChevronRight/></button></div></div>
+          <div className="paa-counter"><div><strong>Crianças</strong><small>Informe idades nas observações</small></div><div><button aria-label="Diminuir crianças" onClick={()=>update({children:Math.max(0,draft.children-1)})}><ChevronLeft/></button><b>{draft.children}</b><button aria-label="Aumentar crianças" onClick={()=>update({children:Math.min(10,draft.children+1)})}><ChevronRight/></button></div></div>
+          <label className="paa-pet-toggle"><input type="checkbox" checked={draft.pets} onChange={e=>update({pets:e.target.checked})}/><span><PawPrint size={18}/> Vou viajar com pet</span></label>
+          {draft.pets?<label>Conte um pouco sobre seu pet<input value={draft.petDetails} maxLength={300} onChange={e=>update({petDetails:e.target.value})} placeholder="Ex.: 1 cão de pequeno porte"/><small>As condições atuais serão confirmadas pela equipe.</small></label>:null}
+          <p className="paa-hint">A quantidade final depende da acomodação disponível e será confirmada no atendimento.</p>
+        </div>:null}
+        {step===2?<div className="paa-fields"><label>Seu nome<input autoComplete="name" maxLength={120} value={draft.name} onChange={e=>update({name:e.target.value})} placeholder="Como podemos chamar você?"/></label><label>Alguma observação? <small>Opcional</small><textarea rows={3} maxLength={1000} value={draft.notes} onChange={e=>update({notes:e.target.value})} placeholder="Idades das crianças, preferências ou dúvidas..."/></label></div>:null}
+        {step===3?<div className="paa-review"><div><span>Período</span><strong>{formatDate(draft.checkIn)} — {formatDate(draft.checkOut)}</strong><small>{nights} {nights===1?"diária":"diárias"}</small></div><div><span>Hóspedes</span><strong>{draft.adults} adultos · {draft.children} crianças</strong><small>{draft.adults+draft.children} pessoa(s)</small></div><div><span>Pet</span><strong>{draft.pets?"Sim":"Não"}</strong><small>{draft.pets?(draft.petDetails||"Detalhes a combinar"):"Sem pet nesta viagem"}</small></div><div><span>Solicitante</span><strong>{draft.name}</strong><small>{draft.notes||"Sem observações adicionais"}</small></div><p>Ao enviar, a solicitação será registrada e o WhatsApp poderá abrir com os dados organizados. Nenhum pagamento ou reserva será confirmado automaticamente.</p></div>:null}
+        {error?<p className="paa-error" role="alert">{error}</p>:null}
+        <div className="paa-modal-actions">{step>0?<button className="paa-btn paa-btn-quiet" onClick={back}><ChevronLeft size={17}/> Voltar</button>:<button className="paa-btn paa-btn-quiet" onClick={onClose}>Cancelar</button>}{step<3?<button className="paa-btn paa-btn-primary" onClick={next}>Continuar <ArrowRight size={17}/></button>:<button className="paa-btn paa-btn-primary" onClick={send} disabled={busy}>{busy?"Registrando solicitação...":"Enviar consulta pelo WhatsApp"} <ArrowRight size={17}/></button>}</div>
+      </>}
+    </div>
+  </div>;
+}
+
+export function PousadaAzulAtlanticaPage(){
+  const [bookingOpen,setBookingOpen]=useState(false);
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [scrolled,setScrolled]=useState(false);
+  const openBooking=useCallback(()=>{setMenuOpen(false);setBookingOpen(true);},[]);
+  const closeBooking=useCallback(()=>setBookingOpen(false),[]);
+  useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>24);onScroll();window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll);},[]);
+  const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
+
+  return <MotionScope intensity="IMMERSIVE"><div className="paa-page">
+    <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
+      <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
+      <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" onClick={openBooking}>Consultar disponibilidade</button></nav>
+      <div className="paa-header-actions"><button className="paa-header-cta" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
+    </header>
+    <main>
+      <section id="inicio" className="paa-hero"><div className="paa-orbit paa-orbit-one"/><div className="paa-orbit paa-orbit-two"/><div className="paa-container paa-hero-grid">
+        <div className="paa-hero-copy"><MotionReveal><p className="paa-kicker paa-kicker-light"><span/> PRAIA DO MORRO · GUARAPARI — ES</p></MotionReveal><MotionReveal as="h1" variant="mask">Seu descanso começa <em>a poucos passos do mar.</em></MotionReveal><MotionReveal delay={140}><p className="paa-hero-description">Na Praia do Morro, a Pousada Azul Atlântica combina hospedagem prática, café da manhã incluso e uma proposta acolhedora para casais, famílias e quem viaja com seu pet.</p></MotionReveal><MotionReveal delay={220}><div className="paa-hero-actions"><button className="paa-btn paa-btn-gold" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={18}/></button><a href="#experiencia" className="paa-text-link">Conheça a pousada <ArrowDown size={16}/></a></div></MotionReveal><div className="paa-trust"><span><MapPin size={15}/> Cerca de 200 m da praia</span><span><Coffee size={15}/> Café da manhã incluso</span><span><PawPrint size={15}/> Pet friendly</span></div></div>
+        <MotionParallax speed={18} className="paa-hero-visual"><MotionImageReveal direction="left"><div className="paa-hero-photo"><img src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div></MotionImageReveal></MotionParallax>
+        <div className="paa-side-note">01 / 04 <i/> A experiência Azul Atlântica</div>
+      </div><div className="paa-scroll-note">DESLIZE PARA DESCOBRIR <span/> MAR · CONFORTO · GUARAPARI</div></section>
+
+      <section id="experiencia" className="paa-section paa-intro"><div className="paa-container paa-intro-grid"><MotionReveal><p className="paa-kicker">UM ENDEREÇO PARA DESACELERAR</p><h2>Mais tempo sentindo a brisa. <em>Menos tempo no caminho.</em></h2></MotionReveal><MotionReveal delay={120}><p>Na Avenida Atlântica, 656, a Pousada Azul Atlântica está na Praia do Morro, em Guarapari. A localização permite incluir a orla no roteiro e aproveitar a cidade com praticidade, seja em uma viagem a dois ou em família.</p><button className="paa-inline-cta" onClick={openBooking}>Planejar minha estadia <ArrowRight size={17}/></button></MotionReveal><div className="paa-distance"><span>A PRAIA DO MORRO FICA A APROXIMADAMENTE</span><strong><MotionCounter value={200} suffix=" m"/></strong><small>da pousada</small><div/></div></div></section>
+
+      <section id="acomodacoes" className="paa-section paa-rooms"><div className="paa-container paa-rooms-grid"><div className="paa-rooms-visual"><MotionParallax speed={14}><MotionImageReveal><img src={GALLERY} alt="Fotografias reais da fachada, acomodação, café da manhã e paisagem costeira" loading="lazy"/></MotionImageReveal></MotionParallax><div className="paa-image-caption"><span>ESTADIA AZUL ATLÂNTICA</span><strong>Conforto essencial, perto de tudo.</strong></div></div><div className="paa-rooms-copy"><MotionReveal><p className="paa-kicker">ACOMODAÇÕES</p><h2>Seu espaço para descansar depois de um dia de mar.</h2><p>Quartos para casais e famílias, com comodidades para uma estadia prática na Praia do Morro. A configuração adequada depende da quantidade de hóspedes e da disponibilidade nas datas escolhidas.</p></MotionReveal><div className="paa-amenities"><div><Snowflake/><span><strong>Ar-condicionado</strong><small>Conforto para descansar</small></span></div><div><Tv/><span><strong>TV</strong><small>Entretenimento no quarto</small></span></div><div><Wifi/><span><strong>Wi-Fi</strong><small>Conectividade na estadia</small></span></div><div><Coffee/><span><strong>Frigobar</strong><small>Praticidade no dia a dia</small></span></div><div><Users/><span><strong>Quartos para famílias</strong><small>Consulte a configuração</small></span></div><div><Check/><span><strong>Café da manhã</strong><small>Incluso na hospedagem</small></span></div></div><button className="paa-btn paa-btn-dark" onClick={openBooking}>Consultar uma acomodação <ArrowRight size={17}/></button></div></div></section>
+
+      <section id="cafe" className="paa-section paa-breakfast"><div className="paa-container paa-breakfast-grid"><MotionReveal><p className="paa-kicker paa-kicker-light">BOM DIA, GUARAPARI</p><h2>O dia começa melhor com <em>café da manhã incluso.</em></h2><p>Antes de caminhar pela orla ou aproveitar a Praia do Morro, comece a manhã com a comodidade do café da manhã oferecido pela pousada.</p><button className="paa-btn paa-btn-gold" onClick={openBooking}>Quero consultar datas <ArrowRight size={17}/></button></MotionReveal><div className="paa-breakfast-art"><Tile position="0% 100%" label="Café da manhã da pousada"/><div className="paa-breakfast-note"><Coffee/><span><strong>Uma manhã mais leve</strong><small>Café da manhã incluso na hospedagem</small></span></div></div></div></section>
+
+      <section className="paa-section paa-gallery"><div className="paa-container"><div className="paa-gallery-heading"><MotionReveal><p className="paa-kicker">UM POUCO DA AZUL ATLÂNTICA</p><h2>Veja onde sua próxima viagem pode começar.</h2></MotionReveal><MotionReveal delay={100}><p>Fachada, acomodação, café da manhã e paisagens de Guarapari — fotografias fornecidas para apresentar a pousada e o destino com transparência.</p></MotionReveal></div><div className="paa-gallery-grid"><Tile position="0% 0%" label="Fachada da Pousada Azul Atlântica" className="paa-gallery-large"/><Tile position="100% 0%" label="Acomodação da pousada"/><Tile position="0% 100%" label="Café da manhã"/><Tile position="100% 100%" label="Paisagem costeira de Guarapari"/></div></div></section>
+
+      <section id="pet-friendly" className="paa-section paa-pet"><div className="paa-container paa-pet-grid"><div className="paa-pet-seal"><div><PawPrint size={44}/></div><span>TRAVELMYTH</span><strong>DOG<br/>FRIENDLY</strong><small>CATEGORY · 2023</small></div><MotionReveal><p className="paa-kicker">A VIAGEM TAMBÉM É DELES</p><h2>Guarapari é ainda melhor quando a família inteira pode vir.</h2><p>A Pousada Azul Atlântica aceita pets e foi incluída na categoria <strong>Dog-Friendly do Travelmyth em 2023</strong>. Esse reconhecimento é apresentado como referência histórica, sem sugerir renovação ou certificação atual.</p><p className="paa-pet-note">Informe no formulário que vai viajar com seu pet para confirmar as condições atuais e eventuais taxas.</p><button className="paa-btn paa-btn-dark" onClick={openBooking}>Consultar hospedagem com pet <ArrowRight size={17}/></button></MotionReveal></div></section>
+
+      <section id="localizacao" className="paa-section paa-location"><div className="paa-container paa-location-grid"><MotionReveal><p className="paa-kicker paa-kicker-light">PRAIA DO MORRO · GUARAPARI</p><h2>Um endereço perto do que faz você viajar.</h2><p>Estamos na Avenida Atlântica, 656, na Praia do Morro, em Guarapari — Espírito Santo. A região permite incluir a orla e as opções locais no seu roteiro.</p><div className="paa-address"><MapPin/><span><strong>Av. Atlântica, 656</strong><small>Praia do Morro · Guarapari — ES · 29216-100</small></span></div><a className="paa-btn paa-btn-gold" href={MAP_URL} target="_blank" rel="noreferrer">Como chegar <MapPin size={17}/></a></MotionReveal><div className="paa-map"><iframe title="Mapa para chegar à Pousada Azul Atlântica, Praia do Morro, Guarapari" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><span><MapPin size={15}/> POUSADA AZUL ATLÂNTICA</span></div></div></section>
+
+      <section className="paa-section paa-faq"><div className="paa-container paa-faq-grid"><div><p className="paa-kicker">ANTES DE RESERVAR</p><h2>Informações para planejar com tranquilidade.</h2><p>Envie sua consulta para receber disponibilidade e valores atualizados diretamente da equipe.</p></div><div className="paa-faq-list"><details><summary>Onde fica a Pousada Azul Atlântica?<b>+</b></summary><p>Na Avenida Atlântica, 656, Praia do Morro, Guarapari — Espírito Santo.</p></details><details><summary>Fica perto da Praia do Morro?<b>+</b></summary><p>Sim. A referência de localização é de aproximadamente 200 metros da praia.</p></details><details><summary>O café da manhã está incluso?<b>+</b></summary><p>Sim. O café da manhã está incluso na hospedagem.</p></details><details><summary>A pousada aceita pets?<b>+</b></summary><p>Sim. Pets são aceitos; confirme as condições atuais e eventuais taxas no atendimento.</p></details><details><summary>Quais comodidades existem nos quartos?<b>+</b></summary><p>As informações públicas indicam ar-condicionado, TV, Wi-Fi e frigobar. Confirme a configuração da unidade disponível.</p></details><details><summary>Como consulto disponibilidade e valores?<b>+</b></summary><p>Preencha as datas e a quantidade de hóspedes no formulário. A pousada confirma disponibilidade e valores antes de qualquer reserva.</p></details></div></div></section>
+
+      <section className="paa-closing"><div className="paa-container"><p className="paa-kicker paa-kicker-light">SUA PRÓXIMA PAUSA TEM ENDEREÇO</p><h2>O mar está perto.<br/><em>Falta só escolher a data.</em></h2><p>Consulte sua estadia na Pousada Azul Atlântica e organize sua viagem a Guarapari com as informações essenciais desde o primeiro contato.</p><button className="paa-btn paa-btn-gold paa-btn-large" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={19}/></button><small>Reservas sujeitas à confirmação de disponibilidade e valores.</small></div></section>
+    </main>
+    <footer className="paa-footer"><div className="paa-container"><a className="paa-brand" href="#inicio"><img src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a><span>© {new Date().getFullYear()} Pousada Azul Atlântica · Guarapari — ES</span><a href="https://www.facebook.com/pousadaazulatlantica/" target="_blank" rel="noreferrer">Facebook oficial</a></div></footer>
+    <button className="paa-floating" onClick={openBooking}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
+    {bookingOpen?<BookingModal onClose={closeBooking}/>:null}
+  </div></MotionScope>;
+}

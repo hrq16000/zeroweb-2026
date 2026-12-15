@@ -1575,5 +1575,20 @@
       "reference": "docs/portfolio/enrichment/poda-arvores-curitiba.json"
     },
     "funnelVariant": "assisted_contact"
+  },
+  {
+    "clientKey": "pousada-azul-atlantica",
+    "slug": "pousada-azul-atlantica",
+    "siteName": "Pousada Azul Atlântica",
+    "routeFile": "src/routes/portfolio.$slug.tsx",
+    "componentFile": "src/components/site/PousadaAzulAtlanticaPage.tsx",
+    "assetsDir": "Cloudinary: 0web/pousada-azul-atlantica",
+    "ctaMode": "booking",
+    "funnelType": "reservas",
+    "contactMode": "funnelOnly",
+    "socialProofRequired": false,
+    "hostCaptureRequired": true,
+    "creativeContractVersion": 3,
+    "creativeBriefFile": "docs/portfolio/briefs/pousada-azul-atlantica.md"
   }
 ]

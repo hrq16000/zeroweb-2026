@@ -1365,6 +1365,11 @@
         "delayMs": 6000,
         "autoDismissMs": 3500
       }
+    },
+    "pousada-azul-atlantica": {
+      "icon": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp",
+      "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+      "socialVersion": "paa-cinematic-r2-20261214"
     }
   }
 }
