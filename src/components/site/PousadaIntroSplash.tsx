@@ -37,7 +37,7 @@ export function PousadaIntroSplash({ loading = false }: { loading?: boolean }) {
               width="520"
               height="693"
               loading="eager"
-              decoding="sync"
+              decoding="async"
               fetchPriority="high"
             />
             <div className="paa-intro-splash__fallback-stamp">
