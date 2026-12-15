@@ -142,3 +142,6 @@
 .paa-footer>.paa-container{font-size:11px}
 .paa-sound-control.is-blocked{border-color:#e9c77caa;color:#ffe5a9;background:#e9c77c17}
 .paa-sound-control.is-blocked svg{color:#f0d28e}
+
+/* Keep the critical hero paint immediate; its own cinematic light supplies the entrance. */
+.paa-page main{animation:none!important}
