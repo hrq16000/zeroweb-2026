@@ -36,9 +36,9 @@ jobs:
           git fetch --no-tags --depth=1 origin "$BASE_SHA" >/dev/null 2>&1
           FILES="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
           RUN=false
-          if printf '%s\\n' "$FILES" | grep -Fx -e 'src/components/site/PanificadoraDoceCoracaoSantoAntonioPage.tsx' -e 'src/components/site/panificadora-doce-coracao.css' -e 'src/routes/portfolio.panificadora-doce-coracao-santo-antonio.tsx' -e 'scripts/verify-doce-coracao.mjs' >/dev/null; then
+          if printf '%s\n' "$FILES" | grep -Fx -e 'src/components/site/PanificadoraDoceCoracaoSantoAntonioPage.tsx' -e 'src/components/site/panificadora-doce-coracao.css' -e 'src/routes/portfolio.panificadora-doce-coracao-santo-antonio.tsx' -e 'scripts/verify-doce-coracao.mjs' >/dev/null; then
             RUN=true
-          elif printf '%s\\n' "$FILES" | grep -Fx 'src/config/portfolio-project-manifests.json' >/dev/null; then
+          elif printf '%s\n' "$FILES" | grep -Fx 'src/config/portfolio-project-manifests.json' >/dev/null; then
             MANIFEST_CHANGED="$(node - "$BASE_SHA" <<'NODE'
           const { execFileSync } = require("node:child_process");
           const fs = require("node:fs");
