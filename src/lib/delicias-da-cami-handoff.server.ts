@@ -1,0 +1,35 @@
+import contacts from "@/config/portfolio-whatsapp.json";
+import {deliciasMoney,deliciasOrder,deliciasOrderOrigin,normalizeDeliciasCart,type DeliciasHandoffInput} from "./delicias-da-cami-order";
+const storeAddress="Rua Ceará, 87, Jardim América, Caxias do Sul – RS, 95050-110, Brasil";
+const contactMap=(contacts as {contacts?:Record<string,{whatsapp?:string|null}>}).contacts??{};
+const recipient=contactMap["delicias-da-cami"]?.whatsapp??"";
+const clean=(value:unknown,limit:number)=>typeof value==="string"?value.replace(/[\r\n\t]+/g," ").trim().slice(0,limit):"";
+
+export function buildDeliciasHandoff(body:DeliciasHandoffInput) {
+  if(!body||body.consent!==true)throw new Error("Revise e autorize o envio da encomenda.");
+  if(!/^\d{12,15}$/.test(recipient))throw new Error("O destino de atendimento não está configurado.");
+  const order=deliciasOrder(normalizeDeliciasCart(body.cart));
+  const name=clean(body.name,120);
+  if(!order.count||!name||!["retirada","entrega"].includes(body.mode))throw new Error("Informe os itens, seu nome e a modalidade de recebimento.");
+  let delivery="";
+  if(body.mode==="entrega"){
+    const address=body.address??({} as NonNullable<DeliciasHandoffInput["address"]>);
+    const parts=[clean(address.street,140),clean(address.number,30),clean(address.district,90),clean(address.city,90)];
+    if(parts.some((part)=>!part))throw new Error("Preencha rua, número, bairro e cidade para tele-entrega.");
+    delivery=parts.join(" · ")+(clean(address.extra,180)?" · "+clean(address.extra,180):"");
+  }
+  const note=clean(body.note,500);
+  const lines=[
+    "Olá, Delícias da Cami! 💛",
+    "Gostaria de solicitar esta encomenda pelo cardápio digital 0WEB:","",
+    ...order.lines,"",
+    "SUBTOTAL DOS PRODUTOS: "+deliciasMoney(order.cents),
+    "Frete: não incluído; confirmar no atendimento.","",
+    "Nome: "+name,
+    body.mode==="entrega"?"Modalidade: tele-entrega a confirmar\nEndereço: "+delivery:"Modalidade: retirada a confirmar\nLocal: "+storeAddress,
+    ...(note?["Sabores, distribuição e observações: "+note]:[]),
+    "Origem: "+deliciasOrderOrigin(body.pageUrl),"",
+    "Por favor, confirme disponibilidade, prazo, área de tele-entrega, frete e valor final. Obrigado(a)!"
+  ];
+  return {redirect:"https://wa.me/"+recipient+"?text="+encodeURIComponent(lines.join("\n")),subtotalCents:order.cents};
+}

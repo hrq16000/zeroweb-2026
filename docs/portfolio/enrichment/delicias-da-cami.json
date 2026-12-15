@@ -1,0 +1,87 @@
+{
+  "slug": "delicias-da-cami",
+  "entity": {
+    "name": "Delícias da Cami",
+    "category": "confeitaria e alimentação sob encomenda",
+    "address": {
+      "streetAddress": "Rua Ceará, 87, Jardim América",
+      "addressLocality": "Caxias do Sul",
+      "addressRegion": "RS",
+      "postalCode": "95050-110",
+      "addressCountry": "BR"
+    },
+    "phone": "+55 54 98400-7453",
+    "instagram": "https://www.instagram.com/deliciasdacamiii/",
+    "fulfillment": [
+      "tele-entrega",
+      "retirada"
+    ],
+    "orderPolicy": "Trabalha sob encomenda."
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "Delícias da Cami",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem e artes enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "address",
+      "value": "Rua Ceará, 87, Jardim América, Caxias do Sul/RS, 95050-110",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem do operador em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "phone",
+      "value": "+55 54 98400-7453",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Número legível na arte enviada; a arte apresenta o nono dígito 9",
+      "confidence": "high"
+    },
+    {
+      "field": "instagram",
+      "value": "@deliciasdacamiii",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Handle legível na arte enviada",
+      "confidence": "high"
+    },
+    {
+      "field": "menu",
+      "value": "Combos de doces/salgados, torta/salgados, torta/doces/salgados e centos",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Cinco artes enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "prices",
+      "value": "Combos de R$ 120,00 a R$ 525,00; cento de doces e cento de salgados por R$ 80,00",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Artes de cardápio enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "fulfillment",
+      "value": "Tele-entrega e retirada sob encomenda",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem do operador em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "public_listing",
+      "value": "Diretório público lista Delícias da Cami em Caxias do Sul e descreve doces caseiros",
+      "sourceType": "PUBLIC_DIRECTORY",
+      "source": "https://www.findglocal.com/BR/Caxias-do-Sul-RS/1493035-7/genre/187153754656815/Lojas%2Bde%2Bsobremesas",
+      "confidence": "medium"
+    }
+  ],
+  "notPublished": [
+    "horários de funcionamento não fornecidos",
+    "prazo mínimo de encomenda não fornecido",
+    "taxa e raio de tele-entrega não fornecidos",
+    "formas de pagamento não fornecidas",
+    "avaliações e depoimentos não fornecidos"
+  ],
+  "lastVerified": "2026-12-15"
+}
