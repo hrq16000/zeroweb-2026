@@ -28,6 +28,16 @@ jobs:
           import {chromium} from 'playwright';
           const browser = await chromium.launch();
           try {
+            const introPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+            await introPage.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
+            const intro=introPage.locator('.paa-intro-splash');
+            await intro.waitFor({state:'attached',timeout:100000}).catch(()=>{console.log('Abertura cinematográfica ausente');process.exitCode=1;});
+            const introStyle=await intro.evaluate(el=>({animation:getComputedStyle(el).animationName,pointerEvents:getComputedStyle(el).pointerEvents}));
+            if(!introStyle.animation.includes('paa-intro-splash-exit')||introStyle.pointerEvents!=='none'){console.log('Abertura cinematográfica sem animação ou bloqueando interação',introStyle);process.exitCode=1;}
+            await introPage.waitForTimeout(1800);
+            const introVisibility=await intro.evaluate(el=>getComputedStyle(el).visibility);
+            if(introVisibility!=='hidden'){console.log('Abertura não liberou a página após a transição',introVisibility);process.exitCode=1;}
+            await introPage.close();
             for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
               page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
@@ -40,6 +50,8 @@ jobs:
                 await page.screenshot({path:"review/error-"+width+".png"});
                 console.log('Interação indisponível',width);
               });
+              const galleryCount=await page.locator('.paa-gallery-grid .paa-tile-button').count();
+              if(galleryCount!==6){console.log('A galeria deve exibir as seis fotografias locais',width,galleryCount);process.exitCode=1;}
               const tilesAreLazy=await page.locator('.paa-tile>img').evaluateAll(images=>images.length>0&&images.every(image=>image.loading==='lazy'));
               if(!tilesAreLazy){console.log('Imagens de galeria não estão em lazy loading',width);process.exitCode=1;}
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
