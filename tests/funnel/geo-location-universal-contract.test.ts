@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "fs";
 import { resolve } from "path";
+import { clearStoredGeoLocationOverride } from "../../src/components/site/GeoLocationProvider";
 
 const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 const rootShell = source("src/routes/__root.tsx");
@@ -30,6 +31,31 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(provider).toContain("if (!active || manualOverride.current) return;");
     expect(provider).toContain('value.source !== "manual" && value.source !== "gps"');
     expect(provider).toContain("sessionStorage.setItem(STORAGE_KEY, JSON.stringify(location))");
+  });
+
+  test("restoring the detected IP municipality clears a stale manual session override before reload", () => {
+    const detectedSetter = provider.slice(
+      provider.indexOf("const setDetectedLocation"),
+      provider.indexOf("const requestGpsFallback"),
+    );
+    expect(detectedSetter).toContain("clearStoredGeoLocationOverride();");
+    expect(provider).toContain("sessionStorage.removeItem(STORAGE_KEY)");
+
+    const key = "0web_geo_location_v1";
+    const previousManual = {
+      id: 3550308,
+      city: "São Paulo",
+      state: "SP",
+      source: "manual",
+    };
+    sessionStorage.setItem(key, JSON.stringify(previousManual));
+    expect(JSON.parse(sessionStorage.getItem(key) ?? "null")).toEqual(previousManual);
+
+    clearStoredGeoLocationOverride();
+
+    // The provider's mount effect reads this same session key after a reload.
+    // A null value makes it resolve the original IP municipality again.
+    expect(sessionStorage.getItem(key)).toBeNull();
   });
 
   test("GPS is an explicit last resort, never part of provider initialization", () => {
