@@ -1139,8 +1139,8 @@
     },
     {
       "slug": "pousada-azul-atlantica",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
-      "catalogImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+      "asset": "/images/pousada-azul-atlantica/fachada.webp",
+      "catalogImage": "/images/pousada-azul-atlantica/fachada.webp",
       "catalogImageRole": "EDITORIAL",
       "origin": "CATALOG",
       "reviewedAt": null,
