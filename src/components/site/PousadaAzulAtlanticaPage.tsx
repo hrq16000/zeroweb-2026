@@ -36,10 +36,20 @@ function Tile({ photo, label, className="", onClick }: { photo: string; label: s
 function CinematicDepth({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const desktop = useDesktopViewport();
-  const { ref, progress } = useScrollProgress<HTMLDivElement>(desktop && !reduced);
+  const [motionReady, setMotionReady] = useState(false);
+  useEffect(() => {
+    if (!desktop || reduced) {
+      setMotionReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMotionReady(true), 2400);
+    return () => window.clearTimeout(timer);
+  }, [active]);
+  const active = desktop && !reduced && motionReady;
+  const { ref, progress } = useScrollProgress<HTMLDivElement>(active);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const onPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!desktop || reduced || event.pointerType !== "mouse") return;
+    if (!active || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
@@ -48,7 +58,6 @@ function CinematicDepth({ children }: { children: ReactNode }) {
   }, [desktop, reduced]);
 
   const resetPointer = useCallback(() => setPointer({ x: 0, y: 0 }), []);
-  const active = desktop && !reduced;
   const rotateX = (pointer.y * -7 + (progress - 0.5) * 7).toFixed(2);
   const rotateY = (-5 + pointer.x * 9 + (0.5 - progress) * 4).toFixed(2);
   const translateY = ((progress - 0.5) * -34).toFixed(2);
