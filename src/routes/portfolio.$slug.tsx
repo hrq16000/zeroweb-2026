@@ -27,7 +27,7 @@ import { bookingIntent } from "@/lib/portfolio-funnel-context";
 const POUSADA_COMPOSITION_SLUG = "pousada-azul-atlantica";
 if (
   typeof window !== "undefined" &&
-  window.location.pathname.replace(/\\/+$/, "") === `/portfolio/${POUSADA_COMPOSITION_SLUG}`
+  (window.location.pathname === `/portfolio/${POUSADA_COMPOSITION_SLUG}` || window.location.pathname === `/portfolio/${POUSADA_COMPOSITION_SLUG}/`)
 ) {
   void preloadCompositionPage(POUSADA_COMPOSITION_SLUG);
 }
