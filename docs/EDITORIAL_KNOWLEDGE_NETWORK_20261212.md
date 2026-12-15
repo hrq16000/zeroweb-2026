@@ -19,7 +19,7 @@ O catálogo mantém **32 registros editoriais**: **22 guias canônicos** e **10 
 | `/servicos/portfolio-empresarial` | 1 |
 | **Total canônico** | **22** |
 
-Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 aliases preservam os slugs e corpos históricos; seus textos e FAQs são anexados ao guia de destino sob a seção `Conteúdo histórico preservado`. As rotas `/blog` e `/blog/:slug` redirecionam por 301 para a página proprietária e âncora correspondentes, preservando query string e UTMs. Os aliases não são publicados como páginas independentes nem incluídos no sitemap.
+Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 aliases preservam os slugs e corpos históricos; seus textos e FAQs são anexados ao guia de destino sob a seção `Conteúdo histórico preservado`. A rota `/blog` redireciona por 301 para `/servicos`, preservando a query string. As rotas individuais `/blog/:slug` redirecionam por 301 para a página proprietária e âncora correspondentes, preservando query string e UTMs. Os aliases não são publicados como páginas independentes nem incluídos no sitemap.
 
 ## Limite editorial desta rodada — preservação integral
 
