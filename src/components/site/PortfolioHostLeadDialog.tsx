@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitPortfolioHostLead } from "@/lib/portfolio-host-leads.functions";
+import { GeoIntelligenceLocationField, type GeoIntelligenceLocationSelection } from "@/components/site/GeoIntelligenceLocationField";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { getGeoForLead } from "@/lib/geo-location";
 import { readClientAttribution } from "@/lib/portfolio-host-leads";
 import { trackEvent, trackConversion } from "@/lib/analytics";
 
@@ -31,14 +34,17 @@ export function PortfolioHostLeadDialog({
   locale?: "es-CL";
 }) {
   const spanish = locale === "es-CL";
+  const { location: visitorLocation, status: visitorLocationStatus } = useGeoLocation();
   const submit = useServerFn(submitPortfolioHostLead);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
+  const [location, setLocation] = useState<GeoIntelligenceLocationSelection | null>(null);
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const startedAtRef = useRef<number>(Date.now());
+  const cityEditedRef = useRef(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   // Lock de scroll: com o painel de proposta aberto a página de trás não pode
@@ -58,7 +64,12 @@ export function PortfolioHostLeadDialog({
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setCity("");
+      setLocation(null);
+      cityEditedRef.current = false;
+      return;
+    }
     startedAtRef.current = Date.now();
     setStatus("idle");
     setError(null);
@@ -72,10 +83,33 @@ export function PortfolioHostLeadDialog({
     return () => document.removeEventListener("keydown", onKey, true);
   }, [open, onClose, slug]);
 
+  useEffect(() => {
+    if (!open || !spanish || cityEditedRef.current || visitorLocationStatus !== "resolved") return;
+    if (visitorLocation) {
+      setCity(visitorLocation.city);
+      return;
+    }
+    let active = true;
+    void getGeoForLead().then((geo) => {
+      if (!active || cityEditedRef.current || !geo?.city) return;
+      const country = (geo.country ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (country && country !== "brazil" && country !== "brasil") setCity(geo.city);
+    });
+    return () => { active = false; };
+  }, [open, spanish, visitorLocation, visitorLocationStatus]);
+
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
       if (status === "sending") return;
+      const submittedCity = spanish ? city.trim() : location?.city ?? "";
+      if (!name.trim() || !submittedCity || (!spanish && (!location?.id || !location.state))) {
+        setStatus("error");
+        setError(spanish
+          ? "Completa tu nombre y ciudad."
+          : "Informe seu nome e selecione um município e UF válidos.");
+        return;
+      }
       setStatus("sending");
       setError(null);
       try {
@@ -83,7 +117,9 @@ export function PortfolioHostLeadDialog({
           data: {
             name,
             phone,
-            city,
+            city: submittedCity,
+            state: spanish ? undefined : location?.state,
+            municipalityIbgeId: spanish ? undefined : location?.id ?? undefined,
             company,
             startedAt: startedAtRef.current,
             attribution: {
@@ -101,9 +137,13 @@ export function PortfolioHostLeadDialog({
           setError(
             res.reason === "invalid_phone"
               ? (spanish ? "Revisa el WhatsApp e incluye el código de país." : "Confira o WhatsApp informado com o DDD completo.")
-              : res.reason === "rate_limited"
-                ? (spanish ? "Has enviado varias solicitudes. Inténtalo nuevamente en unos minutos." : "Muitos envios seguidos. Tente novamente em alguns minutos.")
-                : (spanish ? "No fue posible enviar ahora. Inténtalo nuevamente." : "Não foi possível enviar agora. Tente novamente."),
+              : res.reason === "invalid_location"
+                ? "Selecione um município e UF válidos."
+                : res.reason === "location_unavailable"
+                  ? "O catálogo municipal está temporariamente indisponível. Tente novamente."
+                  : res.reason === "rate_limited"
+                    ? (spanish ? "Has enviado varias solicitudes. Inténtalo nuevamente en unos minutos." : "Muitos envios seguidos. Tente novamente em alguns minutos.")
+                    : (spanish ? "No fue posible enviar ahora. Inténtalo nuevamente." : "Não foi possível enviar agora. Tente novamente."),
           );
           return;
         }
@@ -120,7 +160,7 @@ export function PortfolioHostLeadDialog({
         setError("Não foi possível enviar agora. Tente novamente.");
       }
     },
-    [status, submit, name, phone, city, company, slug, businessName, sessionId, visitorId, onClose],
+    [status, submit, name, phone, city, location, company, slug, businessName, sessionId, visitorId, onClose, spanish],
   );
 
   if (!open) return null;
@@ -177,18 +217,35 @@ export function PortfolioHostLeadDialog({
               className="mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label className="block text-sm">
-            <span className="text-foreground font-medium">{spanish ? "Ciudad" : "Cidade"}</span>
-            <input
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              required
-              minLength={2}
-              maxLength={120}
-              autoComplete="address-level2"
-              className="mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          {spanish ? (
+            <label className="block text-sm">
+              <span className="text-foreground font-medium">Ciudad</span>
+              <input
+                value={city}
+                onChange={(e) => {
+                  cityEditedRef.current = true;
+                  setCity(e.target.value);
+                }}
+                required
+                minLength={2}
+                maxLength={120}
+                autoComplete="address-level2"
+                className="mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+          ) : (
+            <GeoIntelligenceLocationField
+              id="portfolio-host-city"
+              label="Cidade *"
+              placeholder="Ex.: Curitiba/PR"
+              variant="light"
+              city={location?.city ?? ""}
+              state={location?.state ?? ""}
+              municipalityIbgeId={location?.id ?? null}
+              locationSource={location?.source ?? ""}
+              onChange={setLocation}
             />
-          </label>
+          )}
 
           {/* Honeypot — invisível para pessoas, preenchido por bots. */}
           <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">

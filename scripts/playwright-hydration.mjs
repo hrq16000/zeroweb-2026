@@ -79,7 +79,13 @@ try {
       undefined,
       { timeout: 10_000 },
     );
-    await page.waitForTimeout(250);
+    // The bootstrap flag is emitted before lazy route chunks finish rendering.
+    // Wait for meaningful page content rather than relying on an arbitrary 250ms delay.
+    await page.waitForFunction(
+      () => (document.body?.innerText.trim().length ?? 0) >= 40,
+      undefined,
+      { timeout: 10_000 },
+    ).catch(() => {});
 
     const state = await page.evaluate(() => ({
       bodyText: document.body?.innerText.trim() || "",
@@ -88,13 +94,16 @@ try {
     }));
     const hydrationErrors = [...consoleErrors, ...pageErrors].filter((message) => invariant.test(message));
 
-    if (!response?.ok()) throw new Error(`${route}: HTTP ${response?.status() ?? "sem resposta"}`);
-    if (hydrationErrors.length) throw new Error(`${route}: invariant de hidratação: ${hydrationErrors.join(" | ")}`);
-    if (state.bodyText.length < 40) throw new Error(`${route}: blank screen (${state.bodyText.length} caracteres)`);
-    if (state.renderMode === "unknown") throw new Error(`${route}: bootstrap não concluiu`);
     const actionableConsoleErrors = consoleErrors.filter(
       (message) => !message.startsWith("Failed to load resource: the server responded with a status of 404"),
     );
+    if (!response?.ok()) throw new Error(`${route}: HTTP ${response?.status() ?? "sem resposta"}`);
+    if (hydrationErrors.length) throw new Error(`${route}: invariant de hidratação: ${hydrationErrors.join(" | ")}`);
+    if (state.renderMode === "unknown") throw new Error(`${route}: bootstrap não concluiu`);
+    if (state.bodyText.length < 40) {
+      const diagnostics = [...actionableConsoleErrors, ...pageErrors, ...failedResponses].join(" | ");
+      throw new Error(`${route}: blank screen (${state.bodyText.length} caracteres)${diagnostics ? `: ${diagnostics}` : ""}`);
+    }
     if (actionableConsoleErrors.length) throw new Error(`${route}: console errors: ${actionableConsoleErrors.join(" | ")}`);
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
 

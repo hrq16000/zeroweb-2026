@@ -12,6 +12,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { resolveGeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location.server";
+import { isGeoIntelligenceUF, type GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   HOST_CAPTURE_FUNNEL_SLUG,
@@ -38,6 +40,8 @@ const submitSchema = z.object({
   name: z.string().min(2).max(120),
   phone: z.string().min(8).max(40),
   city: z.string().min(2).max(120),
+  state: z.string().max(2).optional(),
+  municipalityIbgeId: z.number().int().positive().optional(),
   /** Honeypot: precisa chegar vazio. */
   company: z.string().max(200).optional(),
   /** Epoch ms em que o formulário foi exibido. */
@@ -62,7 +66,7 @@ const submitSchema = z.object({
 
 export type SubmitHostLeadResult =
   | { ok: true; leadId: string; redirectPath: string | null; deduped: boolean }
-  | { ok: false; reason: "invalid_phone" | "rate_limited" | "spam" | "db_error" };
+  | { ok: false; reason: "invalid_phone" | "invalid_location" | "location_unavailable" | "rate_limited" | "spam" | "db_error" };
 
 /**
  * Persiste o contato do pop-up e devolve o caminho opaco de redirect para o
@@ -79,12 +83,30 @@ export const submitPortfolioHostLead = createServerFn({ method: "POST" })
     }
 
     const name = sanitizeField(data.name, 120);
-    const city = sanitizeField(data.city, 120);
-    const phone = data.attribution?.portfolioSlug === "infinito-spa"
+    const cityInput = sanitizeField(data.city, 120);
+    const isChilePortfolio = data.attribution?.portfolioSlug === "infinito-spa";
+    const phone = isChilePortfolio
       ? normalizeChilePhone(data.phone)
       : normalizeBrazilPhone(data.phone);
-    if (!name || !city) return { ok: false, reason: "spam" };
+    if (!name || !cityInput) return { ok: false, reason: "spam" };
     if (!phone.ok) return { ok: false, reason: "invalid_phone" };
+
+    let municipality: GeoIntelligenceMunicipality | null = null;
+    if (!isChilePortfolio) {
+      const state = data.state?.trim().toUpperCase() ?? "";
+      if (!state || !isGeoIntelligenceUF(state) || !data.municipalityIbgeId) {
+        return { ok: false, reason: "invalid_location" };
+      }
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(cityInput, state);
+      } catch {
+        return { ok: false, reason: "location_unavailable" };
+      }
+      if (!municipality || municipality.id !== data.municipalityIbgeId) {
+        return { ok: false, reason: "invalid_location" };
+      }
+    }
+    const city = municipality ? `${municipality.city}/${municipality.state}` : cityInput;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { createWhatsAppRedirectToken, hashIp } = await import("@/lib/whatsapp-redirect.server");
@@ -172,6 +194,8 @@ export const submitPortfolioHostLead = createServerFn({ method: "POST" })
             nome: name,
             telefone: phone.digits,
             cidade: city,
+            uf: municipality?.state ?? null,
+            municipio_ibge_id: municipality?.id ?? null,
             projeto_origem: attribution.portfolioBusinessName ?? attribution.portfolioSlug,
           },
           metadata_json: metadata,

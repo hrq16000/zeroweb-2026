@@ -396,6 +396,7 @@ function GeoIntelligenceFunnelPage() {
                           <p className="mt-2 text-sm text-slate-300">A estratégia considera a área em que você realmente atende.</p>
                         </div>
                         <GeoIntelligenceLocationField
+                          locationScope="business"
                           city={answers.city}
                           state={answers.state}
                           municipalityIbgeId={answers.municipalityIbgeId}

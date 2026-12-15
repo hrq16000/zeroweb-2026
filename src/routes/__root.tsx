@@ -15,6 +15,7 @@ import servicesCss from "../styles/services.css?url";
 import faviconAsset from "../assets/favicon-0web.png.asset.json";
 import { AnalyticsBootstrap } from "../components/site/AnalyticsBootstrap";
 import { RouteLoader } from "../components/site/RouteLoader";
+import { GeoLocationProvider } from "../components/site/GeoLocationProvider";
 import { HYDRATION_GUARD_SCRIPT } from "@/lib/hydration-guard";
 import { FUNNEL_EARLY_CLICK_SCRIPT } from "@/lib/funnel-early-click";
 
@@ -122,10 +123,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      ...((isPwe || isServicePerfRoute) ? [
-        { rel: "preload", href: "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
-        { rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
-      ] : []),
+      { rel: "preload", href: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
+      { rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
@@ -204,7 +203,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {/* GTM noscript fallback is injected client-side by AnalyticsBootstrap when a valid GTM ID is configured. */}
-        {children}
+        <GeoLocationProvider>{children}</GeoLocationProvider>
         <Scripts />
       </body>
     </html>
@@ -237,10 +236,9 @@ function RootComponent() {
   const needsAuthGuard = pathname.startsWith("/app") || pathname.startsWith("/painel");
   const showSpacingDebug = new URLSearchParams(searchStr ?? "").get("debug") === "spacing";
 
-  // A estimativa de localidade por IP passou a ser resolvida sob demanda
-  // (no início do funil), evitando uma chamada de terceiros no carregamento
-  // de todas as páginas — o serviço responde 429 com frequência e sujava o
-  // console/Best Practices sem benefício algum na primeira renderização.
+  // A localidade do visitante é resolvida globalmente pelo GeoLocationProvider a partir dos
+  // cabeçalhos GeoIP da Vercel e validada no catálogo oficial do IBGE. GPS permanece como
+  // último recurso, somente após ação explícita do visitante.
 
 
 
