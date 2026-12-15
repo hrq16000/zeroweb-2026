@@ -470,7 +470,10 @@ async function runTarget(target, viewport) {
     }
 
     // Prioriza o botão flutuante padrão da hospedagem; cai para o CTA principal.
-    const dialog = page.locator('[role=dialog][aria-labelledby="portfolio-cta-quiz-title"]').last();
+    const isStay = target.slug === "pousada-azul-atlantica";
+    const dialog = isStay
+      ? page.locator('[role=dialog][aria-labelledby="paa-modal-title"][data-client-key="' + target.clientKey + '"]')
+      : page.locator('[role=dialog][aria-labelledby="portfolio-cta-quiz-title"]').last();
     let opened = false;
     for (let attempt = 0; attempt < 3 && !opened; attempt += 1) {
       const trigger = ctas.nth(Math.max(ctaCount - 1 - attempt, 0));
@@ -488,31 +491,51 @@ async function runTarget(target, viewport) {
     }
 
 
-    for (let step = 0; step < 6; step += 1) {
-      const text = await dialog.innerText();
-      if (/indispon[ií]vel/i.test(text)) {
-        failures.push(`${id}: funil indisponível na etapa ${step}`);
-        return;
+    if (isStay) {
+      const advance = dialog.getByRole("button", { name: "Continuar", exact: true });
+      const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+      await advance.click();
+      await dialog.getByRole("alert").waitFor({ timeout: 5000 });
+      await dialog.getByLabel("Check-in").fill(day(8));
+      await dialog.getByLabel("Check-out").fill(day(10));
+      await advance.click();
+      await dialog.getByRole("button", { name: "Aumentar adultos" }).click();
+      await dialog.getByText("Vou viajar com pet").click();
+      await dialog.getByLabel("Conte um pouco sobre seu pet").fill("Um cão pequeno");
+      await advance.click();
+      await dialog.getByLabel("Seu nome").fill("Teste de hospedagem");
+      await advance.click();
+      const recap = await dialog.locator(".paa-review").innerText();
+      if (!["2 diárias", "3 adultos", "Um cão pequeno", "Teste de hospedagem"].every(part => recap.includes(part))) {
+        throw new Error("A revisão da estadia perdeu dados ou calculou diárias incorretamente");
       }
-      if (/mensagem est[áa] personalizada/i.test(text)) break;
-
-      const note = dialog.locator("textarea");
-      if (await note.count()) {
-        await note.first().fill("Teste automatizado de funil.");
-        await dialog.getByRole("button", { name: /Ver minha mensagem pronta/i }).click({ timeout: 8000 });
-      } else {
-        const options = dialog.locator("div.grid > button");
-        if (!(await options.count())) {
-          failures.push(`${id}: etapa ${step} sem opções clicáveis`);
+    } else {
+      for (let step = 0; step < 6; step += 1) {
+        const text = await dialog.innerText();
+        if (/indispon[ií]vel/i.test(text)) {
+          failures.push(`${id}: funil indisponível na etapa ${step}`);
           return;
         }
-        await options.first().click({ timeout: 8000 });
+        if (/mensagem est[áa] personalizada/i.test(text)) break;
+
+        const note = dialog.locator("textarea");
+        if (await note.count()) {
+          await note.first().fill("Teste automatizado de funil.");
+          await dialog.getByRole("button", { name: /Ver minha mensagem pronta/i }).click({ timeout: 8000 });
+        } else {
+          const options = dialog.locator("div.grid > button");
+          if (!(await options.count())) {
+            failures.push(`${id}: etapa ${step} sem opções clicáveis`);
+            return;
+          }
+          await options.first().click({ timeout: 8000 });
+        }
+        await page.waitForTimeout(300);
       }
-      await page.waitForTimeout(300);
     }
 
-    const finish = dialog.getByRole("button", { name: /Continuar/i }).first();
-    if (!(await finish.count())) {
+    const finish = dialog.getByRole("button", { name: isStay ? /Enviar consulta pelo WhatsApp/i : /Continuar/i }).first();
+    if (!(await finish.count()) || !(await finish.isVisible()) || !(await finish.isEnabled())) {
       failures.push(`${id}: etapa final sem botão de conclusão`);
       return;
     }
