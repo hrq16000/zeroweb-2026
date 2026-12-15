@@ -166,8 +166,8 @@
       "destination": "funnel"
     },
     "embed": {
-      "status": "WARNING",
-      "notes": "Rota direta validada. Visualizador incorporado não testado."
+      "status": "PASS",
+      "notes": "Validado em 2026-12-15 por Playwright no catálogo /portfolio: busca da Pousada Azul Atlântica, abertura do botão “Abrir preview”, iframe “Preview de Pousada Azul Atlântica” carregado em /portfolio/pousada-azul-atlantica?preview=1&v=20260826, dimensões 1150x688, 5.609 caracteres no documento interno, .paa-page[data-interactive=true] presente e fotografia principal decodificada. Evidência: artifact GitHub Actions 16943273830, captura pousada-embedded-viewer.png e trace pousada-lcp-hydration-trace.zip."
     }
   },
   "motion": {
