@@ -43,6 +43,19 @@ jobs:
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
               if(width===1440){
+                const ambient=page.locator('.paa-ambient-audio');
+                const soundControl=page.locator('.paa-sound-control');
+                await soundControl.waitFor({state:'visible',timeout:8000});
+                const ambientSrc=await ambient.getAttribute('src');
+                if(!ambientSrc?.includes('mar-e-brisa-ambiente.mp3')){console.log('Faixa ambiente ausente ou incorreta');process.exitCode=1;}
+                const initiallyPlaying=await ambient.evaluate(el=>!el.paused);
+                if(!initiallyPlaying)await soundControl.click();
+                await page.waitForFunction(()=>{const audio=document.querySelector('.paa-ambient-audio');return audio instanceof HTMLAudioElement&&!audio.paused;},{timeout:8000}).catch(()=>{console.log('Som ambiente não iniciou após ativação');process.exitCode=1;});
+                await page.waitForTimeout(500);
+                const ambientVolume=await ambient.evaluate(el=>el.volume);
+                if(!(ambientVolume>0&&ambientVolume<=0.59)){console.log('Volume ambiente fora do limite suave',ambientVolume);process.exitCode=1;}
+                await soundControl.click();
+                await page.waitForFunction(()=>{const audio=document.querySelector('.paa-ambient-audio');return audio instanceof HTMLAudioElement&&audio.paused;},{timeout:3000}).catch(()=>{console.log('Controle de pausa do som não funcionou');process.exitCode=1;});
                 await page.emulateMedia({reducedMotion:'no-preference'});
                 const depth=page.locator('.paa-cinematic-depth');
                 const depthBox=await depth.boundingBox();
