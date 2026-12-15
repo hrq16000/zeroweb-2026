@@ -61,3 +61,16 @@
 @media(prefers-reduced-motion:reduce){.paa-cinematic-depth,.paa-hero-photo img,.paa-rooms-visual img,.paa-gallery-item,.paa-pet-seal{transform:none!important;transition:none!important}.paa-depth-card,.paa-orbit-one,.paa-orbit-two,.paa-scroll-note span{animation:none!important}.paa-floating{transition:none!important}}
 
 .paa-rooms-parallax{height:100%;transform-style:preserve-3d}
+
+/* Ambient ocean sound — page-scoped, soft and user-controllable. */
+.paa-ambient-audio{display:none}
+.paa-header-actions{display:flex;align-items:center;gap:12px}
+.paa-sound-control{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid #ffffff38;border-radius:999px;color:#e5f1f3;background:#ffffff0d;backdrop-filter:blur(14px);font:700 9px/1 inherit;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s ease}
+.paa-sound-control svg{flex:none;color:#d7eff0}
+.paa-sound-control:hover{transform:translateY(-2px);border-color:#e9c77c88;background:#ffffff18}
+.paa-sound-control.is-playing{border-color:#9edce055}
+.paa-sound-control.is-prompt{border-color:#e9c77caa;color:#ffe5a9;background:#e9c77c17;animation:paa-sound-prompt 2.8s ease-in-out infinite}
+.paa-sound-control.is-prompt svg{color:#f0d28e}
+@keyframes paa-sound-prompt{0%,100%{box-shadow:0 0 0 0 #e9c77c00}50%{box-shadow:0 0 0 5px #e9c77c17}}
+@media(max-width:760px){.paa-header-actions{gap:8px}.paa-sound-control{width:38px;min-width:38px;height:38px;min-height:38px;padding:0}.paa-sound-control span{display:none}}
+@media(prefers-reduced-motion:reduce){.paa-sound-control,.paa-sound-control.is-prompt{animation:none!important;transition:none!important}}
