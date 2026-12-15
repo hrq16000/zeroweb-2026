@@ -118,15 +118,16 @@ jobs:
                 if(!depthBox){console.log('Camada 3D indisponível');process.exitCode=1;}
                 else{
                   await page.waitForFunction(()=>document.querySelector('.paa-cinematic-depth')?.classList.contains('is-motion-active'),undefined,{timeout:3000}).catch(()=>{console.log('Profundidade 3D não iniciou na abertura desktop');process.exitCode=1;});
-                  const beforePointer=await depth.evaluate(el=>getComputedStyle(el).transform);
+                  const beforePointer=await depth.evaluate(el=>getComputedStyle(el).getPropertyValue('--paa-depth-rotate-y'));
                   await page.mouse.move(depthBox.x+depthBox.width*.78,depthBox.y+depthBox.height*.35);
                   await page.waitForTimeout(180);
-                  const afterPointer=await depth.evaluate(el=>getComputedStyle(el).transform);
+                  const afterPointer=await depth.evaluate(el=>getComputedStyle(el).getPropertyValue('--paa-depth-rotate-y'));
                   if(afterPointer===beforePointer){console.log('Motion 3D não respondeu ao ponteiro');process.exitCode=1;}
+                  const beforeScroll=await depth.evaluate(el=>getComputedStyle(el).getPropertyValue('--paa-depth-translate-y'));
                   await page.evaluate(()=>window.scrollTo(0,160));
                   await page.waitForTimeout(180);
-                  const afterScroll=await depth.evaluate(el=>getComputedStyle(el).transform);
-                  if(afterScroll===afterPointer){console.log('Motion 3D não respondeu ao scroll');process.exitCode=1;}
+                  const afterScroll=await depth.evaluate(el=>getComputedStyle(el).getPropertyValue('--paa-depth-translate-y'));
+                  if(afterScroll===beforeScroll){console.log('Motion 3D não respondeu ao scroll');process.exitCode=1;}
                   const parallax=page.locator('.paa-rooms-parallax');
                   await parallax.scrollIntoViewIfNeeded();
                   await page.waitForTimeout(180);
