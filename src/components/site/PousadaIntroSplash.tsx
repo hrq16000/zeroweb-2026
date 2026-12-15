@@ -45,6 +45,11 @@ export function PousadaIntroSplash({ loading = false }: { loading?: boolean }) {
               <strong>ATLÂNTICA</strong>
               <small>GUARAPARI · ES</small>
             </div>
+            <div className="paa-intro-splash__fallback-depth">
+              <span>LOCALIZAÇÃO PRIVILEGIADA</span>
+              <strong>200 m</strong>
+              <small>da Praia do Morro</small>
+            </div>
           </div>
         </div>
       </section>
