@@ -74,6 +74,12 @@ try {
       waitUntil: "domcontentloaded",
       timeout: 30_000,
     });
+    if (route === "/funil-geo-intelligence-360") {
+      // The route chunk can still be resolving after the bootstrap flag is set.
+      // Wait for the actual first-step control before checking or interacting.
+      await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
+      await page.locator("#geo-company").waitFor({ state: "visible", timeout: 10_000 });
+    }
     await page.waitForFunction(
       () => Boolean(window.__0WEB_RENDER_MODE__),
       undefined,
@@ -112,6 +118,10 @@ try {
       await page.locator("#geo-segment").fill("Serviços profissionais");
       await page.locator("#geo-offer").fill("Consultoria e serviços especializados");
       await page.getByRole("button", { name: "Continuar" }).click();
+      // Confirm React handled the submit and AnimatePresence mounted step 2;
+      // do not race the transition by querying the next field immediately.
+      await page.getByText(/ETAPA 2 DE 4/).waitFor({ state: "visible", timeout: 10_000 });
+      await page.locator("#geo-city").waitFor({ state: "visible", timeout: 10_000 });
 
       // This gate validates hydration, not the live external IBGE dependency.
       // Full four-step locality selection and server acceptance are covered by
