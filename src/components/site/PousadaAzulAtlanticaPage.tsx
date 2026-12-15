@@ -193,7 +193,7 @@ export function PousadaAzulAtlanticaPage(){
       if(audio.paused)return;
       ambientOptOutRef.current=false;
       setSoundStatus("playing");
-      fadeAmbient(0.42,3600);
+      fadeAmbient(0.58,3600);
     }catch{
       setSoundStatus("blocked");
     }finally{
