@@ -23,6 +23,18 @@ for (const client of clients) {
       errors.push(`${client.slug}: ${field} não encontrado (${path})`);
     }
   }
+  if (client.slug === "poda-arvores-curitiba") {
+    const routeFile = resolve("src/routes/portfolio.poda-arvores-curitiba.tsx");
+    const routeSource = readFileSync(routeFile, "utf8");
+    const sourceSocial = entry.socialImage;
+    const expectedSocial = typeof sourceSocial === "string" && sourceSocial.endsWith(".jpg")
+      ? sourceSocial
+      : String(sourceSocial ?? "").replace(/\.[a-z0-9]+$/i, "-og.jpg");
+    const expectedUrl = `https://0web.com.br${expectedSocial}`;
+    if (!routeSource.includes(`const social = "${expectedUrl}"`)) {
+      errors.push(`${client.slug}: OG route não aponta para o JPEG social derivado (${expectedUrl})`);
+    }
+  }
 }
 if (errors.length) { console.error("[portfolio-assets] FAIL"); errors.forEach((e) => console.error(` - ${e}`)); process.exit(1); }
 console.log(`[portfolio-assets] OK — ${clients.length} clientes com ícone, imagem social e prova social próprios`);
