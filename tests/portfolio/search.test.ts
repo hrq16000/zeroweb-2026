@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import catalog from "../../src/config/portfolio-catalog.json";
-import { searchItems, scoreItem } from "../../src/lib/portfolio-search";
+import { matchPortfolioRegionForVisitor, searchItems, scoreItem } from "../../src/lib/portfolio-search";
 
 type Item = {
   slug: string;
@@ -34,6 +34,35 @@ describe("busca inteligente do portfólio", () => {
 
   it("busca por cidade funciona", () => {
     expect(slugs("curitiba").length).toBeGreaterThan(3);
+  });
+
+  it("prefere a região exata do visitante quando cidade e UF coincidem", () => {
+    expect(matchPortfolioRegionForVisitor("Curitiba", "PR", [
+      "Curitiba e região — PR",
+      "Curitiba — PR",
+      "São Paulo — SP",
+    ])).toBe("Curitiba — PR");
+  });
+
+  it("usa a região mais específica que contém a cidade e a UF", () => {
+    expect(matchPortfolioRegionForVisitor("Curitiba", "PR", [
+      "Curitiba e região metropolitana — PR",
+      "São Paulo — SP",
+    ])).toBe("Curitiba e região metropolitana — PR");
+  });
+
+  it("não inventa uma região quando o catálogo não cobre a cidade detectada", () => {
+    expect(matchPortfolioRegionForVisitor("Quatro Barras", "PR", [
+      "Curitiba e região — PR",
+      "São Paulo — SP",
+    ])).toBeNull();
+  });
+
+  it("distingue municípios homônimos pela UF", () => {
+    expect(matchPortfolioRegionForVisitor("Palmas", "TO", [
+      "Palmas — PR",
+      "Palmas — TO",
+    ])).toBe("Palmas — TO");
   });
 
   it("termo sem relação não devolve tudo", () => {

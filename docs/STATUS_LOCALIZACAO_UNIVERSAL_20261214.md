@@ -91,3 +91,20 @@ Frentes independentes, sem editar os mesmos arquivos em paralelo:
 A frente só estará concluída quando os quatro portais resolverem município + UF de forma coerente, automática quando confiável, corrigível e sem prompt de GPS desnecessário; quando os servidores rejeitarem pares incompatíveis; e quando os fluxos preservarem seus objetivos específicos (território empresarial, atendimento técnico ou entrega).
 
 **Estimativa:** 3 rodadas de trabalho, sendo R2 paralelizável em até quatro frentes após as dependências de PR. A R3 é uma rodada própria de integração e homologação; não deve ser misturada à implementação.
+
+
+## 0WEB — localização universal (protocolo 0WEB-CHAT-20261214-GEO-UNIVERSAL-IMPLEMENTATION-R1)
+
+**PR:** #650  
+**Branch:** `feat/0web-geo-location-universal-r3-20261214`  
+**Estado:** implementação em homologação; ainda não integrada à `main` e não publicada.
+
+- O `GeoLocationProvider` é montado no shell raiz e compartilha a localidade durante a navegação.
+- Origem brasileira: cabeçalhos GeoIP da Vercel (`x-vercel-ip-city`, `x-vercel-ip-country-region`, `x-vercel-ip-country`), com validação do par município/UF no catálogo oficial do IBGE.
+- GPS não é solicitado automaticamente; permanece como fallback explícito.
+- Seleção manual de visitante persiste na sessão e prevalece sobre respostas assíncronas de IP/GPS.
+- Campos de território empresarial recebem a localidade como valor inicial editável, sem substituir o contexto do visitante.
+- Consumidores integrados/auditados: funis dinâmicos, ContactFormWhatsApp, formulário de lead de portfólio, GEO Intelligence 360°, LeadWidget, diagnóstico institucional, HomeChatbot, catálogo regional de portfólios e quizzes de portfólio.
+- Formulários internacionais preservam o fluxo local; fallback legado por IP só é usado sob demanda e quando o país detectado não é Brasil.
+- Homologação inclui testes de município/UF, precedência manual, GPS, opções de radio/select, sessão de funil e regressão dos portfólios.
+- Não reduzir gates de performance, SEO, hidratação, acessibilidade ou regressão visual para aprovar a PR.
