@@ -29,7 +29,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
-  "permissions-policy": "geolocation=(), microphone=(), camera=(), payment=()",
+  "permissions-policy": "geolocation=(self), microphone=(), camera=(), payment=()",
 };
 
 /** Injeta os cabeçalhos preservando o stream original da resposta. */
