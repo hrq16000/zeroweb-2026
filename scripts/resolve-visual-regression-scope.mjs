@@ -424,6 +424,14 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
         owners.add(client.slug);
         stylesheetOwners.set(stylesheet, owners);
       }
+      // CSS namespaced by client under src/styles can be scoped safely when
+      // exactly one registered portfolio component imports the stylesheet.
+      for (const match of componentSource.matchAll(/import ["']@\/styles\/([a-zA-Z0-9_-]+\.css)["']/g)) {
+        const stylesheet = "src/styles/" + match[1];
+        const owners = stylesheetOwners.get(stylesheet) ?? new Set();
+        owners.add(client.slug);
+        stylesheetOwners.set(stylesheet, owners);
+      }
     } catch {
       // Component ausente ou dinâmico não ganha escopo individual por inferência.
     }
