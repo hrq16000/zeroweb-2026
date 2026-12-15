@@ -27,7 +27,7 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  const image = <img src={PHOTOS+photo+".webp"} alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
+  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
     ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
     : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;
