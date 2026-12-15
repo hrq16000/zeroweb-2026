@@ -19,7 +19,7 @@ O catálogo mantém **32 registros editoriais**: **22 guias canônicos** e **10 
 | `/servicos/portfolio-empresarial` | 1 |
 | **Total canônico** | **22** |
 
-Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 aliases preservam os slugs e corpos históricos; seus textos e FAQs são anexados ao guia de destino sob a seção `Conteúdo histórico preservado`. As rotas `/blog/:slug` redirecionam por 301 para a página proprietária e âncora correspondentes, preservando query string e UTMs. Os aliases não são publicados como páginas independentes nem incluídos no sitemap.
+Cada guia canônico é incorporado à página proprietária com âncora estável `#guia-<slug>`. Os 10 aliases preservam os slugs e corpos históricos; seus textos e FAQs são anexados ao guia de destino sob a seção `Conteúdo histórico preservado`. A rota `/blog` permanece como hub editorial indexável e lista os guias canônicos, com cards que apontam diretamente às páginas proprietárias. As rotas legadas `/blog/:slug` redirecionam por 301 para a página proprietária e âncora correspondentes, preservando query string e UTMs. Os 10 aliases não são publicados como páginas independentes nem incluídos no sitemap.
 
 ## Limite editorial desta rodada — preservação integral
 
@@ -60,7 +60,7 @@ Nenhum item recebe selo de verificado ou de falso por esta documentação. A rev
 - O corpo editorial é Markdown versionado, renderizado como HTML semântico: headings, parágrafos, listas ordenadas e não ordenadas, tabelas, citações e links.
 - HTML arbitrário e protocolos inseguros não são executados.
 - Links internos antigos para `/blog/:slug` são normalizados para o serviço canônico e sua âncora, evitando saltos 301 internos.
-- Cards editoriais usam diretamente `/servicos/<serviço>#guia-<slug>`; `/blog` e `/blog/:slug` ficam apenas como compatibilidade para acessos históricos externos.
+- `/blog` é um hub editorial indexável de descoberta; seus cards usam diretamente `/servicos/<serviço>#guia-<slug>`. As rotas individuais `/blog/:slug` ficam como compatibilidade por redirecionamento 301 para acessos históricos externos.
 - Cada página de serviço expõe um índice de seus guias.
 - Cada guia liga a outros artigos relevantes, dentro da mesma página ou em páginas proprietárias relacionadas.
 - CTAs e links de diagnóstico permanecem no funil canônico da página de serviço.
