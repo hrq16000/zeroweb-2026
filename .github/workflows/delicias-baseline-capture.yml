@@ -25,6 +25,11 @@ jobs:
           node scripts/build-portfolio-cover-status.mjs
           node scripts/build-portfolio-project-dates.mjs
           node scripts/check-portfolio-originality.mjs --report --write-baseline
+      - name: Build production preview
+        env:
+          VERCEL: "1"
+          VITE_E2E_GEO_FIXTURE: "1"
+        run: bun run build
       - name: Capture candidate desktop, tablet and mobile baselines
         env:
           VISUAL_ONLY: delicias-da-cami

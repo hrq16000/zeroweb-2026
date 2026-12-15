@@ -1382,7 +1382,7 @@
       }
     },
     "delicias-da-cami": {
-      "icon": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_128,h_128,g_auto,q_auto,f_auto/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "icon": "/images/delicias-da-cami/icon.webp",
       "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_auto/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
       "socialVersion": "delicias-da-cami-r1-20261215",
       "proof": {
@@ -1392,7 +1392,9 @@
         "description": "Escolha combos de doces, salgados e tortas e revise sua solicitação antes de enviar.",
         "ctaLabel": "Ver cardápio",
         "ctaHref": "#cardapio"
-      }
+      },
+      "logo": "/images/delicias-da-cami/logo.webp",
+      "logoLight": "/images/delicias-da-cami/logo-light.webp"
     }
   }
 }

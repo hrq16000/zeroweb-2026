@@ -48,6 +48,30 @@
       "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
       "status": "USED",
       "alt": "Arte original com sabores e preço por cento."
+    },
+    {
+      "section": "brand",
+      "role": "logo principal derivado da arte original",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo.webp",
+      "status": "USED",
+      "alt": "Logotipo Delícias da Cami em branco e dourado sobre preto."
+    },
+    {
+      "section": "brand-light",
+      "role": "variante do logotipo para superfícies claras",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo-light.webp",
+      "status": "USED",
+      "alt": "Logotipo Delícias da Cami em preto e dourado sobre fundo claro."
+    },
+    {
+      "section": "favicon",
+      "role": "ícone de marca quadrado",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/icon.webp",
+      "status": "USED",
+      "alt": "Ícone quadrado com o lettering original Delícias da Cami."
     }
   ],
   "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada."

@@ -3299,7 +3299,8 @@
           ],
           "PORTFOLIO_MEDIA_RICHNESS_GATE": [
             "Five original owner-supplied artworks hosted in Cloudinary folder 0web/portfolio/delicias-da-cami",
-            "docs/portfolio/media-plans/delicias-da-cami.json"
+            "docs/portfolio/media-plans/delicias-da-cami.json",
+            "Logo principal, variante para fundo claro e ícone derivados do lettering original fornecido; armazenados em public/images/delicias-da-cami."
           ],
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
             "src/config/portfolio-discovery.json",
