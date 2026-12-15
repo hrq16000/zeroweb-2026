@@ -11,6 +11,7 @@ export type PortfolioPrototype = {
 };
 
 export const PORTFOLIO_PROTOTYPES: readonly PortfolioPrototype[] = [
+  { slug: "pousada-azul-atlantica", vertical: "comercios", siteName: "Pousada Azul Atlântica · Guarapari — ES", kind: "prototype", indexable: true },
   { slug: "poda-arvores-curitiba", vertical: "prestadores-de-servicos", siteName: "Poda de Árvores e Lenha de Eucalipto · Curitiba", kind: "prototype", indexable: true },
   { slug: "bruna-oliveira-studio-de-beleza", vertical: "beleza", siteName: "Bruna Oliveira Studio de Beleza · São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "relopar", vertical: "comercios", siteName: "Relopar — Relógios de Ponto · Curitiba", kind: "prototype", indexable: true },

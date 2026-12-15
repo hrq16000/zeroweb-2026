@@ -1,0 +1,62 @@
+name: Pousada - capturas para revisão
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pousada-visual-review.yml'
+      - 'src/components/site/PousadaAzulAtlanticaPage.tsx'
+      - 'src/styles/pousada-azul-atlantica.css'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install chromium
+      - name: Capturas e abertura do funil sem envio
+        run: |
+          mkdir review
+          bunx vite dev --host 127.0.0.1 --port 5173 > /tmp/pousada-vite.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          curl --retry 30 --retry-delay 2 --retry-connrefused -sS -o /dev/null http://127.0.0.1:5173/@vite/client
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const browser = await chromium.launch();
+          try {
+            for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
+              const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
+              page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
+              page.on("pageerror",e=>console.log(e.message.slice(0,2600)));
+              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150))});
+              await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
+              await page.locator('.paa-page[data-interactive=true] .paa-hero').waitFor({timeout:100000}).catch(async err=>{
+                console.log((await page.locator('body').innerText()).slice(0,500));
+                await page.screenshot({path:"review/error-"+width+".png"});
+                console.log('Interação indisponível',width);
+              });
+              await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
+              await page.screenshot({path:'review/'+width+'.png',fullPage:true});
+              await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
+              await page.locator('.paa-floating').click({timeout:8000}).catch(()=>console.log('Clique indisponível',width));
+              await page.locator('#paa-modal-title').waitFor({timeout:5000}).catch(()=>console.log('Modal ausente',width));
+              await page.screenshot({path:'review/'+width+'-funil.png'});
+              if(!await page.locator('#paa-modal-title').isVisible())process.exitCode=1;
+              console.log(width,await page.locator('#paa-modal-title').isVisible(),await page.evaluate(()=>document.documentElement.scrollWidth));
+              await page.close();
+            }
+          } finally { await browser.close() }
+          JS
+          E2E_DRY_RUN=1 E2E_ONLY_SLUG=pousada-azul-atlantica E2E_BASE_URL=http://127.0.0.1:5173 node scripts/playwright-portfolio-funnels.mjs
+      - if: failure()
+        run: tail -60 /tmp/pousada-vite.log | cut -c1-220
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pousada-revisao
+          path: review/*.png
+          retention-days: 3

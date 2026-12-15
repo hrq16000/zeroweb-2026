@@ -1,0 +1,52 @@
+{
+  "slug": "pousada-azul-atlantica",
+  "cover": {
+    "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+    "approved": true,
+    "strategy": "REAL_PHOTO",
+    "purpose": "ACCOMMODATION",
+    "origin": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+    "width": 1000,
+    "height": 732
+  },
+  "heroMedia": {
+    "asset": "public/images/pousada-azul-atlantica/hero.webp",
+    "approved": true,
+    "purpose": "LOCATION",
+    "origin": "OWNER_SUPPLIED",
+    "width": 520,
+    "height": 693
+  },
+  "sections": [
+    {
+      "section": "inicio",
+      "asset": "public/images/pousada-azul-atlantica/hero.webp",
+      "status": "ready"
+    },
+    {
+      "section": "acomodacoes",
+      "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+      "status": "ready"
+    },
+    {
+      "section": "cafe",
+      "asset": "public/images/pousada-azul-atlantica/cafe.webp",
+      "status": "ready"
+    },
+    {
+      "section": "galeria",
+      "asset": "public/images/pousada-azul-atlantica/casal.webp",
+      "status": "ready"
+    },
+    {
+      "section": "galeria",
+      "asset": "public/images/pousada-azul-atlantica/fachada.webp",
+      "status": "ready"
+    },
+    {
+      "section": "localizacao",
+      "asset": "public/images/pousada-azul-atlantica/entrada.webp",
+      "status": "ready"
+    }
+  ]
+}

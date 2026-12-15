@@ -19,9 +19,10 @@ describe("portfolio WhatsApp data", () => {
 
   it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
-    expect(keys).toHaveLength(74);
+    expect(keys).toContain("pousada-azul-atlantica");
+    expect(keys).toHaveLength(75);
     expect(
-      keys.filter((key) => key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
+      keys.filter((key) => key !== "pousada-azul-atlantica" && key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
     ).toHaveLength(72);
     expect(new Set(keys).size).toBe(keys.length);
     expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
