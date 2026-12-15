@@ -1368,7 +1368,7 @@
     },
     "pousada-azul-atlantica": {
       "icon": "/images/pousada-azul-atlantica/icone.svg",
-      "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+      "socialImage": "/images/pousada-azul-atlantica/social.jpg",
       "socialVersion": "paa-cinematic-r2-20261214",
       "proof": {
         "enabled": true,
