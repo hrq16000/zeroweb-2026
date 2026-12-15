@@ -63,8 +63,7 @@ export async function resolveGeoIntelligenceIpHint(headers: {
   // one official IBGE municipality before becoming an automatic selection.
   const hint = parseVercelGeoIntelligenceHint(headers);
   if (!hint) return null;
-  const municipalities = await loadMunicipalities(hint.state);
-  const municipality = findExactGeoIntelligenceMunicipality(hint.city, hint.state, municipalities);
+  const municipality = await resolveGeoIntelligenceMunicipality(hint.city, hint.state);
   return municipality ? { ...municipality, source: "ip" } : null;
 }
 
