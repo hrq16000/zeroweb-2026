@@ -2818,47 +2818,75 @@
       "slug": "pousada-azul-atlantica",
       "lifecycleContract": 1,
       "contractVersion": 4,
-      "stage": "design",
+      "stage": "published",
       "compositionContract": 2,
       "lifecycle": {
         "intake": "complete",
-        "entityDiscovery": "in_progress",
-        "entityResolution": "in_progress",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
         "evidence": "complete",
-        "media": "in_progress",
+        "media": "complete",
         "mediaPlan": "complete",
         "content": "complete",
-        "discovery": "in_progress",
-        "blueprint": "in_progress",
-        "seo": "in_progress",
-        "funnel": "in_progress",
-        "cover": "in_progress",
-        "qa": "in_progress",
-        "publish": "not_started"
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
       },
       "individualSiteContract": {
         "version": 1,
         "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
         "gates": {
-          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
-          "PORTFOLIO_ENTITY_GATE": "in_progress",
-          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
-          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
-          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
-          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
         },
-        "evidence": {}
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "src/components/site/PousadaAzulAtlanticaPage.tsx"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/pousada-azul-atlantica.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "src/routes/portfolio.$slug.tsx"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/pousada-azul-atlantica.json"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json",
+            "src/routes/portfolio.$slug.tsx"
+          ]
+        }
       },
       "visualQa": {
-        "status": "NOT_EXECUTED"
+        "status": "PASS",
+        "screenshots": {
+          "390": "tests/visual/baseline/pousada-azul-atlantica-mobile.png",
+          "768": "tests/visual/baseline/pousada-azul-atlantica-tablet.png",
+          "1440": "tests/visual/baseline/pousada-azul-atlantica-desktop.png"
+        },
+        "reviewedAt": "2026-12-14",
+        "notes": "Revisão visual do operador e autorização de publicação em 14/12/2026 no protocolo 0WEB-PORTFOLIO-AZUL-ATLANTICA-20261214-R1.",
+        "source": "https://github.com/hrq16000/zeroweb-2026/actions/runs/49441200379"
       },
-      "blockers": [
-        "Revisar capturas 390, 768 e 1440 px",
-        "Validar o destino da consulta de hospedagem"
+      "blockers": [],
+      "warnings": [
+        "O encaminhamento real pelo WhatsApp não foi exercitado. Não há confirmação de reserva."
       ],
-      "warnings": [],
       "lastUpdatedAt": "2026-12-15",
-      "ownerRequired": true,
+      "ownerRequired": [],
       "contentFacts": {
         "ownSourcedContent": true,
         "source": "Fotografia da orla fornecida pelo operador, galeria da pousada e referência histórica Travelmyth de 2023."
@@ -2918,6 +2946,72 @@
           "convite"
         ],
         "mobileCompositionStrategy": "Navegação recolhível, foto vertical da praia e ações do modal empilhadas"
+      },
+      "searchQa": [
+        {
+          "query": "Pousada Azul Atlântica",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "pousada",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "hospedagem pet friendly",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "café da manhã incluso",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "Praia do Morro",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "Guarapari",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        }
+      ],
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/pousada-azul-atlantica-mobile.png",
+          "768": "tests/visual/baseline/pousada-azul-atlantica-tablet.png",
+          "1440": "tests/visual/baseline/pousada-azul-atlantica-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/pousada-azul-atlantica/390-sem-marca.png",
+          "768": "docs/portfolio/qa/pousada-azul-atlantica/768-sem-marca.png",
+          "1440": "docs/portfolio/qa/pousada-azul-atlantica/1440-sem-marca.png"
+        },
+        "comparedWith": [
+          "bruna-oliveira-studio-de-beleza"
+        ],
+        "noBrandTest": "PASS",
+        "reviewedAt": "2026-12-14",
+        "reviewer": "Revisão comparativa 0WEB",
+        "notes": "Mesmo sem título e marca, o arco da orla, mosaico de hospedagem e sequência quarto, café e consulta de datas distinguem a pousada do estúdio. Referência comparada em docs/portfolio/qa/bruna-oliveira-studio-de-beleza/390.jpg."
+      },
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "hospedagem",
+        "layoutFamily": "showcase-visual",
+        "heroFamily": "media-led",
+        "sectionRhythm": "alternating-contrast",
+        "proofStyle": "local-seal",
+        "mediaNarrative": "mosaic-gallery",
+        "ctaStyle": "floating-persistent",
+        "motionProfile": "Paralaxe de orla e revelação lateral"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "notes": "O percurso permite conferir a acomodação, o café e a política para pets antes de escolher datas."
       }
     }
   }

@@ -5,16 +5,16 @@
   "generatedAt": "2026-12-15",
   "summary": {
     "total": 111,
-    "valid": 53,
-    "pending": 58,
+    "valid": 54,
+    "pending": 57,
     "byStatus": {
-      "VALID": 53,
+      "VALID": 54,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
       "LOGO_ONLY": 10,
       "NO_REAL_ASSET": 14,
-      "UNCERTAIN_ORIGIN": 25
+      "UNCERTAIN_ORIGIN": 24
     },
     "balanced": true
   },
@@ -1139,14 +1139,14 @@
     },
     {
       "slug": "pousada-azul-atlantica",
-      "asset": "/images/pousada-azul-atlantica/fachada.webp",
-      "catalogImage": "/images/pousada-azul-atlantica/fachada.webp",
+      "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+      "catalogImage": "/images/pousada-azul-atlantica/quarto.webp",
       "catalogImageRole": "EDITORIAL",
-      "origin": "CATALOG",
-      "reviewedAt": null,
-      "status": "UNCERTAIN_ORIGIN",
-      "reason": "Sem julgamento humano registrado para a capa.",
-      "cardValid": false,
+      "origin": "OFFICIAL_WEBSITE",
+      "reviewedAt": "2026-12-14",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
       "businessName": "Pousada Azul Atlântica",
       "segment": "hospedagem"
     },

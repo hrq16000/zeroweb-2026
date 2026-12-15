@@ -22,6 +22,15 @@ function Tile({ photo, label, className="" }: { photo: string; label: string; cl
   return <div role="img" aria-label={label} className={"paa-tile "+className} style={{backgroundImage:"url("+PHOTOS+photo+".webp)"}}><span>{label}</span></div>;
 }
 
+const bookingExperience = {
+  sectionGraph: "orla → experiência → quartos → café → galeria → pet → mapa → dúvidas → reserva",
+  placement: "floating",
+} as const;
+
+function useFunnelBooking() {
+  return useServerFn(submitPortfolioQuiz);
+}
+
 function BookingModal({ onClose }: { onClose: () => void }) {
   const [step,setStep]=useState(0);
   const [draft,setDraft]=useState<Draft>(EMPTY);
@@ -30,7 +39,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
   const [busy,setBusy]=useState(false);
   const [protocol,setProtocol]=useState("");
   const dialog=useRef<HTMLDivElement>(null);
-  const submitPortfolio=useServerFn(submitPortfolioQuiz);
+  const submitPortfolio=useFunnelBooking();
 
   useEffect(()=>{
     setMinDate(localDate());
@@ -123,7 +132,7 @@ export function PousadaAzulAtlanticaPage(){
       <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" onClick={openBooking}>Consultar disponibilidade</button></nav>
       <div className="paa-header-actions"><button className="paa-header-cta" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
     </header>
-    <main>
+    <main data-section-graph={bookingExperience.sectionGraph}>
       <section id="inicio" className="paa-hero"><div className="paa-orbit paa-orbit-one"/><div className="paa-orbit paa-orbit-two"/><div className="paa-container paa-hero-grid">
         <div className="paa-hero-copy"><MotionReveal><p className="paa-kicker paa-kicker-light"><span/> PRAIA DO MORRO · GUARAPARI — ES</p></MotionReveal><MotionReveal as="h1" variant="mask">Seu descanso começa <em>a poucos passos do mar.</em></MotionReveal><MotionReveal delay={140}><p className="paa-hero-description">Na Praia do Morro, a Pousada Azul Atlântica combina hospedagem prática, café da manhã incluso e uma proposta acolhedora para casais, famílias e quem viaja com seu pet.</p></MotionReveal><MotionReveal delay={220}><div className="paa-hero-actions"><button className="paa-btn paa-btn-gold" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={18}/></button><a href="#experiencia" className="paa-text-link">Conheça a pousada <ArrowDown size={16}/></a></div></MotionReveal><div className="paa-trust"><span><MapPin size={15}/> Cerca de 200 m da praia</span><span><Coffee size={15}/> Café da manhã incluso</span><span><PawPrint size={15}/> Pet friendly</span></div></div>
         <MotionParallax speed={18} className="paa-hero-visual"><MotionImageReveal direction="left"><div className="paa-hero-photo"><img loading="eager" decoding="async" width="520" height="693" src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div></MotionImageReveal></MotionParallax>
@@ -147,7 +156,7 @@ export function PousadaAzulAtlanticaPage(){
       <section className="paa-closing"><div className="paa-container"><p className="paa-kicker paa-kicker-light">SUA PRÓXIMA PAUSA TEM ENDEREÇO</p><h2>O mar está perto.<br/><em>Falta só escolher a data.</em></h2><p>Consulte sua estadia na Pousada Azul Atlântica e organize sua viagem a Guarapari com as informações essenciais desde o primeiro contato.</p><button className="paa-btn paa-btn-gold paa-btn-large" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={19}/></button><small>Reservas sujeitas à confirmação de disponibilidade e valores.</small></div></section>
     </main>
     <footer className="paa-footer"><div className="paa-container"><a className="paa-brand" href="#inicio"><img loading="lazy" decoding="async" width="64" height="64" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a><span>© {new Date().getFullYear()} Pousada Azul Atlântica · Guarapari — ES</span><a href="https://www.facebook.com/pousadaazulatlantica/" target="_blank" rel="noreferrer">Facebook oficial</a><PortfolioHostCredit /></div></footer>
-    <button className="paa-floating" onClick={openBooking}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
+    <button className="paa-floating" data-placement={bookingExperience.placement} onClick={openBooking}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
     {bookingOpen?<BookingModal onClose={closeBooking}/>:null}
   </div></MotionScope>;
 }

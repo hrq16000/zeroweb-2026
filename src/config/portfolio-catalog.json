@@ -2750,7 +2750,7 @@
     "title": "Pousada Azul Atlântica",
     "segment": "hospedagem",
     "projectType": "landing",
-    "status": "draft",
+    "status": "published",
     "city": "Guarapari",
     "state": "ES",
     "tags": [
@@ -2765,7 +2765,7 @@
     "subtitle": "Pousada pet friendly na Praia do Morro, em Guarapari",
     "location": "Praia do Morro, Guarapari — ES",
     "badge": "Projeto real",
-    "image": "/images/pousada-azul-atlantica/fachada.webp",
+    "image": "/images/pousada-azul-atlantica/quarto.webp",
     "fallbackImage": "/images/pousada-azul-atlantica/hero.webp",
     "metrics": "Consulta de hospedagem pelo funil de reservas",
     "summary": "Pousada Azul Atlântica na Praia do Morro, em Guarapari — ES, a aproximadamente 200 metros da praia, com café da manhã incluso e hospedagem pet friendly.",

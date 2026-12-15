@@ -1,28 +1,52 @@
 {
   "slug": "pousada-azul-atlantica",
   "cover": {
-    "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295106/pousada-azul-atlantica/galeria-real.webp",
-    "approved": false,
-    "status": "pending_review"
+    "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+    "approved": true,
+    "strategy": "REAL_PHOTO",
+    "purpose": "ACCOMMODATION",
+    "origin": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+    "width": 1000,
+    "height": 732
   },
   "heroMedia": {
-    "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295019/pousada-azul-atlantica/hero-vista-praia.webp",
-    "approved": false,
-    "status": "pending_review"
+    "asset": "public/images/pousada-azul-atlantica/hero.webp",
+    "approved": true,
+    "purpose": "LOCATION",
+    "origin": "OWNER_SUPPLIED",
+    "width": 520,
+    "height": 693
   },
   "sections": [
     {
-      "role": "hero",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295019/pousada-azul-atlantica/hero-vista-praia.webp"
+      "section": "inicio",
+      "asset": "public/images/pousada-azul-atlantica/hero.webp",
+      "status": "ready"
     },
     {
-      "role": "gallery",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797295106/pousada-azul-atlantica/galeria-real.webp"
+      "section": "acomodacoes",
+      "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+      "status": "ready"
     },
     {
-      "role": "logo",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp"
+      "section": "cafe",
+      "asset": "public/images/pousada-azul-atlantica/cafe.webp",
+      "status": "ready"
+    },
+    {
+      "section": "galeria",
+      "asset": "public/images/pousada-azul-atlantica/casal.webp",
+      "status": "ready"
+    },
+    {
+      "section": "galeria",
+      "asset": "public/images/pousada-azul-atlantica/fachada.webp",
+      "status": "ready"
+    },
+    {
+      "section": "localizacao",
+      "asset": "public/images/pousada-azul-atlantica/entrada.webp",
+      "status": "ready"
     }
-  ],
-  "performanceImages": []
+  ]
 }

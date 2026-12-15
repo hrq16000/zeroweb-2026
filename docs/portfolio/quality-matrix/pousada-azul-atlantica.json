@@ -1,0 +1,218 @@
+{
+  "slug": "pousada-azul-atlantica",
+  "contractVersion": 4,
+  "technicalPass": true,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Nome, endereço, fachada e galeria localizados em Guarapari."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Detalhes de hospedagem, café, pets e localização."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "Orla e cinco originais do site da pousada."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "PASS",
+      "notes": "Abertura fotográfica e galeria em mosaico."
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "Comparação sem marca registrada no manifesto."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Busca por nome, hospedagem, café e Praia do Morro."
+    },
+    "SEO": {
+      "status": "PASS",
+      "notes": "Canonical, card social e LodgingBusiness da rota."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "Modal aberto em 390, 768 e 1440 px. Sem envio real."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Menção histórica de 2023 com confirmação atual solicitada."
+    },
+    "RESPONSIVENESS": {
+      "status": "PASS",
+      "notes": "Larguras renderizadas coincidem com os três viewports."
+    },
+    "PERFORMANCE": {
+      "status": "WARNING",
+      "notes": "Imagem principal local priorizada, sem aferição de campo."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Diálogo nomeado com tratamento de foco, Escape e movimento reduzido. Sem auditoria completa de leitor de tela."
+    },
+    "QA": {
+      "status": "PASS",
+      "notes": "Capturas do workflow 49441200379 e autorização do operador."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Estadia, café, pets, chegada e perguntas frequentes."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Alternância de fundos azul e creme."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Da localização ao quarto e ao café."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Mosaico, selo, mapa e FAQ."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Foto da praia em arco e bloco do café."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Fotos, endereço e referência histórica."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "PASS",
+      "notes": "Ações de consulta na mesma janela de datas."
+    },
+    "MOTION_DESIGN": {
+      "status": "PASS",
+      "notes": "Revelação e paralaxe com alternativa de movimento reduzido."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Orla em perspectiva com CTA de hospedagem visível."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Quarto real da galeria sem telefone na imagem."
+  },
+  "coverage": [
+    {
+      "section": "inicio",
+      "mediaDecision": "Orla em arco",
+      "status": "PASS"
+    },
+    {
+      "section": "experiencia",
+      "mediaDecision": "Texto e distância",
+      "status": "PASS"
+    },
+    {
+      "section": "acomodacoes",
+      "mediaDecision": "Foto do quarto",
+      "status": "PASS"
+    },
+    {
+      "section": "cafe",
+      "mediaDecision": "Mesa de café",
+      "status": "PASS"
+    },
+    {
+      "section": "galeria",
+      "mediaDecision": "Mosaico da pousada",
+      "status": "PASS"
+    },
+    {
+      "section": "pet-friendly",
+      "mediaDecision": "Referência pet friendly",
+      "status": "PASS"
+    },
+    {
+      "section": "localizacao",
+      "mediaDecision": "Mapa e fachada",
+      "status": "PASS"
+    },
+    {
+      "section": "faq",
+      "mediaDecision": "Perguntas expansíveis",
+      "status": "PASS"
+    },
+    {
+      "section": "fechamento",
+      "mediaDecision": "Consulta de datas",
+      "status": "PASS"
+    }
+  ],
+  "p0": [],
+  "deadZones": [],
+  "autonomy": {
+    "identity": {
+      "decision": "REAL_LOGO",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp"
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "MotionParallax na vista da praia",
+        "MotionImageReveal no quarto e na orla"
+      ]
+    },
+    "aboveTheFold": {
+      "status": "PASS"
+    },
+    "floatingConversion": {
+      "mode": "enabled",
+      "destination": "funnel"
+    },
+    "embed": {
+      "status": "WARNING",
+      "notes": "Rota direta validada. Visualizador incorporado não testado."
+    }
+  },
+  "motion": {
+    "profile": {
+      "intensity": "IMMERSIVE",
+      "personality": "Litoral",
+      "entrance": "Revelação lateral da orla",
+      "scroll": "Paralaxe da praia",
+      "hover": "Elevação da galeria",
+      "typography": "Título em duas cores",
+      "media": "Fotos reais",
+      "transitions": "Revelação por seção",
+      "signatureEffects": [
+        "Arco da praia",
+        "Paralaxe leve"
+      ],
+      "reducedMotionStrategy": "Preferência do sistema e CSS sem transições longas"
+    },
+    "qualityProfile": {
+      "motionIntensity": "IMMERSIVE",
+      "motionPurpose": "Contexto de praia",
+      "interactionDensity": "CTAs de estadia",
+      "scrollExperience": "Âncoras e revelação",
+      "microinteractionQuality": "Elevação de botões",
+      "reducedMotionCoverage": "Testes nas três larguras",
+      "motionPerformance": "CSS e componentes existentes, sem medição comparativa de campo"
+    },
+    "gate": {
+      "motionProfileDefined": "PASS",
+      "effectsMatchBrand": "PASS",
+      "entranceNotRepetitive": "WARNING",
+      "contextualMicrointeraction": "PASS",
+      "signatureMotion": "WARNING",
+      "ctaFeedback": "PASS",
+      "mobileAdapted": "PASS",
+      "reducedMotionCovered": "PASS",
+      "contentAccessibleWithoutMotion": "PASS",
+      "noTransformOverflow": "PASS",
+      "noHeavyDependency": "PASS",
+      "noPerformanceRegression": "WARNING",
+      "noAggressiveLoop": "PASS"
+    }
+  },
+  "warnings": [
+    "Abertura do funil confirmada até o seletor de datas, sem envio real.",
+    "Desempenho em produção depende da publicação."
+  ]
+}
