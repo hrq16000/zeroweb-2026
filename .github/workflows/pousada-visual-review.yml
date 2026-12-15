@@ -58,14 +58,15 @@ jobs:
                 const mapFrame=page.locator('.paa-map iframe');
                 await mapFrame.scrollIntoViewIfNeeded();
                 const mapSrc=await mapFrame.getAttribute('src');
-                if(!mapSrc?.includes('openstreetmap.org/export/embed.html')){console.log('Mapa interativo não usa o embed OpenStreetMap',mapSrc);process.exitCode=1;}
+                if(!mapSrc?.includes('maps.google.com/maps?q=')){console.log('Mapa interativo não usa o embed Google Maps aprovado',mapSrc);process.exitCode=1;}
                 const mapContent=await mapFrame.contentFrame();
-                await mapContent?.waitForLoadState('domcontentloaded',{timeout:20000}).catch(()=>{});
-                await mapContent?.locator('img.leaflet-tile').first().waitFor({state:'visible',timeout:20000}).catch(()=>{console.log('Mapa não carregou tiles visíveis',mapContent?.url());process.exitCode=1;});
-                const tileReport=await mapContent?.locator('img.leaflet-tile').evaluateAll(images=>({total:images.length,loaded:images.filter(img=>img.complete&&img.naturalWidth>0).length,failed:images.filter(img=>img.complete&&img.naturalWidth===0).length,sample:images.slice(0,3).map(img=>img.currentSrc||img.src)})).catch(()=>null);
-                const loadedTiles=tileReport?.loaded??0;
-                console.log('Mapa OpenStreetMap — diagnóstico',JSON.stringify({frame:mapContent?.url(),tiles:tileReport}));
-                if(loadedTiles<2){console.log('Mapa sem tiles carregados',loadedTiles);process.exitCode=1;}
+                const mapBody=mapContent?.locator('body');
+                await mapBody?.waitFor({state:'visible',timeout:20000}).catch(()=>{console.log('Documento do mapa não ficou visível');process.exitCode=1;});
+                const mapSurface=mapContent?.locator('.gm-style, canvas, img[src*="maps.googleapis.com"], img[src*="gstatic.com"]');
+                await mapSurface?.first().waitFor({state:'visible',timeout:25000}).catch(()=>{console.log('Google Maps não renderizou superfície visual',mapSrc);process.exitCode=1;});
+                const mapReport=await mapBody?.evaluate(body=>({gmStyles:body.querySelectorAll('.gm-style').length,canvases:[...body.querySelectorAll('canvas')].filter(canvas=>canvas.width>0&&canvas.height>0).length,loadedImages:[...body.querySelectorAll('img')].filter(img=>img.complete&&img.naturalWidth>0).length,text:(body.innerText||'').slice(0,180)})).catch(()=>null);
+                console.log('Google Maps — diagnóstico',JSON.stringify({src:mapSrc,render:mapReport}));
+                if(!mapReport||!(mapReport.gmStyles>0||mapReport.canvases>0||mapReport.loadedImages>0)){console.log('Google Maps sem conteúdo visual carregado');process.exitCode=1;}
               }
               if(width===1440){
                 const ambient=page.locator('.paa-ambient-audio');
