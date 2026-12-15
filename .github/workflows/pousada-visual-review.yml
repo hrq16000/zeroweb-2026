@@ -32,11 +32,10 @@ jobs:
             await introPage.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
             const intro=introPage.locator('.paa-intro-splash');
             await intro.waitFor({state:'attached',timeout:100000}).catch(()=>{console.log('Abertura cinematográfica ausente');process.exitCode=1;});
-            const introStyle=await intro.evaluate(el=>({animation:getComputedStyle(el).animationName,pointerEvents:getComputedStyle(el).pointerEvents}));
-            if(!introStyle.animation.includes('paa-intro-splash-exit')||introStyle.pointerEvents!=='none'){console.log('Abertura cinematográfica sem animação ou bloqueando interação',introStyle);process.exitCode=1;}
-            await introPage.waitForTimeout(1800);
-            const introVisibility=await intro.evaluate(el=>getComputedStyle(el).visibility);
-            if(introVisibility!=='hidden'){console.log('Abertura não liberou a página após a transição',introVisibility);process.exitCode=1;}
+            const introStyle=await intro.evaluate(el=>({sweep:getComputedStyle(el,'::before').animationName,brand:getComputedStyle(el.querySelector('.paa-intro-splash__brand')).animationName,pointerEvents:getComputedStyle(el).pointerEvents}));
+            if(!introStyle.sweep.includes('paa-intro-splash-sweep')||introStyle.pointerEvents!=='none'){console.log('Fallback inicial sem varredura cinematográfica ou bloqueando interação',introStyle);process.exitCode=1;}
+            await introPage.locator('.paa-page[data-interactive=true]').waitFor({state:'visible',timeout:100000}).catch(()=>{console.log('Página não ficou interativa após o fallback');process.exitCode=1;});
+            await intro.waitFor({state:'detached',timeout:100000}).catch(()=>{console.log('Fallback não foi removido quando a página ficou pronta');process.exitCode=1;});
             await introPage.close();
             for(const [width,height] of [[390,844],[768,1024],[1440,900]]) {
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
