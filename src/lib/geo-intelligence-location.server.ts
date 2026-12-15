@@ -1,4 +1,5 @@
 import { getRequestHeader } from "@tanstack/react-start/server";
+import { resolveCoreGeoIntelligenceMunicipality, searchCoreGeoIntelligenceMunicipalityOptions } from "./core-location.server";
 import {
   normalizeGeoIntelligenceMunicipalities,
   findExactGeoIntelligenceMunicipality,
@@ -69,6 +70,10 @@ export async function resolveGeoIntelligenceIpHint(headers: {
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
   const parsed = parseGeoIntelligenceLocationQuery(query);
+  if (parsed.state) {
+    const shared = await searchCoreGeoIntelligenceMunicipalityOptions(parsed.city, parsed.state);
+    if (shared) return suggestGeoIntelligenceMunicipalities(query, shared);
+  }
   const municipalities = await loadMunicipalities(parsed.state ?? undefined);
   return suggestGeoIntelligenceMunicipalities(query, municipalities);
 }
@@ -79,6 +84,8 @@ export async function resolveGeoIntelligenceMunicipality(
   state: string,
 ): Promise<GeoIntelligenceMunicipality | null> {
   const uf = state.trim().toUpperCase();
+  const shared = await resolveCoreGeoIntelligenceMunicipality(city, uf);
+  if (shared) return shared;
   const municipalities = await loadMunicipalities(uf);
   return findExactGeoIntelligenceMunicipality(city, uf, municipalities);
 }
