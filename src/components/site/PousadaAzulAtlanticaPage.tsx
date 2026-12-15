@@ -296,13 +296,14 @@ export function PousadaAzulAtlanticaPage(){
   const floatingVisible=heroPassed&&!bookingOpen;
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
-  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
+  return <MotionScope intensity="IMMERSIVE"><>
     <div className="paa-intro-splash" aria-hidden="true">
       <div className="paa-intro-splash__brand">
         <img src={LOGO} alt="" width="195" height="105" loading="eager" decoding="async"/>
         <span>GUARAPARI · ESPÍRITO SANTO</span>
       </div>
     </div>
+    <div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
     <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} autoPlay loop preload="auto" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
@@ -339,5 +340,5 @@ export function PousadaAzulAtlanticaPage(){
     <button className={"paa-floating "+(floatingVisible?"is-visible":"")} data-placement={bookingExperience.placement} data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking} aria-hidden={!floatingVisible} tabIndex={floatingVisible?0:-1}><CalendarDays size={19}/><span>Consultar hospedagem</span></button>
     {galleryIndex!==null?<div ref={galleryDialog} className="paa-lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos da Pousada Azul Atlântica" onMouseDown={event=>{if(event.target===event.currentTarget)closeGallery();}}><button type="button" className="paa-lightbox-close" onClick={closeGallery} aria-label="Fechar galeria"><X size={22}/></button><button type="button" className="paa-lightbox-nav is-previous" onClick={()=>moveGallery(-1)} aria-label="Foto anterior"><ChevronLeft size={28}/></button><figure><img src={PHOTOS+GALLERY[galleryIndex].photo+".webp"} alt={GALLERY[galleryIndex].label} width={GALLERY[galleryIndex].width} height={GALLERY[galleryIndex].height} loading="lazy" decoding="async"/><figcaption>{GALLERY[galleryIndex].label}</figcaption></figure><button type="button" className="paa-lightbox-nav is-next" onClick={()=>moveGallery(1)} aria-label="Próxima foto"><ChevronRight size={28}/></button><span className="paa-lightbox-count" aria-live="polite">{galleryIndex+1} / {GALLERY.length}</span></div>:null}
     {bookingOpen?<BookingModal onClose={closeBooking}/>:null}
-  </div></MotionScope>;
+  </div></></MotionScope>;
 }
