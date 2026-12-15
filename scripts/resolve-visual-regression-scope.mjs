@@ -154,6 +154,22 @@ const HOME_EDITORIAL_ALLOWED_FILES = new Set([
 // A faixa animada de capacidades é exclusiva da Home. Seu CSS não altera
 // o shell dos portfólios; manter a comparação visual restrita à rota institucional.
 // O formulário GEO é uma rota própria, sem shell de portfólio.
+function geoLocationServerScope(files) {
+  const relevant = files
+    .map(normalize)
+    .filter(Boolean)
+    .filter((file) => !file.startsWith("tests/") && file !== "scripts/resolve-visual-regression-scope.mjs");
+  const allowed = new Set([
+    "src/lib/core-location.server.ts",
+    "src/lib/core-location.server.test.ts",
+    "src/lib/geo-intelligence-location.server.ts",
+    "docs/integrations/CORE-LOCATION-PLUGIN-R1.md",
+  ]);
+  if (!relevant.includes("src/lib/geo-intelligence-location.server.ts")) return null;
+  if (!relevant.every((file) => allowed.has(file))) return null;
+  return ["geo-funnel"];
+}
+
 function geoFunnelScope(files) {
   const relevant = files
     .map(normalize)
@@ -395,6 +411,9 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
   if (previewScope) return previewScope;
   const indexScope = portfolioIndexScope(files);
   if (indexScope) return indexScope;
+
+  const geoLocationServer = geoLocationServerScope(files);
+  if (geoLocationServer) return geoLocationServer;
 
   const geoFunnel = geoFunnelScope(files);
   if (geoFunnel) return geoFunnel;
