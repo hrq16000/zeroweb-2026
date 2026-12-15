@@ -108,3 +108,15 @@ A frente só estará concluída quando os quatro portais resolverem município +
 - Formulários internacionais preservam o fluxo local; fallback legado por IP só é usado sob demanda e quando o país detectado não é Brasil.
 - Homologação inclui testes de município/UF, precedência manual, GPS, opções de radio/select, sessão de funil e regressão dos portfólios.
 - Não reduzir gates de performance, SEO, hidratação, acessibilidade ou regressão visual para aprovar a PR.
+
+
+## Checkpoint de integração GEO Universal R3 — 15/12/2026
+
+- PR de implementação: #650.
+- HEAD funcional antes da atualização concorrente: `5ff6f0a5def777f0c68fd28954adcf8a10e651b4`.
+- MAIN atual confirmado: `2a4f47eb705064bc05d6ba0ab35494ecd8ef9736` (merge da PR #652, Pousada Azul Atlântica R2).
+- A MAIN avançou 29 commits após `8ee35f97ff2d15fff0a05c7b21e4284ede6cab8a`; a branch precisa incorporar essa atualização por merge, sem rebase/force-push.
+- Comparação dos arquivos alterados desde a base comum `8ee35f97`: nenhum caminho sobreposto entre a atualização recente da MAIN e as alterações GEO R3.
+- Correção de LCP Renata Beauty: desativar somente a animação scroll-driven da seção `#promocao`; preservar movimento das demais seções e todos os thresholds Lighthouse.
+- O teste GEO específico aprovou 18/18 contratos; build e testes estáticos aprovados. Hidratação passou em nova execução após uma falha transitória.
+- Não considerar a PR concluída até sincronizar com a MAIN atual, aprovar os quatro shards Lighthouse e os gates obrigatórios, integrar e confirmar a versão de produção.
