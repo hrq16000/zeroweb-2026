@@ -162,7 +162,6 @@ export function PousadaAzulAtlanticaPage(){
   const [menuOpen,setMenuOpen]=useState(false);
   const [scrolled,setScrolled]=useState(false);
   const [heroPassed,setHeroPassed]=useState(false);
-  const [closingVisible,setClosingVisible]=useState(false);
   const [soundStatus,setSoundStatus]=useState<"starting"|"playing"|"blocked"|"paused"|"error">("starting");
   const progressRef=useRef<HTMLDivElement>(null);
   const ambientAudioRef=useRef<HTMLAudioElement>(null);
@@ -221,7 +220,6 @@ export function PousadaAzulAtlanticaPage(){
   useEffect(()=>{
     setInteractive(true);
     const hero=document.getElementById("inicio");
-    const closing=document.querySelector(".paa-closing");
     const onScroll=()=>{
       setScrolled(window.scrollY>24);
       const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
@@ -233,11 +231,9 @@ export function PousadaAzulAtlanticaPage(){
     const observer=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(entry.target===hero)setHeroPassed(!entry.isIntersecting);
-        if(entry.target===closing)setClosingVisible(entry.isIntersecting);
       });
     },{threshold:0.12}):null;
     if(hero)observer?.observe(hero);
-    if(closing)observer?.observe(closing);
     return()=>{window.removeEventListener("scroll",onScroll);observer?.disconnect();};
   },[]);
   useEffect(()=>{
@@ -260,7 +256,7 @@ export function PousadaAzulAtlanticaPage(){
       audio.pause();
     };
   },[startAmbient]);
-  const floatingVisible=heroPassed&&!closingVisible&&!bookingOpen;
+  const floatingVisible=heroPassed&&!bookingOpen;
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
   return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
@@ -286,7 +282,7 @@ export function PousadaAzulAtlanticaPage(){
 
       <section id="cafe" className="paa-section paa-breakfast"><div className="paa-container paa-breakfast-grid"><MotionReveal><p className="paa-kicker paa-kicker-light">BOM DIA, GUARAPARI</p><h2>O dia começa melhor com <em>café da manhã incluso.</em></h2><p>Antes de caminhar pela orla ou aproveitar a Praia do Morro, comece a manhã com a comodidade do café da manhã oferecido pela pousada.</p><button className="paa-btn paa-btn-gold" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Quero consultar datas <ArrowRight size={17}/></button></MotionReveal><MotionParallax className="paa-breakfast-parallax" speed={20}><div className="paa-breakfast-art"><Tile photo="cafe" label="Café da manhã da pousada"/><div className="paa-breakfast-note"><Coffee/><span><strong>Uma manhã mais leve</strong><small>Café da manhã incluso na hospedagem</small></span></div></div></MotionParallax></div></section>
 
-      <section className="paa-section paa-gallery"><div className="paa-container"><div className="paa-gallery-heading"><MotionReveal><p className="paa-kicker">UM POUCO DA AZUL ATLÂNTICA</p><h2>Veja onde sua próxima viagem pode começar.</h2></MotionReveal><MotionReveal delay={100}><p>Fachada, acomodação, café da manhã e paisagens de Guarapari — fotografias fornecidas para apresentar a pousada e o destino com transparência.</p></MotionReveal></div><div className="paa-gallery-grid"><MotionCard index={0} className="paa-gallery-item paa-gallery-large"><Tile photo="fachada" label="Fachada da Pousada Azul Atlântica"/></MotionCard><MotionCard index={1} className="paa-gallery-item"><Tile photo="casal" label="Acomodação da pousada"/></MotionCard><MotionCard index={2} className="paa-gallery-item"><Tile photo="cafe" label="Café da manhã"/></MotionCard><MotionCard index={3} className="paa-gallery-item"><Tile photo="hero" label="Paisagem costeira de Guarapari"/></MotionCard></div></div></section>
+      <section className="paa-section paa-gallery"><div className="paa-container"><div className="paa-gallery-heading"><MotionReveal><p className="paa-kicker">UM POUCO DA AZUL ATLÂNTICA</p><h2>Veja onde sua próxima viagem pode começar.</h2></MotionReveal><MotionReveal delay={100}><p>Fachada, acomodação, café da manhã e paisagens de Guarapari — fotografias fornecidas para apresentar a pousada e o destino com transparência.</p></MotionReveal></div><div className="paa-gallery-grid"><MotionCard index={0} className="paa-gallery-item paa-gallery-large"><Tile photo="fachada" label="Fachada da Pousada Azul Atlântica"/></MotionCard><MotionCard index={1} className="paa-gallery-item"><Tile photo="casal" label="Acomodação da pousada"/></MotionCard><MotionCard index={2} className="paa-gallery-item"><Tile photo="cafe" label="Café da manhã"/></MotionCard><MotionCard index={3} className="paa-gallery-item"><Tile photo="hero" label="Paisagem costeira de Guarapari"/></MotionCard><MotionCard index={4} className="paa-gallery-item"><Tile photo="entrada" label="Entrada da Pousada Azul Atlântica"/></MotionCard></div></div></section>
 
       <section id="pet-friendly" className="paa-section paa-pet"><div className="paa-container paa-pet-grid"><MotionReveal variant="scale" className="paa-pet-seal-reveal"><div className="paa-pet-seal"><div><PawPrint size={44}/></div><span>TRAVELMYTH</span><strong>DOG<br/>FRIENDLY</strong><small>CATEGORY · 2023</small></div></MotionReveal><MotionReveal><p className="paa-kicker">A VIAGEM TAMBÉM É DELES</p><h2>Guarapari é ainda melhor quando a família inteira pode vir.</h2><p>A Pousada Azul Atlântica aceita pets e foi incluída na categoria <strong>Dog-Friendly do Travelmyth em 2023</strong>. Esse reconhecimento é apresentado como referência histórica, sem sugerir renovação ou certificação atual.</p><p className="paa-pet-note">Informe no formulário que vai viajar com seu pet para confirmar as condições atuais e eventuais taxas.</p><button className="paa-btn paa-btn-dark" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar hospedagem com pet <ArrowRight size={17}/></button></MotionReveal></div></section>
 
