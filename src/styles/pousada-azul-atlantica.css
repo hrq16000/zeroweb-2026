@@ -33,7 +33,6 @@
 .paa-photo-stamp{transform:translateZ(54px)}
 
 .paa-depth-card{position:absolute;z-index:4;left:-34px;bottom:58px;display:grid;gap:5px;min-width:178px;padding:16px 20px;border:1px solid #ffffff75;border-radius:15px;color:#fff;background:#062b48ef;box-shadow:0 20px 55px #00152866;backdrop-filter:blur(16px);transform:translateZ(92px) rotateY(6deg);animation:paa-depth-float 6.5s ease-in-out infinite}
-.paa-cinematic-depth.is-motion-active .paa-depth-card{--paa-depth-translate-x:var(--paa-depth-translate-x,0px);--paa-depth-translate-y:var(--paa-depth-translate-y,0px)}
 .paa-cinematic-depth.is-motion-active .paa-photo-stamp{transform:translate3d(var(--paa-depth-translate-x,0px),var(--paa-depth-translate-y,0px),0) translateZ(68px) rotateX(var(--paa-depth-rotate-x,0deg)) rotateY(var(--paa-depth-rotate-y,0deg))}
 .paa-depth-card span{color:#b9d9e3;font-size:7px;font-weight:800;letter-spacing:.16em}
 .paa-depth-card strong{color:#f0d28e;font:500 34px/.95 "Playfair Display",Georgia,serif}
