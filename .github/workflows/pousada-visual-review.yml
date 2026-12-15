@@ -32,7 +32,8 @@ jobs:
               const page=await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
               page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,210))});
               page.on("pageerror",e=>console.log(e.message.slice(0,2600)));
-              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150))});
+              page.on("response",r=>{if(r.status()>=400) console.log(r.status(),r.url().split("?")[0].slice(0,150));if(/maps\.google\.com|maps\.googleapis\.com|maps\.gstatic\.com/i.test(r.url()))console.log("Mapa response",r.status(),r.url().slice(0,180))});
+              page.on("requestfailed",r=>{if(/maps\.google\.com|maps\.googleapis\.com|maps\.gstatic\.com/i.test(r.url()))console.log("Mapa request failed",r.failure()?.errorText,r.url().slice(0,180))});
               await page.goto('http://127.0.0.1:5173/portfolio/pousada-azul-atlantica?0web_preview=1',{waitUntil:'domcontentloaded',timeout:90000});
               await page.locator('.paa-page[data-interactive=true] .paa-hero').waitFor({timeout:100000}).catch(async err=>{
                 console.log((await page.locator('body').innerText()).slice(0,500));
@@ -42,6 +43,31 @@ jobs:
               await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.paa-page img')].map(i=>{i.loading='eager';return i.decode().catch(()=>null)}))});
               await page.screenshot({path:'review/'+width+'.png',fullPage:true});
               await page.screenshot({path:'review/'+width+'-sem-marca.png',fullPage:true,mask:[page.locator('.paa-brand'),page.locator('.paa-hero h1')]});
+              const galleryTile=page.locator('.paa-gallery-grid .paa-tile-button').first();
+              await galleryTile.scrollIntoViewIfNeeded();
+              await galleryTile.click();
+              await page.locator('.paa-lightbox').waitFor({state:'visible',timeout:5000}).catch(()=>{console.log('Galeria não abriu',width);process.exitCode=1;});
+              const firstPhoto=await page.locator('.paa-lightbox img').getAttribute('src').catch(()=>null);
+              if(!firstPhoto?.includes('fachada.webp')){console.log('Primeira foto da galeria incorreta',width,firstPhoto);process.exitCode=1;}
+              await page.keyboard.press('ArrowRight');
+              const nextPhoto=await page.locator('.paa-lightbox img').getAttribute('src').catch(()=>null);
+              if(!nextPhoto?.includes('casal.webp')){console.log('Navegação da galeria não avançou',width,nextPhoto);process.exitCode=1;}
+              await page.keyboard.press('Escape');
+              await page.locator('.paa-lightbox').waitFor({state:'detached',timeout:3000}).catch(()=>{console.log('Escape não fechou a galeria',width);process.exitCode=1;});
+              if(width===1440){
+                const mapFrame=page.locator('.paa-map iframe');
+                await mapFrame.scrollIntoViewIfNeeded();
+                const mapSrc=await mapFrame.getAttribute('src');
+                if(!mapSrc?.includes('maps.google.com/maps?q=')){console.log('Mapa interativo não usa o embed Google Maps aprovado',mapSrc);process.exitCode=1;}
+                const mapContent=await mapFrame.contentFrame();
+                const mapBody=mapContent?.locator('body');
+                await mapBody?.waitFor({state:'visible',timeout:20000}).catch(()=>{console.log('Documento do mapa não ficou visível');process.exitCode=1;});
+                const mapSurface=mapContent?.locator('.gm-style, canvas, img[src*="maps.googleapis.com"], img[src*="gstatic.com"]');
+                await mapSurface?.first().waitFor({state:'visible',timeout:25000}).catch(()=>{console.log('Google Maps não renderizou superfície visual',mapSrc);process.exitCode=1;});
+                const mapReport=await mapBody?.evaluate(body=>({gmStyles:body.querySelectorAll('.gm-style').length,canvases:[...body.querySelectorAll('canvas')].filter(canvas=>canvas.width>0&&canvas.height>0).length,loadedImages:[...body.querySelectorAll('img')].filter(img=>img.complete&&img.naturalWidth>0).length,text:(body.innerText||'').slice(0,180)})).catch(()=>null);
+                console.log('Google Maps — diagnóstico',JSON.stringify({src:mapSrc,render:mapReport}));
+                if(!mapReport||!(mapReport.gmStyles>0||mapReport.canvases>0||mapReport.loadedImages>0)){console.log('Google Maps sem conteúdo visual carregado');process.exitCode=1;}
+              }
               if(width===1440){
                 const ambient=page.locator('.paa-ambient-audio');
                 const soundControl=page.locator('.paa-sound-control');
