@@ -10,6 +10,7 @@
  */
 import {
   createContext,
+  useSyncExternalStore,
   useContext,
   useEffect,
   useRef,
@@ -61,22 +62,18 @@ export function useMotionIntensity(): MotionIntensity {
   return useContext(IntensityContext);
 }
 
+const motionPreference = () => typeof window !== "undefined" && typeof window.matchMedia === "function"
+  ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+function subscribeMotionPreference(onChange: () => void) {
+  const query = motionPreference();
+  query?.addEventListener("change", onChange);
+  return () => query?.removeEventListener("change", onChange);
+}
+
+// A hidratação começa com o mesmo estado do servidor. Montagens locais leem a preferência imediatamente.
 export function usePrefersReducedMotion(): boolean {
-  // Lê a preferência já no primeiro render do cliente: esperar o efeito deixava
-  // um frame de conteúdo oculto para quem pediu movimento reduzido.
-  const [reduced, setReduced] = useState(() =>
-    typeof window !== "undefined" && typeof window.matchMedia === "function"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(subscribeMotionPreference, () => motionPreference()?.matches ?? false, () => false);
 }
 
 /** Observa a entrada na viewport uma única vez (thresholds do contrato global). */
