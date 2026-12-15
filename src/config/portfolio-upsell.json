@@ -46,7 +46,13 @@
       "description": "Gostou da apresentação? A 0WEB pode criar uma identidade digital própria para o seu negócio. Registre o interesse pelo formulário da 0WEB."
     },
     "pousada-azul-atlantica": {
-      "enabled": false
+      "enabled": true,
+      "display": {
+        "timerMs": 30000,
+        "fallbackMs": 45000,
+        "scrollPct": 0.9,
+        "oncePerSession": true
+      }
     }
   }
 }
