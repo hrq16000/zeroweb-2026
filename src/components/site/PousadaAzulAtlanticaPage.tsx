@@ -65,7 +65,7 @@ function CinematicDepth({ children }: { children: ReactNode }) {
   return (
     <div
       ref={ref}
-      className={"paa-cinematic-depth" + (motionEngaged ? " is-motion-active" : "")}
+      className={"paa-cinematic-depth" + (active ? " is-motion-active" : "")}
       onPointerMove={onPointerMove}
       onPointerLeave={resetPointer}
       style={{
