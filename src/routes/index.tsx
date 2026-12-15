@@ -4,7 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { MotionChoreo, MotionScope } from "@/components/motion";
+import { MotionChoreo, MotionFirstPaint, MotionScope } from "@/components/motion";
 import {
   HomeAgencyFinalCTA,
   HomeAgencyHero,
@@ -219,9 +219,11 @@ function Index() {
       <MotionScope intensity="BALANCED">
         <main>
           {on("hero") ? (
-            <MotionChoreo surface="root-editorial" role="hero">
-              <HomeAgencyHero />
-            </MotionChoreo>
+            <MotionFirstPaint>
+              <MotionChoreo surface="root-editorial" role="hero">
+                <HomeAgencyHero />
+              </MotionChoreo>
+            </MotionFirstPaint>
           ) : null}
 
           <section aria-labelledby="pwe-home-link-title" className="mx-auto max-w-7xl px-5 pb-8 lg:px-8">
