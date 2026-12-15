@@ -201,6 +201,12 @@ try {
   const catalogPage = await context.newPage();
   const catalogResponse = await catalogPage.goto(`${baseUrl}/portfolio`, { waitUntil: "domcontentloaded", timeout: 90000 });
   if (!catalogResponse || catalogResponse.status() >= 400) fail(`Catálogo /portfolio respondeu ${catalogResponse?.status() ?? "sem resposta"}`);
+  await catalogPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  await catalogPage.waitForFunction(
+    () => Boolean(window.__0WEB_RENDER_MODE__) && (document.body?.innerText.trim().length ?? 0) >= 40,
+    undefined,
+    { timeout: 60000 },
+  );
 
   await catalogPage.getByRole("textbox", { name: "Buscar projetos do portfólio" }).fill("Pousada Azul Atlântica");
   const previewButton = catalogPage.getByRole("button", { name: "Abrir preview de Pousada Azul Atlântica" });
