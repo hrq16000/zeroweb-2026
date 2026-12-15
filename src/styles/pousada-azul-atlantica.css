@@ -65,7 +65,7 @@
 /* Ambient ocean sound — page-scoped, soft and user-controllable. */
 .paa-ambient-audio{display:none}
 .paa-header-actions{display:flex;align-items:center;gap:12px}
-.paa-sound-control{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid #ffffff38;border-radius:999px;color:#e5f1f3;background:#ffffff0d;backdrop-filter:blur(14px);font:700 9px/1 inherit;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s ease}
+.paa-sound-control{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid #ffffff38;border-radius:999px;color:#e5f1f3;background:#ffffff0d;backdrop-filter:blur(14px);font-family:inherit;font-size:9px;font-weight:700;line-height:1;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s ease}
 .paa-sound-control svg{flex:none;color:#d7eff0}
 .paa-sound-control:hover{transform:translateY(-2px);border-color:#e9c77c88;background:#ffffff18}
 .paa-sound-control.is-playing{border-color:#9edce055}
