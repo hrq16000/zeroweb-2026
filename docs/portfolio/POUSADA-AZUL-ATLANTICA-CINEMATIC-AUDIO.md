@@ -15,7 +15,7 @@
 ## Comportamento esperado
 
 1. Ao entrar na página, tentar iniciar a faixa automaticamente, sem som abrupto.
-2. Iniciar com volume zero e fazer fade-in progressivo até **58%** do volume do elemento em 3,6 s. O próprio arquivo já começa com baixa intensidade e cresce naturalmente.
+2. Iniciar em **4%** do volume do elemento (sem autoplay silencioso) e fazer fade-in progressivo até **58%** em 3,6 s. O próprio arquivo já começa com baixa intensidade e cresce naturalmente.
 3. Repetir em loop; o trecho final também apresenta baixa intensidade, evitando uma transição brusca.
 4. Exibir controle discreto e persistente no cabeçalho para ligar/desligar o som.
 5. Se a política do navegador bloquear autoplay audível, manter o controle em estado “Ativar som do mar” e iniciar automaticamente no primeiro gesto do visitante (toque/clique/tecla) fora do próprio controle. O visitante não precisa procurar ou copiar nenhum comando.
