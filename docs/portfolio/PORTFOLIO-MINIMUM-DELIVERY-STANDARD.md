@@ -19,8 +19,9 @@ Aplicável a todos os novos portfólios e reformulações. Uma rota ou layout ge
 ## Conversão
 - Um fluxo principal coerente por projeto, reaproveitado por todos os CTAs.
 - Coletar somente os dados necessários à intenção do cliente.
-- Usar o motor central existente e preferir redirecionamento tokenizado server-side.
-- Não expor números privados, tokens ou destinos sensíveis no bundle público.
+- Usar o motor central existente e preferir redirecionamento tokenizado server-side quando o destino exigir proteção operacional.
+- Telefones e WhatsApp comerciais públicos, ou fornecidos pelo cliente para divulgação, podem aparecer normalmente na página e em imagens; oferecer links clicáveis (wa.me/tel) sempre que possível. Não esconder esses contatos em “cofres”, não exigir cópia/transcrição de números em imagens e não bloquear sua descoberta pública.
+- Proteger apenas dados realmente privados, credenciais, tokens, segredos e informações pessoais não autorizadas para divulgação. A proteção não pode impedir o contato comercial que o cliente deseja tornar público.
 - Implementar validação, estados de erro e confirmação e fallback compreensível.
 
 ## SEO e descoberta
