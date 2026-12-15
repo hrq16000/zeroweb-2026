@@ -83,7 +83,7 @@ export async function resolveGeoIntelligenceMunicipality(
   city: string,
   state: string,
 ): Promise<GeoIntelligenceMunicipality | null> {
-  const uf = state.trim().toUpperCase();
+  const uf = normalizeGeoIntelligenceUF(state) ?? state.trim().toUpperCase();
   const shared = await resolveCoreGeoIntelligenceMunicipality(city, uf);
   if (shared) return shared;
   const municipalities = await loadMunicipalities(uf);
