@@ -1,5 +1,5 @@
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Coffee, MapPin, PawPrint, Snowflake, Tv, Users, Volume2, VolumeX, Wifi, X } from "lucide-react";
 import { MotionCard, MotionFirstPaint, MotionImageReveal, MotionParallax, MotionReveal, MotionScope, MotionCounter, useDesktopViewport, usePrefersReducedMotion, useScrollProgress } from "@/components/motion";
@@ -27,40 +27,32 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  const style = {backgroundImage:"url("+PHOTOS+photo+".webp)"};
+  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
-    ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} style={style} onClick={onClick}><span>{label}</span></button>
-    : <div role="img" aria-label={label} className={"paa-tile "+className} style={style}><span>{label}</span></div>;
+    ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
+    : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;
 }
 
 function CinematicDepth({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const desktop = useDesktopViewport();
-  const { ref, progress } = useScrollProgress<HTMLDivElement>(desktop && !reduced);
+  const active = desktop && !reduced;
+  const { ref, progress } = useScrollProgress<HTMLDivElement>(active);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [motionEngaged, setMotionEngaged] = useState(false);
-
-  useEffect(() => {
-    const engageOnScroll = () => setMotionEngaged(true);
-    window.addEventListener("scroll", engageOnScroll, { passive: true, once: true });
-    return () => window.removeEventListener("scroll", engageOnScroll);
-  }, []);
-
   const onPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!desktop || reduced || event.pointerType !== "mouse") return;
+    if (!active || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
     const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    setMotionEngaged(true);
     setPointer({ x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) });
-  }, [desktop, reduced]);
+  }, [active]);
 
   const resetPointer = useCallback(() => setPointer({ x: 0, y: 0 }), []);
-  const active = desktop && !reduced && motionEngaged;
   const rotateX = (pointer.y * -7 + (progress - 0.5) * 7).toFixed(2);
   const rotateY = (-5 + pointer.x * 9 + (0.5 - progress) * 4).toFixed(2);
   const translateY = ((progress - 0.5) * -34).toFixed(2);
+  const translateX = (pointer.x * 10).toFixed(2);
 
   return (
     <div
@@ -69,11 +61,11 @@ function CinematicDepth({ children }: { children: ReactNode }) {
       onPointerMove={onPointerMove}
       onPointerLeave={resetPointer}
       style={{
-        transform: active
-          ? `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, ${translateY}px, 0)`
-          : undefined,
-        willChange: active ? "transform" : undefined,
-      }}
+        "--paa-depth-rotate-x": active ? `${rotateX}deg` : "0deg",
+        "--paa-depth-rotate-y": active ? `${rotateY}deg` : "6deg",
+        "--paa-depth-translate-x": active ? `${translateX}px` : "0px",
+        "--paa-depth-translate-y": active ? `${translateY}px` : "0px",
+      } as CSSProperties}
     >
       {children}
     </div>
@@ -208,12 +200,12 @@ export function PousadaAzulAtlanticaPage(){
     if(!audio||ambientStartingRef.current||!audio.paused)return;
     ambientStartingRef.current=true;
     try{
-      audio.volume=0.04;
+      audio.volume=0.025;
       await audio.play();
       if(audio.paused)return;
       ambientOptOutRef.current=false;
       setSoundStatus("playing");
-      fadeAmbient(0.22,4200);
+      fadeAmbient(0.16,3800);
     }catch{
       setSoundStatus("blocked");
     }finally{
@@ -235,7 +227,7 @@ export function PousadaAzulAtlanticaPage(){
     ambientOptOutRef.current=false;
     void startAmbient();
   },[startAmbient]);
-  const soundLabel=soundStatus==="playing"?"Som do mar ligado":soundStatus==="blocked"?"Ativar som do mar":soundStatus==="error"?"Tentar som do mar":soundStatus==="paused"?"Som do mar pausado":"Som do mar";
+  const soundLabel=soundStatus==="playing"?"Pausar som do mar":soundStatus==="blocked"?"O navegador bloqueou o início automático; toque para reproduzir":soundStatus==="error"?"Reproduzir som do mar":soundStatus==="paused"?"Reproduzir som do mar":"Som do mar";
   const openBooking=useCallback(()=>{setMenuOpen(false);setBookingOpen(true);},[]);
   const closeBooking=useCallback(()=>setBookingOpen(false),[]);
   const openGallery=useCallback((index:number)=>setGalleryIndex(index),[]);
@@ -282,7 +274,7 @@ export function PousadaAzulAtlanticaPage(){
   useEffect(()=>{
     const audio=ambientAudioRef.current;
     if(!audio)return;
-    const autoplayAttempt=window.setTimeout(()=>{void startAmbient();},180);
+    void startAmbient();
     const resumeOnFirstGesture=(event:Event)=>{
       const target=event.target;
       if(target instanceof Element&&target.closest(".paa-sound-control"))return;
@@ -290,10 +282,11 @@ export function PousadaAzulAtlanticaPage(){
       void startAmbient();
     };
     document.addEventListener("pointerdown",resumeOnFirstGesture,true);
+    document.addEventListener("wheel",resumeOnFirstGesture,{passive:true,capture:true});
     document.addEventListener("keydown",resumeOnFirstGesture,true);
     return()=>{
-      window.clearTimeout(autoplayAttempt);
       document.removeEventListener("pointerdown",resumeOnFirstGesture,true);
+      document.removeEventListener("wheel",resumeOnFirstGesture,true);
       document.removeEventListener("keydown",resumeOnFirstGesture,true);
       if(ambientFadeRef.current!==null)cancelAnimationFrame(ambientFadeRef.current);
       audio.pause();
@@ -303,12 +296,12 @@ export function PousadaAzulAtlanticaPage(){
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
   return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
-    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="none" aria-hidden="true" tabIndex={-1} onError={()=>setSoundStatus("error")}/>
+    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="auto" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
       <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img loading="lazy" decoding="async" width="195" height="105" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
       <nav className={menuOpen?"paa-nav is-open":"paa-nav"} aria-label="Navegação principal">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}<button className="paa-nav-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar disponibilidade</button></nav>
-      <div className="paa-header-actions"><button type="button" className={"paa-sound-control "+(soundStatus==="blocked"?"is-prompt":soundStatus==="playing"?"is-playing":"")} onClick={toggleAmbient} aria-label={soundStatus==="playing"?"Desativar som do mar":soundLabel} aria-pressed={soundStatus==="playing"} title={soundLabel}>{soundStatus==="playing"?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>{soundStatus==="blocked"?"Ativar som":soundStatus==="playing"?"Som do mar":"Som"}</span></button><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
+      <div className="paa-header-actions"><button type="button" className={"paa-sound-control "+(soundStatus==="blocked"?"is-blocked":soundStatus==="playing"?"is-playing":"")} onClick={toggleAmbient} aria-label={soundStatus==="playing"?"Pausar som do mar":"Reproduzir som do mar"} aria-pressed={soundStatus==="playing"} title={soundLabel}>{soundStatus==="playing"?<Volume2 size={17}/>:<VolumeX size={17}/>}<span>{soundStatus==="playing"?"Pausar som":soundStatus==="paused"?"Retomar som":"Som do mar"}</span></button><button className="paa-header-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar datas <ArrowRight size={16}/></button><button className="paa-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen}>{menuOpen?<X/>:<span><i/><i/></span>}</button></div>
     </header>
     <main data-section-graph={bookingExperience.sectionGraph}>
       <MotionFirstPaint>
