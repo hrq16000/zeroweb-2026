@@ -2,11 +2,11 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-15",
   "summary": {
-    "total": 110,
+    "total": 111,
     "valid": 53,
-    "pending": 57,
+    "pending": 58,
     "byStatus": {
       "VALID": 53,
       "NEEDS_CROP": 0,
@@ -14,7 +14,7 @@
       "PROMOTIONAL_MATERIAL": 2,
       "LOGO_ONLY": 10,
       "NO_REAL_ASSET": 14,
-      "UNCERTAIN_ORIGIN": 24
+      "UNCERTAIN_ORIGIN": 25
     },
     "balanced": true
   },
@@ -1136,6 +1136,19 @@
       "cardValid": false,
       "businessName": "POPYS Conservação e Limpeza",
       "segment": "servicos"
+    },
+    {
+      "slug": "pousada-azul-atlantica",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+      "catalogImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1797295106/pousada-azul-atlantica/galeria-real.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "CATALOG",
+      "reviewedAt": null,
+      "status": "UNCERTAIN_ORIGIN",
+      "reason": "Sem julgamento humano registrado para a capa.",
+      "cardValid": false,
+      "businessName": "Pousada Azul Atlântica",
+      "segment": "hospedagem"
     },
     {
       "slug": "premium-envelopamentos",
