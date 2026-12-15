@@ -299,7 +299,7 @@ export function PousadaAzulAtlanticaPage(){
   return <MotionScope intensity="IMMERSIVE"><>
     <div className="paa-intro-splash" aria-hidden="true">
       <div className="paa-intro-splash__brand">
-        <img src={LOGO} alt="" width="195" height="105" loading="eager" decoding="async"/>
+        <div className="paa-intro-splash__logo" style={{backgroundImage:`url("${LOGO}")`}}/>
         <span>GUARAPARI · ESPÍRITO SANTO</span>
       </div>
     </div>
