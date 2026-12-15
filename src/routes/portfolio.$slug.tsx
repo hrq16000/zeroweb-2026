@@ -1526,11 +1526,14 @@ function PortfolioPrototypePage() {
   if (BlueprintPage) {
     return (
       <PortfolioRuntimeProvider value={effective}>
-        <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
-          <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : <div className="min-h-dvh" aria-busy="true" />}>
-            <BlueprintPage />
-          </Suspense>
-        </PortfolioStandardShell>
+        <>
+          {slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : null}
+          <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
+            <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash loading /> : <div className="min-h-dvh" aria-busy="true" />}>
+              <BlueprintPage />
+            </Suspense>
+          </PortfolioStandardShell>
+        </>
       </PortfolioRuntimeProvider>
     );
   }
