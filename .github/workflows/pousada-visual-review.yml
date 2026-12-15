@@ -76,6 +76,28 @@ jobs:
                 await soundControl.waitFor({state:'visible',timeout:8000});
                 const ambientSrc=await ambient.getAttribute('src');
                 if(!ambientSrc?.includes('mar-e-brisa-ambiente.mp3')){console.log('Faixa ambiente ausente ou incorreta');process.exitCode=1;}
+                const autoplayConfig=await ambient.evaluate(el=>({preload:el.preload,muted:el.muted}));
+                if(autoplayConfig.preload!=='auto'||autoplayConfig.muted){console.log('Áudio deve iniciar sem mute e com preload automático',autoplayConfig);process.exitCode=1;}
+                await page.waitForFunction(()=>['playing','blocked'].includes(document.querySelector('.paa-page')?.getAttribute('data-ambient-state')||''),undefined,{timeout:8000}).catch(()=>{console.log('A tentativa de autoplay não foi registrada na abertura');process.exitCode=1;});
+                const autoplayState=await page.locator('.paa-page').getAttribute('data-ambient-state');
+                console.log('Autoplay ambiente na abertura:',autoplayState);
+                const soundText=(await soundControl.innerText()).trim();
+                const soundLabel=await soundControl.getAttribute('aria-label');
+                if(soundText!=='Som do mar'||!['Pausar som do mar','Reproduzir som do mar'].includes(soundLabel||'')){console.log('Controle deve oferecer pausa/retomada, sem CTA de ativação',soundText,soundLabel);process.exitCode=1;}
+                const contrastReport=await page.evaluate(()=>{
+                  const luminance=rgb=>{const c=rgb.match(/[\\d.]+/g)?.slice(0,3).map(Number)||[0,0,0];const v=c.map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+                  const checks=[
+                    ['intro','.paa-intro-grid>div:nth-child(2)>p:not(.paa-kicker)',[246,243,235]],
+                    ['rooms','.paa-rooms-copy>div>p:not(.paa-kicker)',[255,255,255]],
+                    ['amenities','.paa-amenities small',[255,255,255]],
+                    ['gallery','.paa-gallery-heading>div:last-child',[240,238,231]],
+                    ['pet','.paa-pet-grid>div:last-child p:not(.paa-kicker)',[255,255,255]],
+                    ['faq','.paa-faq-list details p',[247,244,237]]
+                  ];
+                  return checks.flatMap(([name,selector,bg])=>{const el=document.querySelector(selector);if(!el)return[];const fg=luminance(getComputedStyle(el).color);const back=luminance('rgb('+bg.join(',')+')');return[{name,ratio:Number(((Math.max(fg,back)+.05)/(Math.min(fg,back)+.05)).toFixed(2))}];});
+                });
+                const lowContrast=contrastReport.filter(item=>item.ratio<4.5);
+                if(lowContrast.length){console.log('Contraste abaixo de WCAG AA:',JSON.stringify(lowContrast));process.exitCode=1;}
                 await ambient.evaluate(el=>el.pause());
                 await page.locator('.paa-scroll-note').click();
                 await page.waitForFunction(()=>{const audio=document.querySelector('.paa-ambient-audio');return audio instanceof HTMLAudioElement&&!audio.paused;},undefined,{timeout:8000}).catch(()=>{console.log('Primeiro gesto não ativou o som ambiente');process.exitCode=1;});
