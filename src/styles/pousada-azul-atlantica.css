@@ -185,11 +185,13 @@
   transform: translateY(18px) scale(.97);
   animation: paa-intro-brand-in .72s cubic-bezier(.2, .75, .25, 1) .12s both;
 }
-.paa-intro-splash__brand img {
+.paa-intro-splash__logo {
   display: block;
   width: min(220px, 54vw);
-  height: auto;
-  object-fit: contain;
+  height: min(118px, 28vw);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   filter: drop-shadow(0 14px 36px #00101f88);
 }
 .paa-intro-splash__brand span {
