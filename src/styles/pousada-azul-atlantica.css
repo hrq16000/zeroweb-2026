@@ -515,3 +515,18 @@
 @media(max-width:760px){
   .paa-cinematic-depth:before{top:23%;right:5%}
 }
+
+
+/* Keep the critical hero section and its copy out of generic scroll-reveal timelines.
+   Below-the-fold storytelling keeps its existing MotionReveal/Parallax behavior. */
+.portfolio-standard-shell[data-portfolio-slug="pousada-azul-atlantica"] .paa-page > main > section:first-of-type{
+  animation:none!important;
+  animation-timeline:auto!important;
+  animation-range:normal!important;
+}
+.portfolio-standard-shell[data-portfolio-slug="pousada-azul-atlantica"] .paa-page > main > section:first-of-type [data-motion="reveal"]{
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+  will-change:auto!important;
+}
