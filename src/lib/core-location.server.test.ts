@@ -1,4 +1,4 @@
-import {afterEach,describe,expect,it,vi} from "vitest";
+import {describe,expect,it,vi} from "vitest";
 import {
   resolveCoreGeoIntelligenceMunicipality,
   searchCoreGeoIntelligenceMunicipalityOptions,
@@ -15,7 +15,6 @@ const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{
   status,headers:{"content-type":"application/json"},
 });
 
-afterEach(()=>vi.unstubAllEnvs());
 
 describe("0WEB shared core location connector",()=>{
   it("stays local when the feature flag is disabled",async()=>{
