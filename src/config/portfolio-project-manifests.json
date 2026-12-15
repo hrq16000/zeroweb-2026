@@ -2858,7 +2858,67 @@
       ],
       "warnings": [],
       "lastUpdatedAt": "2026-12-15",
-      "ownerRequired": true
+      "ownerRequired": true,
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Fotografia da orla fornecida pelo operador, galeria da pousada e referência histórica Travelmyth de 2023."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "Orla vertical em perspectiva ao lado de título editorial em azul profundo",
+        "headerTreatment": "Marca da pousada, menu de âncoras e consulta de datas",
+        "sectionGraph": "orla → experiência → quartos → café → galeria → pet → mapa → dúvidas → reserva",
+        "contentOrder": [
+          "Praia do Morro",
+          "acomodações",
+          "café da manhã",
+          "fotos",
+          "pets",
+          "localização",
+          "FAQ",
+          "datas"
+        ],
+        "gridTopology": "Foto inclinada em coluna, mosaico fotográfico e perguntas expansíveis",
+        "mediaDistribution": "Vista da janela na abertura, galeria no meio da jornada",
+        "backgroundRhythm": "Azul oceano, áreas claras e retorno ao azul no fechamento",
+        "proofPlacement": "Travelmyth 2023 na seção pet friendly",
+        "ctaDistribution": "Datas no cabeçalho e consulta contextual de hospedagem no encerramento",
+        "navigationPattern": "Âncoras de estadia com menu compacto móvel",
+        "motionSignature": "Paralaxe da orla, entrada lateral da foto e elevação dos recortes da galeria",
+        "closingStructure": "Consulta de estadia antes do rodapé da pousada",
+        "roleGraph": [
+          "orientar na praia",
+          "apresentar hospedagem",
+          "mostrar café",
+          "confirmar condições para pets",
+          "planejar chegada",
+          "consultar datas"
+        ],
+        "mediaCadence": [
+          "orla vertical",
+          "galeria da pousada",
+          "marca no rodapé"
+        ],
+        "interactionLoci": [
+          "menu da pousada",
+          "modal de datas",
+          "FAQ expansível",
+          "mapa de chegada"
+        ],
+        "decisionAidPlacement": [
+          "distância do mar",
+          "inclusão de café",
+          "condições para pets",
+          "consulta de disponibilidade"
+        ],
+        "densityRhythm": [
+          "panorâmica",
+          "leitura curta",
+          "mosaico",
+          "perguntas",
+          "convite"
+        ],
+        "mobileCompositionStrategy": "Navegação recolhível, foto vertical da praia e ações do modal empilhadas"
+      }
     }
   }
 }
