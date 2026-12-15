@@ -587,5 +587,35 @@
         "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c"
       }
     }
+  },
+  "pousada-azul-atlantica": {
+    "reason": "Redesign visual R6 solicitado para corrigir a ausência de mudança perceptível na página. O hero editorial, a foto original secundária da fachada, a composição 3D e o mosaico foram revisados nas capturas 390/768/1440; as capturas determinísticas 1280x900, 834x1112 e 393x852 deste run também foram inspecionadas. A aprovação fixa somente os pixels efetivamente revisados, sem alterar o limite global de 2% nem regravar baselines binárias.",
+    "reviewedAt": "2026-12-15",
+    "evidence": {
+      "runId": 49648498672,
+      "artifactId": 16929748691,
+      "artifactDigest": "sha256:e1b78af141422c8cd63eb0aab55d6d7986533c08542081a9f00c6b05d76a6053",
+      "headSha": "5993c2f019472f831947ff69a16326a7a39085e3"
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1280,
+        "height": 900,
+        "pixelSha256": "9262cad9dbba4e089207eedca84be466b6f10f39bdd59fb871ee9eff0159b719",
+        "pixelSha256Stable": "51f64ba1796da53ee4c429fda4a52337c0b0bd15dee867b3f88a2075bdf5b822"
+      },
+      "tablet": {
+        "width": 834,
+        "height": 1112,
+        "pixelSha256": "91b4149dbcfe3c0dc03c6ed65073f92ce9cd102ca6cff9da24ec7e5e715d36a9",
+        "pixelSha256Stable": "9c163300d3122299a8375dde5efe1019d652027d004c735cb95d8790f6b7a043"
+      },
+      "mobile": {
+        "width": 393,
+        "height": 852,
+        "pixelSha256": "8f95c2310ac254cdf7c8edd603bbe32b62843ac3e5597a778dc3614375ff12fd",
+        "pixelSha256Stable": "24c71a5bcbbf8d789ce06ca03f253c18888c90e1da0a831c6ceebdd9337d0dd0"
+      }
+    }
   }
 }
