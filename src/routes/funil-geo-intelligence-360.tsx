@@ -559,10 +559,6 @@ function GeoIntelligenceFunnelPage() {
                 </li>
               ))}
             </ul>
-            <div className="border-t border-white/15 px-6 py-5">
-              <p className="text-sm font-bold text-emerald-200">Entregas verificáveis</p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">Ao concluir o projeto, você recebe o relatório das ações realizadas, status e links públicos disponíveis. A seleção de plataformas é alinhada conforme o segmento e as regras dos canais; não garantimos indexação, posição ou recomendação por IA.</p>
-            </div>
           </div>
         </aside>
       </main>
