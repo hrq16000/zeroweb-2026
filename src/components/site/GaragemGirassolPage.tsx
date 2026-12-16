@@ -9,7 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
@@ -37,6 +37,7 @@ export const garagemQuiz: PortfolioQuizConfig = {
 };
 
 function CTA({ children = "Consultar opções" }: { children?: ReactNode }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
       className="gg-cta-motion"
