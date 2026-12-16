@@ -4,6 +4,24 @@ import { mkdir, writeFile } from "node:fs/promises";
 const baseUrl = (process.env.POUSADA_LCP_BASE_URL || "http://127.0.0.1:5173").replace(/\/$/, "");
 const targetUrl = `${baseUrl}/portfolio/pousada-azul-atlantica?0web_preview=1`;
 const browser = await chromium.launch({ headless: true });
+
+// Warm the lazy route once before measuring. Vite dev may compile the route and
+// reconnect HMR after its first request; that can remount the shell seconds after
+// first paint and create a false late-LCP candidate in the diagnostic page.
+const warmupContext = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  reducedMotion: "no-preference",
+});
+try {
+  const warmup = await warmupContext.newPage();
+  await warmup.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 90000 });
+  await warmup.locator('.paa-page[data-interactive="true"]').waitFor({ state: "visible", timeout: 60000 });
+  await warmup.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  await warmup.waitForTimeout(1000);
+} finally {
+  await warmupContext.close();
+}
+
 const context = await browser.newContext({
   viewport: { width: 1440, height: 900 },
   reducedMotion: "no-preference",
