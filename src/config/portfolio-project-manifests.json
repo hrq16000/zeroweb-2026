@@ -3516,7 +3516,7 @@
         },
         "evidence": {
           "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
-            "src/components/site/TaperaVelhaPage.tsx: composição autoral, cardápio de pizzas, capítulo de almoço, FAQ e CTAs separados por canal.",
+            "src/components/site/TaperaVelhaPage.tsx: abertura cinematográfica autoral, cena 3D em três planos, cardápio de pizzas, capítulo de almoço, FAQ e CTAs separados por canal.",
             "src/components/portfolio/PortfolioStandardShell.tsx: share, prova factual, rodapé e funil flutuante compartilhados."
           ],
           "PORTFOLIO_ENTITY_GATE": [
@@ -3528,7 +3528,7 @@
           ],
           "PORTFOLIO_MEDIA_RICHNESS_GATE": [
             "docs/portfolio/media-plans/tapera-velha.json: marca original e fotografias de produtos do cardápio Saipos.",
-            "Dez imagens de combos e tamanhos distribuídas nas seções de produto; sem stock."
+            "Nove fotografias originais do cardápio Saipos espelhadas no Cloudinary em WebP responsivo e distribuídas nos capítulos de produto."
           ],
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
             "src/config/portfolio-discovery.json",
@@ -3548,25 +3548,26 @@
       "structuralContract": 1,
       "structuralSignature": {
         "segment": "restaurante e pizzaria local",
-        "layoutFamily": "catalogo-capacidades",
-        "heroFamily": "dual-product-poster",
-        "sectionRhythm": "two-act-menu-flow",
-        "proofStyle": "tenure-menu-proof",
-        "mediaNarrative": "menu-product-rail",
-        "ctaStyle": "dual-channel-order",
-        "motionProfile": "poster-reveal-stagger"
+        "layoutFamily": "local-de-bairro",
+        "heroFamily": "split-editorial",
+        "sectionRhythm": "long-scroll-immersive",
+        "proofStyle": "trust-bar",
+        "mediaNarrative": "photo-cards",
+        "ctaStyle": "post-proof",
+        "motionProfile": "cinematic-scroll-3d-depth"
       },
       "structuralOriginalityReview": {
         "approved": true,
         "reviewedAt": "2026-12-16",
-        "notes": "A composição articula masthead de marca, abertura editorial assimétrica com pôster de combos, trilho de tamanhos, história da casa, bebidas, capítulo de almoço, localização e FAQ. O percurso pizza/checkout Saipos e almoço/funil WhatsApp difere da parede de pôsteres e comanda da Delícias da Cami e do mosaico fotográfico da Pousada Azul Atlântica."
+        "notes": "A composição combina masthead de papel texturizado, hero assimétrico com foto real flutuante, cena 3D de três planos ligada ao scroll, trilho de tamanhos e capítulo independente de almoço. A gramática split-editorial/local-de-bairro, o ritmo long-scroll-immersive e a narrativa fotográfica em profundidade diferem da parede de cartazes/comanda da Delícias da Cami e do mosaico fotográfico da Pousada Azul Atlântica."
       },
       "compositionFingerprint": {
-        "heroGeometry": "asymmetric editorial split with a dominant menu poster and an original-brand masthead",
-        "headerTreatment": "compact black trattoria masthead with original circular crest, chapter anchors and direct Saipos action",
-        "sectionGraph": "brand-masthead > split-poster-hero > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
+        "heroGeometry": "asymmetric split editorial stage with floating real-pizza photography, a perspective poster and textured masthead",
+        "headerTreatment": "compressed paper-textured trattoria masthead with crest, chapter anchors and direct Saipos action",
+        "sectionGraph": "brand-masthead > split-poster-hero > 3d-cinematic-scene > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
         "contentOrder": [
           "brand-and-proposition",
+          "cinematic-scene",
           "pizza-combos",
           "pizza-sizes",
           "house-story",
@@ -3575,13 +3576,13 @@
           "locality",
           "faq"
         ],
-        "gridTopology": "asymmetric poster stage, four combo product panels, horizontal size rail and a separate lunch menu",
-        "mediaDistribution": "original circular logo plus real Saipos product photos distributed by combo and pizza-size chapters",
-        "backgroundRhythm": "cream masthead, dark poster hero, warm combo panels, deep-green pizza chapter, editorial house story, separate lunch chapter and dark close",
+        "gridTopology": "three-plane 3D photographic stage, asymmetrical combo panels and horizontal pizza-size rail",
+        "mediaDistribution": "real menu photography in floating hero layer, three-plane scroll scene and product chapters; original logo; no stock imagery",
+        "backgroundRhythm": "textured cream masthead, dark poster stage, deep-green cinematic scene, warm product chapters, editorial house story, separate lunch chapter and dark local close",
         "proofPlacement": "tenure since 2021, supplied promotional menu and verified address; no customer-rating claim",
         "ctaDistribution": "Saipos checkout for pizza; contextual quiz for lunch and questions; shared floating CTA appears after the hero and poster leave view; permanent 0WEB side tab remains visible",
         "navigationPattern": "compact trattoria masthead with anchors for combos, pizzas, lunch and location",
-        "motionSignature": "short brand entrance, poster reveal, staggered product entrances and restrained section transitions",
+        "motionSignature": "cinematic scroll-driven 3D parallax across three photographic planes, film grain, floating product media and tactile depth hovers",
         "closingStructure": "local address, social profiles and factual FAQ before the shared 0WEB footer",
         "roleGraph": [
           "orient visitors between pizza and lunch",
@@ -3592,7 +3593,9 @@
           "start the appropriate order funnel"
         ],
         "mediaCadence": [
-          "original circular crest",
+          "original crest",
+          "floating real pizza photograph",
+          "three-plane 3D menu scene",
           "four combo product photos",
           "five pizza-size photos",
           "typographic lunch menu",
@@ -3612,13 +3615,14 @@
           "address and map"
         ],
         "densityRhythm": [
-          "brand-led opening",
+          "cinematic brand opening",
+          "three-plane scroll scene",
           "high-impact product comparison",
           "spacious house story",
           "scannable lunch menu",
           "calm local close"
         ],
-        "mobileCompositionStrategy": "compact header and undistorted 70px circular logo; one-column hero and product cards; permanent 16px 0WEB side tab stays within the mobile gutter; floating funnel hides while hero and poster remain visible"
+        "mobileCompositionStrategy": "vertical cinematic hero with floating pizza photo; stacked three-plane scene with controlled 3D depth; compact chapter cards; no horizontal overflow; reduced-motion fallback"
       },
       "contentFacts": {
         "ownSourcedContent": true,

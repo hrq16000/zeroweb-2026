@@ -19,7 +19,7 @@
     },
     "VISUAL_COMPOSITION": {
       "status": "PASS",
-      "notes": "Masthead editorial de marca, hero assimétrico com pôster, parede de combos, trilho de tamanhos e capítulo de almoço."
+      "notes": "Masthead texturizado, hero editorial assimétrico com fotografia real flutuante e cena cinematográfica 3D com três planos em parallax."
     },
     "ORIGINALITY": {
       "status": "PASS",
@@ -63,19 +63,19 @@
     },
     "VISUAL_RHYTHM": {
       "status": "PASS",
-      "notes": "Papel creme, palco escuro, capítulos de produto, história da casa, bebidas, almoço e fechamento local alternam por função."
+      "notes": "Rolagem longa imersiva com abertura em camadas, cena 3D dedicada, capítulos de produto e segunda jornada de almoço."
     },
     "MEDIA_NARRATIVE": {
       "status": "PASS",
-      "notes": "Logo original abre a narrativa; fotos de combos e tamanhos comprovam os produtos; o almoço é tratado como segunda jornada."
+      "notes": "Nove imagens originais do cardápio servidas em WebP responsivo; fotografia real no hero, cena 3D e capítulos de produto."
     },
     "SECTION_VARIETY": {
       "status": "PASS",
-      "notes": "Masthead, hero poster, combos, tamanhos, história, bebidas, menu de almoço, sabores, localização, FAQ e fechamento."
+      "notes": "Masthead, hero em perspectiva, cena cinematográfica 3D, combos, tamanhos, história, bebidas, almoço, localização, FAQ e fechamento."
     },
     "SIGNATURE_MOMENTS": {
       "status": "PASS",
-      "notes": "Pôster editorial de quatro combos, trilho de cinco tamanhos e capítulo de almoço independente."
+      "notes": "Fotografia real flutuante na abertura, cena de três planos com scroll 3D e capítulo de almoço com narrativa própria."
     },
     "PROOF_DENSITY": {
       "status": "PASS",
@@ -87,7 +87,7 @@
     },
     "MOTION_DESIGN": {
       "status": "PASS",
-      "notes": "Motion expressivo e contextual em CSS/Shared Motion, reveals escalonados e fallback reduced-motion."
+      "notes": "Cinematic Motion 360° com scroll-driven 3D, paralaxe em três planos, textura de película, microinterações e reduced-motion."
     }
   },
   "hero": {
@@ -144,20 +144,20 @@
   "p0": [],
   "motion": {
     "profile": {
-      "intensity": "EXPRESSIVE",
-      "personality": "Trattoria editorial de bairro",
-      "entrance": "Entrada curta da marca e revelação do pôster de combos.",
-      "scroll": "Reveals escalonados por capítulo, sem parallax obrigatório.",
-      "hover": "Elevação discreta e foco cobre nos cartões de produto.",
+      "intensity": "IMMERSIVE",
+      "personality": "Trattoria cinematográfica de bairro",
+      "entrance": "Masthead de papel texturizado, cartaz em perspectiva e fotografia real flutuante no primeiro impacto.",
+      "scroll": "Cena 3D de três planos fotográficos com parallax vinculado ao scroll; capítulos revelados em profundidade.",
+      "hover": "Cartões de produto com perspectiva, elevação e profundidade de imagem.",
       "typography": "Playfair Display para narrativa e Oswald para cardápio/preços.",
-      "media": "Fotografias reais do menu Saipos em capítulos de combos e tamanhos.",
-      "transitions": "CSS transform/opacity e MotionReveal compartilhado.",
+      "media": "Nove imagens originais do cardápio servidas em WebP responsivo pelo Cloudinary.",
+      "transitions": "CSS nativo com scroll timelines, transforms 3D e reveals compartilhados.",
       "signatureEffects": [
-        "Pôster de combos em moldura",
-        "Trilho de tamanhos de pizza",
-        "Capítulo duplo pizzaria/almoço"
+        "Fotografia real flutuante em primeiro plano",
+        "Cena de três planos com parallax 3D ligado ao scroll",
+        "Textura de película e progresso cinematográfico"
       ],
-      "reducedMotionStrategy": "prefers-reduced-motion reduz transições e mantém todo o conteúdo visível."
+      "reducedMotionStrategy": "prefers-reduced-motion desativa deslocamentos e preserva integralmente conteúdo, imagens e navegação."
     },
     "gate": {
       "motionProfileDefined": {
@@ -214,34 +214,34 @@
       }
     },
     "qualityProfile": {
-      "motionIntensity": "EXPRESSIVE",
-      "motionPurpose": "Revelar o pôster e orientar a escolha entre pizza e almoço.",
-      "interactionDensity": "Média; navegação por capítulos, cardápio externo e quiz contextual.",
-      "scrollExperience": "Reveals pontuais com leitura contínua e sem bloqueio.",
-      "microinteractionQuality": "Feedback de foco/hover nos cards e estados de abertura do funil.",
-      "reducedMotionCoverage": "prefers-reduced-motion mantém conteúdo e reduz animação.",
-      "motionPerformance": "CSS nativo e primitives compartilhados; sem biblioteca 3D adicional."
+      "motionIntensity": "IMMERSIVE",
+      "motionPurpose": "Criar uma experiência de restaurante própria, com presença fotográfica, profundidade e narrativa de scroll.",
+      "interactionDensity": "Média-alta; capítulos, cards com perspectiva, checkout Saipos e quiz contextual de almoço.",
+      "scrollExperience": "Scroll narrativo com parallax 3D em três planos, sem bloquear leitura nem navegação.",
+      "microinteractionQuality": "Hover de profundidade, foco cobre, fotografia flutuante e feedback nos CTAs.",
+      "reducedMotionCoverage": "prefers-reduced-motion mantém o conteúdo e reduz transformações/loops.",
+      "motionPerformance": "CSS nativo, Cloudinary WebP e srcset responsivo; sem biblioteca 3D adicional."
     }
   },
   "autonomy": {
     "identity": {
       "decision": "REAL_LOGO",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_666/f_auto/q_auto/v1797386493/tapera-velha-logo-official",
       "provenance": "OWNER_SUPPLIED"
     },
     "aboveTheFold": {
       "status": "PASS",
-      "notes": "Marca original, headline local e CTA para cardápio/funil aparecem na primeira dobra."
+      "notes": "Marca original, headline local, CTA de pedido e fotografia real em perspectiva aparecem na abertura cinematográfica."
     },
     "heroMedia": {
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
-      "strategy": "Pôster promocional com fotografias reais do cardápio Saipos."
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_666/f_auto/q_auto/v1797386493/tapera-velha-logo-official",
+      "strategy": "Fotografia real de pizza em primeiro plano, cartaz promocional em perspectiva e cena 3D de produtos em três planos."
     },
     "motionPresence": {
       "state": "MOTION_IMPLEMENTED",
       "evidence": [
-        "TaperaVelhaPage.tsx: MotionFirstPaint, MotionReveal e PortfolioCompositionRoot.",
-        "tapera-velha.css: reveals, transições e prefers-reduced-motion."
+        "TaperaVelhaPage.tsx: MotionFirstPaint, MotionReveal, PortfolioCompositionRoot e cena 3D com três planos fotográficos.",
+        "tapera-velha.css: scroll timelines, parallax 3D, textura de película, perspectiva, hover e prefers-reduced-motion."
       ]
     },
     "floatingConversion": {

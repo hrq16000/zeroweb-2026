@@ -20,7 +20,7 @@ const taperaImageSrcSet = (publicId: string, version: number, widths: number[]) 
   widths.map((width) => `${taperaImageUrl(publicId, version, width)} ${width}w`).join(", ");
 const BRAND_LOGO_PUBLIC_ID = "tapera-velha-logo-official";
 const BRAND_LOGO_VERSION = 1797386493;
-const BRAND_LOGO_URL = taperaImageUrl(BRAND_LOGO_PUBLIC_ID, BRAND_LOGO_VERSION, 666);
+const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_666/f_auto/q_auto/v1797386493/tapera-velha-logo-official";
 const BRAND_LOGO_SRCSET = taperaImageSrcSet(BRAND_LOGO_PUBLIC_ID, BRAND_LOGO_VERSION, [180, 360, 666]);
 
 const quizConfig: PortfolioQuizConfig = {
@@ -61,16 +61,16 @@ const taperaComposition: PortfolioComposition = {
     signatureMoments: ["Abertura cinematográfica com cartaz em perspectiva, fotografia real flutuante e textura de impressão.", "Cena editorial 3D com três planos fotográficos que atravessam o scroll em parallax.", "Capítulos de combos, tamanhos e almoço com movimento próprio, profundidade e composição exclusiva."],
     compositionFingerprint: {
       heroGeometry: "poster-led editorial board with a dominant promotional panel and compact brand masthead",
-      headerTreatment: "compact trattoria masthead integrated into the poster language",
-      sectionGraph: "poster-opening > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
+      headerTreatment: "compressed paper-textured trattoria masthead with a crest, chapter anchors and a direct Saipos action",
+      sectionGraph: "brand-masthead > split-poster-hero > 3d-cinematic-scene > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
       contentOrder: ["pizza-combos-first", "sizes-second", "story-and-drinks", "lunch-as-second-business-line", "local-close"],
-      gridTopology: "asymmetric combo wall plus horizontal pizza-size rail; no repeated generic three-column card grid",
-      mediaDistribution: "real menu photography concentrated in product chapters; original logo in hero; no stock imagery",
+      gridTopology: "three-plane 3D photographic stage, asymmetrical combo panels and a horizontal pizza-size rail; no generic three-column card grid",
+      mediaDistribution: "real menu photography in the floating hero layer, three-plane scroll scene and product chapters; original logo; no stock imagery",
       backgroundRhythm: "cream-paper, deep-green, tomato-red and dark-wood chapters alternate by content role",
       proofPlacement: "tenure, promotional menu and locality in the factual proof strip; no customer-rating claim",
       ctaDistribution: "Saipos checkout for pizza; contextual quiz in lunch chapter; persistent shell CTA",
       navigationPattern: "compact anchor masthead with chapter-specific navigation",
-      motionSignature: "poster-first reveal, staggered product entrances and restrained scroll transitions",
+      motionSignature: "cinematic scroll-driven 3D parallax across three photographic planes, film grain, floating product media and tactile depth hovers",
       closingStructure: "locality and FAQ close the story before the shared institutional footer",
     },
   },
