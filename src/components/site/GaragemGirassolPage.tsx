@@ -41,7 +41,9 @@ function CTA({ children = "Consultar opções" }: { children?: ReactNode }) {
   return (
     <motion.div
       className="gg-cta-motion"
-      whileHover={{ y: -2 }}\n      whileTap={{ y: 1 }}\n      transition={{ type: "spring", stiffness: 280, damping: 22 }}
+      whileHover={reduceMotion ? undefined : { y: -2 }}
+      whileTap={reduceMotion ? undefined : { y: 1 }}
+      transition={{ type: "spring", stiffness: 280, damping: 22 }}
     >
     <PortfolioCTAQuiz
       clientKey="garagem-girassol"
