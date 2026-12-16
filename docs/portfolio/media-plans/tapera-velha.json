@@ -1,37 +1,32 @@
 {
   "slug": "tapera-velha",
-  "policy": "Mídia oficial publicada em CDN; imagens de produto carregadas do cardápio oficial Saipos. Materiais enviados pelo operador foram usados como referência de identidade e conteúdo.",
+  "policy": "Marca e mídia comercial organizadas por linha de negócio; Saipos é checkout da pizzaria e WhatsApp é canal do almoço.",
   "assets": [
     {
       "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
-      "source": "OFFICIAL_CLIENT_SITE",
+      "source": "STARTLOCAL_OFFICIAL_SITE",
       "role": "logo oficial, cabeçalho, selo e social preview"
     },
     {
       "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg",
-      "source": "OFFICIAL_SAIPOS_MENU",
-      "role": "imagem de combo"
+      "source": "SAIPOS_MENU",
+      "role": "fotografia de pizza/combos"
     },
     {
       "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1c0ae909ab4e4e99c1e004e4bc5e44ea.jpeg",
-      "source": "OFFICIAL_SAIPOS_MENU",
-      "role": "imagem de pizza"
+      "source": "SAIPOS_MENU",
+      "role": "fotografia de pizza"
     },
     {
       "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg",
-      "source": "OFFICIAL_SAIPOS_MENU",
-      "role": "imagem de pizza grande"
-    },
-    {
-      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/be437b9d30de6d5aa9c3c49f36ece9fc.jpeg",
-      "source": "OFFICIAL_SAIPOS_MENU",
-      "role": "imagem de pizza Big"
+      "source": "SAIPOS_MENU",
+      "role": "fotografia de pizza grande"
     }
   ],
   "ownerSuppliedReferences": [
     {
       "asset": "logo circular",
-      "usage": "logo original reproduzido a partir do site oficial"
+      "usage": "marca original; logo oficial também hospedado em Cloudinary"
     },
     {
       "asset": "banner casa/pinheiros",
@@ -39,17 +34,31 @@
     },
     {
       "asset": "pôster promocional",
-      "usage": "ofertas e preços transcritos para composição HTML acessível"
+      "usage": "preços, peças, composição e adicionais transcritos para HTML acessível"
     },
     {
       "asset": "fachada",
-      "usage": "referência de identidade e endereço; não apresentada como fotografia hospedada"
+      "usage": "referência visual e validação do endereço"
     },
     {
       "asset": "selo restaurante",
       "usage": "direção de arte da identidade"
     }
   ],
-  "responsive": "390/768/1440; PortfolioImage; lazy loading abaixo da dobra; logo prioritário.",
-  "rights": "Logo hospedado no site complementar oficial do cliente; imagens de produtos do cardápio Saipos; materiais de marca enviados pelo operador."
+  "sourceSites": [
+    {
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "purpose": "cardápio e checkout de pizzas"
+    },
+    {
+      "url": "https://taperavelha.startlocal.site/",
+      "purpose": "menu de almoço, marmitex, buffet, horário e perfil social do restaurante"
+    },
+    {
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "purpose": "localização Google Maps"
+    }
+  ],
+  "responsive": "390/768/1440; imagem de marca prioritária; fotos de produto lazy-loaded abaixo da dobra.",
+  "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte."
 }

@@ -265,5 +265,123 @@
     "Página oficial Saipos consultada em 16/12/2026.",
     "Ficha pública local consultada em 16/12/2026.",
     "Imagens e materiais visuais enviados pelo operador."
-  ]
+  ],
+  "businessName": "Tapera Velha Restaurante & Pizzaria",
+  "siteInspection": {
+    "saipos": {
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "purpose": "Cardápio e checkout oficial da pizzaria",
+      "finding": "O crawler não expôs os itens dinâmicos na inspeção; por isso, preços individuais de pizza e bebidas não são afirmados como confirmados."
+    },
+    "startlocal": {
+      "url": "https://taperavelha.startlocal.site/",
+      "purpose": "Site complementar do restaurante",
+      "findings": [
+        "Comida caseira",
+        "Marmitex simples P/M/G",
+        "Feijoada P/M/G",
+        "Buffet por quilo",
+        "Buffet livre",
+        "Atendimento de almoço: segunda a sexta 10h30–14h; sábado 11h–14h30",
+        "Instagram @taperavelha10"
+      ]
+    },
+    "google": {
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "purpose": "Localização Google Maps"
+    }
+  },
+  "businessLines": [
+    {
+      "name": "Pizzaria",
+      "orderChannel": "Saipos",
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "products": [
+        "Pizza Individual",
+        "Pizza Média",
+        "Pizza Grande",
+        "Pizza Big",
+        "Pizza Giga",
+        "Combo Médio",
+        "Combo Grande",
+        "Combo Big",
+        "Combo Giga"
+      ]
+    },
+    {
+      "name": "Restaurante",
+      "orderChannel": "WhatsApp",
+      "url": "https://wa.me/5541987834439",
+      "products": [
+        "Marmitex Simples P/M/G",
+        "Feijoada P/M/G",
+        "Buffet por quilo",
+        "Buffet livre"
+      ],
+      "lunchHours": "Segunda a sexta 10h30–14h; sábado 11h–14h30"
+    }
+  ],
+  "contacts": {
+    "whatsapp": "5541987834439",
+    "phone": "+55 41 99815-5374",
+    "instagramPizzeria": "@pizzariataperavelhaa",
+    "instagramRestaurant": "@taperavelha10",
+    "owner": "@natalybatistta"
+  },
+  "menuFacts": {
+    "combos": [
+      {
+        "name": "Médio",
+        "pieces": 6,
+        "originalPrice": "79.90",
+        "promoPrice": "71.91",
+        "discount": "10%",
+        "includes": [
+          "pizza média",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Grande",
+        "pieces": 8,
+        "originalPrice": "89.90",
+        "promoPrice": "80.91",
+        "discount": "10%",
+        "includes": [
+          "pizza grande",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Big",
+        "pieces": 12,
+        "originalPrice": "99.90",
+        "promoPrice": "89.91",
+        "discount": "10%",
+        "includes": [
+          "pizza Big",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Giga",
+        "pieces": 16,
+        "originalPrice": "119.90",
+        "promoPrice": "107.91",
+        "discount": "10%",
+        "includes": [
+          "pizza Giga",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      }
+    ],
+    "extras": {
+      "saboresEspeciais": "+R$ 10,00",
+      "saboresSuperEspeciais": "+R$ 20,00"
+    }
+  }
 }
