@@ -30,9 +30,9 @@ A opção escolhida diferencia-se pela geometria radial e pela fotografia suspen
 
 ### Referências Astro Themes — princípios isolados, sem adoção de template
 - https://astro.build/themes/ como galeria de repertório, não base visual.
-- Nova Quinn: perspectiva e resposta ao scroll como técnica, não como layout.
-- Mio Kain: ritmo de mídia e tipografia em movimento, sem copiar a parede de imagens.
-- Zutra Cinematic: textura e transições de câmera como princípios técnicos, sem reproduzir sua estética.
+- Nova Quinn (https://astro.build/themes/details/nova-quinn-creative-portfolio-template/): perspectiva e resposta ao scroll como técnica, não como layout.
+- Mio Kain (https://astro.build/themes/details/mio-kain-playful-creative-portfolio-theme/): ritmo de mídia e tipografia em movimento, sem copiar a parede de imagens.
+- Zutra Cinematic (https://astro.build/themes/details/zutra-cinematic-astro-6-portfolio-template-for-visual-creators/): textura e transições de câmera como princípios técnicos, sem reproduzir sua estética.
 
 ### Experiência e movimento
 - Hero em composição assimétrica com fotografia original da fachada, halo radial em perspectiva e dois cartazes reais em planos separados.
