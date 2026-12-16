@@ -10,7 +10,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: 0;
   background: var(--gg-paper);
   color: var(--gg-ink);
   font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -204,7 +204,9 @@
   font-weight: 800;
   letter-spacing: .18em;
 }
+
 .gg-photo-stage {
+  isolation: isolate;
   position: absolute;
   z-index: 2;
   top: 13%;
@@ -557,27 +559,6 @@
 .gg-faq-item[open] summary svg { transform: rotate(180deg); }
 .gg-faq-item p { max-width: 64ch; margin: 0; padding: 0 2rem 1.3rem 0; color: #624b32; font-size: .88rem; line-height: 1.8; }
 
-.gg-floater {
-  position: fixed;
-  right: max(1.2rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  filter: drop-shadow(0 14px 28px #160d0b70);
-}
-.gg-floater .gg-button { min-width: 190px; }
-.gg-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem clamp(1.2rem, 5vw, 4.5rem);
-  background: var(--gg-ink);
-  color: #d8c29b;
-  font-size: .61rem;
-  font-weight: 800;
-  letter-spacing: .13em;
-}
-.gg-credit-link { color: var(--gg-sun); text-decoration: underline !important; text-underline-offset: .25em; }
 
 @keyframes gg-hero-depth {
   from { transform: perspective(1400px) rotateY(-12deg) rotateX(3deg) rotateZ(1.2deg) translate3d(0,0,55px) scale(1); }
@@ -643,7 +624,7 @@
 }
 
 @media (max-width: 700px) {
-  .gg-page { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .gg-page { padding-bottom: 0; }
   .gg-header { min-height: 76px; padding: .75rem 1rem; }
   .gg-brand img { width: 42px; height: 42px; }
   .gg-brand small { font-size: .48rem; letter-spacing: .09em; }
@@ -687,9 +668,6 @@
   .gg-faq { grid-template-columns: 1fr; gap: 1rem; padding: 3.5rem 1.2rem; }
   .gg-faq h2 { font-size: clamp(2.7rem, 11vw, 4rem); }
   .gg-faq-item summary { font-size: .84rem; }
-  .gg-floater { right: .65rem; left: .65rem; bottom: max(.6rem, env(safe-area-inset-bottom)); }
-  .gg-floater .gg-button { width: 100%; min-height: 52px; }
-  .gg-footer { flex-direction: column; align-items: flex-start; padding: 1.4rem 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
