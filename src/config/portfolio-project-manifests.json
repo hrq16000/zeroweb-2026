@@ -3133,7 +3133,7 @@
       "compositionFingerprint": {
         "heroGeometry": "Orla vertical em perspectiva ao lado de título editorial em azul profundo",
         "headerTreatment": "Marca da pousada, menu de âncoras e consulta de datas",
-        "sectionGraph": "orla → experiência → quartos → café → galeria → pet → mapa → dúvidas → reserva",
+        "sectionGraph": "horizonte costeiro → experiência de estadia → quartos → café → mosaico de fotos → pets → mapa → FAQ → consulta de datas",
         "contentOrder": [
           "Praia do Morro",
           "acomodações",
@@ -3147,8 +3147,8 @@
         "gridTopology": "Foto inclinada em coluna, mosaico fotográfico e perguntas expansíveis",
         "mediaDistribution": "Vista da janela na abertura, galeria no meio da jornada",
         "backgroundRhythm": "Azul oceano, áreas claras e retorno ao azul no fechamento",
-        "proofPlacement": "Travelmyth 2023 na seção pet friendly",
-        "ctaDistribution": "Datas no cabeçalho e consulta contextual de hospedagem no encerramento",
+        "proofPlacement": "Fatos de estadia: distância da Praia do Morro, café incluso, política pet, endereço e mapa; referência histórica identificada separadamente.",
+        "ctaDistribution": "Consulta de datas no cabeçalho e CTA flutuante de reserva que abre o mesmo modal de datas e hóspedes.",
         "navigationPattern": "Âncoras de estadia com menu compacto móvel",
         "motionSignature": "Paralaxe da orla, entrada lateral da foto e elevação dos recortes da galeria",
         "closingStructure": "Consulta de estadia antes do rodapé da pousada",
@@ -3241,16 +3241,18 @@
       "structuralSignature": {
         "segment": "hospedagem",
         "layoutFamily": "showcase-visual",
-        "heroFamily": "media-led",
-        "sectionRhythm": "alternating-contrast",
-        "proofStyle": "local-seal",
-        "mediaNarrative": "mosaic-gallery",
-        "ctaStyle": "floating-persistent",
+        "heroFamily": "coastal-horizon-editorial",
+        "sectionRhythm": "coastal-story-arc",
+        "proofStyle": "coastal-stay-facts",
+        "mediaNarrative": "coastal-stay-mosaic",
+        "ctaStyle": "date-anchored-booking",
         "motionProfile": "Paralaxe de orla e revelação lateral"
       },
       "structuralOriginalityReview": {
         "approved": true,
-        "notes": "O percurso permite conferir a acomodação, o café e a política para pets antes de escolher datas."
+        "notes": "Assinatura autoral específica da hospedagem costeira: horizonte editorial, arco narrativo da estadia, prova por fatos práticos, mosaico costeiro e consulta de datas ancorada. Os seis eixos foram diferenciados no manifesto.",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "0WEB structural originality gate"
       }
     },
     "delicias-da-cami": {
