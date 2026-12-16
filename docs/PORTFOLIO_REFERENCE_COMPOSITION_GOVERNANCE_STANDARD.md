@@ -566,3 +566,17 @@ actual user intent, segment, verified facts and operational source of truth.
 A static portfolio, editorial page or lead campaign must not receive a cart
 merely because the pattern exists. Keep every site's silhouette, brand, media,
 copy and interaction specific.
+
+
+## 17. Astro Themes — galeria de repertório, nunca base de composição
+
+O catálogo oficial https://astro.build/themes/ é uma galeria de muitos temas e experiências independentes. Deve ser explorado como biblioteca de possibilidades técnicas e expressivas, não como um único design nem como autorização para instalar/adotar um template.
+
+Exemplos consultados em 16/12/2026:
+- Nova Quinn: cubo/perspectiva e resposta ao scroll; extrair a ideia de profundidade, não a geometria ou o layout.
+- Mio Kain: cadência de imagens e tipografia em movimento; extrair ritmo, não a parede de mídia.
+- Zutra Cinematic: textura de película e transições de câmera; extrair princípios de textura e montagem, não a identidade visual.
+
+Para cada projeto, comparar vários temas, separar técnicas de composição, selecionar somente princípios compatíveis com a entidade e criar uma linguagem nova. Não importar nem reproduzir a sequência, paleta, hero, grid, tipografia, navegação, assets ou assinatura de qualquer tema.
+
+O resultado deve continuar passando pelo No-Brand Test: removidos nome, logo, cores e fotografias, a estrutura e a jornada ainda precisam ser reconhecíveis como uma concepção independente. A biblioteca amplia o repertório; nunca reduz a diversidade.
