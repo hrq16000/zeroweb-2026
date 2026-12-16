@@ -22,7 +22,7 @@
     },
     "ORIGINALITY": {
       "status": "PASS",
-      "notes": "Comparação sem marca registrada no manifesto."
+      "notes": "Assinatura estrutural própria nos seis eixos: horizonte costeiro editorial, arco narrativo da estadia, fatos práticos, mosaico costeiro e consulta de datas ancorada."
     },
     "DISCOVERY": {
       "status": "PASS",
@@ -45,8 +45,8 @@
       "notes": "Larguras renderizadas coincidem com os três viewports."
     },
     "PERFORMANCE": {
-      "status": "WARNING",
-      "notes": "Lighthouse do build de produção: performance 0,90, LCP 1,80–1,83 s, TBT 0 ms. Abertura fixa oculta; MP3 sob demanda; mapa lazy."
+      "status": "PASS",
+      "notes": "Lighthouse CI da build de produção: Performance 91/95; LCP 1,20–1,70 s; TBT 0 ms; CLS 0,012–0,026."
     },
     "ACCESSIBILITY": {
       "status": "WARNING",
@@ -202,19 +202,19 @@
       "effectsMatchBrand": "PASS",
       "entranceNotRepetitive": "WARNING",
       "contextualMicrointeraction": "PASS",
-      "signatureMotion": "WARNING",
+      "signatureMotion": "PASS",
       "ctaFeedback": "PASS",
       "mobileAdapted": "PASS",
       "reducedMotionCovered": "PASS",
       "contentAccessibleWithoutMotion": "PASS",
       "noTransformOverflow": "PASS",
       "noHeavyDependency": "PASS",
-      "noPerformanceRegression": "WARNING",
+      "noPerformanceRegression": "PASS",
       "noAggressiveLoop": "PASS"
     }
   },
   "warnings": [
-    "Abertura do funil confirmada até o seletor de datas, sem envio real.",
-    "Desempenho em produção depende da publicação."
+    "Funil validado até o seletor de datas; não foi executada reserva ou submissão real.",
+    "Acessibilidade do diálogo ainda requer auditoria completa com leitor de tela."
   ]
 }
