@@ -9,6 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
 import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
@@ -37,6 +38,10 @@ export const garagemQuiz: PortfolioQuizConfig = {
 
 function CTA({ children = "Consultar opções" }: { children?: ReactNode }) {
   return (
+    <motion.div
+      className="gg-cta-motion"
+      whileHover={{ y: -2 }}\n      whileTap={{ y: 1 }}\n      transition={{ type: "spring", stiffness: 280, damping: 22 }}
+    >
     <PortfolioCTAQuiz
       clientKey="garagem-girassol"
       studioName="Garagem & Girassol"
@@ -50,6 +55,7 @@ function CTA({ children = "Consultar opções" }: { children?: ReactNode }) {
       <span>{children}</span>
       <ArrowUpRight size={17} aria-hidden="true" />
     </PortfolioCTAQuiz>
+    </motion.div>
   );
 }
 
