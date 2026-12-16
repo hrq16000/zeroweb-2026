@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
+import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import type { PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
 import "./garagem-girassol.css";
@@ -347,6 +348,7 @@ export function GaragemGirassolPage() {
         </section>
       </main>
 
+      <footer><PortfolioHostCredit linkClassName="gg-credit-link" /></footer>
     </div>
   );
 }
