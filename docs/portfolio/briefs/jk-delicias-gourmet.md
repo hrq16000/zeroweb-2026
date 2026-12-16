@@ -39,3 +39,37 @@
 - QA local com versões do lockfile: build standalone; 4 testes unitários / 18 asserções; Playwright em 390/768/1440 px (cópia real, FAQ expansível, links, cabeçalho aderente, retorno ao topo, 23 itens, busca, quantidade, subtotal R$ 32,50, reload, entrega, consentimento e handoff interceptado). Sem overflow horizontal ou erros de página. Nenhuma mensagem fictícia enviada.
 - Rollback: preservar deployment de produção anterior dpl_HZqbzHZ6PKETcvmRo9t63tsBoeXG. Publicação somente no projeto JK; não alterar DNS ou host central.
 - Correção de acessibilidade descoberta pela regressão integrada desktop: rótulos de acréscimo/remoção na cesta agora indicam o contexto "na cesta"; os controles da prateleira permanecem identificáveis de forma única. QA local estendido para selecionar duas unidades na prateleira desktop e removê-las pela comanda, sem tocar no subtotal final.
+
+
+## Direção autoral R2 — Da fornada à sua mesa (16/12/2026)
+
+**Estado:** em implementação autorizada pelo responsável. A composição preserva o cardápio e a jornada de pedido existentes.
+
+### Conceito próprio
+A experiência começa dentro da luz quente de um forno: close documental de pão, textura de farinha e papel de comanda. O pão surge em um díptico 3D com máscara reversível ao scroll; a cena desemboca em prateleiras por categoria e em uma comanda sempre acessível. A composição é editorial e tátil, sem adotar o halo floral, os cartazes suspensos ou a geometria de capítulos da Garagem.
+
+### Três hipóteses criativas avaliadas
+1. **Fornada em perspectiva (escolhida):** abertura de forno em full bleed, díptico 3D do pão, prateleiras e comanda persistente.
+2. **Caderno de receitas:** sequência vertical de fichas editoriais e fotografias documentais, com busca como índice.
+3. **Balcão de encomendas:** cena frontal de balcão com comanda lateral e cartões de categoria em camadas.
+A opção escolhida conecta a fotografia real de pão ao fluxo de pedido sem alterar a lógica comercial.
+
+### Referências Astro Themes — princípios isolados, sem adoção de template
+- https://astro.build/themes/ é biblioteca de projetos variados; não é um design único a copiar.
+- Zutra Cinematic: granulação e tratamento de câmera como técnica.
+- Nova Quinn: profundidade e scroll como linguagem de movimento, sem copiar sua geometria.
+- Mio Kain: ritmo entre mídia e tipografia, sem replicar a composição.
+
+### Experiência e movimento
+- Abertura com foto real fornecida, luz de forno, vinheta quente e camada de textura CSS.
+- Díptico do pão com perspectiva 3D, translateZ e máscara reversível vinculada ao scroll.
+- Prateleiras de produtos mantêm busca, categorias, quantidades, preços e cesta; a profundidade é subordinada à seleção.
+- Microinterações nos controles e feedback da comanda; sem animação que bloqueie acesso ao cardápio.
+- Mobile reduz tilt e remove sticky prolongado; cesta e revisão permanecem acessíveis.
+- Reduced-motion desliga timelines e transforms, mantendo catálogo e pedido totalmente funcionais.
+
+### Guardrails factuais e comerciais
+Preservar 23 variações e preços recebidos, busca tolerante a acentos, filtros, quantidades, subtotal, persistência local da cesta, revisão, consentimento e handoff assistido à JK. Não inventar ingredientes, estoque, frete, prazo, pagamento ou confirmação automática. Não converter o fluxo em checkout transacional.
+
+### Fingerprint autoral
+oven-light-opening | bread-diptych-3d-reveal | flour-grain-texture | category-shelves | persistent-order-receipt | review-dialog | assisted-handoff.
