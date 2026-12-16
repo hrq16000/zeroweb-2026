@@ -297,7 +297,7 @@ export function PousadaAzulAtlanticaPage(){
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
   return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
-    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="auto" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
+    <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="none" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
       <a href="#inicio" className="paa-brand" aria-label="Pousada Azul Atlântica — início"><img loading="lazy" decoding="async" width="195" height="105" src={LOGO} alt=""/><span><strong>Azul Atlântica</strong><small>Praia do Morro · Guarapari</small></span></a>
