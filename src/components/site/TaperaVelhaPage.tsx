@@ -10,7 +10,7 @@ const LEGACY_URL = "https://taperavelha.startlocal.site/";
 const INSTAGRAM_URL = "https://www.instagram.com/pizzariataperavelhaa/";
 const OWNER_URL = "https://www.instagram.com/natalybatistta/";
 const WHATSAPP_URL = "/r/whatsapp/tapera-velha";
-const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386225/tapera-velha-logo.webp";
+const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png";
 
 const COMBOS = [
   { name:"Combo Médio", slices:"6 pedaços", oldPrice:"R$ 79,90", price:"R$ 71,91", description:"Pizza média + broto doce + refrigerante 2L.", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg" },
