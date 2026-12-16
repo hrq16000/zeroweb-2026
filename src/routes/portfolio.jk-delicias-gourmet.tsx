@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PortfolioHostLeadDialog } from "@/components/site/PortfolioHostLeadDialog";
+import { shouldSuppressPortfolioHostOverlays } from "@/lib/portfolio-preview";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { prepareJkOrder } from "@/lib/jk-handoff.functions";
@@ -104,6 +107,14 @@ export const Route = createFileRoute("/portfolio/jk-delicias-gourmet")({
 });
 function JkPortfolio() {
   const prepare = useServerFn(prepareJkOrder);
+  const [hostOpen, setHostOpen] = useState(false);
+  const [showHostTab, setShowHostTab] = useState(false);
+  const hostTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => setShowHostTab(!shouldSuppressPortfolioHostOverlays()), []);
+  const closeHost = useCallback(() => {
+    setHostOpen(false);
+    hostTrigger.current?.focus({ preventScroll: true });
+  }, []);
   async function assistedHandoff(data: JkHandoffInput) {
     const result = await prepare({ data });
     const target = new URL(result.redirect);
@@ -123,6 +134,12 @@ function JkPortfolio() {
     >
       <JkDeliciasGourmetPage
         assistedHandoff={assistedHandoff}
+        hostTab={showHostTab && (
+          <button className="jk-host-tab" ref={hostTrigger} type="button" aria-haspopup="dialog"
+            aria-label="0WEB — Quero um site assim" onClick={() => setHostOpen(true)}>
+            Site por 0WEB
+          </button>
+        )}
         shareControls={
           <PortfolioShareButton
             slug={slug}
@@ -133,6 +150,7 @@ function JkPortfolio() {
           />
         }
       />
+      {hostOpen && <PortfolioHostLeadDialog open onClose={closeHost} slug={slug} businessName="JK Delícias Gourmet" />}
     </PortfolioStandardShell>
   );
 }
