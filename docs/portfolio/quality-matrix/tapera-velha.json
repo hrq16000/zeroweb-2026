@@ -43,7 +43,7 @@
     },
     "RESPONSIVENESS": {
       "status": "PASS",
-      "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; FAB e aba lateral 0WEB ocultos enquanto o hero está visível."
+      "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; aba lateral 0WEB permanece disponível em largura compacta e o FAB não cobre hero/pôster."
     },
     "PERFORMANCE": {
       "status": "WARNING",
@@ -96,7 +96,7 @@
   },
   "cover": {
     "status": "PASS",
-    "notes": "Capa social 1200×630 com o logotipo original e fotografia real do cardápio Saipos; gerada no build e versionada como JPEG local."
+    "notes": "Capa editorial de catálogo independente da imagem social OG: foto real de produto do cardápio Saipos com o logotipo original em selo discreto, sem preço, contato, endereço ou QR code."
   },
   "coverage": [
     {
@@ -246,7 +246,7 @@
     },
     "floatingConversion": {
       "mode": "disabled",
-      "reason": "O componente não cria um segundo FAB; a casca universal 0WEB injeta PortfolioContactFloating com o funil individual e o oculta enquanto as ações principais do hero estão visíveis."
+      "reason": "A casca universal 0WEB injeta o funil individual; o CTA flutuante reaparece após hero e pôster saírem da viewport. A aba lateral 0WEB permanece sempre disponível, com largura compacta para não cobrir o conteúdo."
     },
     "embed": {
       "status": "PASS",

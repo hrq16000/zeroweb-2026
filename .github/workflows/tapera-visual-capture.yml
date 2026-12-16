@@ -5,6 +5,7 @@ on:
     paths-ignore:
       - "src/config/portfolio-quiz-configs.generated.ts"
       - "src/config/portfolio-assets.json"
+      - "src/config/portfolio-cover-status.json"
       - "public/images/tapera-velha/**"
       - "reports/portfolio-visual-runtime.json"
       - "reports/portfolio-shots/tapera-velha-*.png"
@@ -37,6 +38,7 @@ jobs:
           node scripts/generate-portfolio-identity-assets.mjs
           node scripts/generate-tapera-social-cover.mjs
           node scripts/generate-social-jpg.mjs
+          node scripts/build-portfolio-cover-status.mjs
       - name: Build preview bundle
         run: bunx vite build
       - name: Capture runtime, responsive baselines and no-brand evidence
@@ -51,7 +53,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f src/config/portfolio-quiz-configs.generated.ts src/config/portfolio-assets.json
-          git add -f public/images/tapera-velha/logo.svg public/images/tapera-velha/social-source.svg public/images/tapera-velha/social-cover.jpg
+          git add -f public/images/tapera-velha/logo.svg public/images/tapera-velha/social-source.svg public/images/tapera-velha/social-cover.jpg public/images/tapera-velha/capa-card.webp
+          git add -f src/config/portfolio-cover-status.json
           git add -f reports/portfolio-visual-runtime.json reports/portfolio-shots/tapera-velha-*.png
           git add -f tests/visual/baseline/tapera-velha-*.png docs/portfolio/qa/tapera-velha/no-brand-*.png
           if ! git diff --cached --quiet; then

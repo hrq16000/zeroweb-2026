@@ -3548,7 +3548,7 @@
       "structuralContract": 1,
       "structuralSignature": {
         "segment": "restaurante e pizzaria local",
-        "layoutFamily": "trattoria-editorial",
+        "layoutFamily": "catalogo-capacidades",
         "heroFamily": "dual-product-poster",
         "sectionRhythm": "two-act-menu-flow",
         "proofStyle": "tenure-menu-proof",
@@ -3579,7 +3579,7 @@
         "mediaDistribution": "original circular logo plus real Saipos product photos distributed by combo and pizza-size chapters",
         "backgroundRhythm": "cream masthead, dark poster hero, warm combo panels, deep-green pizza chapter, editorial house story, separate lunch chapter and dark close",
         "proofPlacement": "tenure since 2021, supplied promotional menu and verified address; no customer-rating claim",
-        "ctaDistribution": "Saipos checkout for pizza; contextual quiz for lunch and questions; shared floating CTA appears after the hero leaves view",
+        "ctaDistribution": "Saipos checkout for pizza; contextual quiz for lunch and questions; shared floating CTA appears after the hero and poster leave view; permanent 0WEB side tab remains visible",
         "navigationPattern": "compact trattoria masthead with anchors for combos, pizzas, lunch and location",
         "motionSignature": "short brand entrance, poster reveal, staggered product entrances and restrained section transitions",
         "closingStructure": "local address, social profiles and factual FAQ before the shared 0WEB footer",
@@ -3618,7 +3618,7 @@
           "scannable lunch menu",
           "calm local close"
         ],
-        "mobileCompositionStrategy": "compact header and undistorted 70px circular logo; one-column hero and product cards; floating funnel and 0WEB side tab hidden while the hero is visible"
+        "mobileCompositionStrategy": "compact header and undistorted 70px circular logo; one-column hero and product cards; permanent 16px 0WEB side tab stays within the mobile gutter; floating funnel hides while hero and poster remain visible"
       },
       "contentFacts": {
         "ownSourcedContent": true,
@@ -3675,7 +3675,7 @@
           "1440": "tests/visual/baseline/tapera-velha-desktop.png"
         },
         "reviewedAt": "2026-12-16",
-        "notes": "Capturas reais em 390, 768 e 1440 px; corrigida a deformação do logotipo móvel; FAB e aba lateral 0WEB não cobrem o hero e reaparecem após a primeira dobra."
+        "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; aba lateral 0WEB permanente em largura compacta e FAB oculto enquanto hero/pôster estão visíveis."
       },
       "perceptualReview": {
         "screenshots": {

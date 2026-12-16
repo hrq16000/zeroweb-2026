@@ -57,7 +57,6 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   const baseCfg = useMemo(() => resolvePortfolioUpsellConfig(slug), [slug]);
   const [cfg, setCfg] = useState(baseCfg);
   const [widgetReady, setWidgetReady] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(false);
   const telemetryRef = useRef({ sampleRate: 1, simulationEnabled: false });
   // Chave por projeto: a casca e a página do cliente compartilham o mesmo
   // estado "já exibido", e cada projeto novo volta a exibir uma vez.
@@ -70,17 +69,6 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     setWidgetReady(!shouldSuppressPortfolioHostOverlays());
   }, []);
 
-  // Evita que a aba lateral da 0WEB cubra o título/CTA da primeira dobra.
-  // Ela reaparece assim que o hero do cliente sai da viewport.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setHeroVisible(false);
-    const target = document.querySelector("[data-portfolio-hide-floating]");
-    if (!target || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0.05 });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [slug]);
 
   useEffect(() => {
     firedRef.current = false;
@@ -315,7 +303,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     return (
       <>
         {funnelModal}
-        {widgetReady && enabled && !funnelOpen && !heroVisible ? (
+        {widgetReady && enabled && !funnelOpen ? (
           <button
             type="button"
             data-portfolio-upsell-widget
@@ -334,7 +322,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
               setVisible(true);
               track("popup_view", { ...trackingBase, trigger: "widget" });
             }}
-            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="text-[8px] font-black tracking-[.08em]" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>0WEB</span>

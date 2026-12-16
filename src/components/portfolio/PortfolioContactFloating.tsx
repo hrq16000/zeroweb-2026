@@ -52,13 +52,19 @@ export function PortfolioContactFloating({
 
   useEffect(() => {
     setNearPrimaryAction(false);
-    const target = document.querySelector("[data-portfolio-hide-floating]");
-    if (!target || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setNearPrimaryAction(entry.isIntersecting), { threshold: 0.05 });
-    observer.observe(target);
+    const targets = Array.from(document.querySelectorAll("[data-portfolio-hide-floating]"));
+    if (!targets.length || typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setNearPrimaryAction(visible.size > 0);
+    }, { threshold: 0.05 });
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, [slug]);
-
   useEffect(() => {
     const footer = document.querySelector("[data-portfolio-canonical-footer]") ?? document.querySelector("footer");
     if (!footer || typeof IntersectionObserver === "undefined") return;

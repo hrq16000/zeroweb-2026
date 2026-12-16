@@ -62,11 +62,11 @@
   "responsive": "390/768/1440; imagem de marca prioritária; fotos de produto lazy-loaded abaixo da dobra.",
   "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte.",
   "cover": {
-    "asset": "public/images/tapera-velha/social-cover.jpg",
+    "asset": "public/images/tapera-velha/capa-card.webp",
     "approved": true,
     "strategy": "BRAND_LED",
     "source": "OWNER_SUPPLIED_LOGO_AND_MENU_PHOTO",
-    "note": "Capa 1200×630 composta no build com o logotipo original do cliente e fotografia real de produto do cardápio Saipos; sem marca substituta, texto genérico ou avaliação não verificada."
+    "note": "Capa editorial 16:10 separada da imagem social OG: fotografia real de produto do cardápio Saipos com o logotipo original em selo discreto, sem preço, contato, endereço ou QR code."
   },
   "sections": [
     {

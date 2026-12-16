@@ -41,11 +41,6 @@
       "id": "catalogo-capacidades",
       "label": "Catálogo/Capacidades",
       "notes": "Linhas de serviço e escopo como grade navegável."
-    },
-    {
-      "id": "trattoria-editorial",
-      "label": "Trattoria editorial",
-      "description": "Composição de restaurante local com masthead de marca, cardápio como pôster e capítulos separados por ocasião de consumo."
     }
   ],
   "heroFamilies": [
