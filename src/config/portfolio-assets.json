@@ -1383,8 +1383,8 @@
     },
     "delicias-da-cami": {
       "icon": "/images/delicias-da-cami/icon.webp",
-      "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_auto/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
-      "socialVersion": "delicias-da-cami-r1-20261215",
+      "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_jpg/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.jpg",
+      "socialVersion": "20261215",
       "proof": {
         "enabled": false,
         "eyebrow": "Cardápio de encomendas",
