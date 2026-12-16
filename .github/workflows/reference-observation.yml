@@ -102,5 +102,5 @@ jobs:
         with:
           name: referencia-0web-passiva
           path: reports/reference-*.json
-          retention-days: 2
+          retention-days: 7
           if-no-files-found: error
