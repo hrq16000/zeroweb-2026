@@ -31,6 +31,7 @@ import {
 } from "@/lib/jk-order";
 import { jkFaq, jkRelated, jkShareText } from "@/lib/jk-portfolio-experience";
 import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
+import { motion } from "motion/react";
 import "./jk-delicias-gourmet.css";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
@@ -472,10 +473,14 @@ export function JkDeliciasGourmetPage({
         </header>
         <main id="inicio">
           <section className="jk-oven" aria-labelledby="jk-oven-title">
-            <div className="jk-oven-photo">
+            <motion.div
+              className="jk-oven-photo"
+              whileHover={cinematic ? { scale: 1.015, rotateZ: -0.4 } : undefined}
+              transition={{ type: "spring", stiffness: 150, damping: 20 }}
+            >
               <img src={images + "/pao-rosca.webp"} alt="Rosca dourada com sementes, fotografada pela JK"
                 fetchPriority="high" loading="eager" decoding="async" width={750} height={1000} />
-            </div>
+            </motion.div>
             {hostTab}
             <div className="jk-wrap jk-oven-copy">
               <p className="jk-oven-label"><Wheat size={19} aria-hidden="true" /> JK Delícias Gourmet</p>
