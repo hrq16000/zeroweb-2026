@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - feat/delicias-da-cami-cinematic-catalog-r1-20261215
+concurrency:
+  group: delicias-da-cami-baseline-capture
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
