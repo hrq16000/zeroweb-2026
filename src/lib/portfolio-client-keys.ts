@@ -111,10 +111,11 @@ export const PORTFOLIO_CLIENT_KEYS = [
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+
+  "tapera-velha",
 ] as const;
 export type PortfolioClientKey = (typeof PORTFOLIO_CLIENT_KEYS)[number];
 
 export function isPortfolioClientKey(value: unknown): value is PortfolioClientKey {
-  return typeof value === "string" && (PORTFOLIO_CLIENT_KEYS as readonly string[  "tapera-velha",
-]).includes(value);
+  return typeof value === "string" && (PORTFOLIO_CLIENT_KEYS as readonly string[]).includes(value);
 }

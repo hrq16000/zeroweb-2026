@@ -1669,7 +1669,9 @@
     },
     "tapera-velha": {
       "contactFloating": {
-        "enabled": false
+        "enabled": true,
+        "label": "Monte seu pedido",
+        "theme": "gold"
       },
       "footer": {
         "variant": "dark"

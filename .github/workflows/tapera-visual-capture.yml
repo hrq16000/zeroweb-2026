@@ -1,0 +1,59 @@
+name: 0WEB - Tapera Velha visual QA capture
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "src/config/portfolio-quiz-configs.generated.ts"
+      - "src/config/portfolio-assets.json"
+      - "public/images/tapera-velha/**"
+      - "reports/portfolio-visual-runtime.json"
+      - "reports/portfolio-shots/tapera-velha-*.png"
+      - "tests/visual/baseline/tapera-velha-*.png"
+      - "docs/portfolio/qa/tapera-velha/**"
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  capture:
+    if: github.event.pull_request.head.ref == 'feat/tapera-velha-cinematic-portfolio-r2-20261216' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Sync generated quiz contract
+        run: node scripts/sync-portfolio-quiz-configs.mjs
+      - name: Generate local identity and social assets
+        run: |
+          node scripts/generate-portfolio-identity-assets.mjs
+          node scripts/generate-social-jpg.mjs
+      - name: Build preview bundle
+        run: bunx vite build
+      - name: Capture runtime, responsive baselines and no-brand evidence
+        env:
+          VISUAL_ONLY: tapera-velha
+          VISUAL_VIEWPORTS: desktop:1440x900,tablet:768x1024,mobile:390x844
+          VISUAL_READ_ONLY: "1"
+        run: |
+          node scripts/ci-with-prod-preview.mjs -- bash -lc 'node scripts/audit-portfolio-visual-runtime.mjs --base="$BASE_URL" --slug=tapera-velha --shots && node scripts/playwright-visual-regression.mjs --update && node scripts/playwright-tapera-no-brand.mjs'
+      - name: Commit visual evidence to the PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f src/config/portfolio-quiz-configs.generated.ts src/config/portfolio-assets.json
+          git add -f public/images/tapera-velha/logo.svg public/images/tapera-velha/social-source.svg public/images/tapera-velha/hero-og.jpg
+          git add -f reports/portfolio-visual-runtime.json reports/portfolio-shots/tapera-velha-*.png
+          git add -f tests/visual/baseline/tapera-velha-*.png docs/portfolio/qa/tapera-velha/no-brand-*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(0web): capture Tapera Velha visual QA baselines"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi

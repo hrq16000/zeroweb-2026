@@ -1620,9 +1620,9 @@
     "routeFile": "src/routes/portfolio.$slug.tsx",
     "componentFile": "src/components/site/TaperaVelhaPage.tsx",
     "ctaMode": "order",
-    "funnelType": "external_store",
-    "contactMode": "external_store",
-    "funnelVariant": "external_store",
+    "funnelType": "proposal:service",
+    "contactMode": "funnelOnly",
+    "funnelVariant": "portfolio_quiz",
     "externalOrderUrl": "https://pizzariataperavelha.saipos.com/home",
     "socialProofRequired": true,
     "hostCaptureRequired": true,
@@ -1639,6 +1639,7 @@
       "pizzaria e pedidos Saipos",
       "marmitex e feijoada no almoço",
       "buffet por quilo e buffet livre"
-    ]
+    ],
+    "assetsDir": "public/images/tapera-velha"
   }
 ]

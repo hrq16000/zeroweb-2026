@@ -1,7 +1,7 @@
 {
   "slug": "tapera-velha",
   "entity": {
-    "name": "Tapera Velha Pizzaria",
+    "name": "Tapera Velha Restaurante & Pizzaria",
     "alternateName": "Restaurante Tapera Velha",
     "category": "Restaurant / PizzaPlace",
     "founded": "2021",
@@ -12,7 +12,12 @@
       "state": "PR",
       "postalCode": "83825-295",
       "country": "Brasil"
-    }
+    },
+    "resolutionStatus": "RESOLVED",
+    "resolutionEvidence": [
+      "Nome, endereço e identidade visual convergem entre o briefing do operador, o cardápio oficial Saipos e o site complementar.",
+      "Os canais de Instagram e a localização Google Maps foram fornecidos no briefing ou identificados no site complementar."
+    ]
   },
   "channels": {
     "saipos": {
@@ -383,5 +388,61 @@
       "saboresEspeciais": "+R$ 10,00",
       "saboresSuperEspeciais": "+R$ 20,00"
     }
-  }
+  },
+  "identity": {
+    "resolvedName": "Tapera Velha Restaurante & Pizzaria",
+    "logoUrl": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+    "logoSource": "STARTLOCAL_OFFICIAL_SITE",
+    "socialHandles": [
+      "@pizzariataperavelhaa",
+      "@taperavelha10",
+      "@natalybatistta"
+    ],
+    "confidence": "HIGH",
+    "notes": "O logotipo original é usado na apresentação principal; o SVG local gerado é apenas fallback de identidade/ícone."
+  },
+  "lastResearchAt": "2026-12-15T23:49:00-03:00",
+  "researchLedger": [
+    {
+      "source": "official-saipos",
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Cardápio e checkout oficial da pizzaria; itens dinâmicos não são totalmente expostos pelo crawler."
+    },
+    {
+      "source": "complementary-site",
+      "url": "https://taperavelha.startlocal.site/",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Conteúdo de almoço, marmitex, feijoada, buffet, horário e perfil social registrado na pesquisa existente."
+    },
+    {
+      "source": "instagram-pizzeria",
+      "url": "https://www.instagram.com/pizzariataperavelhaa/",
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "note": "Perfil indicado pelo operador; não foi feita nova verificação de login ou publicação."
+    },
+    {
+      "source": "instagram-restaurant",
+      "url": "https://www.instagram.com/taperavelha10/",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Perfil identificado no site complementar; conteúdo dinâmico não foi revalidado nesta rodada."
+    },
+    {
+      "source": "google-maps",
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "searched": true,
+      "status": "OWNER_SUPPLIED_LINK",
+      "note": "Link de localização fornecido pelo operador; detalhes do local não foram revalidados nesta rodada."
+    },
+    {
+      "source": "owner-brief",
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "note": "Nome, endereço, contatos, referências visuais e materiais enviados pelo operador."
+    }
+  ]
 }

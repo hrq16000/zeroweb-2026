@@ -60,5 +60,55 @@
     }
   ],
   "responsive": "390/768/1440; imagem de marca prioritária; fotos de produto lazy-loaded abaixo da dobra.",
-  "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte."
+  "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte.",
+  "cover": {
+    "asset": "public/images/tapera-velha/hero-og.jpg",
+    "approved": false,
+    "strategy": "BRAND_LED",
+    "source": "0WEB_GENERATED",
+    "note": "Capa editorial social gerada com identidade do negócio; aprovação visual após captura desktop, tablet e mobile."
+  },
+  "sections": [
+    {
+      "section": "hero",
+      "role": "brand-opening",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "source": "STARTLOCAL_OFFICIAL_SITE",
+      "status": "complete",
+      "note": "Marca original aplicada na apresentação principal."
+    },
+    {
+      "section": "pizza-combos",
+      "role": "product-photography",
+      "asset": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg",
+      "source": "SAIPOS_MENU",
+      "status": "complete"
+    },
+    {
+      "section": "pizza-gallery",
+      "role": "product-photography",
+      "asset": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1c0ae909ab4e4e99c1e004e4bc5e44ea.jpeg",
+      "source": "SAIPOS_MENU",
+      "status": "complete"
+    },
+    {
+      "section": "pizza-sizes",
+      "role": "product-photography",
+      "asset": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg",
+      "source": "SAIPOS_MENU",
+      "status": "complete"
+    },
+    {
+      "section": "lunch",
+      "role": "restaurant-service",
+      "resolution": "Conteúdo editorial estruturado para marmitex, feijoada, buffet por quilo e buffet livre; encaminhamento pelo funil do portfólio.",
+      "status": "complete"
+    },
+    {
+      "section": "location",
+      "role": "local-discovery",
+      "resolution": "Endereço, bairro, município/UF e link de mapa fornecidos no briefing.",
+      "status": "complete"
+    }
+  ]
 }
