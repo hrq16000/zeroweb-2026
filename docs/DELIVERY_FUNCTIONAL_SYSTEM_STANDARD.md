@@ -234,19 +234,34 @@ A Rodada 8 integra as especificações R1–R7 no `AGENTS.md`, no skill router, 
 
 ## 19. Referência storefront — PDV Slim / Juma Pizzaria (R9)
 
-A referência pública solicitada foi capturada em 15/12/2026 e registrada no corpus
+A referência pública solicitada foi registrada no corpus
 [PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md),
-com entrada no [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md).
+com entrada no [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md) e
+na biblioteca estruturada de padrões compatíveis.
 
-**Evidência textual observada na loja pública:**
-- navegação por categorias e destaques;
+**Evidência visível no snapshot HTML/DOM fornecido pelo operador em 15/12/2026:**
+- consentimento de cookies necessários e analíticos, com recusa/aceite;
+- seleção “Entrega no endereço informado” e ação “Trocar”;
+- categorias Todos, Mais Vendidas, Combos, Pizzas, Queridinhas e Bebidas;
 - cards com imagem, nome, descrição quando disponível e preço;
 - seção de combos com composição resumida;
-- indicação de entrega no endereço informado;
-- estado de loja fechada que mantém a exploração do cardápio e adia o envio até a reabertura.
+- chamada promocional de brinde com condição textual de pedido mínimo;
+- navegação inferior Cardápio, Carrinho, Pedidos e Perfil.
 
-**Limite:** a captura não comprova carrinho, variantes, checkout, pagamento, taxa de entrega, tracking, KDS, estoque ou painel administrativo. Motion e responsividade também não foram inspecionados interativamente. Esses itens continuam NOT_VERIFIED para essa fonte.
+**Não observado:** estado de loja fechada, envio adiado, comportamento de clique,
+persistência do carrinho, variantes, checkout, pagamento, taxa de entrega, tracking,
+KDS, estoque ou painel administrativo. Motion e responsividade também não foram
+inspecionados interativamente. Conteúdo visível no snapshot não comprova operação.
 
-**Aplicação universal:** usar a gramática de catálogo, pacotes, disponibilidade e continuidade em alimentação, varejo, serviços, agendamentos, locações, eventos e B2B quando a intenção do usuário for compatível. Substituir produto por serviço, escopo, horário, pacote, reserva ou cotação conforme o domínio. Não impor checkout a páginas editoriais nem copiar identidade, layout, código, textos, imagens ou preços.
+**Aplicação universal:** considerar a gramática de catálogo, pacotes, disponibilidade,
+contexto de atendimento e continuidade em alimentação, varejo, serviços,
+agendamentos, locações, eventos e B2B quando a intenção do usuário for compatível.
+Substituir produto por serviço, escopo, horário, pacote, reserva ou cotação conforme
+o domínio. Não impor checkout a páginas editoriais nem copiar identidade, layout,
+código, textos, imagens ou preços.
 
-**Estado da implementação Delícias da Cami:** o portfólio entregue nesta PR é um catálogo com comanda assistida, subtotal recalculado no servidor e handoff consentido para WhatsApp. Não é PDV transacional nem DELIVERY_READY=PASS: não possui pagamento online, estoque, fila durável, painel de cozinha ou persistência central. Os marcos P3–P6 do tracker permanecem separados e pendentes.
+**Estado da implementação Delícias da Cami:** catálogo com comanda assistida,
+subtotal recalculado no servidor e handoff consentido para WhatsApp. Não é PDV
+transacional nem DELIVERY_READY=PASS: não possui pagamento online, estoque,
+fila durável, painel de cozinha ou persistência central. Os marcos P3–P6 do tracker
+permanecem separados e pendentes.

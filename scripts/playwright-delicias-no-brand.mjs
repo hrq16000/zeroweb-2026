@@ -46,7 +46,8 @@ try {
           -webkit-text-fill-color: transparent !important;
         }
         .portfolio-standard-shell [data-portfolio-seo-network],
-        .portfolio-standard-shell [data-portfolio-canonical-footer] {
+        .portfolio-standard-shell [data-portfolio-canonical-footer],
+        .portfolio-standard-shell [data-portfolio-upsell-widget] {
           visibility: hidden !important;
         }
       `,

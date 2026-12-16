@@ -34,6 +34,11 @@ describe("PortfolioUpsellPopup — posse única", () => {
     expect(src).toContain("window.self !== window.top");
   });
 
+  it("mantém um widget lateral para reabrir a apresentação 0WEB", () => {
+    const src = read("src/components/site/PortfolioUpsellPopup.tsx");
+    expect(src).toContain("data-portfolio-upsell-widget");
+    expect(src).toContain("triggerRef.current = \"widget\"");
+  });
   it("o funil do cliente rearma a captação ao fechar", () => {
     const src = read("src/components/site/PortfolioUpsellPopup.tsx");
     expect(src).toContain("0web:portfolio-funnel-close");
