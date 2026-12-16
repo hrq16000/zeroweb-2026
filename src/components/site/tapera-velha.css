@@ -73,3 +73,60 @@
 .tv-lunch-footer p{margin:0;color:#765f49;font-size:.9rem}.tv-lunch-footer .tv-button{min-height:46px}
 @media(max-width:900px){.tv-lunch-heading{grid-template-columns:1fr}.tv-lunch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tv-lunch-grid{grid-template-columns:1fr}.tv-lunch-footer{align-items:stretch;flex-direction:column}.tv-lunch-footer .tv-button{justify-content:center}}
+
+
+/* 0WEB Cinematic Motion 360° — composição autoral Tapera Velha */
+.tv-page-cinematic{position:relative;isolation:isolate;scroll-behavior:smooth;background-image:radial-gradient(circle at 12% 6%,rgba(215,112,38,.16),transparent 28rem),radial-gradient(circle at 88% 32%,rgba(40,68,56,.16),transparent 32rem),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),linear-gradient(180deg,#100f0d 0%,#1b1712 56%,#100f0d 100%)}
+.tv-film-grain{position:fixed;z-index:90;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:soft-light;background-image:radial-gradient(rgba(255,245,224,.55) .45px,transparent .7px),radial-gradient(rgba(0,0,0,.7) .5px,transparent .8px);background-position:0 0,2px 3px;background-size:5px 5px,7px 7px}
+.tv-scroll-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#a9281e,#d9792e,#f2a12a);box-shadow:0 0 18px rgba(242,161,42,.55)}
+@supports (animation-timeline:scroll()){.tv-scroll-progress{animation:tv-scroll-progress linear both;animation-timeline:scroll(root block)}}
+@keyframes tv-scroll-progress{to{transform:scaleX(1)}}
+.tv-hero{position:relative;isolation:isolate;transform-style:preserve-3d;perspective:1600px}
+.tv-hero:before{content:"";position:absolute;z-index:-1;inset:4% -8% 0 28%;pointer-events:none;background:radial-gradient(ellipse at 58% 44%,rgba(217,121,46,.2),transparent 58%),radial-gradient(ellipse at 78% 72%,rgba(40,68,56,.28),transparent 52%);filter:blur(18px)}
+.tv-hero-copy{transform:translateZ(34px)}
+.tv-hero-art{perspective:1500px;transform-style:preserve-3d}
+.tv-poster-frame{position:relative;transform:perspective(1300px) rotateY(-8deg) rotateX(3deg) rotateZ(1.3deg) translateZ(24px);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1),box-shadow .8s}
+.tv-poster-frame:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 22%,transparent 74%,rgba(0,0,0,.16));mix-blend-mode:screen}
+.tv-hero-art:hover .tv-poster-frame{transform:perspective(1300px) rotateY(-3deg) rotateX(1deg) rotateZ(0deg) translateZ(42px)}
+.tv-hero-food-layer{position:absolute;z-index:5;right:-8%;bottom:2%;display:grid;gap:.4rem;width:44%;margin:0;padding:.42rem;border:1px solid rgba(242,161,42,.82);background:linear-gradient(145deg,#f8f1e6,#b9783d);box-shadow:0 28px 70px rgba(0,0,0,.58),0 0 0 7px rgba(242,161,42,.08);transform:perspective(1000px) rotateY(-18deg) rotateX(9deg) rotateZ(6deg) translateZ(130px);animation:tv-food-float 7s ease-in-out infinite}
+.tv-hero-food-layer img{width:100%;aspect-ratio:1.12;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.tv-hero-food-layer figcaption{padding:.32rem .35rem .2rem;color:#392315;font-family:"Playfair Display",serif;font-size:clamp(.58rem,1vw,.78rem);font-style:italic;text-align:center}
+@keyframes tv-food-float{0%,100%{transform:perspective(1000px) rotateY(-18deg) rotateX(9deg) rotateZ(6deg) translate3d(0,0,130px)}50%{transform:perspective(1000px) rotateY(-12deg) rotateX(5deg) rotateZ(3deg) translate3d(0,-13px,155px)}}
+.tv-emblem-stamp{transform:perspective(800px) rotateY(12deg) rotateX(-8deg) rotateZ(-8deg) translateZ(95px)}
+.tv-cinematic-scene{position:relative;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(2rem,5vw,5rem);min-height:690px;padding:clamp(4.5rem,9vw,8rem) clamp(1.25rem,6vw,6rem);overflow:hidden;border-top:1px solid rgba(217,121,46,.35);border-bottom:1px solid rgba(217,121,46,.35);background:radial-gradient(ellipse at 74% 48%,rgba(201,160,90,.16),transparent 34rem),radial-gradient(ellipse at 16% 90%,rgba(40,68,56,.62),transparent 34rem),linear-gradient(125deg,#18251e 0%,#10110e 55%,#21160f 100%);isolation:isolate}
+.tv-cinematic-scene:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(rgba(245,230,202,.38) .55px,transparent .75px),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px);background-size:6px 6px,100% 100%;mix-blend-mode:soft-light}
+.tv-cinematic-scene:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.2))}
+.tv-scene-copy{position:relative;z-index:5;max-width:34rem;transform:translateZ(65px)}
+.tv-scene-copy h2{max-width:10ch;margin:0;color:var(--tv-paper);font-family:"Playfair Display",serif;font-size:clamp(3rem,6vw,6.5rem);font-weight:500;letter-spacing:-.065em;line-height:.92}
+.tv-scene-copy h2 em{color:#e7b86d;font-weight:500}
+.tv-scene-copy>p:not(.tv-kicker){max-width:34rem;margin:1.5rem 0 0;color:rgba(248,241,230,.72);font-size:.95rem;line-height:1.9}
+.tv-scene-signature{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;align-items:center;margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(217,121,46,.42)}
+.tv-scene-signature span{grid-row:span 2;color:#f2a12a;font-family:"Oswald",sans-serif;font-size:1.6rem}
+.tv-scene-signature b{color:var(--tv-cream);font-family:"Oswald",sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.tv-scene-signature small{color:var(--tv-muted);font-size:.7rem}
+.tv-scene-stage{position:relative;min-height:560px;perspective:1600px;transform-style:preserve-3d;isolation:isolate}
+.tv-scene-orbit{position:absolute;top:50%;left:50%;width:min(76%,470px);aspect-ratio:1;border:1px solid rgba(242,161,42,.32);border-radius:50%;transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-18deg);box-shadow:0 0 60px rgba(217,121,46,.08),inset 0 0 45px rgba(217,121,46,.06)}
+.tv-scene-orbit-b{width:min(94%,590px);border-color:rgba(248,241,230,.13);transform:translate(-50%,-50%) rotateX(68deg) rotateZ(28deg)}
+.tv-scene-frame{position:absolute;display:grid;gap:.45rem;margin:0;padding:.48rem;border:1px solid rgba(238,190,118,.58);background:linear-gradient(145deg,#f7eddb,#a8794e);box-shadow:0 32px 80px rgba(0,0,0,.52),0 0 0 8px rgba(238,190,118,.045);transform-style:preserve-3d;backface-visibility:hidden}
+.tv-scene-frame img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;filter:saturate(1.1) contrast(1.04)}
+.tv-scene-frame figcaption{padding:.3rem .35rem .2rem;color:#382719;font-family:"Playfair Display",serif;font-size:.68rem;font-style:italic}
+.tv-scene-frame-back{z-index:1;top:7%;left:4%;width:42%;height:66%;transform:perspective(1200px) rotateY(-19deg) rotateX(5deg) rotateZ(-8deg) translateZ(-80px)}
+.tv-scene-frame-main{z-index:2;top:2%;right:7%;width:58%;height:78%;transform:perspective(1200px) rotateY(15deg) rotateX(4deg) rotateZ(5deg) translateZ(100px)}
+.tv-scene-frame-front{z-index:3;bottom:0;left:16%;width:43%;height:42%;transform:perspective(1200px) rotateY(-12deg) rotateX(-7deg) rotateZ(-5deg) translateZ(210px)}
+.tv-scene-index{position:absolute;right:1%;bottom:2%;z-index:4;color:rgba(248,241,230,.62);font-family:"Oswald",sans-serif;font-size:.72rem;letter-spacing:.28em}
+.tv-combo-card,.tv-pizza-card,.tv-lunch-item{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.25,1),box-shadow .65s,border-color .35s}
+.tv-combo-card:hover{transform:perspective(1000px) translateY(-9px) rotateX(2deg) rotateY(-2deg)}
+.tv-combo-image img,.tv-pizza-image img{transform:translateZ(18px) scale(1.015);transition:transform .8s cubic-bezier(.2,.75,.25,1),filter .8s}
+.tv-combo-card:hover .tv-combo-image img,.tv-pizza-card:hover .tv-pizza-image img{transform:translateZ(38px) scale(1.075);filter:saturate(1.18) contrast(1.06)}
+.tv-pizza-card:hover{transform:perspective(950px) translateY(-8px) rotateX(2deg) rotateY(2deg)}
+.tv-lunch-item:hover{transform:perspective(700px) translateY(-4px) rotateX(2deg) translateZ(8px);box-shadow:0 16px 32px rgba(62,38,16,.12)}
+@supports (animation-timeline:view()){.tv-scene-frame-back{animation:tv-scene-back linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}.tv-scene-frame-main{animation:tv-scene-main linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}.tv-scene-frame-front{animation:tv-scene-front linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}.tv-scene-copy{animation:tv-scene-copy linear both;animation-timeline:view(block);animation-range:entry 0% cover 75%}.tv-combo-card{animation:tv-card-depth linear both;animation-timeline:view(block);animation-range:entry 0% cover 48%}.tv-pizza-card{animation:tv-card-depth linear both;animation-timeline:view(block);animation-range:entry 0% cover 48%}}
+@keyframes tv-scene-back{from{transform:perspective(1200px) translate3d(-5%,12%,-120px) rotateY(-24deg) rotateX(8deg) rotateZ(-10deg) scale(.86)}to{transform:perspective(1200px) translate3d(3%,-8%,45px) rotateY(-8deg) rotateX(0) rotateZ(-3deg) scale(1.03)}}
+@keyframes tv-scene-main{from{transform:perspective(1200px) translate3d(5%,12%,-90px) rotateY(22deg) rotateX(8deg) rotateZ(8deg) scale(.88)}to{transform:perspective(1200px) translate3d(-2%,-4%,130px) rotateY(8deg) rotateX(0) rotateZ(1deg) scale(1.04)}}
+@keyframes tv-scene-front{from{transform:perspective(1200px) translate3d(-8%,12%,150px) rotateY(-18deg) rotateX(-10deg) rotateZ(-9deg) scale(.88)}to{transform:perspective(1200px) translate3d(4%,-4%,260px) rotateY(-5deg) rotateX(0) rotateZ(2deg) scale(1.06)}}
+@keyframes tv-scene-copy{from{opacity:.35;transform:translate3d(-5%,8%,40px) rotateY(8deg)}to{opacity:1;transform:translate3d(0,0,65px) rotateY(0)}}
+@keyframes tv-card-depth{from{opacity:.45;transform:perspective(1000px) translate3d(0,45px,-45px) rotateX(8deg) scale(.94)}to{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scale(1)}}
+@media(max-width:1000px){.tv-cinematic-scene{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:1.5rem;min-height:600px;padding-inline:2rem}.tv-scene-stage{min-height:470px}.tv-scene-frame-main{right:2%;width:62%}.tv-scene-frame-back{left:0;width:44%}.tv-scene-frame-front{left:10%;width:48%}}
+@media(max-width:780px){.tv-hero-food-layer{right:-5%;bottom:3%;width:43%}.tv-cinematic-scene{grid-template-columns:1fr;gap:1rem;min-height:0;padding:4rem 1.15rem 3.5rem}.tv-scene-copy{max-width:34rem}.tv-scene-copy h2{max-width:11ch;font-size:clamp(3rem,11vw,4.8rem)}.tv-scene-stage{min-height:430px;margin:0 -.25rem}.tv-scene-frame-back{top:7%;left:2%;width:42%;height:68%}.tv-scene-frame-main{top:2%;right:5%;width:58%;height:76%}.tv-scene-frame-front{bottom:0;left:14%;width:46%;height:42%}.tv-scene-frame figcaption{font-size:.6rem}.tv-scene-index{right:0;bottom:0}.tv-film-grain{opacity:.08}}
+@media(max-width:460px){.tv-hero-art{width:min(88%,390px)}.tv-hero-food-layer{right:-6%;bottom:1%;width:46%;padding:.3rem}.tv-hero-food-layer figcaption{font-size:.55rem}.tv-scene-stage{min-height:355px}.tv-scene-frame-back{top:8%;left:0;width:44%;height:65%}.tv-scene-frame-main{top:3%;right:0;width:61%;height:73%}.tv-scene-frame-front{bottom:0;left:10%;width:50%;height:40%}.tv-scene-frame{padding:.32rem}.tv-scene-frame figcaption{font-size:.53rem}.tv-scene-index{font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){.tv-page-cinematic{scroll-behavior:auto}.tv-film-grain{display:none}.tv-scroll-progress{display:none}.tv-hero-food-layer,.tv-scroll-cue span{animation:none!important}.tv-scene-frame,.tv-scene-copy,.tv-combo-card,.tv-pizza-card{animation:none!important}.tv-hero-food-layer,.tv-poster-frame,.tv-emblem-stamp,.tv-scene-frame{transform:none!important}.tv-combo-card:hover,.tv-pizza-card:hover,.tv-lunch-item:hover{transform:none!important}.tv-combo-image img,.tv-pizza-image img{transform:none!important;transition:none!important}}
