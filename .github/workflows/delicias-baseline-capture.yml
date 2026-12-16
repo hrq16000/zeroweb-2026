@@ -46,15 +46,15 @@ jobs:
           import { readFileSync } from "node:fs";
           import sharp from "sharp";
           for (const name of ["desktop", "tablet", "mobile"]) {
-            const path = \`tests/visual/baseline/delicias-da-cami-\${name}.png\`;
+            const path = `tests/visual/baseline/delicias-da-cami-${name}.png`;
             const preview = await sharp(readFileSync(path))
               .resize({ width: 720, withoutEnlargement: true })
               .jpeg({ quality: 48 })
               .toBuffer();
             const encoded = preview.toString("base64");
-            console.log(\`VISUAL_PREVIEW_\${name}_BEGIN\`);
+            console.log(`VISUAL_PREVIEW_${name}_BEGIN`);
             for (let i = 0; i < encoded.length; i += 4000) console.log(encoded.slice(i, i + 4000));
-            console.log(\`VISUAL_PREVIEW_\${name}_END\`);
+            console.log(`VISUAL_PREVIEW_${name}_END`);
           }
           NODE
       - uses: actions/upload-artifact@v4
