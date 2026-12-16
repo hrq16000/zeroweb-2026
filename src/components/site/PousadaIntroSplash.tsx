@@ -3,11 +3,12 @@ import "@/styles/pousada-azul-atlantica-intro.css";
 const LOGO = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp";
 const HERO = "/images/pousada-azul-atlantica/hero.webp";
 
-/** Rich route fallback and short branded opening; keeps useful content visible before the page chunk resolves. */
+/** Branded Suspense fallback only; the cinematic opening lives inside the hero. */
 export function PousadaIntroSplash({ loading = false }: { loading?: boolean }) {
+  if (!loading) return null;
   return (
     <div
-      className={"paa-intro-splash " + (loading ? "paa-intro-splash--loading" : "paa-intro-splash--opening")}
+      className="paa-intro-splash paa-intro-splash--loading"
       role={loading ? "status" : "presentation"}
       aria-label={loading ? "Carregando a apresentação da Pousada Azul Atlântica" : undefined}
     >
