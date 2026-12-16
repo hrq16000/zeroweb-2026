@@ -2,10 +2,10 @@
   "generatedBy": "check:portfolio-originality --write-baseline",
   "summary": {
     "total": 112,
-    "published": 101,
-    "draft": 11,
+    "published": 102,
+    "draft": 10,
     "original": 1,
-    "acceptable": 41,
+    "acceptable": 42,
     "attention": 59,
     "highSimilarity": 0,
     "clone": 0,
@@ -14,7 +14,7 @@
     "placeholderLogos": 26,
     "missingLogos": 0,
     "missingCovers": 24,
-    "coverValid": 52,
+    "coverValid": 53,
     "coverPending": 49,
     "coversAsSocialImage": 14,
     "sharedCovers": 0,
@@ -51,7 +51,7 @@
       "sharedCover": false
     },
     "agropet-filt": {
-      "score": 26,
+      "score": 36,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -276,8 +276,8 @@
       "sharedCover": false
     },
     "delicias-da-cami": {
-      "score": 0,
-      "status": "ORIGINAL",
+      "score": 39,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,

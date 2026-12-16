@@ -55,15 +55,15 @@
       },
       {
         "slug": "agropet-filt",
-        "v1Score": 26,
-        "v2Score": 26,
+        "v1Score": 36,
+        "v2Score": 36,
         "delta": 0,
-        "v1Nearest": "pousada-azul-atlantica",
-        "v2Nearest": "pousada-azul-atlantica",
+        "v1Nearest": "delicias-da-cami",
+        "v2Nearest": "delicias-da-cami",
         "neighbourChanged": false,
         "reason": "UNCHANGED",
         "v1AssetPattern": 0,
-        "v2AssetPattern": 7.5
+        "v2AssetPattern": 9
       },
       {
         "slug": "aguia-sul-sinalizacao",
@@ -355,15 +355,15 @@
       },
       {
         "slug": "delicias-da-cami",
-        "v1Score": 0,
-        "v2Score": 0,
-        "delta": 0,
-        "v1Nearest": null,
-        "v2Nearest": null,
+        "v1Score": 38,
+        "v2Score": 39,
+        "delta": 1,
+        "v1Nearest": "jk-delicias-gourmet",
+        "v2Nearest": "jk-delicias-gourmet",
         "neighbourChanged": false,
-        "reason": "UNCHANGED",
-        "v1AssetPattern": null,
-        "v2AssetPattern": null
+        "reason": "METRIC_SENSITIVITY",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 3.8
       },
       {
         "slug": "denise-gomes-psicologa",
@@ -707,11 +707,11 @@
         "v2Score": 39,
         "delta": -3,
         "v1Nearest": "pousada-azul-atlantica",
-        "v2Nearest": "pousada-azul-atlantica",
-        "neighbourChanged": false,
+        "v2Nearest": "delicias-da-cami",
+        "neighbourChanged": true,
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 0,
-        "v2AssetPattern": 5.6
+        "v2AssetPattern": 3.8
       },
       {
         "slug": "jkl-decor",
@@ -1380,10 +1380,10 @@
   },
   "summary": {
     "total": 112,
-    "published": 101,
-    "draft": 11,
+    "published": 102,
+    "draft": 10,
     "original": 1,
-    "acceptable": 41,
+    "acceptable": 42,
     "attention": 59,
     "highSimilarity": 0,
     "clone": 0,
@@ -1392,7 +1392,7 @@
     "placeholderLogos": 26,
     "missingLogos": 0,
     "missingCovers": 24,
-    "coverValid": 52,
+    "coverValid": 53,
     "coverPending": 49,
     "coversAsSocialImage": 14,
     "sharedCovers": 0,
@@ -1536,18 +1536,18 @@
     },
     {
       "slug": "agropet-filt",
-      "score": 26,
+      "score": 36,
       "originalityStatus": "ACCEPTABLE",
-      "nearestMatch": "pousada-azul-atlantica",
-      "nearestMatchScore": 26,
+      "nearestMatch": "delicias-da-cami",
+      "nearestMatchScore": 36,
       "reasons": [],
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 27.2,
-        "SECTION_ORDER_SIMILARITY": 14.3,
-        "COMPONENT_SIMILARITY": 12.5,
+        "STRUCTURE_SIMILARITY": 24.6,
+        "SECTION_ORDER_SIMILARITY": 55.6,
+        "COMPONENT_SIMILARITY": 22.2,
         "STYLE_SIMILARITY": 100,
-        "COPY_SIMILARITY": 0.1,
-        "ASSET_PATTERN_SIMILARITY": 7.5,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 9,
         "IDENTITY_SIMILARITY": 0
       },
       "coverSignals": [
@@ -1559,6 +1559,11 @@
       "assetSharing": [],
       "nearest": [
         {
+          "slug": "delicias-da-cami",
+          "score": 36,
+          "reason": "DISTINCT"
+        },
+        {
           "slug": "pousada-azul-atlantica",
           "score": 26,
           "reason": "DISTINCT"
@@ -1566,11 +1571,6 @@
         {
           "slug": "jk-delicias-gourmet",
           "score": 25,
-          "reason": "DISTINCT"
-        },
-        {
-          "slug": "autoescola-aptos",
-          "score": 21,
           "reason": "DISTINCT"
         }
       ],
@@ -2592,12 +2592,20 @@
     },
     {
       "slug": "delicias-da-cami",
-      "score": 0,
-      "originalityStatus": "ORIGINAL",
-      "nearestMatch": null,
-      "nearestMatchScore": 0,
+      "score": 39,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "jk-delicias-gourmet",
+      "nearestMatchScore": 39,
       "reasons": [],
-      "dimensions": {},
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 31.4,
+        "SECTION_ORDER_SIMILARITY": 33.3,
+        "COMPONENT_SIMILARITY": 50,
+        "STYLE_SIMILARITY": 100,
+        "COPY_SIMILARITY": 2.3,
+        "ASSET_PATTERN_SIMILARITY": 3.8,
+        "IDENTITY_SIMILARITY": 0
+      },
       "coverSignals": [
         "COVER_NO_FOCAL_POINT"
       ],
@@ -2605,7 +2613,23 @@
         "LOGO_NO_CONTRAST_VARIANT"
       ],
       "assetSharing": [],
-      "nearest": [],
+      "nearest": [
+        {
+          "slug": "jk-delicias-gourmet",
+          "score": 39,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "agropet-filt",
+          "score": 36,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "pousada-azul-atlantica",
+          "score": 31,
+          "reason": "DISTINCT"
+        }
+      ],
       "fallbackVertical": null
     },
     {
@@ -3786,16 +3810,16 @@
       "slug": "jk-delicias-gourmet",
       "score": 39,
       "originalityStatus": "ACCEPTABLE",
-      "nearestMatch": "pousada-azul-atlantica",
+      "nearestMatch": "delicias-da-cami",
       "nearestMatchScore": 39,
       "reasons": [],
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 32.3,
-        "SECTION_ORDER_SIMILARITY": 63.6,
-        "COMPONENT_SIMILARITY": 16.7,
+        "STRUCTURE_SIMILARITY": 31.4,
+        "SECTION_ORDER_SIMILARITY": 33.3,
+        "COMPONENT_SIMILARITY": 50,
         "STYLE_SIMILARITY": 100,
-        "COPY_SIMILARITY": 0,
-        "ASSET_PATTERN_SIMILARITY": 5.6,
+        "COPY_SIMILARITY": 2.3,
+        "ASSET_PATTERN_SIMILARITY": 3.8,
         "IDENTITY_SIMILARITY": 0
       },
       "coverSignals": [
@@ -3808,6 +3832,11 @@
       "assetSharing": [],
       "nearest": [
         {
+          "slug": "delicias-da-cami",
+          "score": 39,
+          "reason": "DISTINCT"
+        },
+        {
           "slug": "pousada-azul-atlantica",
           "score": 39,
           "reason": "DISTINCT"
@@ -3815,11 +3844,6 @@
         {
           "slug": "agropet-filt",
           "score": 25,
-          "reason": "DISTINCT"
-        },
-        {
-          "slug": "paulo-mestre-de-obras",
-          "score": 18,
           "reason": "DISTINCT"
         }
       ],
@@ -5108,13 +5132,13 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "agropet-filt",
-          "score": 26,
+          "slug": "delicias-da-cami",
+          "score": 31,
           "reason": "DISTINCT"
         },
         {
-          "slug": "cantinho-da-tia-mari",
-          "score": 19,
+          "slug": "agropet-filt",
+          "score": 26,
           "reason": "DISTINCT"
         }
       ],
@@ -5303,7 +5327,6 @@
       "reasons": [],
       "dimensions": {},
       "coverSignals": [
-        "COVER_IS_SOCIAL_IMAGE",
         "COVER_NO_FOCAL_POINT"
       ],
       "logoSignals": [

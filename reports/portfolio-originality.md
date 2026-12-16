@@ -20,7 +20,7 @@ Limiares: 0–20 ORIGINAL · 21–40 ACCEPTABLE · 41–60 ATTENTION · 61–80 
 |---|---|
 | Total | 112 |
 | ORIGINAL | 1 |
-| ACCEPTABLE | 41 |
+| ACCEPTABLE | 42 |
 | ATTENTION | 59 |
 | HIGH_SIMILARITY | 0 |
 | CLONE | 0 |
@@ -29,7 +29,7 @@ Limiares: 0–20 ORIGINAL · 21–40 ACCEPTABLE · 41–60 ATTENTION · 61–80 
 | Logos placeholder | 26 |
 | Logos ausentes | 0 |
 | Capas sem arquivo no catálogo (legado) | 24 |
-| Capas válidas (contrato canônico) | 52 |
+| Capas válidas (contrato canônico) | 53 |
 | Capas pendentes (contrato canônico) | 49 |
 | Capas usando imagem social | 14 |
 | Capas compartilhadas | 0 |
@@ -137,8 +137,9 @@ Nenhum asset percebido compartilhado entre clientes.
 | eisenfer-tubos-acos | 40 | ACCEPTABLE | aguia-sul-sinalizacao (40) | DISTINCT | COVER_IS_LOGO, COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | estrutura-nacional | 40 | ACCEPTABLE | pinturas-nunes (40) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT, LOGO_PLACEHOLDER | — |
 | no-brilho-higienizacao | 40 | ACCEPTABLE | eisenfer-tubos-acos (40) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
+| delicias-da-cami | 39 | ACCEPTABLE | jk-delicias-gourmet (39) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | espaco-cih-luh | 39 | ACCEPTABLE | kitutes-na-mesa (39) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH, COVER_SEVERE_CROP | LOGO_NO_CONTRAST_VARIANT | — |
-| jk-delicias-gourmet | 39 | ACCEPTABLE | pousada-azul-atlantica (39) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
+| jk-delicias-gourmet | 39 | ACCEPTABLE | delicias-da-cami (39) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | manu-pasteis | 39 | ACCEPTABLE | miro-tech (39) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | pousada-azul-atlantica | 39 | ACCEPTABLE | jk-delicias-gourmet (39) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | santos-montador-de-moveis | 39 | ACCEPTABLE | kitutes-na-mesa (39) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT, LOGO_PLACEHOLDER | — |
@@ -150,6 +151,7 @@ Nenhum asset percebido compartilhado entre clientes.
 | guaratuba-oficina-nautica | 37 | ACCEPTABLE | casa-nativa (37) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | lolipa-arte-em-festas | 37 | ACCEPTABLE | confeitaria-sabor-da-realeza (37) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | uberlandia-eletrica-residencial | 37 | ACCEPTABLE | bh-barreiro-marmitas (37) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
+| agropet-filt | 36 | ACCEPTABLE | delicias-da-cami (36) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | almeida-torres | 35 | ACCEPTABLE | estrutura-nacional (35) | DISTINCT | COVER_IS_SOCIAL_IMAGE, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | beto-pasteis | 35 | ACCEPTABLE | reuse-house-brecho (35) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | mirassol-conserta-celular | 35 | ACCEPTABLE | mirassol-delicias-caseiras (35) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
@@ -169,7 +171,6 @@ Nenhum asset percebido compartilhado entre clientes.
 | emporio-lelecute | 28 | ACCEPTABLE | assistencia-microondas-santos (28) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH, COVER_SEVERE_CROP | LOGO_NO_CONTRAST_VARIANT | — |
 | guaratuba-reparos-residenciais | 28 | ACCEPTABLE | bh-barreiro-marmitas (28) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT, LOGO_PLACEHOLDER | — |
 | adhonep-curitiba | 27 | ACCEPTABLE | r_beauty (27) | DISTINCT | COVER_IS_SOCIAL_IMAGE, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
-| agropet-filt | 26 | ACCEPTABLE | pousada-azul-atlantica (26) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | brecho-sao-francisco | 25 | ACCEPTABLE | toquinho-de-gente-brecho (25) | DISTINCT | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | dyzpromo | 25 | ACCEPTABLE | marido-de-aluguel (25) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH, COVER_SEVERE_CROP | — | — |
 | paraiso-do-hot-dog | 25 | ACCEPTABLE | miro-tech (25) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
@@ -177,13 +178,12 @@ Nenhum asset percebido compartilhado entre clientes.
 | carecas-infotec | 18 | ORIGINAL | jkl-decor (18) | DISTINCT | COVER_IS_SOCIAL_IMAGE, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
 | bpl-locacoes-de-brinquedos | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | bruna-oliveira-studio-de-beleza | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT, LOGO_PLACEHOLDER | — |
-| delicias-da-cami | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | dona-garimpeira-brecho | 0 | SHARED_FALLBACK | — (0) | SHARED_VERTICAL_FALLBACK | COVER_MISSING, COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT, LOGO_PLACEHOLDER | comercios |
 | espaco-marli-nails-guaratuba | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | infinito-spa | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | panificadora-doce-coracao-santo-antonio | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | poda-arvores-curitiba | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT, COVER_RATIO_MISMATCH | LOGO_NO_CONTRAST_VARIANT | — |
-| relopar | 0 | ORIGINAL | — (0) | DISTINCT | COVER_IS_SOCIAL_IMAGE, COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
+| relopar | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | salgados-da-fran | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 | toop-assados | 0 | ORIGINAL | — (0) | DISTINCT | COVER_NO_FOCAL_POINT | LOGO_NO_CONTRAST_VARIANT | — |
 

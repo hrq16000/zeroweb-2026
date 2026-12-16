@@ -37,7 +37,7 @@ originalidade: nenhuma página pública mudou.
 | guaratuba-oficina-nautica | casa-nativa | casa-nativa | 40 | 37 | -3 | não | METRIC_CORRECTION | 100 | 15 |
 | guaratuba-reparos-residenciais | bh-barreiro-marmitas | bh-barreiro-marmitas | 31 | 28 | -3 | não | METRIC_CORRECTION | 100 | 15 |
 | guaratuba-sabores-da-baia | uberlandia-eletrica-residencial | catharine-lima-studio | 35 | 32 | -3 | SIM | METRIC_CORRECTION | 100 | 3 |
-| jk-delicias-gourmet | pousada-azul-atlantica | pousada-azul-atlantica | 42 | 39 | -3 | não | METRIC_CORRECTION | 0 | 5.6 |
+| jk-delicias-gourmet | pousada-azul-atlantica | delicias-da-cami | 42 | 39 | -3 | SIM | METRIC_CORRECTION | 0 | 3.8 |
 | jkl-decor | moreira-auto-mecanica | moreira-auto-mecanica | 48 | 45 | -3 | não | METRIC_CORRECTION | 16.7 | 12.5 |
 | mania-de-limpeza | enoel-portas | enoel-portas | 52 | 49 | -3 | não | METRIC_CORRECTION | 100 | 15 |
 | manu-pasteis | miro-tech | miro-tech | 42 | 39 | -3 | não | METRIC_CORRECTION | 75 | 2.1 |
@@ -77,7 +77,7 @@ originalidade: nenhuma página pública mudou.
 | acai-total-araucaria | kitutes-na-mesa | kitutes-na-mesa | 49 | 49 | 0 | não | UNCHANGED | 0 | 6 |
 | adhonep-curitiba | r_beauty | r_beauty | 27 | 27 | 0 | não | UNCHANGED | 0 | 9 |
 | ag-electrical-services | lk-alvenaria | lk-alvenaria | 43 | 43 | 0 | não | UNCHANGED | 0 | 3.2 |
-| agropet-filt | pousada-azul-atlantica | pousada-azul-atlantica | 26 | 26 | 0 | não | UNCHANGED | 0 | 7.5 |
+| agropet-filt | delicias-da-cami | delicias-da-cami | 36 | 36 | 0 | não | UNCHANGED | 0 | 9 |
 | aguia-sul-sinalizacao | mp-festas-eventos | mp-festas-eventos | 49 | 49 | 0 | não | UNCHANGED | 0 | 2.5 |
 | almeida-torres | estrutura-nacional | estrutura-nacional | 35 | 35 | 0 | não | UNCHANGED | 16.7 | 6 |
 | arildo-madeiras | autoescola-aptos | autoescola-aptos | 34 | 34 | 0 | não | UNCHANGED | 7.1 | 0 |
@@ -90,7 +90,6 @@ originalidade: nenhuma página pública mudou.
 | centro-mega | aguia-sul-sinalizacao | aguia-sul-sinalizacao | 41 | 41 | 0 | não | UNCHANGED | 0 | 2.5 |
 | confeitaria-chyrley | acai-total-araucaria | acai-total-araucaria | 45 | 45 | 0 | não | UNCHANGED | 9.1 | 4.3 |
 | cris-presentes-colonia-rio-grande | js-eletrica-manutencao | js-eletrica-manutencao | 47 | 47 | 0 | não | UNCHANGED | 14.3 | 6 |
-| delicias-da-cami | — | — | 0 | 0 | 0 | não | UNCHANGED | null | null |
 | dona-garimpeira-brecho | — | — | 0 | 0 | 0 | não | UNCHANGED | null | null |
 | dona-lucy-salgados | bruna-diarista | catharine-lima-studio | 43 | 43 | 0 | SIM | UNCHANGED | 10 | 0 |
 | dyzpromo | marido-de-aluguel | marido-de-aluguel | 25 | 25 | 0 | não | UNCHANGED | 0 | 1.7 |
@@ -124,5 +123,6 @@ originalidade: nenhuma página pública mudou.
 | toop-assados | — | — | 0 | 0 | 0 | não | UNCHANGED | null | null |
 | your-brutus-burguer | miro-tech | miro-tech | 42 | 42 | 0 | não | UNCHANGED | 0 | 4.3 |
 | bruna-diarista | diego-montador-moveis | diego-montador-moveis | 51 | 52 | 1 | não | METRIC_SENSITIVITY | 0 | 2.5 |
+| delicias-da-cami | jk-delicias-gourmet | jk-delicias-gourmet | 38 | 39 | 1 | não | METRIC_SENSITIVITY | 0 | 3.8 |
 | diego-montador-moveis | bruna-diarista | bruna-diarista | 51 | 52 | 1 | não | METRIC_SENSITIVITY | 0 | 2.5 |
 | paulo-mestre-de-obras | liz-moraes-nail-designer | liz-moraes-nail-designer | 45 | 46 | 1 | não | METRIC_SENSITIVITY | 0 | 1.7 |
