@@ -497,3 +497,44 @@ Canonical machine-readable enforcement lives in:
 
 This is a governance reconciliation only: no landing, funnel, route, asset or
 public runtime behavior is changed.
+
+
+## 15. Absolute non-template rule — independent design for every project
+
+This rule makes the originality requirement explicit and non-negotiable.
+
+**No reference site — including any Awwwards nominee or winner — is a skeleton, layout, design system, template, wireframe, section sequence or visual base for a 0WEB project.** Awwwards is a broad gallery of independent works. Its value is the diversity between those works, not a common look to reproduce.
+
+Every new project must originate from its own:
+- business and audience truth;
+- purpose, offer and decision journey;
+- brand character and positioning;
+- available real content, photography, video and proof;
+- spatial composition and information hierarchy;
+- typography, color, shape, grid and media language;
+- navigation model and interaction grammar;
+- motion signature, rhythm and transitions;
+- mobile composition and responsive behavior.
+
+There is **no default 0WEB visual skeleton**. Do not automatically reuse a hero arrangement, page anatomy, section order, grid topology, card family, image/text ratio, navigation pattern, typography treatment, palette, animation choreography, closing section or conversion layout across clients. A common implementation primitive may be reused as invisible engineering infrastructure; the resulting visible composition and experience must be independently designed.
+
+### 15.1 Reference use is comparative, not derivative
+
+Research several distinct projects when appropriate. Extract isolated, transferable principles from different sources, compare alternatives, and then create a new composition that is not recognizably derived from any single reference.
+
+A reference can inform one narrow decision (for example, a camera response, a way to reveal media, a navigation behavior or an editorial rhythm). It does not become the project's overall design authority. Combining references also does not mean stitching their layouts together.
+
+### 15.2 Diversity is an acceptance criterion
+
+Two 0WEB projects must not become visually or structurally alike merely because they share a framework, portfolio system or quality standard.
+
+Evaluate the complete composition fingerprint:
+`roleGraph | heroGeometry | sectionGraph | contentOrder | gridTopology |
+mediaDistribution | densityRhythm | navigationPattern | interactionLoci |
+motionSignature | transitionStyle | closingStructure | mobileCompositionStrategy`.
+
+If removing logo, brand name, colors, copy and photography still leaves substantially the same skeleton, journey or visual silhouette, the work fails the originality review and must be recomposed.
+
+**Cinematic Interaction 360° defines the expected depth of craft and capability — not a uniform aesthetic.** One project may be cinematic 3D; another may be typographic, editorial, minimal, photographic, experimental, tactile, product-led or deliberately quiet. The client's identity and purpose determine the visual universe.
+
+This rule applies to every portfolio and to all public homes, service pages, campaigns, landing pages, product pages and editorial experiences. It does not authorize redesigning existing approved pages automatically.
