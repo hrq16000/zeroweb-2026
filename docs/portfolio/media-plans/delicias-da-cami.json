@@ -154,5 +154,11 @@
       "resolution": "FAQ textual baseado nos dados confirmados; não há necessidade de imagem adicional.",
       "status": "RESOLVED"
     }
-  ]
+  ],
+  "heroMedia": {
+    "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+    "sourceType": "OWNER_SUPPLIED",
+    "role": "hero",
+    "alt": "Arte original do combo completo com torta, doces e salgados da Delícias da Cami."
+  }
 }
