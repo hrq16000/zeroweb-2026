@@ -72,7 +72,40 @@
       "asset": "/images/delicias-da-cami/icon.webp",
       "status": "USED",
       "alt": "Ícone quadrado com o lettering original Delícias da Cami."
+    },
+    {
+      "section": "brand",
+      "role": "lettering normalizado para cabeçalho e rodapé",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo-light.webp",
+      "status": "USED",
+      "alt": "Lettering Delícias da Cami em preto e dourado sobre fundo claro."
+    },
+    {
+      "section": "favicon",
+      "role": "ícone local da marca",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/icon.webp",
+      "status": "USED",
+      "alt": "Ícone quadrado Delícias da Cami."
+    },
+    {
+      "section": "catalog-cover",
+      "role": "capa editorial vetorial",
+      "sourceType": "0WEB_AUTHORED",
+      "asset": "/images/delicias-da-cami/cover.svg",
+      "status": "USED",
+      "alt": "Capa editorial Delícias da Cami com doces, salgados e tortas sob encomenda."
     }
   ],
-  "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada."
+  "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada.",
+  "cover": {
+    "asset": "/images/delicias-da-cami/cover.svg",
+    "sourceType": "0WEB_AUTHORED",
+    "strategy": "BRAND_LED",
+    "approved": true,
+    "approvedBy": "0WEB creative review",
+    "approvedAt": "2026-12-15",
+    "notes": "Capa vetorial editorial 1200×630, com lettering derivado do material fornecido e ilustração gráfica; sem preço, telefone ou alegação de fotografia real."
+  }
 }

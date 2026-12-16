@@ -791,5 +791,15 @@
     "coverMaterialEvidence": "Imagem 184 da galeria oficial incluída na seção de acomodações aprovada pelo operador.",
     "reviewedAt": "2026-12-14",
     "notes": "Quarto da pousada, sem telefone, endereço ou preço na foto."
+  },
+  "delicias-da-cami": {
+    "coverReview": "APPROVED",
+    "coverDecision": "ORIGINAL_BRAND_EDITORIAL",
+    "coverSource": "public/images/delicias-da-cami/cover.svg",
+    "coverOrigin": "0WEB_AUTHORED",
+    "reviewedAt": "2026-12-15",
+    "coverMaterial": "NO_SAFE_REAL_MATERIAL",
+    "coverMaterialEvidence": "Capa vetorial autoral 1200×630 baseada no lettering fornecido e em ilustração gráfica original; não é apresentada como fotografia nem usa preços ou telefone.",
+    "notes": "Aprovação limitada à capa editorial vetorial do catálogo. As cinco artes originais permanecem na página completa. Homologação visual do shell continua separada."
   }
 }

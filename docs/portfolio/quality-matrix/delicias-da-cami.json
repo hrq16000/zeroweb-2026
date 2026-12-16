@@ -1,0 +1,253 @@
+{
+  "slug": "delicias-da-cami",
+  "contractVersion": 4,
+  "evaluatedAt": "2026-12-15",
+  "technicalPass": true,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Nome, telefone, endereço, regra sob encomenda e cinco artes fornecidos pelo operador; diretório público confirma nome/cidade, sem endereço ou telefone."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Combos de doces+salgados, torta+salgados, combo completo e centos transcritos das cinco artes; sem horários, frete ou pagamento inventados."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "As cinco artes originais aparecem na página; logo derivado e capa vetorial editorial locais."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "WARNING",
+      "notes": "Composição autoral verificada em código; capturas reais do shell 1440/768/390 pendentes."
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "Palco assimétrico, parede de cinco cartazes, filtros e comanda; revisão estrutural registrada no manifesto."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Catálogo, tags de produto, bairro, cidade e termos de encomenda configurados."
+    },
+    "SEO": {
+      "status": "WARNING",
+      "notes": "Canonical, robots, Open Graph e JSON-LD configurados; validar host público após merge."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "Carrinho, subtotal, modalidade, consentimento e handoff server-side implementados; teste de navegador e confirmação do WhatsApp pendentes."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Sem depoimentos ou avaliações fictícias; somente dados e artes fornecidos ou diretório citado."
+    },
+    "RESPONSIVENESS": {
+      "status": "WARNING",
+      "notes": "Breakpoints e dialog mobile implementados; baseline real ainda não inspecionada."
+    },
+    "PERFORMANCE": {
+      "status": "WARNING",
+      "notes": "Imagens WebP/Cloudinary e CSS sem biblioteca de motion adicional; Lighthouse do release pendente."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Labels, estados de formulário, foco e reduced-motion implementados; axe/E2E do shell pendentes."
+    },
+    "QA": {
+      "status": "WARNING",
+      "notes": "Contrato estático documentado; CI, E2E e visual QA ainda em execução."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Cardápio por categorias, combos, centos, instruções de encomenda, localização e FAQ factual."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Palco editorial, ribbon, prateleiras, parede de cartazes, seção de centos e fechamento local."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Cinco artes originais distribuídas por papéis distintos e sem substituição por stock."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Filtros, cards de combo, galeria de cartazes, centos, etapas do pedido, endereço e FAQ."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Parede de cinco artes e comanda flutuante com subtotal."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Preços e quantidades extraídos das artes; sem métricas ou avaliações inventadas."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "PASS",
+      "notes": "Seleção, quantidade, subtotal, dados mínimos, revisão, consentimento e WhatsApp."
+    },
+    "MOTION_DESIGN": {
+      "status": "WARNING",
+      "notes": "CSS reveal, feedback e reduced-motion implementados; inspeção visual do shell pendente."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Cartaz original, headline factual e CTA para cardápio."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Capa vetorial editorial de marca, sem preço/telefone e sem se apresentar como fotografia."
+  },
+  "coverage": [
+    {
+      "section": "hero",
+      "mediaDecision": "cartaz original de combo em moldura editorial",
+      "status": "PASS"
+    },
+    {
+      "section": "combos",
+      "mediaDecision": "catálogo textual com preço, quantidade e filtros",
+      "status": "PASS"
+    },
+    {
+      "section": "poster-wall",
+      "mediaDecision": "cinco artes originais em galeria",
+      "status": "PASS"
+    },
+    {
+      "section": "centos",
+      "mediaDecision": "arte original de doces e salgados por cento",
+      "status": "PASS"
+    },
+    {
+      "section": "order",
+      "mediaDecision": "comanda tipográfica e subtotal",
+      "status": "PASS"
+    },
+    {
+      "section": "local",
+      "mediaDecision": "endereço informado e modalidade de recebimento",
+      "status": "PASS"
+    },
+    {
+      "section": "faq",
+      "mediaDecision": "texto factual sem promessas não confirmadas",
+      "status": "PASS"
+    }
+  ],
+  "deadZones": [],
+  "p0": [],
+  "motion": {
+    "profile": {
+      "intensity": "EXPRESSIVE",
+      "personality": "Vitrine noturna festiva",
+      "entrance": "Revelação curta do cartaz e stagger dos combos",
+      "scroll": "Reveals pontuais, sem parallax obrigatório",
+      "hover": "Lift discreto e borda realçada",
+      "typography": "Títulos fortes e corpo legível",
+      "media": "Cinco cartazes originais, sem stock",
+      "transitions": "CSS transform/opacity e feedback de quantidade",
+      "signatureEffects": [
+        "Parede de cartazes",
+        "Realce dourado/rosa",
+        "Comanda responsiva"
+      ],
+      "reducedMotionStrategy": "Desativa marquee/reveals e mantém conteúdo visível"
+    },
+    "gate": {
+      "motionProfileDefined": {
+        "status": "PASS",
+        "notes": "Perfil específico em portfolio-motion-profiles.json."
+      },
+      "effectsMatchBrand": {
+        "status": "PASS",
+        "notes": "Dourado/rosa, cartazes e comanda acompanham a proposta festiva."
+      },
+      "entranceNotRepetitive": {
+        "status": "PASS",
+        "notes": "Revelação curta e stagger sem ocultar conteúdo."
+      },
+      "contextualMicrointeraction": {
+        "status": "PASS",
+        "notes": "Feedback nos controles de quantidade e subtotal."
+      },
+      "signatureMotion": {
+        "status": "WARNING",
+        "notes": "Inspecionar a sequência em desktop/tablet/mobile."
+      },
+      "ctaFeedback": {
+        "status": "PASS",
+        "notes": "Botões e controles têm estados de hover/focus/disabled."
+      },
+      "mobileAdapted": {
+        "status": "WARNING",
+        "notes": "Baseline mobile real pendente."
+      },
+      "reducedMotionCovered": {
+        "status": "PASS",
+        "notes": "prefers-reduced-motion no CSS."
+      },
+      "contentAccessibleWithoutMotion": {
+        "status": "PASS",
+        "notes": "Conteúdo estático e navegação não dependem de animação."
+      },
+      "noTransformOverflow": {
+        "status": "PASS",
+        "notes": "Moldura do cartaz e elementos decorativos respeitam o container."
+      },
+      "noHeavyDependency": {
+        "status": "PASS",
+        "notes": "Motion em CSS e IntersectionObserver, sem biblioteca pesada adicional."
+      },
+      "noPerformanceRegression": {
+        "status": "WARNING",
+        "notes": "Lighthouse pendente."
+      },
+      "noAggressiveLoop": {
+        "status": "PASS",
+        "notes": "Marquee decorativo tem reduced-motion e não bloqueia leitura."
+      }
+    },
+    "qualityProfile": {
+      "motionIntensity": "EXPRESSIVE",
+      "motionPurpose": "Revelar cartazes e orientar a escolha de combos",
+      "interactionDensity": "Média, centrada em filtros e comanda",
+      "scrollExperience": "Reveals pontuais e navegação por âncoras",
+      "microinteractionQuality": "Feedback de quantidade, subtotal e estados de envio",
+      "reducedMotionCoverage": "prefers-reduced-motion",
+      "motionPerformance": "CSS nativo, sem dependência pesada"
+    }
+  },
+  "autonomy": {
+    "identity": {
+      "decision": "NORMALIZED_LOGO",
+      "asset": "/images/delicias-da-cami/logo-light.webp",
+      "provenance": "OWNER_SUPPLIED_DERIVATIVE"
+    },
+    "aboveTheFold": {
+      "status": "PASS",
+      "notes": "Hero com cartaz original, proposta de encomenda e CTA de cardápio."
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "DeliciasDaCamiPage.tsx: motionIntensity EXPRESSIVE e IntersectionObserver",
+        "delicias-da-cami.css: reveal, transitions e prefers-reduced-motion"
+      ]
+    },
+    "floatingConversion": {
+      "mode": "disabled",
+      "reason": "A comanda fixa e o fluxo de encomenda próprios substituem CTA genérico flutuante."
+    },
+    "embed": {
+      "status": "WARNING",
+      "notes": "Rota dedicada e catálogo configurados; validar no host de produção após merge."
+    }
+  },
+  "warnings": [
+    "Horários encontrados em diretório público (seg–sáb 09h–19h) não foram publicados por falta de confirmação do operador.",
+    "Telefone conforme texto explícito do operador: +55 54 8400-7453; não inferir dígito adicional.",
+    "O pedido é assistido por WhatsApp; não existe checkout com pagamento, estoque ou persistência central.",
+    "Inspeção visual do shell, Lighthouse e axe pendentes."
+  ]
+}

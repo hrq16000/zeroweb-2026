@@ -3300,7 +3300,8 @@
           "PORTFOLIO_MEDIA_RICHNESS_GATE": [
             "Five original owner-supplied artworks hosted in Cloudinary folder 0web/portfolio/delicias-da-cami",
             "docs/portfolio/media-plans/delicias-da-cami.json",
-            "Logo principal, variante para fundo claro e ícone derivados do lettering original fornecido; armazenados em public/images/delicias-da-cami."
+            "Logo principal, variante para fundo claro e ícone derivados do lettering original fornecido; armazenados em public/images/delicias-da-cami.",
+            "Capa editorial vetorial própria em public/images/delicias-da-cami/cover.svg, sem preços/contatos rasterizados; logo claro e favicon locais."
           ],
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
             "src/config/portfolio-discovery.json",
@@ -3397,7 +3398,8 @@
           "Telefone e Instagram foram transcritos das artes enviadas pelo operador."
         ],
         "sources": [
-          "Mensagem do operador e cinco artes de cardápio enviadas em 15/12/2026."
+          "Mensagem do operador e cinco artes de cardápio enviadas em 15/12/2026.",
+          "Perfil público FindGlocal da Delícias da Cami, Caxias do Sul: https://www.findglocal.com/BR/Caxias-do-Sul/102372164497401/Del%C3%ADcias-da-Cami (nome, cidade, operação sob encomenda; endereço e telefone não publicados)."
         ]
       },
       "searchQa": [
@@ -3429,13 +3431,17 @@
       ],
       "visualQa": {
         "status": "BLOCKED_ENVIRONMENT",
-        "notes": "CSS responsivo, foco visível e reduced-motion implementados. Validação visual nativa será registrada após preview/deployment; não declarar PASS sem inspeção."
+        "notes": "A composição e a capa estão implementadas; executar e inspecionar as capturas reais 1440/768/390 antes de marcar PASS."
       },
       "blockers": [],
       "warnings": [
         "Tele-entrega, área atendida, frete, prazo, horários e pagamento devem ser confirmados diretamente; não foram inventados.",
         "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central.",
-        "Visual QA nativo pendente de inspeção no preview."
+        "Visual QA nativo pendente de inspeção no preview.",
+        "Diretório público consultado informa horário de segunda a sábado, 09h–19h; não publicar até confirmação do operador.",
+        "Telefone aplicado conforme texto explícito do operador: +55 54 8400-7453; não acrescentar nono dígito por inferência.",
+        "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central; frete, prazo e disponibilidade confirmados no atendimento.",
+        "Capturas reais desktop/tablet/mobile e homologação visual do shell ainda pendentes."
       ],
       "ownerRequired": [],
       "lastUpdatedAt": "2026-12-15",
@@ -3452,7 +3458,7 @@
       "qaPreparation": {
         "targetCompositionContract": 2,
         "completed": false,
-        "evidence": "Composição autoral, catálogo com preço autoritativo, pedido assistido e cinco mídias originais; aguarda CI e preview."
+        "evidence": "Composição autoral, cinco artes originais, carrinho com subtotal calculado no servidor, handoff consentido e capa vetorial própria; aguardando CI e inspeção das três larguras."
       }
     }
   }
