@@ -1704,9 +1704,9 @@
         "garagem-girassol"
       ],
       "identityStatus": "OFFICIAL_IDENTITY_PRESERVED",
-      "logoFile": "/images/tapera-velha/logo.webp",
-      "socialFile": "/images/tapera-velha/social-og.webp",
-      "identityNote": "Logotipo, selo, banner ilustrado, pôster promocional e fotografia da fachada foram fornecidos pelo operador; a composição do site e as derivações de capa/OG são próprias."
+      "logoFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "socialFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "identityNote": "Logo oficial disponível no site complementar do cliente e hospedado em Cloudinary; pôster, banner, selo e fachada enviados pelo operador orientaram a composição editorial e a reprodução HTML das ofertas."
     }
   }
 }

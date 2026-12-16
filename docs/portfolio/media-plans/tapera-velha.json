@@ -1,48 +1,55 @@
 {
   "slug": "tapera-velha",
-  "policy": "Assets enviados pelo operador preservados; capa e social OG são composições derivadas dos ativos originais.",
+  "policy": "Mídia oficial publicada em CDN; imagens de produto carregadas do cardápio oficial Saipos. Materiais enviados pelo operador foram usados como referência de identidade e conteúdo.",
   "assets": [
     {
-      "path": "public/images/tapera-velha/logo.webp",
-      "source": "OWNER_SUPPLIED",
-      "role": "logo circular no cabeçalho"
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "source": "OFFICIAL_CLIENT_SITE",
+      "role": "logo oficial, cabeçalho, selo e social preview"
     },
     {
-      "path": "public/images/tapera-velha/brand-banner.webp",
-      "source": "OWNER_SUPPLIED",
-      "role": "masthead panorâmico"
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de combo"
     },
     {
-      "path": "public/images/tapera-velha/menu-poster.webp",
-      "source": "OWNER_SUPPLIED",
-      "role": "hero editorial e prova promocional"
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1c0ae909ab4e4e99c1e004e4bc5e44ea.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza"
     },
     {
-      "path": "public/images/tapera-velha/storefront.webp",
-      "source": "OWNER_SUPPLIED",
-      "role": "fotografia real da fachada"
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza grande"
     },
     {
-      "path": "public/images/tapera-velha/emblem.webp",
-      "source": "OWNER_SUPPLIED",
-      "role": "selo original em localização e fechamento"
-    },
-    {
-      "path": "public/images/tapera-velha/social-og.webp",
-      "source": "DERIVED_FROM_OWNER_SUPPLIED",
-      "role": "Open Graph/Twitter 1200x630"
-    },
-    {
-      "path": "public/images/tapera-velha/capa-card.webp",
-      "source": "DERIVED_FROM_OWNER_SUPPLIED",
-      "role": "capa do catálogo /portfolio"
-    },
-    {
-      "path": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/",
-      "source": "OFFICIAL_WEBSITE",
-      "role": "fotografias individuais do cardápio"
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/be437b9d30de6d5aa9c3c49f36ece9fc.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza Big"
     }
   ],
-  "responsive": "390/768/1440; PortfolioImage; lazy loading abaixo da dobra; masthead prioritário.",
-  "rights": "Imagens do cliente enviadas pelo operador para uso no portfólio; fotos de produtos referenciadas do cardápio oficial."
+  "ownerSuppliedReferences": [
+    {
+      "asset": "logo circular",
+      "usage": "logo original reproduzido a partir do site oficial"
+    },
+    {
+      "asset": "banner casa/pinheiros",
+      "usage": "direção de arte do masthead editorial"
+    },
+    {
+      "asset": "pôster promocional",
+      "usage": "ofertas e preços transcritos para composição HTML acessível"
+    },
+    {
+      "asset": "fachada",
+      "usage": "referência de identidade e endereço; não apresentada como fotografia hospedada"
+    },
+    {
+      "asset": "selo restaurante",
+      "usage": "direção de arte da identidade"
+    }
+  ],
+  "responsive": "390/768/1440; PortfolioImage; lazy loading abaixo da dobra; logo prioritário.",
+  "rights": "Logo hospedado no site complementar oficial do cliente; imagens de produtos do cardápio Saipos; materiais de marca enviados pelo operador."
 }

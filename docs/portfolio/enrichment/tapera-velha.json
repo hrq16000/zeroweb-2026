@@ -221,31 +221,37 @@
   ],
   "ownerMedia": [
     {
-      "file": "logo.webp",
-      "role": "logo circular"
+      "file": "logo circular",
+      "role": "logo oficial",
+      "status": "USED",
+      "publishedUrl": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png"
     },
     {
-      "file": "brand-banner.webp",
-      "role": "masthead ilustrado"
+      "file": "banner casa/pinheiros",
+      "role": "direção de arte do masthead",
+      "status": "REFERENCE_USED"
     },
     {
-      "file": "menu-poster.webp",
-      "role": "pôster de combos"
+      "file": "menu poster",
+      "role": "fonte de dados dos combos e promoções",
+      "status": "CONTENT_RECREATED_IN_HTML"
     },
     {
-      "file": "storefront.webp",
-      "role": "fachada real"
+      "file": "storefront",
+      "role": "referência de fachada e localização",
+      "status": "REFERENCE_USED"
     },
     {
-      "file": "emblem.webp",
-      "role": "selo original"
+      "file": "restaurant emblem",
+      "role": "direção de arte",
+      "status": "REFERENCE_USED"
     }
   ],
   "publicRating": {
     "value": 4.8,
     "reviewCount": 98,
     "source": "PUBLIC_BUSINESS_LISTING",
-    "note": "Referência pública atribuída; não adicionar aggregateRating ao JSON-LD."
+    "note": "Avaliação pública consultada em 16/12/2026."
   },
   "unverified": [
     "horários atuais",
