@@ -75,6 +75,7 @@
 .gg-header nav a:hover { color: var(--gg-sun); }
 .gg-header-action .gg-button { min-height: 42px; padding: .7rem 1rem; font-size: .76rem; }
 
+.gg-cta-motion { display: inline-flex; }
 .gg-button {
   display: inline-flex;
   min-height: 50px;
