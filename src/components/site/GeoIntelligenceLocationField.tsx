@@ -42,7 +42,7 @@ export function GeoIntelligenceLocationField({
   locationSource,
   onChange,
   id = "geo-city",
-  label = "Cidade principal *",
+  label,
   placeholder = "Ex.: Curitiba/PR",
   variant = "dark",
   locationScope = "visitor",
@@ -224,6 +224,7 @@ export function GeoIntelligenceLocationField({
     }
   }
 
+  const resolvedLabel = label ?? (locationScope === "business" ? "Cidade principal *" : "Cidade / UF *");
   const light = variant === "light";
   const inputClass = light
     ? "mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -238,7 +239,7 @@ export function GeoIntelligenceLocationField({
 
   return (
     <div className="min-w-0">
-      <label className={labelClass} htmlFor={id}>{label}</label>
+      <label className={labelClass} htmlFor={id}>{resolvedLabel}</label>
       <input
         id={id}
         className={inputClass}
@@ -265,7 +266,9 @@ export function GeoIntelligenceLocationField({
       )}
       {locationSource === "ip" && (
         <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
-          Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
+          {locationScope === "business"
+            ? "Região aproximada detectada. Ajuste se a cidade principal da empresa for outra."
+            : "Cidade e UF aproximadas detectadas automaticamente. Ajuste somente se necessário."}
         </p>
       )}
       {showGpsFallback && locationStatus === "resolved" && !location && !city && !state && (
