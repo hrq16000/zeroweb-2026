@@ -1382,7 +1382,7 @@
       }
     },
     "delicias-da-cami": {
-      "icon": "/images/delicias-da-cami/icon.webp",
+      "icon": "/images/delicias-da-cami/brand-mark.svg",
       "socialImage": "/images/delicias-da-cami/social.jpg",
       "socialVersion": "20261215",
       "proof": {
@@ -1393,8 +1393,8 @@
         "ctaLabel": "Ver cardápio",
         "ctaHref": "#cardapio"
       },
-      "logo": "/images/delicias-da-cami/logo-light.webp",
-      "logoLight": "/images/delicias-da-cami/logo-light.webp"
+      "logo": "/images/delicias-da-cami/logo-lockup.svg",
+      "logoLight": "/images/delicias-da-cami/logo-lockup.svg"
     }
   }
 }

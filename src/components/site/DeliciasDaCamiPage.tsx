@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import {ArrowRight,ArrowUpRight,CakeSlice,Check,ChevronLeft,Instagram,MapPin,Minus,Package,Plus,ShoppingBag,Sparkles,Truck,X} from "lucide-react";
 import {PortfolioCompositionRoot} from "@/components/portfolio/composition/PortfolioCompositionRoot";
+import {GeoIntelligenceLocationField,type GeoIntelligenceLocationSelection} from "@/components/site/GeoIntelligenceLocationField";
 import {PortfolioHostCredit} from "@/components/portfolio/PortfolioHostCredit";
 import {PortfolioShareButton} from "@/components/site/PortfolioShareButton";
 import {useServerFn} from "@tanstack/react-start";
@@ -20,8 +21,8 @@ const imageSet=[
 ];
 
 export const composition:PortfolioComposition={
- slug:"delicias-da-cami",motionIntensity:"EXPRESSIVE",
- theme:{["--dc-gold" as any]:"#e8ad27",["--dc-pink" as any]:"#ef2c91",["--dc-ink" as any]:"#070707"},
+ slug:"delicias-da-cami",motionIntensity:"BALANCED",
+ theme:{["--dc-gold" as any]:"#d59a32",["--dc-pink" as any]:"#e86d91",["--dc-ink" as any]:"#30211c",["--dc-cream" as any]:"#fff8ef"},
  renderCta:({children,className,placement})=><a href="#cardapio" className={className} data-cta-location={placement} data-funnel-client="delicias-da-cami" data-wa-funnel="required">{children}</a>,
  brief:{
   businessPersonality:"Acolhedora, festiva, direta e generosa.",
@@ -34,27 +35,27 @@ export const composition:PortfolioComposition={
   mediaNarrative:"As cinco artes fornecidas são usadas integralmente; não há banco de imagens ou fotos substitutas.",
   proofNarrative:"Cardápio, preços, endereço e contato fornecidos; sem avaliações, horários ou promessas inventadas.",
   conversionNarrative:"Escolha → quantidade → dados mínimos → revisão → consentimento → WhatsApp.",
-  motionNarrative:"Máscara curta na abertura, revelação escalonada dos cartazes e resposta física dos controles; reduced-motion respeitado.",
-  signatureMoments:["Parede de cinco cartazes originais com molduras independentes.","Filtros de combos que se transformam em uma comanda de encomenda.","Barra flutuante persistente com subtotal atualizado."],
+  motionNarrative:"Vitrine acolhedora com microinterações rápidas em filtros, quantidades e comanda; sem efeitos cinematográficos, parallax ou reveals.",
+  signatureMoments:["Símbolo autoral de confeitaria junto ao lettering original da marca.","Parede editorial com as cinco artes originais.","Comanda flutuante com quantidades e subtotal atualizados."],
   compositionFingerprint:{
    heroGeometry:"poster-led asymmetric stage with tall artwork on the right and stacked editorial copy on the left",
-   headerTreatment:"black compact masthead with white wordmark, gold and pink accent rules, anchor navigation",
+   headerTreatment:"warm cream masthead with custom cake emblem, preserved wordmark, caramel accents and compact anchor navigation",
    sectionGraph:"night-stage→gold-ribbon→combo-shelves→five-poster-wall→cento-counter→three-step-order→local-close→faq",
    contentOrder:["proposta","combos","artes-originais","centos","pedido","localidade","duvidas"],
    gridTopology:"three-column menu shelves with category filters and a separate five-poster wall",
    mediaDistribution:"one tall complete-combo hero poster plus five independent owner-supplied poster placements",
-   backgroundRhythm:"near-black→gold-lit panel→charcoal shelves→pink poster wall→warm black local close",
+   backgroundRhythm:"vanilla cream→white menu cards→warm poster gallery→cocoa order panel→cream local close",
    proofPlacement:"prices next to each combo, owner-supplied address beside fulfillment options",
    ctaDistribution:"hero menu anchor, per-item quantity controls, persistent cart, reviewed WhatsApp handoff",
    navigationPattern:"section anchors and native three-step order dialog",
-   motionSignature:"poster mask reveal, staggered shelf entrance, restrained gold glint and press feedback",
+   motionSignature:"restrained hover lift, clear quantity feedback and short button transitions; no cinematic reveal",
    closingStructure:"local address and pickup/delivery choices followed by factual FAQ and direct contact",
    roleGraph:["orientation:poster stage","selection:combo shelves","evidence:owner poster wall","decision:live cart","conversion:consented WhatsApp","local:address"],
    mediaCadence:["hero poster","combo poster wall","cento poster","typographic order guide"],
    interactionLoci:["category filters","quantity steppers","cart review","fulfillment selection","consent and WhatsApp handoff"],
    decisionAidPlacement:["prices beside each combo","live subtotal before details","freight and availability clearly pending confirmation"],
    densityRhythm:["high-impact opening","scannable combo shelves","visual poster wall","calm local close"],
-   mobileCompositionStrategy:"single-column poster hero, two-column poster wall, one-column product cards, fixed full-width cart bar, bottom-sheet order dialog"
+   mobileCompositionStrategy:"single-column poster hero, two-column poster wall, one-column menu cards, fixed full-width cart bar and accessible bottom-sheet order dialog"
   }
  }
 };
@@ -72,7 +73,7 @@ export function DeliciasDaCamiPage(){
  const [step,setStep]=useState<1|2|3>(1);
  const [name,setName]=useState("");
  const [mode,setMode]=useState<"retirada"|"entrega"|"">("");
- const [street,setStreet]=useState("");const [number,setNumber]=useState("");const [district,setDistrict]=useState("");const [city,setCity]=useState("Caxias do Sul - RS");const [extra,setExtra]=useState("");const [note,setNote]=useState("");
+ const [street,setStreet]=useState("");const [number,setNumber]=useState("");const [district,setDistrict]=useState("");const [deliveryLocation,setDeliveryLocation]=useState<GeoIntelligenceLocationSelection|null>(null);const [extra,setExtra]=useState("");const [note,setNote]=useState("");
  const [confirmed,setConfirmed]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");
  const dialog=useRef<HTMLDialogElement>(null);const opener=useRef<HTMLElement|null>(null);const submissionLock=useRef(false);
  const order=deliciasOrder(cart);
@@ -80,14 +81,6 @@ export function DeliciasDaCamiPage(){
 
  useEffect(()=>{try{setCart(normalizeDeliciasCart(JSON.parse(localStorage.getItem(storageKey)||"{}")));}catch{/* storage optional */}setLoaded(true);},[]);
  useEffect(()=>{if(!loaded)return;try{localStorage.setItem(storageKey,JSON.stringify(cart));}catch{/* private browser */}},[cart,loaded]);
- useEffect(()=>{
-  const nodes=Array.from(document.querySelectorAll<HTMLElement>("[data-dc-reveal]"));
-  if(!("IntersectionObserver" in window)){nodes.forEach((node)=>node.classList.add("is-visible"));return;}
-  document.documentElement.dataset.dcMotionReady="true";
-  const observer=new IntersectionObserver((entries)=>entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  nodes.forEach((node)=>observer.observe(node));
-  return()=>{observer.disconnect();delete document.documentElement.dataset.dcMotionReady;};
- },[]);
  useEffect(()=>{const current=dialog.current;if(open&&current&&!current.open)current.showModal();if(!open&&current?.open)current.close();},[open]);
  useEffect(()=>{
   if(!open)return;
@@ -109,16 +102,24 @@ export function DeliciasDaCamiPage(){
  function chooseDetails(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(!name.trim()||!mode){setError("Informe seu nome e escolha tele-entrega ou retirada.");return;}
-  if(mode==="entrega"&&![street,number,district,city].every((value)=>value.trim())){setError("Para tele-entrega, preencha rua, número, bairro e cidade.");return;}
+  if(mode==="entrega"&&(![street,number,district].every((value)=>value.trim())||!deliveryLocation?.id||!deliveryLocation.city.trim()||!deliveryLocation.state.trim())){setError("Para tele-entrega, preencha o endereço e selecione uma cidade/UF válida.");return;}
   setError("");setConfirmed(false);setStep(3);
  }
- const destination=mode==="entrega"?[street.trim()+", "+number.trim(),district.trim(),city.trim(),extra.trim()].filter(Boolean).join(" · "):storeAddress;
+ const destination=mode==="entrega"?[street.trim()+", "+number.trim(),district.trim(),deliveryLocation?deliveryLocation.city+"/"+deliveryLocation.state:"",extra.trim()].filter(Boolean).join(" · "):storeAddress;
  const fulfillment=mode==="entrega"?"Tele-entrega solicitada; área e frete a confirmar.":"Retirada solicitada no endereço informado.";
  async function finish(){
   if(submissionLock.current||!confirmed||!order.count||!mode||step!==3)return;
+  if(mode==="entrega"&&(!deliveryLocation||typeof deliveryLocation.id!=="number"||!deliveryLocation.city||!deliveryLocation.state)){
+   setError("Selecione uma cidade/UF oficial antes de enviar a encomenda.");return;
+  }
+  const selectedLocation=deliveryLocation;
+  const address=mode==="entrega"&&selectedLocation&&selectedLocation.id!==null?{
+   street,number,district,city:selectedLocation.city,state:selectedLocation.state,
+   municipalityIbgeId:selectedLocation.id,locationSource:selectedLocation.source,extra
+  }:undefined;
   submissionLock.current=true;setBusy(true);setError("");
   try{
-   const redirect=await assistedHandoff({cart,name:name.trim(),mode,address:mode==="entrega"?{street,number,district,city,extra}:undefined,note,consent:true,pageUrl:window.location.href});
+   const redirect=await assistedHandoff({cart,name:name.trim(),mode,address,note,consent:true,pageUrl:window.location.href});
    window.location.assign(redirect);
   }catch(cause){setError(cause instanceof Error?cause.message:"Não foi possível preparar sua encomenda. Tente novamente.");submissionLock.current=false;setBusy(false);}
  }
@@ -126,7 +127,7 @@ export function DeliciasDaCamiPage(){
  return <PortfolioCompositionRoot composition={composition}>
   <div className="dc-page transition-[transform,opacity]" id="inicio" data-client-key="delicias-da-cami" data-funnel-variant="assisted_order" data-funnel-client="delicias-da-cami" data-funnel-provider="assisted_order">
    <header className="dc-header">
-    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-light.webp" alt="Delícias da Cami" width={320} height={115} loading="lazy" decoding="async"/></a>
+    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-lockup.svg" alt="Delícias da Cami — doces, salgados e tortas" width={520} height={144} loading="lazy" decoding="async"/></a>
     <nav aria-label="Navegação principal" className="dc-nav"><a href="#cardapio">Cardápio</a><a href="#artes">Combos</a><a href="#como-pedir">Como pedir</a><a href="#localizacao">Localização</a></nav>
     <button className="dc-header-order" onClick={showCart} data-order-cart="true" data-cta-location="header-cart" data-wa-funnel="required"><ShoppingBag size={17}/><span>Minha encomenda</span></button>
    </header>
@@ -180,7 +181,7 @@ export function DeliciasDaCamiPage(){
      {step===2&&<form className="dc-form" onSubmit={chooseDetails}>
       <label>Seu nome<input required autoComplete="name" maxLength={120} value={name} onChange={(event)=>setName(event.target.value)} placeholder="Como podemos chamar você?"/></label>
       <fieldset><legend>Como deseja receber?</legend><label className="dc-radio"><input type="radio" name="dc-mode" value="entrega" checked={mode==="entrega"} onChange={()=>setMode("entrega")} required/> Tele-entrega</label><label className="dc-radio"><input type="radio" name="dc-mode" value="retirada" checked={mode==="retirada"} onChange={()=>setMode("retirada")} required/> Retirada no local</label></fieldset>
-      {mode==="entrega"&&<div className="dc-address-grid"><label>Rua / avenida<input required maxLength={140} autoComplete="address-line1" value={street} onChange={(event)=>setStreet(event.target.value)}/></label><label>Número<input required maxLength={30} value={number} onChange={(event)=>setNumber(event.target.value)}/></label><label>Bairro<input required maxLength={90} value={district} onChange={(event)=>setDistrict(event.target.value)}/></label><label>Cidade / UF<input required maxLength={90} autoComplete="address-level2" value={city} onChange={(event)=>setCity(event.target.value)}/></label><label className="dc-wide">Complemento ou referência (opcional)<input maxLength={180} autoComplete="address-line2" value={extra} onChange={(event)=>setExtra(event.target.value)}/></label><p className="dc-info dc-wide">A área atendida e o valor do frete serão confirmados antes de concluir a encomenda.</p></div>}
+      {mode==="entrega"&&<div className="dc-address-grid"><label>Rua / avenida<input required maxLength={140} autoComplete="address-line1" value={street} onChange={(event)=>setStreet(event.target.value)}/></label><label>Número<input required maxLength={30} value={number} onChange={(event)=>setNumber(event.target.value)}/></label><label>Bairro<input required maxLength={90} value={district} onChange={(event)=>setDistrict(event.target.value)}/></label><div className="dc-location-field dc-wide"><GeoIntelligenceLocationField id="dc-city-uf" city={deliveryLocation?.city??""} state={deliveryLocation?.state??""} municipalityIbgeId={deliveryLocation?.id??null} locationSource={deliveryLocation?.source??""} onChange={setDeliveryLocation} label="Cidade / UF *" placeholder="Detectando cidade e UF…" variant="light" locationScope="visitor" showGpsFallback/></div><label className="dc-wide">Complemento ou referência (opcional)<input maxLength={180} autoComplete="address-line2" value={extra} onChange={(event)=>setExtra(event.target.value)}/></label><p className="dc-info dc-wide">A área atendida e o valor do frete serão confirmados antes de concluir a encomenda.</p></div>}
       {mode==="retirada"&&<p className="dc-info">Retirada solicitada em {storeAddress}. O horário será combinado pelo WhatsApp.</p>}
       <label>Sabores, distribuição ou observações (opcional)<textarea rows={3} maxLength={500} value={note} onChange={(event)=>setNote(event.target.value)} placeholder="Ex.: dividir os sabores do cento ou informar uma referência para entrega."/></label>
       {error&&<p role="alert" className="dc-error">{error}</p>}

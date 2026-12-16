@@ -2,7 +2,7 @@
   "slug": "delicias-da-cami",
   "provider": "Cloudinary + local derivatives",
   "folder": "0web/portfolio/delicias-da-cami",
-  "note": "Cinco artes originais do operador preservadas em Cloudinary; logo claro derivado do lettering fornecido, ícone e capa vetorial editorial próprios versionados no repositório.",
+  "note": "Cinco artes originais do operador preservadas em Cloudinary; o arquivo original logo-light.webp permanece intacto. Símbolo e lockup vetoriais autorais 0WEB foram criados como proposta visual pendente de aprovação.",
   "assets": [
     {
       "name": "combos-doces-salgados.webp",
@@ -50,6 +50,18 @@
       "name": "cover.svg",
       "url": "/images/delicias-da-cami/cover.svg",
       "source": "0WEB_AUTHORED_BRAND_EDITORIAL",
+      "used": true
+    },
+    {
+      "name": "brand-mark.svg",
+      "url": "/images/delicias-da-cami/brand-mark.svg",
+      "source": "0WEB_AUTHORED_BRAND_EXTENSION",
+      "used": true
+    },
+    {
+      "name": "logo-lockup.svg",
+      "url": "/images/delicias-da-cami/logo-lockup.svg",
+      "source": "0WEB_AUTHORED_BRAND_EXTENSION",
       "used": true
     }
   ],

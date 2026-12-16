@@ -18,7 +18,7 @@ export type DeliciasCart=Record<string,number>;
 export type DeliciasMode="retirada"|"entrega";
 export type DeliciasHandoffInput={
   cart:DeliciasCart;name:string;mode:DeliciasMode;
-  address?:{street:string;number:string;district:string;city:string;extra:string};
+  address?:{street:string;number:string;district:string;city:string;state:string;municipalityIbgeId:number;locationSource:"ip"|"ibge"|"manual";extra:string};
   note:string;consent:boolean;pageUrl?:string;
 };
 export const deliciasCategories=[...new Set(deliciasMenu.map((item)=>item.category))];
