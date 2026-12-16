@@ -16,7 +16,7 @@
 
 | Referência | Autoridade | Experiência / capacidades | Corpus |
 |---|---|---|---|
-| PDV Slim — Juma Pizzaria | \`COMPOSITION_REFERENCE\` | Catálogo por categorias, destaques, combos, cards com mídia/preço e estado fechado com envio diferido | [Corpus detalhado](./PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md) |
+| PDV Slim — Juma Pizzaria | \`COMPOSITION_REFERENCE\` | Consentimento, seleção de entrega, categorias, destaques, combos, cards com mídia/preço e navegação inferior; estado fechado não observado | [Corpus detalhado](./PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md) |
 | FFIX | \`COMPOSITION_REFERENCE\` | Diagnóstico, prova física e decisão de reparo/substituição | [Corpus R1](./PORTFOLIO_REFERENCE_CORPUS_R1_2026-09-23.md) |
 | Especell | \`COMPOSITION_REFERENCE\` | Rede multi-localidade, prova física e descoberta de serviços | [Corpus R1](./PORTFOLIO_REFERENCE_CORPUS_R1_2026-09-23.md) |
 
