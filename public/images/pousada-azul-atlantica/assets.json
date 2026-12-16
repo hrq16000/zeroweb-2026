@@ -8,5 +8,15 @@
     "quarto.webp": "184.jpg",
     "casal.webp": "188.jpg",
     "cafe.webp": "178.jpg"
-  }
+  },
+  "motionReferences": [
+    {
+      "source": "Vídeo enviado — ondas quebrando na praia (15,6 s)",
+      "application": "Referência visual para o sweep de luz e a abertura cinematográfica da hero."
+    },
+    {
+      "source": "Vídeo enviado — mar azul e horizonte (6,5 s)",
+      "application": "Referência visual para a atmosfera litorânea e transições suaves."
+    }
+  ]
 }

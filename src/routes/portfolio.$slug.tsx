@@ -18,9 +18,20 @@ import { PortfolioRuntimeProvider } from "@/components/portfolio/PortfolioRuntim
 import type { ManagedProject } from "@/lib/portfolio-managed";
 import { PortfolioManagedView } from "@/components/portfolio/PortfolioManagedView";
 import { getBlueprintPage } from "@/components/portfolio/blueprint/registry";
-import { getCompositionPage } from "@/components/portfolio/composition/registry";
+import { getCompositionPage, preloadCompositionPage } from "@/components/portfolio/composition/registry";
 import { PousadaIntroSplash } from "@/components/site/PousadaIntroSplash";
 import { bookingIntent } from "@/lib/portfolio-funnel-context";
+
+/* Start the Pousada-only chunk request as soon as this route module is evaluated
+   in the browser, before React hydrates the server-rendered Suspense boundary. */
+const POUSADA_COMPOSITION_SLUG = "pousada-azul-atlantica";
+if (
+  typeof window !== "undefined" &&
+  (window.location.pathname === `/portfolio/${POUSADA_COMPOSITION_SLUG}` || window.location.pathname === `/portfolio/${POUSADA_COMPOSITION_SLUG}/`)
+) {
+  void preloadCompositionPage(POUSADA_COMPOSITION_SLUG);
+}
+
 
 
 
@@ -477,11 +488,10 @@ const CarecasInfotecPage = lazy(() =>
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
-    // Resolve the Pousada hero composition before the Suspense boundary renders.
-    // This keeps the page code-split by slug while preventing a streamed fallback
-    // from delaying the route's LCP image.
-    const criticalCompositionPreload = params.slug === "pousada-azul-atlantica"
-      ? import("@/components/site/PousadaAzulAtlanticaPage")
+    // Server navigation preloads the same cached module used by React.lazy.
+    // The browser module-evaluation guard above covers the initial hydration path.
+    const criticalCompositionPreload = params.slug === POUSADA_COMPOSITION_SLUG
+      ? preloadCompositionPage(params.slug)
       : null;
     const [{ findPortfolioPrototype }, { VERTICALS }] = await Promise.all([
       import("@/lib/portfolio-site-registry"),
@@ -1527,7 +1537,6 @@ function PortfolioPrototypePage() {
     return (
       <PortfolioRuntimeProvider value={effective}>
         <>
-          {slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : null}
           <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
             <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash loading /> : <div className="min-h-dvh" aria-busy="true" />}>
               <BlueprintPage />
