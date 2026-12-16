@@ -419,12 +419,12 @@ async function runTarget(target, viewport) {
       if (await cartTrigger.count()) {
         await cartTrigger.click();
       } else {
-        await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + "' + target.clientKey + '" + ']').last().click();
+        await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').last().click();
       }
 
       const order = shop.getByRole("dialog");
       await order.waitFor({ state: "visible" });
-      if (!order.innerText || !(await order.innerText()).includes(expectedSubtotal)) {
+      if (!(await order.innerText()).includes(expectedSubtotal)) {
         failures.push(`${id}: subtotal da cesta incorreto (esperado ${expectedSubtotal})`);
         return;
       }
