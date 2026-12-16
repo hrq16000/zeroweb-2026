@@ -3,6 +3,7 @@ import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandard
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import { useRef, useState, type FormEvent } from "react";
 import { getOldSchoolOrderContact } from "@/lib/old-school-order-contact.functions";
+import { OldSchoolStreet } from "./-old-school-street";
 import "./old-school-bakecheri.css";
 
 const slug = "old-school-bakecheri";
@@ -72,19 +73,11 @@ function OldSchoolPage() {
         <p className="os-label"><span>25° S</span> BACACHERI / CWB</p>
         <h1><span>Old School</span><br/>Bakecheri<span>.</span></h1>
         <p className="os-deck">Café passado. Massa artesanal.<br/>Uma parada em frente ao parque.</p>
-        <div className="os-hero-actions"><a className="os-button" href="#os-encomenda">Consultar encomenda <span aria-hidden="true">↘</span></a><a href={map} target="_blank" rel="noreferrer">Como chegar ↗</a></div>
+        <div className="os-hero-actions"><a className="os-button" href="#os-rua">Percorrer a rua <span aria-hidden="true">→</span></a><a href="#os-encomenda">Consultar encomenda ↘</a><a href={map} target="_blank" rel="noreferrer">Como chegar ↗</a></div>
       </div>
       <span className="os-frame" aria-hidden="true">ROLO 01 / 03</span>
     </header>
-    <section className="os-road" aria-labelledby="os-road-title">
-      <div className="os-road-art" aria-hidden="true"><i/><i/><i/><b>92</b></div>
-      <div className="os-road-copy">
-        <span className="os-label">01 / O PONTO DE PARADA</span>
-        <h2 id="os-road-title">Da rua<br/>pro balcão.</h2>
-        <p>Entre o Parque Bacacheri e o Museu Egípcio e Rosacruz, a casa junta café, pães de produção própria e uma agenda que já teve rock acústico e encontros de motos.</p>
-        <a href={instagram} target="_blank" rel="noreferrer">Ver a programação no Instagram ↗</a>
-      </div>
-    </section>
+    <OldSchoolStreet />
     <section className="os-garage" aria-labelledby="os-offer-title">
       <p className="os-label">02 / DA COZINHA</p>
       <h2 id="os-offer-title">Do forno<br/>ao balcão.</h2>
@@ -93,6 +86,7 @@ function OldSchoolPage() {
         <div><dt>02 <b>Doces e pães</b></dt><dd>Uma parada para café ou uma consulta de encomenda para levar.</dd></div>
         <div><dt>03 <b>Salgados e burgers</b></dt><dd>Peça o cardápio do dia e confirme valores direto com a equipe.</dd></div>
       </dl>
+      <a className="os-program" href={instagram} target="_blank" rel="noreferrer">Ver a programação no Instagram ↗</a>
     </section>
     <section id="os-encomenda" className="os-order" aria-labelledby="os-order-title">
       <div className="os-order-copy"><p className="os-label">03 / PEDIDO NO BALCÃO</p><h2 id="os-order-title">Monte o<br/>seu recado.</h2>
