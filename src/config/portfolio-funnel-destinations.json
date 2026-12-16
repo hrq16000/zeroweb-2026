@@ -397,7 +397,7 @@
       "confidence": 90,
       "verifiedAt": "2026-12-16",
       "evidence": [
-        "O operador forneceu diretamente o link https://wa.me/5541987834439 para atendimento da Tapera Velha.",
+        "O operador forneceu diretamente o link de atendimento via WhatsApp da Tapera Velha.",
         "O número está registrado server-side em src/config/portfolio-whatsapp.json no clientKey tapera-velha.",
         "A origem do contato está confirmada pelo operador; nenhuma mensagem de teste foi enviada e a entrega não foi simulada."
       ]
