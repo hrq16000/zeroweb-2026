@@ -30,7 +30,7 @@ import {
   type JkCart,
 } from "@/lib/jk-order";
 import { jkFaq, jkRelated, jkShareText } from "@/lib/jk-portfolio-experience";
-import { useAdaptiveScrollMotion } from "@/components/motion/use-adaptive-scroll-motion";
+import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
 import "./jk-delicias-gourmet.css";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
