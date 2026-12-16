@@ -1668,6 +1668,45 @@
       ],
       "identityStatus": "EDITORIAL_IDENTITY_PENDING_OWNER_REVIEW",
       "logoFile": "/images/agropet-filt/logo.svg"
+    },
+    "tapera-velha": {
+      "brandCharacter": [
+        "rústico",
+        "acolhedor",
+        "familiar",
+        "artesanal"
+      ],
+      "visualConcept": "Casa de madeira entre pinheiros, noite de pizza e letreiros em cobre; marca original guia o contraste entre papel creme e carvão.",
+      "heroComposition": "masthead-panoramico-ilustrado-com-hero-editorial-assimetrico-e-poster-promocional",
+      "sectionRhythm": [
+        "masthead-ilustrado",
+        "hero-editorial-poster",
+        "ledger-de-combos",
+        "prateleira-de-tamanhos",
+        "fachada-real",
+        "painel-claro-de-bebidas",
+        "localizacao",
+        "faq",
+        "fechamento-de-marca"
+      ],
+      "typographicCharacter": "Playfair Display editorial para narrativa, Oswald condensada para preços e etiquetas, DM Sans para leitura.",
+      "colorBehavior": "Carvão profundo, creme envelhecido, cobre e âmbar; contraste de preço em laranja quente.",
+      "imageDirection": "Cinco ativos oficiais enviados pelo operador; fotos de produtos obtidas do cardápio Saipos; nenhuma imagem genérica de banco.",
+      "signatureElement": "Silhueta da casa entre pinheiros combinada ao pôster real de combos e ao selo circular Restaurante Tapera Velha.",
+      "logoStatus": "OFFICIAL_BRAND_ASSET",
+      "coverStatus": "BRAND_COMPOSITION",
+      "forbiddenSimilarities": [
+        "dlara-pizzaria",
+        "paraiso-do-hot-dog",
+        "toop-assados",
+        "your-brutus-burguer",
+        "jk-delicias-gourmet",
+        "garagem-girassol"
+      ],
+      "identityStatus": "OFFICIAL_IDENTITY_PRESERVED",
+      "logoFile": "/images/tapera-velha/logo.webp",
+      "socialFile": "/images/tapera-velha/social-og.webp",
+      "identityNote": "Logotipo, selo, banner ilustrado, pôster promocional e fotografia da fachada foram fornecidos pelo operador; a composição do site e as derivações de capa/OG são próprias."
     }
   }
 }

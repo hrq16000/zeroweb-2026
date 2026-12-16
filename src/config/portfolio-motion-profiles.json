@@ -1638,6 +1638,24 @@
       "tabletBehavior": "Galeria adaptativa e navegação por âncoras.",
       "mobileBehavior": "Consulta em modal e respeito a movimento reduzido.",
       "narrative": "A vista do mar abre a história, seguida de acomodações, café, galeria e condições para pets."
+    },
+    "tapera-velha": {
+      "intensity": "EXPRESSIVE",
+      "preset": "editorial",
+      "heroMotion": "imageReveal",
+      "sectionReveal": "stagger",
+      "imageReveal": "clip",
+      "textReveal": "none",
+      "iconMotion": "pop",
+      "hoverBehavior": "lift",
+      "depthBehavior": "flat",
+      "scrollBehavior": "progressive",
+      "staggerPattern": "diagonal",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Masthead panorâmico como abertura; pôster com profundidade curta; combos revelados em sequência; preços recebem foco visual.",
+      "tabletBehavior": "Composição assimétrica vira pilha controlada; grids passam a duas/três colunas; sem sobreposição sobre texto.",
+      "mobileBehavior": "Masthead preservado; pôster centralizado; cards em uma coluna; CTA flutuante sempre alcançável; sem movimento dependente de hover.",
+      "wave": "ONDA_2"
     }
   },
   "decisions": {
