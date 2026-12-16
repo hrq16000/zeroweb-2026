@@ -1327,7 +1327,7 @@
     },
     "relopar": {
       "icon": "/images/relopar/logo.svg",
-      "socialImage": "/images/relopar/social-og.svg",
+      "socialImage": "/images/relopar/social-og-og.jpg",
       "sourceSvg": "/images/relopar/social-og.svg",
       "proof": {
         "enabled": false,
@@ -1336,7 +1336,8 @@
         "description": "Conceito não oficial, sem consulta real.",
         "ctaLabel": "Ver referência",
         "ctaHref": "#solucoes"
-      }
+      },
+      "socialVersion": "e62f83b6"
     },
     "bruna-oliveira-studio-de-beleza": {
       "icon": "/images/bruna-oliveira-studio-de-beleza/logo.svg",
@@ -1353,7 +1354,7 @@
     },
     "poda-arvores-curitiba": {
       "icon": "/images/poda-arvores-curitiba/logo.svg",
-      "socialImage": "/images/poda-arvores-curitiba/social-og.svg",
+      "socialImage": "/images/poda-arvores-curitiba/social-og-og.jpg",
       "sourceSvg": "/images/poda-arvores-curitiba/social-og.svg",
       "proof": {
         "enabled": true,
@@ -1364,12 +1365,13 @@
         "ctaHref": "#evidencias",
         "delayMs": 6000,
         "autoDismissMs": 3500
-      }
+      },
+      "socialVersion": "cb48e28d"
     },
     "pousada-azul-atlantica": {
       "icon": "/images/pousada-azul-atlantica/icone.svg",
       "socialImage": "/images/pousada-azul-atlantica/social.jpg",
-      "socialVersion": "paa-cinematic-r2-20261214",
+      "socialVersion": "ae29500b",
       "proof": {
         "enabled": true,
         "eyebrow": "Travelmyth · 2023",
@@ -1384,7 +1386,7 @@
     "delicias-da-cami": {
       "icon": "/images/delicias-da-cami/icon.webp",
       "socialImage": "/images/delicias-da-cami/social.jpg",
-      "socialVersion": "20261215",
+      "socialVersion": "c561f600",
       "proof": {
         "enabled": false,
         "eyebrow": "Cardápio de encomendas",
@@ -1406,7 +1408,7 @@
         "ctaLabel": "Ver cardápio e pedir",
         "ctaHref": "https://pizzariataperavelha.saipos.com/home"
       },
-      "socialVersion": "20261216"
+      "socialVersion": "f746305a"
     }
   }
 }
