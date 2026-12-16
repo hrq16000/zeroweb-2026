@@ -34,7 +34,7 @@ export const CLIENT_ALLOWED_DIGITS = new Set([
   "5541995072700",
   "5541997940764",
   "5541991425088",
-  "5554984007453", // Delícias da Cami — contato público informado nas artes pelo operador.
+  "555484007453", // Delícias da Cami — número exato informado pelo operador no texto da encomenda.
 ]);
 
 /** Prefixos de chunks que são páginas-vitrine de clientes. */
@@ -57,7 +57,7 @@ export const CLIENT_CHUNK_PREFIXES = [
 
 /** Telefone formatado de cliente autorizado ou do contato comercial oficial. */
 export const CLIENT_ALLOWED_PHONE =
-  /^(?:\+?55[- ]?\(?41\)?[- ]?9?(?:9604-?8639|9875-?5277|9507-?2700|9794-?0764|9142-?5088)|\+?55[- ]?\(?54\)?[- ]?98400-?7453)$/;
+  /^(?:\+?55[- ]?\(?41\)?[- ]?9?(?:9604-?8639|9875-?5277|9507-?2700|9794-?0764|9142-?5088)|\+?55[- ]?\(?54\)?[- ]?8400-?7453)$/;
 
 /** Chunks do painel autenticado (leaks viram warning, não erro). */
 export const ADMIN_CHUNK_PREFIXES = [
