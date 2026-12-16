@@ -27,7 +27,7 @@ Todos os combos anunciam 10% de desconto. O material também informa adicional d
 - WhatsApp: https://wa.me/5541987834439
 
 ## Direção visual
-Composição exclusiva: carvão, cobre, âmbar e papel creme; masthead editorial inspirado na casa entre pinheiros; pôster de combos recriado em HTML acessível; fotografia de produtos do cardápio oficial. Mobile desenhado separadamente. Não reutilizar esqueleto de outros portfólios.
+Composição exclusiva: carvão, cobre, âmbar, verde profundo e papel creme; abertura cinematográfica com textura de filme, poster em perspectiva e fotografia real em primeiro plano; cena 3D com três planos fotográficos, parallax ligado ao scroll, microinterações e capítulos próprios para pizza e almoço. Mobile desenhado separadamente. Astro Themes (Ottis, Candeia e CRU) serve como repertório técnico de movimento e narrativa, sem copiar layout, estrutura ou composição. Não reutilizar esqueleto de outros portfólios.
 
 ## Arquitetura e segurança
 Sem Supabase, sem banco dedicado, sem cofre de segredos e sem checkout paralelo. Saipos permanece como checkout de pizza; WhatsApp recebe pedidos de almoço. Página indexável, canonical, Open Graph, Twitter, Restaurant/Menu/FAQ/Breadcrumb JSON-LD, CTA contextual e rota de redirecionamento.
