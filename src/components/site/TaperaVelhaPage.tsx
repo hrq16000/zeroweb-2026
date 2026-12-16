@@ -21,39 +21,40 @@ const COMBOS = [
 ] as const;
 
 const PIZZAS = [
-  { name:"Individual", slices:"4 fatias", flavors:"2 sabores", price:"R$ 29,90", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/d0e00471ff3664633af208cba67a178f.jpeg" },
-  { name:"Média", slices:"6 fatias", flavors:"até 2 sabores", price:"R$ 39,90", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/5929554902301f8457dddbf82c3cf30e.jpeg" },
-  { name:"Grande", slices:"8 fatias", flavors:"até 3 sabores", price:"A partir de R$ 69,90", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg" },
-  { name:"Big", slices:"12 fatias", flavors:"até 3 sabores", price:"A partir de R$ 79,90", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/be437b9d30de6d5aa9c3c49f36ece9fc.jpeg" },
-  { name:"Giga", slices:"16 fatias", flavors:"até 4 sabores", price:"A partir de R$ 89,90", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/060f5b1655efd5c21e4ec7660dc3fd9b.jpeg" },
+  { name:"Individual", detail:"Para matar a vontade", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/d0e00471ff3664633af208cba67a178f.jpeg" },
+  { name:"Média", detail:"6 pedaços", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/5929554902301f8457dddbf82c3cf30e.jpeg" },
+  { name:"Grande", detail:"8 pedaços", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg" },
+  { name:"Big", detail:"12 pedaços", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/be437b9d30de6d5aa9c3c49f36ece9fc.jpeg" },
+  { name:"Giga", detail:"16 pedaços", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/060f5b1655efd5c21e4ec7660dc3fd9b.jpeg" },
 ] as const;
 
 const DRINKS = [
-  {name:"Coca-Cola Zero 2L",price:"R$ 15,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/d0e4315be538ac50c4a633752e691e29.png"},
-  {name:"Coca-Cola 600ml",price:"R$ 8,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/d0e4315be538ac50c4a633752e691e29.png"},
-  {name:"Coca-Cola 2L",price:"R$ 15,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/16c1f2793b227b84fb0362644660c063.png"},
-  {name:"Pepsi Zero 2L",price:"R$ 12,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/d9969a60b39e47b8673f03b421b286eb.jpeg"},
-  {name:"Brahma 330ml",price:"R$ 7,99"},{name:"Suco natural 500ml",price:"R$ 12,00"},
-  {name:"Refrigerante Tubaína Cini 2L",price:"R$ 10,00"},
-  {name:"Água mineral com gás",price:"R$ 4,50",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/5f56a45f89d5fd2e394fe3903ab789a0.jpeg"},
-  {name:"Água mineral sem gás",price:"R$ 4,50",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/05205f50555f9163757683f006f97bf0.jpeg"},
-  {name:"Fanta Laranja 2L",price:"R$ 15,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/f5520fa11cfd284ecb8795d5e7835cc2.png"},
-  {name:"Fanta Uva 2L",price:"R$ 15,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/50ce87b3fbd60ed05bc9575caad95b33.png"},
-  {name:"Coca-Cola lata 355ml",price:"R$ 7,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/9e44181b5250cea9480a3974abf7b464.png"},
-  {name:"Coca-Cola Zero lata 350ml",price:"R$ 7,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/dcc3fb97bb88de3a48dbfddbe74fad74.png"},
-  {name:"Fanta Uva lata 350ml",price:"R$ 7,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/0340684bbbb581ffcd53e97422cf00a7.png"},
-  {name:"Fanta Laranja lata 350ml",price:"R$ 7,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/896d5fdb22f914e37c1b171ac8581d15.png"},
-  {name:"Refrigerante Abacaxi Cini 2L",price:"R$ 10,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/601ccb0f0c1fd1f2d5c77e269bd2d280.png"},
-  {name:"Refrigerante Guaraná Cini 2L",price:"R$ 10,00",image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/375eaa3bb9223f1af2d53263a6e61c36.png"},
+  {name:"Refrigerantes",detail:"Opções de 2 litros e embalagens individuais"},
+  {name:"Sucos",detail:"Consulte as opções disponíveis"},
+  {name:"Água mineral",detail:"Com ou sem gás, conforme disponibilidade"},
+  {name:"Bebidas para acompanhar",detail:"Consulte o cardápio oficial"},
+] as const;
+
+const LUNCH_ITEMS = [
+  {name:"Marmitex Simples P",price:"R$ 16,00",detail:"Acompanha 2 opções de carne"},
+  {name:"Marmitex Simples M",price:"R$ 20,00",detail:"Acompanha 2 opções de carne"},
+  {name:"Marmitex Simples G",price:"R$ 23,00",detail:"Acompanha 2 opções de carne"},
+  {name:"Feijoada P",price:"R$ 19,00",detail:"Acompanha 1 opção de carne"},
+  {name:"Feijoada M",price:"R$ 23,00",detail:"Acompanha 1 opção de carne"},
+  {name:"Feijoada G",price:"R$ 26,00",detail:"Acompanha 1 opção de carne"},
+  {name:"Buffet por quilo",price:"Preço por peso",detail:"Monte seu prato e pague pelo que consumir"},
+  {name:"Buffet livre",price:"Consulte",detail:"Pratos quentes, saladas e sobremesas"},
 ] as const;
 
 const FAQS = [
-  ["Onde fica a Tapera Velha Pizzaria?","Na Rua Jorge Amado, 290, bairro Veneza, Fazenda Rio Grande — PR, CEP 83825-295."],
-  ["Como faço um pedido?","O pedido online é feito pelo cardápio oficial da Tapera Velha na Saipos."],
-  ["Quais tamanhos de pizza estão disponíveis?","O cardápio apresenta pizzas individual, média, grande, Big e Giga."],
-  ["O que vem nos combos?","Os quatro combos incluem pizza, broto doce e refrigerante de 2 litros; o material promocional informa 10% de desconto."],
+  ["Onde fica a Tapera Velha?","Na Rua Jorge Amado, 290, bairro Veneza, Fazenda Rio Grande — PR, CEP 83825-295."],
+  ["Como faço um pedido de pizza?","O pedido de pizza é feito pelo cardápio oficial da Tapera Velha na Saipos."],
+  ["Como peço marmitex ou feijoada?","Os pedidos de almoço podem ser encaminhados pelo WhatsApp da Tapera Velha."],
+  ["Quais tamanhos de pizza estão disponíveis?","O material promocional apresenta combos Médio, Grande, Big e Giga; o cardápio também indica a opção Individual."],
+  ["O que vem nos combos?","Os quatro combos incluem pizza, broto doce e refrigerante de 2 litros, com 10% de desconto no material promocional."],
+  ["Há buffet no restaurante?","O site complementar informa buffet por quilo e buffet livre, além de marmitex e feijoada."],
+  ["Qual é o horário de almoço?","O site complementar informa segunda a sexta, das 10h30 às 14h, e sábado, das 11h às 14h30."],
   ["Há acréscimo para sabores especiais?","O material promocional informa adicional de R$ 10,00 para sabores especiais e R$ 20,00 para sabores super especiais. Confirme no cardápio."],
-  ["A Tapera Velha trabalha com buffet e marmitex?","A fachada enviada também divulga buffet livre e marmitex. Consulte a equipe para confirmar a disponibilidade atual."],
 ] as const;
 
 function OrderLink({children,className="", "aria-label":ariaLabel}:{children:ReactNode;className?:string;"aria-label"?:string}) {
@@ -112,7 +113,7 @@ export function TaperaVelhaPage() {
         <div className="tv-section-heading tv-section-heading-light"><div><p className="tv-kicker">Do seu jeito</p><h2>Escolha seu tamanho.<br/><em>Seu sabor, sua noite.</em></h2></div><OrderLink className="tv-button tv-button-outline">Ver sabores no cardápio <ArrowUpRight size={16}/></OrderLink></div>
         <div className="tv-pizza-grid">{PIZZAS.map((pizza,index)=><article className="tv-pizza-card" key={pizza.name}>
           <div className="tv-pizza-image"><PortfolioImage src={pizza.image} alt={"Pizza "+pizza.name+" da Tapera Velha"} width={420} height={320} sizes="(min-width:1100px) 18vw,(min-width:700px) 30vw,44vw"/></div>
-          <div className="tv-pizza-content"><span className="tv-pizza-index">0{index+1}</span><h3>{pizza.name}</h3><p>{pizza.slices} · {pizza.flavors}</p><strong>Consulte sabores e valor</strong></div>
+          <div className="tv-pizza-content"><span className="tv-pizza-index">0{index+1}</span><h3>{pizza.name}</h3><p>{pizza.detail}</p><strong>Consulte sabores e valor</strong></div>
         </article>)}</div>
         <p className="tv-menu-note">Tamanhos e cortes confirmados pelo material promocional. Sabores, adicionais e valores individuais são atualizados no cardápio oficial da Saipos.</p>
       </section></MotionReveal>
@@ -130,8 +131,8 @@ export function TaperaVelhaPage() {
       <MotionReveal variant="up" intensity="BALANCED"><section className="tv-drinks" id="bebidas">
         <div className="tv-drinks-heading"><div><p className="tv-kicker">Para acompanhar</p><h2>Uma mesa completa pede<br/><em>uma boa companhia.</em></h2></div><p>Refrigerantes, água, suco e outras opções listadas no cardápio online.</p></div>
         <div className="tv-drink-list">{DRINKS.map(drink=><div className="tv-drink-item" key={drink.name}>
-          <div className="tv-drink-thumb">{drink.image?<PortfolioImage src={drink.image} alt={drink.name} width={120} height={120} sizes="64px"/>:<span aria-hidden="true">🥤</span>}</div>
-          <div className="tv-drink-copy"><strong>{drink.name}</strong><span>{drink.price}</span></div>
+          <div className="tv-drink-thumb"><span aria-hidden="true">🥤</span></div>
+          <div className="tv-drink-copy"><strong>{drink.name}</strong><span>{drink.detail}</span></div>
           <OrderLink className="tv-drink-order" aria-label={"Ver "+drink.name+" no cardápio"}><ArrowUpRight size={15}/></OrderLink>
         </div>)}</div>
         <p className="tv-menu-note tv-menu-note-dark">Bebidas e tamanhos disponíveis podem variar; confirme as opções no cardápio Saipos.</p>
