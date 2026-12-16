@@ -156,6 +156,8 @@ try {
 
   // Also advance with a different official municipality, without reverting to GeoIP.
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
+  // The previous heading can still hold focus while AnimatePresence exits.
+  await page.locator("#geo-city").waitFor({ state: "visible", timeout: 5000 });
   await checkStepFocus("geo-city");
   await page.locator("#geo-city").fill("São Paulo");
   await page.getByRole("option", { name: "São Paulo/SP", exact: true }).click();
