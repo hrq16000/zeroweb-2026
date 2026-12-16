@@ -154,6 +154,7 @@ import { Route as PortfolioReloparRouteImport } from './routes/portfolio.relopar
 import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.renata-beauty'
 import { Route as PortfolioSalgadosDaFranRouteImport } from './routes/portfolio.salgados-da-fran'
 import { Route as PortfolioDeliciasDaCamiRouteImport } from './routes/portfolio.delicias-da-cami'
+import { Route as PortfolioOldSchoolBakecheriRouteImport } from './routes/portfolio.old-school-bakecheri'
 import { Route as PortfolioSaoFranciscoPetCenterRouteImport } from './routes/portfolio.sao-francisco-pet-center'
 import { Route as PortfolioToopAssadosRouteImport } from './routes/portfolio.toop-assados'
 import { Route as PortfolioVidracariaCaliforniaRouteImport } from './routes/portfolio.vidracaria-california'
@@ -1040,6 +1041,11 @@ const PortfolioSalgadosDaFranRoute = PortfolioSalgadosDaFranRouteImport.update({
 const PortfolioDeliciasDaCamiRoute = PortfolioDeliciasDaCamiRouteImport.update({
   id: '/portfolio/delicias-da-cami',
   path: '/portfolio/delicias-da-cami',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioOldSchoolBakecheriRoute = PortfolioOldSchoolBakecheriRouteImport.update({
+  id: '/portfolio/old-school-bakecheri',
+  path: '/portfolio/old-school-bakecheri',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioSaoFranciscoPetCenterRoute =
@@ -1968,6 +1974,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
+  '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -2250,6 +2257,7 @@ export interface FileRoutesByTo {
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
+  '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -2536,6 +2544,7 @@ export interface FileRoutesById {
   '/portfolio/renata-beauty': typeof PortfolioRenataBeautyRoute
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
+  '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -3663,6 +3672,7 @@ export interface RootRouteChildren {
   PortfolioRenataBeautyRoute: typeof PortfolioRenataBeautyRoute
   PortfolioSalgadosDaFranRoute: typeof PortfolioSalgadosDaFranRoute
   PortfolioDeliciasDaCamiRoute: typeof PortfolioDeliciasDaCamiRoute
+  PortfolioOldSchoolBakecheriRoute: typeof PortfolioOldSchoolBakecheriRoute
   PortfolioSaoFranciscoPetCenterRoute: typeof PortfolioSaoFranciscoPetCenterRoute
   PortfolioToopAssadosRoute: typeof PortfolioToopAssadosRoute
   PortfolioVidracariaCaliforniaRoute: typeof PortfolioVidracariaCaliforniaRoute
@@ -4726,6 +4736,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/delicias-da-cami'
       fullPath: '/portfolio/delicias-da-cami'
       preLoaderRoute: typeof PortfolioDeliciasDaCamiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/old-school-bakecheri': {
+      id: '/portfolio/old-school-bakecheri'
+      path: '/portfolio/old-school-bakecheri'
+      fullPath: '/portfolio/old-school-bakecheri'
+      preLoaderRoute: typeof PortfolioOldSchoolBakecheriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/sao-francisco-pet-center': {
@@ -6203,6 +6220,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioRenataBeautyRoute: PortfolioRenataBeautyRoute,
   PortfolioSalgadosDaFranRoute: PortfolioSalgadosDaFranRoute,
   PortfolioDeliciasDaCamiRoute: PortfolioDeliciasDaCamiRoute,
+  PortfolioOldSchoolBakecheriRoute: PortfolioOldSchoolBakecheriRoute,
   PortfolioSaoFranciscoPetCenterRoute: PortfolioSaoFranciscoPetCenterRoute,
   PortfolioToopAssadosRoute: PortfolioToopAssadosRoute,
   PortfolioVidracariaCaliforniaRoute: PortfolioVidracariaCaliforniaRoute,

@@ -34,6 +34,7 @@ export const CLIENT_ALLOWED_DIGITS = new Set([
   "5541995072700",
   "5541997940764",
   "5541991425088",
+  "5541998560265", // Old School Bakecheri — WhatsApp comercial publicado no perfil da casa.
   "555484007453", // Delícias da Cami — número exato informado pelo operador no texto da encomenda.
 ]);
 
@@ -53,6 +54,7 @@ export const CLIENT_CHUNK_PREFIXES = [
   "JklDecorPage",
   "portfolio.jkl-decor",
   "portfolio.delicias-da-cami",
+  "portfolio.old-school-bakecheri",
 ];
 
 /** Telefone formatado de cliente autorizado ou do contato comercial oficial. */
