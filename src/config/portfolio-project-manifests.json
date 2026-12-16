@@ -3322,7 +3322,7 @@
       "structuralSignature": {
         "segment": "confeitaria e encomendas para festas",
         "layoutFamily": "showcase-visual",
-        "heroFamily": "split-editorial",
+        "heroFamily": "poster-led",
         "sectionRhythm": "crescendo",
         "proofStyle": "captioned-gallery",
         "mediaNarrative": "five-poster-wall",
@@ -3332,7 +3332,7 @@
       "structuralOriginalityReview": {
         "approved": true,
         "reviewedAt": "2026-12-15",
-        "notes": "Composição própria com hero editorial dividido, narrativa em crescendo, parede de cinco cartazes originais e comanda persistente. Diferencia-se da Pousada Azul Atlântica e dos demais projetos da janela por gramática visual, mídia e conversão; não reutiliza a estrutura de prateleiras e comanda da JK Delícias Gourmet."
+        "notes": "Composição própria com hero poster-led ancorado em arte original, narrativa em crescendo, parede de cinco cartazes e comanda persistente. A classificação evita colisão com projetos de hero split-editorial e preserva a gramática visual independente da Delícias da Cami."
       },
       "compositionFingerprint": {
         "heroGeometry": "poster-led asymmetric stage with tall artwork on the right and stacked editorial copy on the left",
