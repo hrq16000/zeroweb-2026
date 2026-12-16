@@ -1,65 +1,74 @@
 # 0WEB Reference Corpus — PDV Slim / Juma Pizzaria
 
-**Protocolo de captura:** \`0WEB-CHAT-20261215-DELICIAS-CAMI-PDVSLIM-REFERENCE-R1\`  
+**Protocolo:** `0WEB-CHAT-20261215-DELICIAS-CAMI-PDVSLIM-REFERENCE-R1`  
 **Data da captura:** 2026-12-15  
-**Classe de autoridade:** \`COMPOSITION_REFERENCE\`  
-**Uso recomendado:** \`USE\` — absorver padrões de catálogo e decisão; nunca copiar a silhueta visual.  
-**Estado da evidência:** texto público capturado; inspeção interativa, screenshots e teste de checkout não executados.
+**Classe:** `COMPOSITION_REFERENCE`  
+**Uso:** `USE` — considerar capacidades compatíveis em todos os projetos 0WEB; reinterpretar por segmento e objetivo, sem copiar a composição.
+
+**Proveniência da inspeção:** URL pública indicada pelo operador e snapshot HTML/DOM fornecido na conversa em `Texto colado(20261215-235511).txt`. O snapshot foi lido e teve o conteúdo visível extraído. Não houve navegação interativa, screenshot, clique em controles, autenticação nem pedido real. A inspeção confirma o conteúdo que aparece no snapshot, não a execução dos comportamentos.
 
 ## 1. Fontes registradas
 
 | Fonte | Uso | Limite |
 |---|---|---|
-| [Juma Pizzaria — loja pública PDV Slim](https://pdvslim.com.br/loja/jumapizzaria) | Referência primária de storefront, navegação por categorias, combos e estado fechado | Conteúdo indexado/capturado; não houve teste de JavaScript, carrinho ou pagamento |
-| [PDV Slim — política de privacidade](https://pdvslim.com.br/privacidade) | Referência documental de categorias de dados e finalidades declaradas | Política publicada não comprova a implementação técnica |
-| [PDV Slim — termos de uso](https://pdvslim.com.br/termos) | Referência documental de responsabilidades, dados do lojista e segregação declarada | Termos não comprovam execução, disponibilidade ou controles reais |
+| [Juma Pizzaria — loja pública PDV Slim](https://pdvslim.com.br/loja/jumapizzaria) | Referência primária de vitrine, categorias, destaques, combos, seleção de entrega e continuidade de navegação | Snapshot DOM fornecido pelo operador; comportamento de clique e checkout não testados |
+| [PDV Slim — site institucional](https://pdvslim.com.br/) | Declarações comerciais do fornecedor sobre módulos de operação | Alegações do fornecedor, não inspeção técnica |
+| [PDV Slim — política de privacidade](https://pdvslim.com.br/privacidade) | Referência documental de categorias de dados e finalidades declaradas | Política publicada não comprova implementação técnica |
+| [PDV Slim — termos de uso](https://pdvslim.com.br/termos) | Referência documental de responsabilidades e dados do lojista | Termos não comprovam execução, disponibilidade ou controles reais |
 
-## 2. Evidências observadas na vitrine Juma
+## 2. Evidências observadas no snapshot da loja Juma
 
-A captura pública apresenta:
+O conteúdo visível do snapshot apresenta:
 
-- Identificação da loja e chamada para escolha do produto.
-- Navegação por categorias: **Todos**, **Mais Vendidas**, **Combos**, **Pizzas**, **Esfirras**, **Queridinhas** e **Bebidas**.
-- Agrupamento de itens em seções, com rótulos de categoria e destaque de produtos.
-- Cards com imagem, nome e preço; alguns cards incluem descrição.
-- Combos com composição resumida dos itens incluídos e preço do pacote.
-- Indicação explícita de entrega no endereço informado.
-- Estado de loja fechada que permite montar o pedido e informa que o envio será liberado quando a loja abrir.
+- **Identidade e orientação:** título da página “Juma Pizzaria”, identificação da loja e chamada “Escolha sua pizza favorita”.
+- **Consentimento:** aviso de cookies com distinção entre cookies necessários e analíticos, link para política de privacidade e ações “Recusar” e “Aceitar”. O funcionamento e a persistência da escolha não foram testados.
+- **Modalidade/localidade:** indicação “Entrega no endereço informado” com ação “Trocar”. O seletor e a validação do endereço não foram exercitados.
+- **Navegação por categorias:** exatamente **Todos**, **Mais Vendidas**, **Combos**, **Pizzas**, **Queridinhas** e **Bebidas** no snapshot. Não foi observada a categoria “Esfirras” nesta captura.
+- **Destaques:** seção “Mais Vendidas” e rótulos “Mais vendido” em alguns itens.
+- **Cards de produto:** imagens, nomes, descrições em parte dos itens e preços próximos da decisão.
+- **Combos:** ofertas agrupadas com composição resumida dos itens incluídos e preço do pacote.
+- **Categorias e produtos:** itens de pizza salgada, pizza doce, combinações meio a meio e bebidas.
+- **Incentivo promocional:** chamada “Brinde de Hoje!” com pizza doce como brinde e condição textual de pedido mínimo de R$ 39,00. A validade, elegibilidade e regras completas não foram verificadas; não reutilizar essa oferta como fato de outro estabelecimento.
+- **Navegação inferior:** ações visíveis “Cardápio”, “Carrinho”, “Pedidos” e “Perfil”; o rótulo do carrinho aparece acompanhado de contador no snapshot.
 
-A evidência é suficiente para registrar padrões de descoberta de produtos e comunicação de disponibilidade. Não comprova a implementação de todos os controles do sistema.
+**Importante:** o snapshot não mostra um aviso de loja fechada, nem uma mensagem de envio adiado até a reabertura. Portanto, estado aberto/fechado e envio diferido **não são evidências desta captura**. A indicação de entrega selecionada não comprova cobertura, frete ou prazo.
 
-## 3. O que NÃO foi comprovado
+## 3. O que permanece NÃO VERIFICADO
 
-Não atribuir à página pública, sem nova inspeção:
+Não atribuir à página ou ao fornecedor, com base apenas neste snapshot:
 
-- Carrinho, persistência do carrinho ou recuperação entre dispositivos.
+- Clique e comportamento real de filtros, cards, navegação inferior, controles de quantidade ou ações de adicionar.
+- Persistência do carrinho, recuperação entre sessões ou dispositivos e sincronização de pedidos.
 - Variantes, bordas, adicionais, sabores fracionados ou personalização avançada.
-- Campos de identificação, validação de endereço, cálculo de frete ou raio de entrega.
+- Campos, validação de endereço, cálculo de frete, raio de entrega ou disponibilidade por região.
 - Checkout, Pix, cartão, dinheiro, troco, conciliação ou confirmação de pagamento.
-- Status de pedido, rastreamento, fila de cozinha ou operação KDS.
-- Estoque, relatórios, gestão de caixa, permissões ou console administrativo.
-- Motion, transições, acessibilidade ou comportamento real em breakpoints.
+- Status, rastreamento, fila de cozinha, KDS, estoque, caixa, relatórios, permissões ou console administrativo.
+- Validade e regras completas do brinde promocional.
+- Estado atual da loja, horários, responsividade, acessibilidade, motion, transições ou performance em breakpoints.
 
-A política de privacidade lista categorias de dados pessoais e finalidades declaradas pelo fornecedor; isso é evidência documental, não uma inspeção técnica da loja. Os termos também são declarações do fornecedor, não prova independente de execução.
+As páginas de privacidade, termos e site institucional são fontes documentais ou declarações do fornecedor, não prova independente da execução técnica.
 
-## 4. Gramática reutilizável
+## 4. Gramática de decisão reutilizável
 
-A referência deve ser decomposta em capacidades, não em layout:
+Absorver capacidades e funções; não reproduzir a silhueta, sequência exata ou aparência da referência:
 
-1. **Orientação rápida:** o visitante entende que está em uma loja e qual ação é esperada.
-2. **Descoberta por categorias:** filtros horizontais curtos reduzem a distância até o produto.
-3. **Destaques com propósito:** mais vendidos e combos podem encurtar a escolha quando houver dados ou curadoria legítima.
-4. **Card de decisão:** mídia, nome, descrição objetiva e preço ficam próximos.
-5. **Combos como oferta composta:** a composição do pacote é descrita antes da decisão.
-6. **Disponibilidade explícita:** o estado fechado não deve parecer erro; informar o que continua permitido e quando a ação será liberada.
-7. **Entrega contextual:** declarar a modalidade e solicitar somente os dados necessários àquela modalidade.
-8. **Continuidade operacional:** a experiência pública deve conduzir a um pedido, orçamento ou reserva que tenha destino operacional definido.
+1. **Orientação imediata:** deixar claro qual negócio está aberto e qual decisão o visitante pode tomar.
+2. **Consentimento compreensível:** explicar cookies e separar o necessário do opcional, com escolhas claras e política acessível.
+3. **Contexto de atendimento:** apresentar modalidade e localidade relevantes antes de solicitar dados.
+4. **Descoberta por categorias:** filtros curtos e navegáveis aproximam o usuário do item ou serviço correto.
+5. **Destaques legítimos:** priorizar mais vendidos ou opções recomendadas somente com base verificável ou curadoria explicitamente editorial.
+6. **Card de decisão:** mídia, nome, descrição objetiva, preço e disponibilidade devem ficar próximos.
+7. **Pacotes e combinações:** descrever o que está incluído antes da seleção; discriminar quantidades e condições.
+8. **Incentivo promocional:** mostrar benefício e condição juntos; publicar apenas promoções aprovadas e com regras verdadeiras.
+9. **Continuidade entre superfícies:** preservar o caminho entre catálogo, carrinho/cotação, pedidos ou perfil quando esses módulos existirem.
+10. **Disponibilidade explícita:** aberto, fechado, agenda futura ou indisponível deve vir de fonte real. O estado fechado não foi observado neste snapshot.
+11. **Destino operacional:** cada CTA deve levar a pedido, orçamento, reserva ou atendimento com responsável e estado de confirmação definidos.
 
 ## 5. Aplicabilidade por segmento
 
-| Segmento | Capacidades que podem ser adaptadas | Adaptação obrigatória |
+| Segmento | Capacidades a considerar | Adaptação obrigatória |
 |---|---|---|
-| Alimentação e delivery | Categorias, mais vendidos, combos, adicionais, carrinho, entrega/retirada, estado aberto/fechado | Preço, disponibilidade, prazo, frete, pagamento e status precisam vir de regras reais |
+| Alimentação e delivery | Categorias, destaques, combos, adicionais, carrinho, entrega/retirada e disponibilidade | Preço, disponibilidade, prazo, frete, pagamento e status precisam vir de regras reais |
 | Varejo e e-commerce | Catálogo, filtros, cards, variantes, kits, carrinho, estoque e entrega/retirada | Usar SKU, disponibilidade e frete reais; não inventar estoque |
 | Serviços técnicos e profissionais | Catálogo de serviços, filtros por problema/escopo, configurador de orçamento, agenda e status | Trocar “produto” por escopo, modalidade, localidade, urgência e SLA comprovável |
 | Beleza, estética e agendamentos | Menu de serviços, duração, profissional, agenda, pacote, sinal e confirmação | Horários e profissionais precisam vir de disponibilidade real; proteger dados sensíveis |
@@ -68,41 +77,43 @@ A referência deve ser decomposta em capacidades, não em layout:
 | Hospedagem e turismo | Busca por datas, ocupação, opções, extras, reserva e confirmação | Usar disponibilidade e regras reais; uma reserva pode ser melhor que um carrinho |
 | Portfólios editoriais e campanhas | Cards, categorias e navegação temática | Não forçar carrinho, pagamento ou checkout quando não existe intenção transacional |
 
-## 6. Componentes reutilizáveis a considerar no repertório 0WEB
+## 6. Componentes e capacidades a considerar no repertório 0WEB
 
-- \`StorefrontShell\`: estrutura e identidade próprias do estabelecimento.
-- \`CategoryNavigation\`: filtros e navegação por grupos.
-- \`CatalogItemCard\`: mídia, nome, resumo, preço e disponibilidade.
-- \`VariantConfigurator\` / \`BundleBuilder\`: opções e composição de pacotes.
-- \`CartOrQuoteBuilder\`: quantidades, subtotais e revisão.
-- \`FulfillmentSelector\`: entrega, retirada, atendimento remoto ou presencial.
-- \`StoreAvailabilityState\`: aberto, fechado, agenda futura ou indisponibilidade.
-- \`CheckoutAdapter\`: pagamento ou encaminhamento, conforme infraestrutura real.
-- \`OrderOrBookingTimeline\`: confirmação e estados operacionais.
-- \`OperatorQueue\`: painel de execução, cozinha, agenda ou atendimento.
-- \`InventoryAndReporting\`: estoque, caixa, relatórios, permissões e auditoria quando o produto exigir.
+- `StorefrontShell`: estrutura e identidade próprias do estabelecimento.
+- `ConsentManager`: consentimento informado e preferências de cookies.
+- `CategoryNavigation`: filtros e navegação por grupos.
+- `CatalogItemCard`: mídia, nome, resumo, preço e disponibilidade.
+- `VariantConfigurator` / `BundleBuilder`: opções e composição de pacotes.
+- `CartOrQuoteBuilder`: quantidades, subtotais e revisão.
+- `FulfillmentSelector`: entrega, retirada, atendimento remoto ou presencial.
+- `StoreAvailabilityState`: aberto, fechado, agenda futura ou indisponibilidade, somente quando houver fonte de verdade.
+- `CheckoutAdapter`: pagamento ou encaminhamento, conforme infraestrutura real.
+- `OrderOrBookingTimeline`: confirmação e estados operacionais.
+- `CustomerNavigation`: acesso a pedidos e perfil, quando houver esses módulos.
+- `OperatorQueue`: painel de execução, cozinha, agenda ou atendimento.
+- `InventoryAndReporting`: estoque, caixa, relatórios, permissões e auditoria quando o produto exigir.
 
-Cada componente precisa declarar sua fonte de verdade, persistência, estados de erro, acessibilidade, segurança e fallback. A presença visual de um controle não prova que sua operação existe.
+Cada componente deve declarar fonte de verdade, persistência, estados de erro, acessibilidade, segurança e fallback. A presença visual de um controle não prova que sua operação existe.
 
-## 7. Regra de aplicação universal
+## 7. Regra universal de consideração — ativação condicionada
 
-Esta referência passa a integrar o repertório de todo projeto 0WEB **quando houver uma decisão de catálogo, seleção, pacote, orçamento, reserva, pedido ou disponibilidade**. O agente deve considerar as capacidades compatíveis, registrar as usadas/rejeitadas e adaptar a jornada ao segmento.
+Esta referência integra o repertório de **todo projeto 0WEB**. Em cada novo portfólio, página, campanha, portal, loja ou funil, a equipe deve considerar as capacidades compatíveis e registrar a decisão como `USE`, `ADAPT`, `REJECT` ou `NOT_APPLICABLE`.
 
-Não aplicar automaticamente em toda página. Em um portfólio sem comércio, o padrão pode ser inaplicável. A regra é universal para consideração, não universal para ativação.
+A consideração é universal; a ativação não é. Aplicar catálogo, filtros, pacotes, carrinho, perfil, agenda, consentimento ou estados somente quando fizerem sentido para a intenção e houver fonte de verdade e operação compatíveis. Não impor comércio a páginas editoriais ou serviços que exigem orçamento/agenda.
 
 ## 8. Originalidade e propriedade intelectual
 
 - Não copiar layout, ordem exata de seções, CSS, código, texto, marca, fotos, nomes de produtos ou preços da Juma/PDV Slim.
 - Não afirmar que a 0WEB implementou KDS, estoque, caixa, multi-loja ou pagamento porque esses recursos aparecem em materiais de terceiros.
-- Não inferir interações que a captura não comprovou.
+- Não inferir interações que o snapshot não comprovou.
 - Usar o benchmark para melhorar ergonomia, clareza, continuidade e cobertura de estados; a composição final deve ser específica de cada cliente.
 
-## 9. Caso Delícias da Cami — limite da implementação atual
+## 9. Caso Delícias da Cami — limite funcional
 
-A página \`/portfolio/delicias-da-cami\` utiliza a gramática de catálogo e combos com uma comanda assistida: quantidades, subtotal recalculado no servidor, escolha de tele-entrega/retirada, revisão, consentimento e handoff ao WhatsApp.
+A página `/portfolio/delicias-da-cami` utiliza a gramática de catálogo e combos com uma comanda assistida: quantidades, subtotal recalculado no servidor, escolha de tele-entrega/retirada, revisão, consentimento e handoff ao WhatsApp.
 
-**Não é um PDV transacional:** não possui pagamento online, estoque, fila durável de pedidos, painel de cozinha nem persistência central. O WhatsApp é o destino da solicitação assistida, não uma confirmação de pedido pago ou aceito. Não declarar \`DELIVERY_READY=PASS\` nem equiparar essa página ao sistema completo especificado em \`DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md\`.
+**Não é um PDV transacional:** não possui pagamento online, estoque, fila durável de pedidos, painel de cozinha nem persistência central. O WhatsApp é o destino da solicitação assistida, não uma confirmação de pedido pago ou aceito. Não declarar `DELIVERY_READY=PASS` nem equiparar essa página ao sistema completo especificado em `DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md`.
 
-## 10. Próximas evidências úteis
+## 10. Próxima evidência interativa
 
-Quando houver acesso interativo autorizado, capturar desktop/tablet/mobile e testar, sem realizar pedido real: abertura/fechamento, categoria, card, composição de combo, carrinho, endereço, modalidade, validações, checkout, mensagens de erro e acessibilidade. Registrar separadamente o que foi visto, testado e apenas anunciado pelo fornecedor.
+Quando houver acesso interativo autorizado, capturar desktop/tablet/mobile e testar, sem realizar pedido real: consentimento, categoria, card, composição de combo, carrinho, navegação inferior, endereço, modalidade, validações, checkout até antes de uma confirmação real e acessibilidade. Registrar separadamente o que foi visto, testado e apenas anunciado pelo fornecedor.
