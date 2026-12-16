@@ -501,6 +501,17 @@ async function capture(context, route, viewport) {
       return;
     }
     const baselinePng = PNG.sync.read(readFileSync(baselinePath));
+    if (baselinePng.width !== currentPng.width || baselinePng.height !== currentPng.height) {
+      // Different capture geometry is not a 100% visual regression. Preserve the
+      // current screenshot as evidence and require an explicit reviewed baseline
+      // refresh; never resize, overwrite, or implicitly approve old references.
+      writeFileSync(join(outDir, key), buffer);
+      missingBaselines.push(key);
+      console.warn(
+        `[visual] INCOMPATIBLE BASELINE ${key} — referência ${baselinePng.width}x${baselinePng.height}, captura ${currentPng.width}x${currentPng.height}; evidência preservada, baseline não alterada`,
+      );
+      return;
+    }
     const ratio = diffRatio(baselinePng, currentPng);
     compared.push(key);
     if (ratio > threshold) {

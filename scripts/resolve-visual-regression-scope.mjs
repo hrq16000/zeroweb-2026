@@ -492,7 +492,7 @@ export function resolveVisualRegressionScope(files, clients, options = {}) {
       continue;
     }
 
-    const componentSlug = byComponent.get(file);
+    const componentSlug = byComponent.get(file) ?? (["src/components/site/PousadaIntroSplash.tsx", "src/styles/pousada-azul-atlantica-intro.css"].includes(file) ? "pousada-azul-atlantica" : undefined);
     if (componentSlug) {
       sawVisualFile = true;
       scoped.add(componentSlug);
