@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Delícias da Cami — doces, salgados e tortas sob encomenda</title>
+<desc id="desc">Capa editorial escura com detalhes dourados e rosas, marca Delícias da Cami e ilustração vetorial de bolo para festas.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080808"/><stop offset=".58" stop-color="#17120d"/><stop offset="1" stop-color="#09080b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".5" stop-color="#e8ad27"/><stop offset="1" stop-color="#a96d10"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9dcf"/><stop offset="1" stop-color="#e72d91"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e8ad27" stop-opacity=".32"/><stop offset="1" stop-color="#e8ad27" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#e8ad27" opacity=".22"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)" opacity=".38"/>
+<circle cx="1000" cy="320" r="330" fill="url(#glow)"/>
+<path d="M0 550 C220 490 340 630 560 560 S900 490 1200 580" fill="none" stroke="#e8ad27" stroke-opacity=".22" stroke-width="2"/>
+<path d="M0 570 C220 510 340 650 560 580 S900 510 1200 600" fill="none" stroke="#ef2c91" stroke-opacity=".16" stroke-width="2"/>
+<rect x="64" y="56" width="334" height="122" rx="16" fill="#fff"/>
+<image x="72" y="61" width="318" height="112" preserveAspectRatio="xMidYMid meet" xlink:href="/images/delicias-da-cami/logo-light.webp"/>
+<path d="M66 226h50" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+<text x="64" y="264" fill="#e8ad27" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">DOCES • SALGADOS • TORTAS</text>
+<text x="64" y="354" fill="#fff8ed" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="-3">Festa boa</text>
+<text x="64" y="425" fill="url(#gold)" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="-3">tem sabor.</text>
+<text x="66" y="474" fill="#d8cfc2" font-family="Arial,sans-serif" font-size="22">Combos e centos sob encomenda.</text>
+<text x="66" y="550" fill="#b6a998" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">JARDIM AMÉRICA · CAXIAS DO SUL / RS</text>
+<g transform="translate(810 170)">
+ <ellipse cx="170" cy="346" rx="204" ry="28" fill="#000" opacity=".48" filter="url(#shadow)"/>
+ <ellipse cx="170" cy="340" rx="205" ry="34" fill="#15100d" stroke="#e8ad27" stroke-opacity=".55" stroke-width="3"/>
+ <path d="M25 214 Q170 192 315 214 L294 324 Q170 354 46 324Z" fill="url(#gold)" stroke="#ffe5a5" stroke-width="3"/>
+ <path d="M25 214 Q52 186 80 205 Q108 179 136 204 Q166 180 194 204 Q226 180 254 204 Q286 182 315 214 Q286 244 258 222 Q230 247 202 222 Q173 248 145 222 Q116 246 88 222 Q57 245 25 214Z" fill="#fff1d4"/>
+ <path d="M48 265 Q170 286 292 265" fill="none" stroke="#fff4dd" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+ <path d="M170 185V105" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M170 105c-25-25-7-46 0-53 9 12 26 29 0 53Z" fill="url(#pink)"/>
+ <circle cx="170" cy="49" r="8" fill="#fff4d7"/>
+ <circle cx="106" cy="249" r="12" fill="url(#pink)"/><circle cx="238" cy="250" r="12" fill="url(#pink)"/>
+ <path d="M82 292q20 18 40 0m96 0q20 18 40 0" fill="none" stroke="#fff1d4" stroke-width="5" stroke-linecap="round"/>
+ <path d="M0 80l20-14 20 14-20 14Z" fill="url(#gold)"/><path d="M338 92l13-9 13 9-13 9Z" fill="url(#pink)"/>
+ <circle cx="12" cy="180" r="7" fill="#e8ad27"/><circle cx="338" cy="212" r="8" fill="#ef2c91"/>
+ <path d="M42 138l12-20 12 20" fill="none" stroke="#ef2c91" stroke-width="5" stroke-linecap="round"/>
+ <path d="M305 148l12-20 12 20" fill="none" stroke="#e8ad27" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect x="760" y="72" width="360" height="450" rx="34" fill="none" stroke="#e8ad27" stroke-opacity=".25" stroke-width="2"/>
+<rect x="780" y="92" width="320" height="410" rx="26" fill="none" stroke="#ef2c91" stroke-opacity=".18" stroke-width="1"/>
+</svg>

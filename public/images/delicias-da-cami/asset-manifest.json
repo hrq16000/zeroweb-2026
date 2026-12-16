@@ -2,7 +2,7 @@
   "slug": "delicias-da-cami",
   "provider": "Cloudinary + local derivatives",
   "folder": "0web/portfolio/delicias-da-cami",
-  "note": "As cinco artes originais estão hospedadas em Cloudinary. Logo, variante clara e ícone foram derivados do lettering da primeira arte original e estão versionados localmente.",
+  "note": "Cinco artes originais do operador preservadas em Cloudinary; logo claro derivado do lettering fornecido, ícone e capa vetorial editorial próprios versionados no repositório.",
   "assets": [
     {
       "name": "combos-doces-salgados.webp",
@@ -35,12 +35,6 @@
       "used": true
     },
     {
-      "name": "logo.webp",
-      "url": "/images/delicias-da-cami/logo.webp",
-      "source": "owner-supplied-derivative",
-      "used": true
-    },
-    {
       "name": "logo-light.webp",
       "url": "/images/delicias-da-cami/logo-light.webp",
       "source": "owner-supplied-derivative",
@@ -50,6 +44,12 @@
       "name": "icon.webp",
       "url": "/images/delicias-da-cami/icon.webp",
       "source": "owner-supplied-derivative",
+      "used": true
+    },
+    {
+      "name": "cover.svg",
+      "url": "/images/delicias-da-cami/cover.svg",
+      "source": "0WEB_AUTHORED_BRAND_EDITORIAL",
       "used": true
     }
   ]

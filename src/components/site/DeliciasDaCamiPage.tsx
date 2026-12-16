@@ -1,7 +1,10 @@
-import {useEffect,useRef,useState,type FormEvent,type ReactNode} from "react";
+import {useEffect,useRef,useState,type FormEvent} from "react";
 import {ArrowRight,ArrowUpRight,CakeSlice,Check,ChevronLeft,Instagram,MapPin,Minus,Package,Plus,ShoppingBag,Sparkles,Truck,X} from "lucide-react";
 import {PortfolioCompositionRoot} from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import {PortfolioHostCredit} from "@/components/portfolio/PortfolioHostCredit";
+import {PortfolioShareButton} from "@/components/site/PortfolioShareButton";
+import {useServerFn} from "@tanstack/react-start";
+import {prepareDeliciasOrder} from "@/lib/delicias-da-cami-handoff.functions";
 import type {PortfolioComposition} from "@/lib/portfolio-composition";
 import {deliciasCategories,deliciasFaq,deliciasMenu,deliciasMoney,deliciasOrder,normalizeDeliciasCart,type DeliciasCart,type DeliciasHandoffInput} from "@/lib/delicias-da-cami-order";
 import "./delicias-da-cami.css";
@@ -56,8 +59,14 @@ export const composition:PortfolioComposition={
  }
 };
 
-type Props={assistedHandoff:(data:DeliciasHandoffInput)=>Promise<string>;shareControls?:ReactNode};
-export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
+export function DeliciasDaCamiPage(){
+ const prepare=useServerFn(prepareDeliciasOrder);
+ async function assistedHandoff(data:DeliciasHandoffInput){
+  const result=await prepare({data});
+  const target=new URL(result.redirect);
+  if(target.protocol!=="https:"||target.hostname!=="wa.me")throw new Error("Destino de atendimento inválido.");
+  return target.href;
+ }
  const [cart,setCart]=useState<DeliciasCart>({});
  const [loaded,setLoaded]=useState(false);
  const [activeCategory,setActiveCategory]=useState("Todos");
@@ -117,9 +126,9 @@ export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
  }
 
  return <PortfolioCompositionRoot composition={composition}>
-  <div className="dc-page" id="inicio" data-funnel-variant="assisted_order" data-funnel-client="delicias-da-cami">
+  <div className="dc-page transition-[transform,opacity]" id="inicio" data-funnel-variant="assisted_order" data-funnel-client="delicias-da-cami" data-funnel-provider="assisted_order">
    <header className="dc-header">
-    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><span>DELÍCIAS</span><strong>DA CAMI</strong></a>
+    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-light.webp" alt="Delícias da Cami" width={320} height={115}/></a>
     <nav aria-label="Navegação principal" className="dc-nav"><a href="#cardapio">Cardápio</a><a href="#artes">Combos</a><a href="#como-pedir">Como pedir</a><a href="#localizacao">Localização</a></nav>
     <button className="dc-header-order" onClick={showCart} data-cta-location="header-cart" data-wa-funnel="required"><ShoppingBag size={17}/><span>Minha encomenda</span></button>
    </header>
@@ -130,7 +139,7 @@ export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
       <h1>Uma festa completa começa com <em>boas escolhas.</em></h1>
       <p className="dc-hero-lede">Combos de doces, salgados e tortas para aniversários, reuniões e comemorações. Escolha as quantidades, monte sua encomenda e confirme tudo diretamente pelo WhatsApp.</p>
       <div className="dc-hero-actions"><a className="dc-button dc-button-gold" href="#cardapio" data-cta-location="hero-menu" data-wa-funnel="required">Escolher meu combo <ArrowRight size={18}/></a><a className="dc-button dc-button-quiet" href="#como-pedir">Como funciona <ArrowUpRight size={17}/></a></div>
-      <div className="dc-hero-signals"><span><Package size={16}/> Produção sob encomenda</span><span><Truck size={16}/> Tele-entrega e retirada</span></div>{shareControls}
+      <div className="dc-hero-signals"><span><Package size={16}/> Produção sob encomenda</span><span><Truck size={16}/> Tele-entrega e retirada</span></div><PortfolioShareButton slug="delicias-da-cami" siteName="Delícias da Cami" placement="inline" className="dc-share" shareClassName="dc-share"/>
      </div>
      <div className="dc-hero-art" data-dc-reveal><div className="dc-art-orbit" aria-hidden="true"/><a href={imageSet[2].src} target="_blank" rel="noreferrer" className="dc-hero-poster" aria-label="Ampliar arte dos combos completos"><img src={imageSet[2].src} alt={imageSet[2].alt} width={imageSet[2].width} height={imageSet[2].height} fetchPriority="high" decoding="async"/></a><div className="dc-stamp"><Sparkles size={15}/> FEITO SOB ENCOMENDA</div><div className="dc-hero-note"><strong>Seu momento.</strong><span>Seu combo.</span><b>Seu jeito de comemorar.</b></div></div>
     </section>
@@ -162,7 +171,7 @@ export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
     </section>
     <section className="dc-section dc-faq-section" id="duvidas"><div className="dc-section-heading" data-dc-reveal><div><p className="dc-eyebrow"><span/> ANTES DE ENCOMENDAR</p><h2>Dúvidas <em>frequentes.</em></h2></div></div><div className="dc-faq-list">{deliciasFaq.map((item)=><details key={item.question} data-dc-reveal><summary>{item.question}<Plus size={18}/></summary><p>{item.answer}</p></details>)}</div></section>
    </main>
-   <footer className="dc-footer"><a className="dc-brand dc-brand-footer" href="#inicio"><span>DELÍCIAS</span><strong>DA CAMI</strong></a><p>Doces · Salgados · Tortas<br/>Sabor que encanta. Qualidade que você confia.</p><div className="dc-footer-links"><a href="https://www.instagram.com/deliciasdacamiii/" target="_blank" rel="noreferrer"><Instagram size={18}/> @deliciasdacamiii</a><button type="button" onClick={showCart}>Montar encomenda</button></div><PortfolioHostCredit className="dc-host-credit"/><small>Rua Ceará, 87 · Jardim América · Caxias do Sul — RS</small></footer>
+   <footer className="dc-footer"><a className="dc-brand dc-brand-footer" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-light.webp" alt="Delícias da Cami" width={320} height={115}/></a><p>Doces · Salgados · Tortas<br/>Sabor que encanta. Qualidade que você confia.</p><div className="dc-footer-links"><a href="https://www.instagram.com/deliciasdacamiii/" target="_blank" rel="noreferrer"><Instagram size={18}/> @deliciasdacamiii</a><button type="button" onClick={showCart}>Montar encomenda</button></div><PortfolioHostCredit className="dc-host-credit"/><small>Rua Ceará, 87 · Jardim América · Caxias do Sul — RS</small></footer>
    <div className="dc-floater" aria-live="polite"><button onClick={showCart} data-funnel-cta="portfolio" data-funnel-client="delicias-da-cami" data-cta-location="floating-cart" data-wa-funnel="required"><ShoppingBag size={22}/><span>{order.count?order.count+" itens · "+deliciasMoney(order.cents):"Monte sua encomenda"}</span><strong>{order.count?"Ver cesta":"Abrir cardápio"} <ArrowRight size={17}/></strong></button></div>
    <dialog ref={dialog} className="dc-dialog" aria-labelledby="dc-dialog-title" onCancel={(event)=>{event.preventDefault();closeCart();}} onClose={()=>{setOpen(false);opener.current?.focus({preventScroll:true});}}>
     <div className="dc-dialog-head"><div><p className="dc-eyebrow">DELÍCIAS DA CAMI · ETAPA {step} DE 3</p><h2 id="dc-dialog-title" tabIndex={-1}>{step===1?"Sua cesta":step===2?"Como deseja receber?":"Revise sua encomenda"}</h2></div><button type="button" className="dc-close" onClick={closeCart} disabled={busy} aria-label="Fechar encomenda"><X size={22}/></button></div>
@@ -178,7 +187,7 @@ export function DeliciasDaCamiPage({assistedHandoff,shareControls}:Props){
       {error&&<p role="alert" className="dc-error">{error}</p>}
       <button className="dc-button dc-button-gold dc-full" type="submit">Revisar encomenda <ArrowRight size={18}/></button><button type="button" className="dc-text-button" onClick={()=>setStep(1)}><ChevronLeft size={16}/> Voltar à cesta</button>
      </form>}
-     {step===3&&<div className="dc-form"><ul className="dc-review-lines">{order.rows.map((item)=><li key={item.id}><span>{item.qty}× {item.name}</span><strong>{deliciasMoney(item.subtotal)}</strong></li>)}</ul><div className="dc-total"><span>Subtotal dos produtos</span><strong>{deliciasMoney(order.cents)}</strong></div><div className="dc-info"><strong>{name}</strong><p>{fulfillment}</p><p>{destination}</p>{note.trim()&&<p>Observações: {note}</p>}</div><p className="dc-disclaimer">Esta é uma solicitação de encomenda, não uma compra confirmada. Frete, disponibilidade, prazo e pagamento são combinados diretamente com a Delícias da Cami pelo WhatsApp.</p><label className="dc-radio dc-consent"><input type="checkbox" checked={confirmed} onChange={(event)=>setConfirmed(event.target.checked)} disabled={busy}/> Revisei os dados e autorizo o envio desta solicitação à Delícias da Cami pelo WhatsApp.</label>{error&&<p role="alert" className="dc-error">{error}</p>}<button className="dc-button dc-button-pink dc-full" disabled={!confirmed||busy} onClick={finish} data-cta-location="checkout-review" data-wa-funnel="required">{busy?"Preparando WhatsApp…":"Enviar encomenda pelo WhatsApp"} <ArrowRight size={18}/></button><button type="button" className="dc-text-button" disabled={busy} onClick={()=>{setStep(2);setConfirmed(false);}}><ChevronLeft size={16}/> Editar dados</button></div>}
+     {step===3&&<div className="dc-form"><ul className="dc-review-lines">{order.rows.map((item)=><li key={item.id}><span>{item.qty}× {item.name}</span><strong>{deliciasMoney(item.subtotal)}</strong></li>)}</ul><div className="dc-total"><span>Subtotal dos produtos</span><strong>{deliciasMoney(order.cents)}</strong></div><div className="dc-info"><strong>{name}</strong><p>{fulfillment}</p><p>{destination}</p>{note.trim()&&<p>Observações: {note}</p>}</div><p className="dc-disclaimer">Esta é uma solicitação de encomenda, não uma compra confirmada. Frete, disponibilidade, prazo e pagamento são combinados diretamente com a Delícias da Cami pelo WhatsApp.</p><label className="dc-radio dc-consent"><input type="checkbox" checked={confirmed} onChange={(event)=>setConfirmed(event.target.checked)} disabled={busy}/> Revisei os dados e autorizo o envio desta solicitação à Delícias da Cami pelo WhatsApp.</label>{error&&<p role="alert" className="dc-error">{error}</p>}<button className="dc-button dc-button-pink dc-full" disabled={!confirmed||busy} onClick={finish} data-portfolio-external-cta="whatsapp-handoff" data-cta-location="checkout-review" data-wa-funnel="required">{busy?"Preparando WhatsApp…":"Enviar encomenda pelo WhatsApp"} <ArrowRight size={18}/></button><button type="button" className="dc-text-button" disabled={busy} onClick={()=>{setStep(2);setConfirmed(false);}}><ChevronLeft size={16}/> Editar dados</button></div>}
     </div>
    </dialog>
   </div>
