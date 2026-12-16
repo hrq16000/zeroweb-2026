@@ -1,0 +1,88 @@
+name: Delícias da Cami — candidate visual baselines
+on:
+  push:
+    branches:
+      - feat/delicias-da-cami-cinematic-catalog-r1-20261215
+concurrency:
+  group: delicias-da-cami-baseline-capture
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: feat/delicias-da-cami-cinematic-catalog-r1-20261215
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Install Chromium for Playwright
+        run: bunx playwright install --with-deps chromium
+      - name: Validate funnel and generate canonical inventories
+        run: |
+          node scripts/check-portfolio-funnel-operational.mjs --json
+          node scripts/build-portfolio-cover-status.mjs
+          node scripts/build-portfolio-project-dates.mjs
+          node scripts/check-portfolio-originality.mjs --report --write-baseline
+      - name: Build production preview
+        env:
+          VERCEL: "1"
+          VITE_E2E_GEO_FIXTURE: "1"
+        run: bunx vite build
+      - name: Capture candidate desktop, tablet and mobile baselines
+        env:
+          VISUAL_ONLY: delicias-da-cami
+          VISUAL_VIEWPORTS: desktop:1440x900,tablet:768x1024,mobile:390x844
+          VISUAL_BASELINE_DIR: tests/visual/baseline
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-visual-regression.mjs --update
+      - name: Capture no-brand comparison at mobile and desktop
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-delicias-no-brand.mjs
+      - name: Emit compressed visual previews for review
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import sharp from "sharp";
+          for (const name of ["desktop", "tablet", "mobile"]) {
+            const path = `tests/visual/baseline/delicias-da-cami-${name}.png`;
+            const preview = await sharp(readFileSync(path))
+              .resize({ width: 720, withoutEnlargement: true })
+              .jpeg({ quality: 48 })
+              .toBuffer();
+            const encoded = preview.toString("base64");
+            console.log(`VISUAL_PREVIEW_${name}_BEGIN`);
+            for (let i = 0; i < encoded.length; i += 4000) console.log(encoded.slice(i, i + 4000));
+            console.log(`VISUAL_PREVIEW_${name}_END`);
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: delicias-da-cami-visual-candidates
+          path: |
+            tests/visual/baseline/delicias-da-cami-*.png
+            docs/portfolio/qa/delicias-da-cami/no-brand-*.png
+          if-no-files-found: error
+          retention-days: 2
+      - name: Commit generated QA baselines and inventories to the feature branch
+        env:
+          BRANCH: feat/delicias-da-cami-cinematic-catalog-r1-20261215
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/delicias-baseline-capture.yml
+          git add tests/visual/baseline/delicias-da-cami-*.png
+          git add docs/portfolio/qa/delicias-da-cami/no-brand-*.png
+          git add src/config/portfolio-cover-status.json src/config/portfolio-project-dates.json
+          git add reports/portfolio-originality* src/config/portfolio-originality.json
+          git add -u .github/workflows/delicias-baseline-capture.yml
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "[skip ci] chore(portfolio): refresh Delícias QA baselines and inventories"
+            git push origin "HEAD:$BRANCH"
+          fi
