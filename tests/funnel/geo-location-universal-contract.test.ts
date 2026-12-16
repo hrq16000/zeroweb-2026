@@ -172,6 +172,11 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(hostDialog).toContain("getGeoForLead");
   });
 
+  test("shared locality field uses visitor language by default and keeps business wording scoped", () => {
+    expect(geoField).toContain('label ?? (locationScope === "business" ? "Cidade principal *" : "Cidade / UF *")');
+    expect(geoField).toContain("Cidade e UF aproximadas detectadas automaticamente. Ajuste somente se necessário.");
+  });
+
   test("Delícias da Cami consumes the root locality provider instead of a free-text city/UF input", () => {
     const deliciasPage = source("src/components/site/DeliciasDaCamiPage.tsx");
     const deliciasHandoff = source("src/lib/delicias-da-cami-handoff.server.ts");
