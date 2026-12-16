@@ -2,7 +2,7 @@
 
 Protocolo: `ECOSSISTEMA-CORE-PLUGIN-20261215-R1`.
 
-A integração é server-side e inicialmente limitada à validação/pesquisa de municípios IBGE.
+O conector server-side foi integrado à MAIN pela PR #665 e é inicialmente limitado à validação/pesquisa de municípios IBGE. O código está disponível, mas a ativação operacional permanece bloqueada até o cadastro do portal, provisionamento da credencial própria e smoke autenticado.
 
 Variáveis exclusivamente server-side:
 - `CORE_LOCATION_ENABLED` — permanece `false` até a homologação.
