@@ -5,6 +5,7 @@ export const PORTFOLIO_CLIENT_KEYS = [
   "bruna-oliveira-studio-de-beleza",
   "relopar",
   "jk-delicias-gourmet",
+  "delicias-da-cami",
   "garagem-girassol",
   "salgados-da-fran",
   "panificadora-doce-coracao-santo-antonio",

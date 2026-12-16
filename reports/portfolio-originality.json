@@ -17,18 +17,20 @@
     "clone": 81
   },
   "summary": {
-    "total": 97,
+    "total": 112,
+    "published": 101,
+    "draft": 11,
     "original": 1,
-    "acceptable": 36,
+    "acceptable": 41,
     "attention": 59,
     "highSimilarity": 0,
     "clone": 0,
-    "sharedFallback": 1,
+    "sharedFallback": 0,
     "clusters": 0,
-    "placeholderLogos": 27,
+    "placeholderLogos": 26,
     "missingLogos": 0,
-    "missingCovers": 25,
-    "coverValid": 48,
+    "missingCovers": 24,
+    "coverValid": 52,
     "coverPending": 49,
     "coversAsSocialImage": 14,
     "sharedCovers": 0,
@@ -39,6 +41,7 @@
   "projects": [
     {
       "slug": "acai-total-araucaria",
+      "publicationStatus": "published",
       "title": "Açaí Total",
       "segment": "restaurantes",
       "componentFile": "src/components/site/AcaiTotalAraucariaPage.tsx",
@@ -80,20 +83,21 @@
     },
     {
       "slug": "adhonep-curitiba",
+      "publicationStatus": "published",
       "title": "ADHONEP Curitiba",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/AdhonepCuritibaPage.tsx",
       "score": 27,
       "originalityStatus": "ACCEPTABLE",
-      "nearestMatch": "reuse-house-brecho",
+      "nearestMatch": "r_beauty",
       "nearestMatchScore": 27,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 12.1,
+        "STRUCTURE_SIMILARITY": 25.7,
         "SECTION_ORDER_SIMILARITY": 66.7,
-        "COMPONENT_SIMILARITY": 33.3,
-        "STYLE_SIMILARITY": 21.4,
-        "COPY_SIMILARITY": 0.5,
-        "ASSET_PATTERN_SIMILARITY": 2.5,
+        "COMPONENT_SIMILARITY": 6.7,
+        "STYLE_SIMILARITY": 29.8,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 9,
         "IDENTITY_SIMILARITY": 0
       },
       "reasons": [],
@@ -119,6 +123,7 @@
     },
     {
       "slug": "ag-electrical-services",
+      "publicationStatus": "published",
       "title": "A&G Electrical Services",
       "segment": "servicos",
       "componentFile": "src/components/site/AgElectricalServicesPage.tsx",
@@ -155,7 +160,46 @@
       }
     },
     {
+      "slug": "agropet-filt",
+      "publicationStatus": "published",
+      "title": "Agropet Filt",
+      "segment": "comercios",
+      "componentFile": "src/components/site/AgropetFiltPreviewPage.tsx",
+      "score": 26,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "pousada-azul-atlantica",
+      "nearestMatchScore": 26,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 27.2,
+        "SECTION_ORDER_SIMILARITY": 14.3,
+        "COMPONENT_SIMILARITY": 12.5,
+        "STYLE_SIMILARITY": 100,
+        "COPY_SIMILARITY": 0.1,
+        "ASSET_PATTERN_SIMILARITY": 7.5,
+        "IDENTITY_SIMILARITY": 0
+      },
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "bd1a348fd6d4eeff",
+        "structureHash": "98485ae91b58c9f4",
+        "sectionCount": 9,
+        "lines": 317
+      }
+    },
+    {
       "slug": "aguia-sul-sinalizacao",
+      "publicationStatus": "published",
       "title": "Águia Sul Sinalização",
       "segment": "servicos",
       "componentFile": "src/components/site/AguiaSulSinalizacaoPage.tsx",
@@ -196,6 +240,7 @@
     },
     {
       "slug": "almeida-torres",
+      "publicationStatus": "published",
       "title": "Almeida Torres Advocacia",
       "segment": "juridico",
       "componentFile": "src/components/site/AlmeidaTorresAdvocaciaPage.tsx",
@@ -235,6 +280,7 @@
     },
     {
       "slug": "angel-mix-brecho",
+      "publicationStatus": "published",
       "title": "Angel Mix Brechó",
       "segment": "comercios",
       "componentFile": "src/components/site/AngelMixBrechoPage.tsx",
@@ -268,7 +314,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "0d0e34b82e740f21",
+        "skeletonHash": "53c2a225a6171baf",
         "structureHash": "074f03a184e592b3",
         "sectionCount": 6,
         "lines": 175
@@ -276,17 +322,18 @@
     },
     {
       "slug": "arildo-madeiras",
+      "publicationStatus": "published",
       "title": "Arildo Madeiras",
       "segment": "comercios",
       "componentFile": "src/components/site/ArildoMadeirasPage.tsx",
-      "score": 38,
+      "score": 34,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "autoescola-aptos",
-      "nearestMatchScore": 38,
+      "nearestMatchScore": 34,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 42.4,
-        "SECTION_ORDER_SIMILARITY": 57.1,
-        "COMPONENT_SIMILARITY": 35,
+        "SECTION_ORDER_SIMILARITY": 37.5,
+        "COMPONENT_SIMILARITY": 33.3,
         "STYLE_SIMILARITY": 56.2,
         "COPY_SIMILARITY": 0.3,
         "ASSET_PATTERN_SIMILARITY": 0,
@@ -305,7 +352,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "ea56e0d72a063ded",
+        "skeletonHash": "d92975b294333d09",
         "structureHash": "c8b5068aede29c66",
         "sectionCount": 11,
         "lines": 566
@@ -313,6 +360,7 @@
     },
     {
       "slug": "artesanatos-darleia-oliveira",
+      "publicationStatus": "published",
       "title": "Artesanatos Darléia Oliveira",
       "segment": "comercios",
       "componentFile": "src/components/site/ArtesanatosDarLeiaOliveiraPage.tsx",
@@ -352,6 +400,7 @@
     },
     {
       "slug": "assistencia-microondas-santos",
+      "publicationStatus": "published",
       "title": "Assistência Técnica Microondas Santos",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/AssistenciaMicroondasSantosPage.tsx",
@@ -383,7 +432,7 @@
       "logoSignals": [],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "8eb24569b16deb0f",
+        "skeletonHash": "c257ffa4bae93bce",
         "structureHash": "0032a22752379127",
         "sectionCount": 9,
         "lines": 131
@@ -391,6 +440,7 @@
     },
     {
       "slug": "auto-socorro-dentinho",
+      "publicationStatus": "published",
       "title": "Auto Socorro Dentinho",
       "segment": "servicos",
       "componentFile": "src/components/site/AutoSocorroDentinhoPage.tsx",
@@ -401,7 +451,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 27.8,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 16.7,
+        "COMPONENT_SIMILARITY": 15.8,
         "STYLE_SIMILARITY": 39.8,
         "COPY_SIMILARITY": 1.1,
         "ASSET_PATTERN_SIMILARITY": 2.5,
@@ -419,7 +469,7 @@
       "logoSignals": [],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "4e7b8fb5d7882d83",
+        "skeletonHash": "79988c49e420ed66",
         "structureHash": "9a6fee7c2134de41",
         "sectionCount": 9,
         "lines": 380
@@ -427,17 +477,18 @@
     },
     {
       "slug": "autoescola-aptos",
+      "publicationStatus": "published",
       "title": "Autoescola APTOS",
       "segment": "servicos",
       "componentFile": "src/components/site/AutoescolaAptosPage.tsx",
-      "score": 38,
+      "score": 34,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "arildo-madeiras",
-      "nearestMatchScore": 38,
+      "nearestMatchScore": 34,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 42.4,
-        "SECTION_ORDER_SIMILARITY": 57.1,
-        "COMPONENT_SIMILARITY": 35,
+        "SECTION_ORDER_SIMILARITY": 37.5,
+        "COMPONENT_SIMILARITY": 33.3,
         "STYLE_SIMILARITY": 56.2,
         "COPY_SIMILARITY": 0.3,
         "ASSET_PATTERN_SIMILARITY": 0,
@@ -458,7 +509,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "4ca79bee013db573",
+        "skeletonHash": "7c25c1916456acad",
         "structureHash": "ee5aa94b91b2124f",
         "sectionCount": 11,
         "lines": 248
@@ -466,17 +517,18 @@
     },
     {
       "slug": "beto-pasteis",
+      "publicationStatus": "published",
       "title": "Beto Pastéis",
       "segment": "restaurantes",
       "componentFile": "src/components/site/BetoPasteisPage.tsx",
-      "score": 36,
+      "score": 35,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "reuse-house-brecho",
-      "nearestMatchScore": 36,
+      "nearestMatchScore": 35,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 6.7,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 44.4,
+        "COMPONENT_SIMILARITY": 40,
         "STYLE_SIMILARITY": 28.8,
         "COPY_SIMILARITY": 0.5,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -497,7 +549,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "7939d18cff400f11",
+        "skeletonHash": "90e8c2797ca7c7f5",
         "structureHash": "6cde2ac415590313",
         "sectionCount": 4,
         "lines": 207
@@ -505,6 +557,7 @@
     },
     {
       "slug": "bh-barreiro-marmitas",
+      "publicationStatus": "published",
       "title": "Marmitas do Barreiro",
       "segment": "restaurantes",
       "componentFile": "src/components/site/BarreiroMarmitasPage.tsx",
@@ -515,7 +568,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 21.4,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 37.5,
+        "COMPONENT_SIMILARITY": 33.3,
         "STYLE_SIMILARITY": 40.9,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 5,
@@ -544,7 +597,38 @@
       }
     },
     {
+      "slug": "bpl-locacoes-de-brinquedos",
+      "publicationStatus": "draft",
+      "title": "BPL Locações de Brinquedos",
+      "segment": "comercios",
+      "componentFile": "src/components/site/BplLocacoesBrinquedosPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "14a01448ffd45560",
+        "structureHash": "df073fd0c2179d0c",
+        "sectionCount": 8,
+        "lines": 194
+      }
+    },
+    {
       "slug": "brecho-sao-francisco",
+      "publicationStatus": "published",
       "title": "Brechó São Francisco",
       "segment": "comercios",
       "componentFile": "src/components/site/BrechoSaoFranciscoPage.tsx",
@@ -576,14 +660,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "18b4bf2b43db6cfb",
+        "skeletonHash": "6c1d63318dc743e8",
         "structureHash": "32d2dd5d42248218",
         "sectionCount": 1,
-        "lines": 176
+        "lines": 185
       }
     },
     {
       "slug": "bruna-diarista",
+      "publicationStatus": "published",
       "title": "Bruna Diarista",
       "segment": "servicos",
       "componentFile": "src/components/site/BrunaDiaristaPage.tsx",
@@ -623,22 +708,55 @@
       }
     },
     {
+      "slug": "bruna-oliveira-studio-de-beleza",
+      "publicationStatus": "draft",
+      "title": "Bruna Oliveira Studio de Beleza",
+      "segment": "beleza",
+      "componentFile": "src/components/site/BrunaOliveiraStudioPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT",
+        "COVER_RATIO_MISMATCH"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": 1.78,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT",
+        "LOGO_PLACEHOLDER"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "dbd3189a3d0f8598",
+        "structureHash": "b3a08a273ba27869",
+        "sectionCount": 9,
+        "lines": 173
+      }
+    },
+    {
       "slug": "btb-construcao",
+      "publicationStatus": "published",
       "title": "BTB Construção",
       "segment": "construcao",
       "componentFile": "src/components/site/BtbConstrucaoPage.tsx",
       "score": 44,
       "originalityStatus": "ATTENTION",
-      "nearestMatch": "embalar-embalagens",
+      "nearestMatch": "popys-conservacao-limpeza",
       "nearestMatchScore": 44,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 28,
+        "STRUCTURE_SIMILARITY": 26,
         "SECTION_ORDER_SIMILARITY": 100,
         "COMPONENT_SIMILARITY": 43.8,
-        "STYLE_SIMILARITY": 42.5,
-        "COPY_SIMILARITY": 0.5,
-        "ASSET_PATTERN_SIMILARITY": 4.3,
-        "IDENTITY_SIMILARITY": 11.1
+        "STYLE_SIMILARITY": 46.5,
+        "COPY_SIMILARITY": 1.9,
+        "ASSET_PATTERN_SIMILARITY": 15,
+        "IDENTITY_SIMILARITY": 10
       },
       "reasons": [
         "SAME_FAMILY"
@@ -663,7 +781,46 @@
       }
     },
     {
+      "slug": "cantinho-da-tia-mari",
+      "publicationStatus": "published",
+      "title": "Cantinho da Tia Mari",
+      "segment": "comercios",
+      "componentFile": "src/components/site/CantinhoTiaMariPage.tsx",
+      "score": 29,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "paulo-mestre-de-obras",
+      "nearestMatchScore": 29,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 28.7,
+        "SECTION_ORDER_SIMILARITY": 50,
+        "COMPONENT_SIMILARITY": 25,
+        "STYLE_SIMILARITY": 40,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 5,
+        "IDENTITY_SIMILARITY": 2
+      },
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": 1.59,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "1b0ac5d3351e8645",
+        "structureHash": "64e8770520a67ccb",
+        "sectionCount": 9,
+        "lines": 211
+      }
+    },
+    {
       "slug": "carecas-infotec",
+      "publicationStatus": "published",
       "title": "Careca's Infotec",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/CarecasInfotecPage.tsx",
@@ -703,6 +860,7 @@
     },
     {
       "slug": "casa-nativa",
+      "publicationStatus": "published",
       "title": "Casa Nativa Bistrô",
       "segment": "servicos",
       "componentFile": "src/components/site/CasaNativaBistroPage.tsx",
@@ -742,6 +900,7 @@
     },
     {
       "slug": "catharine-lima-studio",
+      "publicationStatus": "published",
       "title": "Catharine Lima Studio",
       "segment": "beleza",
       "componentFile": "src/components/site/CatharineLimaStudioPage.tsx",
@@ -782,6 +941,7 @@
     },
     {
       "slug": "centro-mega",
+      "publicationStatus": "published",
       "title": "Centro Mega",
       "segment": "comercios",
       "componentFile": "src/components/site/CentroMegaPage.tsx",
@@ -792,7 +952,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 31,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 25,
+        "COMPONENT_SIMILARITY": 24.1,
         "STYLE_SIMILARITY": 40.3,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 2.5,
@@ -814,7 +974,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "07a49efeba7794b6",
+        "skeletonHash": "0ed4c65f3f7ddd80",
         "structureHash": "327797a75b915439",
         "sectionCount": 8,
         "lines": 1042
@@ -822,6 +982,7 @@
     },
     {
       "slug": "clinica-integrada",
+      "publicationStatus": "published",
       "title": "Clínica Integrada de Saúde",
       "segment": "saude",
       "componentFile": "src/components/site/ClinicaIntegradaSaudePage.tsx",
@@ -832,7 +993,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 36.2,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 35.7,
+        "COMPONENT_SIMILARITY": 33.3,
         "STYLE_SIMILARITY": 48.3,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 6,
@@ -863,6 +1024,7 @@
     },
     {
       "slug": "confeitaria-chyrley",
+      "publicationStatus": "published",
       "title": "Chyrley Doces & Festas",
       "segment": "servicos",
       "componentFile": "src/components/site/ConfeitariaChyrleyPage.tsx",
@@ -905,6 +1067,7 @@
     },
     {
       "slug": "confeitaria-sabor-da-realeza",
+      "publicationStatus": "published",
       "title": "Confeitaria Sabor da Realeza",
       "segment": "restaurantes",
       "componentFile": "src/components/site/ConfeitariaSaborDaRealezaPage.tsx",
@@ -915,7 +1078,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 33.8,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 50,
+        "COMPONENT_SIMILARITY": 46.7,
         "STYLE_SIMILARITY": 70,
         "COPY_SIMILARITY": 0.6,
         "ASSET_PATTERN_SIMILARITY": 5,
@@ -946,6 +1109,7 @@
     },
     {
       "slug": "cris-presentes-colonia-rio-grande",
+      "publicationStatus": "published",
       "title": "Cris Presentes · Colônia Rio Grande",
       "segment": "comercios",
       "componentFile": "src/components/site/CrisPresentesColoniaRioGrandePage.tsx",
@@ -984,7 +1148,38 @@
       }
     },
     {
+      "slug": "delicias-da-cami",
+      "publicationStatus": "draft",
+      "title": "Delícias da Cami",
+      "segment": "restaurantes",
+      "componentFile": "src/components/site/DeliciasDaCamiPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "1c82caa9d6674934",
+        "structureHash": "f6bf92ad04f01f4f",
+        "sectionCount": 10,
+        "lines": 195
+      }
+    },
+    {
       "slug": "denise-gomes-psicologa",
+      "publicationStatus": "published",
       "title": "Denise Gomes · Psicóloga",
       "segment": "saude",
       "componentFile": "src/components/site/DeniseGomesPsicologaPage.tsx",
@@ -996,7 +1191,7 @@
         "STRUCTURE_SIMILARITY": 49.3,
         "SECTION_ORDER_SIMILARITY": 50,
         "COMPONENT_SIMILARITY": 58.3,
-        "STYLE_SIMILARITY": 66.7,
+        "STYLE_SIMILARITY": 65.6,
         "COPY_SIMILARITY": 1.6,
         "ASSET_PATTERN_SIMILARITY": 7.5,
         "IDENTITY_SIMILARITY": 13.9
@@ -1018,14 +1213,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "85a2d9301b7d9b4b",
+        "skeletonHash": "af4a6ee065155d38",
         "structureHash": "a79124794715a46c",
         "sectionCount": 9,
-        "lines": 408
+        "lines": 413
       }
     },
     {
       "slug": "diego-montador-moveis",
+      "publicationStatus": "published",
       "title": "Diego Montador de Móveis",
       "segment": "servicos",
       "componentFile": "src/components/site/DiegoMontadorMoveisPage.tsx",
@@ -1068,18 +1264,19 @@
     },
     {
       "slug": "dlara-pizzaria",
+      "publicationStatus": "published",
       "title": "D’Lara Pizzaria, Esfiharia e Hamburgueria",
       "segment": "restaurantes",
       "componentFile": "src/components/site/DlaraPizzariaPage.tsx",
-      "score": 45,
+      "score": 43,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "angel-mix-brecho",
-      "nearestMatchScore": 45,
+      "nearestMatchScore": 43,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 17.8,
+        "STRUCTURE_SIMILARITY": 17,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
-        "STYLE_SIMILARITY": 40.9,
+        "COMPONENT_SIMILARITY": 57.1,
+        "STYLE_SIMILARITY": 40.8,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 15,
         "IDENTITY_SIMILARITY": 0
@@ -1101,30 +1298,23 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "f0310a9e807f265a",
-        "structureHash": "fe4dc203b628dba2",
+        "skeletonHash": "7af36655b3b8351b",
+        "structureHash": "b5e668605bed034e",
         "sectionCount": 5,
-        "lines": 195
+        "lines": 186
       }
     },
     {
       "slug": "dona-garimpeira-brecho",
+      "publicationStatus": "draft",
       "title": "Dona Garimpeira",
       "segment": "comercios",
       "componentFile": "src/routes/sites.$vertical.tsx",
-      "score": 29,
+      "score": 0,
       "originalityStatus": "SHARED_FALLBACK",
-      "nearestMatch": "assistencia-microondas-santos",
-      "nearestMatchScore": 29,
-      "dimensions": {
-        "STRUCTURE_SIMILARITY": 35.1,
-        "SECTION_ORDER_SIMILARITY": 40,
-        "COMPONENT_SIMILARITY": 23.5,
-        "STYLE_SIMILARITY": 46.3,
-        "COPY_SIMILARITY": 0,
-        "ASSET_PATTERN_SIMILARITY": 2.1,
-        "IDENTITY_SIMILARITY": 12.9
-      },
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
       "reasons": [
         "SHARED_VERTICAL_FALLBACK"
       ],
@@ -1135,7 +1325,7 @@
         "COVER_RATIO_MISMATCH"
       ],
       "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
-      "canonicalCoverReason": null,
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
       "coverRatio": 1.9,
       "logoSignals": [
         "LOGO_NO_CONTRAST_VARIANT",
@@ -1151,20 +1341,21 @@
     },
     {
       "slug": "dona-lucy-salgados",
+      "publicationStatus": "published",
       "title": "Dona Lucy Salgados",
       "segment": "restaurantes",
       "componentFile": "src/components/site/DonaLucySalgadosPage.tsx",
       "score": 43,
       "originalityStatus": "ATTENTION",
-      "nearestMatch": "bruna-diarista",
+      "nearestMatch": "catharine-lima-studio",
       "nearestMatchScore": 43,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 25.3,
-        "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 35.7,
-        "STYLE_SIMILARITY": 48.5,
+        "STRUCTURE_SIMILARITY": 43.1,
+        "SECTION_ORDER_SIMILARITY": 71.4,
+        "COMPONENT_SIMILARITY": 41.2,
+        "STYLE_SIMILARITY": 58.8,
         "COPY_SIMILARITY": 0,
-        "ASSET_PATTERN_SIMILARITY": 11.2,
+        "ASSET_PATTERN_SIMILARITY": 0,
         "IDENTITY_SIMILARITY": 9.1
       },
       "reasons": [
@@ -1178,12 +1369,10 @@
       "canonicalCoverStatus": "VALID",
       "canonicalCoverReason": null,
       "coverRatio": 1.78,
-      "logoSignals": [
-        "LOGO_NO_CONTRAST_VARIANT"
-      ],
+      "logoSignals": [],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "9eebf7b8d0b234be",
+        "skeletonHash": "a68e3dd6bd35f5fb",
         "structureHash": "767397348837a704",
         "sectionCount": 7,
         "lines": 22
@@ -1191,6 +1380,7 @@
     },
     {
       "slug": "dyzpromo",
+      "publicationStatus": "published",
       "title": "D.Y.Z Promo",
       "segment": "servicos",
       "componentFile": "src/components/site/DyzPromoPage.tsx",
@@ -1199,7 +1389,7 @@
       "nearestMatch": "marido-de-aluguel",
       "nearestMatchScore": 25,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 29.2,
+        "STRUCTURE_SIMILARITY": 29.5,
         "SECTION_ORDER_SIMILARITY": 28.6,
         "COMPONENT_SIMILARITY": 25,
         "STYLE_SIMILARITY": 40.9,
@@ -1220,14 +1410,15 @@
       "logoSignals": [],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "efab5adee411be77",
-        "structureHash": "f406a96076581a55",
+        "skeletonHash": "31e949446740aaf0",
+        "structureHash": "0e157bed9ce2a45d",
         "sectionCount": 15,
-        "lines": 439
+        "lines": 468
       }
     },
     {
       "slug": "easy-clean",
+      "publicationStatus": "published",
       "title": "Easy Clean Higienização a Seco",
       "segment": "servicos",
       "componentFile": "src/components/site/EasyCleanPage.tsx",
@@ -1268,6 +1459,7 @@
     },
     {
       "slug": "ecommerce-on",
+      "publicationStatus": "published",
       "title": "Ecommerce On",
       "segment": "agencias",
       "componentFile": "src/components/site/EcommerceOnPage.tsx",
@@ -1307,6 +1499,7 @@
     },
     {
       "slug": "eisenfer-tubos-acos",
+      "publicationStatus": "published",
       "title": "Eisenfer Tubos e Aços",
       "segment": "construcao",
       "componentFile": "src/components/site/EisenferTubosAcosPage.tsx",
@@ -1345,6 +1538,7 @@
     },
     {
       "slug": "eletro-solucoes-eficazes",
+      "publicationStatus": "published",
       "title": "Eletro Soluções Eficazes",
       "segment": "servicos",
       "componentFile": "src/components/site/EletroSolucoesEficazesPage.tsx",
@@ -1387,6 +1581,7 @@
     },
     {
       "slug": "eletrovale-eletromecanica",
+      "publicationStatus": "published",
       "title": "Eletrovale Eletromecânica",
       "segment": "servicos",
       "componentFile": "src/components/site/EletrovaleEletromecanicaPage.tsx",
@@ -1428,17 +1623,18 @@
     },
     {
       "slug": "embalar-embalagens",
+      "publicationStatus": "published",
       "title": "Embalar Embalagens",
       "segment": "comercios",
       "componentFile": "src/components/site/EmbalarEmbalagensPage.tsx",
-      "score": 52,
+      "score": 51,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "popys-conservacao-limpeza",
-      "nearestMatchScore": 52,
+      "nearestMatchScore": 51,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 36.6,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
+        "COMPONENT_SIMILARITY": 61.5,
         "STYLE_SIMILARITY": 58.2,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 4.3,
@@ -1460,14 +1656,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "b51ccc8956eccc0b",
+        "skeletonHash": "894dd599cbd0ae06",
         "structureHash": "7d36aa285eafb3cf",
         "sectionCount": 7,
-        "lines": 401
+        "lines": 446
       }
     },
     {
       "slug": "emporio-lelecute",
+      "publicationStatus": "published",
       "title": "Empório LeleCute",
       "segment": "servicos",
       "componentFile": "src/components/site/EmporioLelecutePage.tsx",
@@ -1507,6 +1704,7 @@
     },
     {
       "slug": "enoel-portas",
+      "publicationStatus": "published",
       "title": "Enoel Portas",
       "segment": "construcao",
       "componentFile": "src/components/site/EnoelPortasPage.tsx",
@@ -1517,7 +1715,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 42.4,
         "SECTION_ORDER_SIMILARITY": 85.7,
-        "COMPONENT_SIMILARITY": 46.7,
+        "COMPONENT_SIMILARITY": 43.8,
         "STYLE_SIMILARITY": 69.1,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -1547,6 +1745,7 @@
     },
     {
       "slug": "espaco-cih-luh",
+      "publicationStatus": "published",
       "title": "Espaço CIH & LUH",
       "segment": "beleza",
       "componentFile": "src/components/site/EspacoCihLuhPage.tsx",
@@ -1585,7 +1784,38 @@
       }
     },
     {
+      "slug": "espaco-marli-nails-guaratuba",
+      "publicationStatus": "draft",
+      "title": "Espaço Marli Nails Designer",
+      "segment": "beleza",
+      "componentFile": "src/components/site/EspacoMarliNailsGuaratubaPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "e2020742cd28b95a",
+        "structureHash": "a4224a346e457c30",
+        "sectionCount": 9,
+        "lines": 165
+      }
+    },
+    {
       "slug": "estrutura-nacional",
+      "publicationStatus": "published",
       "title": "EN — Estrutura Nacional",
       "segment": "construcao",
       "componentFile": "src/components/site/EstruturaNacionalPage.tsx",
@@ -1624,19 +1854,20 @@
     },
     {
       "slug": "fernanda-amaral-drywall",
+      "publicationStatus": "published",
       "title": "Fernanda & Amaral — Instalação de Drywall",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/FernandaAmaralDrywallPage.tsx",
-      "score": 50,
+      "score": 47,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "rj-servicos-drywall",
-      "nearestMatchScore": 50,
+      "nearestMatchScore": 47,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 67.7,
+        "STRUCTURE_SIMILARITY": 58.9,
         "SECTION_ORDER_SIMILARITY": 62.5,
         "COMPONENT_SIMILARITY": 35.7,
-        "STYLE_SIMILARITY": 76.6,
-        "COPY_SIMILARITY": 1.5,
+        "STYLE_SIMILARITY": 71.8,
+        "COPY_SIMILARITY": 1.4,
         "ASSET_PATTERN_SIMILARITY": 3.3,
         "IDENTITY_SIMILARITY": 33.3
       },
@@ -1663,6 +1894,7 @@
     },
     {
       "slug": "galileu-locacao-brinquedos",
+      "publicationStatus": "published",
       "title": "Galileu Locação de Brinquedos",
       "segment": "comercios",
       "componentFile": "src/components/site/GalileuLocacaoBrinquedosPage.tsx",
@@ -1701,7 +1933,47 @@
       }
     },
     {
+      "slug": "garagem-girassol",
+      "publicationStatus": "published",
+      "title": "Garagem & Girassol",
+      "segment": "restaurantes",
+      "componentFile": "src/components/site/GaragemGirassolPage.tsx",
+      "score": 38,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "aguia-sul-sinalizacao",
+      "nearestMatchScore": 38,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 22.7,
+        "SECTION_ORDER_SIMILARITY": 100,
+        "COMPONENT_SIMILARITY": 25,
+        "STYLE_SIMILARITY": 36.2,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 2.1,
+        "IDENTITY_SIMILARITY": 0
+      },
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT",
+        "COVER_RATIO_MISMATCH"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": 1.9,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "d267a7e92212c0c5",
+        "structureHash": "0bac6e890ddf03b9",
+        "sectionCount": 7,
+        "lines": 97
+      }
+    },
+    {
       "slug": "guaratuba-atelie-presentes",
+      "publicationStatus": "published",
       "title": "Ateliê Encanto da Baía",
       "segment": "comercios",
       "componentFile": "src/components/site/AtelieEncantoDaBaiaPage.tsx",
@@ -1744,6 +2016,7 @@
     },
     {
       "slug": "guaratuba-oficina-nautica",
+      "publicationStatus": "published",
       "title": "Oficina Náutica Guaratuba",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/OficinaNauticaGuaratubaPage.tsx",
@@ -1783,6 +2056,7 @@
     },
     {
       "slug": "guaratuba-reparos-residenciais",
+      "publicationStatus": "published",
       "title": "Reparos do Litoral",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/ReparosDoLitoralPage.tsx",
@@ -1823,6 +2097,7 @@
     },
     {
       "slug": "guaratuba-sabores-da-baia",
+      "publicationStatus": "published",
       "title": "Sabores da Baía",
       "segment": "restaurantes",
       "componentFile": "src/components/site/SaboresDaBaiaPage.tsx",
@@ -1863,17 +2138,18 @@
     },
     {
       "slug": "hbk-iluminacao-led",
+      "publicationStatus": "published",
       "title": "HBK Iluminação LED Atacadão",
       "segment": "construcao",
       "componentFile": "src/components/site/HbkIluminacaoLedPage.tsx",
-      "score": 31,
+      "score": 29,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "jc-revestimentos",
-      "nearestMatchScore": 31,
+      "nearestMatchScore": 29,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 25.6,
         "SECTION_ORDER_SIMILARITY": 22.2,
-        "COMPONENT_SIMILARITY": 75,
+        "COMPONENT_SIMILARITY": 66.7,
         "STYLE_SIMILARITY": 36.2,
         "COPY_SIMILARITY": 0.7,
         "ASSET_PATTERN_SIMILARITY": 12,
@@ -1902,6 +2178,7 @@
     },
     {
       "slug": "heloa-gas",
+      "publicationStatus": "published",
       "title": "Heloá Gás",
       "segment": "comercios",
       "componentFile": "src/components/site/HeloaGasPage.tsx",
@@ -1942,18 +2219,49 @@
       }
     },
     {
+      "slug": "infinito-spa",
+      "publicationStatus": "draft",
+      "title": "Infinito Spa",
+      "segment": "beleza",
+      "componentFile": "src/components/site/InfinitoSpaPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": "Arte tipográfico original creado por 0WEB y revisado visualmente; no representa logotipo oficial ni fotografía del establecimiento.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "a8ea58b8a4cd36d1",
+        "structureHash": "5c6e0eb0c65866d5",
+        "sectionCount": 7,
+        "lines": 54
+      }
+    },
+    {
       "slug": "jc-revestimentos",
+      "publicationStatus": "published",
       "title": "JC Revestimentos",
       "segment": "construcao",
       "componentFile": "src/components/site/JcRevestimentosPage.tsx",
-      "score": 31,
+      "score": 29,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "hbk-iluminacao-led",
-      "nearestMatchScore": 31,
+      "nearestMatchScore": 29,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 25.6,
         "SECTION_ORDER_SIMILARITY": 22.2,
-        "COMPONENT_SIMILARITY": 75,
+        "COMPONENT_SIMILARITY": 66.7,
         "STYLE_SIMILARITY": 36.2,
         "COPY_SIMILARITY": 0.7,
         "ASSET_PATTERN_SIMILARITY": 12,
@@ -1973,14 +2281,54 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "8a7058afdf85c19b",
+        "skeletonHash": "e0da68ff5b3803e4",
         "structureHash": "80c949871261ab8b",
         "sectionCount": 6,
         "lines": 271
       }
     },
     {
+      "slug": "jk-delicias-gourmet",
+      "publicationStatus": "published",
+      "title": "JK Delícias Gourmet",
+      "segment": "restaurantes",
+      "componentFile": "src/components/site/JkDeliciasGourmetPage.tsx",
+      "score": 39,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "pousada-azul-atlantica",
+      "nearestMatchScore": 39,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 32.3,
+        "SECTION_ORDER_SIMILARITY": 63.6,
+        "COMPONENT_SIMILARITY": 16.7,
+        "STYLE_SIMILARITY": 100,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 5.6,
+        "IDENTITY_SIMILARITY": 0
+      },
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT",
+        "COVER_RATIO_MISMATCH"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": 1.9,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "db28d7e4fd493249",
+        "structureHash": "736d5393bc08b39b",
+        "sectionCount": 10,
+        "lines": 1072
+      }
+    },
+    {
       "slug": "jkl-decor",
+      "publicationStatus": "published",
       "title": "JKL Decor",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/JklDecorPage.tsx",
@@ -2022,6 +2370,7 @@
     },
     {
       "slug": "js-eletrica-manutencao",
+      "publicationStatus": "published",
       "title": "JS Elétrica e Manutenção",
       "segment": "servicos",
       "componentFile": "src/components/site/JsEletricaManutencaoPage.tsx",
@@ -2062,6 +2411,7 @@
     },
     {
       "slug": "kitutes-na-mesa",
+      "publicationStatus": "published",
       "title": "Kitutes na Mesa · Porções com Carinho",
       "segment": "restaurantes",
       "componentFile": "src/components/site/KitutesNaMesaPage.tsx",
@@ -2102,6 +2452,7 @@
     },
     {
       "slug": "liz-moraes-nail-designer",
+      "publicationStatus": "published",
       "title": "Liz Moraes Nail Designer",
       "segment": "beleza",
       "componentFile": "src/components/site/LizMoraesNailDesignerPage.tsx",
@@ -2143,6 +2494,7 @@
     },
     {
       "slug": "lj-cleaning",
+      "publicationStatus": "published",
       "title": "L&J Cleaning",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/LjCleaningPage.tsx",
@@ -2182,17 +2534,18 @@
     },
     {
       "slug": "lk-alvenaria",
+      "publicationStatus": "published",
       "title": "LK Alvenaria",
       "segment": "servicos",
       "componentFile": "src/components/site/LkAlvenariaPage.tsx",
-      "score": 45,
+      "score": 44,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "sos-presentes-cosmeticos",
-      "nearestMatchScore": 45,
+      "nearestMatchScore": 44,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 35,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 40,
+        "COMPONENT_SIMILARITY": 37.5,
         "STYLE_SIMILARITY": 43.3,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 3.3,
@@ -2214,7 +2567,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "94bb5d4097412444",
+        "skeletonHash": "781fbb48d7f8b041",
         "structureHash": "88afa0ee514ed8f0",
         "sectionCount": 7,
         "lines": 152
@@ -2222,6 +2575,7 @@
     },
     {
       "slug": "lolipa-arte-em-festas",
+      "publicationStatus": "published",
       "title": "Lolipa Arte em Festas Decor",
       "segment": "comercios",
       "componentFile": "src/components/site/LolipaArteEmFestasPage.tsx",
@@ -2261,6 +2615,7 @@
     },
     {
       "slug": "lucas-arruma-maquina-lavar",
+      "publicationStatus": "published",
       "title": "Lucas Arruma Máquina de Lavar",
       "segment": "servicos",
       "componentFile": "src/components/site/LucasArrumaMaquinaLavarPage.tsx",
@@ -2300,6 +2655,7 @@
     },
     {
       "slug": "mania-de-limpeza",
+      "publicationStatus": "published",
       "title": "Mania de Limpeza Higienização",
       "segment": "servicos",
       "componentFile": "src/components/site/ManiaDeLimpezaPage.tsx",
@@ -2310,7 +2666,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 42.4,
         "SECTION_ORDER_SIMILARITY": 85.7,
-        "COMPONENT_SIMILARITY": 46.7,
+        "COMPONENT_SIMILARITY": 43.8,
         "STYLE_SIMILARITY": 69.1,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -2332,7 +2688,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "6c623b3292d2de3d",
+        "skeletonHash": "6aeb9b1c793bf4b3",
         "structureHash": "08e795bb6a8c3a96",
         "sectionCount": 8,
         "lines": 23
@@ -2340,17 +2696,18 @@
     },
     {
       "slug": "manu-pasteis",
+      "publicationStatus": "published",
       "title": "Manu Pastéis",
       "segment": "restaurantes",
       "componentFile": "src/components/site/ManuPasteisPage.tsx",
-      "score": 38,
+      "score": 39,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "miro-tech",
-      "nearestMatchScore": 38,
+      "nearestMatchScore": 39,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 31.4,
         "SECTION_ORDER_SIMILARITY": 50,
-        "COMPONENT_SIMILARITY": 42.9,
+        "COMPONENT_SIMILARITY": 46.7,
         "STYLE_SIMILARITY": 78.5,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 2.1,
@@ -2371,7 +2728,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "0fc9b31a5bdd39ec",
+        "skeletonHash": "21f3797fbef69e57",
         "structureHash": "94f7cda03700a107",
         "sectionCount": 7,
         "lines": 49
@@ -2379,6 +2736,7 @@
     },
     {
       "slug": "marido-de-aluguel",
+      "publicationStatus": "published",
       "title": "Mestre dos Serviços",
       "segment": "servicos",
       "componentFile": "src/components/site/MaridoDeAluguelPage.tsx",
@@ -2389,7 +2747,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 27.8,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 16.7,
+        "COMPONENT_SIMILARITY": 15.8,
         "STYLE_SIMILARITY": 39.8,
         "COPY_SIMILARITY": 1.1,
         "ASSET_PATTERN_SIMILARITY": 2.5,
@@ -2419,17 +2777,18 @@
     },
     {
       "slug": "marmitaria-dom-diego",
+      "publicationStatus": "published",
       "title": "Marmitaria Dom Diego",
       "segment": "restaurantes",
       "componentFile": "src/components/site/MarmitariaDomDiegoPage.tsx",
-      "score": 30,
+      "score": 31,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "angel-mix-brecho",
-      "nearestMatchScore": 30,
+      "nearestMatchScore": 31,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 14.6,
         "SECTION_ORDER_SIMILARITY": 33.3,
-        "COMPONENT_SIMILARITY": 71.4,
+        "COMPONENT_SIMILARITY": 75,
         "STYLE_SIMILARITY": 38.7,
         "COPY_SIMILARITY": 1.3,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -2450,14 +2809,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "4621045e26ec80f5",
+        "skeletonHash": "aa2e7d80b93ddbe1",
         "structureHash": "ba858a6c1845ad0c",
         "sectionCount": 3,
-        "lines": 223
+        "lines": 225
       }
     },
     {
       "slug": "mary-diarista",
+      "publicationStatus": "published",
       "title": "Mary Diarista",
       "segment": "servicos",
       "componentFile": "src/components/site/MaryDiaristaPage.tsx",
@@ -2500,6 +2860,7 @@
     },
     {
       "slug": "maximos-cabeleireiros",
+      "publicationStatus": "published",
       "title": "Maximos Cabeleireiros",
       "segment": "beleza",
       "componentFile": "src/components/site/MaximosCabeleireirosPage.tsx",
@@ -2532,7 +2893,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "6b246972e6ac51d1",
+        "skeletonHash": "6c78329851de3bde",
         "structureHash": "7e6dbc7b120de2d9",
         "sectionCount": 8,
         "lines": 88
@@ -2540,6 +2901,7 @@
     },
     {
       "slug": "mimo-salgados-doces",
+      "publicationStatus": "published",
       "title": "Mimo Salgados e Doces",
       "segment": "comercios",
       "componentFile": "src/components/site/MimoSalgadosDocesPage.tsx",
@@ -2581,6 +2943,7 @@
     },
     {
       "slug": "mirassol-conserta-celular",
+      "publicationStatus": "published",
       "title": "Conserta Mirassol",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/ConsertaMirassolPage.tsx",
@@ -2620,6 +2983,7 @@
     },
     {
       "slug": "mirassol-delicias-caseiras",
+      "publicationStatus": "published",
       "title": "Delícias Caseiras Mirassol",
       "segment": "restaurantes",
       "componentFile": "src/components/site/DeliciasCaseirasMirassolPage.tsx",
@@ -2662,17 +3026,18 @@
     },
     {
       "slug": "miro-tech",
+      "publicationStatus": "published",
       "title": "MIRO TECH",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/MiroTechPage.tsx",
-      "score": 51,
+      "score": 50,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "kitutes-na-mesa",
-      "nearestMatchScore": 51,
+      "nearestMatchScore": 50,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 34.3,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
+        "COMPONENT_SIMILARITY": 61.5,
         "STYLE_SIMILARITY": 50,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 2.1,
@@ -2695,7 +3060,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "4c29413bc9f5b38a",
+        "skeletonHash": "3109b7599f3ae45d",
         "structureHash": "da11d285537bc6ca",
         "sectionCount": 9,
         "lines": 30
@@ -2703,6 +3068,7 @@
     },
     {
       "slug": "moreira-auto-mecanica",
+      "publicationStatus": "published",
       "title": "Moreira Auto Mecânica",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/MoreiraAutoMecanicaPage.tsx",
@@ -2737,14 +3103,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "5a0492cc06400605",
+        "skeletonHash": "7ef9056ae48181d9",
         "structureHash": "213c72c920e6b642",
         "sectionCount": 10,
-        "lines": 573
+        "lines": 582
       }
     },
     {
       "slug": "mp-festas-eventos",
+      "publicationStatus": "published",
       "title": "MP Festas e Eventos",
       "segment": "servicos",
       "componentFile": "src/components/site/MpFestasEventosPage.tsx",
@@ -2787,6 +3154,7 @@
     },
     {
       "slug": "no-brilho-higienizacao",
+      "publicationStatus": "published",
       "title": "No Brilho Higienização",
       "segment": "servicos",
       "componentFile": "src/components/site/NoBrilhoHigienizacaoPage.tsx",
@@ -2823,7 +3191,38 @@
       }
     },
     {
+      "slug": "panificadora-doce-coracao-santo-antonio",
+      "publicationStatus": "draft",
+      "title": "Panificadora Doce Coração",
+      "segment": "comercios",
+      "componentFile": "src/components/site/PanificadoraDoceCoracaoSantoAntonioPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": 1.6,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "8ed5914774743e3c",
+        "structureHash": "dec4e7cee1eb1e58",
+        "sectionCount": 10,
+        "lines": 257
+      }
+    },
+    {
       "slug": "papelemi-personalizados",
+      "publicationStatus": "published",
       "title": "PapeLemi Papelaria Personalizada",
       "segment": "comercios",
       "componentFile": "src/components/site/PapelemiPersonalizadosPage.tsx",
@@ -2834,7 +3233,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 37,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 26.7,
+        "COMPONENT_SIMILARITY": 25,
         "STYLE_SIMILARITY": 43.4,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 3.8,
@@ -2856,7 +3255,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "dba74c0bd6bf7f3e",
+        "skeletonHash": "b665bbb4bc395971",
         "structureHash": "a884ac6489e949ff",
         "sectionCount": 9,
         "lines": 72
@@ -2864,17 +3263,18 @@
     },
     {
       "slug": "paraiso-do-hot-dog",
+      "publicationStatus": "published",
       "title": "Paraíso do Hot Dog",
       "segment": "servicos",
       "componentFile": "src/components/site/ParaisoHotDogPage.tsx",
-      "score": 24,
+      "score": 25,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "miro-tech",
-      "nearestMatchScore": 24,
+      "nearestMatchScore": 25,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 10.7,
         "SECTION_ORDER_SIMILARITY": 42.9,
-        "COMPONENT_SIMILARITY": 35.3,
+        "COMPONENT_SIMILARITY": 38.9,
         "STYLE_SIMILARITY": 37.2,
         "COPY_SIMILARITY": 1.5,
         "ASSET_PATTERN_SIMILARITY": 2.1,
@@ -2894,14 +3294,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "84325807910ddd29",
+        "skeletonHash": "94198433fd62a6c8",
         "structureHash": "b0b8e1820266822c",
         "sectionCount": 5,
-        "lines": 451
+        "lines": 453
       }
     },
     {
       "slug": "pastelaria-route-66",
+      "publicationStatus": "published",
       "title": "Pastelaria e Lanchonete Route 66",
       "segment": "restaurantes",
       "componentFile": "src/components/site/PastelariaRoute66Page.tsx",
@@ -2915,7 +3316,7 @@
         "COMPONENT_SIMILARITY": 38.5,
         "STYLE_SIMILARITY": 50.5,
         "COPY_SIMILARITY": 0,
-        "ASSET_PATTERN_SIMILARITY": 1.7,
+        "ASSET_PATTERN_SIMILARITY": 3.3,
         "IDENTITY_SIMILARITY": 3.7
       },
       "reasons": [],
@@ -2940,6 +3341,7 @@
     },
     {
       "slug": "paulo-mestre-de-obras",
+      "publicationStatus": "published",
       "title": "Paulo Mestre de Obras",
       "segment": "servicos",
       "componentFile": "src/components/site/PauloMestreDeObrasPage.tsx",
@@ -2973,7 +3375,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "6a6246ae9c0a3bd8",
+        "skeletonHash": "68652650e2742314",
         "structureHash": "95afbc06b5a86590",
         "sectionCount": 10,
         "lines": 456
@@ -2981,6 +3383,7 @@
     },
     {
       "slug": "pinturas-nunes",
+      "publicationStatus": "published",
       "title": "Pinturas Nunes",
       "segment": "servicos",
       "componentFile": "src/components/site/PinturasNunesPage.tsx",
@@ -3020,18 +3423,50 @@
       }
     },
     {
+      "slug": "poda-arvores-curitiba",
+      "publicationStatus": "draft",
+      "title": "Poda de Árvores e Lenha de Eucalipto",
+      "segment": "servicos",
+      "componentFile": "src/components/site/PodaArvoresCuritibaPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT",
+        "COVER_RATIO_MISMATCH"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": 1.33,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "605d35850cc6c345",
+        "structureHash": "9430e4c717697e88",
+        "sectionCount": 9,
+        "lines": 149
+      }
+    },
+    {
       "slug": "popys-conservacao-limpeza",
+      "publicationStatus": "published",
       "title": "POPYS Conservação e Limpeza",
       "segment": "servicos",
       "componentFile": "src/components/site/PopysConservacaoLimpezaPage.tsx",
-      "score": 52,
+      "score": 51,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "embalar-embalagens",
-      "nearestMatchScore": 52,
+      "nearestMatchScore": 51,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 36.6,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
+        "COMPONENT_SIMILARITY": 61.5,
         "STYLE_SIMILARITY": 58.2,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 4.3,
@@ -3060,21 +3495,61 @@
       }
     },
     {
+      "slug": "pousada-azul-atlantica",
+      "publicationStatus": "published",
+      "title": "Pousada Azul Atlântica",
+      "segment": "hospedagem",
+      "componentFile": "src/components/site/PousadaAzulAtlanticaPage.tsx",
+      "score": 39,
+      "originalityStatus": "ACCEPTABLE",
+      "nearestMatch": "jk-delicias-gourmet",
+      "nearestMatchScore": 39,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 32.3,
+        "SECTION_ORDER_SIMILARITY": 63.6,
+        "COMPONENT_SIMILARITY": 16.7,
+        "STYLE_SIMILARITY": 100,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 5.6,
+        "IDENTITY_SIMILARITY": 0
+      },
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT",
+        "COVER_RATIO_MISMATCH"
+      ],
+      "canonicalCoverStatus": "VALID",
+      "canonicalCoverReason": null,
+      "coverRatio": 1.37,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "8969170f78336ab9",
+        "structureHash": "fa232e4534cf2a72",
+        "sectionCount": 12,
+        "lines": 338
+      }
+    },
+    {
       "slug": "premium-envelopamentos",
+      "publicationStatus": "published",
       "title": "Premium Envelopamentos",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/PremiumEnvelopamentosPage.tsx",
       "score": 30,
       "originalityStatus": "ACCEPTABLE",
-      "nearestMatch": "jc-revestimentos",
+      "nearestMatch": "lolipa-arte-em-festas",
       "nearestMatchScore": 30,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 21.3,
-        "SECTION_ORDER_SIMILARITY": 42.9,
-        "COMPONENT_SIMILARITY": 44.4,
-        "STYLE_SIMILARITY": 46.9,
-        "COPY_SIMILARITY": 0.7,
-        "ASSET_PATTERN_SIMILARITY": 10,
+        "STRUCTURE_SIMILARITY": 30.4,
+        "SECTION_ORDER_SIMILARITY": 12.5,
+        "COMPONENT_SIMILARITY": 71.4,
+        "STYLE_SIMILARITY": 41.9,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 6.4,
         "IDENTITY_SIMILARITY": 0
       },
       "reasons": [],
@@ -3100,18 +3575,19 @@
     },
     {
       "slug": "r_beauty",
+      "publicationStatus": "published",
       "title": "R_Beauty Studio & Spa",
       "segment": "beleza",
       "componentFile": "src/components/site/RBeautyEditorialView.tsx",
-      "score": 52,
+      "score": 50,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "renata-beauty",
-      "nearestMatchScore": 52,
+      "nearestMatchScore": 50,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 54.7,
+        "STRUCTURE_SIMILARITY": 51.9,
         "SECTION_ORDER_SIMILARITY": 100,
         "COMPONENT_SIMILARITY": 40.9,
-        "STYLE_SIMILARITY": 47.7,
+        "STYLE_SIMILARITY": 38.9,
         "COPY_SIMILARITY": 1.5,
         "ASSET_PATTERN_SIMILARITY": 7.5,
         "IDENTITY_SIMILARITY": 10
@@ -3129,14 +3605,15 @@
       "logoSignals": [],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "123e477a8ff27b2e",
-        "structureHash": "83f07f4faeb70736",
+        "skeletonHash": "4ad72cb00c3cf11a",
+        "structureHash": "cb46ee215209047c",
         "sectionCount": 5,
-        "lines": 330
+        "lines": 321
       }
     },
     {
       "slug": "raphael-construcoes",
+      "publicationStatus": "published",
       "title": "Raphael Construções",
       "segment": "servicos",
       "componentFile": "src/components/site/RaphaelConstrucoesPage.tsx",
@@ -3176,6 +3653,7 @@
     },
     {
       "slug": "refrigeracao-maresia",
+      "publicationStatus": "published",
       "title": "Refrigeração Maresia",
       "segment": "servicos",
       "componentFile": "src/components/site/RefrigeracaoMaresiaPage.tsx",
@@ -3186,7 +3664,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 52.5,
         "SECTION_ORDER_SIMILARITY": 83.3,
-        "COMPONENT_SIMILARITY": 26.7,
+        "COMPONENT_SIMILARITY": 25,
         "STYLE_SIMILARITY": 82.5,
         "COPY_SIMILARITY": 0.6,
         "ASSET_PATTERN_SIMILARITY": 3.8,
@@ -3207,26 +3685,58 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "29facf865a6d4334",
+        "skeletonHash": "ec7bbafa4552ff8f",
         "structureHash": "f3e62521e563d074",
         "sectionCount": 6,
         "lines": 35
       }
     },
     {
+      "slug": "relopar",
+      "publicationStatus": "draft",
+      "title": "Relopar — Relógios de Ponto",
+      "segment": "comercios",
+      "componentFile": "src/components/site/ReloparPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_IS_SOCIAL_IMAGE",
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "7a0a6d0814edaf0d",
+        "structureHash": "3bb010cf018d9c33",
+        "sectionCount": 10,
+        "lines": 162
+      }
+    },
+    {
       "slug": "renata-beauty",
+      "publicationStatus": "published",
       "title": "Renata Beauty Studio",
       "segment": "beleza",
       "componentFile": "src/components/site/RenataBeautyView.tsx",
-      "score": 52,
+      "score": 50,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "r_beauty",
-      "nearestMatchScore": 52,
+      "nearestMatchScore": 50,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 54.7,
+        "STRUCTURE_SIMILARITY": 51.9,
         "SECTION_ORDER_SIMILARITY": 100,
         "COMPONENT_SIMILARITY": 40.9,
-        "STYLE_SIMILARITY": 47.7,
+        "STYLE_SIMILARITY": 38.9,
         "COPY_SIMILARITY": 1.5,
         "ASSET_PATTERN_SIMILARITY": 7.5,
         "IDENTITY_SIMILARITY": 10
@@ -3256,17 +3766,18 @@
     },
     {
       "slug": "reuse-house-brecho",
+      "publicationStatus": "published",
       "title": "REuse House Brechó",
       "segment": "comercios",
       "componentFile": "src/components/site/ReuseHouseBrechoPage.tsx",
-      "score": 36,
+      "score": 35,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "beto-pasteis",
-      "nearestMatchScore": 36,
+      "nearestMatchScore": 35,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 6.7,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 44.4,
+        "COMPONENT_SIMILARITY": 40,
         "STYLE_SIMILARITY": 28.8,
         "COPY_SIMILARITY": 0.5,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -3287,27 +3798,28 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "e2bed2c60bb74430",
-        "structureHash": "7ac17cbae0db25a1",
+        "skeletonHash": "a490248320f192b3",
+        "structureHash": "3b82936169065cc5",
         "sectionCount": 5,
         "lines": 175
       }
     },
     {
       "slug": "rj-servicos-drywall",
+      "publicationStatus": "published",
       "title": "RJ Serviços de Drywall",
       "segment": "servicos",
       "componentFile": "src/components/site/RjServicosDrywallPage.tsx",
-      "score": 50,
+      "score": 47,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "fernanda-amaral-drywall",
-      "nearestMatchScore": 50,
+      "nearestMatchScore": 47,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 67.7,
+        "STRUCTURE_SIMILARITY": 58.9,
         "SECTION_ORDER_SIMILARITY": 62.5,
         "COMPONENT_SIMILARITY": 35.7,
-        "STYLE_SIMILARITY": 76.6,
-        "COPY_SIMILARITY": 1.5,
+        "STYLE_SIMILARITY": 71.8,
+        "COPY_SIMILARITY": 1.4,
         "ASSET_PATTERN_SIMILARITY": 3.3,
         "IDENTITY_SIMILARITY": 33.3
       },
@@ -3328,14 +3840,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "7597d858e6bfdc2b",
-        "structureHash": "464972c3b30041b4",
+        "skeletonHash": "5be3c878b87c8496",
+        "structureHash": "793eb8e3de7c21bd",
         "sectionCount": 9,
-        "lines": 72
+        "lines": 115
       }
     },
     {
       "slug": "rm-fretes",
+      "publicationStatus": "published",
       "title": "RM Fretes",
       "segment": "servicos",
       "componentFile": "src/components/site/RMFretesPage.tsx",
@@ -3375,6 +3888,7 @@
     },
     {
       "slug": "salao-da-marcia",
+      "publicationStatus": "published",
       "title": "Salão da Marcia",
       "segment": "beleza",
       "componentFile": "src/components/site/SalaoDaMarciaPage.tsx",
@@ -3414,7 +3928,38 @@
       }
     },
     {
+      "slug": "salgados-da-fran",
+      "publicationStatus": "draft",
+      "title": "Salgados da Fran",
+      "segment": "restaurantes",
+      "componentFile": "src/components/site/SalgadosDaFranPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "278bb00dab9f8c45",
+        "structureHash": "83d3a7700a20be82",
+        "sectionCount": 8,
+        "lines": 125
+      }
+    },
+    {
       "slug": "santos-montador-de-moveis",
+      "publicationStatus": "published",
       "title": "Santos Montador de Móveis",
       "segment": "servicos",
       "componentFile": "src/components/site/SantosMontadorDeMoveisPage.tsx",
@@ -3453,21 +3998,22 @@
     },
     {
       "slug": "simone-lacerda-vaz",
+      "publicationStatus": "published",
       "title": "Simone Lacerda Vaz · Nutricionista",
       "segment": "saude",
       "componentFile": "src/components/site/SimoneLacerdaVazPage.tsx",
       "score": 42,
       "originalityStatus": "ATTENTION",
-      "nearestMatch": "embalar-embalagens",
+      "nearestMatch": "enoel-portas",
       "nearestMatchScore": 42,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 29.9,
-        "SECTION_ORDER_SIMILARITY": 57.1,
-        "COMPONENT_SIMILARITY": 81.8,
-        "STYLE_SIMILARITY": 42.7,
-        "COPY_SIMILARITY": 0.7,
-        "ASSET_PATTERN_SIMILARITY": 1.9,
-        "IDENTITY_SIMILARITY": 13.3
+        "STRUCTURE_SIMILARITY": 37.1,
+        "SECTION_ORDER_SIMILARITY": 50,
+        "COMPONENT_SIMILARITY": 72.7,
+        "STYLE_SIMILARITY": 48.1,
+        "COPY_SIMILARITY": 1.1,
+        "ASSET_PATTERN_SIMILARITY": 6,
+        "IDENTITY_SIMILARITY": 23.8
       },
       "reasons": [
         "SAME_FAMILY"
@@ -3495,6 +4041,7 @@
     },
     {
       "slug": "sos-presentes-cosmeticos",
+      "publicationStatus": "published",
       "title": "SOS Presentes & Cosméticos",
       "segment": "comercios",
       "componentFile": "src/components/site/SosPresentesCosmeticosPage.tsx",
@@ -3505,7 +4052,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 33.8,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 50,
+        "COMPONENT_SIMILARITY": 46.7,
         "STYLE_SIMILARITY": 70,
         "COPY_SIMILARITY": 0.6,
         "ASSET_PATTERN_SIMILARITY": 5,
@@ -3528,25 +4075,26 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "ce56d0c49493407f",
+        "skeletonHash": "c4c0d1c10c6c5cba",
         "structureHash": "7bbda7ea65ec5cec",
         "sectionCount": 7,
-        "lines": 50
+        "lines": 52
       }
     },
     {
       "slug": "sscons",
+      "publicationStatus": "published",
       "title": "S&S Construções",
       "segment": "servicos",
       "componentFile": "src/components/site/SsConsPage.tsx",
-      "score": 24,
+      "score": 25,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "jc-revestimentos",
-      "nearestMatchScore": 24,
+      "nearestMatchScore": 25,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 7.6,
         "SECTION_ORDER_SIMILARITY": 62.5,
-        "COMPONENT_SIMILARITY": 26.1,
+        "COMPONENT_SIMILARITY": 29.2,
         "STYLE_SIMILARITY": 26.2,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 3.3,
@@ -3565,14 +4113,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "b4eac96ec0e039c7",
+        "skeletonHash": "37e7e421dab536d9",
         "structureHash": "0e4b8d93d6de3d54",
         "sectionCount": 9,
-        "lines": 1004
+        "lines": 1009
       }
     },
     {
       "slug": "studio-de-cilios",
+      "publicationStatus": "published",
       "title": "Studio de Cílios",
       "segment": "beleza",
       "componentFile": "src/components/site/StudioDeCiliosPage.tsx",
@@ -3607,7 +4156,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "6825faf3ce7de524",
+        "skeletonHash": "44e3185312f15701",
         "structureHash": "d150c748bde7ae64",
         "sectionCount": 7,
         "lines": 51
@@ -3615,17 +4164,18 @@
     },
     {
       "slug": "thays-camilla",
+      "publicationStatus": "published",
       "title": "Thays Camilla",
       "segment": "comercios",
       "componentFile": "src/components/site/ThaysCamillaPage.tsx",
-      "score": 46,
+      "score": 45,
       "originalityStatus": "ATTENTION",
       "nearestMatch": "cris-presentes-colonia-rio-grande",
-      "nearestMatchScore": 46,
+      "nearestMatchScore": 45,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 28.6,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 55.6,
+        "COMPONENT_SIMILARITY": 50,
         "STYLE_SIMILARITY": 40.2,
         "COPY_SIMILARITY": 0.3,
         "ASSET_PATTERN_SIMILARITY": 6,
@@ -3646,14 +4196,15 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "71ec3d5b186ffaa5",
+        "skeletonHash": "d6f9080d7168aca8",
         "structureHash": "4bbdf5875d18fdee",
         "sectionCount": 7,
-        "lines": 220
+        "lines": 225
       }
     },
     {
       "slug": "ton-e-cor",
+      "publicationStatus": "published",
       "title": "Ton & Cor · Pintura e Pequenas Reformas",
       "segment": "servicos",
       "componentFile": "src/components/site/TonECorPage.tsx",
@@ -3690,18 +4241,49 @@
       }
     },
     {
+      "slug": "toop-assados",
+      "publicationStatus": "draft",
+      "title": "Toop Assados",
+      "segment": "restaurantes",
+      "componentFile": "src/components/site/ToopAssadosPreviewPage.tsx",
+      "score": 0,
+      "originalityStatus": "ORIGINAL",
+      "nearestMatch": null,
+      "nearestMatchScore": 0,
+      "dimensions": {},
+      "reasons": [],
+      "fallbackVertical": null,
+      "coverSignals": [
+        "COVER_NO_FOCAL_POINT"
+      ],
+      "canonicalCoverStatus": "UNCERTAIN_ORIGIN",
+      "canonicalCoverReason": "Sem julgamento humano registrado para a capa.",
+      "coverRatio": null,
+      "logoSignals": [
+        "LOGO_NO_CONTRAST_VARIANT"
+      ],
+      "assetSharing": [],
+      "fingerprint": {
+        "skeletonHash": "38543d449d7162f1",
+        "structureHash": "da1074969ac86824",
+        "sectionCount": 7,
+        "lines": 106
+      }
+    },
+    {
       "slug": "toquinho-de-gente-brecho",
+      "publicationStatus": "published",
       "title": "Toquinho de Gente Brechó Adulto e Infantil",
       "segment": "comercios",
       "componentFile": "src/components/site/ToquinhoDeGenteBrechoPage.tsx",
-      "score": 38,
+      "score": 39,
       "originalityStatus": "ACCEPTABLE",
       "nearestMatch": "woodhouse-hamburgueres",
-      "nearestMatchScore": 38,
+      "nearestMatchScore": 39,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 29.7,
         "SECTION_ORDER_SIMILARITY": 50,
-        "COMPONENT_SIMILARITY": 80,
+        "COMPONENT_SIMILARITY": 83.3,
         "STYLE_SIMILARITY": 29.7,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -3722,7 +4304,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "51541d2047cd51cf",
+        "skeletonHash": "46584131c3cc4eae",
         "structureHash": "14316457ebf7a186",
         "sectionCount": 2,
         "lines": 180
@@ -3730,6 +4312,7 @@
     },
     {
       "slug": "uberlandia-eletrica-residencial",
+      "publicationStatus": "published",
       "title": "Elétrica Bairro Brasil",
       "segment": "prestadores-de-servicos",
       "componentFile": "src/components/site/UberlandiaEletricaResidencialPage.tsx",
@@ -3769,6 +4352,7 @@
     },
     {
       "slug": "vila-da-capivara",
+      "publicationStatus": "published",
       "title": "Vila da Capivara",
       "segment": "servicos",
       "componentFile": "src/components/site/VilaDaCapivaraPage.tsx",
@@ -3811,6 +4395,7 @@
     },
     {
       "slug": "woodhouse-hamburgueres",
+      "publicationStatus": "published",
       "title": "Woodhouse Hambúrgueres",
       "segment": "restaurantes",
       "componentFile": "src/components/site/WoodhouseHamburgueresPage.tsx",
@@ -3844,29 +4429,30 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "7dbbd57e62ac0091",
+        "skeletonHash": "78c32c7449f092e9",
         "structureHash": "44c8698d72914e41",
         "sectionCount": 4,
-        "lines": 207
+        "lines": 209
       }
     },
     {
       "slug": "your-brutus-burguer",
+      "publicationStatus": "published",
       "title": "Your Brutus Burguer",
       "segment": "restaurantes",
       "componentFile": "src/components/site/YourBrutusBurguerPage.tsx",
-      "score": 41,
+      "score": 42,
       "originalityStatus": "ATTENTION",
-      "nearestMatch": "liz-moraes-nail-designer",
-      "nearestMatchScore": 41,
+      "nearestMatch": "miro-tech",
+      "nearestMatchScore": 42,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 30.1,
+        "STRUCTURE_SIMILARITY": 30,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 16.7,
-        "STYLE_SIMILARITY": 49,
-        "COPY_SIMILARITY": 3.9,
+        "COMPONENT_SIMILARITY": 28.6,
+        "STYLE_SIMILARITY": 48.5,
+        "COPY_SIMILARITY": 1.2,
         "ASSET_PATTERN_SIMILARITY": 4.3,
-        "IDENTITY_SIMILARITY": 2.6
+        "IDENTITY_SIMILARITY": 0
       },
       "reasons": [
         "SAME_FAMILY"
@@ -3885,7 +4471,7 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "e9b6acbc3955b6e9",
+        "skeletonHash": "f7f30a50d8079b61",
         "structureHash": "8cdc5cdf2c3c4c32",
         "sectionCount": 8,
         "lines": 18
@@ -3938,11 +4524,11 @@
       "a": "embalar-embalagens",
       "b": "popys-conservacao-limpeza",
       "metricVersion": 2,
-      "score": 52,
+      "score": 51,
       "dimensions": {
         "STRUCTURE_SIMILARITY": 36.6,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
+        "COMPONENT_SIMILARITY": 61.5,
         "STYLE_SIMILARITY": 58.2,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 4.3,
@@ -3955,46 +4541,6 @@
       "reason": "SAME_FAMILY"
     },
     {
-      "a": "r_beauty",
-      "b": "renata-beauty",
-      "metricVersion": 2,
-      "score": 52,
-      "dimensions": {
-        "STRUCTURE_SIMILARITY": 54.7,
-        "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 40.9,
-        "STYLE_SIMILARITY": 47.7,
-        "COPY_SIMILARITY": 1.5,
-        "ASSET_PATTERN_SIMILARITY": 7.5,
-        "IDENTITY_SIMILARITY": 10
-      },
-      "assetReasons": [
-        "SAME_BASENAME_ONLY"
-      ],
-      "sharedAssets": [],
-      "reason": "SAME_FAMILY"
-    },
-    {
-      "a": "kitutes-na-mesa",
-      "b": "miro-tech",
-      "metricVersion": 2,
-      "score": 51,
-      "dimensions": {
-        "STRUCTURE_SIMILARITY": 34.3,
-        "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 66.7,
-        "STYLE_SIMILARITY": 50,
-        "COPY_SIMILARITY": 0,
-        "ASSET_PATTERN_SIMILARITY": 2.1,
-        "IDENTITY_SIMILARITY": 25
-      },
-      "assetReasons": [
-        "SAME_BASENAME_ONLY"
-      ],
-      "sharedAssets": [],
-      "reason": "SAME_FAMILY"
-    },
-    {
       "a": "confeitaria-sabor-da-realeza",
       "b": "sos-presentes-cosmeticos",
       "metricVersion": 2,
@@ -4002,7 +4548,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 33.8,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 50,
+        "COMPONENT_SIMILARITY": 46.7,
         "STYLE_SIMILARITY": 70,
         "COPY_SIMILARITY": 0.6,
         "ASSET_PATTERN_SIMILARITY": 5,
@@ -4035,18 +4581,38 @@
       "reason": "SAME_FAMILY"
     },
     {
-      "a": "fernanda-amaral-drywall",
-      "b": "rj-servicos-drywall",
+      "a": "kitutes-na-mesa",
+      "b": "miro-tech",
       "metricVersion": 2,
       "score": 50,
       "dimensions": {
-        "STRUCTURE_SIMILARITY": 67.7,
-        "SECTION_ORDER_SIMILARITY": 62.5,
-        "COMPONENT_SIMILARITY": 35.7,
-        "STYLE_SIMILARITY": 76.6,
+        "STRUCTURE_SIMILARITY": 34.3,
+        "SECTION_ORDER_SIMILARITY": 100,
+        "COMPONENT_SIMILARITY": 61.5,
+        "STYLE_SIMILARITY": 50,
+        "COPY_SIMILARITY": 0,
+        "ASSET_PATTERN_SIMILARITY": 2.1,
+        "IDENTITY_SIMILARITY": 25
+      },
+      "assetReasons": [
+        "SAME_BASENAME_ONLY"
+      ],
+      "sharedAssets": [],
+      "reason": "SAME_FAMILY"
+    },
+    {
+      "a": "r_beauty",
+      "b": "renata-beauty",
+      "metricVersion": 2,
+      "score": 50,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 51.9,
+        "SECTION_ORDER_SIMILARITY": 100,
+        "COMPONENT_SIMILARITY": 40.9,
+        "STYLE_SIMILARITY": 38.9,
         "COPY_SIMILARITY": 1.5,
-        "ASSET_PATTERN_SIMILARITY": 3.3,
-        "IDENTITY_SIMILARITY": 33.3
+        "ASSET_PATTERN_SIMILARITY": 7.5,
+        "IDENTITY_SIMILARITY": 10
       },
       "assetReasons": [
         "SAME_BASENAME_ONLY"
@@ -4115,26 +4681,6 @@
       "reason": "SAME_FAMILY"
     },
     {
-      "a": "confeitaria-sabor-da-realeza",
-      "b": "miro-tech",
-      "metricVersion": 2,
-      "score": 49,
-      "dimensions": {
-        "STRUCTURE_SIMILARITY": 46,
-        "SECTION_ORDER_SIMILARITY": 66.7,
-        "COMPONENT_SIMILARITY": 58.3,
-        "STYLE_SIMILARITY": 76.5,
-        "COPY_SIMILARITY": 0.3,
-        "ASSET_PATTERN_SIMILARITY": 15,
-        "IDENTITY_SIMILARITY": 13
-      },
-      "assetReasons": [
-        "SAME_BASENAME_ONLY"
-      ],
-      "sharedAssets": [],
-      "reason": "SAME_FAMILY"
-    },
-    {
       "a": "enoel-portas",
       "b": "mania-de-limpeza",
       "metricVersion": 2,
@@ -4142,7 +4688,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 42.4,
         "SECTION_ORDER_SIMILARITY": 85.7,
-        "COMPONENT_SIMILARITY": 46.7,
+        "COMPONENT_SIMILARITY": 43.8,
         "STYLE_SIMILARITY": 69.1,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 15,
@@ -4162,7 +4708,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 52.5,
         "SECTION_ORDER_SIMILARITY": 83.3,
-        "COMPONENT_SIMILARITY": 26.7,
+        "COMPONENT_SIMILARITY": 25,
         "STYLE_SIMILARITY": 82.5,
         "COPY_SIMILARITY": 0.6,
         "ASSET_PATTERN_SIMILARITY": 3.8,
@@ -4215,6 +4761,26 @@
       "reason": "SAME_FAMILY"
     },
     {
+      "a": "confeitaria-sabor-da-realeza",
+      "b": "miro-tech",
+      "metricVersion": 2,
+      "score": 48,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 46,
+        "SECTION_ORDER_SIMILARITY": 66.7,
+        "COMPONENT_SIMILARITY": 53.8,
+        "STYLE_SIMILARITY": 76.5,
+        "COPY_SIMILARITY": 0.3,
+        "ASSET_PATTERN_SIMILARITY": 15,
+        "IDENTITY_SIMILARITY": 13
+      },
+      "assetReasons": [
+        "SAME_BASENAME_ONLY"
+      ],
+      "sharedAssets": [],
+      "reason": "SAME_FAMILY"
+    },
+    {
       "a": "kitutes-na-mesa",
       "b": "maximos-cabeleireiros",
       "metricVersion": 2,
@@ -4242,7 +4808,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 40.5,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 33.3,
+        "COMPONENT_SIMILARITY": 31.6,
         "STYLE_SIMILARITY": 62,
         "COPY_SIMILARITY": 0,
         "ASSET_PATTERN_SIMILARITY": 11.2,
@@ -4355,6 +4921,26 @@
       "reason": "SAME_FAMILY"
     },
     {
+      "a": "fernanda-amaral-drywall",
+      "b": "rj-servicos-drywall",
+      "metricVersion": 2,
+      "score": 47,
+      "dimensions": {
+        "STRUCTURE_SIMILARITY": 58.9,
+        "SECTION_ORDER_SIMILARITY": 62.5,
+        "COMPONENT_SIMILARITY": 35.7,
+        "STYLE_SIMILARITY": 71.8,
+        "COPY_SIMILARITY": 1.4,
+        "ASSET_PATTERN_SIMILARITY": 3.3,
+        "IDENTITY_SIMILARITY": 33.3
+      },
+      "assetReasons": [
+        "SAME_BASENAME_ONLY"
+      ],
+      "sharedAssets": [],
+      "reason": "SAME_FAMILY"
+    },
+    {
       "a": "js-eletrica-manutencao",
       "b": "mp-festas-eventos",
       "metricVersion": 2,
@@ -4382,7 +4968,7 @@
       "dimensions": {
         "STRUCTURE_SIMILARITY": 39.4,
         "SECTION_ORDER_SIMILARITY": 100,
-        "COMPONENT_SIMILARITY": 28.6,
+        "COMPONENT_SIMILARITY": 26.7,
         "STYLE_SIMILARITY": 63.7,
         "COPY_SIMILARITY": 1.7,
         "ASSET_PATTERN_SIMILARITY": 5,
@@ -4402,7 +4988,7 @@
       "high": 61,
       "clone": 81
     },
-    "totalPairs": 4656,
+    "totalPairs": 5050,
     "nearest": {
       "acai-total-araucaria": [
         {
@@ -4423,12 +5009,12 @@
       ],
       "adhonep-curitiba": [
         {
-          "slug": "reuse-house-brecho",
+          "slug": "r_beauty",
           "score": 27,
           "reason": "DISTINCT"
         },
         {
-          "slug": "r_beauty",
+          "slug": "reuse-house-brecho",
           "score": 26,
           "reason": "DISTINCT"
         },
@@ -4452,6 +5038,23 @@
         {
           "slug": "sos-presentes-cosmeticos",
           "score": 39,
+          "reason": "DISTINCT"
+        }
+      ],
+      "agropet-filt": [
+        {
+          "slug": "pousada-azul-atlantica",
+          "score": 26,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "jk-delicias-gourmet",
+          "score": 25,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "autoescola-aptos",
+          "score": 21,
           "reason": "DISTINCT"
         }
       ],
@@ -4497,29 +5100,29 @@
         },
         {
           "slug": "dlara-pizzaria",
-          "score": 45,
+          "score": 43,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "lolipa-arte-em-festas",
-          "score": 35,
+          "score": 33,
           "reason": "DISTINCT"
         }
       ],
       "arildo-madeiras": [
         {
           "slug": "autoescola-aptos",
-          "score": 38,
-          "reason": "DISTINCT"
-        },
-        {
-          "slug": "aguia-sul-sinalizacao",
-          "score": 25,
+          "score": 34,
           "reason": "DISTINCT"
         },
         {
           "slug": "fernanda-amaral-drywall",
-          "score": 25,
+          "score": 28,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "rj-servicos-drywall",
+          "score": 27,
           "reason": "DISTINCT"
         }
       ],
@@ -4530,13 +5133,13 @@
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "sos-presentes-cosmeticos",
-          "score": 40,
+          "slug": "aguia-sul-sinalizacao",
+          "score": 39,
           "reason": "DISTINCT"
         },
         {
-          "slug": "thays-camilla",
-          "score": 40,
+          "slug": "clinica-integrada",
+          "score": 39,
           "reason": "DISTINCT"
         }
       ],
@@ -4569,7 +5172,7 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "mimo-salgados-doces",
+          "slug": "miro-tech",
           "score": 37,
           "reason": "DISTINCT"
         }
@@ -4577,24 +5180,24 @@
       "autoescola-aptos": [
         {
           "slug": "arildo-madeiras",
-          "score": 38,
+          "score": 34,
           "reason": "DISTINCT"
         },
         {
           "slug": "auto-socorro-dentinho",
-          "score": 24,
+          "score": 25,
           "reason": "DISTINCT"
         },
         {
-          "slug": "marido-de-aluguel",
-          "score": 24,
+          "slug": "estrutura-nacional",
+          "score": 23,
           "reason": "DISTINCT"
         }
       ],
       "beto-pasteis": [
         {
           "slug": "reuse-house-brecho",
-          "score": 36,
+          "score": 35,
           "reason": "DISTINCT"
         },
         {
@@ -4604,7 +5207,7 @@
         },
         {
           "slug": "woodhouse-hamburgueres",
-          "score": 23,
+          "score": 24,
           "reason": "DISTINCT"
         }
       ],
@@ -4625,6 +5228,7 @@
           "reason": "DISTINCT"
         }
       ],
+      "bpl-locacoes-de-brinquedos": [],
       "brecho-sao-francisco": [
         {
           "slug": "toquinho-de-gente-brecho",
@@ -4633,12 +5237,12 @@
         },
         {
           "slug": "woodhouse-hamburgueres",
-          "score": 22,
+          "score": 23,
           "reason": "DISTINCT"
         },
         {
           "slug": "angel-mix-brecho",
-          "score": 21,
+          "score": 22,
           "reason": "DISTINCT"
         }
       ],
@@ -4650,7 +5254,7 @@
         },
         {
           "slug": "dona-lucy-salgados",
-          "score": 43,
+          "score": 42,
           "reason": "SAME_FAMILY"
         },
         {
@@ -4659,20 +5263,38 @@
           "reason": "DISTINCT"
         }
       ],
+      "bruna-oliveira-studio-de-beleza": [],
       "btb-construcao": [
-        {
-          "slug": "embalar-embalagens",
-          "score": 44,
-          "reason": "SAME_FAMILY"
-        },
         {
           "slug": "popys-conservacao-limpeza",
           "score": 44,
           "reason": "SAME_FAMILY"
         },
         {
+          "slug": "embalar-embalagens",
+          "score": 43,
+          "reason": "SAME_FAMILY"
+        },
+        {
           "slug": "eletro-solucoes-eficazes",
           "score": 40,
+          "reason": "DISTINCT"
+        }
+      ],
+      "cantinho-da-tia-mari": [
+        {
+          "slug": "paulo-mestre-de-obras",
+          "score": 29,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "diego-montador-moveis",
+          "score": 26,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "bruna-diarista",
+          "score": 25,
           "reason": "DISTINCT"
         }
       ],
@@ -4717,12 +5339,12 @@
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "miro-tech",
-          "score": 44,
+          "slug": "dona-lucy-salgados",
+          "score": 43,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "dona-lucy-salgados",
+          "slug": "liz-moraes-nail-designer",
           "score": 43,
           "reason": "SAME_FAMILY"
         }
@@ -4739,8 +5361,8 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "cris-presentes-colonia-rio-grande",
-          "score": 36,
+          "slug": "sos-presentes-cosmeticos",
+          "score": 37,
           "reason": "DISTINCT"
         }
       ],
@@ -4786,7 +5408,7 @@
         },
         {
           "slug": "miro-tech",
-          "score": 49,
+          "score": 48,
           "reason": "SAME_FAMILY"
         },
         {
@@ -4803,7 +5425,7 @@
         },
         {
           "slug": "thays-camilla",
-          "score": 46,
+          "score": 45,
           "reason": "SAME_FAMILY"
         },
         {
@@ -4812,6 +5434,7 @@
           "reason": "SAME_FAMILY"
         }
       ],
+      "delicias-da-cami": [],
       "denise-gomes-psicologa": [
         {
           "slug": "liz-moraes-nail-designer",
@@ -4849,46 +5472,30 @@
       "dlara-pizzaria": [
         {
           "slug": "angel-mix-brecho",
-          "score": 45,
+          "score": 43,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "woodhouse-hamburgueres",
-          "score": 42,
-          "reason": "SAME_FAMILY"
+          "score": 40,
+          "reason": "DISTINCT"
         },
         {
           "slug": "galileu-locacao-brinquedos",
-          "score": 35,
+          "score": 31,
           "reason": "DISTINCT"
         }
       ],
-      "dona-garimpeira-brecho": [
-        {
-          "slug": "assistencia-microondas-santos",
-          "score": 29,
-          "reason": "DISTINCT"
-        },
-        {
-          "slug": "marido-de-aluguel",
-          "score": 28,
-          "reason": "DISTINCT"
-        },
-        {
-          "slug": "mimo-salgados-doces",
-          "score": 28,
-          "reason": "DISTINCT"
-        }
-      ],
+      "dona-garimpeira-brecho": [],
       "dona-lucy-salgados": [
         {
-          "slug": "bruna-diarista",
+          "slug": "catharine-lima-studio",
           "score": 43,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "catharine-lima-studio",
-          "score": 43,
+          "slug": "bruna-diarista",
+          "score": 42,
           "reason": "SAME_FAMILY"
         },
         {
@@ -4990,7 +5597,7 @@
         },
         {
           "slug": "embalar-embalagens",
-          "score": 45,
+          "score": 44,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5002,16 +5609,16 @@
       "embalar-embalagens": [
         {
           "slug": "popys-conservacao-limpeza",
-          "score": 52,
+          "score": 51,
+          "reason": "SAME_FAMILY"
+        },
+        {
+          "slug": "eletro-solucoes-eficazes",
+          "score": 44,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "eletrovale-eletromecanica",
-          "score": 45,
-          "reason": "SAME_FAMILY"
-        },
-        {
-          "slug": "btb-construcao",
           "score": 44,
           "reason": "SAME_FAMILY"
         }
@@ -5067,6 +5674,7 @@
           "reason": "DISTINCT"
         }
       ],
+      "espaco-marli-nails-guaratuba": [],
       "estrutura-nacional": [
         {
           "slug": "pinturas-nunes",
@@ -5087,7 +5695,7 @@
       "fernanda-amaral-drywall": [
         {
           "slug": "rj-servicos-drywall",
-          "score": 50,
+          "score": 47,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5118,6 +5726,23 @@
           "reason": "SAME_FAMILY"
         }
       ],
+      "garagem-girassol": [
+        {
+          "slug": "aguia-sul-sinalizacao",
+          "score": 38,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "cris-presentes-colonia-rio-grande",
+          "score": 38,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "js-eletrica-manutencao",
+          "score": 38,
+          "reason": "DISTINCT"
+        }
+      ],
       "guaratuba-atelie-presentes": [
         {
           "slug": "mirassol-delicias-caseiras",
@@ -5142,12 +5767,12 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "thays-camilla",
-          "score": 36,
+          "slug": "lolipa-arte-em-festas",
+          "score": 35,
           "reason": "DISTINCT"
         },
         {
-          "slug": "lolipa-arte-em-festas",
+          "slug": "thays-camilla",
           "score": 35,
           "reason": "DISTINCT"
         }
@@ -5189,7 +5814,7 @@
       "hbk-iluminacao-led": [
         {
           "slug": "jc-revestimentos",
-          "score": 31,
+          "score": 29,
           "reason": "DISTINCT"
         },
         {
@@ -5198,7 +5823,7 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "thays-camilla",
+          "slug": "uberlandia-eletrica-residencial",
           "score": 27,
           "reason": "DISTINCT"
         }
@@ -5220,20 +5845,38 @@
           "reason": "DISTINCT"
         }
       ],
+      "infinito-spa": [],
       "jc-revestimentos": [
         {
           "slug": "hbk-iluminacao-led",
-          "score": 31,
+          "score": 29,
           "reason": "DISTINCT"
         },
         {
           "slug": "premium-envelopamentos",
-          "score": 30,
+          "score": 29,
           "reason": "DISTINCT"
         },
         {
           "slug": "ton-e-cor",
-          "score": 28,
+          "score": 27,
+          "reason": "DISTINCT"
+        }
+      ],
+      "jk-delicias-gourmet": [
+        {
+          "slug": "pousada-azul-atlantica",
+          "score": 39,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "agropet-filt",
+          "score": 25,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "paulo-mestre-de-obras",
+          "score": 18,
           "reason": "DISTINCT"
         }
       ],
@@ -5249,8 +5892,8 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "brecho-sao-francisco",
-          "score": 4,
+          "slug": "agropet-filt",
+          "score": 14,
           "reason": "DISTINCT"
         }
       ],
@@ -5279,7 +5922,7 @@
         },
         {
           "slug": "miro-tech",
-          "score": 51,
+          "score": 50,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5325,7 +5968,7 @@
       "lk-alvenaria": [
         {
           "slug": "sos-presentes-cosmeticos",
-          "score": 45,
+          "score": 44,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5346,13 +5989,13 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "angel-mix-brecho",
+          "slug": "guaratuba-oficina-nautica",
           "score": 35,
           "reason": "DISTINCT"
         },
         {
-          "slug": "guaratuba-oficina-nautica",
-          "score": 35,
+          "slug": "sos-presentes-cosmeticos",
+          "score": 34,
           "reason": "DISTINCT"
         }
       ],
@@ -5385,19 +6028,19 @@
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "kitutes-na-mesa",
-          "score": 42,
+          "slug": "dona-lucy-salgados",
+          "score": 41,
           "reason": "SAME_FAMILY"
         }
       ],
       "manu-pasteis": [
         {
           "slug": "miro-tech",
-          "score": 38,
+          "score": 39,
           "reason": "DISTINCT"
         },
         {
-          "slug": "confeitaria-sabor-da-realeza",
+          "slug": "refrigeracao-maresia",
           "score": 36,
           "reason": "DISTINCT"
         },
@@ -5427,7 +6070,7 @@
       "marmitaria-dom-diego": [
         {
           "slug": "angel-mix-brecho",
-          "score": 30,
+          "score": 31,
           "reason": "DISTINCT"
         },
         {
@@ -5436,8 +6079,8 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "uberlandia-eletrica-residencial",
-          "score": 27,
+          "slug": "woodhouse-hamburgueres",
+          "score": 28,
           "reason": "DISTINCT"
         }
       ],
@@ -5529,12 +6172,12 @@
       "miro-tech": [
         {
           "slug": "kitutes-na-mesa",
-          "score": 51,
+          "score": 50,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "confeitaria-sabor-da-realeza",
-          "score": 49,
+          "score": 48,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5555,8 +6198,8 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "brecho-sao-francisco",
-          "score": 4,
+          "slug": "agropet-filt",
+          "score": 14,
           "reason": "DISTINCT"
         }
       ],
@@ -5594,6 +6237,7 @@
           "reason": "DISTINCT"
         }
       ],
+      "panificadora-doce-coracao-santo-antonio": [],
       "papelemi-personalizados": [
         {
           "slug": "embalar-embalagens",
@@ -5601,25 +6245,25 @@
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "mania-de-limpeza",
+          "slug": "pinturas-nunes",
           "score": 42,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "pinturas-nunes",
-          "score": 42,
+          "slug": "mania-de-limpeza",
+          "score": 41,
           "reason": "SAME_FAMILY"
         }
       ],
       "paraiso-do-hot-dog": [
         {
           "slug": "miro-tech",
-          "score": 24,
+          "score": 25,
           "reason": "DISTINCT"
         },
         {
           "slug": "refrigeracao-maresia",
-          "score": 24,
+          "score": 25,
           "reason": "DISTINCT"
         },
         {
@@ -5679,10 +6323,11 @@
           "reason": "SAME_FAMILY"
         }
       ],
+      "poda-arvores-curitiba": [],
       "popys-conservacao-limpeza": [
         {
           "slug": "embalar-embalagens",
-          "score": 52,
+          "score": 51,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5696,12 +6341,24 @@
           "reason": "SAME_FAMILY"
         }
       ],
-      "premium-envelopamentos": [
+      "pousada-azul-atlantica": [
         {
-          "slug": "jc-revestimentos",
-          "score": 30,
+          "slug": "jk-delicias-gourmet",
+          "score": 39,
           "reason": "DISTINCT"
         },
+        {
+          "slug": "agropet-filt",
+          "score": 26,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "cantinho-da-tia-mari",
+          "score": 19,
+          "reason": "DISTINCT"
+        }
+      ],
+      "premium-envelopamentos": [
         {
           "slug": "lolipa-arte-em-festas",
           "score": 30,
@@ -5711,22 +6368,27 @@
           "slug": "galileu-locacao-brinquedos",
           "score": 29,
           "reason": "DISTINCT"
+        },
+        {
+          "slug": "jc-revestimentos",
+          "score": 29,
+          "reason": "DISTINCT"
         }
       ],
       "r_beauty": [
         {
           "slug": "renata-beauty",
-          "score": 52,
+          "score": 50,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "adhonep-curitiba",
-          "score": 26,
+          "score": 27,
           "reason": "DISTINCT"
         },
         {
           "slug": "rj-servicos-drywall",
-          "score": 24,
+          "score": 26,
           "reason": "DISTINCT"
         }
       ],
@@ -5755,7 +6417,7 @@
         },
         {
           "slug": "miro-tech",
-          "score": 43,
+          "score": 44,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5764,19 +6426,20 @@
           "reason": "SAME_FAMILY"
         }
       ],
+      "relopar": [],
       "renata-beauty": [
         {
           "slug": "r_beauty",
-          "score": 52,
+          "score": 50,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "centro-mega",
-          "score": 24,
+          "slug": "rj-servicos-drywall",
+          "score": 25,
           "reason": "DISTINCT"
         },
         {
-          "slug": "rj-servicos-drywall",
+          "slug": "centro-mega",
           "score": 24,
           "reason": "DISTINCT"
         }
@@ -5784,29 +6447,29 @@
       "reuse-house-brecho": [
         {
           "slug": "beto-pasteis",
-          "score": 36,
+          "score": 35,
           "reason": "DISTINCT"
         },
         {
           "slug": "woodhouse-hamburgueres",
-          "score": 32,
+          "score": 28,
           "reason": "DISTINCT"
         },
         {
           "slug": "angel-mix-brecho",
-          "score": 30,
+          "score": 27,
           "reason": "DISTINCT"
         }
       ],
       "rj-servicos-drywall": [
         {
           "slug": "fernanda-amaral-drywall",
-          "score": 50,
+          "score": 47,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "acai-total-araucaria",
-          "score": 34,
+          "score": 33,
           "reason": "DISTINCT"
         },
         {
@@ -5828,7 +6491,7 @@
         },
         {
           "slug": "rj-servicos-drywall",
-          "score": 30,
+          "score": 31,
           "reason": "DISTINCT"
         }
       ],
@@ -5849,6 +6512,7 @@
           "reason": "DISTINCT"
         }
       ],
+      "salgados-da-fran": [],
       "santos-montador-de-moveis": [
         {
           "slug": "kitutes-na-mesa",
@@ -5868,13 +6532,13 @@
       ],
       "simone-lacerda-vaz": [
         {
-          "slug": "embalar-embalagens",
+          "slug": "enoel-portas",
           "score": 42,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "enoel-portas",
-          "score": 42,
+          "slug": "embalar-embalagens",
+          "score": 41,
           "reason": "SAME_FAMILY"
         },
         {
@@ -5895,7 +6559,7 @@
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "lk-alvenaria",
+          "slug": "thays-camilla",
           "score": 45,
           "reason": "SAME_FAMILY"
         }
@@ -5903,7 +6567,7 @@
       "sscons": [
         {
           "slug": "jc-revestimentos",
-          "score": 24,
+          "score": 25,
           "reason": "DISTINCT"
         },
         {
@@ -5912,7 +6576,7 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "enoel-portas",
+          "slug": "embalar-embalagens",
           "score": 21,
           "reason": "DISTINCT"
         }
@@ -5937,16 +6601,16 @@
       "thays-camilla": [
         {
           "slug": "cris-presentes-colonia-rio-grande",
-          "score": 46,
+          "score": 45,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "sos-presentes-cosmeticos",
-          "score": 44,
+          "score": 45,
           "reason": "SAME_FAMILY"
         },
         {
-          "slug": "aguia-sul-sinalizacao",
+          "slug": "js-eletrica-manutencao",
           "score": 43,
           "reason": "SAME_FAMILY"
         }
@@ -5958,25 +6622,26 @@
           "reason": "DISTINCT"
         },
         {
-          "slug": "jc-revestimentos",
-          "score": 28,
+          "slug": "galileu-locacao-brinquedos",
+          "score": 27,
           "reason": "DISTINCT"
         },
         {
-          "slug": "galileu-locacao-brinquedos",
+          "slug": "jc-revestimentos",
           "score": 27,
           "reason": "DISTINCT"
         }
       ],
+      "toop-assados": [],
       "toquinho-de-gente-brecho": [
         {
           "slug": "woodhouse-hamburgueres",
-          "score": 38,
+          "score": 39,
           "reason": "DISTINCT"
         },
         {
           "slug": "angel-mix-brecho",
-          "score": 31,
+          "score": 32,
           "reason": "DISTINCT"
         },
         {
@@ -6027,28 +6692,28 @@
         },
         {
           "slug": "dlara-pizzaria",
-          "score": 42,
-          "reason": "SAME_FAMILY"
+          "score": 40,
+          "reason": "DISTINCT"
         },
         {
           "slug": "toquinho-de-gente-brecho",
-          "score": 38,
+          "score": 39,
           "reason": "DISTINCT"
         }
       ],
       "your-brutus-burguer": [
         {
-          "slug": "liz-moraes-nail-designer",
-          "score": 41,
-          "reason": "SAME_FAMILY"
-        },
-        {
           "slug": "miro-tech",
-          "score": 41,
+          "score": 42,
           "reason": "SAME_FAMILY"
         },
         {
           "slug": "bh-barreiro-marmitas",
+          "score": 40,
+          "reason": "DISTINCT"
+        },
+        {
+          "slug": "kitutes-na-mesa",
           "score": 40,
           "reason": "DISTINCT"
         }
@@ -6088,12 +6753,12 @@
         "v1Score": 27,
         "v2Score": 27,
         "delta": 0,
-        "v1Nearest": "reuse-house-brecho",
-        "v2Nearest": "reuse-house-brecho",
+        "v1Nearest": "r_beauty",
+        "v2Nearest": "r_beauty",
         "neighbourChanged": false,
         "reason": "UNCHANGED",
         "v1AssetPattern": 0,
-        "v2AssetPattern": 2.5
+        "v2AssetPattern": 9
       },
       {
         "slug": "ag-electrical-services",
@@ -6106,6 +6771,18 @@
         "reason": "UNCHANGED",
         "v1AssetPattern": 0,
         "v2AssetPattern": 3.2
+      },
+      {
+        "slug": "agropet-filt",
+        "v1Score": 26,
+        "v2Score": 26,
+        "delta": 0,
+        "v1Nearest": "pousada-azul-atlantica",
+        "v2Nearest": "pousada-azul-atlantica",
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 7.5
       },
       {
         "slug": "aguia-sul-sinalizacao",
@@ -6145,13 +6822,13 @@
       },
       {
         "slug": "arildo-madeiras",
-        "v1Score": 39,
-        "v2Score": 38,
-        "delta": -1,
+        "v1Score": 34,
+        "v2Score": 34,
+        "delta": 0,
         "v1Nearest": "autoescola-aptos",
         "v2Nearest": "autoescola-aptos",
         "neighbourChanged": false,
-        "reason": "METRIC_CORRECTION",
+        "reason": "UNCHANGED",
         "v1AssetPattern": 7.1,
         "v2AssetPattern": 0
       },
@@ -6193,20 +6870,20 @@
       },
       {
         "slug": "autoescola-aptos",
-        "v1Score": 39,
-        "v2Score": 38,
-        "delta": -1,
+        "v1Score": 34,
+        "v2Score": 34,
+        "delta": 0,
         "v1Nearest": "arildo-madeiras",
         "v2Nearest": "arildo-madeiras",
         "neighbourChanged": false,
-        "reason": "METRIC_CORRECTION",
+        "reason": "UNCHANGED",
         "v1AssetPattern": 7.1,
         "v2AssetPattern": 0
       },
       {
         "slug": "beto-pasteis",
-        "v1Score": 40,
-        "v2Score": 36,
+        "v1Score": 39,
+        "v2Score": 35,
         "delta": -4,
         "v1Nearest": "reuse-house-brecho",
         "v2Nearest": "reuse-house-brecho",
@@ -6226,6 +6903,18 @@
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 100,
         "v2AssetPattern": 5
+      },
+      {
+        "slug": "bpl-locacoes-de-brinquedos",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
       },
       {
         "slug": "brecho-sao-francisco",
@@ -6252,16 +6941,40 @@
         "v2AssetPattern": 2.5
       },
       {
+        "slug": "bruna-oliveira-studio-de-beleza",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "btb-construcao",
         "v1Score": 45,
         "v2Score": 44,
         "delta": -1,
         "v1Nearest": "popys-conservacao-limpeza",
-        "v2Nearest": "embalar-embalagens",
-        "neighbourChanged": true,
+        "v2Nearest": "popys-conservacao-limpeza",
+        "neighbourChanged": false,
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 37.5,
-        "v2AssetPattern": 4.3
+        "v2AssetPattern": 15
+      },
+      {
+        "slug": "cantinho-da-tia-mari",
+        "v1Score": 29,
+        "v2Score": 29,
+        "delta": 0,
+        "v1Nearest": "paulo-mestre-de-obras",
+        "v2Nearest": "paulo-mestre-de-obras",
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 5
       },
       {
         "slug": "carecas-infotec",
@@ -6360,6 +7073,18 @@
         "v2AssetPattern": 6
       },
       {
+        "slug": "delicias-da-cami",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "denise-gomes-psicologa",
         "v1Score": 47,
         "v2Score": 45,
@@ -6385,8 +7110,8 @@
       },
       {
         "slug": "dlara-pizzaria",
-        "v1Score": 48,
-        "v2Score": 45,
+        "v1Score": 46,
+        "v2Score": 43,
         "delta": -3,
         "v1Nearest": "angel-mix-brecho",
         "v2Nearest": "angel-mix-brecho",
@@ -6397,27 +7122,27 @@
       },
       {
         "slug": "dona-garimpeira-brecho",
-        "v1Score": 30,
-        "v2Score": 29,
-        "delta": -1,
-        "v1Nearest": "assistencia-microondas-santos",
-        "v2Nearest": "assistencia-microondas-santos",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
         "neighbourChanged": false,
-        "reason": "METRIC_CORRECTION",
-        "v1AssetPattern": 11.1,
-        "v2AssetPattern": 2.1
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
       },
       {
         "slug": "dona-lucy-salgados",
-        "v1Score": 45,
+        "v1Score": 43,
         "v2Score": 43,
-        "delta": -2,
-        "v1Nearest": "mania-de-limpeza",
-        "v2Nearest": "bruna-diarista",
+        "delta": 0,
+        "v1Nearest": "bruna-diarista",
+        "v2Nearest": "catharine-lima-studio",
         "neighbourChanged": true,
-        "reason": "METRIC_CORRECTION",
-        "v1AssetPattern": 100,
-        "v2AssetPattern": 11.2
+        "reason": "UNCHANGED",
+        "v1AssetPattern": 10,
+        "v2AssetPattern": 0
       },
       {
         "slug": "dyzpromo",
@@ -6493,8 +7218,8 @@
       },
       {
         "slug": "embalar-embalagens",
-        "v1Score": 52,
-        "v2Score": 52,
+        "v1Score": 51,
+        "v2Score": 51,
         "delta": 0,
         "v1Nearest": "popys-conservacao-limpeza",
         "v2Nearest": "popys-conservacao-limpeza",
@@ -6517,9 +7242,9 @@
       },
       {
         "slug": "enoel-portas",
-        "v1Score": 53,
+        "v1Score": 52,
         "v2Score": 49,
-        "delta": -4,
+        "delta": -3,
         "v1Nearest": "mania-de-limpeza",
         "v2Nearest": "mania-de-limpeza",
         "neighbourChanged": false,
@@ -6540,6 +7265,18 @@
         "v2AssetPattern": 4.3
       },
       {
+        "slug": "espaco-marli-nails-guaratuba",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "estrutura-nacional",
         "v1Score": 40,
         "v2Score": 40,
@@ -6553,8 +7290,8 @@
       },
       {
         "slug": "fernanda-amaral-drywall",
-        "v1Score": 51,
-        "v2Score": 50,
+        "v1Score": 48,
+        "v2Score": 47,
         "delta": -1,
         "v1Nearest": "rj-servicos-drywall",
         "v2Nearest": "rj-servicos-drywall",
@@ -6574,6 +7311,18 @@
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 100,
         "v2AssetPattern": 5
+      },
+      {
+        "slug": "garagem-girassol",
+        "v1Score": 38,
+        "v2Score": 38,
+        "delta": 0,
+        "v1Nearest": "aguia-sul-sinalizacao",
+        "v2Nearest": "aguia-sul-sinalizacao",
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 2.1
       },
       {
         "slug": "guaratuba-atelie-presentes",
@@ -6625,9 +7374,9 @@
       },
       {
         "slug": "hbk-iluminacao-led",
-        "v1Score": 36,
-        "v2Score": 31,
-        "delta": -5,
+        "v1Score": 35,
+        "v2Score": 29,
+        "delta": -6,
         "v1Nearest": "jc-revestimentos",
         "v2Nearest": "jc-revestimentos",
         "neighbourChanged": false,
@@ -6648,16 +7397,40 @@
         "v2AssetPattern": 3
       },
       {
+        "slug": "infinito-spa",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "jc-revestimentos",
-        "v1Score": 36,
-        "v2Score": 31,
-        "delta": -5,
+        "v1Score": 35,
+        "v2Score": 29,
+        "delta": -6,
         "v1Nearest": "hbk-iluminacao-led",
         "v2Nearest": "hbk-iluminacao-led",
         "neighbourChanged": false,
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 66.7,
         "v2AssetPattern": 12
+      },
+      {
+        "slug": "jk-delicias-gourmet",
+        "v1Score": 42,
+        "v2Score": 39,
+        "delta": -3,
+        "v1Nearest": "pousada-azul-atlantica",
+        "v2Nearest": "pousada-azul-atlantica",
+        "neighbourChanged": false,
+        "reason": "METRIC_CORRECTION",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 5.6
       },
       {
         "slug": "jkl-decor",
@@ -6722,12 +7495,12 @@
       {
         "slug": "lk-alvenaria",
         "v1Score": 45,
-        "v2Score": 45,
-        "delta": 0,
+        "v2Score": 44,
+        "delta": -1,
         "v1Nearest": "clinica-integrada",
         "v2Nearest": "sos-presentes-cosmeticos",
         "neighbourChanged": true,
-        "reason": "UNCHANGED",
+        "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 37.5,
         "v2AssetPattern": 3.3
       },
@@ -6757,9 +7530,9 @@
       },
       {
         "slug": "mania-de-limpeza",
-        "v1Score": 53,
+        "v1Score": 52,
         "v2Score": 49,
-        "delta": -4,
+        "delta": -3,
         "v1Nearest": "enoel-portas",
         "v2Nearest": "enoel-portas",
         "neighbourChanged": false,
@@ -6769,8 +7542,8 @@
       },
       {
         "slug": "manu-pasteis",
-        "v1Score": 41,
-        "v2Score": 38,
+        "v1Score": 42,
+        "v2Score": 39,
         "delta": -3,
         "v1Nearest": "miro-tech",
         "v2Nearest": "miro-tech",
@@ -6793,8 +7566,8 @@
       },
       {
         "slug": "marmitaria-dom-diego",
-        "v1Score": 36,
-        "v2Score": 30,
+        "v1Score": 37,
+        "v2Score": 31,
         "delta": -6,
         "v1Nearest": "angel-mix-brecho",
         "v2Nearest": "angel-mix-brecho",
@@ -6865,14 +7638,14 @@
       },
       {
         "slug": "miro-tech",
-        "v1Score": 53,
-        "v2Score": 51,
+        "v1Score": 52,
+        "v2Score": 50,
         "delta": -2,
-        "v1Nearest": "kitutes-na-mesa",
+        "v1Nearest": "confeitaria-sabor-da-realeza",
         "v2Nearest": "kitutes-na-mesa",
-        "neighbourChanged": false,
+        "neighbourChanged": true,
         "reason": "METRIC_CORRECTION",
-        "v1AssetPattern": 40,
+        "v1AssetPattern": 100,
         "v2AssetPattern": 2.1
       },
       {
@@ -6912,6 +7685,18 @@
         "v2AssetPattern": 4.3
       },
       {
+        "slug": "panificadora-doce-coracao-santo-antonio",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "papelemi-personalizados",
         "v1Score": 44,
         "v2Score": 43,
@@ -6925,8 +7710,8 @@
       },
       {
         "slug": "paraiso-do-hot-dog",
-        "v1Score": 25,
-        "v2Score": 24,
+        "v1Score": 26,
+        "v2Score": 25,
         "delta": -1,
         "v1Nearest": "refrigeracao-maresia",
         "v2Nearest": "miro-tech",
@@ -6945,7 +7730,7 @@
         "neighbourChanged": false,
         "reason": "UNCHANGED",
         "v1AssetPattern": 0,
-        "v2AssetPattern": 1.7
+        "v2AssetPattern": 3.3
       },
       {
         "slug": "paulo-mestre-de-obras",
@@ -6972,9 +7757,21 @@
         "v2AssetPattern": 9
       },
       {
+        "slug": "poda-arvores-curitiba",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "popys-conservacao-limpeza",
-        "v1Score": 52,
-        "v2Score": 52,
+        "v1Score": 51,
+        "v2Score": 51,
         "delta": 0,
         "v1Nearest": "embalar-embalagens",
         "v2Nearest": "embalar-embalagens",
@@ -6984,21 +7781,33 @@
         "v2AssetPattern": 4.3
       },
       {
+        "slug": "pousada-azul-atlantica",
+        "v1Score": 42,
+        "v2Score": 39,
+        "delta": -3,
+        "v1Nearest": "jk-delicias-gourmet",
+        "v2Nearest": "jk-delicias-gourmet",
+        "neighbourChanged": false,
+        "reason": "METRIC_CORRECTION",
+        "v1AssetPattern": 0,
+        "v2AssetPattern": 5.6
+      },
+      {
         "slug": "premium-envelopamentos",
         "v1Score": 31,
         "v2Score": 30,
         "delta": -1,
         "v1Nearest": "lolipa-arte-em-festas",
-        "v2Nearest": "jc-revestimentos",
-        "neighbourChanged": true,
+        "v2Nearest": "lolipa-arte-em-festas",
+        "neighbourChanged": false,
         "reason": "METRIC_CORRECTION",
         "v1AssetPattern": 27.3,
-        "v2AssetPattern": 10
+        "v2AssetPattern": 6.4
       },
       {
         "slug": "r_beauty",
-        "v1Score": 52,
-        "v2Score": 52,
+        "v1Score": 50,
+        "v2Score": 50,
         "delta": 0,
         "v1Nearest": "renata-beauty",
         "v2Nearest": "renata-beauty",
@@ -7032,9 +7841,21 @@
         "v2AssetPattern": 3.8
       },
       {
+        "slug": "relopar",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "renata-beauty",
-        "v1Score": 52,
-        "v2Score": 52,
+        "v1Score": 50,
+        "v2Score": 50,
         "delta": 0,
         "v1Nearest": "r_beauty",
         "v2Nearest": "r_beauty",
@@ -7045,8 +7866,8 @@
       },
       {
         "slug": "reuse-house-brecho",
-        "v1Score": 40,
-        "v2Score": 36,
+        "v1Score": 39,
+        "v2Score": 35,
         "delta": -4,
         "v1Nearest": "beto-pasteis",
         "v2Nearest": "beto-pasteis",
@@ -7057,8 +7878,8 @@
       },
       {
         "slug": "rj-servicos-drywall",
-        "v1Score": 51,
-        "v2Score": 50,
+        "v1Score": 48,
+        "v2Score": 47,
         "delta": -1,
         "v1Nearest": "fernanda-amaral-drywall",
         "v2Nearest": "fernanda-amaral-drywall",
@@ -7092,6 +7913,18 @@
         "v2AssetPattern": 1.9
       },
       {
+        "slug": "salgados-da-fran",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "santos-montador-de-moveis",
         "v1Score": 39,
         "v2Score": 39,
@@ -7108,12 +7941,12 @@
         "v1Score": 43,
         "v2Score": 42,
         "delta": -1,
-        "v1Nearest": "embalar-embalagens",
-        "v2Nearest": "embalar-embalagens",
+        "v1Nearest": "enoel-portas",
+        "v2Nearest": "enoel-portas",
         "neighbourChanged": false,
         "reason": "METRIC_CORRECTION",
-        "v1AssetPattern": 37.5,
-        "v2AssetPattern": 1.9
+        "v1AssetPattern": 42.9,
+        "v2AssetPattern": 6
       },
       {
         "slug": "sos-presentes-cosmeticos",
@@ -7130,12 +7963,12 @@
       {
         "slug": "sscons",
         "v1Score": 25,
-        "v2Score": 24,
-        "delta": -1,
+        "v2Score": 25,
+        "delta": 0,
         "v1Nearest": "jc-revestimentos",
         "v2Nearest": "jc-revestimentos",
         "neighbourChanged": false,
-        "reason": "METRIC_CORRECTION",
+        "reason": "UNCHANGED",
         "v1AssetPattern": 13.3,
         "v2AssetPattern": 3.3
       },
@@ -7153,8 +7986,8 @@
       },
       {
         "slug": "thays-camilla",
-        "v1Score": 46,
-        "v2Score": 46,
+        "v1Score": 45,
+        "v2Score": 45,
         "delta": 0,
         "v1Nearest": "cris-presentes-colonia-rio-grande",
         "v2Nearest": "cris-presentes-colonia-rio-grande",
@@ -7176,10 +8009,22 @@
         "v2AssetPattern": 10
       },
       {
+        "slug": "toop-assados",
+        "v1Score": 0,
+        "v2Score": 0,
+        "delta": 0,
+        "v1Nearest": null,
+        "v2Nearest": null,
+        "neighbourChanged": false,
+        "reason": "UNCHANGED",
+        "v1AssetPattern": null,
+        "v2AssetPattern": null
+      },
+      {
         "slug": "toquinho-de-gente-brecho",
         "v1Score": 45,
-        "v2Score": 38,
-        "delta": -7,
+        "v2Score": 39,
+        "delta": -6,
         "v1Nearest": "woodhouse-hamburgueres",
         "v2Nearest": "woodhouse-hamburgueres",
         "neighbourChanged": false,
@@ -7225,14 +8070,14 @@
       },
       {
         "slug": "your-brutus-burguer",
-        "v1Score": 41,
-        "v2Score": 41,
+        "v1Score": 42,
+        "v2Score": 42,
         "delta": 0,
-        "v1Nearest": "bh-barreiro-marmitas",
-        "v2Nearest": "liz-moraes-nail-designer",
-        "neighbourChanged": true,
+        "v1Nearest": "miro-tech",
+        "v2Nearest": "miro-tech",
+        "neighbourChanged": false,
         "reason": "UNCHANGED",
-        "v1AssetPattern": 14.3,
+        "v1AssetPattern": 0,
         "v2AssetPattern": 4.3
       }
     ]
@@ -7240,38 +8085,20 @@
   "regression": {
     "mode": "REPORT_ONLY",
     "baseline": {
-      "total": 95,
+      "total": 112,
+      "published": 101,
+      "draft": 11,
       "original": 1,
-      "acceptable": 30,
+      "acceptable": 41,
       "attention": 59,
-      "highSimilarity": 5,
+      "highSimilarity": 0,
       "clone": 0,
       "sharedFallback": 0,
       "clusters": 0,
       "placeholderLogos": 26,
       "missingLogos": 0,
       "missingCovers": 24,
-      "coverValid": 47,
-      "coverPending": 48,
-      "coversAsSocialImage": 14,
-      "sharedCovers": 0,
-      "severeCrop": 19,
-      "invalidCrossClientAssets": 0,
-      "suspiciousSharedAssets": 0
-    },
-    "current": {
-      "total": 97,
-      "original": 1,
-      "acceptable": 36,
-      "attention": 59,
-      "highSimilarity": 0,
-      "clone": 0,
-      "sharedFallback": 1,
-      "clusters": 0,
-      "placeholderLogos": 27,
-      "missingLogos": 0,
-      "missingCovers": 25,
-      "coverValid": 48,
+      "coverValid": 52,
       "coverPending": 49,
       "coversAsSocialImage": 14,
       "sharedCovers": 0,
@@ -7279,105 +8106,30 @@
       "invalidCrossClientAssets": 0,
       "suspiciousSharedAssets": 0
     },
-    "verdict": "FAIL",
-    "regressions": [
-      {
-        "kind": "COUNTER",
-        "key": "sharedFallback",
-        "label": "fallbacks compartilhados",
-        "before": 0,
-        "after": 1
-      },
-      {
-        "kind": "COUNTER",
-        "key": "placeholderLogos",
-        "label": "logos placeholder",
-        "before": 26,
-        "after": 27
-      },
-      {
-        "kind": "COUNTER",
-        "key": "missingCovers",
-        "label": "capas sem arquivo no catálogo (legado)",
-        "before": 24,
-        "after": 25
-      },
-      {
-        "kind": "NEW_PROJECT",
-        "slug": "dona-garimpeira-brecho",
-        "status": "SHARED_FALLBACK",
-        "score": 29,
-        "nearestMatch": "assistencia-microondas-santos"
-      }
-    ],
-    "improvements": [
-      {
-        "kind": "COUNTER",
-        "key": "highSimilarity",
-        "label": "projetos HIGH_SIMILARITY",
-        "before": 5,
-        "after": 0
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "bruna-diarista",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "easy-clean",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "eisenfer-tubos-acos",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "embalar-embalagens",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "estrutura-nacional",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "maximos-cabeleireiros",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "no-brilho-higienizacao",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "popys-conservacao-limpeza",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "santos-montador-de-moveis",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "toquinho-de-gente-brecho",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      }
-    ]
+    "current": {
+      "total": 112,
+      "published": 101,
+      "draft": 11,
+      "original": 1,
+      "acceptable": 41,
+      "attention": 59,
+      "highSimilarity": 0,
+      "clone": 0,
+      "sharedFallback": 0,
+      "clusters": 0,
+      "placeholderLogos": 26,
+      "missingLogos": 0,
+      "missingCovers": 24,
+      "coverValid": 52,
+      "coverPending": 49,
+      "coversAsSocialImage": 14,
+      "sharedCovers": 0,
+      "severeCrop": 19,
+      "invalidCrossClientAssets": 0,
+      "suspiciousSharedAssets": 0
+    },
+    "verdict": "PASS",
+    "regressions": [],
+    "improvements": []
   }
 }

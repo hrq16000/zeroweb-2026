@@ -20,16 +20,17 @@ describe("portfolio WhatsApp data", () => {
   it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
     expect(keys).toContain("pousada-azul-atlantica");
-    expect(keys).toHaveLength(75);
+    expect(keys).toHaveLength(76);
     expect(
       keys.filter((key) => key !== "pousada-azul-atlantica" && key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
-    ).toHaveLength(72);
+    ).toHaveLength(73);
     expect(new Set(keys).size).toBe(keys.length);
     expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
     expect(keys).not.toContain("salgados-da-fran");
     expect(resolveVersionedPortfolioWhatsApp("panificadora-doce-coracao-santo-antonio")).toBeNull();
     expect(keys).not.toContain("panificadora-doce-coracao-santo-antonio");
     expect(resolveVersionedPortfolioWhatsApp("jk-delicias-gourmet")).toBe("554198798191");
+    expect(resolveVersionedPortfolioWhatsApp("delicias-da-cami")).toBe("555484007453");
     expect(resolveVersionedPortfolioWhatsApp("dona-garimpeira-brecho")).toBe("5541995523363");
     expect(resolveVersionedPortfolioWhatsApp("bruna-oliveira-studio-de-beleza")).toBe("5541996087171");
     expect(resolveVersionedPortfolioWhatsApp("cliente-inexistente")).toBeNull();

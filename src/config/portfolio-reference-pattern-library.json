@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "updatedAt": "2026-11-23",
+  "version": 10,
+  "updatedAt": "2026-12-15",
   "status": "CANONICAL_ADDITIVE_REFERENCE_LIBRARY",
   "principles": {
     "absorbGrammarNeverCopySilhouette": true,
@@ -18,7 +18,9 @@
     "segmentDefaultEngineForbidden": true,
     "classifySourceBeforeUse": true,
     "entitySourceMustNotDefineComposition": true,
-    "metaMethodMustNotActAsClientEvidence": true
+    "metaMethodMustNotActAsClientEvidence": true,
+    "universalConsiderationRequired": true,
+    "activationConditionalOnCompatibility": true
   },
   "clusters": [
     "DIAGNOSTIC_LED",
@@ -30,7 +32,8 @@
     "PROFESSION_RISK_LED",
     "PRODUCT_DEMO_LED",
     "MULTI_OFFER_ECOSYSTEM",
-    "CONSOLIDATED_PROVIDER_LED"
+    "CONSOLIDATED_PROVIDER_LED",
+    "COMMERCE_STOREFRONT_LED"
   ],
   "sources": [
     {
@@ -966,6 +969,63 @@
       "evidenceStatus": "GITHUB_STATIC_SOURCE_REVIEW_2026-11-08",
       "motionObserved": "NOT_VERIFIED",
       "sourceClass": "COMPOSITION_REFERENCE"
+    },
+    {
+      "url": "https://pdvslim.com.br/loja/jumapizzaria",
+      "label": "PDV Slim — Juma Pizzaria storefront",
+      "clusters": [
+        "COMMERCE_STOREFRONT_LED",
+        "PRODUCT_DEMO_LED",
+        "MULTI_OFFER_ECOSYSTEM"
+      ],
+      "use": "USE",
+      "signals": [
+        "cookie_consent_notice_necessary_and_optional_analytics",
+        "delivery_destination_selector",
+        "category_filter_chips",
+        "bestseller_category",
+        "combo_bundle_shelf",
+        "product_media_name_description_and_price_cards",
+        "bundle_composition_descriptions",
+        "promotional_gift_threshold_message",
+        "bottom_navigation_menu_cart_orders_profile",
+        "multiple_product_categories"
+      ],
+      "experienceEngine": [
+        "INVENTORY_OR_PRODUCT_BROWSING",
+        "PROCESS_AND_TRANSPARENCY"
+      ],
+      "reject": [
+        "copy_exact_brand_visual_silhouette_or_code",
+        "reuse_product_names_prices_images_or_text",
+        "assume_store_closed_or_deferred_submission_without_evidence",
+        "assume_cart_variants_payment_or_order_tracking_without_interactive_evidence",
+        "assume_kds_inventory_or_admin_features_from_public_storefront"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_DOM_SNAPSHOT_CAPTURED_2026-12-15; INTERACTIVE_BEHAVIOR_AND_SCREENSHOTS_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "Conversation attachment: Texto colado(20261215-235511).txt; public storefront URL supplied by operator.",
+      "observed": [
+        "store_identity_and_product_orientation",
+        "cookie_consent_choices",
+        "delivery_destination_label_and_change_action",
+        "category_navigation",
+        "product_cards_with_media_and_prices",
+        "combo_composition_copy",
+        "promotional_gift_threshold_copy",
+        "bottom_navigation_for_menu_cart_orders_profile"
+      ],
+      "notVerified": [
+        "closed_store_state",
+        "button_click_behavior",
+        "cart_persistence",
+        "variants_and_customization",
+        "address_validation_and_delivery_fee",
+        "checkout_and_payment",
+        "order_tracking_and_kitchen_operations",
+        "responsive_visual_quality_and_motion"
+      ]
     }
   ],
   "experienceEngines": [
@@ -988,7 +1048,11 @@
     "WARRANTY_ELIGIBILITY_TRIAGE",
     "PRODUCT_IDENTITY_CAPTURE",
     "MULTI_NEED_SCOPE_BUILDER",
-    "ASSESSMENT_TO_AUTHORIZATION"
+    "ASSESSMENT_TO_AUTHORIZATION",
+    "CATEGORY_FILTERED_PRODUCT_BROWSING",
+    "BUNDLE_AND_COMBO_DISCOVERY",
+    "STORE_CLOSED_ORDER_DEFERMENT",
+    "PRODUCT_CARD_PRICE_DISCOVERY"
   ],
   "researchLedgers": [
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R1_2026-09-23.md",
@@ -997,7 +1061,8 @@
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R4_2026-09-23.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R5_2026-09-24.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R6_2026-09-24.md",
-    "docs/research/PORTFOLIO_REFERENCE_CORPUS_R7_2026-09-24.md"
+    "docs/research/PORTFOLIO_REFERENCE_CORPUS_R7_2026-09-24.md",
+    "docs/research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md"
   ],
   "sourceClasses": [
     "COMPOSITION_REFERENCE",
