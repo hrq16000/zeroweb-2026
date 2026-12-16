@@ -274,6 +274,8 @@ Awwwards deve ser tratado como um **acervo vivo e navegável de múltiplos proje
 5. Registrar links e princípios transferíveis, comparar convergências e soluções distintas, e traduzir apenas o que serve à marca e ao negócio em questão.
 6. Não copiar layout, identidade, texto, código, assets, personagem, animação proprietária ou composição final; verificar licenças antes de reutilizar qualquer material.
 
+**Nenhuma referência é um esqueleto.** Não existe layout, design, template, ordem de seções ou identidade visual padrão derivada do Awwwards ou de outro site. Cada projeto precisa de uma composição integralmente concebida a partir da marca, do negócio, do público, da mídia real e da jornada daquele cliente. O padrão Cinematic Interaction 360° estabelece nível de qualidade e repertório de capacidades, nunca uma estética uniforme.
+
 A quantidade de sites pesquisados deve ser proporcional à complexidade da entrega. O princípio obrigatório é **pesquisa multi-referência**, com variedade suficiente para evitar dependência de um único exemplo e produzir uma direção autoral fundamentada. Awwwards é fonte recorrente de descoberta para portfólios e também para homes, serviços, campanhas, páginas de produto, e-commerce e experiências editoriais.
 
 
