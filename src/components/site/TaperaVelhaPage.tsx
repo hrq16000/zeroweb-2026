@@ -35,22 +35,22 @@ function TaperaFunnelButton({ children, className }: { children: ReactNode; clas
 
 const taperaComposition: PortfolioComposition = {
   slug: "tapera-velha",
-  motionIntensity: "EXPRESSIVE",
+  motionIntensity: "IMMERSIVE",
   theme: { ["--tv-cream" as any]:"#f4ead8", ["--tv-red" as any]:"#a9281e", ["--tv-green" as any]:"#284438", ["--tv-ink" as any]:"#1b1915", ["--tv-gold" as any]:"#c9a05a", ["--tv-wood" as any]:"#4b3025" },
   renderCta: ({ children, className }) => <TaperaFunnelButton className={className}>{children}</TaperaFunnelButton>,
   brief: {
     businessPersonality: "Pizzaria e restaurante de bairro, acolhedor, direto e familiar, com duas ocasiões de consumo: pizza e almoço caseiro.",
     creativeConcept: "A mesa da Tapera: um cartaz vivo de pizzaria que se desdobra em capítulos próprios para pizza à noite e almoço durante o dia.",
     visualMetaphor: "Cartaz de rua, papel de cardápio, mesa posta e letreiros de trattoria de bairro.",
-    spatialLanguage: "Parede editorial de cartazes, trilhos de produtos, capítulos de alto contraste e uma seção de almoço com leitura própria.",
-    heroConcept: "Abertura poster-led com marca original, linguagem de cartaz e uma composição promocional dominante; não usa o split padrão de texto e foto.",
+    spatialLanguage: "Cenografia em profundidade com cartazes sobrepostos, fotografia flutuante, camadas de papel e planos 3D que se deslocam com o scroll; capítulos próprios para pizza e almoço.",
+    heroConcept: "Abertura cinematográfica autoral: masthead de marca, cartaz promocional em perspectiva, fotografia real em primeiro plano, textura de impressão e profundidade 3D; sem split genérico.",
     navigationConcept: "Masthead compacto com navegação por capítulos e hierarquia de menu, sem header corporativo genérico.",
     contentRhythm: "Alternância entre papel claro, verde profundo e vermelho de marca; a narrativa progride de pizzas e combos para almoço, localização e dúvidas.",
     mediaNarrative: "Fotografias reais do cardápio Saipos aparecem como prova de produto em grupos de combos e tamanhos; a capa social é editorial e não substitui as fotos.",
     proofNarrative: "Tempo de operação desde 2021, cardápio promocional fornecido e endereço informado; sem métricas ou avaliações não verificadas.",
     conversionNarrative: "Checkout Saipos preservado para pizza; quiz dedicado para almoço e dúvidas; CTA flutuante compartilhado da infraestrutura 0WEB.",
-    motionNarrative: "Entrada de marca e cartaz no primeiro paint, reveals escalonados nos capítulos e microinterações discretas, respeitando reduced-motion.",
-    signatureMoments: ["Abertura em cartaz original, com a marca oficial e hierarquia de cardápio.", "Trilho de tamanhos de pizza tratado como capítulo de produto, não grade genérica.", "Capítulo de almoço com marmitex, feijoada e buffet ligado ao funil próprio."],
+    motionNarrative: "Cinematic Motion 360°: abertura em camadas, fotografia com parallax, scroll-driven 3D em planos de profundidade, entradas coreografadas, microinterações táteis e fallback acessível para reduced-motion.",
+    signatureMoments: ["Abertura cinematográfica com cartaz em perspectiva, fotografia real flutuante e textura de impressão.", "Cena editorial 3D com três planos fotográficos que atravessam o scroll em parallax.", "Capítulos de combos, tamanhos e almoço com movimento próprio, profundidade e composição exclusiva."],
     compositionFingerprint: {
       heroGeometry: "poster-led editorial board with a dominant promotional panel and compact brand masthead",
       headerTreatment: "compact trattoria masthead integrated into the poster language",
@@ -117,7 +117,7 @@ function OrderLink({children,className="", "aria-label":ariaLabel}:{children:Rea
 }
 
 export function TaperaVelhaPage() {
-  return <PortfolioCompositionRoot composition={taperaComposition}><div className="tv-page"><MotionFirstPaint>
+  return <PortfolioCompositionRoot composition={taperaComposition}><div className="tv-page tv-page-cinematic"><div className="tv-film-grain" aria-hidden="true"/><div className="tv-scroll-progress" aria-hidden="true"/><MotionFirstPaint>
     <header className="tv-header">
       <a href="#inicio" className="tv-brand" aria-label="Tapera Velha Pizzaria — início">
         <PortfolioImage src={BRAND_LOGO_URL} alt="Logotipo oficial Tapera Velha Pizzaria" width={58} height={58}/>
@@ -146,6 +146,10 @@ export function TaperaVelhaPage() {
         </div>
         <div className="tv-hero-art">
           <div className="tv-poster-frame" data-portfolio-hide-floating><div className="tv-promo-poster"><div className="tv-promo-logo"><PortfolioImage src={BRAND_LOGO_URL} alt="Tapera Velha" width={76} height={76}/></div><p className="tv-promo-eyebrow">Pizzaria · Desde 2021</p><h3>Escolha seu tamanho,<em> seu sabor, sua noite!</em></h3><span className="tv-promo-discount">10% DE DESCONTO NOS COMBOS</span>{COMBOS.map(combo=><div className="tv-promo-combo" key={combo.name}><div><b>{combo.name}</b><small>{combo.slices} · Pizza + broto doce + refri 2L</small></div><strong>{combo.price}</strong></div>)}<p className="tv-promo-footer">Qualidade, sabor e tradição em cada mordida.</p></div></div>
+          <figure className="tv-hero-food-layer">
+            <PortfolioImage src={COMBOS[1].image} alt="Pizza da Tapera Velha fotografada no cardápio oficial" width={420} height={420} sizes="(min-width:1100px) 18vw,42vw"/>
+            <figcaption>Feita para compartilhar</figcaption>
+          </figure>
           <div className="tv-emblem-stamp"><PortfolioImage src={BRAND_LOGO_URL} alt="Marca oficial Tapera Velha Pizzaria" width={180} height={180}/></div>
           <span className="tv-art-note">Pizza de verdade,<br/>feita para compartilhar.</span>
         </div>
@@ -153,6 +157,32 @@ export function TaperaVelhaPage() {
 
       <section className="tv-proof-strip" aria-label="Tapera Velha em resumo">
         <div><strong>2021</strong><span>Desde então, sabor e tradição</span></div><div><strong>Pizza + almoço</strong><span>Duas frentes em uma casa</span></div><div><strong>10%</strong><span>De desconto nos combos anunciados</span></div><div><strong>Veneza</strong><span>Fazenda Rio Grande · PR</span></div>
+      </section>
+
+      <section className="tv-cinematic-scene" aria-label="Experiência visual dos sabores Tapera Velha">
+        <div className="tv-scene-copy">
+          <p className="tv-kicker">Uma mesa, muitas histórias</p>
+          <h2>O sabor ganha <em>profundidade.</em></h2>
+          <p>Da primeira fatia ao último pedaço, a Tapera Velha reúne pizza, conversa e comida de casa. Explore os sabores em uma experiência feita para esta marca e para este lugar.</p>
+          <div className="tv-scene-signature"><span>01 / 03</span><b>Veneza · Fazenda Rio Grande</b><small>Restaurante & Pizzaria · Desde 2021</small></div>
+        </div>
+        <div className="tv-scene-stage" aria-label="Fotografias de produtos do cardápio oficial">
+          <div className="tv-scene-orbit tv-scene-orbit-a" aria-hidden="true"/>
+          <div className="tv-scene-orbit tv-scene-orbit-b" aria-hidden="true"/>
+          <figure className="tv-scene-frame tv-scene-frame-back">
+            <PortfolioImage src={PIZZAS[2].image} alt="Pizza grande da Tapera Velha" width={560} height={720} sizes="(min-width:1100px) 22vw,60vw"/>
+            <figcaption>O tamanho certo para a sua mesa</figcaption>
+          </figure>
+          <figure className="tv-scene-frame tv-scene-frame-main">
+            <PortfolioImage src={COMBOS[2].image} alt="Combo Big da Tapera Velha com pizza" width={720} height={900} sizes="(min-width:1100px) 30vw,72vw"/>
+            <figcaption>Combo Big · 12 pedaços</figcaption>
+          </figure>
+          <figure className="tv-scene-frame tv-scene-frame-front">
+            <PortfolioImage src={COMBOS[0].image} alt="Combo Médio da Tapera Velha" width={520} height={420} sizes="(min-width:1100px) 20vw,58vw"/>
+            <figcaption>Mais que pizza, momentos que ficam</figcaption>
+          </figure>
+          <span className="tv-scene-index" aria-hidden="true">T V / 2021</span>
+        </div>
       </section>
 
       <MotionReveal variant="up" intensity="BALANCED"><section className="tv-section tv-combos" id="combos">
