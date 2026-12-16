@@ -18,7 +18,9 @@
     "segmentDefaultEngineForbidden": true,
     "classifySourceBeforeUse": true,
     "entitySourceMustNotDefineComposition": true,
-    "metaMethodMustNotActAsClientEvidence": true
+    "metaMethodMustNotActAsClientEvidence": true,
+    "universalConsiderationRequired": true,
+    "activationConditionalOnCompatibility": true
   },
   "clusters": [
     "DIAGNOSTIC_LED",
@@ -978,13 +980,15 @@
       ],
       "use": "USE",
       "signals": [
+        "cookie_consent_notice_necessary_and_optional_analytics",
+        "delivery_destination_selector",
         "category_filter_chips",
         "bestseller_category",
         "combo_bundle_shelf",
-        "product_media_name_and_price_cards",
+        "product_media_name_description_and_price_cards",
         "bundle_composition_descriptions",
-        "delivery_destination_label",
-        "store_closed_browse_and_deferred_submission_state",
+        "promotional_gift_threshold_message",
+        "bottom_navigation_menu_cart_orders_profile",
         "multiple_product_categories"
       ],
       "experienceEngine": [
@@ -994,12 +998,34 @@
       "reject": [
         "copy_exact_brand_visual_silhouette_or_code",
         "reuse_product_names_prices_images_or_text",
+        "assume_store_closed_or_deferred_submission_without_evidence",
         "assume_cart_variants_payment_or_order_tracking_without_interactive_evidence",
-        "assume_kds_inventory_or_admin_features_from_the_public_storefront"
+        "assume_kds_inventory_or_admin_features_from_public_storefront"
       ],
-      "evidenceStatus": "PUBLIC_CRAWL_TEXT_CAPTURED_2026-12-15; INTERACTIVE_UI_NOT_VERIFIED",
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_DOM_SNAPSHOT_CAPTURED_2026-12-15; INTERACTIVE_BEHAVIOR_AND_SCREENSHOTS_NOT_VERIFIED",
       "motionObserved": "NOT_VERIFIED",
-      "sourceClass": "COMPOSITION_REFERENCE"
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "Conversation attachment: Texto colado(20261215-235511).txt; public storefront URL supplied by operator.",
+      "observed": [
+        "store_identity_and_product_orientation",
+        "cookie_consent_choices",
+        "delivery_destination_label_and_change_action",
+        "category_navigation",
+        "product_cards_with_media_and_prices",
+        "combo_composition_copy",
+        "promotional_gift_threshold_copy",
+        "bottom_navigation_for_menu_cart_orders_profile"
+      ],
+      "notVerified": [
+        "closed_store_state",
+        "button_click_behavior",
+        "cart_persistence",
+        "variants_and_customization",
+        "address_validation_and_delivery_fee",
+        "checkout_and_payment",
+        "order_tracking_and_kitchen_operations",
+        "responsive_visual_quality_and_motion"
+      ]
     }
   ],
   "experienceEngines": [
