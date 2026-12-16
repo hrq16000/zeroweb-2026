@@ -29,13 +29,17 @@ jobs:
         env:
           VERCEL: "1"
           VITE_E2E_GEO_FIXTURE: "1"
-        run: bun run build
+        run: bunx vite build
       - name: Capture candidate desktop, tablet and mobile baselines
         env:
           VISUAL_ONLY: delicias-da-cami
           VISUAL_VIEWPORTS: desktop:1440x900,tablet:768x1024,mobile:390x844
           VISUAL_BASELINE_DIR: tests/visual/baseline
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-visual-regression.mjs --update
+      - name: Capture no-brand comparison at mobile and desktop
+        env:
+          PREVIEW_BASE_URL: http://127.0.0.1:4173
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-delicias-no-brand.mjs
       - name: Emit compressed visual previews for review
         run: |
           node --input-type=module <<'NODE'
@@ -56,7 +60,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: delicias-da-cami-visual-candidates
-          path: tests/visual/baseline/delicias-da-cami-*.png
+          path: |
+            tests/visual/baseline/delicias-da-cami-*.png
+            docs/portfolio/qa/delicias-da-cami/no-brand-*.png
           if-no-files-found: error
           retention-days: 2
       - name: Commit generated QA baselines and inventories to the feature branch
@@ -67,6 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm .github/workflows/delicias-baseline-capture.yml
           git add tests/visual/baseline/delicias-da-cami-*.png
+          git add docs/portfolio/qa/delicias-da-cami/no-brand-*.png
           git add src/config/portfolio-cover-status.json src/config/portfolio-project-dates.json
           git add reports/portfolio-originality* src/config/portfolio-originality.json
           git add -u .github/workflows/delicias-baseline-capture.yml
