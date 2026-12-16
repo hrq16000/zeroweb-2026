@@ -248,13 +248,34 @@ A simulação deve ser tecnicamente honesta: só chamar de física/simulação f
 
 | Referência | Princípio absorvido | Limite de adoção |
 |---|---|---|
-| [Awwwards](https://www.awwwards.com/) | repertório contínuo de portfolios, sites animados, scrolling, interação, WebGL e 3D; comparação de qualidade visual e técnica | fonte de pesquisa e benchmark, não template nem garantia de prêmio |
+| [Awwwards](https://www.awwwards.com/) | **biblioteca internacional de projetos e referências premiadas**: navegar por centenas/milhares de sites de diferentes autores, estúdios, marcas e segmentos; awards, nominees, collections, categorias, tags, tecnologias, países, fontes e tendências | plataforma de descoberta e pesquisa contínua; nunca reduzir a um único site-modelo, copiar uma página, nem presumir que todo projeto listado seja premiado da mesma forma |
 | [Awwwards — Mobile Excellence Guidelines](https://www.awwwards.com/mobile-excellence-guidelines.pdf) | mobile-friendliness, velocidade/performance, boas práticas e usabilidade como dimensões de qualidade | aplicar critérios compatíveis com o produto e medir no projeto real |
 | [Lando Norris](https://landonorris.com/) | navegação como jornada, apresentação vertical, controles, narrativa editorial, capítulos e galerias com identidade própria | não copiar estrutura, texto, assets, cores ou coreografia |
 | [Igloo Inc.](https://www.igloo.inc/) | referência visual para experiência espacial 3D/WebGL e navegação/transições imersivas | reavaliar diretamente no navegador; não inferir detalhes técnicos não verificados |
 | Cena 3D enviada pelo operador em 15/12/2026 | câmera reativa ao mouse, personagem, partículas ambientais, reação de objetos, revelação de cenário e loop | usar como gramática de interação; criar cenário e comportamento autorais para cada projeto |
 
 Toda referência deve passar por: **princípio transferível → tradução específica para o projeto → elementos que não serão copiados**. A decisão final considera marca, conteúdo real, objetivo, público, mídia disponível, funil e capacidade dos dispositivos.
+
+#### Awwwards como biblioteca de pesquisa — não como referência unitária
+
+Awwwards deve ser tratado como um **acervo vivo e navegável de múltiplos projetos**, não como um exemplo visual isolado. A pesquisa deve explorar a galeria e suas dimensões de descoberta:
+- **Awards:** Sites of the Day, Month e Year, Honorable Mentions, Nominees e distinções por área.
+- **Categorias/segmentos:** por exemplo, E-commerce, Architecture, Business & Corporate, Culture & Education, Design Agencies, Food & Drink, Hotel/Restaurant, Photography, Sports, Technology, Web & Interactive e outras pertinentes ao cliente.
+- **Tags/experiências:** 3D, Animation, Gestures/Interaction, Microinteractions, Parallax, Photo & Video, Storytelling, Transitions, Unusual Navigation, Scrolling, Sound/Audio, Responsive e demais padrões relevantes.
+- **Tecnologias:** WebGL, Three.js, GSAP, React, CSS animations, Canvas, Lottie e outras identificadas nos projetos.
+- **Collections/Elements:** repertório temático de componentes e padrões como Hero, Gallery, Menu, Footer, CTA, Loading, Mouse Interaction, Transition, Interaction, Layout, Scroll e UI.
+- **Tendências e diversidade:** comparar projetos de segmentos, épocas, linguagens e tecnologias diferentes; não transformar uma tendência isolada em regra universal.
+
+**Procedimento de pesquisa para cada entrega material:**
+1. Partir do segmento, objetivo, público e jornada reais do cliente.
+2. Explorar mais de uma categoria/coleção e múltiplos projetos relevantes na galeria; não encerrar a pesquisa após abrir um único site.
+3. Selecionar referências por função (ex.: hero, narrativa, produto, menu, galeria, interação, transição, conversão), e não apenas pela aparência geral.
+4. Abrir os sites originais e observar o comportamento real quando acessíveis; distinguir o que foi observado do que é inferido por screenshot, descrição ou tag.
+5. Registrar links e princípios transferíveis, comparar convergências e soluções distintas, e traduzir apenas o que serve à marca e ao negócio em questão.
+6. Não copiar layout, identidade, texto, código, assets, personagem, animação proprietária ou composição final; verificar licenças antes de reutilizar qualquer material.
+
+A quantidade de sites pesquisados deve ser proporcional à complexidade da entrega. O princípio obrigatório é **pesquisa multi-referência**, com variedade suficiente para evitar dependência de um único exemplo e produzir uma direção autoral fundamentada. Awwwards é fonte recorrente de descoberta para portfólios e também para homes, serviços, campanhas, páginas de produto, e-commerce e experiências editoriais.
+
 
 ### 20.8 Gate de experiência
 
