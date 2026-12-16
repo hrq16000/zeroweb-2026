@@ -172,4 +172,16 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(hostDialog).toContain("getGeoForLead");
   });
 
+  test("Delícias da Cami consumes the root locality provider instead of a free-text city/UF input", () => {
+    const deliciasPage = source("src/components/site/DeliciasDaCamiPage.tsx");
+    const deliciasHandoff = source("src/lib/delicias-da-cami-handoff.server.ts");
+    expect(deliciasPage).toContain("<GeoIntelligenceLocationField");
+    expect(deliciasPage).toContain('locationScope="visitor"');
+    expect(deliciasPage).toContain("municipalityIbgeId={deliveryLocation?.id??null}");
+    expect(deliciasPage).not.toContain('value={city} onChange={(event)=>setCity(event.target.value)}');
+    expect(deliciasHandoff).toContain("verifySubmittedGeoIntelligenceLocation");
+    expect(deliciasHandoff).toContain("Selecione uma cidade/UF oficial");
+  });
+
+
 });
