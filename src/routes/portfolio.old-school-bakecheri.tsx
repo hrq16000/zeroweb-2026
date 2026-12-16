@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import { useRef, useState, type FormEvent } from "react";
+import { getOldSchoolOrderContact } from "@/lib/old-school-order-contact.functions";
 import "./old-school-bakecheri.css";
 
 const slug = "old-school-bakecheri";
@@ -13,12 +14,12 @@ const hero = "/images/old-school-bakecheri/garage.webp";
 const social = "https://0web.com.br/images/old-school-bakecheri/social.jpg";
 const instagram = "https://www.instagram.com/old_school_bakecheri/";
 const map = "https://www.google.com/maps/search/?api=1&query=Old+School+Bakecheri+Rua+Silvio+Colle+92+Curitiba";
-const contact = "https://wa.me/5541998560265";
 const choices = ["Bolo caseiro", "Doces artesanais", "Salgados", "Consultar cardápio"] as const;
 type Choice = (typeof choices)[number];
 const crumbs = [{ name: "Início", path: "/" }, { name: "Portfólio", path: "/portfolio" }, { name, path: "/portfolio/" + slug }];
 
 export const Route = createFileRoute("/portfolio/old-school-bakecheri")({
+  loader: () => getOldSchoolOrderContact(),
   head: () => ({
     meta: [
       { title }, { name: "description", content: description }, { name: "robots", content: "index,follow,max-image-preview:large" },
@@ -48,6 +49,7 @@ function OldSchoolPortfolio() {
 }
 
 function OldSchoolPage() {
+  const contact = Route.useLoaderData();
   const [choice, setChoice] = useState<Choice>(choices[0]);
   const [quantity, setQuantity] = useState("1");
   const [note, setNote] = useState("");
