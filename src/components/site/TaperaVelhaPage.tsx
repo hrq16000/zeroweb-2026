@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Flame, Instagram, MapPin, MessageCircle, Pizza, Sparkles, Star } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ExternalLink, Flame, House, Instagram, MapPin, MessageCircle, Pizza, Sparkles, Star, Trees } from "lucide-react";
 import { MotionFirstPaint, MotionReveal } from "@/components/motion";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import "./tapera-velha.css";
@@ -10,6 +10,7 @@ const LEGACY_URL = "https://taperavelha.startlocal.site/";
 const INSTAGRAM_URL = "https://www.instagram.com/pizzariataperavelhaa/";
 const OWNER_URL = "https://www.instagram.com/natalybatistta/";
 const WHATSAPP_URL = "/r/whatsapp/tapera-velha";
+const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386225/tapera-velha-logo.webp";
 
 const COMBOS = [
   { name:"Combo Médio", slices:"6 pedaços", oldPrice:"R$ 79,90", price:"R$ 71,91", description:"Pizza média + broto doce + refrigerante 2L.", image:"https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg" },
@@ -62,7 +63,7 @@ export function TaperaVelhaPage() {
   return <div className="tv-page"><MotionFirstPaint>
     <header className="tv-header">
       <a href="#inicio" className="tv-brand" aria-label="Tapera Velha Pizzaria — início">
-        <PortfolioImage src="/images/tapera-velha/logo.webp" alt="Logotipo Tapera Velha Pizzaria" width={58} height={58}/>
+        <PortfolioImage src={BRAND_LOGO_URL} alt="Logotipo oficial Tapera Velha Pizzaria" width={58} height={58}/>
         <span className="tv-brand-wordmark"><strong>Tapera Velha</strong><small>Pizzaria · desde 2021</small></span>
       </a>
       <nav className="tv-nav" aria-label="Navegação principal"><a href="#combos">Combos</a><a href="#pizzas">Pizzas</a><a href="#a-casa">A casa</a><a href="#localizacao">Localização</a></nav>
@@ -71,7 +72,7 @@ export function TaperaVelhaPage() {
 
     <main id="inicio">
       <section className="tv-masthead" aria-label="Identidade Tapera Velha">
-        <PortfolioImage src="/images/tapera-velha/brand-banner.webp" alt="Tapera Velha Pizzaria — mais que pizza, momentos que ficam" width={1200} height={399} priority sizes="100vw"/>
+        <div className="tv-masthead-brand"><div className="tv-masthead-crest"><Trees size={58}/><House size={44}/></div><PortfolioImage src={BRAND_LOGO_URL} alt="Marca oficial Tapera Velha" width={108} height={108}/><div className="tv-masthead-copy"><strong>Tapera Velha</strong><span>PIZZARIA · DESDE 2021</span><p>Mais que pizza, momentos que ficam.</p></div></div>
         <span className="tv-masthead-caption">Veneza · Fazenda Rio Grande · Paraná</span>
       </section>
 
@@ -87,8 +88,8 @@ export function TaperaVelhaPage() {
           <div className="tv-hero-facts"><span><Flame size={15}/>Desde 2021</span><span><MapPin size={15}/>Fazenda Rio Grande · PR</span><span><Star size={15}/>4,8/5 · 98 avaliações públicas</span></div>
         </div>
         <div className="tv-hero-art">
-          <div className="tv-poster-frame"><PortfolioImage src="/images/tapera-velha/menu-poster.webp" alt="Cartaz original da Tapera Velha com quatro combos promocionais de pizza" width={700} height={1050} sizes="(min-width:900px) 38vw,86vw"/></div>
-          <div className="tv-emblem-stamp"><PortfolioImage src="/images/tapera-velha/emblem.webp" alt="Selo Tapera Velha Restaurante desde 2021" width={500} height={282}/></div>
+          <div className="tv-poster-frame"><div className="tv-promo-poster"><div className="tv-promo-logo"><PortfolioImage src={BRAND_LOGO_URL} alt="Tapera Velha" width={76} height={76}/></div><p className="tv-promo-eyebrow">Pizzaria · Desde 2021</p><h3>Escolha seu tamanho,<em> seu sabor, sua noite!</em></h3><span className="tv-promo-discount">10% DE DESCONTO NOS COMBOS</span>{COMBOS.map(combo=><div className="tv-promo-combo" key={combo.name}><div><b>{combo.name}</b><small>{combo.slices} · Pizza + broto doce + refri 2L</small></div><strong>{combo.price}</strong></div>)}<p className="tv-promo-footer">Qualidade, sabor e tradição em cada mordida.</p></div></div>
+          <div className="tv-emblem-stamp"><PortfolioImage src={BRAND_LOGO_URL} alt="Marca oficial Tapera Velha Pizzaria" width={180} height={180}/></div>
           <span className="tv-art-note">Pizza de verdade,<br/>feita para compartilhar.</span>
         </div>
       </section>
@@ -116,7 +117,7 @@ export function TaperaVelhaPage() {
       </section></MotionReveal>
 
       <MotionReveal variant="up" intensity="BALANCED"><section className="tv-house" id="a-casa">
-        <div className="tv-house-image"><PortfolioImage src="/images/tapera-velha/storefront.webp" alt="Fachada real do Restaurante e Pizzaria Tapera Velha no bairro Veneza" width={900} height={1200} sizes="(min-width:900px) 48vw,100vw"/><span className="tv-photo-caption">A casa Tapera Velha · Veneza</span></div>
+        <div className="tv-house-image"><PortfolioImage src={COMBOS[2].image} alt="Pizza do cardápio oficial da Tapera Velha" width={900} height={1200} sizes="(min-width:900px) 48vw,100vw"/><span className="tv-photo-caption">Pizza Tapera Velha · Veneza</span></div>
         <div className="tv-house-copy"><p className="tv-kicker">Uma história que continua</p><h2>Tem lugar que vira parte da sua história.</h2>
           <p>A Tapera Velha está no bairro Veneza, em Fazenda Rio Grande. Uma marca construída desde 2021, com identidade própria, sabor e a vontade de reunir pessoas em volta da mesa.</p>
           <p>A fachada também divulga buffet livre e marmitex. Para saber o que está disponível hoje, consulte diretamente a equipe antes de sair ou fazer seu pedido.</p>
@@ -143,7 +144,7 @@ export function TaperaVelhaPage() {
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="tv-button tv-button-primary">Abrir localização <MapPin size={17}/></a>
           <div className="tv-social-links"><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> @pizzariataperavelhaa</a><a href={OWNER_URL} target="_blank" rel="noopener noreferrer">Responsável: @natalybatistta</a></div>
         </div>
-        <div className="tv-location-card"><PortfolioImage src="/images/tapera-velha/emblem.webp" alt="Selo original Tapera Velha Restaurante desde 2021" width={500} height={282}/><span className="tv-location-rule"/><strong>Tapera Velha Pizzaria</strong><small>Mais que pizza, momentos que ficam.</small>
+        <div className="tv-location-card"><PortfolioImage src={BRAND_LOGO_URL} alt="Marca oficial Tapera Velha Restaurante desde 2021" width={180} height={180}/><span className="tv-location-rule"/><strong>Tapera Velha Pizzaria</strong><small>Mais que pizza, momentos que ficam.</small>
           <a href={LEGACY_URL} target="_blank" rel="noopener noreferrer">Site complementar <ExternalLink size={13}/></a><OrderLink className="tv-text-link">Cardápio e pedidos <ArrowUpRight size={15}/></OrderLink>
         </div>
       </section></MotionReveal>
@@ -153,7 +154,7 @@ export function TaperaVelhaPage() {
         <div className="tv-faq-list">{FAQS.map(([question,answer])=><details key={question}><summary>{question}<ArrowDownRight size={17}/></summary><p>{answer}</p></details>)}</div>
       </section></MotionReveal>
 
-      <section className="tv-last-call"><div className="tv-last-emblem"><PortfolioImage src="/images/tapera-velha/emblem.webp" alt="Tapera Velha Restaurante" width={500} height={282}/></div>
+      <section className="tv-last-call"><div className="tv-last-emblem"><PortfolioImage src={BRAND_LOGO_URL} alt="Tapera Velha Restaurante" width={180} height={180}/></div>
         <p className="tv-kicker">Sabor e qualidade que marcam</p><h2>Escolha seu tamanho.<br/><em>Seu sabor. Sua noite.</em></h2>
         <p>Pizza de verdade, feita com ingredientes selecionados e muito amor em cada fatia.</p>
         <div className="tv-last-actions"><OrderLink className="tv-button tv-button-primary">Pedir pelo cardápio <ArrowUpRight size={17}/></OrderLink><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="tv-button tv-button-outline"><MessageCircle size={16}/>WhatsApp</a></div>
