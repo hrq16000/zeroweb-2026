@@ -243,7 +243,6 @@ A simulação deve ser tecnicamente honesta: só chamar de física/simulação f
 - Conteúdo essencial permanece no DOM/SSR, indexável e legível sem animação; movimento nunca substitui texto, H1, links ou dados estruturados.
 - Oferecer fallback 2D/estático para WebGL e dispositivos incompatíveis.
 - Medir LCP, CLS, INP, peso de mídia, JavaScript, fluidez, memória e consumo de bateria contra a baseline real; não declarar desempenho aprovado sem medição.
-- Áudio é opcional e subordinado à política específica da página e às permissões do navegador; nunca é requisito para entender ou concluir a jornada.
 
 ### 20.7 Referências incorporadas — uso por princípio
 
