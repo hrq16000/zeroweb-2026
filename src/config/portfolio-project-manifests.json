@@ -3500,7 +3500,7 @@
         "funnel": "complete",
         "cover": "complete",
         "qa": "complete",
-        "publish": "in_progress"
+        "publish": "complete"
       },
       "compositionContract": 2,
       "individualSiteContract": {
