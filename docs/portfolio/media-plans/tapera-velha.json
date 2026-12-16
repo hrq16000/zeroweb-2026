@@ -1,0 +1,55 @@
+{
+  "slug": "tapera-velha",
+  "policy": "Mídia oficial publicada em CDN; imagens de produto carregadas do cardápio oficial Saipos. Materiais enviados pelo operador foram usados como referência de identidade e conteúdo.",
+  "assets": [
+    {
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "source": "OFFICIAL_CLIENT_SITE",
+      "role": "logo oficial, cabeçalho, selo e social preview"
+    },
+    {
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1dc5cf5f640c4f1c9590e7b28b51a9b6.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de combo"
+    },
+    {
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1c0ae909ab4e4e99c1e004e4bc5e44ea.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza"
+    },
+    {
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/b94ebfcee78dfeb5d25fac73336cd05e.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza grande"
+    },
+    {
+      "url": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/be437b9d30de6d5aa9c3c49f36ece9fc.jpeg",
+      "source": "OFFICIAL_SAIPOS_MENU",
+      "role": "imagem de pizza Big"
+    }
+  ],
+  "ownerSuppliedReferences": [
+    {
+      "asset": "logo circular",
+      "usage": "logo original reproduzido a partir do site oficial"
+    },
+    {
+      "asset": "banner casa/pinheiros",
+      "usage": "direção de arte do masthead editorial"
+    },
+    {
+      "asset": "pôster promocional",
+      "usage": "ofertas e preços transcritos para composição HTML acessível"
+    },
+    {
+      "asset": "fachada",
+      "usage": "referência de identidade e endereço; não apresentada como fotografia hospedada"
+    },
+    {
+      "asset": "selo restaurante",
+      "usage": "direção de arte da identidade"
+    }
+  ],
+  "responsive": "390/768/1440; PortfolioImage; lazy loading abaixo da dobra; logo prioritário.",
+  "rights": "Logo hospedado no site complementar oficial do cliente; imagens de produtos do cardápio Saipos; materiais de marca enviados pelo operador."
+}
