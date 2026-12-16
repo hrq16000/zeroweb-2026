@@ -56,8 +56,8 @@ Famílias, anfitriões e organizadores de aniversários, reuniões e comemoraç�
 - avaliações, horários e redes adicionais: NOT_APPLICABLE; não foram comprovados.
 
 ## Identidade complementar
-- O lettering fornecido foi preservado como referência principal.
-- Símbolo e lockup vetoriais complementares criados pela 0WEB; conceito pendente de aprovação da cliente.
+- O arquivo de lettering fornecido permanece preservado como referência.
+- Símbolo e lockup vetoriais autorais propostos pela 0WEB; não representam marca oficial até aprovação da cliente.
 
 ## Experience engine
 - Primary: catálogo de combos e pedido assistido.
