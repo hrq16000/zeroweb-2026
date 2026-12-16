@@ -1,11 +1,8 @@
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   ChevronDown,
   Flame,
-  Flower2,
-  IceCreamBowl,
   MapPin,
   MessageCircle,
   Sparkles,
@@ -13,7 +10,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useAdaptiveScrollMotion } from "@/components/motion/use-adaptive-scroll-motion";
-import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import type { PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
 import "./garagem-girassol.css";
@@ -351,13 +347,6 @@ export function GaragemGirassolPage() {
         </section>
       </main>
 
-      <div className="gg-floater">
-        <CTA>Consultar opções</CTA>
-      </div>
-      <footer className="gg-footer">
-        <span>GARAGEM <i>&</i> GIRASSOL · SÃO JOSÉ DOS PINHAIS</span>
-        <PortfolioHostCredit linkClassName="gg-credit-link" />
-      </footer>
     </div>
   );
 }
