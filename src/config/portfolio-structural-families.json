@@ -83,6 +83,11 @@
       "id": "local-narrative",
       "label": "Narrativo/local",
       "notes": "Bairro, região e presença física abrem a narrativa."
+    },
+    {
+      "id": "poster-led",
+      "label": "Poster-led",
+      "notes": "Cartaz original de produto ou combo como âncora visual dominante, com narrativa e chamada editorial próprias."
     }
   ],
   "sectionRhythms": [
