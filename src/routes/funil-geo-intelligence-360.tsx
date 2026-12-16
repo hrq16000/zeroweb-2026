@@ -406,7 +406,11 @@ function GeoIntelligenceFunnelPage() {
                             city: municipality?.city ?? "",
                             state: municipality?.state ?? "",
                             municipalityIbgeId: municipality?.id ?? null,
-                            locationSource: municipality?.source ?? "",
+                            // For the business funnel, a manual pick from the official list
+                            // is IBGE-verified; typed text has no municipality ID.
+                            locationSource: municipality?.source === "manual" && municipality.id
+                              ? "ibge"
+                              : municipality?.source ?? "",
                           }))}
                         />
                         <label className={labelClass} htmlFor="geo-coverage">

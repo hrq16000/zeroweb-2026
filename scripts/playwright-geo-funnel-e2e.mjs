@@ -154,7 +154,22 @@ try {
   await submit.click();
   await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
 
-  await page.locator("#geo-question").fill("Quem oferece consultoria especializada em Curitiba?");
+  // Also advance with a different official municipality, without reverting to GeoIP.
+  await page.getByRole("button", { name: "Voltar", exact: true }).click();
+  await checkStepFocus("geo-city");
+  await page.locator("#geo-city").fill("São Paulo");
+  await page.getByRole("option", { name: "São Paulo/SP", exact: true }).click();
+  await page.waitForFunction(
+    () => document.querySelector("#geo-city")?.getAttribute("data-location-source") === "ibge" &&
+      document.querySelector("#geo-city")?.getAttribute("data-municipality-ibge-id") === "3550308",
+    undefined,
+    { timeout: 5000 },
+  );
+  assert.equal(await page.locator("#geo-city").inputValue(), "São Paulo/SP");
+  await submit.click();
+  await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
+
+  await page.locator("#geo-question").fill("Quem oferece consultoria especializada em São Paulo?");
   await page.locator("#geo-objective").selectOption({ index: 0 });
   await submit.click();
   await page.getByText(/ETAPA 4 DE 4/).waitFor({ state: "visible" });
