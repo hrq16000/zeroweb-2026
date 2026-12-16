@@ -1674,24 +1674,26 @@
         "rústico",
         "acolhedor",
         "familiar",
-        "artesanal"
+        "artesanal",
+        "caseiro"
       ],
-      "visualConcept": "Casa de madeira entre pinheiros, noite de pizza e letreiros em cobre; marca original guia o contraste entre papel creme e carvão.",
+      "visualConcept": "Casa entre pinheiros, noite de pizza e almoço de comida caseira; letreiros em cobre, carvão e papel creme conectam pizzaria e restaurante sem apagar as duas frentes.",
       "heroComposition": "masthead-editorial-tipografico-com-poster-promocional-html",
       "sectionRhythm": [
         "masthead-editorial",
         "hero-poster-promocional",
-        "ledger-de-combos",
-        "prateleira-de-tamanhos",
+        "combos-pizza",
+        "tamanhos-pizza",
+        "restaurante-almoco",
+        "bebidas",
         "historia-da-casa",
-        "painel-claro-de-bebidas",
         "localizacao",
         "faq",
         "fechamento-de-marca"
       ],
       "typographicCharacter": "Playfair Display editorial para narrativa, Oswald condensada para preços e etiquetas, DM Sans para leitura.",
       "colorBehavior": "Carvão profundo, creme envelhecido, cobre e âmbar; contraste de preço em laranja quente.",
-      "imageDirection": "Logo oficial hospedado em Cloudinary; fotografias de produtos do cardápio Saipos; banner, pôster e fachada enviados pelo operador orientam a composição.",
+      "imageDirection": "Logo oficial hospedado em Cloudinary; fotografias de produtos do cardápio Saipos; banner, pôster, selo e fachada enviados pelo operador orientam a composição.",
       "signatureElement": "Pôster de combos recriado como HTML acessível, identidade circular e fotografia de produto do cardápio oficial.",
       "logoStatus": "OFFICIAL_BRAND_ASSET",
       "coverStatus": "BRAND_COMPOSITION",
@@ -1706,7 +1708,7 @@
       "identityStatus": "OFFICIAL_IDENTITY_PRESERVED",
       "logoFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
       "socialFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
-      "identityNote": "Logo oficial disponível no site complementar do cliente; banner, pôster promocional, fachada e selo enviados pelo operador foram analisados como referências. Ofertas e dados do cartaz foram reproduzidos em HTML."
+      "identityNote": "Identidade única Tapera Velha, com duas frentes comerciais explícitas: restaurante de almoço e pizzaria. Logo oficial do site complementar; pôster e demais imagens fornecidos pelo operador orientaram a direção de arte e as ofertas reproduzidas em HTML."
     }
   }
 }

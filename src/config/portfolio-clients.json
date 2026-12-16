@@ -1616,7 +1616,7 @@
   {
     "clientKey": "tapera-velha",
     "slug": "tapera-velha",
-    "siteName": "Tapera Velha Pizzaria",
+    "siteName": "Tapera Velha Restaurante & Pizzaria",
     "routeFile": "src/routes/portfolio.$slug.tsx",
     "componentFile": "src/components/site/TaperaVelhaPage.tsx",
     "ctaMode": "order",
@@ -1633,6 +1633,12 @@
       "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
       "source": "Logo, banner, pôster de combos, fachada, endereço e canais enviados pelo operador em 16/12/2026; cardápio Saipos consultado.",
       "reference": "docs/portfolio/enrichment/tapera-velha.json"
-    }
+    },
+    "businessType": "restaurant_and_pizzeria",
+    "serviceLines": [
+      "pizzaria e pedidos Saipos",
+      "marmitex e feijoada no almoço",
+      "buffet por quilo e buffet livre"
+    ]
   }
 ]
