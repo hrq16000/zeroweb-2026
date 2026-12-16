@@ -17,6 +17,8 @@ A página de apresentação da marca pode existir no mesmo domínio; não substi
 
 ## 1. Referência principal — PDV Slim / Juma Pizzaria
 
+Registro institucional ampliado e matriz de compatibilidade: [PDVSLIM_JUMA_STOREFRONT_REFERENCE_2026-12-15.md](./research/PDVSLIM_JUMA_STOREFRONT_REFERENCE_2026-12-15.md). A nota é aditiva e preserva explicitamente os limites de evidência da inspeção.
+
 Referências fornecidas pelo responsável:
 - Loja pública: https://pdvslim.com.br/loja/jumapizzaria
 - Oferta comercial do sistema: https://pdvslim.com.br/
