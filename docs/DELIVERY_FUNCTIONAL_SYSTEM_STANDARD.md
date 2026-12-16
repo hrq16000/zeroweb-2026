@@ -1,7 +1,7 @@
 # 0WEB — DELIVERY FUNCTIONAL SYSTEM STANDARD
 
-**Status:** CANONICAL_REQUIREMENTS / DOCUMENTATION_INTEGRATION_R8 / IMPLEMENTATION_PENDING  
-**Versão:** 0.1 · **Data:** 2026-11-01  
+**Status:** CANONICAL_REQUIREMENTS / DOCUMENTATION_INTEGRATION_R9 / REFERENCE_CORPUS_CAPTURED / TRANSACTIONAL_IMPLEMENTATION_PENDING  
+**Versão:** 0.1 · **Data:** 2026-12-15  
 **Escopo:** novos projetos de delivery em `/portfolio/:slug`, suas lojas operacionais, domínios próprios e eventuais aplicações SaaS de restaurantes.  
 **Não altera:** a loja `/servicos` da 0WEB, os projetos legados, sua identidade visual, dados, DNS, funis existentes ou o motor administrativo institucional.
 
@@ -17,12 +17,14 @@ A página de apresentação da marca pode existir no mesmo domínio; não substi
 
 ## 1. Referência principal — PDV Slim / Juma Pizzaria
 
+Registro institucional ampliado e matriz de compatibilidade: [PDVSLIM_JUMA_STOREFRONT_REFERENCE_2026-12-15.md](./research/PDVSLIM_JUMA_STOREFRONT_REFERENCE_2026-12-15.md). A nota é aditiva e preserva explicitamente os limites de evidência da inspeção.
+
 Referências fornecidas pelo responsável:
 - Loja pública: https://pdvslim.com.br/loja/jumapizzaria
 - Oferta comercial do sistema: https://pdvslim.com.br/
 - Autenticação da plataforma: https://pdvslim.com.br/auth
 
-**Regra de evidência.** Em 2026-11-01 a página pública de Juma respondeu pelo navegador de busca, mas o HTML acessível à inspeção textual não expôs os controles dinâmicos, o cardápio, regras de seleção ou checkout. Portanto **não foram verificados** visualmente o montador de pizza, os estados do carrinho, as taxas, os pagamentos ou a conclusão de pedido dessa loja específica. Todos esses itens abaixo são **requisitos-alvo da 0WEB**, e não afirmações de que Juma os implemente da mesma maneira. A inspeção interativa posterior deve registrar captura de telas e evidência por etapa, sem realizar compra real não autorizada.
+**Regra de evidência.** Em 15/12/2026 o responsável forneceu um snapshot HTML/DOM da loja pública, que foi inspecionado. Ele mostra a identidade da loja, consentimento de cookies, seleção de entrega (“Entrega no endereço informado” / “Trocar”), categorias, cards com mídia/nome/preço, combos, uma chamada promocional e navegação inferior para Cardápio/Carrinho/Pedidos/Perfil. Isso comprova conteúdo visível no snapshot, não a execução dos controles. **Não foi observado estado de loja fechada** nessa captura. Não houve clique, teste de JavaScript, screenshot, autenticação nem pedido real. Portanto não foram verificados variantes, persistência do carrinho, validação de endereço, cálculo de frete, checkout, pagamento, confirmação de pedido ou operação interna. Os requisitos-alvo abaixo são requisitos da 0WEB, não afirmações de que Juma os implemente da mesma maneira.
 
 A apresentação pública do PDV Slim **declara** gestão integrada de pedidos, mesas/balcão/delivery, tela de cozinha (KDS), caixa, estoque, relatórios, permissões, aprovação/auditoria, multi-loja e PWA. São capacidades anunciadas pela referência, **não verificadas no ambiente autenticado**. Não assumir equivalência técnica nem copiar interface.
 
@@ -230,3 +232,38 @@ Playbook definitivo: [DELIVERY_PROJECT_ONBOARDING_PLAYBOOK.md](./DELIVERY_PROJEC
 A Rodada 8 integra as especificações R1–R7 no `AGENTS.md`, no skill router, na orquestração, no lifecycle de portfolio e na arquitetura de funis. O scaffold existente admite `--delivery-transactional` apenas para gerar `docs/portfolio/delivery-readiness/<slug>.json` com 17 itens `NOT_EXECUTED`, sem credencial, `storeId` inventado, checkout, publicação ou ativação de pedidos. O comportamento padrão do scaffold e as rotas existentes continuam protegidos.
 
 **Estado de conclusão:** `DOCUMENTATION_AND_GOVERNANCE_COMPLETE` somente após R8 integrada e checks aprovados. Estado distinto do produto: `TRANSACTIONAL_DELIVERY_IMPLEMENTATION_PENDING`; nenhum projeto delivery novo deve ser classificado `DELIVERY_READY=PASS` antes de backend, banco, autenticação, pagamentos e operação reais, com CI e smoke comprovados. A inspeção interativa da referência Juma permanece sem evidência; não simular essa verificação nem copiar implementação de terceiros.
+
+
+## 19. Referência storefront — PDV Slim / Juma Pizzaria (R9)
+
+A referência pública solicitada foi registrada no corpus
+[PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md),
+com entrada no [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md) e
+na biblioteca estruturada de padrões compatíveis.
+
+**Evidência visível no snapshot HTML/DOM fornecido pelo operador em 15/12/2026:**
+- consentimento de cookies necessários e analíticos, com recusa/aceite;
+- seleção “Entrega no endereço informado” e ação “Trocar”;
+- categorias Todos, Mais Vendidas, Combos, Pizzas, Queridinhas e Bebidas;
+- cards com imagem, nome, descrição quando disponível e preço;
+- seção de combos com composição resumida;
+- chamada promocional de brinde com condição textual de pedido mínimo;
+- navegação inferior Cardápio, Carrinho, Pedidos e Perfil.
+
+**Não observado:** estado de loja fechada, envio adiado, comportamento de clique,
+persistência do carrinho, variantes, checkout, pagamento, taxa de entrega, tracking,
+KDS, estoque ou painel administrativo. Motion e responsividade também não foram
+inspecionados interativamente. Conteúdo visível no snapshot não comprova operação.
+
+**Aplicação universal:** considerar a gramática de catálogo, pacotes, disponibilidade,
+contexto de atendimento e continuidade em alimentação, varejo, serviços,
+agendamentos, locações, eventos e B2B quando a intenção do usuário for compatível.
+Substituir produto por serviço, escopo, horário, pacote, reserva ou cotação conforme
+o domínio. Não impor checkout a páginas editoriais nem copiar identidade, layout,
+código, textos, imagens ou preços.
+
+**Estado da implementação Delícias da Cami:** catálogo com comanda assistida,
+subtotal recalculado no servidor e handoff consentido para WhatsApp. Não é PDV
+transacional nem DELIVERY_READY=PASS: não possui pagamento online, estoque,
+fila durável, painel de cozinha ou persistência central. Os marcos P3–P6 do tracker
+permanecem separados e pendentes.

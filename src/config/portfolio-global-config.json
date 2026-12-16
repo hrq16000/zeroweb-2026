@@ -1645,6 +1645,27 @@
       "contactFloating": {
         "enabled": false
       }
+    },
+    "delicias-da-cami": {
+      "shareButton": {
+        "position": "top-right",
+        "variant": "light",
+        "label": "Compartilhar cardápio"
+      },
+      "contactFloating": {
+        "enabled": false,
+        "label": "Montar encomenda",
+        "theme": "gold",
+        "studioName": "Delícias da Cami",
+        "recipientName": "Delícias da Cami",
+        "mode": "proposal"
+      },
+      "footer": {
+        "enabled": true,
+        "hostCredit": true,
+        "showYear": true,
+        "variant": "dark"
+      }
     }
   }
 }

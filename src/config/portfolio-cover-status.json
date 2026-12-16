@@ -2,13 +2,13 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "summary": {
-    "total": 111,
-    "valid": 54,
+    "total": 112,
+    "valid": 55,
     "pending": 57,
     "byStatus": {
-      "VALID": 54,
+      "VALID": 55,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
@@ -382,6 +382,19 @@
       "cardValid": false,
       "businessName": "Cris Presentes · Colônia Rio Grande",
       "segment": "comercios"
+    },
+    {
+      "slug": "delicias-da-cami",
+      "asset": "public/images/delicias-da-cami/cover.svg",
+      "catalogImage": "/images/delicias-da-cami/cover.svg",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "0WEB_AUTHORED",
+      "reviewedAt": "2026-12-15",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "Delícias da Cami",
+      "segment": "restaurantes"
     },
     {
       "slug": "denise-gomes-psicologa",

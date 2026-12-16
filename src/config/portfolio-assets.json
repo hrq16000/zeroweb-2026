@@ -1380,6 +1380,21 @@
         "delayMs": 6000,
         "autoDismissMs": 6000
       }
+    },
+    "delicias-da-cami": {
+      "icon": "/images/delicias-da-cami/icon.webp",
+      "socialImage": "/images/delicias-da-cami/social.jpg",
+      "socialVersion": "20261215",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "Cardápio de encomendas",
+        "title": "Monte sua encomenda",
+        "description": "Escolha combos de doces, salgados e tortas e revise sua solicitação antes de enviar.",
+        "ctaLabel": "Ver cardápio",
+        "ctaHref": "#cardapio"
+      },
+      "logo": "/images/delicias-da-cami/logo-light.webp",
+      "logoLight": "/images/delicias-da-cami/logo-light.webp"
     }
   }
 }

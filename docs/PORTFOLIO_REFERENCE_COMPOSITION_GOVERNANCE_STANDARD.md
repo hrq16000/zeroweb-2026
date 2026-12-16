@@ -538,3 +538,31 @@ If removing logo, brand name, colors, copy and photography still leaves substant
 **Cinematic Interaction 360° defines the expected depth of craft and capability — not a uniform aesthetic.** One project may be cinematic 3D; another may be typographic, editorial, minimal, photographic, experimental, tactile, product-led or deliberately quiet. The client's identity and purpose determine the visual universe.
 
 This rule applies to every portfolio and to all public homes, service pages, campaigns, landing pages, product pages and editorial experiences. It does not authorize redesigning existing approved pages automatically.
+
+## 16. Commerce storefront reference — PDV Slim / Juma Pizzaria
+
+The Juma Pizzaria storefront is catalogued as a reusable `COMPOSITION_REFERENCE`
+in `src/config/portfolio-reference-pattern-library.json`, with its evidence
+ledger in [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md) and
+the [dedicated corpus](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md).
+
+The operator-supplied HTML/DOM snapshot visibly confirms cookie consent,
+delivery-destination selection, category navigation, product cards with media
+and prices, combo composition, a promotional gift-threshold message, and
+navigation for menu/cart/orders/profile. It does **not** show a closed-store
+state. Click behavior, cart persistence, checkout, payment, inventory, order
+tracking, KDS, back office, responsiveness and motion remain unverified.
+
+Use the observed grammar when a project genuinely needs product/service
+discovery, category filtering, bundles, price comparison, fulfillment context,
+availability communication or an order/reservation handoff. Compatible domains
+include food, retail, service catalogues, bookings, rentals, events and B2B
+quotations.
+
+This reference is universal as a **consideration source**, not a mandatory
+template. Every 0WEB project must consider compatible capabilities and record
+`USE`, `ADAPT`, `REJECT` or `NOT_APPLICABLE`; activation depends on the
+actual user intent, segment, verified facts and operational source of truth.
+A static portfolio, editorial page or lead campaign must not receive a cart
+merely because the pattern exists. Keep every site's silhouette, brand, media,
+copy and interaction specific.
