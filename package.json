@@ -11,7 +11,7 @@
     "check:portfolio-blueprints": "bun scripts/validate-portfolio-blueprints.ts",
     "prebuild": "echo 'Temporary preview build: readiness gates intentionally skipped; not for production'",
     "breadcrumbs:validate": "node scripts/validate-breadcrumbs.mjs",
-    "build": "node scripts/sync-portfolio-quiz-configs.mjs && node scripts/generate-portfolio-identity-assets.mjs && node scripts/generate-social-jpg.mjs && node scripts/prepare-vercel-mcp-runtime.mjs && NODE_OPTIONS=--max-old-space-size=6144 vite build",
+    "build": "node scripts/sync-portfolio-quiz-configs.mjs && node scripts/generate-portfolio-identity-assets.mjs && node scripts/generate-social-jpg.mjs && node scripts/prepare-vercel-mcp-runtime.mjs && NODE_OPTIONS=--max-old-space-size=6144 vite build && bunx playwright install --with-deps chromium && VISUAL_ONLY=tapera-velha VISUAL_VIEWPORTS=desktop:1440x900,tablet:768x1024,mobile:390x844 VISUAL_READ_ONLY=1 node scripts/ci-with-prod-preview.mjs -- bash -lc 'node scripts/audit-portfolio-visual-runtime.mjs --base=\"$BASE_URL\" --slug=tapera-velha --shots && node scripts/playwright-visual-regression.mjs --update && node scripts/playwright-tapera-no-brand.mjs' && node scripts/render-tapera-qa-gallery.mjs && NODE_OPTIONS=--max-old-space-size=6144 vite build",
     "build:dev": "bun run generate:portfolio-perf-images && node scripts/generate-presenca-web-og.mjs && node scripts/generate-social-jpg.mjs && NODE_OPTIONS=--max-old-space-size=4096 vite build --mode development && bun run postbuild",
     "routes:validate": "node scripts/validate-route-files.mjs",
     "validate:brand-integrity": "node scripts/validate-brand-integrity.mjs",
