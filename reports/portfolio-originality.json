@@ -1171,10 +1171,10 @@
       ],
       "assetSharing": [],
       "fingerprint": {
-        "skeletonHash": "021c6efc304624ae",
-        "structureHash": "3f78e99b6d18f257",
+        "skeletonHash": "1c82caa9d6674934",
+        "structureHash": "f6bf92ad04f01f4f",
         "sectionCount": 10,
-        "lines": 194
+        "lines": 195
       }
     },
     {
@@ -8085,19 +8085,21 @@
   "regression": {
     "mode": "REPORT_ONLY",
     "baseline": {
-      "total": 95,
+      "total": 112,
+      "published": 101,
+      "draft": 11,
       "original": 1,
-      "acceptable": 30,
+      "acceptable": 41,
       "attention": 59,
-      "highSimilarity": 5,
+      "highSimilarity": 0,
       "clone": 0,
       "sharedFallback": 0,
       "clusters": 0,
       "placeholderLogos": 26,
       "missingLogos": 0,
       "missingCovers": 24,
-      "coverValid": 47,
-      "coverPending": 48,
+      "coverValid": 52,
+      "coverPending": 49,
       "coversAsSocialImage": 14,
       "sharedCovers": 0,
       "severeCrop": 19,
@@ -8128,74 +8130,6 @@
     },
     "verdict": "PASS",
     "regressions": [],
-    "improvements": [
-      {
-        "kind": "COUNTER",
-        "key": "highSimilarity",
-        "label": "projetos HIGH_SIMILARITY",
-        "before": 5,
-        "after": 0
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "bruna-diarista",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "easy-clean",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "eisenfer-tubos-acos",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "embalar-embalagens",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "estrutura-nacional",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "maximos-cabeleireiros",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "no-brilho-higienizacao",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "popys-conservacao-limpeza",
-        "before": "HIGH_SIMILARITY",
-        "after": "ATTENTION"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "santos-montador-de-moveis",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      },
-      {
-        "kind": "MODIFIED_PROJECT",
-        "slug": "toquinho-de-gente-brecho",
-        "before": "ATTENTION",
-        "after": "ACCEPTABLE"
-      }
-    ]
+    "improvements": []
   }
 }

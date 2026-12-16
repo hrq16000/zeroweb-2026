@@ -193,15 +193,4 @@ Veredito: **PASS**
 
 Nenhuma regressão em relação à baseline.
 
-Melhorias:
-- {"kind":"COUNTER","key":"highSimilarity","label":"projetos HIGH_SIMILARITY","before":5,"after":0}
-- {"kind":"MODIFIED_PROJECT","slug":"bruna-diarista","before":"HIGH_SIMILARITY","after":"ATTENTION"}
-- {"kind":"MODIFIED_PROJECT","slug":"easy-clean","before":"HIGH_SIMILARITY","after":"ATTENTION"}
-- {"kind":"MODIFIED_PROJECT","slug":"eisenfer-tubos-acos","before":"ATTENTION","after":"ACCEPTABLE"}
-- {"kind":"MODIFIED_PROJECT","slug":"embalar-embalagens","before":"HIGH_SIMILARITY","after":"ATTENTION"}
-- {"kind":"MODIFIED_PROJECT","slug":"estrutura-nacional","before":"ATTENTION","after":"ACCEPTABLE"}
-- {"kind":"MODIFIED_PROJECT","slug":"maximos-cabeleireiros","before":"HIGH_SIMILARITY","after":"ATTENTION"}
-- {"kind":"MODIFIED_PROJECT","slug":"no-brilho-higienizacao","before":"ATTENTION","after":"ACCEPTABLE"}
-- {"kind":"MODIFIED_PROJECT","slug":"popys-conservacao-limpeza","before":"HIGH_SIMILARITY","after":"ATTENTION"}
-- {"kind":"MODIFIED_PROJECT","slug":"santos-montador-de-moveis","before":"ATTENTION","after":"ACCEPTABLE"}
-- {"kind":"MODIFIED_PROJECT","slug":"toquinho-de-gente-brecho","before":"ATTENTION","after":"ACCEPTABLE"}
+
