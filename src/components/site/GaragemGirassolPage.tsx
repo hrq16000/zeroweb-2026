@@ -9,7 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { useAdaptiveScrollMotion } from "@/components/motion/use-adaptive-scroll-motion";
+import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import type { PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
 import "./garagem-girassol.css";
