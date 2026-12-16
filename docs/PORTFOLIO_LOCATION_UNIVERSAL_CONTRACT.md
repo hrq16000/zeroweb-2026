@@ -50,7 +50,7 @@ A divisão de responsabilidade é:
 - **0WEB:** detecção GeoIP no próprio request, contexto global e formulários consumidores.
 - **Demais portais:** conectores próprios por stack, usando o mesmo contrato; sem recriar o motor nem compartilhar bancos de domínio.
 
-O conector 0WEB proposto em `ECOSSISTEMA-CORE-PLUGIN-20261215-R1` está na PR #665. A flag continua desligada até cadastro do portal, provisionamento de credenciais server-side e smoke autenticado. Até essa ativação, o 0WEB mantém o resolvedor IBGE local validado como fallback e fonte operacional.
+O conector 0WEB server-only foi integrado à MAIN pela PR #665. A flag `CORE_LOCATION_ENABLED` continua desligada até cadastro do portal, provisionamento da credencial própria no ambiente server-side e smoke autenticado. Até essa ativação, o 0WEB mantém o resolvedor IBGE local validado como fallback operacional.
 
 O portal envia ao Core somente município e UF. Nunca envia IP, coordenadas, bairro, rua, número, CEP, nome, telefone, lead, pedido ou descrição de atendimento. A credencial do Core não é a credencial do Gateway da EncontreUm Platform.
 
