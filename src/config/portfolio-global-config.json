@@ -1675,9 +1675,6 @@
       },
       "footer": {
         "variant": "dark"
-      },
-      "shareButton": {
-        "enabled": false
       }
     }
   }
