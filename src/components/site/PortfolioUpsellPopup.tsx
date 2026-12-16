@@ -321,10 +321,10 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
               setVisible(true);
               track("popup_view", { ...trackingBase, trigger: "widget" });
             }}
-            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex flex-col items-center gap-1 rounded-r-xl border border-l-0 border-primary/30 bg-background/95 px-2.5 py-3 text-primary shadow-xl backdrop-blur transition hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span className="text-[9px] font-black tracking-[.14em]">0WEB</span>
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="text-[8px] font-black tracking-[.08em]" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>0WEB</span>
           </button>
         ) : null}
       </>

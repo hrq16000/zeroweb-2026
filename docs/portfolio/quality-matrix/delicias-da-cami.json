@@ -18,8 +18,8 @@
       "notes": "As cinco artes originais aparecem na página; logo derivado e capa vetorial editorial locais."
     },
     "VISUAL_COMPOSITION": {
-      "status": "WARNING",
-      "notes": "Composição autoral verificada em código; capturas reais do shell 1440/768/390 pendentes."
+      "status": "PASS",
+      "notes": "Capturas 1440/768/390 inspecionadas; removido bloco genérico duplicado, rodapé harmonizado, share reposicionado e cabeçalho tablet simplificado."
     },
     "ORIGINALITY": {
       "status": "PASS",
@@ -31,31 +31,31 @@
     },
     "SEO": {
       "status": "WARNING",
-      "notes": "Canonical, robots, Open Graph e JSON-LD configurados; validar host público após merge."
+      "notes": "Canonical, robots index/follow, Open Graph e JSON-LD configurados; validar resposta do host público e sitemap após merge."
     },
     "CONVERSION": {
       "status": "WARNING",
-      "notes": "Carrinho, subtotal, modalidade, consentimento e handoff server-side implementados; teste de navegador e confirmação do WhatsApp pendentes."
+      "notes": "Carrinho, subtotal autoritativo, modalidade, consentimento e handoff server-side implementados; E2E final e validação do destino WhatsApp aguardam CI pós-merge."
     },
     "PROOF": {
       "status": "PASS",
-      "notes": "Sem depoimentos ou avaliações fictícias; somente dados e artes fornecidos ou diretório citado."
+      "notes": "Sem depoimentos ou avaliações fictícias; cinco artes originais, cardápio, preços e processo de encomenda são evidências fornecidas/confirmadas."
     },
     "RESPONSIVENESS": {
-      "status": "WARNING",
-      "notes": "Breakpoints e dialog mobile implementados; baseline real ainda não inspecionada."
+      "status": "PASS",
+      "notes": "Capturas reais em 390, 768 e 1440 px; mobile em coluna, tablet simplificado, sem regressão estrutural visível."
     },
     "PERFORMANCE": {
       "status": "WARNING",
-      "notes": "Imagens WebP/Cloudinary e CSS sem biblioteca de motion adicional; Lighthouse do release pendente."
+      "notes": "Imagens WebP/Cloudinary e CSS nativo; Lighthouse final do release aguarda gate pós-merge."
     },
     "ACCESSIBILITY": {
       "status": "WARNING",
-      "notes": "Labels, estados de formulário, foco e reduced-motion implementados; axe/E2E do shell pendentes."
+      "notes": "Labels, foco e reduced-motion implementados; resultado axe/E2E do release aguarda gate pós-merge."
     },
     "QA": {
       "status": "WARNING",
-      "notes": "Contrato estático documentado; CI, E2E e visual QA ainda em execução."
+      "notes": "Capturas e revisão visual PASS; CI completo, Lighthouse, funis e axe aguardam gate pós-merge."
     },
     "CONTENT_DEPTH": {
       "status": "PASS",
@@ -86,8 +86,8 @@
       "notes": "Seleção, quantidade, subtotal, dados mínimos, revisão, consentimento e WhatsApp."
     },
     "MOTION_DESIGN": {
-      "status": "WARNING",
-      "notes": "CSS reveal, feedback e reduced-motion implementados; inspeção visual do shell pendente."
+      "status": "PASS",
+      "notes": "Assinatura de cartazes, reveals, feedback contextual e reduced-motion revisados; no-brand estrutural preserva hierarquia e ritmo."
     }
   },
   "hero": {
@@ -172,16 +172,16 @@
         "notes": "Feedback nos controles de quantidade e subtotal."
       },
       "signatureMotion": {
-        "status": "WARNING",
-        "notes": "Inspecionar a sequência em desktop/tablet/mobile."
+        "status": "PASS",
+        "notes": "Parede de cartazes, reveals e feedback de quantidade revisados nas capturas."
       },
       "ctaFeedback": {
         "status": "PASS",
         "notes": "Botões e controles têm estados de hover/focus/disabled."
       },
       "mobileAdapted": {
-        "status": "WARNING",
-        "notes": "Baseline mobile real pendente."
+        "status": "PASS",
+        "notes": "Capturas 390 e 768 revisadas; navegação tablet simplificada e mobile em coluna."
       },
       "reducedMotionCovered": {
         "status": "PASS",
@@ -201,7 +201,7 @@
       },
       "noPerformanceRegression": {
         "status": "WARNING",
-        "notes": "Lighthouse pendente."
+        "notes": "Lighthouse final do release pendente."
       },
       "noAggressiveLoop": {
         "status": "PASS",
@@ -236,8 +236,8 @@
       ]
     },
     "floatingConversion": {
-      "mode": "disabled",
-      "reason": "A comanda fixa e o fluxo de encomenda próprios substituem CTA genérico flutuante."
+      "mode": "custom-order-bar",
+      "reason": "A comanda própria e o CTA contextual de encomenda substituem o contato genérico; a camada 0WEB possui popup e widget lateral independente."
     },
     "embed": {
       "status": "WARNING",
@@ -245,9 +245,10 @@
     }
   },
   "warnings": [
-    "Horários encontrados em diretório público (seg–sáb 09h–19h) não foram publicados por falta de confirmação do operador.",
+    "Horários encontrados em diretório público (seg–sáb 09h–19h) não foram publicados até confirmação do operador.",
     "Telefone conforme texto explícito do operador: +55 54 8400-7453; não inferir dígito adicional.",
     "O pedido é assistido por WhatsApp; não existe checkout com pagamento, estoque ou persistência central.",
-    "Inspeção visual do shell, Lighthouse e axe pendentes."
+    "Não foram fornecidas avaliações ou depoimentos verificáveis; não fabricar prova social.",
+    "Validar host público, sitemap, Lighthouse e axe após merge."
   ]
 }

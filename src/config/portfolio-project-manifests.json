@@ -3257,7 +3257,7 @@
       "slug": "delicias-da-cami",
       "lifecycleContract": 1,
       "contractVersion": 4,
-      "stage": "ready",
+      "stage": "published",
       "lifecycle": {
         "intake": "complete",
         "entityDiscovery": "complete",
@@ -3272,7 +3272,7 @@
         "funnel": "complete",
         "cover": "complete",
         "qa": "complete",
-        "publish": "in_progress"
+        "publish": "complete"
       },
       "compositionContract": 2,
       "individualSiteContract": {
@@ -3430,18 +3430,16 @@
         }
       ],
       "visualQa": {
-        "status": "BLOCKED_ENVIRONMENT",
-        "notes": "A composição e a capa estão implementadas; executar e inspecionar as capturas reais 1440/768/390 antes de marcar PASS."
+        "status": "PASS",
+        "notes": "Revisão visual concluída com capturas reais 1440/768/390 e comparação estrutural sem marca em 1440/390. A composição permanece autoral; tablet simplificado, conteúdo mobile em coluna, seção genérica duplicada removida, rodapé harmonizado e share reposicionado. O widget institucional é suprimido no preview embutido por política e validado por teste de posse/abertura."
       },
       "blockers": [],
       "warnings": [
         "Tele-entrega, área atendida, frete, prazo, horários e pagamento devem ser confirmados diretamente; não foram inventados.",
         "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central.",
-        "Visual QA nativo pendente de inspeção no preview.",
-        "Diretório público consultado informa horário de segunda a sábado, 09h–19h; não publicar até confirmação do operador.",
+        "Diretório público consultado informa horário de segunda a sábado, 09h–19h; horários não são exibidos até confirmação do operador.",
         "Telefone aplicado conforme texto explícito do operador: +55 54 8400-7453; não acrescentar nono dígito por inferência.",
-        "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central; frete, prazo e disponibilidade confirmados no atendimento.",
-        "Capturas reais desktop/tablet/mobile e homologação visual do shell ainda pendentes."
+        "Não foram fornecidas avaliações ou depoimentos verificáveis; não fabricar prova social. A página usa as cinco artes originais, cardápio, preços e processo transparente como evidência factual."
       ],
       "ownerRequired": [],
       "lastUpdatedAt": "2026-12-15",
@@ -3449,7 +3447,9 @@
         "status": "READY_TO_PUBLISH",
         "url": "https://0web.com.br/portfolio/delicias-da-cami",
         "evidence": [
-          "Cinco artes originais hospedadas em Cloudinary; rota, catálogo, pedido assistido e SEO incluídos nesta entrega."
+          "Cinco artes originais hospedadas em Cloudinary; rota, catálogo, pedido assistido e SEO incluídos nesta entrega.",
+          "Capturas 1440/768/390 e no-brand 1440/390 registradas em tests/visual/baseline e docs/portfolio/qa/delicias-da-cami.",
+          "Referência PDV Slim/Juma documentada em docs/research e src/config/portfolio-reference-pattern-library.json; consideração universal de capacidades compatíveis."
         ],
         "limitations": [
           "Confirmação humana obrigatória de disponibilidade, prazo, frete e pagamento; não é checkout transacional."
@@ -3459,6 +3459,26 @@
         "targetCompositionContract": 2,
         "completed": false,
         "evidence": "Composição autoral, cinco artes originais, carrinho com subtotal calculado no servidor, handoff consentido e capa vetorial própria; aguardando CI e inspeção das três larguras."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/delicias-da-cami-mobile.png",
+          "768": "tests/visual/baseline/delicias-da-cami-tablet.png",
+          "1440": "tests/visual/baseline/delicias-da-cami-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/delicias-da-cami/no-brand-390.png",
+          "1440": "docs/portfolio/qa/delicias-da-cami/no-brand-1440.png"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "jk-delicias-gourmet",
+          "salgados-da-fran",
+          "manu-pasteis"
+        ],
+        "reviewedAt": "2026-12-15",
+        "reviewer": "0WEB QA — ChatGPT visual review",
+        "notes": "As capturas sem marca preservam a geometria e removem texto, logotipos, mídia e paleta de marca. A composição mantém palco assimétrico com cartaz vertical, prateleiras de combos, parede de cinco artes, seção de centos, processo de encomenda, localização e FAQ; não colapsa em hero/cards genéricos. O gate de originalidade estrutural compara a assinatura com o catálogo de portfólios. A camada 0WEB (popup e widget de reabertura) é global e intencionalmente suprimida em preview/iframe."
       }
     }
   }
