@@ -48,13 +48,32 @@ export function PortfolioContactFloating({
   slug,
 }: Props) {
   const [nearFooter, setNearFooter] = useState(false);
-  const [nearPrimaryAction, setNearPrimaryAction] = useState(false);
+  const [nearPrimaryAction, setNearPrimaryAction] = useState(true);
 
   useEffect(() => {
-    setNearPrimaryAction(false);
     const targets = Array.from(document.querySelectorAll("[data-portfolio-hide-floating]"));
-    if (!targets.length || typeof IntersectionObserver === "undefined") return;
-    const visible = new Set<Element>();
+    const isVisible = (element: Element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    };
+    const visible = new Set<Element>(targets.filter(isVisible));
+    setNearPrimaryAction(visible.size > 0);
+
+    if (!targets.length) {
+      setNearPrimaryAction(false);
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      const update = () => setNearPrimaryAction(targets.some(isVisible));
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      return () => {
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      };
+    }
+
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) visible.add(entry.target);

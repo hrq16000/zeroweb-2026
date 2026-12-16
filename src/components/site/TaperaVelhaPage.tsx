@@ -5,6 +5,7 @@ import { PortfolioCompositionRoot } from "@/components/portfolio/composition/Por
 import { PortfolioCTAQuiz, type PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
+import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import "./tapera-velha.css";
 
 const ORDER_URL = "https://pizzariataperavelha.saipos.com/home";
@@ -230,13 +231,13 @@ export function TaperaVelhaPage() {
       <MotionReveal variant="up" intensity="BALANCED"><section className="tv-lunch" id="almoco">
         <div className="tv-lunch-heading"><div><p className="tv-kicker">Restaurante Tapera Velha</p><h2>Comida caseira<br/><em>no horário do almoço.</em></h2><p>Marmitex, feijoada e buffet: o sabor de casa no bairro Veneza. Valores e opções conforme o site complementar do restaurante.</p></div><div className="tv-lunch-hours"><span>HORÁRIO DE ALMOÇO INFORMADO</span><strong>Seg–Sex · 10h30–14h</strong><strong>Sábado · 11h–14h30</strong><small>Atendimento no local, retirada e delivery.</small></div></div>
         <div className="tv-lunch-grid">{LUNCH_ITEMS.map(item=><article className="tv-lunch-item" key={item.name}><div><strong>{item.name}</strong><small>{item.detail}</small></div><b>{item.price}</b></article>)}</div>
-        <div className="tv-lunch-footer"><p>Buffet por quilo e buffet livre: consulte disponibilidade e valor do dia.</p><TaperaFunnelButton className="tv-button tv-button-primary"><MessageCircle size={17}/>Pedir almoço pelo WhatsApp</TaperaFunnelButton><a href={LEGACY_URL} target="_blank" rel="noopener noreferrer" className="tv-text-link">Ver site do restaurante <ExternalLink size={14}/></a></div>
+        <div className="tv-lunch-footer" data-portfolio-hide-floating><p>Buffet por quilo e buffet livre: consulte disponibilidade e valor do dia.</p><TaperaFunnelButton className="tv-button tv-button-primary"><MessageCircle size={17}/>Pedir almoço pelo WhatsApp</TaperaFunnelButton><a href={LEGACY_URL} target="_blank" rel="noopener noreferrer" className="tv-text-link">Ver site do restaurante <ExternalLink size={14}/></a></div>
       </section></MotionReveal>
 
-      <section className="tv-flavor-banner"><div className="tv-flavor-icon"><Pizza size={30}/></div><div><p className="tv-kicker">A pizza do seu jeito</p><h2>Escolha seus sabores e monte a combinação.</h2><p>O material promocional informa adicional de R$ 10,00 para sabores especiais e R$ 20,00 para sabores super especiais.</p></div><OrderLink className="tv-button tv-button-primary">Ver opções <ArrowUpRight size={16}/></OrderLink></section>
+      <section className="tv-flavor-banner" data-portfolio-hide-floating><div className="tv-flavor-icon"><Pizza size={30}/></div><div><p className="tv-kicker">A pizza do seu jeito</p><h2>Escolha seus sabores e monte a combinação.</h2><p>O material promocional informa adicional de R$ 10,00 para sabores especiais e R$ 20,00 para sabores super especiais.</p></div><OrderLink className="tv-button tv-button-primary">Ver opções <ArrowUpRight size={16}/></OrderLink></section>
 
       <MotionReveal variant="up" intensity="BALANCED"><section className="tv-location" id="localizacao">
-        <div className="tv-location-copy"><p className="tv-kicker">Perto de você</p><h2>Estamos no Veneza.<br/><em>Esperamos sua visita.</em></h2>
+        <div className="tv-location-copy" data-portfolio-hide-floating><p className="tv-kicker">Perto de você</p><h2>Estamos no Veneza.<br/><em>Esperamos sua visita.</em></h2>
           <p className="tv-address">Rua Jorge Amado, 290<br/>Jardim Veneza · Fazenda Rio Grande — PR<br/>CEP 83825-295 · Brasil</p>
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="tv-button tv-button-primary">Abrir localização <MapPin size={17}/></a>
           <div className="tv-social-links"><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> @pizzariataperavelhaa · Pizzaria</a><a href={RESTAURANT_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> @taperavelha10 · Restaurante</a><a href={OWNER_URL} target="_blank" rel="noopener noreferrer">Responsável: @natalybatistta</a></div>
@@ -254,7 +255,8 @@ export function TaperaVelhaPage() {
       <section className="tv-last-call"><div className="tv-last-emblem"><PortfolioImage src={BRAND_LOGO_URL} sizes="190px" alt="Tapera Velha Restaurante" width={180} height={180}/></div>
         <p className="tv-kicker">Sabor e qualidade que marcam</p><h2>Escolha sua pizza.<br/><em>Ou peça seu almoço.</em></h2>
         <p>Pizza, comida caseira e momentos que ficam desde 2021.</p>
-        <div className="tv-last-actions"><OrderLink className="tv-button tv-button-primary">Pedir pelo cardápio <ArrowUpRight size={17}/></OrderLink><TaperaFunnelButton className="tv-button tv-button-outline"><MessageCircle size={16}/>WhatsApp</TaperaFunnelButton></div>
+        <div className="tv-last-actions" data-portfolio-hide-floating><OrderLink className="tv-button tv-button-primary">Pedir pelo cardápio <ArrowUpRight size={17}/></OrderLink><TaperaFunnelButton className="tv-button tv-button-outline"><MessageCircle size={16}/>WhatsApp</TaperaFunnelButton></div>
+        <div className="tv-share-inline"><PortfolioShareButton slug="tapera-velha" siteName="Tapera Velha" label="Compartilhar esta experiência" variant="dark" placement="inline"/></div>
       </section>
     </main>
     </MotionFirstPaint></div></PortfolioCompositionRoot>;

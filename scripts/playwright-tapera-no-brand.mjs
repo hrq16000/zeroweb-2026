@@ -19,4 +19,14 @@ try {
     await page.screenshot({path:`${output}/no-brand-${viewport.name}.png`,fullPage:true,animations:"disabled"});
     await page.close();
   }
+  await mkdir("reports/portfolio-shots", { recursive: true });
+  for (const viewport of [{width:1440,height:900,name:"desktop"},{width:390,height:844,name:"mobile"}]) {
+    const scenePage = await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,reducedMotion:"no-preference"});
+    await scenePage.goto(baseUrl + "/portfolio/tapera-velha",{waitUntil:"networkidle",timeout:60000});
+    await scenePage.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(image=>image.decode().catch(()=>undefined)));});
+    await scenePage.locator(".tv-cinematic-scene").scrollIntoViewIfNeeded();
+    await scenePage.waitForTimeout(900);
+    await scenePage.screenshot({path:"reports/portfolio-shots/tapera-velha-scroll-3d-"+viewport.name+".png",animations:"allow"});
+    await scenePage.close();
+  }
 } finally { await browser.close(); }
