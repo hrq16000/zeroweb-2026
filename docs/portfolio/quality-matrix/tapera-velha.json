@@ -226,7 +226,7 @@
   "autonomy": {
     "identity": {
       "decision": "REAL_LOGO",
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_666/f_auto/q_auto/v1797386493/tapera-velha-logo-official",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_360/q_auto:eco/v1797405675/0web/portfolios/tapera-velha/tapera-velha-logo-official.webp",
       "provenance": "OWNER_SUPPLIED"
     },
     "aboveTheFold": {
@@ -234,7 +234,7 @@
       "notes": "Marca original, headline local, CTA de pedido e fotografia real em perspectiva aparecem na abertura cinematográfica."
     },
     "heroMedia": {
-      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_666/f_auto/q_auto/v1797386493/tapera-velha-logo-official",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_525/q_auto:eco/v1797404541/0web/portfolios/tapera-velha/tapera-velha-pizza-grande.webp",
       "strategy": "Fotografia real de pizza em primeiro plano, cartaz promocional em perspectiva e cena 3D de produtos em três planos."
     },
     "motionPresence": {
@@ -250,7 +250,7 @@
     },
     "embed": {
       "status": "PASS",
-      "notes": "Rota /portfolio/tapera-velha renderizada em preview Vercel; SSR HTTP 200, 20 imagens sem falhas e capturas responsivas registradas. Lighthouse final e release gate seguem pendentes."
+      "notes": "Rota /portfolio/tapera-velha renderizada em preview Vercel; SSR HTTP 200, 20 imagens sem falhas e imagens do cardápio em WebP otimizado. Lighthouse final e release gate seguem pendentes."
     }
   },
   "warnings": [
