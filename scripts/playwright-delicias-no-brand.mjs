@@ -22,6 +22,7 @@ try {
     });
     await page.evaluate(async () => {
       await document.fonts.ready;
+      for (const image of document.images) image.loading = "eager";
       await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
     });
     await page.addStyleTag({
