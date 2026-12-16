@@ -27,19 +27,27 @@ try {
     });
     await page.addStyleTag({
       content: `
-        .dc-brand,
-        .dc-brand img,
-        .dc-footer-links a[href*="instagram"],
-        .dc-stamp {
-          visibility: hidden !important;
-        }
+        html { filter: grayscale(1) !important; }
         .dc-page {
-          --dc-gold: #a1a1aa !important;
-          --dc-pink: #71717a !important;
+          --dc-gold: #9ca3af !important;
+          --dc-pink: #9ca3af !important;
           --dc-cream: #e5e7eb !important;
         }
-        .dc-page * {
+        .dc-page img,
+        .dc-page svg,
+        .dc-page .dc-brand,
+        .dc-page .dc-stamp { visibility: hidden !important; }
+        .dc-page *,
+        .dc-page *::before,
+        .dc-page *::after {
+          color: transparent !important;
           text-shadow: none !important;
+          background-image: none !important;
+          -webkit-text-fill-color: transparent !important;
+        }
+        .portfolio-standard-shell [data-portfolio-seo-network],
+        .portfolio-standard-shell [data-portfolio-canonical-footer] {
+          visibility: hidden !important;
         }
       `,
     });

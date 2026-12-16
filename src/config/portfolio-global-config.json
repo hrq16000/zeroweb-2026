@@ -1659,6 +1659,12 @@
         "studioName": "Delícias da Cami",
         "recipientName": "Delícias da Cami",
         "mode": "proposal"
+      },
+      "footer": {
+        "enabled": true,
+        "hostCredit": true,
+        "showYear": true,
+        "variant": "dark"
       }
     }
   }

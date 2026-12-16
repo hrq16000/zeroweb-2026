@@ -40,7 +40,7 @@ export const Route=createFileRoute("/portfolio/delicias-da-cami")({
  component:DeliciasPortfolio
 });
 function DeliciasPortfolio(){
- return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride="Delícias da Cami" shareButtonInClientContent contactFloatingEnabled={false} seoContextOverride={{city:"Caxias do Sul",state:"RS",neighborhood:"Jardim América"}}>
+ return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride="Delícias da Cami" shareButtonInClientContent contactFloatingEnabled={false} conversionNarrativeEnabled={false} seoContextOverride={{city:"Caxias do Sul",state:"RS",neighborhood:"Jardim América"}}>
   <DeliciasDaCamiPage/>
  </PortfolioStandardShell>;
 }
