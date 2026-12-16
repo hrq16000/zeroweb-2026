@@ -84,7 +84,7 @@ export function OldSchoolStreet() {
     <div className="os-street-controls">
       <button type="button" aria-label="Voltar um trecho" aria-disabled={active === 0} onClick={() => go(active - 1)}>←</button>
       <div aria-label="Trechos do percurso" role="group">
-        {chapters.map((chapter, index) => <button type="button" key={chapter.code} aria-label={"Ir para " + chapter.title.toLowerCase().replace(".", "")} aria-current={index === active ? "step" : undefined} onClick={() => go(index)}>{String(index + 1).padStart(2, "0")}</button>)}
+        {chapters.map((chapter, index) => <button type="button" key={chapter.code} aria-label={String(index + 1).padStart(2, "0") + " · " + chapter.title} aria-current={index === active ? "step" : undefined} onClick={() => go(index)}>{String(index + 1).padStart(2, "0")}</button>)}
       </div>
       <button type="button" aria-label="Avançar um trecho" aria-disabled={active === chapters.length - 1} onClick={() => go(active + 1)}>→</button>
     </div>
