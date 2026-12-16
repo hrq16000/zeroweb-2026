@@ -37,6 +37,7 @@ export function PortfolioImage({
   alt,
   priority = false,
   widths,
+  srcSet: suppliedSrcSet,
   sizes = "(min-width: 1024px) 960px, 100vw",
   managedField,
   loading,
@@ -47,10 +48,11 @@ export function PortfolioImage({
   const override = managedField ? runtime?.[managedField] : undefined;
   const managedSrc = typeof override === "string" && override.trim() ? override : src;
   const isManaged = managedSrc !== src;
-  const srcSet =
+  const generatedSrcSet =
     !isManaged && widths && widths.length > 0
       ? widths.map((w) => `${variantSrc(managedSrc, w)} ${w}w`).join(", ")
       : undefined;
+  const srcSet = isManaged ? undefined : generatedSrcSet ?? suppliedSrcSet;
 
   return (
     <img
