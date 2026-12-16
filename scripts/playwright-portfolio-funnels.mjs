@@ -390,26 +390,50 @@ async function runTarget(target, viewport) {
     }
 
     if (target.funnelVariant === "assisted_order") {
-      // Pedidos assistidos têm uma jornada própria (cesta, dados, revisão),
-      // não as cinco perguntas do quiz genérico. Nunca enviar pedido fictício.
+      // Pedidos assistidos têm cesta, dados, revisão e consentimento.
+      // O teste usa seletores semânticos por item, sem pressupor o catálogo de outro cliente.
       const shop = page.locator(`[data-client-key="${target.clientKey}"][data-funnel-variant="assisted_order"]`);
       await shop.waitFor({ state: "visible" });
-      const add = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
-      await add.click();
-      await add.click();
-      await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').click();
+
+      const add = shop.locator('[data-order-add="true"]').first();
+      let expectedSubtotal = "20,00";
+      if (await add.count()) {
+        const unitPriceCents = Number(await add.getAttribute("data-order-unit-price-cents"));
+        if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) {
+          throw new Error("produto sem preço unitário verificável");
+        }
+        expectedSubtotal = (unitPriceCents * 2 / 100).toLocaleString("pt-BR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        await add.click();
+        await add.click();
+      } else {
+        // Compatibilidade temporária com a primeira loja assistida legada.
+        const legacyAdd = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
+        await legacyAdd.click();
+        await legacyAdd.click();
+      }
+
+      const cartTrigger = shop.locator('[data-order-cart="true"]').first();
+      if (await cartTrigger.count()) {
+        await cartTrigger.click();
+      } else {
+        await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').last().click();
+      }
+
       const order = shop.getByRole("dialog");
       await order.waitFor({ state: "visible" });
-      if (!/20,00/.test(await order.innerText())) {
-        failures.push(`${id}: subtotal da cesta incorreto`);
+      if (!(await order.innerText()).includes(expectedSubtotal)) {
+        failures.push(`${id}: subtotal da cesta incorreto (esperado ${expectedSubtotal})`);
         return;
       }
       await order.getByRole("button", { name: "Continuar", exact: true }).click();
       await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
-      await order.getByLabel("Retirar no local").check();
-      await order.getByRole("button", { name: "Revisar pedido", exact: true }).click();
-      const send = order.getByRole("button", { name: "Enviar pedido pelo WhatsApp" });
-      if (!(await send.isDisabled()) || !/20,00/.test(await order.innerText())) {
+      await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      await order.getByRole("button", { name: /Revisar (?:pedido|encomenda)/i }).click();
+      const send = order.getByRole("button", { name: /Enviar (?:pedido|encomenda) pelo WhatsApp/i });
+      if (!(await send.isDisabled()) || !(await order.innerText()).includes(expectedSubtotal)) {
         failures.push(`${id}: revisão ou consentimento de pedido inválido`);
         return;
       }
@@ -419,7 +443,7 @@ async function runTarget(target, viewport) {
         return;
       }
       dryRunOk.push(id);
-      console.log(`✓ ${id} → cesta, subtotal, retirada, revisão e consentimento (dry-run sem envio)`);
+      console.log(`✓ ${id} → cesta, subtotal dinâmico, retirada, revisão e consentimento (dry-run sem envio)`);
       return;
     }
 
