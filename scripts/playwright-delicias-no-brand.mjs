@@ -16,7 +16,7 @@ try {
       deviceScaleFactor: 1,
       reducedMotion: "reduce",
     });
-    await page.goto(\`\${baseUrl}/portfolio/delicias-da-cami\`, {
+    await page.goto(`${baseUrl}/portfolio/delicias-da-cami`, {
       waitUntil: "networkidle",
       timeout: 60000,
     });
@@ -26,7 +26,7 @@ try {
       await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
     });
     await page.addStyleTag({
-      content: \`
+      content: `
         .dc-brand,
         .dc-brand img,
         .dc-footer-links a[href*="instagram"],
@@ -41,10 +41,10 @@ try {
         .dc-page * {
           text-shadow: none !important;
         }
-      \`,
+      `,
     });
     await page.screenshot({
-      path: \`\${output}/no-brand-\${viewport.name}.png\`,
+      path: `${output}/no-brand-${viewport.name}.png`,
       fullPage: true,
       animations: "disabled",
     });
