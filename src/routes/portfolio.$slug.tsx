@@ -364,6 +364,9 @@ const WoodhouseHamburgueresPage = lazy(() =>
 const DlaraPizzariaPage = lazy(() =>
   import("@/components/site/DlaraPizzariaPage").then((m) => ({ default: m.DlaraPizzariaPage })),
 );
+const TaperaVelhaPage = lazy(() =>
+  import("@/components/site/TaperaVelhaPage").then((m) => ({ default: m.TaperaVelhaPage })),
+);
 const ToquinhoDeGenteBrechoPage = lazy(() =>
   import("@/components/site/ToquinhoDeGenteBrechoPage").then((m) => ({
     default: m.ToquinhoDeGenteBrechoPage,
@@ -532,6 +535,19 @@ export const Route = createFileRoute("/portfolio/$slug")({
     ]);
     const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
     const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
+    if (loaderData?.slug === "tapera-velha") {
+      const canonical = "https://0web.com.br/portfolio/tapera-velha";
+      const title = "Tapera Velha Pizzaria em Fazenda Rio Grande | Combos e Pizzas no Veneza";
+      const description = "Tapera Velha Pizzaria no bairro Veneza, em Fazenda Rio Grande–PR. Pizzas individual, média, grande, Big e Giga; combos com broto doce, refrigerante 2L e 10% de desconto. Consulte o cardápio oficial e faça seu pedido online.";
+      const socialImage = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png";
+      const schema = {"@context":"https://schema.org","@graph":[
+        {"@type":"Restaurant","@id":canonical+"#restaurant","name":"Tapera Velha Pizzaria","alternateName":"Restaurante Tapera Velha","url":canonical,"description":description,"image":[socialImage],"logo":socialImage,"telephone":"+55 41 99815-5374","foundingDate":"2021","priceRange":"$$","servesCuisine":["Pizza","Italiana","Brasileira"],"address":{"@type":"PostalAddress","streetAddress":"Rua Jorge Amado, 290","addressLocality":"Fazenda Rio Grande","addressRegion":"PR","postalCode":"83825-295","addressCountry":"BR"},"hasMap":"https://share.google/BUPNnLoUWPcgsYWXX","areaServed":{"@type":"Place","name":"Veneza, Fazenda Rio Grande, Paraná"},"sameAs":["https://www.instagram.com/pizzariataperavelhaa/","https://www.instagram.com/natalybatistta/","https://taperavelha.startlocal.site/","https://pizzariataperavelha.saipos.com/home"],"hasMenu":{"@type":"Menu","name":"Cardápio Tapera Velha","url":"https://pizzariataperavelha.saipos.com/home","hasMenuSection":[{"@type":"MenuSection","name":"Combos de pizza","hasMenuItem":[{"@type":"MenuItem","name":"Combo Médio","description":"Pizza média de 6 pedaços, broto doce e refrigerante de 2 litros.","offers":{"@type":"Offer","price":"71.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Grande","description":"Pizza grande de 8 pedaços, broto doce e refrigerante de 2 litros.","offers":{"@type":"Offer","price":"80.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Big","description":"Pizza Big de 12 pedaços, broto doce e refrigerante de 2 litros.","offers":{"@type":"Offer","price":"89.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Giga","description":"Pizza Giga de 16 pedaços, broto doce e refrigerante de 2 litros.","offers":{"@type":"Offer","price":"107.91","priceCurrency":"BRL"}}]},{"@type":"MenuSection","name":"Tamanhos de pizza","hasMenuItem":[{"@type":"MenuItem","name":"Pizza Individual","offers":{"@type":"Offer","price":"29.90","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pizza Média","offers":{"@type":"Offer","price":"39.90","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pizza Grande","offers":{"@type":"Offer","price":"69.90","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pizza Big","offers":{"@type":"Offer","price":"79.90","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Pizza Giga","offers":{"@type":"Offer","price":"89.90","priceCurrency":"BRL"}}]}]},"potentialAction":{"@type":"OrderAction","target":{"@type":"EntryPoint","urlTemplate":"https://pizzariataperavelha.saipos.com/home","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}}},
+        {"@type":"FAQPage","mainEntity":[["Onde fica a Tapera Velha Pizzaria?","Na Rua Jorge Amado, 290, bairro Veneza, Fazenda Rio Grande — PR, CEP 83825-295."],["Como faço um pedido?","O pedido online é feito pelo cardápio oficial da Tapera Velha na Saipos."],["Quais tamanhos de pizza estão disponíveis?","O cardápio consultado apresenta pizzas individual, média, grande, Big e Giga."],["O que vem nos combos?","Os quatro combos incluem pizza, broto doce e refrigerante de 2 litros; o material promocional informa 10% de desconto."],["Há acréscimo para sabores especiais?","O material promocional informa adicional de R$ 10,00 para sabores especiais e R$ 20,00 para sabores super especiais."],["A Tapera Velha trabalha com buffet e marmitex?","A fachada enviada também divulga buffet livre e marmitex; consulte a equipe para confirmar a disponibilidade atual."]].map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},
+        {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://0web.com.br/"},{"@type":"ListItem","position":2,"name":"Portfólio","item":"https://0web.com.br/portfolio"},{"@type":"ListItem","position":3,"name":"Tapera Velha Pizzaria","item":canonical}]}
+      ]};
+      return {meta:[{title},{name:"description",content:description},{name:"keywords",content:"Tapera Velha Pizzaria, pizzaria em Fazenda Rio Grande PR, pizzaria no Veneza, pizza delivery Fazenda Rio Grande, pedir pizza online Fazenda Rio Grande, combos de pizza, pizza média 6 pedaços, pizza grande 8 pedaços, pizza Big 12 pedaços, pizza Giga 16 pedaços, Restaurante Tapera Velha, buffet livre e marmitex no Veneza"},{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:type",content:"website"},{property:"og:locale",content:"pt_BR"},{property:"og:site_name",content:"Tapera Velha Pizzaria"},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:url",content:canonical},{property:"og:image",content:socialImage},{property:"og:image:alt",content:"Logotipo oficial Tapera Velha Pizzaria"},{name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:title},{name:"twitter:description",content:description},{name:"twitter:image",content:socialImage}],links:[{rel:"canonical",href:canonical},{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"},{rel:"preload",as:"image",href:socialImage}],scripts:[{type:"application/ld+json",children:JSON.stringify(schema)}]};
+    }
+
     if (loaderData?.slug === "pousada-azul-atlantica") {
       const canonical = "https://0web.com.br/portfolio/pousada-azul-atlantica";
       const title = "Pousada Azul Atlântica em Guarapari | Praia do Morro";
@@ -1634,6 +1650,8 @@ function PortfolioPrototypePage() {
           <BetoPasteisPage />
         ) : slug === "woodhouse-hamburgueres" ? (
           <WoodhouseHamburgueresPage />
+        ) : slug === "tapera-velha" ? (
+          <TaperaVelhaPage />
         ) : slug === "dlara-pizzaria" ? (
           <DlaraPizzariaPage />
         ) : slug === "toquinho-de-gente-brecho" ? (

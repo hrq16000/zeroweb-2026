@@ -1668,6 +1668,45 @@
       ],
       "identityStatus": "EDITORIAL_IDENTITY_PENDING_OWNER_REVIEW",
       "logoFile": "/images/agropet-filt/logo.svg"
+    },
+    "tapera-velha": {
+      "brandCharacter": [
+        "rústico",
+        "acolhedor",
+        "familiar",
+        "artesanal"
+      ],
+      "visualConcept": "Casa de madeira entre pinheiros, noite de pizza e letreiros em cobre; marca original guia o contraste entre papel creme e carvão.",
+      "heroComposition": "masthead-editorial-tipografico-com-poster-promocional-html",
+      "sectionRhythm": [
+        "masthead-editorial",
+        "hero-poster-promocional",
+        "ledger-de-combos",
+        "prateleira-de-tamanhos",
+        "historia-da-casa",
+        "painel-claro-de-bebidas",
+        "localizacao",
+        "faq",
+        "fechamento-de-marca"
+      ],
+      "typographicCharacter": "Playfair Display editorial para narrativa, Oswald condensada para preços e etiquetas, DM Sans para leitura.",
+      "colorBehavior": "Carvão profundo, creme envelhecido, cobre e âmbar; contraste de preço em laranja quente.",
+      "imageDirection": "Logo oficial hospedado em Cloudinary; fotografias de produtos do cardápio Saipos; banner, pôster e fachada enviados pelo operador orientam a composição.",
+      "signatureElement": "Pôster de combos recriado como HTML acessível, identidade circular e fotografia de produto do cardápio oficial.",
+      "logoStatus": "OFFICIAL_BRAND_ASSET",
+      "coverStatus": "BRAND_COMPOSITION",
+      "forbiddenSimilarities": [
+        "dlara-pizzaria",
+        "paraiso-do-hot-dog",
+        "toop-assados",
+        "your-brutus-burguer",
+        "jk-delicias-gourmet",
+        "garagem-girassol"
+      ],
+      "identityStatus": "OFFICIAL_IDENTITY_PRESERVED",
+      "logoFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "socialFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "identityNote": "Logo oficial disponível no site complementar do cliente; banner, pôster promocional, fachada e selo enviados pelo operador foram analisados como referências. Ofertas e dados do cartaz foram reproduzidos em HTML."
     }
   }
 }

@@ -1654,6 +1654,24 @@
         "Feedback imediato de quantidade e subtotal da comanda"
       ],
       "reducedMotionStrategy": "prefers-reduced-motion desativa marquee e reveals, mantém conteúdo visível e transições praticamente nulas"
+    },
+    "tapera-velha": {
+      "intensity": "EXPRESSIVE",
+      "preset": "editorial",
+      "heroMotion": "imageReveal",
+      "sectionReveal": "stagger",
+      "imageReveal": "clip",
+      "textReveal": "none",
+      "iconMotion": "pop",
+      "hoverBehavior": "lift",
+      "depthBehavior": "flat",
+      "scrollBehavior": "progressive",
+      "staggerPattern": "diagonal",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Masthead tipográfico em papel creme; pôster de combos com brilho cobre; combos revelados em sequência; preços recebem foco visual.",
+      "tabletBehavior": "Composição assimétrica vira pilha controlada; grids passam a duas/três colunas; sem sobreposição sobre texto.",
+      "mobileBehavior": "Masthead compacto; poster promocional legível; cards em uma coluna; CTA flutuante sempre alcançável; sem movimento dependente de hover.",
+      "wave": "ONDA_2"
     }
   },
   "decisions": {
