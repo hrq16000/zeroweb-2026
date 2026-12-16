@@ -63,9 +63,7 @@ export function DeliciasDaCamiPage(){
  const prepare=useServerFn(prepareDeliciasOrder);
  async function assistedHandoff(data:DeliciasHandoffInput){
   const result=await prepare({data});
-  const target=new URL(result.redirect);
-  if(target.protocol!=="https:"||target.hostname!=="wa.me")throw new Error("Destino de atendimento inválido.");
-  return target.href;
+  return result.redirect;
  }
  const [cart,setCart]=useState<DeliciasCart>({});
  const [loaded,setLoaded]=useState(false);
