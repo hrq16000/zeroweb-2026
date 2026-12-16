@@ -573,9 +573,9 @@ copy and interaction specific.
 O catálogo oficial https://astro.build/themes/ é uma galeria de muitos temas e experiências independentes. Deve ser explorado como biblioteca de possibilidades técnicas e expressivas, não como um único design nem como autorização para instalar/adotar um template.
 
 Exemplos consultados em 16/12/2026:
-- Nova Quinn: cubo/perspectiva e resposta ao scroll; extrair a ideia de profundidade, não a geometria ou o layout.
-- Mio Kain: cadência de imagens e tipografia em movimento; extrair ritmo, não a parede de mídia.
-- Zutra Cinematic: textura de película e transições de câmera; extrair princípios de textura e montagem, não a identidade visual.
+- Nova Quinn (https://astro.build/themes/details/nova-quinn-creative-portfolio-template/): cubo/perspectiva e resposta ao scroll; extrair a ideia de profundidade, não a geometria ou o layout.
+- Mio Kain (https://astro.build/themes/details/mio-kain-playful-creative-portfolio-theme/): cadência de imagens e tipografia em movimento; extrair ritmo, não a parede de mídia.
+- Zutra Cinematic (https://astro.build/themes/details/zutra-cinematic-astro-6-portfolio-template-for-visual-creators/): textura de película e transições de câmera; extrair princípios de textura e montagem, não a identidade visual.
 
 Para cada projeto, comparar vários temas, separar técnicas de composição, selecionar somente princípios compatíveis com a entidade e criar uma linguagem nova. Não importar nem reproduzir a sequência, paleta, hero, grid, tipografia, navegação, assets ou assinatura de qualquer tema.
 
