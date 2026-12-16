@@ -1,6 +1,6 @@
 # Padrão mínimo de entrega — Portfólios 0WEB
 
-Aplicável a todos os novos portfólios e reformulações. Uma rota ou layout genérico não caracteriza entrega.
+Aplicável a todos os novos portfólios, novas páginas públicas e reformulações materiais (homes, serviços, campanhas, landing pages, hubs e páginas de conteúdo). A intensidade é calibrada à função da página; uma rota ou layout genérico não caracteriza entrega.
 
 ## Apresentação
 - Identidade visual própria, alinhada à marca e ao segmento.
@@ -42,3 +42,14 @@ Aplicável a todos os novos portfólios e reformulações. Uma rota ou layout ge
 A entrega só termina quando a PR contém implementação, conteúdo, SEO, ativos e documentação; checks passam; PR é integrada à \`main\`; URL de produção responde com a nova versão; canonical/sitemap/metadados são confirmados; e o funil é testado até o destino final ou o bloqueio externo fica explicitamente registrado.
 
 **PR aberta, branch atualizada ou build local não equivalem a publicação.**
+
+
+## Experiência cinemática e interativa — requisito transversal
+
+O padrão mínimo de apresentação também segue o **Cinematic Interaction 360°** definido em [GLOBAL_WEB_EXPERIENCE_STANDARD.md](../GLOBAL_WEB_EXPERIENCE_STANDARD.md) §20.
+
+Toda nova página pública e todo portfólio deve ter identidade de movimento, narrativa visual e pelo menos uma interação/signature moment coerente com a finalidade da página. Pointer, scroll, toque, transições, camadas e resposta de elementos devem ser considerados no briefing; 3D/WebGL entra quando acrescenta valor real, com alternativa acessível e performática quando não for pertinente.
+
+A referência 3D enviada em 15/12/2026 e os sites Awwwards, Lando Norris e Igloo Inc são repertório permanente de pesquisa e qualidade. Absorver princípios, nunca copiar a composição. Não transformar esta regra em efeito genérico, showreel, espera artificial ou obstáculo à leitura, ao SEO e à conversão.
+
+A norma vale para novas entregas e revisões materiais; não dispara redesign em massa de páginas existentes.
