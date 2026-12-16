@@ -3322,17 +3322,17 @@
       "structuralSignature": {
         "segment": "confeitaria e encomendas para festas",
         "layoutFamily": "showcase-visual",
-        "heroFamily": "media-led",
-        "sectionRhythm": "alternating-contrast",
+        "heroFamily": "split-editorial",
+        "sectionRhythm": "crescendo",
         "proofStyle": "captioned-gallery",
-        "mediaNarrative": "mosaic-gallery",
-        "ctaStyle": "floating-persistent",
+        "mediaNarrative": "five-poster-wall",
+        "ctaStyle": "persistent-order-cart",
         "motionProfile": "celebration-expressive"
       },
       "structuralOriginalityReview": {
         "approved": true,
         "reviewedAt": "2026-12-15",
-        "notes": "Composição própria baseada em parede de cinco cartazes, catálogo filtrável e comanda flutuante. Não reutiliza a estrutura de prateleiras e comanda da JK Delícias Gourmet."
+        "notes": "Composição própria com hero editorial dividido, narrativa em crescendo, parede de cinco cartazes originais e comanda persistente. Diferencia-se da Pousada Azul Atlântica e dos demais projetos da janela por gramática visual, mídia e conversão; não reutiliza a estrutura de prateleiras e comanda da JK Delícias Gourmet."
       },
       "compositionFingerprint": {
         "heroGeometry": "poster-led asymmetric stage with tall artwork on the right and stacked editorial copy on the left",
