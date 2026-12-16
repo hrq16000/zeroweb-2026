@@ -112,9 +112,6 @@ export function GaragemGirassolPage() {
           <a href="#gg-sabores">A vitrine</a>
           <a href="#gg-local">Como chegar</a>
         </nav>
-        <div className="gg-header-action">
-          <CTA>Consultar opções</CTA>
-        </div>
       </header>
 
       <main id="inicio">
@@ -252,7 +249,6 @@ export function GaragemGirassolPage() {
               Uma escolha salgada para o seu momento. Consulte os tipos e a disponibilidade
               diretamente com a Garagem & Girassol.
             </p>
-            <CTA>Consultar espetinhos</CTA>
           </article>
 
           <article className="gg-chapter gg-chapter-crepe">
@@ -273,7 +269,6 @@ export function GaragemGirassolPage() {
                 O banner do estabelecimento descreve a combinação: crocante por fora e macio por
                 dentro. Consulte os sabores disponíveis.
               </p>
-              <CTA>Ver opções de crepe</CTA>
             </div>
           </article>
 
@@ -284,7 +279,6 @@ export function GaragemGirassolPage() {
                 Morango &<br /><em>uva com nata.</em>
               </h3>
               <p>Duas opções doces anunciadas na comunicação visual da Garagem & Girassol.</p>
-              <CTA>Consultar sobremesas</CTA>
             </div>
             <figure>
               <img
