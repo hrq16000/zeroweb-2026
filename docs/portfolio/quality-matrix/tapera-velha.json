@@ -210,7 +210,7 @@
       },
       "noPerformanceRegression": {
         "status": "WARNING",
-        "notes": "Lighthouse final pendente; não afirmar ausência de regressão sem medição."
+        "notes": "Lighthouse final pendente; não afirmar ausência de regressão sem medição no preview da revisão atual."
       }
     },
     "qualityProfile": {
@@ -250,7 +250,7 @@
     },
     "embed": {
       "status": "PASS",
-      "notes": "Rota /portfolio/tapera-velha renderizada em preview Vercel; SSR HTTP 200, 16 imagens sem falhas e captura desktop/mobile registrada. Build de release será validado na branch principal."
+      "notes": "Rota /portfolio/tapera-velha renderizada em preview Vercel; SSR HTTP 200, 20 imagens sem falhas e capturas responsivas registradas. Lighthouse final e release gate seguem pendentes."
     }
   },
   "warnings": [
