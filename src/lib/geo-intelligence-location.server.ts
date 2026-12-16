@@ -1,4 +1,5 @@
 import { getRequestHeader } from "@tanstack/react-start/server";
+import { resolveCoreGeoIntelligenceMunicipality, searchCoreGeoIntelligenceMunicipalityOptions } from "./core-location.server";
 import {
   normalizeGeoIntelligenceMunicipalities,
   findExactGeoIntelligenceMunicipality,
@@ -62,14 +63,19 @@ export async function resolveGeoIntelligenceIpHint(headers: {
   // one official IBGE municipality before becoming an automatic selection.
   const hint = parseVercelGeoIntelligenceHint(headers);
   if (!hint) return null;
-  const municipalities = await loadMunicipalities(hint.state);
-  const municipality = findExactGeoIntelligenceMunicipality(hint.city, hint.state, municipalities);
+  const municipality = await resolveGeoIntelligenceMunicipality(hint.city, hint.state);
   return municipality ? { ...municipality, source: "ip" } : null;
 }
 
 export async function searchGeoIntelligenceMunicipalityOptions(query: string) {
   const parsed = parseGeoIntelligenceLocationQuery(query);
-  const municipalities = await loadMunicipalities(parsed.state ?? undefined);
+  const [shared, local] = await Promise.all([
+    parsed.state
+      ? searchCoreGeoIntelligenceMunicipalityOptions(parsed.city, parsed.state)
+      : Promise.resolve(null),
+    loadMunicipalities(parsed.state ?? undefined).catch(() => null),
+  ]);
+  const municipalities = shared ?? local ?? [];
   return suggestGeoIntelligenceMunicipalities(query, municipalities);
 }
 
@@ -78,9 +84,13 @@ export async function resolveGeoIntelligenceMunicipality(
   city: string,
   state: string,
 ): Promise<GeoIntelligenceMunicipality | null> {
-  const uf = state.trim().toUpperCase();
-  const municipalities = await loadMunicipalities(uf);
-  return findExactGeoIntelligenceMunicipality(city, uf, municipalities);
+  const uf = normalizeGeoIntelligenceUF(state) ?? state.trim().toUpperCase();
+  const [shared, local] = await Promise.all([
+    resolveCoreGeoIntelligenceMunicipality(city, uf),
+    loadMunicipalities(uf).catch(() => null),
+  ]);
+  if (shared) return shared;
+  return local ? findExactGeoIntelligenceMunicipality(city, uf, local) : null;
 }
 
 

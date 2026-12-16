@@ -538,3 +538,17 @@ describe("escopo seguro da regressão visual", () => {
       [...clients, pousada],
     )).toEqual(["pousada-azul-atlantica"]);
   });
+
+
+test("localização server-side do GEO limita a regressão ao funil GEO", () => {
+  const files = [
+    "src/lib/core-location.server.ts",
+    "src/lib/core-location.server.test.ts",
+    "src/lib/geo-intelligence-location.server.ts",
+    "docs/integrations/CORE-LOCATION-PLUGIN-R1.md",
+    "scripts/resolve-visual-regression-scope.mjs",
+    "tests/portfolio/visual-regression-scope.test.ts",
+  ];
+  expect(resolveVisualRegressionScope(files, clients)).toEqual(["geo-funnel"]);
+  expect(resolveVisualRegressionScope([...files, "src/components/site/Header.tsx"], clients)).toEqual([]);
+});
