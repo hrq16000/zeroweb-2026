@@ -88,6 +88,11 @@
       "id": "poster-led",
       "label": "Poster-led",
       "notes": "Cartaz original de produto ou combo como âncora visual dominante, com narrativa e chamada editorial próprias."
+    },
+    {
+      "id": "coastal-horizon-editorial",
+      "label": "Horizonte costeiro editorial",
+      "notes": "Foto vertical da orla em perspectiva ao lado de título editorial em azul profundo; a praia conduz a descoberta da hospedagem."
     }
   ],
   "sectionRhythms": [
@@ -114,6 +119,11 @@
     {
       "id": "long-scroll-immersive",
       "label": "Rolagem longa imersiva"
+    },
+    {
+      "id": "coastal-story-arc",
+      "label": "Arco narrativo da estadia",
+      "notes": "Percurso próprio praia → experiência → quartos → café → galeria → pets → mapa → dúvidas → consulta de datas."
     }
   ],
   "proofStyles": [
@@ -152,6 +162,11 @@
     {
       "id": "captioned-gallery",
       "label": "Galeria com legenda contextual"
+    },
+    {
+      "id": "coastal-stay-facts",
+      "label": "Fatos práticos de hospedagem",
+      "notes": "Prova por distância do mar, café da manhã, política pet, endereço e mapa; sem depender de rating ou depoimento."
     }
   ],
   "mediaNarratives": [
@@ -199,6 +214,11 @@
       "id": "five-poster-wall",
       "label": "Parede de cinco cartazes",
       "notes": "Cinco artes originais de cardápio com papéis independentes em uma parede editorial de produtos."
+    },
+    {
+      "id": "coastal-stay-mosaic",
+      "label": "Mosaico narrativo de hospedagem costeira",
+      "notes": "Orla vertical na abertura e mosaico de fotos reais distribuídas por quarto, café, fachada, entrada e áreas da pousada."
     }
   ],
   "ctaStyles": [
@@ -230,6 +250,11 @@
       "id": "persistent-order-cart",
       "label": "Comanda persistente",
       "notes": "Barra de cesta sempre acessível que abre a revisão do pedido e o handoff assistido."
+    },
+    {
+      "id": "date-anchored-booking",
+      "label": "Consulta de datas ancorada",
+      "notes": "Ação flutuante específica de reserva, conectada ao modal de datas e hóspedes e à consulta no cabeçalho."
     }
   ],
   "comparisonWindow": {
