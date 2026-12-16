@@ -30,6 +30,41 @@ try {
       },
     });
   });
+  // R8 campaign: public proof, channel examples, responsive section and direct CTAs.
+  const campaign = await context.newPage();
+  await campaign.goto(baseUrl + "/posicionamento-ia?utm_source=geo-r8-e2e", { waitUntil: "domcontentloaded" });
+  const channels = campaign.locator("#canais-e-entregas");
+  await channels.waitFor({ state: "visible" });
+  for (const name of ["Reddit", "LinkedIn", "Facebook", "Wix"]) {
+    assert.equal(await channels.getByRole("heading", { name, exact: true }).count(), 1);
+  }
+  assert.match(await channels.innerText(), /Exemplos de plataformas a avaliar/);
+  assert.match(await channels.innerText(), /relatório com o que foi realizado/);
+  assert.match(await channels.innerText(), /R\$ 997,99/);
+  const links = campaign.locator("a[data-geo-funnel-cta]");
+  assert.equal(await links.count(), 7);
+  for (const href of await links.evaluateAll((anchors) => anchors.map((anchor) => anchor.href))) {
+    const destination = new URL(href);
+    assert.equal(destination.pathname, "/funil-geo-intelligence-360");
+    assert.equal(destination.searchParams.get("utm_source"), "geo-r8-e2e");
+    assert.equal(destination.searchParams.get("campaign"), "geo-intelligence-360");
+  }
+  for (const width of [390, 768, 1440]) {
+    await campaign.setViewportSize({ width, height: 900 });
+    const fits = await channels.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return [...element.querySelectorAll(".geo-r8-channels li, .geo-r8-proof, .geo-r8-proof a")].every((child) => {
+        const box = child.getBoundingClientRect();
+        return box.left >= rect.left - 1 && box.right <= rect.right + 1 && child.scrollWidth <= child.clientWidth + 1;
+      });
+    });
+    assert.ok(fits, `Commercial section must fit at ${width}px`);
+  }
+  await campaign.locator(".hero a[data-geo-funnel-cta]").click();
+  await campaign.locator("#geo-company").waitFor({ state: "visible", timeout: 15000 });
+  assert.match(campaign.url(), /placement=hero/);
+  await campaign.close();
+
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(String(error)));
