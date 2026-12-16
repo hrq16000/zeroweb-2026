@@ -1241,6 +1241,101 @@
         "encomendar docinhos brigadeiro beijinho e paçoca Caxias do Sul",
         "Delícias da Cami Rua Ceará 87"
       ]
+    },
+    "tapera-velha": {
+      "aliases": [
+        "Tapera Velha Pizzaria",
+        "Pizzaria Tapera Velha",
+        "Restaurante Tapera Velha",
+        "Tapera Velha",
+        "@pizzariataperavelhaa"
+      ],
+      "categories": [
+        "pizzaria",
+        "restaurante",
+        "pizza delivery",
+        "pizza artesanal",
+        "combos de pizza",
+        "bebidas",
+        "buffet livre",
+        "marmitex"
+      ],
+      "services": [
+        "pedido online de pizza",
+        "pizza individual",
+        "pizza média",
+        "pizza grande",
+        "pizza Big",
+        "pizza Giga",
+        "combos com broto doce e refrigerante 2L",
+        "bebidas",
+        "consulta de buffet livre e marmitex"
+      ],
+      "equipment": [
+        "pizza",
+        "embalagens de pedido",
+        "bebidas"
+      ],
+      "products": [
+        "Combo Médio",
+        "Combo Grande",
+        "Combo Big",
+        "Combo Giga",
+        "Pizza Individual",
+        "Pizza Média",
+        "Pizza Grande",
+        "Pizza Big",
+        "Pizza Giga",
+        "Coca-Cola",
+        "Pepsi Zero",
+        "Fanta",
+        "Cini",
+        "água mineral",
+        "suco natural",
+        "Brahma 330ml"
+      ],
+      "problems": [
+        "onde pedir pizza em Fazenda Rio Grande",
+        "pizzaria no bairro Veneza",
+        "pizza delivery em Fazenda Rio Grande",
+        "combo de pizza para família",
+        "pizza com 6 pedaços",
+        "pizza com 8 pedaços",
+        "pizza com 12 pedaços",
+        "pizza com 16 pedaços",
+        "pizzaria perto de Jardim Veneza",
+        "onde pedir pizza online em Fazenda Rio Grande"
+      ],
+      "useCases": [
+        "jantar em família",
+        "noite da pizza",
+        "pedido de pizza para compartilhar",
+        "combo para casal ou grupo",
+        "pedido pelo cardápio oficial"
+      ],
+      "locality": [
+        "Fazenda Rio Grande",
+        "Veneza",
+        "Jardim Veneza",
+        "Rua Jorge Amado",
+        "Paraná",
+        "Região Metropolitana de Curitiba"
+      ],
+      "keywords": [
+        "Tapera Velha Pizzaria Fazenda Rio Grande",
+        "pizzaria em Fazenda Rio Grande PR",
+        "pizzaria no Veneza Fazenda Rio Grande",
+        "pizza delivery Veneza Fazenda Rio Grande",
+        "pedir pizza online Fazenda Rio Grande",
+        "combos de pizza em Fazenda Rio Grande",
+        "pizza média 6 pedaços Fazenda Rio Grande",
+        "pizza grande 8 pedaços Fazenda Rio Grande",
+        "pizza Big 12 pedaços Fazenda Rio Grande",
+        "pizza Giga 16 pedaços Fazenda Rio Grande",
+        "combo de pizza com broto doce",
+        "pizzaria perto da Rua Jorge Amado",
+        "restaurante no Jardim Veneza Fazenda Rio Grande"
+      ]
     }
   }
 }

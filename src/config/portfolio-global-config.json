@@ -1666,6 +1666,14 @@
         "showYear": true,
         "variant": "dark"
       }
+    },
+    "tapera-velha": {
+      "contactFloating": {
+        "enabled": false
+      },
+      "footer": {
+        "variant": "dark"
+      }
     }
   }
 }

@@ -2817,5 +2817,63 @@
     "metrics": "Combos a partir de R$ 120,00",
     "summary": "Delícias da Cami, no Jardim América, em Caxias do Sul, Rio Grande do Sul, recebe encomendas de doces e salgados, encomenda de tortas e combos para festas. O cardápio reúne combo de doces e salgados, combo de torta e salgados, combo de torta, doces e salgados, cento de salgados e cento de doces, com pastel de carne, pastel de frango, enroladinho, brigadeiro, beijinho e paçoca. O pedido é montado em cardápio digital e enviado com consentimento pelo WhatsApp; tele-entrega e retirada dependem de confirmação.",
     "indexable": true
+  },
+  {
+    "slug": "tapera-velha",
+    "clientKey": "tapera-velha",
+    "title": "Tapera Velha Pizzaria",
+    "segment": "restaurantes",
+    "subsegments": [
+      "pizzaria",
+      "restaurante",
+      "pizza delivery",
+      "combos de pizza"
+    ],
+    "projectType": "catalog",
+    "status": "published",
+    "live": true,
+    "city": "Fazenda Rio Grande",
+    "state": "PR",
+    "tags": [
+      "pizzaria",
+      "pizza delivery",
+      "combos de pizza",
+      "restaurante",
+      "Veneza",
+      "Fazenda Rio Grande",
+      "pizza artesanal",
+      "buffet livre",
+      "marmitex"
+    ],
+    "services": [
+      "pizzas individual, média, grande, Big e Giga",
+      "combos com pizza, broto doce e refrigerante 2L",
+      "bebidas",
+      "pedido online pelo cardápio Saipos"
+    ],
+    "technologies": [
+      "Saipos"
+    ],
+    "subtitle": "Pizzas e combos no bairro Veneza, desde 2021",
+    "location": "Veneza · Fazenda Rio Grande — PR",
+    "badge": "Cardápio e pedidos",
+    "image": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/1c0ae909ab4e4e99c1e004e4bc5e44ea.jpeg",
+    "fallbackImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+    "metrics": "4 combos com 10% de desconto",
+    "summary": "Tapera Velha Pizzaria, no bairro Veneza em Fazenda Rio Grande — PR: pizzas individual, média, grande, Big e Giga; combos com broto doce e refrigerante de 2 litros; bebidas e pedidos pelo cardápio online oficial.",
+    "seoTitle": "Tapera Velha Pizzaria em Fazenda Rio Grande | Combos e Pizzas no Veneza",
+    "seoDescription": "Tapera Velha Pizzaria no bairro Veneza, em Fazenda Rio Grande–PR. Pizzas de vários tamanhos, combos com broto doce e refrigerante 2L e cardápio online para pedidos.",
+    "seoKeywords": [
+      "Tapera Velha Pizzaria",
+      "pizzaria Fazenda Rio Grande",
+      "pizzaria Veneza",
+      "pizza delivery Fazenda Rio Grande",
+      "combos de pizza",
+      "pizza Big",
+      "pizza Giga"
+    ],
+    "indexable": true,
+    "featured": true,
+    "publishedAt": "2026-12-16"
   }
 ]
