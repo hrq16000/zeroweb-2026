@@ -113,7 +113,7 @@ export function DeliciasDaCamiPage(){
    setError("Selecione uma cidade/UF oficial antes de enviar a encomenda.");return;
   }
   const selectedLocation=deliveryLocation;
-  const address=mode==="entrega"&&selectedLocation?{
+  const address=mode==="entrega"&&selectedLocation&&selectedLocation.id!==null?{
    street,number,district,city:selectedLocation.city,state:selectedLocation.state,
    municipalityIbgeId:selectedLocation.id,locationSource:selectedLocation.source,extra
   }:undefined;
