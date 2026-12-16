@@ -1408,7 +1408,8 @@
         "ctaLabel": "Ver cardápio e pedir",
         "ctaHref": "https://pizzariataperavelha.saipos.com/home"
       },
-      "sourceSvg": "/images/tapera-velha/social-source.svg"
+      "sourceSvg": "/images/tapera-velha/social-source.svg",
+      "socialVersion": "ff81bf1a"
     }
   }
 }
