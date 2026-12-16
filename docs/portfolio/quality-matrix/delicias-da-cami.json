@@ -236,8 +236,8 @@
       ]
     },
     "floatingConversion": {
-      "mode": "custom-order-bar",
-      "reason": "A comanda própria e o CTA contextual de encomenda substituem o contato genérico; a camada 0WEB possui popup e widget lateral independente."
+      "mode": "disabled",
+      "reason": "O contato flutuante genérico foi substituído pela comanda/cart CTA contextual do cliente; a camada institucional 0WEB possui popup e widget lateral próprios."
     },
     "embed": {
       "status": "WARNING",
