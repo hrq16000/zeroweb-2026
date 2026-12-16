@@ -102,15 +102,19 @@ function OldSchoolPage() {
           <h3 ref={summary} tabIndex={-1}>Revise sua mensagem</h3>
           <p className="os-review">{review}</p>
           <a className="os-button" href={contact + "?text=" + encodeURIComponent(review)} target="_blank" rel="noreferrer">Abrir WhatsApp ↗</a>
-          <button type="button" className="os-edit" onClick={() => setReview("")}>Editar consulta</button>
+          <button type="button" className="os-edit" key="edit" onClick={(event) => {
+            event.preventDefault();
+            setReview("");
+            requestAnimationFrame(() => document.getElementById("os-request-options")?.focus());
+          }}>Editar consulta</button>
           <p className="os-hint">Nada é enviado automaticamente. Não é uma reserva confirmada.</p>
         </> : <>
-          <fieldset><legend>O que você quer consultar?</legend>
+          <fieldset id="os-request-options" tabIndex={-1}><legend>O que você quer consultar?</legend>
             {choices.map((item) => <label className="os-radio" key={item}><input type="radio" name="choice" value={item} checked={choice === item} onChange={() => setChoice(item)}/>{item}</label>)}
           </fieldset>
           {choice !== choices[3] && <label className="os-control">Quantidade<input type="number" inputMode="numeric" min={1} max={99} step={1} required value={quantity} onChange={(event) => setQuantity(event.target.value)}/></label>}
           <label className="os-control">Detalhes, se quiser<textarea rows={2} maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Ex.: sabor e dia pretendido para retirada"/></label>
-          <button className="os-button" type="submit">Revisar mensagem →</button>
+          <button className="os-button" key="prepare" type="submit">Revisar mensagem →</button>
           <noscript><p><a href={instagram}>Consulte diretamente pelo Instagram do café.</a></p></noscript>
         </>}
       </form>
