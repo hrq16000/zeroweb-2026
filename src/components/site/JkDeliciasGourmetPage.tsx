@@ -61,7 +61,7 @@ export const composition: PortfolioComposition = {
     motionNarrative: "Abertura em contraluz, travelling com perspectiva, díptico do pão em scroll 3D reversível e feedback tátil na comanda; reduced-motion mantém a narrativa estática.",
     signatureMoments: ["Rosca em contraluz com textura de forno", "Díptico do pão em perspectiva 3D e máscara reversível", "Prateleiras com profundidade tátil e comanda persistente"],
     compositionFingerprint: {
-      heroGeometry: "full-bleed oven-lit bread photograph with left-aligned two-plane editorial title and deep warm vignette",
+      heroGeometry: "oven-light-opening: full-bleed bread photograph with left-aligned two-plane editorial title and deep warm vignette",
       headerTreatment: "cream compact bakery label with cart counter",
       sectionGraph:
         "oven close-up→reversible bread diptych→warm assurance strip→category shelves and receipt→photo-collage→location",
