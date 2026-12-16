@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const baseUrl = process.env.PREVIEW_BASE_URL || "http://127.0.0.1:4173";
+const baseUrl = process.env.PREVIEW_BASE_URL || process.env.E2E_BASE_URL || process.env.BASE_URL || "http://127.0.0.1:4173";
 const output = "docs/portfolio/qa/delicias-da-cami";
 await mkdir(output, { recursive: true });
 
