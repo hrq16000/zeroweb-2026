@@ -1590,5 +1590,28 @@
     "hostCaptureRequired": true,
     "creativeContractVersion": 3,
     "creativeBriefFile": "docs/portfolio/briefs/pousada-azul-atlantica.md"
+  },
+  {
+    "clientKey": "tapera-velha",
+    "slug": "tapera-velha",
+    "siteName": "Tapera Velha Pizzaria",
+    "routeFile": "src/routes/portfolio.$slug.tsx",
+    "componentFile": "src/components/site/TaperaVelhaPage.tsx",
+    "assetsDir": "public/images/tapera-velha",
+    "ctaMode": "order",
+    "funnelType": "external_store",
+    "contactMode": "external_store",
+    "funnelVariant": "external_store",
+    "externalOrderUrl": "https://pizzariataperavelha.saipos.com/home",
+    "socialProofRequired": true,
+    "hostCaptureRequired": true,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/tapera-velha.md",
+    "provenance": {
+      "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Logo, banner, pôster de combos, fachada, endereço e canais enviados pelo operador em 16/12/2026; cardápio Saipos consultado.",
+      "reference": "docs/portfolio/enrichment/tapera-velha.json"
+    }
   }
 ]

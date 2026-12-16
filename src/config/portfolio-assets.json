@@ -1380,6 +1380,18 @@
         "delayMs": 6000,
         "autoDismissMs": 6000
       }
+    },
+    "tapera-velha": {
+      "icon": "/images/tapera-velha/logo.webp",
+      "socialImage": "/images/tapera-velha/social-og.webp",
+      "proof": {
+        "eyebrow": "Tapera Velha · Desde 2021",
+        "title": "Mais que pizza. Momentos que ficam.",
+        "description": "Pizzaria no bairro Veneza, em Fazenda Rio Grande: pizzas, combos com 10% de desconto e cardápio oficial para pedidos.",
+        "ctaLabel": "Ver cardápio e pedir",
+        "ctaHref": "https://pizzariataperavelha.saipos.com/home"
+      },
+      "socialVersion": "20261216"
     }
   }
 }
