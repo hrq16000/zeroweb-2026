@@ -1638,6 +1638,22 @@
       "tabletBehavior": "Galeria adaptativa e navegação por âncoras.",
       "mobileBehavior": "Consulta em modal e respeito a movimento reduzido.",
       "narrative": "A vista do mar abre a história, seguida de acomodações, café, galeria e condições para pets."
+    },
+    "delicias-da-cami": {
+      "intensity": "EXPRESSIVE",
+      "personality": "Vitrine noturna festiva, acolhedora e artesanal",
+      "entrance": "Revelação curta do cartaz principal e entrada escalonada das prateleiras, sem esconder conteúdo",
+      "scroll": "Reveals pontuais por IntersectionObserver; sem parallax obrigatório",
+      "hover": "Elevação discreta e realce de borda nos cartões; nenhuma ação depende de hover",
+      "typography": "Títulos de alto impacto com corpo simples, legível e contraste forte",
+      "media": "Cinco artes originais preservadas em molduras independentes; capa vetorial editorial sem preço/contato",
+      "transitions": "CSS transform/opacity de curta duração; controles com feedback de quantidade e estado",
+      "signatureEffects": [
+        "Parede de cartazes com revelação escalonada",
+        "Realce dourado/rosa contextual nos combos",
+        "Feedback imediato de quantidade e subtotal da comanda"
+      ],
+      "reducedMotionStrategy": "prefers-reduced-motion desativa marquee e reveals, mantém conteúdo visível e transições praticamente nulas"
     }
   },
   "decisions": {
@@ -2184,6 +2200,7 @@
       "performanceNote": "CSS/Tailwind sem biblioteca adicional de efeitos.",
       "accessibilityNotes": "reduced motion preserva toda a informação e retira hover transform.",
       "originalityNotes": "Matriz industrial 01–04 diverge da Oficina Moreira e demais assistências."
-    }
+    },
+    "delicias-da-cami": "Perfil EXPRESSIVE/CINEMATIC autoral para confeitaria de encomendas: cartaz editorial, parede de artes originais, prateleiras filtráveis e comanda persistente. Sem animação bloqueante; reduced-motion explícito."
   }
 }

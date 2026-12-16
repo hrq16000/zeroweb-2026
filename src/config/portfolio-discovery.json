@@ -1167,6 +1167,81 @@
         "Hospedagem com café da manhã",
         "Pousada Azul Atlântica Guarapari ES"
       ]
+    },
+    "delicias-da-cami": {
+      "aliases": [
+        "Delícias da Cami",
+        "Delicias da Cami",
+        "Delícias da Cami Caxias do Sul",
+        "Delícias da Cami Jardim América",
+        "Delicias da Cami RS"
+      ],
+      "categories": [
+        "confeitaria por encomenda",
+        "doceria",
+        "salgados para festas",
+        "doces para festas",
+        "tortas por encomenda",
+        "combos para festas"
+      ],
+      "services": [
+        "encomendas de doces e salgados",
+        "combos para festas",
+        "encomenda de tortas",
+        "cento de salgados",
+        "cento de doces",
+        "tele-entrega",
+        "retirada"
+      ],
+      "equipment": [],
+      "products": [
+        "combo de doces e salgados",
+        "combo de torta e salgados",
+        "combo de torta, doces e salgados",
+        "cento de salgados",
+        "cento de doces",
+        "pastel de carne",
+        "pastel de frango",
+        "enroladinho",
+        "brigadeiro",
+        "beijinho",
+        "paçoca",
+        "tortas"
+      ],
+      "problems": [
+        "preciso organizar doces e salgados para uma festa",
+        "quero encomendar salgados para aniversário",
+        "preciso de doces para uma comemoração",
+        "quero um combo de torta, doces e salgados",
+        "quero consultar cento de salgados em Caxias do Sul"
+      ],
+      "useCases": [
+        "festa de aniversário",
+        "confraternização",
+        "reunião de família",
+        "evento e comemoração",
+        "montar encomenda de doces e salgados",
+        "consultar tele-entrega ou retirada"
+      ],
+      "locality": [
+        "Jardim América",
+        "Caxias do Sul",
+        "Rio Grande do Sul",
+        "RS"
+      ],
+      "keywords": [
+        "Delícias da Cami Caxias do Sul",
+        "doces e salgados para festas em Caxias do Sul",
+        "salgados por encomenda Jardim América Caxias do Sul",
+        "combos de doces e salgados Caxias do Sul",
+        "combo de torta doces e salgados para aniversário",
+        "cento de salgados Caxias do Sul",
+        "cento de doces para festa Caxias do Sul",
+        "tortas e salgados sob encomenda em Caxias do Sul",
+        "tele-entrega de doces e salgados Caxias do Sul",
+        "encomendar docinhos brigadeiro beijinho e paçoca Caxias do Sul",
+        "Delícias da Cami Rua Ceará 87"
+      ]
     }
   }
 }

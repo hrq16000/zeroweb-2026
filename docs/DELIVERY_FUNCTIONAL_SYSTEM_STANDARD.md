@@ -1,7 +1,7 @@
 # 0WEB — DELIVERY FUNCTIONAL SYSTEM STANDARD
 
-**Status:** CANONICAL_REQUIREMENTS / DOCUMENTATION_INTEGRATION_R8 / IMPLEMENTATION_PENDING  
-**Versão:** 0.1 · **Data:** 2026-11-01  
+**Status:** CANONICAL_REQUIREMENTS / DOCUMENTATION_INTEGRATION_R9 / REFERENCE_CORPUS_CAPTURED / TRANSACTIONAL_IMPLEMENTATION_PENDING  
+**Versão:** 0.1 · **Data:** 2026-12-15  
 **Escopo:** novos projetos de delivery em `/portfolio/:slug`, suas lojas operacionais, domínios próprios e eventuais aplicações SaaS de restaurantes.  
 **Não altera:** a loja `/servicos` da 0WEB, os projetos legados, sua identidade visual, dados, DNS, funis existentes ou o motor administrativo institucional.
 
@@ -230,3 +230,23 @@ Playbook definitivo: [DELIVERY_PROJECT_ONBOARDING_PLAYBOOK.md](./DELIVERY_PROJEC
 A Rodada 8 integra as especificações R1–R7 no `AGENTS.md`, no skill router, na orquestração, no lifecycle de portfolio e na arquitetura de funis. O scaffold existente admite `--delivery-transactional` apenas para gerar `docs/portfolio/delivery-readiness/<slug>.json` com 17 itens `NOT_EXECUTED`, sem credencial, `storeId` inventado, checkout, publicação ou ativação de pedidos. O comportamento padrão do scaffold e as rotas existentes continuam protegidos.
 
 **Estado de conclusão:** `DOCUMENTATION_AND_GOVERNANCE_COMPLETE` somente após R8 integrada e checks aprovados. Estado distinto do produto: `TRANSACTIONAL_DELIVERY_IMPLEMENTATION_PENDING`; nenhum projeto delivery novo deve ser classificado `DELIVERY_READY=PASS` antes de backend, banco, autenticação, pagamentos e operação reais, com CI e smoke comprovados. A inspeção interativa da referência Juma permanece sem evidência; não simular essa verificação nem copiar implementação de terceiros.
+
+
+## 19. Referência storefront — PDV Slim / Juma Pizzaria (R9)
+
+A referência pública solicitada foi capturada em 15/12/2026 e registrada no corpus
+[PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md),
+com entrada no [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md).
+
+**Evidência textual observada na loja pública:**
+- navegação por categorias e destaques;
+- cards com imagem, nome, descrição quando disponível e preço;
+- seção de combos com composição resumida;
+- indicação de entrega no endereço informado;
+- estado de loja fechada que mantém a exploração do cardápio e adia o envio até a reabertura.
+
+**Limite:** a captura não comprova carrinho, variantes, checkout, pagamento, taxa de entrega, tracking, KDS, estoque ou painel administrativo. Motion e responsividade também não foram inspecionados interativamente. Esses itens continuam NOT_VERIFIED para essa fonte.
+
+**Aplicação universal:** usar a gramática de catálogo, pacotes, disponibilidade e continuidade em alimentação, varejo, serviços, agendamentos, locações, eventos e B2B quando a intenção do usuário for compatível. Substituir produto por serviço, escopo, horário, pacote, reserva ou cotação conforme o domínio. Não impor checkout a páginas editoriais nem copiar identidade, layout, código, textos, imagens ou preços.
+
+**Estado da implementação Delícias da Cami:** o portfólio entregue nesta PR é um catálogo com comanda assistida, subtotal recalculado no servidor e handoff consentido para WhatsApp. Não é PDV transacional nem DELIVERY_READY=PASS: não possui pagamento online, estoque, fila durável, painel de cozinha ou persistência central. Os marcos P3–P6 do tracker permanecem separados e pendentes.

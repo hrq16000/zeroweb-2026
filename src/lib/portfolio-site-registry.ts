@@ -16,6 +16,7 @@ export const PORTFOLIO_PROTOTYPES: readonly PortfolioPrototype[] = [
   { slug: "bruna-oliveira-studio-de-beleza", vertical: "beleza", siteName: "Bruna Oliveira Studio de Beleza · São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "relopar", vertical: "comercios", siteName: "Relopar — Relógios de Ponto · Curitiba", kind: "prototype", indexable: true },
   { slug: "jk-delicias-gourmet", vertical: "restaurantes", siteName: "JK Delícias Gourmet · Colônia Rio Grande, São José dos Pinhais", kind: "prototype", indexable: true },
+  { slug: "delicias-da-cami", vertical: "restaurantes", siteName: "Delícias da Cami · Jardim América, Caxias do Sul — RS", kind: "prototype", indexable: true },
   { slug: "garagem-girassol", vertical: "restaurantes", siteName: "Garagem & Girassol · São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "salgados-da-fran", vertical: "restaurantes", siteName: "Salgados da Fran · Águas Belas, São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "panificadora-doce-coracao-santo-antonio", vertical: "comercios", siteName: "Panificadora Doce Coração · Santo Antônio, São José dos Pinhais", kind: "prototype", indexable: true },

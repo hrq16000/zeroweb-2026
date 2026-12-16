@@ -1,0 +1,56 @@
+{
+  "slug": "delicias-da-cami",
+  "provider": "Cloudinary + local derivatives",
+  "folder": "0web/portfolio/delicias-da-cami",
+  "note": "Cinco artes originais do operador preservadas em Cloudinary; logo claro derivado do lettering fornecido, ícone e capa vetorial editorial próprios versionados no repositório.",
+  "assets": [
+    {
+      "name": "combos-doces-salgados.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376961/0web/portfolio/delicias-da-cami/combos-doces-salgados.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376977/0web/portfolio/delicias-da-cami/combos-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-rosa-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377001/0web/portfolio/delicias-da-cami/combos-rosa-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "cardapio-salgados-doces.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "logo-light.webp",
+      "url": "/images/delicias-da-cami/logo-light.webp",
+      "source": "owner-supplied-derivative",
+      "used": true
+    },
+    {
+      "name": "icon.webp",
+      "url": "/images/delicias-da-cami/icon.webp",
+      "source": "owner-supplied-derivative",
+      "used": true
+    },
+    {
+      "name": "cover.svg",
+      "url": "/images/delicias-da-cami/cover.svg",
+      "source": "0WEB_AUTHORED_BRAND_EDITORIAL",
+      "used": true
+    }
+  ]
+}

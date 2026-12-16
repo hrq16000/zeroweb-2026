@@ -430,3 +430,45 @@ Um novo projeto v2 deve falhar na revisão quando:
 - a página não possui pelo menos uma assinatura visual ou interativa identificável.
 
 **Regra final:** máximo de repertório disponível, mínimo de automatismo visual.
+
+
+## 17. Commerce, catalogue and order-continuity capabilities
+
+**Reference source:** PDV Slim / Juma Pizzaria, registered in
+[0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md) and
+[its evidence corpus](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md).
+
+Consider the following capabilities whenever the visitor must choose products,
+services, packages, dates, slots, quantities or scopes:
+
+- category navigation and search/filter chips;
+- featured/bestseller shelves, only when the ranking is real or explicitly curated;
+- product/service cards with media, title, short explanation, price or quote rule;
+- bundle and package composition;
+- variants, add-ons and quantity controls;
+- persistent cart or quote builder with server-authoritative totals;
+- fulfilment selector: delivery, pickup, remote, on-site, appointment or reservation;
+- availability states, including closed/unavailable and deferred action;
+- checkout/payment adapter only when the real payment contract exists;
+- order/booking timeline and operator queue only when persistence and operations exist.
+
+### Compatibility by domain
+
+| Domain | Adapted decision model |
+|---|---|
+| Food / delivery | Menu, combos, additions, cart, delivery/pickup, availability and kitchen operations |
+| Retail / e-commerce | SKU, variants, stock, bundle, cart, shipping/collection and payment |
+| Technical / professional services | Service catalogue, issue/scope, locality, urgency, quote and job status |
+| Beauty / appointments | Service, duration, professional, slot, deposit, confirmation and reminders |
+| Events / rentals | Package, date, capacity, extras, delivery/setup, deposit and return |
+| B2B | Product/service tiers, quantities, quote basket, approval and commercial terms |
+| Travel / accommodation | Dates, occupancy, options, availability and reservation rather than a forced cart |
+
+Do not enable every capability by default. For each one, record USED,
+REJECTED or NOT_APPLICABLE, its source of truth, persistence, fallback,
+privacy implications and operational owner.
+
+**Critical distinction:** a cart plus WhatsApp handoff is an assisted order
+request, not a transactional POS. Do not claim payment, durable order creation,
+inventory, kitchen queue or DELIVERY_READY=PASS without the corresponding
+server-side system and evidence.

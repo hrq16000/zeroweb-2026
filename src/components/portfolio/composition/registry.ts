@@ -13,6 +13,7 @@ export const compositionPages: Record<string, LazyExoticComponent<ComponentType>
   "bruna-oliveira-studio-de-beleza": lazy(() => import("@/components/site/BrunaOliveiraStudioPage").then((m) => ({ default: m.BrunaOliveiraStudioPage }))),
   "relopar": lazy(() => import("@/components/site/ReloparPage").then((m) => ({ default: m.ReloparPage }))),
   "jk-delicias-gourmet": lazy(() => import("@/components/site/JkDeliciasGourmetPage").then((m) => ({ default: m.JkDeliciasGourmetPage }))),
+  "delicias-da-cami": lazy(() => import("@/components/site/DeliciasDaCamiPage").then((m) => ({ default: m.DeliciasDaCamiPage }))),
   "garagem-girassol": lazy(() => import("@/components/site/GaragemGirassolPage").then((m) => ({ default: m.GaragemGirassolPage }))),
   "salgados-da-fran": lazy(() => import("@/components/site/SalgadosDaFranPage").then((m) => ({ default: m.SalgadosDaFranPage }))),
   "panificadora-doce-coracao-santo-antonio": lazy(() =>

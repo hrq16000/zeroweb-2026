@@ -830,5 +830,15 @@
     "nextStepBody": "Informe a chegada, a saída e quem vai viajar. Revise a consulta e confirme a disponibilidade com a pousada pelo WhatsApp.",
     "primaryCtaLabel": "Consultar disponibilidade",
     "theme": "gold"
+  },
+  "delicias-da-cami": {
+    "intent": "pedido",
+    "nextStepTitle": "Sua encomenda começa com o combo certo.",
+    "nextStepBody": "Escolha combos de doces, salgados e tortas ou centos de doces e salgados. Revise as quantidades e envie a solicitação para confirmar prazo, tele-entrega ou retirada.",
+    "primaryCtaLabel": "Montar encomenda",
+    "theme": "gold",
+    "whatsappPrompt": "Olá, Delícias da Cami! Gostaria de confirmar uma encomenda do cardápio digital.",
+    "whatsappSubject": "uma encomenda de doces, salgados e tortas",
+    "proposalKind": "service"
   }
 }

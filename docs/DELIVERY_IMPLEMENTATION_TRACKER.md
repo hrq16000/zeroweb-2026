@@ -27,3 +27,17 @@ Composição de combo com slots é explicitamente rejeitada como `COMBO_SLOT_VAL
 - O gate `scripts/delivery/check-operational-readiness.mjs` permanece **fail-closed**, independentemente de validações unitárias dos módulos.
 - Não reaproveitar `/servicos`, `PortfolioCTAQuiz` ou WhatsApp como fonte da verdade dos pedidos.
 - Manter tudo modular e operável pelo GitHub/Codex, sem gastar créditos Lovable e sem alterar DNS.
+
+
+## Referência de storefront capturada — 2026-12-15
+
+A referência [PDV Slim / Juma Pizzaria](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md)
+foi registrada no acervo 0WEB e na biblioteca machine-readable de referências.
+Ela acrescenta padrões de catálogo, categorias, combos e estado fechado com
+envio diferido. Não altera os estados dos marcos P1–P6.
+
+A página Delícias da Cami usa apenas a modalidade ASSISTED_ORDER: catálogo,
+quantidades, subtotal recalculado no servidor, revisão, consentimento e WhatsApp.
+**P3–P6 permanecem NOT_IMPLEMENTED** para o motor transacional geral: persistência
+central de pedido, pagamentos, estoque, KDS, autorização por loja e operação
+completa não foram ativados nem alegados como concluídos.

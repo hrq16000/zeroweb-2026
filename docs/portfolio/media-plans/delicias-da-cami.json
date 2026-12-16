@@ -1,0 +1,158 @@
+{
+  "slug": "delicias-da-cami",
+  "assets": [
+    {
+      "section": "hero",
+      "role": "owner-supplied combo poster",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "status": "USED",
+      "alt": "Arte original de combos completos de torta, doces e salgados."
+    },
+    {
+      "section": "poster-wall-01",
+      "role": "combos doces e salgados",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376961/0web/portfolio/delicias-da-cami/combos-doces-salgados.webp",
+      "status": "USED",
+      "alt": "Arte original com quatro combos de doces e salgados."
+    },
+    {
+      "section": "poster-wall-02",
+      "role": "combos torta e salgados",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376977/0web/portfolio/delicias-da-cami/combos-salgados-torta.webp",
+      "status": "USED",
+      "alt": "Arte original com combos de torta e salgados."
+    },
+    {
+      "section": "poster-wall-03",
+      "role": "combo completo dourado",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "status": "USED",
+      "alt": "Arte original de combos completos."
+    },
+    {
+      "section": "poster-wall-04",
+      "role": "variação rosa do combo completo",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377001/0web/portfolio/delicias-da-cami/combos-rosa-doces-salgados-torta.webp",
+      "status": "USED",
+      "alt": "Segunda arte original em rosa dos combos completos."
+    },
+    {
+      "section": "centos",
+      "role": "cento de doces e salgados",
+      "sourceType": "OWNER_SUPPLIED",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+      "status": "USED",
+      "alt": "Arte original com sabores e preço por cento."
+    },
+    {
+      "section": "brand",
+      "role": "logo principal derivado da arte original",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo.webp",
+      "status": "USED",
+      "alt": "Logotipo Delícias da Cami em branco e dourado sobre preto."
+    },
+    {
+      "section": "brand-light",
+      "role": "variante do logotipo para superfícies claras",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo-light.webp",
+      "status": "USED",
+      "alt": "Logotipo Delícias da Cami em preto e dourado sobre fundo claro."
+    },
+    {
+      "section": "favicon",
+      "role": "ícone de marca quadrado",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/icon.webp",
+      "status": "USED",
+      "alt": "Ícone quadrado com o lettering original Delícias da Cami."
+    },
+    {
+      "section": "brand",
+      "role": "lettering normalizado para cabeçalho e rodapé",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/logo-light.webp",
+      "status": "USED",
+      "alt": "Lettering Delícias da Cami em preto e dourado sobre fundo claro."
+    },
+    {
+      "section": "favicon",
+      "role": "ícone local da marca",
+      "sourceType": "OWNER_SUPPLIED_DERIVATIVE",
+      "asset": "/images/delicias-da-cami/icon.webp",
+      "status": "USED",
+      "alt": "Ícone quadrado Delícias da Cami."
+    },
+    {
+      "section": "catalog-cover",
+      "role": "capa editorial vetorial",
+      "sourceType": "0WEB_AUTHORED",
+      "asset": "/images/delicias-da-cami/cover.svg",
+      "status": "USED",
+      "alt": "Capa editorial Delícias da Cami com doces, salgados e tortas sob encomenda."
+    }
+  ],
+  "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada.",
+  "cover": {
+    "asset": "/images/delicias-da-cami/cover.svg",
+    "sourceType": "0WEB_AUTHORED",
+    "strategy": "BRAND_LED",
+    "approved": true,
+    "approvedBy": "0WEB creative review",
+    "approvedAt": "2026-12-15",
+    "notes": "Capa vetorial editorial 1200×630, com lettering derivado do material fornecido e ilustração gráfica; sem preço, telefone ou alegação de fotografia real."
+  },
+  "sections": [
+    {
+      "section": "hero",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "status": "USED",
+      "resolution": "Cartaz principal original de combo completo."
+    },
+    {
+      "section": "combo-doces-salgados",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376961/0web/portfolio/delicias-da-cami/combos-doces-salgados.webp",
+      "status": "USED",
+      "resolution": "Arte original de combos de doces e salgados."
+    },
+    {
+      "section": "combo-torta-salgados",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376977/0web/portfolio/delicias-da-cami/combos-salgados-torta.webp",
+      "status": "USED",
+      "resolution": "Arte original de combos de torta e salgados."
+    },
+    {
+      "section": "combo-completo-rosa",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377001/0web/portfolio/delicias-da-cami/combos-rosa-doces-salgados-torta.webp",
+      "status": "USED",
+      "resolution": "Variação original rosa dos combos completos."
+    },
+    {
+      "section": "centos",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+      "status": "USED",
+      "resolution": "Arte original de doces e salgados por cento."
+    },
+    {
+      "section": "order",
+      "resolution": "Comanda tipográfica com quantidades, subtotal recalculado no servidor, consentimento e handoff assistido; nenhuma imagem é necessária.",
+      "status": "RESOLVED"
+    },
+    {
+      "section": "local",
+      "resolution": "Endereço fornecido pelo operador em bloco textual; não há fotografia de fachada fornecida.",
+      "status": "RESOLVED"
+    },
+    {
+      "section": "faq",
+      "resolution": "FAQ textual baseado nos dados confirmados; não há necessidade de imagem adicional.",
+      "status": "RESOLVED"
+    }
+  ]
+}

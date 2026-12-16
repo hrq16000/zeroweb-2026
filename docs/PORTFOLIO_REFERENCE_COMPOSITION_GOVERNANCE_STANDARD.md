@@ -497,3 +497,27 @@ Canonical machine-readable enforcement lives in:
 
 This is a governance reconciliation only: no landing, funnel, route, asset or
 public runtime behavior is changed.
+
+
+## 12. Commerce storefront reference — PDV Slim / Juma Pizzaria
+
+The Juma Pizzaria storefront is now catalogued as a reusable COMPOSITION_REFERENCE
+in src/config/portfolio-reference-pattern-library.json, with the evidence ledger
+in [0WEB Reference Library](./research/0WEB_REFERENCE_LIBRARY.md) and the
+[dedicated corpus](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md).
+
+Use its observed grammar when a project genuinely needs product/service discovery,
+category filtering, bundles, price comparison, availability communication or an
+order/reservation handoff. Compatible domains include food, retail, service
+catalogues, bookings, rentals, events and B2B quotations.
+
+The source is **not** evidence of an interactive cart, payment, inventory,
+order tracking, KDS, back office or responsive/motion quality. Do not infer those
+capabilities from a public text crawl. Treat vendor privacy/terms pages as
+published claims, not technical verification.
+
+This reference is universal as a **consideration source**, not as a mandatory
+template. A static portfolio, editorial page or lead campaign must not receive a
+cart merely because the pattern exists. Adapt decision grammar to the real
+client and keep each site's silhouette, brand, media, copy and interaction
+specific.
