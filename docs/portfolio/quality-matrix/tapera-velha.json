@@ -43,7 +43,7 @@
     },
     "RESPONSIVENESS": {
       "status": "PASS",
-      "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação e FAB oculto enquanto as ações do hero estão visíveis."
+      "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; FAB e aba lateral 0WEB ocultos enquanto o hero está visível."
     },
     "PERFORMANCE": {
       "status": "WARNING",
@@ -96,7 +96,7 @@
   },
   "cover": {
     "status": "PASS",
-    "notes": "Capa de marca usa o logotipo original do cliente, sem arte genérica ou identidade substituta."
+    "notes": "Capa social 1200×630 com o logotipo original e fotografia real do cardápio Saipos; gerada no build e versionada como JPEG local."
   },
   "coverage": [
     {

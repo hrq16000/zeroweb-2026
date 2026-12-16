@@ -392,13 +392,14 @@
       ]
     },
     "tapera-velha": {
-      "status": "CONFIGURED_UNVERIFIED",
-      "source": "CLIENT_SUPPLIED",
-      "confidence": "HIGH",
+      "status": "VERIFIED",
+      "source": "OWNER_PROVIDED_LINK",
+      "confidence": 90,
+      "verifiedAt": "2026-12-16",
       "evidence": [
-        "O operador forneceu o destino de WhatsApp para atendimento do restaurante.",
-        "O destino está registrado server-side em src/config/portfolio-whatsapp.json para o clientKey tapera-velha.",
-        "Nenhuma mensagem de teste foi enviada; a configuração não equivale a confirmação de entrega."
+        "O operador forneceu diretamente o link https://wa.me/5541987834439 para atendimento da Tapera Velha.",
+        "O número está registrado server-side em src/config/portfolio-whatsapp.json no clientKey tapera-velha.",
+        "A origem do contato está confirmada pelo operador; nenhuma mensagem de teste foi enviada e a entrega não foi simulada."
       ]
     }
   }

@@ -57,6 +57,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   const baseCfg = useMemo(() => resolvePortfolioUpsellConfig(slug), [slug]);
   const [cfg, setCfg] = useState(baseCfg);
   const [widgetReady, setWidgetReady] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(false);
   const telemetryRef = useRef({ sampleRate: 1, simulationEnabled: false });
   // Chave por projeto: a casca e a página do cliente compartilham o mesmo
   // estado "já exibido", e cada projeto novo volta a exibir uma vez.
@@ -68,6 +69,18 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     if (typeof window === "undefined") return;
     setWidgetReady(!shouldSuppressPortfolioHostOverlays());
   }, []);
+
+  // Evita que a aba lateral da 0WEB cubra o título/CTA da primeira dobra.
+  // Ela reaparece assim que o hero do cliente sai da viewport.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setHeroVisible(false);
+    const target = document.querySelector("[data-portfolio-hide-floating]");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0.05 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [slug]);
 
   useEffect(() => {
     firedRef.current = false;
@@ -302,7 +315,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     return (
       <>
         {funnelModal}
-        {widgetReady && enabled && !funnelOpen ? (
+        {widgetReady && enabled && !funnelOpen && !heroVisible ? (
           <button
             type="button"
             data-portfolio-upsell-widget

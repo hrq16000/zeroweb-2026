@@ -16,8 +16,14 @@ async function imageData(url, required = true) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const mime = (response.headers.get("content-type") || "image/jpeg").split(";")[0];
-    if (!mime.startsWith("image/")) throw new Error(`content-type inválido: ${mime}`);
+    const headerMime = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    const pathname = new URL(url).pathname.toLowerCase();
+    const inferredMime = pathname.endsWith(".png") ? "image/png"
+      : pathname.endsWith(".webp") ? "image/webp"
+      : pathname.endsWith(".jpg") || pathname.endsWith(".jpeg") ? "image/jpeg"
+      : null;
+    const mime = headerMime.startsWith("image/") ? headerMime : inferredMime;
+    if (!mime) throw new Error(`content-type inválido: ${headerMime || "ausente"}`);
     const bytes = Buffer.from(await response.arrayBuffer());
     if (bytes.length < 1024) throw new Error("imagem remota vazia/incompleta");
     return `data:${mime};base64,${bytes.toString("base64")}`;
@@ -31,7 +37,7 @@ async function imageData(url, required = true) {
 const [logo, product] = await Promise.all([imageData(LOGO_URL, true), imageData(PRODUCT_URL, false)]);
 const productLayer = product
   ? `<image href="${product}" x="710" y="0" width="490" height="630" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/><rect x="690" y="0" width="180" height="630" fill="url(#photoFade)"/>`
-  : `<rect x="710" y="0" width="490" height="630" fill="url(#fallbackPanel)"/><path d="M780 110h300M780 520h300" stroke="#c58a45" stroke-opacity=".35" stroke-width="2"/>`;
+  : `<rect x="710" y="0" width="490" height="630" fill="url(#fallbackPanel)"/><circle cx="955" cy="315" r="190" fill="#e7b85d" stroke="#8d4c21" stroke-width="20"/><circle cx="955" cy="315" r="166" fill="#d97835" stroke="#f4d9a1" stroke-width="9"/><g fill="#9c3322"><circle cx="885" cy="240" r="22"/><circle cx="1005" cy="240" r="22"/><circle cx="930" cy="330" r="22"/><circle cx="1050" cy="365" r="22"/><circle cx="865" cy="390" r="22"/></g><g fill="#5d7c38"><path d="M960 190l15 40-30-4zM1070 285l-38 14 15-29zM970 420l-10-40 31 10z"/></g>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#211811"/><stop offset=".58" stop-color="#17120e"/><stop offset="1" stop-color="#0e0c0a"/></linearGradient>

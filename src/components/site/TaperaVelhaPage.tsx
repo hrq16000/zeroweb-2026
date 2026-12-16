@@ -133,12 +133,12 @@ export function TaperaVelhaPage() {
         <span className="tv-masthead-caption">Veneza · Fazenda Rio Grande · Paraná</span>
       </section>
 
-      <section className="tv-hero">
+      <section className="tv-hero" data-portfolio-hide-floating>
         <div className="tv-hero-copy">
           <p className="tv-eyebrow"><span/>Uma casa de sabor no Veneza<span/></p>
           <h1>Mais que pizza.<em>Momentos que ficam.</em></h1>
           <p className="tv-hero-description">Desde 2021, a Tapera Velha reúne restaurante e pizzaria no bairro Veneza: pizza e combos à noite, comida caseira, marmitex e buffet no almoço. Escolha seu momento e peça pelo canal certo.</p>
-          <div className="tv-hero-actions" data-portfolio-hide-floating>
+          <div className="tv-hero-actions">
             <OrderLink className="tv-button tv-button-primary">Abrir cardápio e pedir <ArrowUpRight size={18}/></OrderLink>
             <TaperaFunnelButton className="tv-button tv-button-outline"><MessageCircle size={17}/>Falar pelo WhatsApp</TaperaFunnelButton>
           </div>
