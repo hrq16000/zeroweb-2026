@@ -35,6 +35,7 @@ jobs:
       - name: Generate local identity and social assets
         run: |
           node scripts/generate-portfolio-identity-assets.mjs
+          node scripts/generate-tapera-social-cover.mjs
           node scripts/generate-social-jpg.mjs
       - name: Build preview bundle
         run: bunx vite build
@@ -50,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f src/config/portfolio-quiz-configs.generated.ts src/config/portfolio-assets.json
-          git add -f public/images/tapera-velha/logo.svg public/images/tapera-velha/social-source.svg public/images/tapera-velha/hero-og.jpg
+          git add -f public/images/tapera-velha/logo.svg public/images/tapera-velha/social-source.svg public/images/tapera-velha/social-cover.jpg
           git add -f reports/portfolio-visual-runtime.json reports/portfolio-shots/tapera-velha-*.png
           git add -f tests/visual/baseline/tapera-velha-*.png docs/portfolio/qa/tapera-velha/no-brand-*.png
           if ! git diff --cached --quiet; then
