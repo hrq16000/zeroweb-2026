@@ -39,8 +39,6 @@ jobs:
           VISUAL_BASELINE_DIR: tests/visual/baseline
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-visual-regression.mjs --update
       - name: Capture no-brand comparison at mobile and desktop
-        env:
-          PREVIEW_BASE_URL: http://127.0.0.1:4173
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-delicias-no-brand.mjs
       - name: Emit compressed visual previews for review
         run: |
