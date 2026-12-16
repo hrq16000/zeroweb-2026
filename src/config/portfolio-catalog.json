@@ -2795,15 +2795,27 @@
       "Jardim América",
       "Caxias do Sul",
       "tele-entrega",
-      "retirada"
+      "retirada",
+      "encomendas de doces e salgados",
+      "encomenda de tortas",
+      "combo de doces e salgados",
+      "combo de torta e salgados",
+      "combo de torta, doces e salgados",
+      "pastel de carne",
+      "pastel de frango",
+      "enroladinho",
+      "brigadeiro",
+      "beijinho",
+      "paçoca",
+      "Rio Grande do Sul"
     ],
-    "subtitle": "Combos de doces, salgados e tortas sob encomenda",
-    "location": "Jardim América · Caxias do Sul — RS",
+    "subtitle": "Encomendas de doces, salgados e tortas para festas",
+    "location": "Jardim América · Caxias do Sul · Rio Grande do Sul",
     "badge": "Cardápio e pedidos",
     "image": "/images/delicias-da-cami/cover.svg",
     "fallbackImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
     "metrics": "Combos a partir de R$ 120,00",
-    "summary": "Delícias da Cami, no Jardim América em Caxias do Sul/RS: combos de salgados, doces e tortas, cento de salgados e cento de docinhos. Cardápio digital com quantidades, subtotal e envio assistido da encomenda pelo WhatsApp; tele-entrega e retirada sob confirmação.",
+    "summary": "Delícias da Cami, no Jardim América, em Caxias do Sul, Rio Grande do Sul, recebe encomendas de doces e salgados, encomenda de tortas e combos para festas. O cardápio reúne combo de doces e salgados, combo de torta e salgados, combo de torta, doces e salgados, cento de salgados e cento de doces, com pastel de carne, pastel de frango, enroladinho, brigadeiro, beijinho e paçoca. O pedido é montado em cardápio digital e enviado com consentimento pelo WhatsApp; tele-entrega e retirada dependem de confirmação.",
     "indexable": true
   }
 ]
