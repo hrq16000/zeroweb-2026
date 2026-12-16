@@ -93,16 +93,13 @@ bun run validate:portfolio-boundaries
 
 ## 10. Cinematic Motion 360° — diretriz do operador (10/12/2026)
 
-Aprovado como direção de evolução para novos portfólios e revisões selecionadas.
-A partir desta data, o creative brief deve avaliar explicitamente a linguagem
-cinematográfica, escolher efeitos autorais e justificar quando intensidade menor
-for adequada. Não significa aplicar WebGL, vídeo ou a mesma coreografia a todos.
+Aprovado como direção de evolução para todos os portfólios e páginas públicas, com intensidade calibrada à finalidade e à identidade de cada projeto.
+O creative brief deve avaliar explicitamente cinematografia, textura, profundidade, scroll 3D/motion 3D, animação e microinterações; selecionar efeitos autorais com propósito narrativo e justificar qualquer contenção. Não significa aplicar WebGL, vídeo ou a mesma coreografia a todos.
 Não redefine os bloqueios de publicação da política enxuta de AGENTS.md.
 
 ### 10.1 Objetivo e referências
 
-Inspirar-se na referência de experiências de produto e scroll storytelling
-apresentada pelo operador (vídeo Facebook enviado na conversa de 10/12/2026;
+Inspirar-se na galeria de experiências independentes do Astro Themes (https://astro.build/themes/), na galeria Awwwards (https://www.awwwards.com/) e na referência de experiências de produto e scroll storytelling apresentada pelo operador (vídeo Facebook enviado na conversa de 10/12/2026;
 https://www.facebook.com/share/r/19yivttjqf/ e
 https://sites.construtoresdeia.com.br/). Extrair princípios de movimento e
 ritmo, não copiar código, mídia, composição, marca ou layout. O acesso direto
@@ -151,7 +148,7 @@ primitives existentes forem suficientes.
 
 ### 10.4 Piloto escolhido — JK Delícias Gourmet
 
-Status: **PLANEJADO; implementação e publicação ainda não realizadas**.
+Status: **R2 EM IMPLEMENTAÇÃO AUTORIZADA em 16/12/2026; publicação depende dos gates e da verificação no host canônico**.
 Rota canônica existente: https://0web.com.br/portfolio/jk-delicias-gourmet.
 Catálogo público observado em 10/12/2026: pães caseiros, salgados grandes,
 hambúrguer artesanal, mini pizzas, mini salgadinhos, chinéque e gostinho bom;
@@ -186,3 +183,17 @@ Manter produção atual intacta até homologação. Nenhum outro portfólio ser�
 redesenhado automaticamente. A adoção de primitives reutilizáveis em novos
 projetos depende da evidência real do piloto, sem impor seu visual aos demais.
 
+
+
+### 10.5 Recuperação autoral — Garagem & Girassol e JK Delícias Gourmet (16/12/2026)
+
+O responsável autorizou evolução autônoma e publicação dos dois projetos, preservando fatos, ativos e jornadas comerciais.
+
+- **Garagem & Girassol — Solar Bloom:** halo radial de girassol, fotografia de fachada em palco 3D, cartazes reais em planos separados, capítulos editoriais assimétricos, wayfinding fotográfico e quiz próprio.
+- **JK Delícias Gourmet — Da fornada à sua mesa:** abertura em luz de forno, textura de farinha, díptico 3D do pão com máscara reversível, prateleiras por categoria e comanda persistente.
+
+Astro Themes é biblioteca de repertório. Nova Quinn, Mio Kain e Zutra Cinematic fornecem ideias isoladas de profundidade, ritmo de mídia e textura/câmera; nenhum tema é copiado, instalado como base ou transformado em template. As duas páginas devem passar pelo No-Brand Test e manter composições, topologias e jornadas diferentes.
+
+**Preservação:** conteúdo factual, fotografias/logos fornecidos, endereço, funil/recipient, menu, preços existentes, cesta, revisão, consentimento, handoff, canonical, indexabilidade e host oficial. Não inventar disponibilidade, horário, frete, preço, ingredientes ou prova social. Reduced-motion e composição mobile são obrigatórios.
+
+**Publicação:** somente após build, checks, QA visual e funcional em 390/768/1440, confirmação de versão no domínio canônico e ausência de regressões de SEO/conversão. Sem redesign em massa de outros clientes.
