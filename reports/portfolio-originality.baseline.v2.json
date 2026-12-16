@@ -1,19 +1,21 @@
 {
   "generatedBy": "check:portfolio-originality --write-baseline",
   "summary": {
-    "total": 95,
+    "total": 112,
+    "published": 101,
+    "draft": 11,
     "original": 1,
-    "acceptable": 30,
+    "acceptable": 41,
     "attention": 59,
-    "highSimilarity": 5,
+    "highSimilarity": 0,
     "clone": 0,
     "sharedFallback": 0,
     "clusters": 0,
     "placeholderLogos": 26,
     "missingLogos": 0,
     "missingCovers": 24,
-    "coverValid": 47,
-    "coverPending": 48,
+    "coverValid": 52,
+    "coverPending": 49,
     "coversAsSocialImage": 14,
     "sharedCovers": 0,
     "severeCrop": 19,
@@ -22,7 +24,7 @@
   },
   "projects": {
     "acai-total-araucaria": {
-      "score": 58,
+      "score": 49,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -31,7 +33,7 @@
       "sharedCover": false
     },
     "adhonep-curitiba": {
-      "score": 26,
+      "score": 27,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -40,7 +42,7 @@
       "sharedCover": false
     },
     "ag-electrical-services": {
-      "score": 51,
+      "score": 43,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -48,8 +50,17 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "agropet-filt": {
+      "score": 26,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "aguia-sul-sinalizacao": {
-      "score": 59,
+      "score": 49,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -58,7 +69,7 @@
       "sharedCover": false
     },
     "almeida-torres": {
-      "score": 33,
+      "score": 35,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -67,12 +78,21 @@
       "sharedCover": false
     },
     "angel-mix-brecho": {
-      "score": 42,
+      "score": 48,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
       "missingCover": true,
+      "sharedCover": false
+    },
+    "arildo-madeiras": {
+      "score": 34,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
       "sharedCover": false
     },
     "artesanatos-darleia-oliveira": {
@@ -94,7 +114,7 @@
       "sharedCover": false
     },
     "auto-socorro-dentinho": {
-      "score": 40,
+      "score": 38,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -103,7 +123,7 @@
       "sharedCover": false
     },
     "autoescola-aptos": {
-      "score": 24,
+      "score": 34,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -112,7 +132,7 @@
       "sharedCover": false
     },
     "beto-pasteis": {
-      "score": 30,
+      "score": 35,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -129,8 +149,17 @@
       "missingCover": true,
       "sharedCover": false
     },
+    "bpl-locacoes-de-brinquedos": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "brecho-sao-francisco": {
-      "score": 24,
+      "score": 25,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -139,8 +168,17 @@
       "sharedCover": false
     },
     "bruna-diarista": {
-      "score": 66,
-      "status": "HIGH_SIMILARITY",
+      "score": 52,
+      "status": "ATTENTION",
+      "fallback": false,
+      "placeholderLogo": true,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "score": 0,
+      "status": "ORIGINAL",
       "fallback": false,
       "placeholderLogo": true,
       "missingLogo": false,
@@ -156,6 +194,15 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "cantinho-da-tia-mari": {
+      "score": 29,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "carecas-infotec": {
       "score": 18,
       "status": "ORIGINAL",
@@ -166,7 +213,7 @@
       "sharedCover": false
     },
     "casa-nativa": {
-      "score": 36,
+      "score": 37,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -175,7 +222,7 @@
       "sharedCover": false
     },
     "catharine-lima-studio": {
-      "score": 57,
+      "score": 47,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -184,7 +231,7 @@
       "sharedCover": false
     },
     "centro-mega": {
-      "score": 45,
+      "score": 41,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -193,7 +240,7 @@
       "sharedCover": false
     },
     "clinica-integrada": {
-      "score": 44,
+      "score": 45,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -202,7 +249,7 @@
       "sharedCover": false
     },
     "confeitaria-chyrley": {
-      "score": 56,
+      "score": 45,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -220,7 +267,7 @@
       "sharedCover": false
     },
     "cris-presentes-colonia-rio-grande": {
-      "score": 57,
+      "score": 47,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -228,8 +275,17 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "delicias-da-cami": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "denise-gomes-psicologa": {
-      "score": 53,
+      "score": 45,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -238,7 +294,7 @@
       "sharedCover": false
     },
     "diego-montador-moveis": {
-      "score": 59,
+      "score": 52,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -247,7 +303,7 @@
       "sharedCover": false
     },
     "dlara-pizzaria": {
-      "score": 42,
+      "score": 43,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -255,8 +311,17 @@
       "missingCover": true,
       "sharedCover": false
     },
+    "dona-garimpeira-brecho": {
+      "score": 0,
+      "status": "SHARED_FALLBACK",
+      "fallback": true,
+      "placeholderLogo": true,
+      "missingLogo": false,
+      "missingCover": true,
+      "sharedCover": false
+    },
     "dona-lucy-salgados": {
-      "score": 44,
+      "score": 43,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -274,8 +339,8 @@
       "sharedCover": false
     },
     "easy-clean": {
-      "score": 65,
-      "status": "HIGH_SIMILARITY",
+      "score": 47,
+      "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
       "missingLogo": false,
@@ -283,7 +348,7 @@
       "sharedCover": false
     },
     "ecommerce-on": {
-      "score": 54,
+      "score": 44,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -292,8 +357,8 @@
       "sharedCover": false
     },
     "eisenfer-tubos-acos": {
-      "score": 43,
-      "status": "ATTENTION",
+      "score": 40,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
@@ -319,8 +384,8 @@
       "sharedCover": false
     },
     "embalar-embalagens": {
-      "score": 61,
-      "status": "HIGH_SIMILARITY",
+      "score": 51,
+      "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
@@ -328,7 +393,7 @@
       "sharedCover": false
     },
     "emporio-lelecute": {
-      "score": 29,
+      "score": 28,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -337,7 +402,7 @@
       "sharedCover": false
     },
     "enoel-portas": {
-      "score": 54,
+      "score": 49,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -354,9 +419,18 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "espaco-marli-nails-guaratuba": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "estrutura-nacional": {
-      "score": 41,
-      "status": "ATTENTION",
+      "score": 40,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": true,
       "missingLogo": false,
@@ -364,7 +438,7 @@
       "sharedCover": false
     },
     "fernanda-amaral-drywall": {
-      "score": 49,
+      "score": 47,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -373,8 +447,17 @@
       "sharedCover": false
     },
     "galileu-locacao-brinquedos": {
-      "score": 45,
+      "score": 43,
       "status": "ATTENTION",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "garagem-girassol": {
+      "score": 38,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
@@ -391,7 +474,7 @@
       "sharedCover": false
     },
     "guaratuba-oficina-nautica": {
-      "score": 36,
+      "score": 37,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -400,7 +483,7 @@
       "sharedCover": false
     },
     "guaratuba-reparos-residenciais": {
-      "score": 27,
+      "score": 28,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": true,
@@ -409,7 +492,7 @@
       "sharedCover": false
     },
     "guaratuba-sabores-da-baia": {
-      "score": 30,
+      "score": 32,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": true,
@@ -418,7 +501,7 @@
       "sharedCover": false
     },
     "hbk-iluminacao-led": {
-      "score": 32,
+      "score": 29,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -427,7 +510,7 @@
       "sharedCover": false
     },
     "heloa-gas": {
-      "score": 42,
+      "score": 41,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -435,8 +518,26 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "infinito-spa": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "jc-revestimentos": {
-      "score": 32,
+      "score": 29,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "jk-delicias-gourmet": {
+      "score": 39,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -454,7 +555,7 @@
       "sharedCover": false
     },
     "js-eletrica-manutencao": {
-      "score": 60,
+      "score": 47,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -463,7 +564,7 @@
       "sharedCover": false
     },
     "kitutes-na-mesa": {
-      "score": 53,
+      "score": 54,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -481,7 +582,7 @@
       "sharedCover": false
     },
     "lj-cleaning": {
-      "score": 45,
+      "score": 41,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -490,7 +591,7 @@
       "sharedCover": false
     },
     "lk-alvenaria": {
-      "score": 51,
+      "score": 44,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -499,7 +600,7 @@
       "sharedCover": false
     },
     "lolipa-arte-em-festas": {
-      "score": 38,
+      "score": 37,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -508,7 +609,7 @@
       "sharedCover": false
     },
     "lucas-arruma-maquina-lavar": {
-      "score": 44,
+      "score": 42,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -517,7 +618,7 @@
       "sharedCover": false
     },
     "mania-de-limpeza": {
-      "score": 54,
+      "score": 49,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -553,7 +654,7 @@
       "sharedCover": false
     },
     "mary-diarista": {
-      "score": 58,
+      "score": 46,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -562,8 +663,8 @@
       "sharedCover": false
     },
     "maximos-cabeleireiros": {
-      "score": 61,
-      "status": "HIGH_SIMILARITY",
+      "score": 48,
+      "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
@@ -571,7 +672,7 @@
       "sharedCover": false
     },
     "mimo-salgados-doces": {
-      "score": 56,
+      "score": 44,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -616,24 +717,6 @@
       "sharedCover": false
     },
     "mp-festas-eventos": {
-      "score": 59,
-      "status": "ATTENTION",
-      "fallback": false,
-      "placeholderLogo": false,
-      "missingLogo": false,
-      "missingCover": false,
-      "sharedCover": false
-    },
-    "no-brilho-higienizacao": {
-      "score": 43,
-      "status": "ATTENTION",
-      "fallback": false,
-      "placeholderLogo": false,
-      "missingLogo": false,
-      "missingCover": false,
-      "sharedCover": false
-    },
-    "papelemi-personalizados": {
       "score": 49,
       "status": "ATTENTION",
       "fallback": false,
@@ -642,8 +725,35 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "no-brilho-higienizacao": {
+      "score": 40,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "panificadora-doce-coracao-santo-antonio": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "papelemi-personalizados": {
+      "score": 43,
+      "status": "ATTENTION",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "paraiso-do-hot-dog": {
-      "score": 24,
+      "score": 25,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -652,7 +762,7 @@
       "sharedCover": false
     },
     "pastelaria-route-66": {
-      "score": 32,
+      "score": 34,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": true,
@@ -661,7 +771,7 @@
       "sharedCover": false
     },
     "paulo-mestre-de-obras": {
-      "score": 55,
+      "score": 46,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -678,11 +788,29 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "poda-arvores-curitiba": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "popys-conservacao-limpeza": {
-      "score": 66,
-      "status": "HIGH_SIMILARITY",
+      "score": 51,
+      "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "pousada-azul-atlantica": {
+      "score": 39,
+      "status": "ACCEPTABLE",
+      "fallback": false,
+      "placeholderLogo": false,
       "missingLogo": false,
       "missingCover": false,
       "sharedCover": false
@@ -697,7 +825,7 @@
       "sharedCover": false
     },
     "r_beauty": {
-      "score": 51,
+      "score": 50,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -715,6 +843,24 @@
       "sharedCover": false
     },
     "refrigeracao-maresia": {
+      "score": 49,
+      "status": "ATTENTION",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "relopar": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
+    "renata-beauty": {
       "score": 50,
       "status": "ATTENTION",
       "fallback": false,
@@ -723,17 +869,8 @@
       "missingCover": false,
       "sharedCover": false
     },
-    "renata-beauty": {
-      "score": 51,
-      "status": "ATTENTION",
-      "fallback": false,
-      "placeholderLogo": false,
-      "missingLogo": false,
-      "missingCover": false,
-      "sharedCover": false
-    },
     "reuse-house-brecho": {
-      "score": 30,
+      "score": 35,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -742,7 +879,7 @@
       "sharedCover": false
     },
     "rj-servicos-drywall": {
-      "score": 49,
+      "score": 47,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -768,9 +905,18 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "salgados-da-fran": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "santos-montador-de-moveis": {
-      "score": 41,
-      "status": "ATTENTION",
+      "score": 39,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": true,
       "missingLogo": false,
@@ -778,7 +924,7 @@
       "sharedCover": false
     },
     "simone-lacerda-vaz": {
-      "score": 48,
+      "score": 42,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -787,7 +933,7 @@
       "sharedCover": false
     },
     "sos-presentes-cosmeticos": {
-      "score": 54,
+      "score": 50,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -796,7 +942,7 @@
       "sharedCover": false
     },
     "sscons": {
-      "score": 24,
+      "score": 25,
       "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
@@ -805,7 +951,7 @@
       "sharedCover": false
     },
     "studio-de-cilios": {
-      "score": 59,
+      "score": 46,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -814,7 +960,7 @@
       "sharedCover": false
     },
     "thays-camilla": {
-      "score": 46,
+      "score": 45,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -831,9 +977,18 @@
       "missingCover": false,
       "sharedCover": false
     },
+    "toop-assados": {
+      "score": 0,
+      "status": "ORIGINAL",
+      "fallback": false,
+      "placeholderLogo": false,
+      "missingLogo": false,
+      "missingCover": false,
+      "sharedCover": false
+    },
     "toquinho-de-gente-brecho": {
-      "score": 46,
-      "status": "ATTENTION",
+      "score": 39,
+      "status": "ACCEPTABLE",
       "fallback": false,
       "placeholderLogo": false,
       "missingLogo": false,
@@ -850,7 +1005,7 @@
       "sharedCover": false
     },
     "vila-da-capivara": {
-      "score": 53,
+      "score": 46,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": true,
@@ -859,7 +1014,7 @@
       "sharedCover": false
     },
     "woodhouse-hamburgueres": {
-      "score": 46,
+      "score": 48,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
@@ -868,7 +1023,7 @@
       "sharedCover": false
     },
     "your-brutus-burguer": {
-      "score": 45,
+      "score": 42,
       "status": "ATTENTION",
       "fallback": false,
       "placeholderLogo": false,
