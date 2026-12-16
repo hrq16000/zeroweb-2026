@@ -135,7 +135,14 @@ async function runTarget(target, viewport) {
     if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
   }
   const id = `${target.slug} [${viewport.name}]`;
-  const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    extraHTTPHeaders: target.slug === "delicias-da-cami" ? {
+      "x-vercel-ip-country": "BR",
+      "x-vercel-ip-country-region": "PR",
+      "x-vercel-ip-city": "Curitiba",
+    } : undefined,
+  });
   const page = await context.newPage();
   const serverErrors = [];
   const submittedKeys = [];
@@ -430,7 +437,21 @@ async function runTarget(target, viewport) {
       }
       await order.getByRole("button", { name: "Continuar", exact: true }).click();
       await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
-      await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      if (target.slug === "delicias-da-cami") {
+        await order.getByLabel(/Tele-entrega/i).check();
+        const locality = order.locator("#dc-city-uf");
+        await locality.waitFor({ state: "visible" });
+        await page.waitForFunction(
+          (input) => input.value === "Curitiba/PR",
+          await locality.elementHandle(),
+          { timeout: 12000 },
+        );
+        await order.getByLabel(/^Rua$/i).fill("Rua das Flores");
+        await order.getByLabel(/^Número$/i).fill("100");
+        await order.getByLabel(/^Bairro$/i).fill("Centro");
+      } else {
+        await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      }
       await order.getByRole("button", { name: /Revisar (?:pedido|encomenda)/i }).click();
       const send = order.getByRole("button", { name: /Enviar (?:pedido|encomenda) pelo WhatsApp/i });
       if (!(await send.isDisabled()) || !(await order.innerText()).includes(expectedSubtotal)) {
