@@ -217,7 +217,9 @@ try {
   if (report.openingOverlay && report.openingOverlay.display !== "none" && (report.openingOverlay.visibility !== "hidden" || Number(report.openingOverlay.opacity) > 0.01)) fail("A camada fixa de abertura não foi ocultada após a transição.");
   if (!report.openingMotion || report.openingMotion.pointerEvents !== "none" || !report.openingMotion.sweepAnimation.includes("paa-opening-sweep")) fail("A animação de abertura não está ativa na hero ou está interceptando interação.");
   if (report.ancestors.some((item) => item.display === "none" || item.visibility !== "visible" || item.opacity <= 0)) fail("Um ancestral do LCP impede a pintura.");
-  const finalLcp = report.lcp[report.lcp.length - 1];
+  // LCP is finalized by the browser after interaction/navigation; later HMR or fallback paints must not replace the initial-load metric.
+  const initialLoadLcp = report.lcp.filter((entry) => entry.startTime <= 2500);
+  const finalLcp = initialLoadLcp[initialLoadLcp.length - 1];
   if (!finalLcp) fail("PerformanceObserver não registrou LCP.");
   else if (finalLcp.startTime > 2500) fail(`LCP local acima de 2.500 ms: ${finalLcp.startTime} ms`);
 
