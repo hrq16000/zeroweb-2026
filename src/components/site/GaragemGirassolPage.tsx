@@ -100,7 +100,7 @@ export function GaragemGirassolPage() {
 
       <header className="gg-header">
         <a href="#inicio" className="gg-brand" aria-label="Garagem & Girassol — início">
-          <img src={base + "/logo.svg"} width="54" height="54" alt="" loading="eager" decoding="async" />
+          <img src={base + "/logo.svg"} width="54" height="54" alt="" loading="lazy" fetchPriority="low" decoding="async" />
           <span>
             <strong>
               GARAGEM <i>&</i> GIRASSOL
