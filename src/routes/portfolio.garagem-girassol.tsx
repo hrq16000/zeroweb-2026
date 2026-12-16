@@ -37,7 +37,7 @@ const composition: PortfolioComposition = {
       proofPlacement: "sign provenance in hero caption and facts in FAQ",
       ctaDistribution: "hero quiz, one CTA in each relevant product chapter, map deep link, persistent floating quiz",
       navigationPattern: "two anchors and map deep link",
-      motionSignature: "scroll-scrubbed perspective camera, layered translateZ photo planes, radial flower orbit and short poster reveal; no continuous ambient loop",
+      motionSignature: "radial-sunflower-orbit with scroll-scrubbed perspective camera, layered translateZ photo planes and short poster reveal; no continuous ambient loop",
       closingStructure: "large photographic address chapter followed by compact factual accordion and persistent quiz CTA",
       roleGraph: ["brand orientation", "poster immersion", "food choice", "product clarification", "wayfinding", "factual clarity"],
       mediaCadence: ["landscape facade", "radial emblem", "vertical crepe poster", "typographic skewer chapter", "portrait dessert sign", "secondary facade angle"],
