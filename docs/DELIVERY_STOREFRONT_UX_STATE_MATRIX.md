@@ -1,7 +1,7 @@
 # 0WEB — Delivery storefront UX e estados (Rodada 2/8)
 
-**Status:** `SPEC_COMPLETE / JUMA_INTERACTIVE_EVIDENCE_BLOCKED`  
-**Data:** 2026-11-01  
+**Status:** `SPEC_COMPLETE / JUMA_PUBLIC_CRAWL_CAPTURED / INTERACTIVE_QA_PENDING`  
+**Data:** 2026-12-15  
 **Escopo:** experiência pública do comprador, especialmente celulares, e QA de ponta a ponta do fluxo de pedidos.  
 **Norma-mãe:** [DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md](./DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md).
 
@@ -10,6 +10,7 @@
 | Fonte | Tipo | Leitura nesta rodada | Confiança |
 |---|---|---|---|
 | https://pdvslim.com.br/loja/jumapizzaria | Referência principal pedida pelo responsável | A ferramenta pública devolveu `DisabledError`/conteúdo não legível; não houve screenshot nem teste JS interativo | `BLOCKED` para UI/fluxos reais |
+| 2026-12-15 — captura pública/indexada da mesma loja | Evidência textual atualizada | Categorias, destaques, combos, cards com mídia/nome/preço, indicação de entrega e estado fechado com envio adiado | `PUBLIC_CRAWL_CAPTURED`; sem interação validada |
 | https://pdvslim.com.br/ | Oferta institucional do produto | A própria plataforma anuncia gestão de pedidos, KDS, delivery e balcão, estoque, caixa, papéis e multi-lojas | `VENDOR_CLAIM`, não teste |
 | https://pdvslim.com.br/auth | Entrada operacional | URL informada; conteúdo não legível e sem credenciais autorizadas. Nenhum login feito | `UNVERIFIED` |
 | https://pdvslim.com.br/termos | Termos públicos | Regras sobre dados do lojista e segregação; não provam implementação de controles | `DOCUMENTED_CLAIM` |
@@ -178,3 +179,14 @@ A próxima inspeção efetiva da referência precisa registrar:
 **Rodadas 5–8:** operação, segurança, gates executáveis e integração completa aos manifests.
 
 **Sem alteração de runtime nesta rodada.**
+
+
+## 10. R3 — Evidência pública adicional (2026-12-15)
+
+A captura textual da [Juma Pizzaria](https://pdvslim.com.br/loja/jumapizzaria) atualiza a evidência da rodada anterior. A fonte apresenta categorias **Todos, Mais Vendidas, Combos, Pizzas, Esfirras, Queridinhas e Bebidas**; cards com imagem, nome, preço e, em parte dos itens, descrição; combos com composição; rótulo de entrega no endereço informado; e estado fechado que permite montar o pedido para envio posterior à reabertura.
+
+Isso melhora a confiança no padrão de descoberta de catálogo e na comunicação de disponibilidade. **Não** converte a referência em inspeção interativa: carrinho, personalização, checkout, pagamento, endereço, frete, tracking e operação interna permanecem não verificados.
+
+A política de privacidade e os termos do fornecedor foram consultados como documentação declarada, não como prova de implementação. O registro completo, a matriz de aplicabilidade cross-segmento e os limites de evidência estão em [PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md).
+
+**Delícias da Cami:** a implementação atual é ASSISTED_ORDER, com carrinho e envio consentido via WhatsApp. Não deve ser apresentada como checkout transacional, PDV, sistema de estoque ou operação de cozinha.
