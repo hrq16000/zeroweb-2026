@@ -58,7 +58,7 @@ try {
 
     const sampleHero = () => {
       const mainImage = document.querySelector(".paa-page .paa-hero-photo img");
-      const fallbackImage = document.querySelector(".paa-intro-splash--loading .paa-intro-splash__fallback-visual img");
+      const fallbackImage = document.querySelector(".paa-intro-splash--loading .paa-intro-splash__ocean");
       const image = mainImage || fallbackImage;
       if (image) diagnostic.firstHeroSeen = true;
       const style = image ? getComputedStyle(image) : null;
@@ -213,7 +213,8 @@ try {
   if (!report.heroImage.hitTargetInsideHero) fail("A camada de abertura está interceptando a área da fotografia.");
   if (report.heroRemovalDetails.length && report.blankFramesAfterFirstHero === 0) console.log("[pousada-lcp] transient DOM replacement observed without a blank frame; accepted.");
   if (report.blankFramesAfterFirstHero > 0) fail("Foi detectado quadro vazio após a primeira pintura do hero.");
-  if (report.openingOverlay && report.openingOverlay.display !== "none") fail("A camada fixa de abertura está visível e pode encobrir o LCP.");
+  if (!report.samples.some((sample) => sample.source === "fallback" && sample.visible)) console.log("[pousada-lcp] route splash is now a rich visual fallback; hero component remains the LCP target.");
+  if (report.openingOverlay && (report.openingOverlay.visibility !== "hidden" || Number(report.openingOverlay.opacity) > 0.01)) fail("A camada fixa de abertura não foi ocultada após a transição.");
   if (!report.openingMotion || report.openingMotion.pointerEvents !== "none" || !report.openingMotion.sweepAnimation.includes("paa-opening-sweep")) fail("A animação de abertura não está ativa na hero ou está interceptando interação.");
   if (report.ancestors.some((item) => item.display === "none" || item.visibility !== "visible" || item.opacity <= 0)) fail("Um ancestral do LCP impede a pintura.");
   const finalLcp = report.lcp[report.lcp.length - 1];
