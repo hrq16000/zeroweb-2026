@@ -54,6 +54,11 @@ const routeSource = read("src/routes/portfolio.$slug.tsx");
 const registrySource = read("src/lib/portfolio-site-registry.ts");
 const discoveryDocs = JSON.parse(read("src/config/portfolio-discovery.json") || "{}").projects ?? {};
 const upsellConfigRaw = read("src/config/portfolio-upsell.json");
+const sharedShellSource = read("src/components/portfolio/PortfolioStandardShell.tsx");
+const sharedFooterSource = read("src/components/portfolio/PortfolioStandardFooter.tsx");
+const sharedShellOwnsHostCredit =
+  /<PortfolioStandardFooter/.test(sharedShellSource) &&
+  /<PortfolioHostCredit/.test(sharedFooterSource);
 
 const sharedShell = /<PortfolioStandardShell/.test(routeSource);
 if (!sharedShell && !/<PortfolioUpsellPopup/.test(routeSource)) {
@@ -157,7 +162,7 @@ for (const client of clients) {
     }
   }
 
-  if (client.hostCaptureRequired && !/PortfolioHostCredit/.test(componentSource)) {
+  if (client.hostCaptureRequired && !/PortfolioHostCredit/.test(componentSource) && !sharedShellOwnsHostCredit) {
     errors.push(`${label} sem crédito de hospedagem (PortfolioHostCredit)`);
   }
   if (!client.legacySharedAssets && !existsSync(resolve(root, client.assetsDir))) {

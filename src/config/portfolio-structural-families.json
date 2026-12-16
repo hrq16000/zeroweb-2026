@@ -41,6 +41,11 @@
       "id": "catalogo-capacidades",
       "label": "Catálogo/Capacidades",
       "notes": "Linhas de serviço e escopo como grade navegável."
+    },
+    {
+      "id": "trattoria-editorial",
+      "label": "Trattoria editorial",
+      "description": "Composição de restaurante local com masthead de marca, cardápio como pôster e capítulos separados por ocasião de consumo."
     }
   ],
   "heroFamilies": [
@@ -88,6 +93,11 @@
       "id": "poster-led",
       "label": "Poster-led",
       "notes": "Cartaz original de produto ou combo como âncora visual dominante, com narrativa e chamada editorial próprias."
+    },
+    {
+      "id": "dual-product-poster",
+      "label": "Dual product poster",
+      "description": "Abertura editorial assimétrica com um pôster dominante de combos ao lado da narrativa e do masthead da marca."
     }
   ],
   "sectionRhythms": [
@@ -114,6 +124,11 @@
     {
       "id": "long-scroll-immersive",
       "label": "Rolagem longa imersiva"
+    },
+    {
+      "id": "two-act-menu-flow",
+      "label": "Two-act menu flow",
+      "description": "Jornada em dois atos — pizzaria e jantar primeiro; almoço e restaurante depois — com história e localização entre eles."
     }
   ],
   "proofStyles": [
@@ -152,6 +167,11 @@
     {
       "id": "captioned-gallery",
       "label": "Galeria com legenda contextual"
+    },
+    {
+      "id": "tenure-menu-proof",
+      "label": "Tenure and menu proof",
+      "description": "Prova baseada em tempo de operação informado, cardápio promocional fornecido e endereço; sem reviews ou métricas não verificadas."
     }
   ],
   "mediaNarratives": [
@@ -199,6 +219,11 @@
       "id": "five-poster-wall",
       "label": "Parede de cinco cartazes",
       "notes": "Cinco artes originais de cardápio com papéis independentes em uma parede editorial de produtos."
+    },
+    {
+      "id": "menu-product-rail",
+      "label": "Menu product rail",
+      "description": "Fotografia real de produtos agrupada por combo e tamanho, seguida de conteúdo textual independente para o almoço."
     }
   ],
   "ctaStyles": [
@@ -230,6 +255,11 @@
       "id": "persistent-order-cart",
       "label": "Comanda persistente",
       "notes": "Barra de cesta sempre acessível que abre a revisão do pedido e o handoff assistido."
+    },
+    {
+      "id": "dual-channel-order",
+      "label": "Dual-channel order",
+      "description": "Checkout externo oficial para pizza e funil contextual próprio para almoço, com CTA flutuante compartilhado."
     }
   ],
   "comparisonWindow": {

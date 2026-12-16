@@ -1400,15 +1400,14 @@
     },
     "tapera-velha": {
       "icon": "/images/tapera-velha/logo.svg",
-      "socialImage": "/images/tapera-velha/hero-og.jpg",
+      "socialImage": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
       "proof": {
         "eyebrow": "Tapera Velha · Desde 2021",
-        "title": "4,8/5 · 98 avaliações públicas",
-        "description": "Desde 2021, a Tapera Velha reúne pizzaria e comida caseira no bairro Veneza, em Fazenda Rio Grande.",
+        "title": "Desde 2021",
+        "description": "Pizzaria e restaurante no bairro Veneza, em Fazenda Rio Grande — PR. Cardápio de pizzas e almoço com marmitex, feijoada e buffet.",
         "ctaLabel": "Ver cardápio e pedir",
         "ctaHref": "https://pizzariataperavelha.saipos.com/home"
-      },
-      "socialVersion": "f746305a"
+      }
     }
   }
 }

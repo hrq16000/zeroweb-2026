@@ -48,6 +48,15 @@ export function PortfolioContactFloating({
   slug,
 }: Props) {
   const [nearFooter, setNearFooter] = useState(false);
+  const [nearPrimaryAction, setNearPrimaryAction] = useState(false);
+
+  useEffect(() => {
+    const target = document.querySelector("[data-portfolio-hide-floating]");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setNearPrimaryAction(entry.isIntersecting), { threshold: 0.05 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const footer = document.querySelector("[data-portfolio-canonical-footer]") ?? document.querySelector("footer");
@@ -74,7 +83,7 @@ export function PortfolioContactFloating({
           page_type: "portfolio_client",
         })
       }
-      className={`fixed ${FLOATING_Z.fab} inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${POSITION[position]} ${THEME[theme]} ${hideNearFooter(nearFooter)}`}
+      className={`fixed ${FLOATING_Z.fab} inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${POSITION[position]} ${THEME[theme]} ${hideNearFooter(nearFooter || nearPrimaryAction)}`}
       aria-hidden={nearFooter}
     >
       <MessageCircle className="h-4 w-4" aria-hidden="true" />

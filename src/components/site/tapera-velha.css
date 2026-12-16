@@ -33,7 +33,7 @@
 @media(max-width:1100px){.tv-combo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-pizza-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-drink-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-hero{gap:2.5rem}}
 @media(max-width:780px){
  .tv-header{min-height:72px;padding:.65rem 1rem}.tv-brand img{width:46px;height:46px}.tv-brand-wordmark strong{font-size:1rem}.tv-nav{display:none}.tv-header-order{padding:.72rem .8rem;font-size:.7rem}
- .tv-masthead img{min-height:160px;object-fit:cover}.tv-masthead-caption{right:.6rem;bottom:.5rem;font-size:.54rem}
+ .tv-masthead-brand>img{min-height:0;width:70px;height:70px;object-fit:contain}.tv-masthead-caption{right:.6rem;bottom:.5rem;font-size:.54rem}
  .tv-hero{grid-template-columns:1fr;padding:3.2rem 1.15rem 3.5rem;gap:2.5rem}.tv-hero h1{max-width:12ch;font-size:clamp(3.15rem,12vw,5.4rem)}.tv-hero-art{width:min(82%,420px)}.tv-art-note{left:-2.1rem;font-size:.82rem}.tv-emblem-stamp{right:-1.4rem}
  .tv-proof-strip{grid-template-columns:repeat(2,1fr)}.tv-proof-strip div:nth-child(2){border-right:0}.tv-proof-strip div:nth-child(-n+2){border-bottom:1px solid var(--tv-line)}
  .tv-section{padding:3.8rem 1.15rem}.tv-section-heading,.tv-drinks-heading{display:grid;align-items:start;gap:1rem}.tv-section-heading h2,.tv-house-copy h2,.tv-drinks h2,.tv-location h2,.tv-faq h2,.tv-last-call h2{font-size:clamp(2.3rem,9vw,3.7rem)}
@@ -55,7 +55,7 @@
 .tv-promo-combo div{display:grid;gap:.15rem}.tv-promo-combo b{color:#f2a12a;font-family:"Oswald",sans-serif;font-size:.95rem;text-transform:uppercase}.tv-promo-combo small{color:#c8b9a4;font-size:.62rem;line-height:1.4}.tv-promo-combo strong{color:#f8f1e6;font-family:"Oswald",sans-serif;font-size:1.35rem;white-space:nowrap}
 .tv-promo-footer{margin:0;padding-top:.45rem;border-top:1px solid rgba(217,121,46,.55);color:#e8c89d;font-family:"Playfair Display",serif;font-size:.82rem;font-style:italic}
 @media(max-width:780px){.tv-masthead-brand{min-height:190px;gap:1rem;padding:1.35rem 1rem}.tv-masthead-crest{display:none}.tv-masthead-copy span{font-size:.65rem;letter-spacing:.22em}.tv-masthead-copy p{font-size:.88rem}}
-@media(max-width:460px){.tv-masthead-brand>img{width:70px;height:70px}.tv-masthead-copy strong{font-size:2.5rem}.tv-promo-poster{padding:.85rem}.tv-promo-combo strong{font-size:1.15rem}}
+@media(max-width:460px){.tv-masthead-brand>img{width:70px;height:70px;min-height:0;object-fit:contain}.tv-masthead-copy strong{font-size:2.5rem}.tv-promo-poster{padding:.85rem}.tv-promo-combo strong{font-size:1.15rem}}
 
 .tv-lunch{padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,5vw,5rem);background:#efe4d0;color:#21180f}
 .tv-lunch-heading{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:end;margin-bottom:2rem}

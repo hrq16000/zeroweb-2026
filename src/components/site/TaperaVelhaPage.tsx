@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Flame, House, Instagram, MapPin, MessageCircle, Pizza, Sparkles, Star, Trees, Utensils } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ExternalLink, Flame, House, Instagram, MapPin, MessageCircle, Pizza, Sparkles, Trees, Utensils } from "lucide-react";
 import { MotionFirstPaint, MotionReveal } from "@/components/motion";
 import { PortfolioCompositionRoot } from "@/components/portfolio/composition/PortfolioCompositionRoot";
 import { PortfolioCTAQuiz, type PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
@@ -47,7 +47,7 @@ const taperaComposition: PortfolioComposition = {
     navigationConcept: "Masthead compacto com navegação por capítulos e hierarquia de menu, sem header corporativo genérico.",
     contentRhythm: "Alternância entre papel claro, verde profundo e vermelho de marca; a narrativa progride de pizzas e combos para almoço, localização e dúvidas.",
     mediaNarrative: "Fotografias reais do cardápio Saipos aparecem como prova de produto em grupos de combos e tamanhos; a capa social é editorial e não substitui as fotos.",
-    proofNarrative: "Tempo de operação desde 2021 e reputação pública aparecem como prova contextual, sem depoimentos inventados.",
+    proofNarrative: "Tempo de operação desde 2021, cardápio promocional fornecido e endereço informado; sem métricas ou avaliações não verificadas.",
     conversionNarrative: "Checkout Saipos preservado para pizza; quiz dedicado para almoço e dúvidas; CTA flutuante compartilhado da infraestrutura 0WEB.",
     motionNarrative: "Entrada de marca e cartaz no primeiro paint, reveals escalonados nos capítulos e microinterações discretas, respeitando reduced-motion.",
     signatureMoments: ["Abertura em cartaz original, com a marca oficial e hierarquia de cardápio.", "Trilho de tamanhos de pizza tratado como capítulo de produto, não grade genérica.", "Capítulo de almoço com marmitex, feijoada e buffet ligado ao funil próprio."],
@@ -59,7 +59,7 @@ const taperaComposition: PortfolioComposition = {
       gridTopology: "asymmetric combo wall plus horizontal pizza-size rail; no repeated generic three-column card grid",
       mediaDistribution: "real menu photography concentrated in product chapters; original logo in hero; no stock imagery",
       backgroundRhythm: "cream-paper, deep-green, tomato-red and dark-wood chapters alternate by content role",
-      proofPlacement: "tenure and public rating near the opening; social proof popup remains shell-owned",
+      proofPlacement: "tenure, promotional menu and locality in the factual proof strip; no customer-rating claim",
       ctaDistribution: "Saipos checkout for pizza; contextual quiz in lunch chapter; persistent shell CTA",
       navigationPattern: "compact anchor masthead with chapter-specific navigation",
       motionSignature: "poster-first reveal, staggered product entrances and restrained scroll transitions",
@@ -138,11 +138,11 @@ export function TaperaVelhaPage() {
           <p className="tv-eyebrow"><span/>Uma casa de sabor no Veneza<span/></p>
           <h1>Mais que pizza.<em>Momentos que ficam.</em></h1>
           <p className="tv-hero-description">Desde 2021, a Tapera Velha reúne restaurante e pizzaria no bairro Veneza: pizza e combos à noite, comida caseira, marmitex e buffet no almoço. Escolha seu momento e peça pelo canal certo.</p>
-          <div className="tv-hero-actions">
+          <div className="tv-hero-actions" data-portfolio-hide-floating>
             <OrderLink className="tv-button tv-button-primary">Abrir cardápio e pedir <ArrowUpRight size={18}/></OrderLink>
             <TaperaFunnelButton className="tv-button tv-button-outline"><MessageCircle size={17}/>Falar pelo WhatsApp</TaperaFunnelButton>
           </div>
-          <div className="tv-hero-facts"><span><Flame size={15}/>Desde 2021</span><span><MapPin size={15}/>Fazenda Rio Grande · PR</span><span><Star size={15}/>4,8/5 · 98 avaliações públicas</span><span><Utensils size={15}/>Almoço e pizzaria</span></div>
+          <div className="tv-hero-facts"><span><Flame size={15}/>Desde 2021</span><span><MapPin size={15}/>Fazenda Rio Grande · PR</span><span><Utensils size={15}/>Almoço e pizzaria</span></div>
         </div>
         <div className="tv-hero-art">
           <div className="tv-poster-frame"><div className="tv-promo-poster"><div className="tv-promo-logo"><PortfolioImage src={BRAND_LOGO_URL} alt="Tapera Velha" width={76} height={76}/></div><p className="tv-promo-eyebrow">Pizzaria · Desde 2021</p><h3>Escolha seu tamanho,<em> seu sabor, sua noite!</em></h3><span className="tv-promo-discount">10% DE DESCONTO NOS COMBOS</span>{COMBOS.map(combo=><div className="tv-promo-combo" key={combo.name}><div><b>{combo.name}</b><small>{combo.slices} · Pizza + broto doce + refri 2L</small></div><strong>{combo.price}</strong></div>)}<p className="tv-promo-footer">Qualidade, sabor e tradição em cada mordida.</p></div></div>

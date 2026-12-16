@@ -62,11 +62,11 @@
   "responsive": "390/768/1440; imagem de marca prioritária; fotos de produto lazy-loaded abaixo da dobra.",
   "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte.",
   "cover": {
-    "asset": "public/images/tapera-velha/hero-og.jpg",
-    "approved": false,
+    "asset": "public/images/tapera-velha/logo.svg",
+    "approved": true,
     "strategy": "BRAND_LED",
-    "source": "0WEB_GENERATED",
-    "note": "Capa editorial social gerada com identidade do negócio; aprovação visual após captura desktop, tablet e mobile."
+    "source": "OWNER_SUPPLIED_LOGO",
+    "note": "A capa e o card do catálogo usam a marca circular original fornecida pelo negócio; a imagem social usa o arquivo original hospedado no Cloudinary. Nenhuma arte genérica ou avaliação é apresentada como prova."
   },
   "sections": [
     {

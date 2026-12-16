@@ -252,12 +252,6 @@
       "status": "REFERENCE_USED"
     }
   ],
-  "publicRating": {
-    "value": 4.8,
-    "reviewCount": 98,
-    "source": "PUBLIC_BUSINESS_LISTING",
-    "note": "Avaliação pública consultada em 16/12/2026."
-  },
   "unverified": [
     "horários atuais",
     "raio e taxa de entrega",
@@ -269,7 +263,8 @@
     "Dados fornecidos pelo operador neste chat.",
     "Página oficial Saipos consultada em 16/12/2026.",
     "Ficha pública local consultada em 16/12/2026.",
-    "Imagens e materiais visuais enviados pelo operador."
+    "Imagens e materiais visuais enviados pelo operador.",
+    "Avaliações e quantidade de reviews não foram publicadas nesta versão por falta de confirmação consistente."
   ],
   "businessName": "Tapera Velha Restaurante & Pizzaria",
   "siteInspection": {
