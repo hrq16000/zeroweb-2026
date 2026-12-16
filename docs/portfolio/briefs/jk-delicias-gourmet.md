@@ -56,9 +56,9 @@ A opção escolhida conecta a fotografia real de pão ao fluxo de pedido sem alt
 
 ### Referências Astro Themes — princípios isolados, sem adoção de template
 - https://astro.build/themes/ é biblioteca de projetos variados; não é um design único a copiar.
-- Zutra Cinematic: granulação e tratamento de câmera como técnica.
-- Nova Quinn: profundidade e scroll como linguagem de movimento, sem copiar sua geometria.
-- Mio Kain: ritmo entre mídia e tipografia, sem replicar a composição.
+- Zutra Cinematic (https://astro.build/themes/details/zutra-cinematic-astro-6-portfolio-template-for-visual-creators/): granulação e tratamento de câmera como técnica.
+- Nova Quinn (https://astro.build/themes/details/nova-quinn-creative-portfolio-template/): profundidade e scroll como linguagem de movimento, sem copiar sua geometria.
+- Mio Kain (https://astro.build/themes/details/mio-kain-playful-creative-portfolio-theme/): ritmo entre mídia e tipografia, sem replicar a composição.
 
 ### Experiência e movimento
 - Abertura com foto real fornecida, luz de forno, vinheta quente e camada de textura CSS.
