@@ -19,6 +19,8 @@ jobs:
           bun-version: latest
       - name: Install
         run: bun install --frozen-lockfile
+      - name: Install Chromium for Playwright
+        run: bunx playwright install --with-deps chromium
       - name: Validate funnel and generate canonical inventories
         run: |
           node scripts/check-portfolio-funnel-operational.mjs --json
