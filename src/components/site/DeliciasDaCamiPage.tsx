@@ -109,9 +109,17 @@ export function DeliciasDaCamiPage(){
  const fulfillment=mode==="entrega"?"Tele-entrega solicitada; área e frete a confirmar.":"Retirada solicitada no endereço informado.";
  async function finish(){
   if(submissionLock.current||!confirmed||!order.count||!mode||step!==3)return;
+  if(mode==="entrega"&&(!deliveryLocation||typeof deliveryLocation.id!=="number"||!deliveryLocation.city||!deliveryLocation.state)){
+   setError("Selecione uma cidade/UF oficial antes de enviar a encomenda.");return;
+  }
+  const selectedLocation=deliveryLocation;
+  const address=mode==="entrega"&&selectedLocation?{
+   street,number,district,city:selectedLocation.city,state:selectedLocation.state,
+   municipalityIbgeId:selectedLocation.id,locationSource:selectedLocation.source,extra
+  }:undefined;
   submissionLock.current=true;setBusy(true);setError("");
   try{
-   const redirect=await assistedHandoff({cart,name:name.trim(),mode,address:mode==="entrega"&&deliveryLocation?{street,number,district,city:deliveryLocation.city,state:deliveryLocation.state,municipalityIbgeId:deliveryLocation.id,locationSource:deliveryLocation.source,extra}:undefined,note,consent:true,pageUrl:window.location.href});
+   const redirect=await assistedHandoff({cart,name:name.trim(),mode,address,note,consent:true,pageUrl:window.location.href});
    window.location.assign(redirect);
   }catch(cause){setError(cause instanceof Error?cause.message:"Não foi possível preparar sua encomenda. Tente novamente.");submissionLock.current=false;setBusy(false);}
  }
@@ -119,7 +127,7 @@ export function DeliciasDaCamiPage(){
  return <PortfolioCompositionRoot composition={composition}>
   <div className="dc-page transition-[transform,opacity]" id="inicio" data-client-key="delicias-da-cami" data-funnel-variant="assisted_order" data-funnel-client="delicias-da-cami" data-funnel-provider="assisted_order">
    <header className="dc-header">
-    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-lockup.svg" alt="Delícias da Cami — doces, salgados e tortas" width={520} height={144} loading="eager" decoding="async"/></a>
+    <a className="dc-brand" href="#inicio" aria-label="Delícias da Cami — início"><img src="/images/delicias-da-cami/logo-lockup.svg" alt="Delícias da Cami — doces, salgados e tortas" width={520} height={144} loading="lazy" decoding="async"/></a>
     <nav aria-label="Navegação principal" className="dc-nav"><a href="#cardapio">Cardápio</a><a href="#artes">Combos</a><a href="#como-pedir">Como pedir</a><a href="#localizacao">Localização</a></nav>
     <button className="dc-header-order" onClick={showCart} data-order-cart="true" data-cta-location="header-cart" data-wa-funnel="required"><ShoppingBag size={17}/><span>Minha encomenda</span></button>
    </header>
