@@ -67,7 +67,7 @@
     },
     "MEDIA_NARRATIVE": {
       "status": "PASS",
-      "notes": "Nove imagens originais do cardápio servidas em WebP responsivo; fotografia real no hero, cena 3D e capítulos de produto."
+      "notes": "Nove imagens originais do cardápio servidas em WebP otimizado pelo Cloudinary, com largura máxima adequada aos contextos de hero, cena 3D e cards."
     },
     "SECTION_VARIETY": {
       "status": "PASS",

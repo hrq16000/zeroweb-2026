@@ -3528,7 +3528,7 @@
           ],
           "PORTFOLIO_MEDIA_RICHNESS_GATE": [
             "docs/portfolio/media-plans/tapera-velha.json: marca original e fotografias de produtos do cardápio Saipos.",
-            "Nove fotografias originais do cardápio Saipos espelhadas no Cloudinary em WebP responsivo e distribuídas nos capítulos de produto."
+            "Nove fotografias originais do cardápio Saipos espelhadas no Cloudinary em WebP otimizado, com dimensões limitadas ao contexto de exibição."
           ],
           "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
             "src/config/portfolio-discovery.json",
@@ -3549,7 +3549,7 @@
       "structuralSignature": {
         "segment": "restaurante e pizzaria local",
         "layoutFamily": "local-de-bairro",
-        "heroFamily": "split-editorial",
+        "heroFamily": "local-narrative",
         "sectionRhythm": "long-scroll-immersive",
         "proofStyle": "trust-bar",
         "mediaNarrative": "photo-cards",
@@ -3559,10 +3559,10 @@
       "structuralOriginalityReview": {
         "approved": true,
         "reviewedAt": "2026-12-16",
-        "notes": "A composição combina masthead de papel texturizado, hero assimétrico com foto real flutuante, cena 3D de três planos ligada ao scroll, trilho de tamanhos e capítulo independente de almoço. A gramática split-editorial/local-de-bairro, o ritmo long-scroll-immersive e a narrativa fotográfica em profundidade diferem da parede de cartazes/comanda da Delícias da Cami e do mosaico fotográfico da Pousada Azul Atlântica."
+        "notes": "A composição combina masthead de papel texturizado, narrativa local em hero cinematográfico com foto real flutuante, cena 3D de três planos ligada ao scroll, trilho de tamanhos e capítulo independente de almoço. A família local-narrative/local-de-bairro, o ritmo long-scroll-immersive e a narrativa fotográfica em profundidade diferem da parede de cartazes/comanda da Delícias da Cami, do mosaico da Pousada e da abertura split-editorial da Agropet Filt."
       },
       "compositionFingerprint": {
-        "heroGeometry": "asymmetric split editorial stage with floating real-pizza photography, a perspective poster and textured masthead",
+        "heroGeometry": "cinematic local-narrative stage with floating real-pizza photography, a perspective poster and textured masthead",
         "headerTreatment": "compressed paper-textured trattoria masthead with crest, chapter anchors and direct Saipos action",
         "sectionGraph": "brand-masthead > split-poster-hero > 3d-cinematic-scene > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
         "contentOrder": [
