@@ -1162,3 +1162,29 @@
     transition: none !important;
   }
 }
+
+
+/* Mobile keeps a restrained camera move and shallow depth; only the tilt amplitude changes. */
+@keyframes jk-oven-camera-mobile {
+  from { transform: translate3d(0,0,0) scale(1.025); }
+  to { transform: translate3d(0,2%,18px) scale(1.065); }
+}
+@keyframes jk-bread-depth-mobile {
+  from { transform: perspective(900px) rotateY(-5deg) rotateX(1.5deg) translate3d(0,1%,24px) scale(.985); }
+  to { transform: perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0,0,0) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 849px) and (prefers-reduced-motion: no-preference) {
+    [data-cinematic-motion="active"] .jk-oven { view-timeline: --jk-oven-mobile block; }
+    [data-cinematic-motion="active"] .jk-oven-photo img {
+      animation: jk-oven-camera-mobile linear both;
+      animation-timeline: --jk-oven-mobile;
+      animation-range: exit 0% exit 100%;
+    }
+    [data-cinematic-motion="active"] .jk-bread-frame {
+      animation: jk-bread-depth-mobile linear both;
+      animation-timeline: --jk-loaves;
+      animation-range: entry 18% exit 72%;
+    }
+  }
+}
