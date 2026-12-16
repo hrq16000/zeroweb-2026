@@ -1,5 +1,31 @@
 [
   {
+    "slug": "old-school-bakecheri",
+    "clientKey": "old-school-bakecheri",
+    "title": "Old School Bakecheri Burguer & Café",
+    "segment": "restaurantes",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "indexable": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "café artesanal",
+      "bolos caseiros",
+      "Bacacheri",
+      "Curitiba",
+      "encomenda e retirada"
+    ],
+    "subtitle": "Café e cozinha artesanal em frente ao Parque Bacacheri",
+    "location": "Bacacheri · Curitiba — PR",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/old-school-bakecheri/garage.webp",
+    "fallbackImage": "/images/old-school-bakecheri/social.jpg",
+    "metrics": "Consulta via canal público",
+    "summary": "Portfólio independente da 0WEB para o café da Rua Sílvio Colle, 92. Prepare e revise a consulta e abra o canal divulgado pela casa."
+  },
+  {
     "slug": "sao-francisco-pet-center",
     "clientKey": "sao-francisco-pet-center",
     "title": "São Francisco Pet Center",
