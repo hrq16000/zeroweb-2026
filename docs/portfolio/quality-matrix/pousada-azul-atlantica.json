@@ -14,11 +14,11 @@
     },
     "MEDIA": {
       "status": "PASS",
-      "notes": "Orla e cinco originais do site da pousada."
+      "notes": "Orla e cinco fotografias originais do site da pousada; dois vídeos enviados foram inspecionados e documentados como referências de movimento litorâneo."
     },
     "VISUAL_COMPOSITION": {
       "status": "PASS",
-      "notes": "Abertura fotográfica e galeria em mosaico."
+      "notes": "Abertura por sweep de luz dentro da hero, sem overlay fixo sobre o LCP; galeria em mosaico."
     },
     "ORIGINALITY": {
       "status": "PASS",
@@ -46,7 +46,7 @@
     },
     "PERFORMANCE": {
       "status": "WARNING",
-      "notes": "Imagem principal local priorizada, sem aferição de campo."
+      "notes": "Lighthouse do build de produção: performance 0,90, LCP 1,80–1,83 s, TBT 0 ms. Abertura fixa oculta; MP3 sob demanda; mapa lazy."
     },
     "ACCESSIBILITY": {
       "status": "WARNING",
@@ -86,7 +86,7 @@
     },
     "MOTION_DESIGN": {
       "status": "PASS",
-      "notes": "Revelação e paralaxe com alternativa de movimento reduzido."
+      "notes": "Sweep e bloom de luz inspirados nos vídeos do mar, paralaxe, profundidade e microinterações com alternativa de movimento reduzido."
     }
   },
   "hero": {
@@ -154,8 +154,10 @@
     "motionPresence": {
       "state": "MOTION_IMPLEMENTED",
       "evidence": [
+        "Sweep de luz e bloom contextual na hero, inspirados nos vídeos enviados",
         "MotionParallax na vista da praia",
-        "MotionImageReveal no quarto e na orla"
+        "MotionImageReveal nas imagens secundárias",
+        "Camada 3D com resposta ao ponteiro e scroll"
       ]
     },
     "aboveTheFold": {
@@ -166,19 +168,19 @@
       "destination": "funnel"
     },
     "embed": {
-      "status": "WARNING",
-      "notes": "Rota direta validada. Visualizador incorporado não testado."
+      "status": "PASS",
+      "notes": "Validado em 2026-12-15 por Playwright no catálogo /portfolio: busca da Pousada Azul Atlântica, abertura do botão “Abrir preview”, iframe “Preview de Pousada Azul Atlântica” carregado em /portfolio/pousada-azul-atlantica?preview=1&v=20260826, dimensões 1150x688, 5.609 caracteres no documento interno, .paa-page[data-interactive=true] presente e fotografia principal decodificada. Evidência: artifact GitHub Actions 16943273830, captura pousada-embedded-viewer.png e trace pousada-lcp-hydration-trace.zip."
     }
   },
   "motion": {
     "profile": {
       "intensity": "IMMERSIVE",
       "personality": "Litoral",
-      "entrance": "Revelação lateral da orla",
+      "entrance": "Sweep de luz litoral na hero, sem bloquear a fotografia LCP",
       "scroll": "Paralaxe da praia",
       "hover": "Elevação da galeria",
       "typography": "Título em duas cores",
-      "media": "Fotos reais",
+      "media": "Fotografias reais e vídeos de referência inspecionados",
       "transitions": "Revelação por seção",
       "signatureEffects": [
         "Arco da praia",
