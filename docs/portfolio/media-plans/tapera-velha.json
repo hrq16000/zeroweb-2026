@@ -1,0 +1,48 @@
+{
+  "slug": "tapera-velha",
+  "policy": "Assets enviados pelo operador preservados; capa e social OG são composições derivadas dos ativos originais.",
+  "assets": [
+    {
+      "path": "public/images/tapera-velha/logo.webp",
+      "source": "OWNER_SUPPLIED",
+      "role": "logo circular no cabeçalho"
+    },
+    {
+      "path": "public/images/tapera-velha/brand-banner.webp",
+      "source": "OWNER_SUPPLIED",
+      "role": "masthead panorâmico"
+    },
+    {
+      "path": "public/images/tapera-velha/menu-poster.webp",
+      "source": "OWNER_SUPPLIED",
+      "role": "hero editorial e prova promocional"
+    },
+    {
+      "path": "public/images/tapera-velha/storefront.webp",
+      "source": "OWNER_SUPPLIED",
+      "role": "fotografia real da fachada"
+    },
+    {
+      "path": "public/images/tapera-velha/emblem.webp",
+      "source": "OWNER_SUPPLIED",
+      "role": "selo original em localização e fechamento"
+    },
+    {
+      "path": "public/images/tapera-velha/social-og.webp",
+      "source": "DERIVED_FROM_OWNER_SUPPLIED",
+      "role": "Open Graph/Twitter 1200x630"
+    },
+    {
+      "path": "public/images/tapera-velha/capa-card.webp",
+      "source": "DERIVED_FROM_OWNER_SUPPLIED",
+      "role": "capa do catálogo /portfolio"
+    },
+    {
+      "path": "https://static.saipos.com/saipos-estatico/img-items/84530/store_item/",
+      "source": "OFFICIAL_WEBSITE",
+      "role": "fotografias individuais do cardápio"
+    }
+  ],
+  "responsive": "390/768/1440; PortfolioImage; lazy loading abaixo da dobra; masthead prioritário.",
+  "rights": "Imagens do cliente enviadas pelo operador para uso no portfólio; fotos de produtos referenciadas do cardápio oficial."
+}
