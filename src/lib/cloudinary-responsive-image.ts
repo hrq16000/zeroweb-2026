@@ -13,7 +13,7 @@ export function buildCloudinaryResponsiveSrcSet(src: string, widths: readonly nu
   const prefix = src.slice(0, markerIndex + marker.length);
   const [pathname, query = ""] = src.slice(markerIndex + marker.length).split("?");
   const segments = pathname.split("/");
-  const versionIndex = segments.findIndex((segment) => /^v\\d+$/.test(segment));
+  const versionIndex = segments.findIndex((segment) => /^v[0-9]+$/.test(segment));
   if (versionIndex < 0 || versionIndex === segments.length - 1) return undefined;
 
   const transforms = segments.slice(0, versionIndex);
@@ -21,9 +21,9 @@ export function buildCloudinaryResponsiveSrcSet(src: string, widths: readonly nu
   const variants = widths.map((width) => {
     let replaced = false;
     const nextTransforms = transforms.map((segment) => {
-      if (/(^|,)c_limit,w_\\d+(?=,|$)/.test(segment)) {
+      if (/(^|,)c_limit,w_[0-9]+(?=,|$)/.test(segment)) {
         replaced = true;
-        return segment.replace(/c_limit,w_\\d+/, `c_limit,w_${width}`);
+        return segment.replace(/c_limit,w_[0-9]+/, `c_limit,w_${width}`);
       }
       return segment;
     });

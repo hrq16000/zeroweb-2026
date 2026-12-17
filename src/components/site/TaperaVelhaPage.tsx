@@ -252,7 +252,7 @@ export function TaperaVelhaPage() {
         <div className="tv-faq-list">{FAQS.map(([question,answer])=><details key={question}><summary>{question}<ArrowDownRight size={17}/></summary><p>{answer}</p></details>)}</div>
       </section></MotionReveal>
 
-      <section className="tv-last-call"><div className="tv-last-emblem"><PortfolioImage src={BRAND_LOGO_URL} sizes="190px" alt="Tapera Velha Restaurante" width={180} height={180}/></div>
+      <section className="tv-last-call"><div className="tv-last-emblem"><PortfolioImage src={BRAND_LOGO_URL} cloudinaryWidths={[128, 256, 360]} sizes="190px" alt="Tapera Velha Restaurante" width={180} height={180}/></div>
         <p className="tv-kicker">Sabor e qualidade que marcam</p><h2>Escolha sua pizza.<br/><em>Ou peça seu almoço.</em></h2>
         <p>Pizza, comida caseira e momentos que ficam desde 2021.</p>
         <div className="tv-last-actions" data-portfolio-hide-floating><OrderLink className="tv-button tv-button-primary">Pedir pelo cardápio <ArrowUpRight size={17}/></OrderLink><TaperaFunnelButton className="tv-button tv-button-outline"><MessageCircle size={16}/>WhatsApp</TaperaFunnelButton></div>

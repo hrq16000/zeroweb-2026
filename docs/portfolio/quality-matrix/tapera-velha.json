@@ -47,7 +47,7 @@
     },
     "PERFORMANCE": {
       "status": "WARNING",
-      "notes": "Imagens de produto e marca usam srcset responsivo gerado por transformações c_limit do Cloudinary, preservando WebP e q_auto:eco; Lighthouse final do release será confirmado no gate desta correção."
+      "notes": "Imagens de produto e marca usam srcset responsivo gerado por transformações c_limit do Cloudinary, preservando WebP e q_auto:eco; Lighthouse final do release permanece pendente até a execução do gate."
     },
     "ACCESSIBILITY": {
       "status": "WARNING",
@@ -255,6 +255,7 @@
   },
   "warnings": [
     "Não foi enviada mensagem real ao WhatsApp; o funil prepara o handoff após revisão do visitante.",
-    "Auditoria axe/E2E final permanece pendente; não foi simulada interação real de envio ao WhatsApp."
+    "Auditoria axe/E2E final permanece pendente; não foi simulada interação real de envio ao WhatsApp.",
+    "Lighthouse final e auditoria axe/E2E completos permanecem pendentes; não foram inventados scores."
   ]
 }
