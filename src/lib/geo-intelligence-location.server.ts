@@ -40,7 +40,7 @@ async function loadMunicipalities(state?: string): Promise<GeoIntelligenceMunici
           ? `${IBGE_API}/estados/${state}/municipios?orderBy=nome`
           : `${IBGE_API}/municipios?orderBy=nome`;
         const response = await fetch(endpoint, {
-          cache: "force-cache",
+          // The production edge runtime rejects force-cache; reuse the six-hour cache above.
           headers: { Accept: "application/json" },
           signal: AbortSignal.timeout(5000),
         });
