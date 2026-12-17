@@ -54,6 +54,13 @@ async function loadMunicipalities(state?: string): Promise<GeoIntelligenceMunici
   return values;
 }
 
+export async function listGeoIntelligenceMunicipalitiesForState(value: string) {
+  const state = normalizeGeoIntelligenceUF(value);
+  if (!state) return [];
+  const municipalities = await loadMunicipalities(state);
+  return [...municipalities].sort((a, b) => a.city.localeCompare(b.city, "pt-BR"));
+}
+
 export async function resolveGeoIntelligenceIpHint(headers: {
   country: string | null;
   region: string | null;

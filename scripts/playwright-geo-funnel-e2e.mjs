@@ -111,6 +111,8 @@ try {
     { timeout: 15000 },
   );
 
+  assert.equal(await page.getByRole("button", { name: "Usar minha localização por GPS" }).count(), 0);
+
   // Prefix ambiguity must keep the visitor's text; selection must be keyboard-accessible.
   await page.locator("#geo-city").fill("São Paulo");
   await page.getByRole("option", { name: "São Paulo/SP" }).waitFor({ state: "visible", timeout: 15000 });
@@ -213,6 +215,48 @@ try {
   console.log("✓ GEO funnel: 4 etapas, validação obrigatória, contato, consentimento e UTMs validados.");
   console.log("✓ Nenhuma solicitação foi enviada; nenhum lead real foi criado por este E2E.");
   await context.close();
+
+  // Without IP, never trigger a permission prompt automatically. If the user
+  // declines GPS, an official municipality is still selectable without typing.
+  const noIp = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await noIp.addInitScript(() => {
+    window.gpsRequestsForTest = 0;
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: { getCurrentPosition: (_ok, deny) => { window.gpsRequestsForTest += 1; deny({ code: 1 }); } },
+    });
+  });
+  await noIp.route("**/_serverFn/**", (route) => {
+    const headers = { ...route.request().headers() };
+    for (const key of Object.keys(headers)) if (key.toLowerCase().startsWith("x-vercel-ip-")) delete headers[key];
+    return route.continue({ headers });
+  });
+  try {
+    const fallback = await noIp.newPage();
+    await fallback.goto(url, { waitUntil: "domcontentloaded" });
+    await fallback.waitForLoadState("networkidle").catch(() => {});
+    await fallback.locator("#geo-company").fill("Empresa sem IP");
+    await fallback.locator("#geo-segment").fill("Serviços");
+    await fallback.locator("#geo-offer").fill("Consultoria");
+    await fallback.locator('button[type="submit"]').click();
+    const gps = fallback.getByRole("button", { name: "Usar minha localização por GPS" });
+    await gps.waitFor({ timeout: 15000 });
+    assert.equal(await fallback.evaluate(() => window.gpsRequestsForTest), 0);
+    await gps.click();
+    await fallback.getByText(/O GPS não conseguiu preencher/).waitFor();
+    assert.equal(await fallback.evaluate(() => window.gpsRequestsForTest), 1);
+    await fallback.getByText("Escolher na lista sem digitar", { exact: true }).click();
+    await fallback.locator("#geo-city-browse-state").selectOption("SP");
+    const city = fallback.locator("#geo-city-browse-city");
+    await city.locator('option[value="3550308"]').waitFor({ state: "attached" });
+    await city.selectOption("3550308");
+    assert.equal(await fallback.locator("#geo-city").inputValue(), "São Paulo/SP");
+    assert.equal(await fallback.locator("#geo-city").getAttribute("data-municipality-ibge-id"), "3550308");
+    await fallback.locator('button[type="submit"]').click();
+    await fallback.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
+  } finally {
+    await noIp.close();
+  }
 } finally {
   await browser.close();
 }

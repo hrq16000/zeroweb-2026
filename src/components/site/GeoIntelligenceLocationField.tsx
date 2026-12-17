@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
+import { listGeoIntelligenceMunicipalitiesByUf, searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
 import {
   findUnambiguousGeoIntelligenceSelection,
+  GEO_INTELLIGENCE_UFS,
   normalizeGeoIntelligenceText,
   normalizeGeoIntelligenceUF,
   parseGeoIntelligenceLocationQuery,
@@ -49,6 +50,7 @@ export function GeoIntelligenceLocationField({
   showGpsFallback = true,
 }: Props) {
   const searchMunicipalities = useServerFn(searchGeoIntelligenceMunicipalities);
+  const listMunicipalities = useServerFn(listGeoIntelligenceMunicipalitiesByUf);
   const { location, status: locationStatus, setManualLocation, setDetectedLocation, requestGpsFallback } = useGeoLocation();
   const [query, setQuery] = useState(city && state ? `${city}/${state}` : city || "");
   const [suggestions, setSuggestions] = useState<GeoIntelligenceMunicipality[]>([]);
@@ -56,6 +58,12 @@ export function GeoIntelligenceLocationField({
   const [lookupFailed, setLookupFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [gpsPending, setGpsPending] = useState(false);
+  const [gpsFailed, setGpsFailed] = useState(false);
+  const [browseUf, setBrowseUf] = useState("");
+  const [browseOptions, setBrowseOptions] = useState<GeoIntelligenceMunicipality[]>([]);
+  const [browseStatus, setBrowseStatus] = useState<"idle" | "loading" | "failed">("idle");
+  const browseRequest = useRef(0);
+  const canOfferGps = showGpsFallback && locationStatus === "resolved" && !location && !municipalityIbgeId;
   const edited = useRef(false);
   const interactionVersion = useRef(0);
   const autoDetected = useRef<GeoIntelligenceLocation | null>(
@@ -175,7 +183,8 @@ export function GeoIntelligenceLocationField({
   }
 
   async function handleGpsFallback() {
-    if (location || locationStatus !== "resolved" || gpsPending || (city && state)) return;
+    if (!canOfferGps || gpsPending) return;
+    setGpsFailed(false);
     const interactionAtStart = interactionVersion.current;
     const previousQuery = query;
     const wasEdited = edited.current;
@@ -198,9 +207,32 @@ export function GeoIntelligenceLocationField({
       } else {
         edited.current = wasEdited;
         setQuery(previousQuery);
+        setGpsFailed(true);
+      }
+    } catch {
+      if (interactionVersion.current === interactionAtStart) {
+        edited.current = wasEdited;
+        setQuery(previousQuery);
+        setGpsFailed(true);
       }
     } finally {
       setGpsPending(false);
+    }
+  }
+
+  async function browseMunicipalities(state: string) {
+    const current = ++browseRequest.current;
+    setBrowseUf(state);
+    setBrowseOptions([]);
+    setBrowseStatus(state ? "loading" : "idle");
+    if (!state) return;
+    try {
+      const matches = await listMunicipalities({ data: { state } });
+      if (browseRequest.current !== current) return;
+      setBrowseOptions(matches);
+      setBrowseStatus(matches.length ? "idle" : "failed");
+    } catch {
+      if (browseRequest.current === current) setBrowseStatus("failed");
     }
   }
 
@@ -265,18 +297,49 @@ export function GeoIntelligenceLocationField({
       )}
       {locationSource === "ip" && (
         <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
-          Região aproximada detectada. Ajuste se a cidade principal da empresa for outra.
+          {locationScope === "business"
+            ? "Preenchemos com a sua região. Ajuste só se a empresa atende em outra cidade."
+            : "Preenchemos com a sua região. Ajuste só se o atendimento for em outro local."}
         </p>
       )}
-      {showGpsFallback && locationStatus === "resolved" && !location && !city && !state && (
+      {canOfferGps && (
         <button
           type="button"
           onClick={() => void handleGpsFallback()}
           disabled={gpsPending}
           className={light ? "mt-1.5 text-xs text-muted-foreground underline underline-offset-2 disabled:opacity-50" : "mt-1.5 text-xs text-slate-300 underline underline-offset-2 disabled:opacity-50"}
         >
-          {gpsPending ? "Localizando…" : "Não detectamos sua região? Tentar GPS"}
+          {gpsPending ? "Localizando…" : "Usar minha localização por GPS"}
         </button>
+      )}
+      {canOfferGps && gpsFailed && (
+        <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
+          O GPS não conseguiu preencher sua região. Você também pode selecionar na lista sem digitar.
+        </p>
+      )}
+      {locationStatus === "resolved" && !location && !municipalityIbgeId && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-sm underline underline-offset-2">Escolher na lista sem digitar</summary>
+          <label className={labelClass} htmlFor={`${id}-browse-state`}>UF</label>
+          <select id={`${id}-browse-state`} value={browseUf} onChange={(event) => void browseMunicipalities(event.target.value)} className={inputClass}>
+            <option value="">Selecione o estado</option>
+            {Array.from(GEO_INTELLIGENCE_UFS).sort().map((uf) => <option key={uf}>{uf}</option>)}
+          </select>
+          <label className={labelClass} htmlFor={`${id}-browse-city`}>Município</label>
+          <select id={`${id}-browse-city`} value="" disabled={!browseOptions.length} onChange={(event) => {
+            const selected = browseOptions.find(({ id }) => id === Number(event.target.value));
+            if (selected) {
+              setBrowseUf("");
+              setBrowseOptions([]);
+              selectMunicipality(selected);
+              requestAnimationFrame(() => document.getElementById(id)?.focus());
+            }
+          }} className={inputClass}>
+            <option value="">{browseStatus === "loading" ? "Carregando municípios…" : "Selecione o município"}</option>
+            {browseOptions.map(({ id, city }) => <option key={id} value={id}>{city}</option>)}
+          </select>
+          {browseStatus === "failed" && <button type="button" className="mt-2 text-sm underline" onClick={() => void browseMunicipalities(browseUf)}>Lista indisponível. Tentar novamente</button>}
+        </details>
       )}
       {searching && <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">Localizando município…</p>}
       {!searching && locationSource === "manual" && query.trim().length >= 2 && !municipalityIbgeId && suggestions.length === 0 && (
