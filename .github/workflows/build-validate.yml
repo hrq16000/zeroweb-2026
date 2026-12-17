@@ -19,7 +19,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.0
 
       # Instalação determinística a partir do lockfile (equivalente ao `npm ci`).
       - name: Install (frozen lockfile)
