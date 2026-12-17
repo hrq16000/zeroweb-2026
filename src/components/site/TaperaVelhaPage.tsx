@@ -17,7 +17,7 @@ const OWNER_URL = "https://www.instagram.com/natalybatistta/";
 const CLOUDINARY_BASE = "https://res.cloudinary.com/dqnwlodjs/image/upload";
 const taperaImageUrl = (publicId: string, version: number, width: number) =>
   `${CLOUDINARY_BASE}/c_limit,w_${width}/q_auto:eco/v${version}/${publicId}.webp`;
-const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_280/q_auto:eco/v1797405675/0web/portfolios/tapera-velha/tapera-velha-logo-official.webp";
+const BRAND_LOGO_URL = "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_360/q_auto:eco/v1797405675/0web/portfolios/tapera-velha/tapera-velha-logo-official.webp";
 
 const quizConfig: PortfolioQuizConfig = {
   proposalKind: "service",
