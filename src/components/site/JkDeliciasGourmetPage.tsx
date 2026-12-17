@@ -1,4 +1,3 @@
-import { PortfolioFunnelPromotion } from "@/components/portfolio/PortfolioFunnelPromotion";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -1033,7 +1032,6 @@ export function JkDeliciasGourmetPage({
                   disponibilidade, prazo e pagamento final serão confirmados pela JK. Esta
                   solicitação não é uma compra confirmada.
                 </p>
-                <PortfolioFunnelPromotion />
                 <label className="jk-radio jk-consent">
                   <input
                     type="checkbox"

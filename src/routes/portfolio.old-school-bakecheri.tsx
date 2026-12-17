@@ -1,10 +1,9 @@
-import { PortfolioFunnelPromotion } from "@/components/portfolio/PortfolioFunnelPromotion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import { useRef, useState, type FormEvent } from "react";
-import { portfolioFunnelSignature } from "@/lib/portfolio-funnel-promotion";
 import { getOldSchoolOrderContact } from "@/lib/old-school-order-contact.functions";
+import { buildOldSchoolOrderMessage, oldSchoolOrderChoices as choices, type OldSchoolOrderChoice as Choice } from "@/lib/old-school-order-message";
 import { OldSchoolStreet } from "./-old-school-street";
 import "./old-school-bakecheri.css";
 
@@ -17,8 +16,6 @@ const hero = "/images/old-school-bakecheri/garage.webp";
 const social = "https://0web.com.br/images/old-school-bakecheri/social.jpg";
 const instagram = "https://www.instagram.com/old_school_bakecheri/";
 const map = "https://www.google.com/maps/search/?api=1&query=Old+School+Bakecheri+Rua+Silvio+Colle+92+Curitiba";
-const choices = ["Bolo caseiro", "Doces artesanais", "Salgados", "Consultar cardápio"] as const;
-type Choice = (typeof choices)[number];
 const crumbs = [{ name: "Início", path: "/" }, { name: "Portfólio", path: "/portfolio" }, { name, path: "/portfolio/" + slug }];
 
 export const Route = createFileRoute("/portfolio/old-school-bakecheri")({
@@ -56,15 +53,17 @@ function OldSchoolPage() {
   const [choice, setChoice] = useState<Choice>(choices[0]);
   const [quantity, setQuantity] = useState("1");
   const [note, setNote] = useState("");
-  const [review, setReview] = useState("");
+  const [item, setItem] = useState("");
+  const [pickup, setPickup] = useState("");
+  const [reviewing, setReviewing] = useState(false);
+  const [includeCompliment, setIncludeCompliment] = useState(false);
+  const review = buildOldSchoolOrderMessage({ choice, quantity: Number(quantity), item, pickup, note, includeCompliment });
   const summary = useRef<HTMLHeadingElement>(null);
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const q = Number(quantity);
     if (choice !== choices[3] && (!Number.isInteger(q) || q < 1 || q > 99)) return;
-    const request = choice === choices[3] ? "Queria consultar o cardápio e os horários de hoje." :
-      "Gostaria de consultar disponibilidade e valor para retirada: " + q + " × " + choice + ".";
-    setReview(["Olá, Old School Bakecheri! " + request, note.trim() && "Detalhes: " + note.trim()].filter(Boolean).join("\n") + "\n\n" + portfolioFunnelSignature());
+    setReviewing(true);
     requestAnimationFrame(() => summary.current?.focus());
   }
   return <main className="os-main" id="os-inicio">
@@ -96,23 +95,30 @@ function OldSchoolPage() {
       </div>
       <form className="os-ticket" onSubmit={prepare}>
         <p className="os-label">FICHA DE CONSULTA / 092</p>
-        {review ? <>
+        {reviewing ? <>
           <h3 ref={summary} tabIndex={-1}>Revise sua mensagem</h3>
+          <label className="os-radio">
+            <input type="checkbox" checked={includeCompliment} onChange={(event) => setIncludeCompliment(event.target.checked)} />
+            Incluir na mensagem: “A página é linda, parabéns!”
+          </label>
           <p className="os-review">{review}</p>
           <a className="os-button" href={contact + "?text=" + encodeURIComponent(review)} target="_blank" rel="noreferrer">Abrir WhatsApp ↗</a>
           <button type="button" className="os-edit" key="edit" onClick={(event) => {
             event.preventDefault();
-            setReview("");
+            setReviewing(false);
             requestAnimationFrame(() => document.getElementById("os-request-options")?.focus());
           }}>Editar consulta</button>
-          <p className="os-hint">Nada é enviado automaticamente. Não é uma reserva confirmada.</p>
-          <PortfolioFunnelPromotion />
+          <p className="os-hint">Nada é enviado automaticamente. A casa confirma disponibilidade e valor.</p>
         </> : <>
           <fieldset id="os-request-options" tabIndex={-1}><legend>O que você quer consultar?</legend>
             {choices.map((item) => <label className="os-radio" key={item}><input type="radio" name="choice" value={item} checked={choice === item} onChange={() => setChoice(item)}/>{item}</label>)}
           </fieldset>
-          {choice !== choices[3] && <label className="os-control">Quantidade<input type="number" inputMode="numeric" min={1} max={99} step={1} required value={quantity} onChange={(event) => setQuantity(event.target.value)}/></label>}
-          <label className="os-control">Detalhes, se quiser<textarea rows={2} maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Ex.: sabor e dia pretendido para retirada"/></label>
+          {choice !== choices[3] && <>
+            <label className="os-control">Quantidade<input type="number" inputMode="numeric" min={1} max={99} step={1} required value={quantity} onChange={(event) => setQuantity(event.target.value)}/></label>
+            <label className="os-control">Sabor ou item (opcional)<input maxLength={80} value={item} onChange={(event) => setItem(event.target.value)} placeholder="Ex.: bolo de cenoura"/></label>
+            <label className="os-control">Quando pretende retirar? (opcional)<input maxLength={80} value={pickup} onChange={(event) => setPickup(event.target.value)} placeholder="Ex.: sábado, depois das 15h"/></label>
+          </>}
+          <label className="os-control">Observação (opcional)<textarea rows={2} maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Algum detalhe que a equipe precisa saber?"/></label>
           <button className="os-button" key="prepare" type="submit">Revisar mensagem →</button>
           <noscript><p><a href={instagram}>Consulte diretamente pelo Instagram do café.</a></p></noscript>
         </>}

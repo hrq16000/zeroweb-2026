@@ -23,7 +23,6 @@ Aplicável a todos os novos portfólios, novas páginas públicas e reformulaç�
 - Telefones e WhatsApp comerciais públicos, ou fornecidos pelo cliente para divulgação, podem aparecer normalmente na página e em imagens; oferecer links clicáveis (wa.me/tel) sempre que possível. Não esconder esses contatos em “cofres”, não exigir cópia/transcrição de números em imagens e não bloquear sua descoberta pública.
 - Proteger apenas dados realmente privados, credenciais, tokens, segredos e informações pessoais não autorizadas para divulgação. A proteção não pode impedir o contato comercial que o cliente deseja tornar público.
 - Implementar validação, estados de erro e confirmação e fallback compreensível.
-- Exibir no próprio funil, antes do handoff, uma assinatura clara da 0WEB e um link secundário para criação de sites. A contratação da agência abre em outra aba: não substitui o CTA do comércio, não usa os dados do pedido e não interrompe a ficha em andamento.
 
 ## SEO e descoberta
 - Title, description, canonical, Open Graph, Twitter Card e imagem social próprios.

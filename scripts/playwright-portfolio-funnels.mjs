@@ -558,17 +558,6 @@ async function runTarget(target, viewport) {
       }
     }
 
-    if (!isStay) {
-      const promotion = dialog.locator("[data-portfolio-funnel-promotion]");
-      const agencyLink = promotion.getByRole("link");
-      if (!(await promotion.isVisible()) ||
-          (await agencyLink.getAttribute("href")) !== "https://0web.com.br/servicos/criacao-de-sites" ||
-          (await agencyLink.getAttribute("target")) !== "_blank") {
-        failures.push(`${id}: a revisão precisa identificar a 0WEB e oferecer um link comercial separado`);
-        return;
-      }
-    }
-
     const finish = dialog.getByRole("button", { name: isStay ? /Enviar consulta pelo WhatsApp/i : /Continuar/i }).first();
     if (!(await finish.count()) || !(await finish.isVisible()) || !(await finish.isEnabled())) {
       failures.push(`${id}: etapa final sem botão de conclusão`);
