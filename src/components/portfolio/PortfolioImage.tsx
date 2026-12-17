@@ -38,6 +38,7 @@ export function PortfolioImage({
   priority = false,
   widths,
   sizes = "(min-width: 1024px) 960px, 100vw",
+  srcSet: suppliedSrcSet,
   managedField,
   loading,
   decoding: requestedDecoding,
@@ -50,7 +51,7 @@ export function PortfolioImage({
   const srcSet =
     !isManaged && widths && widths.length > 0
       ? widths.map((w) => `${variantSrc(managedSrc, w)} ${w}w`).join(", ")
-      : undefined;
+      : isManaged ? undefined : suppliedSrcSet;
 
   return (
     <img

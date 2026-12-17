@@ -129,7 +129,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     const notes=["Nome: "+draft.name.trim(),"Hóspedes: "+guests,"Pet: "+pet,"Observações: "+(draft.notes.trim()||"Nenhuma")].join(". ");
     try{
       const result=await submitPortfolio({data:{
-        clientKey:"pousada-azul-atlantica",studioName:"Pousada Azul Atlântica",recipientName:"equipe da pousada",
+        reviewConfirmed:step===3,clientKey:"pousada-azul-atlantica",studioName:"Pousada Azul Atlântica",recipientName:"equipe da pousada",
         mode:"booking",proposalKind:"service",contactName:draft.name.trim(),pageUrl:window.location.href,
         answers:{service:"Consulta de hospedagem na Pousada Azul Atlântica",experience:guests+" | Pet: "+(draft.pets?"Sim":"Não"),period,timing:"Consultar disponibilidade e valores para o período informado",note:notes},
         orderContext:{order_items:"Hospedagem na Pousada Azul Atlântica — "+guests,fulfillment:period,customer_note:notes}

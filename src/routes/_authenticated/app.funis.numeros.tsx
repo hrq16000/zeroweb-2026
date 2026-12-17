@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, RefreshCw, Save } from "lucide-react";
 import { DestinationProposalsPanel } from "@/components/admin/DestinationProposalsPanel";
+import { listPortfolioFunnels, type PortfolioFunnelAdminRow } from "@/lib/portfolio-funnel-admin.functions";
 import {
   listDestinationRevisions,
   type DestinationRevision,
@@ -30,11 +31,13 @@ export const Route = createFileRoute("/_authenticated/app/funis/numeros")({
 
 function FunnelNumbersPage() {
   const load = useServerFn(listClientSettings);
+  const loadCanonical = useServerFn(listPortfolioFunnels);
   const save = useServerFn(upsertClientSettings);
   const loadHistory = useServerFn(listClientSettingsHistory);
   const loadRevisions = useServerFn(listDestinationRevisions);
 
   const [rows, setRows] = useState<ClientSettings[]>([]);
+  const [canonicalRows, setCanonicalRows] = useState<PortfolioFunnelAdminRow[]>([]);
   const [history, setHistory] = useState<SettingsHistoryRow[]>([]);
   const [revisions, setRevisions] = useState<DestinationRevision[]>([]);
   const [clientKey, setClientKey] = useState("");
@@ -48,11 +51,13 @@ function FunnelNumbersPage() {
     setLoading(true);
     setError(null);
     try {
-      const [list, hist, revisionResult] = await Promise.all([
+      const [list, hist, revisionResult, canonical] = await Promise.all([
         load(),
         loadHistory({ data: { limit: 80 } }),
         loadRevisions({ data: { limit: 100 } }),
+        loadCanonical(),
       ]);
+      setCanonicalRows(canonical);
       setRows(list.rows);
       setHistory(hist.rows.filter((h) => h.field === "funnel_recipient" || h.field === "funnel_enabled"));
       setRevisions(revisionResult.rows);
@@ -61,7 +66,7 @@ function FunnelNumbersPage() {
     } finally {
       setLoading(false);
     }
-  }, [load, loadHistory, loadRevisions]);
+  }, [load, loadHistory, loadRevisions, loadCanonical]);
 
   useEffect(() => {
     void refresh();
@@ -79,7 +84,7 @@ function FunnelNumbersPage() {
           funnel_enabled: enabled,
         },
       });
-      setStatus(`Funil de ${clientKey} atualizado. O número fica apenas no servidor.`);
+      setStatus(`Registro de ${clientKey} salvo. Nos projetos versionados, este cadastro não altera o destino canônico; projetos Managed seguem o contrato de publicação existente.`);
       setRecipient("");
       await refresh();
     } catch (err) {
@@ -87,7 +92,7 @@ function FunnelNumbersPage() {
     }
   };
 
-  const unavailable = rows.filter((r) => !r.funnel_configured || !r.funnel_enabled);
+  const legacyRows = new Map(rows.map((row) => [row.client_key, row]));
 
   return (
     <div className="p-6 lg:p-8">
@@ -95,8 +100,8 @@ function FunnelNumbersPage() {
         <div>
           <h1 className="font-display text-2xl font-bold">Números dos funis</h1>
           <p className="mt-1 max-w-[70ch] text-sm text-muted-foreground">
-            Cada cliente tem um destinatário próprio. O número é gravado no servidor e nunca aparece no bundle público
-            nem no histórico — apenas os quatro últimos dígitos são exibidos.
+            Cada cliente tem um destinatário próprio. Veja o número comercial completo efetivamente resolvido pelo funil.
+            Na página pública, o CTA continua passando pela triagem; não há atalho direto. O histórico permanece preservado.
           </p>
         </div>
         <button
@@ -115,20 +120,10 @@ function FunnelNumbersPage() {
       )}
       {status && <p className="mt-4 rounded-md border border-border bg-muted/40 p-3 text-sm">{status}</p>}
 
-      {unavailable.length > 0 && (
-        <section className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <AlertTriangle className="h-4 w-4 text-primary" aria-hidden="true" /> Funis indisponíveis
-          </h2>
-          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-            {unavailable.map((r) => (
-              <li key={r.client_key}>
-                {r.client_key} · {!r.funnel_configured ? "sem destinatário configurado" : "funil desativado"}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+        <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Nos portfólios versionados, o formulário abaixo mantém apenas o registro legado, sem alterar o número canônico. Projetos Managed preservam o cadastro operacional existente. Sem número, o funil permanece lead-only.
+      </p>
 
       <form onSubmit={submit} className="mt-6 grid gap-4 rounded-lg border border-border p-4 md:grid-cols-3">
         <label className="block text-sm">
@@ -158,7 +153,7 @@ function FunnelNumbersPage() {
             type="submit"
             className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
           >
-            <Save className="h-4 w-4" aria-hidden="true" /> Salvar funil
+            <Save className="h-4 w-4" aria-hidden="true" /> Salvar configurações
           </button>
         </div>
       </form>
@@ -166,7 +161,7 @@ function FunnelNumbersPage() {
       <DestinationProposalsPanel onApproved={() => void refresh()} />
 
       <section className="mt-8 overflow-x-auto">
-        <h2 className="text-sm font-semibold">Funis por cliente</h2>
+        <h2 className="text-sm font-semibold">Destinos comerciais efetivos por cliente</h2>
         {loading && <p className="mt-2 text-sm text-muted-foreground">Carregando…</p>}
         <table className="mt-3 w-full min-w-[640px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-muted-foreground">
@@ -174,24 +169,33 @@ function FunnelNumbersPage() {
               <th className="py-2">Cliente</th>
               <th className="py-2">Destinatário</th>
               <th className="py-2">Status</th>
-              <th className="py-2">Atualizado</th>
+              <th className="py-2">Cadastro atualizado</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
+            {canonicalRows.map((r) => {
+              const legacy = legacyRows.get(r.clientKey);
+              return (
+                <tr key={r.slug} className="border-t border-border">
+                  <td className="py-2 font-medium">{r.title}<br /><span className="text-xs text-muted-foreground">{r.clientKey}</span></td>
+                  <td className="py-2 tabular-nums">{r.destinationNumber ?? "—"}</td>
+                  <td className="py-2">{r.destinationStatus === "information_only" ? "Demonstração · sem captação" : r.destinationStatus === "configured" ? "destino cadastrado" : "lead-only"}</td>
+                  <td className="py-2">{legacy ? new Date(legacy.updated_at).toLocaleString("pt-BR") : "—"}</td>
+                </tr>
+              );
+            })}
+            {rows.filter((r) => !canonicalRows.some((c) => c.clientKey === r.client_key)).map((r) => (
               <tr key={r.client_key} className="border-t border-border">
                 <td className="py-2 font-medium">{r.client_key}</td>
-                <td className="py-2">{r.funnel_recipient_masked || "—"}</td>
-                <td className="py-2">
-                  {r.funnel_configured && r.funnel_enabled ? "ativo" : !r.funnel_configured ? "sem número" : "desativado"}
-                </td>
+                <td className="py-2 tabular-nums">{r.funnel_recipient_commercial || "—"}</td>
+                <td className="py-2">{r.managed_recipient_active ? "Managed · destino cadastrado" : "cadastro não versionado · sem destino ativo comprovado"}</td>
                 <td className="py-2">{new Date(r.updated_at).toLocaleString("pt-BR")}</td>
               </tr>
             ))}
-            {!loading && rows.length === 0 && (
+            {!loading && canonicalRows.length === 0 && rows.length === 0 && (
               <tr>
                 <td colSpan={4} className="py-6 text-muted-foreground">
-                  Nenhum funil configurado ainda.
+                  Nenhum portfólio encontrado no cadastro canônico.
                 </td>
               </tr>
             )}

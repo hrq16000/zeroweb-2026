@@ -109,7 +109,7 @@ describe("Dona Garimpeira — gate server-side de envio do funil", () => {
     const submit = source.slice(source.indexOf("export const submitFunnel ="));
     expect(publicRead).toContain('.select("id, slug, name, description, status, published_version_id, config_json, whatsapp_config")');
     expect(publicRead).toContain('if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id) return null;');
-    expect(submit).toContain('.select("id, name, slug, status, published_version_id, whatsapp_config")');
+    expect(submit).toContain('.select("id, name, slug, status, published_version_id, whatsapp_config, config_json")');
     expect(submit).toContain('if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id)');
     // Os outros funis usam as mesmas regras de status que já existiam.
     expect(submit).toContain('if (!form || form.status !== "published")');

@@ -1,3 +1,5 @@
+import { isPortfolioInformationOnly, portfolioFormOwner, portfolioSubmissionAllowed } from "@/lib/portfolio-funnel-authorization";
+import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -89,7 +91,9 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
       .eq("status", "published")
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!form) return null;
+    if (!form || !portfolioSubmissionAllowed(form.slug, null, form.config_json)) return null;
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
+    if (formOwner && !(await resolvePortfolioRoutingKind(supabaseAdmin, formOwner))) return null;
     // Apenas este portfolio exige prova de uma versão realmente publicada.
     // Um UPDATE isolado de status não pode expor o funil em estado incompleto.
     if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id) return null;
@@ -130,7 +134,7 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
     // O campo whatsapp_enabled representa alerta institucional, nunca o
     // destino privado do funil do cliente. Evitar sinalização enganosa.
     const operationalWhatsApp =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !formOwner
         ? resolveOperationalWhatsAppContact()
         : null;
     return {
@@ -175,9 +179,12 @@ const submitSchema = z.object({
       gclid: z.string().max(255).optional(),
       fbclid: z.string().max(255).optional(),
       started_at: z.string().max(50).optional(),
+      cta_id: z.string().max(160).optional(),
+      funnel_intent: z.string().max(80).optional(),
+      review_confirmed: z.boolean().optional(),
       session_id: z.string().min(4).max(120).optional(),
       // Chave do cliente de portfólio: isola o lead e o destino pelo clientKey.
-      client_key: z.enum(PORTFOLIO_CLIENT_KEYS).optional(),
+      client_key: portfolioRoutingKeySchema.optional(),
       // Contexto de carrinho/pedido preservado em todas as transições.
       order_context: z
         .object({
@@ -256,11 +263,22 @@ export const submitFunnel = createServerFn({ method: "POST" })
 
     const { data: form, error: fErr } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, name, slug, status, published_version_id, whatsapp_config")
+      .select("id, name, slug, status, published_version_id, whatsapp_config, config_json")
       .eq("id", data.form_id)
       .maybeSingle();
     if (fErr) throw new Error(fErr.message);
     if (!form || form.status !== "published") throw new Error("Funil não disponível");
+    if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key, form.config_json)) {
+      throw new Error("Funil não disponível para este projeto.");
+    }
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
+    if (formOwner) data.client_metadata = { ...data.client_metadata, client_key: formOwner };
+    if (data.client_metadata?.client_key && !(await resolvePortfolioRoutingKind(supabaseAdmin, data.client_metadata.client_key))) {
+      throw new Error("Projeto de portfólio não registrado.");
+    }
+    if (data.client_metadata?.client_key && data.client_metadata.review_confirmed !== true) {
+      throw new Error("Revise e confirme a solicitação antes de continuar.");
+    }
     if (form.slug === "portfolio-infinito-spa" || form.slug === "funnel-infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
@@ -342,6 +360,11 @@ export const submitFunnel = createServerFn({ method: "POST" })
       answerMunicipality = municipality;
     }
 
+    const portfolioOrigin = data.client_metadata?.client_key
+      ? portfolioConversionOrigin(data.client_metadata.page_url, data.client_metadata.cta_id,
+          data.client_metadata.funnel_intent, { ...(data.client_metadata.utm ?? {}), gclid: data.client_metadata.gclid, fbclid: data.client_metadata.fbclid })
+      : null;
+
     // ---- metadata ----
     let ip: string | null = null;
     try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no req ctx */ }
@@ -361,11 +384,13 @@ export const submitFunnel = createServerFn({ method: "POST" })
     const geo = await lookupGeo();
     const metadata: Record<string, unknown> = {
       user_agent,
-      referrer: data.client_metadata?.referrer ?? referrer,
-      page_url: data.client_metadata?.page_url,
-      utm: data.client_metadata?.utm ?? {},
-      gclid: data.client_metadata?.gclid,
-      fbclid: data.client_metadata?.fbclid,
+      referrer: portfolioOrigin ? portfolioConversionOrigin(data.client_metadata?.referrer ?? referrer, null, null).pageUrl : data.client_metadata?.referrer ?? referrer,
+      page_url: portfolioOrigin ? portfolioOrigin.pageUrl : data.client_metadata?.page_url,
+      utm: portfolioOrigin ? portfolioOrigin.attribution : data.client_metadata?.utm ?? {},
+      gclid: portfolioOrigin ? portfolioOrigin.attribution.gclid : data.client_metadata?.gclid,
+      fbclid: portfolioOrigin ? portfolioOrigin.attribution.fbclid : data.client_metadata?.fbclid,
+      ...(portfolioOrigin ? { cta_id: portfolioOrigin.ctaId, funnel_intent: portfolioOrigin.intent,
+        review_confirmed: data.client_metadata?.review_confirmed === true } : {}),
       started_at: data.client_metadata?.started_at,
       // Identificador técnico da sessão de telemetria (sem PII), quando o
       // cliente o envia: é o que liga o lead à origem já medida.
@@ -412,7 +437,7 @@ export const submitFunnel = createServerFn({ method: "POST" })
     // WhatsApp institucional; o único destino futuro é o clientKey próprio,
     // resolvido após a gravação pela rotina de token.
     const operationalAlert =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !data.client_metadata?.client_key
         ? resolveOperationalWhatsAppContact()
         : null;
     const answersText = fmtAnswers(submittedAnswers, questions);
@@ -652,6 +677,9 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     funnelIntent: z.enum(PORTFOLIO_FUNNEL_INTENTS).optional(),
     locale: z.enum(["pt-BR", "es-CL"]).optional(),
     pageUrl: z.string().url().max(500).optional(),
+    ctaId: z.string().max(160).optional(),
+    attribution: z.record(z.string(), z.string().max(255)).optional(),
+    reviewConfirmed: z.boolean().optional(),
     sessionId: z.string().min(4).max(120).optional(),
     visitorId: z.string().min(4).max(120).optional(),
     orderContext: z.object({
@@ -674,6 +702,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
   }).parse(data))
 
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly(data.clientKey)) throw new Error("Demonstração informativa: captação não autorizada.");
     // Clientes com formulário dedicado não podem cair no funil legado.
     if (data.clientKey === "infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
@@ -682,6 +711,10 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     if (data.clientKey === DONA_GARIMPEIRA_CLIENT_KEY) {
       throw new Error("Use o formulário próprio da Dona Garimpeira.");
     }
+
+    // JK uses its own explicit order review (documented assisted-order exception).
+    const assistedOrder = data.clientKey === "jk-delicias-gourmet" && data.funnelIntent === "pedido" && Boolean(data.orderContext?.order_items);
+    if (data.reviewConfirmed !== true && !assistedOrder) throw new Error("Revise e confirme a solicitação antes de continuar.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const routingKind = await resolvePortfolioRoutingKind(supabaseAdmin as any, data.clientKey);
@@ -702,7 +735,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
         : [clientFunnelSlug, clientFunnelSlugAlt, "funnel-service"];
     const { data: forms, error: formError } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, slug")
+      .select("id, slug, config_json")
       .in("slug", funnelSlugs)
       .eq("status", "published");
     if (formError) throw new Error("Funil de atendimento indisponível");
@@ -737,12 +770,12 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
             },
             { onConflict: "slug" },
           )
-          .select("id, slug")
+          .select("id, slug, config_json")
           .maybeSingle();
         if (provisioned) form = provisioned;
       }
     }
-    if (!form) throw new Error("Funil de atendimento indisponível");
+    if (!form || !portfolioSubmissionAllowed(form.slug, data.clientKey, form.config_json)) throw new Error("Funil de atendimento indisponível");
 
     let ip: string | null = null;
     let pageUrl = "";
@@ -768,6 +801,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       throw new Error("Ingresa un WhatsApp chileno válido para registrar la consulta.");
     }
 
+    const origin = portfolioConversionOrigin(data.pageUrl ?? pageUrl, data.ctaId ?? `portfolio_quiz:${data.clientKey}`, data.funnelIntent ?? data.mode, data.attribution);
     const quizMetadata: Record<string, unknown> = {
       source: "portfolio_client",
       client_key: data.clientKey,
@@ -780,7 +814,12 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       ...(data.locale ? { locale: data.locale } : {}),
       ...(hasOrderContext ? { order_context: orderContext } : {}),
       completed_at: new Date().toISOString(),
-      page_url: data.pageUrl ?? pageUrl,
+      page_url: origin.pageUrl,
+      cta_id: origin.ctaId,
+      utm: origin.attribution,
+      gclid: origin.attribution.gclid,
+      fbclid: origin.attribution.fbclid,
+      ...(data.reviewConfirmed === true ? { review_confirmed: true } : {}),
       ...(data.previewLocation ? { preview_location: data.previewLocation } : {}),
       ...(data.sessionId ? { session_id: data.sessionId } : {}),
       ...(data.visitorId ? { visitor_id: data.visitorId } : {}),

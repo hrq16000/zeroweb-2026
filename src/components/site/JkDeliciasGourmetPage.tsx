@@ -362,6 +362,7 @@ export function JkDeliciasGourmetPage({
       }
       const result = await submit({
         data: {
+          reviewConfirmed: confirmed,
           clientKey: "jk-delicias-gourmet",
           studioName: "JK Delícias Gourmet",
           recipientName: "JK Delícias Gourmet",
