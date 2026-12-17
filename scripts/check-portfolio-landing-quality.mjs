@@ -15,6 +15,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluateTruthFreshness } from "./lib/portfolio-truth-freshness.mjs";
 import { extractSkeleton, skeletonSimilarity, SKELETON_SIMILARITY_LIMIT } from "./portfolio-skeleton.mjs";
 import { evaluateStructuralOriginality } from "./portfolio-structural-originality.mjs";
 
@@ -327,6 +328,8 @@ export function evaluateMatrix(slug, matrix, options = {}) {
     };
   }
 
+  failures.push(...evaluateTruthFreshness(matrix, { version: options.truthFreshnessContract, now: options.now }));
+
   for (const dim of DIMENSIONS) {
     const entry = matrix.dimensions?.[dim];
     if (!entry || !STATUSES.has(entry.status)) {
@@ -520,7 +523,11 @@ export function evaluateProjectQuality(slug, matrix, options = {}) {
   const manifests = readJson("src/config/portfolio-project-manifests.json", { projects: {} }).projects ?? {};
   const contractVersion =
     options.contractVersion ?? manifests[slug]?.contractVersion ?? matrix?.contractVersion ?? 0;
-  const matrixResult = evaluateMatrix(slug, matrix, { contractVersion });
+  const matrixResult = evaluateMatrix(slug, matrix, {
+    contractVersion,
+    truthFreshnessContract: manifests[slug]?.truthFreshnessContract,
+    now: options.now,
+  });
   const clients = readJson("src/config/portfolio-clients.json", []);
   const client = clients.find((item) => item.slug === slug);
   const componentSource = client?.componentFile
