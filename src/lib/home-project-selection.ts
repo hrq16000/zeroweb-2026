@@ -11,6 +11,7 @@ export type HomeProject = {
   status?: string;
   live?: boolean;
   indexable?: boolean;
+  referenceVisible?: boolean;
   image?: string;
   fallbackImage?: string;
 };
@@ -31,7 +32,7 @@ const FEATURED_SLUGS = [
 export function orderHomeProjects(catalog: readonly HomeProject[]): HomeProject[] {
   const live = new Map<string, HomeProject>();
   for (const item of catalog) {
-    if (item.status === "published" && item.live !== false && item.indexable !== false && item.slug && !live.has(item.slug)) {
+    if (item.status === "published" && item.live !== false && item.indexable !== false && item.referenceVisible !== false && item.slug && !live.has(item.slug)) {
       live.set(item.slug, item);
     }
   }

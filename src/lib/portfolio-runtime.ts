@@ -39,6 +39,7 @@ export type PortfolioRuntimeRow = {
   lifecycle_status?: string | null;
   published?: boolean | null;
   archived_at?: string | null;
+  reference_visible?: boolean | null;
   content_version?: number | null;
   motion_settings?: unknown;
   seo_schema?: unknown;
@@ -78,6 +79,7 @@ export type PortfolioRuntimeOverrides = {
   brandColors?: Record<string, string>;
   lifecycle: PortfolioLifecycle;
   published: boolean;
+  referenceVisible?: boolean;
   contentVersion: number;
   motion?: PortfolioMotionSettings;
   /** JSON-LD administrável, já sanitizado e serializado (string JSON). */
@@ -100,6 +102,7 @@ export type PortfolioRuntimeBase = {
   indexable?: boolean;
   /** Descoberta editorial versionada, independente de aprovação comercial. */
   editorialIndexable?: boolean;
+  referenceVisible?: boolean;
 };
 
 export type PortfolioRuntimeEffective = PortfolioRuntimeBase & {
@@ -110,6 +113,7 @@ export type PortfolioRuntimeEffective = PortfolioRuntimeBase & {
   brandColors: Record<string, string>;
   lifecycle: PortfolioLifecycle;
   published: boolean;
+  referenceVisible: boolean;
   indexable: boolean;
   robots: string;
   /** Regulagem de movimento vinda do painel; ausente = perfil da landing. */
@@ -262,6 +266,7 @@ export function sanitizePortfolioRuntimeRow(
     brandColors: Object.keys(brandColors).length ? brandColors : undefined,
     lifecycle: lifecycleOf(row),
     published: Boolean(row.published),
+    referenceVisible: typeof row.reference_visible === "boolean" ? row.reference_visible : undefined,
     contentVersion: Number(row.content_version ?? 0),
     motion: sanitizeMotionSettings(row.motion_settings),
     seoSchema: sanitizeSeoSchema(row.seo_schema),
@@ -282,8 +287,9 @@ export function applyPortfolioRuntime(
 
   const lifecycle = overrides?.lifecycle ?? base.lifecycle ?? "published";
   const published = overrides ? overrides.published : (base.published ?? true);
-  // Sem linha no banco, respeita o estado de publicação definido pelo registry/rota.
-  const indexable = base.indexable !== false && (base.editorialIndexable === true || (lifecycle === "published" && published));
+  const referenceVisible = overrides?.referenceVisible ?? base.referenceVisible ?? true;
+  // Visibilidade na vitrine é independente da publicação e do ciclo de vida.
+  const indexable = referenceVisible && base.indexable !== false && (base.editorialIndexable === true || (lifecycle === "published" && published));
 
   const socialVersion = overrides?.socialVersion;
   let socialImage = take("socialImage", overrides?.socialImageUrl, base.socialImage);
@@ -321,6 +327,7 @@ export function applyPortfolioRuntime(
     seoSchema: overrides?.seoSchema,
     lifecycle,
     published,
+    referenceVisible,
     indexable,
     robots: indexable ? "index,follow,max-image-preview:large" : "noindex,nofollow",
     overriddenFields: [...new Set(overridden)],

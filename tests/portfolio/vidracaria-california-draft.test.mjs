@@ -41,6 +41,7 @@ test("as duas novas apresentações editoriais têm caminho e descoberta coerent
   assert.equal(leticia.canonicalPath, "/portfolio-preview/leticia-reiche");
   const page = read("src/routes/portfolio.index.tsx");
   assert.ok(page.includes("item.canonicalPath ??"));
-  assert.ok(page.includes("[...PUBLIC_PORTFOLIO_ITEMS, ...PUBLIC_STANDALONE_ITEMS].map"));
+  assert.ok(page.includes("const visibleItems = getVisiblePortfolioItems"));
+  assert.ok(page.includes("visibleItems.map"));
   assert.match(read("src/routes/portfolio-preview.leticia-reiche.tsx"), /index,follow/);
 });

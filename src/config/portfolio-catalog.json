@@ -559,7 +559,8 @@
     "fallbackImage": "/images/ecommerce-on/logo.webp",
     "metrics": "Estratégia desde 2015",
     "summary": "Agência digital para SEO, lojas virtuais, redes sociais, tráfego pago, conteúdo, automação e estratégia de comunicação.",
-    "indexable": true
+    "indexable": true,
+    "referenceVisible": false
   },
   {
     "slug": "no-brilho-higienizacao",
