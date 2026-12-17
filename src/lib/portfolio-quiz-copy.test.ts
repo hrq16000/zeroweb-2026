@@ -37,6 +37,8 @@ describe("copy semântica do funil de portfolio", () => {
     expect(message).toContain("A página é linda, parabéns!");
     expect(message).toContain("Sou de Curitiba · Água Verde");
     expect(message).toContain("DETALHES DO SERVIÇO");
+    expect(message).toContain("Site criado pela 0WEB. Tenha sua página com domínio próprio");
+    expect(message.endsWith("https://0web.com.br/servicos/criacao-de-sites")).toBe(true);
     expect(message).not.toMatch(/promotores|BRIEFING DA CAMPANHA/i);
   });
 });

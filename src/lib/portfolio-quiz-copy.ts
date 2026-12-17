@@ -1,3 +1,4 @@
+import { portfolioMessageFrame } from "./portfolio-message-frame";
 import {
   resolvePortfolioFunnelContext,
   type PortfolioFunnelContext,
@@ -195,13 +196,14 @@ export function buildPortfolioQuizMessage({
     locale,
   );
 
+  const frame = portfolioMessageFrame(pageUrl, locale);
   if (locale === "es-CL") {
-    const lines = [copy.messageTitle, "", `Hola, ${recipientName}. ¿Cómo estás?`, "", `Te escribo desde la página de *${studioName}* para consultar por ${copy.subject}.`, ...(pageUrl ? [`🔗 Enlace: ${pageUrl}`] : []), ...(location ? [`📍 Mi ubicación: ${location}.`] : []), copy.intro, "", copy.sectionTitle, `• *${copy.labels.service}:* ${answers.service || copy.fallbacks.service}`, `• *${copy.labels.experience}:* ${answers.experience || copy.fallbacks.experience}`, `• *${copy.labels.period}:* ${answers.period || copy.fallbacks.period}`, `• *${copy.labels.timing}:* ${answers.timing || copy.fallbacks.timing}`];
+    const lines = [copy.messageTitle, "", `Hola, ${recipientName}. ¿Cómo estás?`, "", `Te escribo desde la página de *${studioName}* para consultar por ${copy.subject}.`, ...frame.opening, ...(location ? [`📍 Mi ubicación: ${location}.`] : []), copy.intro, "", copy.sectionTitle, `• *${copy.labels.service}:* ${answers.service || copy.fallbacks.service}`, `• *${copy.labels.experience}:* ${answers.experience || copy.fallbacks.experience}`, `• *${copy.labels.period}:* ${answers.period || copy.fallbacks.period}`, `• *${copy.labels.timing}:* ${answers.timing || copy.fallbacks.timing}`];
     if (contactName?.trim()) lines.push(`• *Nombre:* ${contactName.trim()}`);
     if (contactPhone?.trim()) lines.push(`• *WhatsApp de contacto:* ${contactPhone.trim()}`);
     if (answers.note.trim()) lines.push("", "*COMENTARIO*", answers.note.trim());
     lines.push("", "*SIGUIENTE PASO*", copy.nextStep, "", "Quedo atento/a a tu respuesta.");
-    return lines.join("\n");
+    return lines.join("\n") + (frame.footer ? "\n" + frame.footer : "");
   }
 
   const lines = [
@@ -210,8 +212,7 @@ export function buildPortfolioQuizMessage({
     `Olá, ${recipientName}! Tudo bem?`,
     "",
     `Vim pela página da *${studioName}* e quero conversar sobre ${copy.subject}.`,
-    ...(pageUrl ? [`🔗 URL completa: ${pageUrl}`] : []),
-    "✨ A página é linda, parabéns! Encontrei exatamente o que procurava.",
+    ...frame.opening,
     ...(location ? [`📍 Sou de ${location}.`] : []),
     copy.intro,
     "",
@@ -226,7 +227,7 @@ export function buildPortfolioQuizMessage({
   if (contactPhone?.trim()) lines.push(`• *WhatsApp para retorno:* ${contactPhone.trim()}`);
   if (answers.note.trim()) lines.push("", "*OBSERVAÇÃO*", answers.note.trim());
   lines.push("", "*PRÓXIMO PASSO*", copy.nextStep, "", "Aguardo seu retorno.");
-  return lines.join("\n");
+  return lines.join("\n") + (frame.footer ? "\n" + frame.footer : "");
 }
 
 /** A UI aponta para a mesma referência usada na entrega server-side. */

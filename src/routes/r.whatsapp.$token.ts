@@ -312,6 +312,7 @@ export const Route = createFileRoute("/r/whatsapp/$token")({
             });
           } else {
             finalMessage = buildWhatsAppLeadMessage({
+            isPortfolio: portfolioFunnel ? true : undefined,
             protocol: session?.protocol ?? makeProtocol(),
             brandName:
               typeof (lead.metadata_json as Record<string, unknown> | null)?.studio_name ===

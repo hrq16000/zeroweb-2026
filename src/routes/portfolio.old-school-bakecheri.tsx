@@ -56,8 +56,7 @@ function OldSchoolPage() {
   const [item, setItem] = useState("");
   const [pickup, setPickup] = useState("");
   const [reviewing, setReviewing] = useState(false);
-  const [includeCompliment, setIncludeCompliment] = useState(false);
-  const review = buildOldSchoolOrderMessage({ choice, quantity: Number(quantity), item, pickup, note, includeCompliment });
+  const review = buildOldSchoolOrderMessage({ choice, quantity: Number(quantity), item, pickup, note, originUrl: reviewing ? window.location.href : undefined });
   const summary = useRef<HTMLHeadingElement>(null);
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -97,10 +96,6 @@ function OldSchoolPage() {
         <p className="os-label">FICHA DE CONSULTA / 092</p>
         {reviewing ? <>
           <h3 ref={summary} tabIndex={-1}>Revise sua mensagem</h3>
-          <label className="os-radio">
-            <input type="checkbox" checked={includeCompliment} onChange={(event) => setIncludeCompliment(event.target.checked)} />
-            Incluir na mensagem: “A página é linda, parabéns!”
-          </label>
           <p className="os-review">{review}</p>
           <a className="os-button" href={contact + "?text=" + encodeURIComponent(review)} target="_blank" rel="noreferrer">Abrir WhatsApp ↗</a>
           <button type="button" className="os-edit" key="edit" onClick={(event) => {
