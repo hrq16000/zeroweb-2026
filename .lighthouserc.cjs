@@ -159,7 +159,8 @@ const baselineAssertions = {
 const hiddenReferencePath = "/portfolio/ecommerce-on";
 const isHiddenReference = portfolioCatalog.some(({ slug, referenceVisible }) =>
   slug === "ecommerce-on" && referenceVisible === false);
-const hiddenReferenceSuffix = hiddenReferencePath + "(?:[/?#]|$)";
+const hiddenReferenceSuffix = hiddenReferencePath + "/?(?:[?#]|$)";
+const auditsHiddenReference = isHiddenReference && portfolioUrls.some((url) => new URL(url).pathname === hiddenReferencePath);
 
 module.exports = {
   ci: {
@@ -191,7 +192,7 @@ module.exports = {
           "total-blocking-time": ["error", { maxNumericValue: 150 }],
         } },
       ],
-    } : isHiddenReference && !PREVIEW_ONLY && !DEMO_ONLY ? {
+    } : auditsHiddenReference && !PREVIEW_ONLY && !DEMO_ONLY ? {
       assertMatrix: [
         { matchingUrlPattern: "^https?://[^/?#]+(?=/)(?!" + hiddenReferenceSuffix + ")", assertions: baselineAssertions },
         { matchingUrlPattern: "^https?://[^/?#]+" + hiddenReferenceSuffix, assertions: {

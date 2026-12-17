@@ -546,8 +546,8 @@
     }
   },
   "geo-funnel": {
-    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Desktop e tablet possuem duas saídas raster exatas revisadas, com diferenças limitadas à rasterização de textos/bordas; o gate aceita somente esses hashes exatos, sem aumentar tolerância.",
-    "reviewedAt": "2026-12-13",
+    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Desktop e tablet possuem duas saídas raster exatas revisadas, com diferenças limitadas à rasterização de textos/bordas; o gate aceita somente esses hashes exatos, sem aumentar tolerância. Em 17/12, revisão das três capturas do funil: logo e contraste preservados, resumo comercial em coluna no desktop e empilhamento em tablet/mobile, sem sobreposição ou corte horizontal. Registrados somente os pixels do artefato revisado; limiar global inalterado.",
+    "reviewedAt": "2026-12-17",
     "evidence": {
       "reviewedRuns": [
         {
@@ -561,6 +561,12 @@
           "artifactId": 16653873589,
           "artifactDigest": "sha256:a9cd4363fca9c918051cd96f09d23c68f9bd7f03524e8845a4fd8e9f0d6837e8",
           "headSha": "d1108f343b0ca991226993e7ab6647d2b043db48"
+        },
+        {
+          "runId": 50093328313,
+          "artifactId": 17138176421,
+          "artifactDigest": "sha256:d0b105f21cf166c6562676d669a1b877817b34f8b6e57e1ace36b91a074ace7c",
+          "headSha": "a7fc585c531a8016e416e487939123e7754d4c7c"
         }
       ]
     },
@@ -570,7 +576,8 @@
         "height": 900,
         "pixelSha256": "5fe0bba273f54e30774836f87086da4cdd0763661fa5b7ab1ff148b57490075e",
         "pixelSha256Alternates": [
-          "f690c68e71428a0ad7194ac26869bf723ece890e6e46886170a03d78b022606f"
+          "f690c68e71428a0ad7194ac26869bf723ece890e6e46886170a03d78b022606f",
+          "a5d76494670ddbb2139978b3190f576952d5b4a730f3571f80dab90647c525d7"
         ]
       },
       "tablet": {
@@ -578,13 +585,17 @@
         "height": 1024,
         "pixelSha256": "8e139cf99df51a6c3e2492327a367742074103866b8e3a826018d684b5d4ccb4",
         "pixelSha256Alternates": [
-          "21939e12074de535e24f80fa0fd2060e4d82568a52e70938b8ed792d648e9b62"
+          "21939e12074de535e24f80fa0fd2060e4d82568a52e70938b8ed792d648e9b62",
+          "9f72a3b00efb0214b3c27ee52d9cc649e4f0402095db87f93ce28dddba467d7b"
         ]
       },
       "mobile": {
         "width": 390,
         "height": 844,
-        "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c"
+        "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c",
+        "pixelSha256Alternates": [
+          "115112c78fd922e4d06d00e909e2cb076d423e1fe26b7a453e6c8ccdd2862c60"
+        ]
       }
     }
   }
