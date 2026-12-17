@@ -14,7 +14,16 @@
 .paa-intro-splash--opening {
   animation: paa-intro-splash-exit 1.45s cubic-bezier(.76, 0, .18, 1) .04s both;
 }
+/* Keep the SEO section below the viewport throughout SSR streaming and
+   hydration, including the frame where Suspense swaps its children. */
+[data-portfolio-slug="pousada-azul-atlantica"] > [data-portfolio-client-content],
 .paa-intro-splash--loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.paa-intro-splash--loading {
+  position: relative;
+  inset: auto;
   animation: none;
 }
 .paa-intro-splash::before {
