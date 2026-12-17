@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { MotionReveal } from "@/components/motion";
+import { BlueprintFloatingCta } from "@/components/portfolio/blueprint/BlueprintFloatingCta";
 import {
   ArrowDown, ArrowRight, CalendarDays, ChevronDown, Coffee, Flower2,
   Instagram, MapPin, Scissors, Snowflake, Sparkles, Hand, Eye, Heart,
@@ -95,7 +97,7 @@ export function BrunaOliveiraStudioPage() {
           <div className="bo-wrap bo-care-layout">
             <div className="bo-care-intro">
               <p className="bo-kicker">02 / O QUE VOCÊ PROCURA</p>
-              <h2>Um cuidado para <em>cada momento.</em></h2>
+              <MotionReveal as="h2" variant="up">Um cuidado para <em>cada momento.</em></MotionReveal>
               <p>Os serviços abaixo são os anunciados pelo studio. Selecione um deles para iniciar sua consulta já com a categoria escolhida.</p>
               <div className="bo-callout"><CalendarDays size={24} aria-hidden="true" /><span>Valores, técnicas e horários são informados pelo atendimento. Não há reserva automática.</span></div>
             </div>
@@ -120,7 +122,7 @@ export function BrunaOliveiraStudioPage() {
             </figure>
             <div className="bo-space-copy">
               <p className="bo-kicker">03 / UM ESPAÇO PARA VOCÊ</p>
-              <h2>Beleza também é <em>sentir-se bem.</em></h2>
+              <MotionReveal as="h2" variant="up">Beleza também é <em>sentir-se bem.</em></MotionReveal>
               <p>Na comunicação do studio, o conforto recebe destaque. O anúncio apresenta um ambiente climatizado e uma proposta de cuidado em diferentes áreas de beleza.</p>
               <div className="bo-amenities">
                 <div><Snowflake aria-hidden="true" size={24}/><strong>Climatização</strong><span>Ar-condicionado anunciado na placa.</span></div>
@@ -135,7 +137,7 @@ export function BrunaOliveiraStudioPage() {
           <div className="bo-wrap bo-visit-layout">
             <div>
               <p className="bo-kicker">04 / SUA PRÓXIMA VISITA</p>
-              <h2>Encontre o studio em <em>Santo Antônio.</em></h2>
+              <MotionReveal as="h2" variant="up">Encontre o studio em <em>Santo Antônio.</em></MotionReveal>
               <p>Endereço de referência encontrado em ficha comercial pública. Confirme a localização, a agenda e o serviço antes de sair de casa.</p>
               <div className="bo-actions">
                 <BrunaContact>Confirmar atendimento <ArrowRight size={17} aria-hidden="true"/></BrunaContact>
@@ -148,7 +150,7 @@ export function BrunaOliveiraStudioPage() {
 
         <section className="bo-faq" id="bruna-duvidas">
           <div className="bo-wrap bo-faq-layout">
-            <div><p className="bo-kicker">05 / ANTES DA VISITA</p><h2>Tire suas <em>dúvidas.</em></h2></div>
+            <div><p className="bo-kicker">05 / ANTES DA VISITA</p><MotionReveal as="h2" variant="up">Tire suas <em>dúvidas.</em></MotionReveal></div>
             <div className="bo-questions">
               {brunaFaq.map(({ question, answer }) => <details key={question}><summary>{question}<ChevronDown size={20} aria-hidden="true"/></summary><p>{answer}</p></details>)}
             </div>
@@ -166,6 +168,15 @@ export function BrunaOliveiraStudioPage() {
           </div>
         </section>
       </main>
+      <div className="bo-persistent-conversion" data-bruna-persistent-conversion>
+        <BlueprintFloatingCta
+          label="Consultar meu horário"
+          hint="Seu momento"
+          renderCta={({ children }) => (
+            <BrunaContact className="bo-button bo-persistent-button">{children}<ArrowRight size={16} aria-hidden="true" /></BrunaContact>
+          )}
+        />
+      </div>
       <footer className="sr-only"><PortfolioHostCredit/></footer>
     </div>
   );

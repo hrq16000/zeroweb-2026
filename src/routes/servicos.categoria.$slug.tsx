@@ -9,6 +9,7 @@ import {
 } from "@/lib/service-categories";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
 import { WorkProcess } from "@/components/site/WorkProcess";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 
 const ORIGIN = "https://0web.com.br";
 
@@ -114,6 +115,23 @@ function CategoryHub() {
             />
           </div>
         </header>
+
+        {(hub.slug === "seo" || hub.slug === "ia") && (
+          <section className="mt-10 rounded-3xl border border-cyan-500/25 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-6 text-white sm:p-8" aria-labelledby="geo-category-title" data-geo-crosslink={`category-${hub.slug}`}>
+            <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Estratégia complementar</p>
+                <h2 id="geo-category-title" className="mt-2 text-2xl font-bold">GEO Intelligence 360° · Posicionamento nas IAs</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-200">Amplie a estratégia de SEO e presença digital com pesquisa de perguntas, conteúdo estruturado e referências públicas para mecanismos de busca com inteligência artificial. Não substitui SEO nem garante citações ou posições.</p>
+              </div>
+              <div className="flex flex-wrap gap-2 lg:justify-end">
+                <a href={geoCampaignHref("category-" + hub.slug)} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-cyan-100">Conhecer GEO</a>
+                <a href={geoFunnelHref("category-" + hub.slug)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-200 hover:text-cyan-100">Preencher briefing</a>
+                <Link to="/servicos/categoria/$slug" params={{ slug: hub.slug === "seo" ? "ia" : "seo" }} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-white/50">Categoria complementar</Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {items.length > 0 && (
           <section className="mt-14" aria-labelledby="itens">

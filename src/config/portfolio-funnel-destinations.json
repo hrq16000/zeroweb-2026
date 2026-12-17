@@ -390,6 +390,17 @@
         "Destino registrado no catálogo server-side; não foi realizado envio de mensagem de teste.",
         "A página usa submitPortfolioQuiz e redirecionamento tokenizado; nenhum telefone é embutido no bundle público."
       ]
+    },
+    "tapera-velha": {
+      "status": "VERIFIED",
+      "source": "OWNER_PROVIDED_LINK",
+      "confidence": 90,
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        "O operador forneceu diretamente o link de atendimento via WhatsApp da Tapera Velha.",
+        "O número está registrado server-side em src/config/portfolio-whatsapp.json no clientKey tapera-velha.",
+        "A origem do contato está confirmada pelo operador; nenhuma mensagem de teste foi enviada e a entrega não foi simulada."
+      ]
     }
   }
 }

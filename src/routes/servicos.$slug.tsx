@@ -20,7 +20,7 @@ import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
 import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { geoCampaignHref } from "@/lib/geo-campaign-links";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 
 const RelatedServicesCarousel = lazy(() =>
   import("@/components/site/RelatedServicesCarousel").then(({ RelatedServicesCarousel }) => ({ default: RelatedServicesCarousel })),
@@ -39,6 +39,11 @@ const PWE_RELATED_SERVICE_SLUGS = new Set([
 const GEO_RELATED_SERVICE_SLUGS = new Set([
   "seo",
   "marketing-digital",
+  "criacao-de-sites",
+  "landing-pages",
+  "automacao-com-ia",
+  "chatbot-whatsapp",
+  "google-meu-negocio",
 ]);
 
 // Garante que toda Offer emitida no JSON-LD tenha priceValidUntil + seller,
@@ -702,9 +707,14 @@ function ServicePage() {
                     Conheça uma estratégia complementar de pesquisa, conteúdo e referências públicas para ampliar a preparação da sua empresa para experiências de busca com inteligência artificial. Não substitui SEO nem garante citações ou posições.
                   </p>
                 </div>
-                <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
-                  Conhecer GEO <ArrowRight className="h-4 w-4" />
-                </a>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                    Conhecer GEO <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a href={geoFunnelHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                    Preencher briefing
+                  </a>
+                </div>
               </aside>
             ) : null}
             <div className="mt-10 flex justify-center">

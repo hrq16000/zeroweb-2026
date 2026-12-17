@@ -12,16 +12,16 @@ Famílias, anfitriões e organizadores de aniversários, reuniões e comemoraç�
 
 ## Creative direction
 - businessPersonality: acolhedora, festiva, direta e generosa.
-- visualMetaphor: mesa de comemoração iluminada por ouro e rosa sobre fundo preto.
+- visualMetaphor: vitrine de confeitaria em tons de baunilha, cacau, caramelo e framboesa.
 - layoutTopology: palco editorial assimétrico, parede de cinco cartazes, prateleiras de combos e comanda flutuante.
 - heroArchetype: cartaz vertical em moldura alta ao lado de chamada tipográfica.
 - navigationArchetype: âncoras curtas e acesso persistente à cesta.
 - sectionRhythm: abertura visual → combos → cartazes originais → centos → processo → endereço → dúvidas.
-- typePairing: sans display pesada com texto utilitário de leitura rápida.
+- typePairing: sans display de alto peso com texto utilitário de leitura rápida e contraste confortável.
 - colorRoles: preto/carvão como palco; branco para leitura; dourado para preço e ação principal; rosa para acento e segunda família visual.
 - imageStrategy: usar as cinco artes originais, integralmente e em papéis distintos. Não substituir por stock, imagem gerada ou recorte repetido.
 - iconStrategy: ícones Lucide apenas para orientação, carrinho, mapa, entrega e rede social.
-- motionGrammar: máscara curta na abertura, revelação escalonada dos cartazes e resposta física dos controles; reduced-motion respeitado.
+- motionGrammar: microinterações curtas em cartões, filtros e comanda; sem reveals cinematográficos, parallax ou marquee; reduced-motion respeitado.
 - interactionSignature: filtros de categoria, steppers de quantidade, carrinho local, revisão em três etapas e handoff consentido para WhatsApp.
 - conversionNarrative: escolher → ajustar quantidade → informar recebimento → revisar → consentir → WhatsApp.
 - proofStrategy: somente cardápio, preços, endereço e contato fornecidos. Sem depoimentos, notas, horários, garantias ou disponibilidade inventados.
@@ -54,6 +54,10 @@ Famílias, anfitriões e organizadores de aniversários, reuniões e comemoraç�
 - pagamento online, estoque e gestão de pedidos: NOT_APPLICABLE; não foram solicitados nem há integração autorizada.
 - mapa incorporado com coordenadas: NOT_APPLICABLE; não foram fornecidas coordenadas. Link de rota por endereço textual.
 - avaliações, horários e redes adicionais: NOT_APPLICABLE; não foram comprovados.
+
+## Identidade complementar
+- O arquivo de lettering fornecido permanece preservado como referência.
+- Símbolo e lockup vetoriais autorais propostos pela 0WEB; não representam marca oficial até aprovação da cliente.
 
 ## Experience engine
 - Primary: catálogo de combos e pedido assistido.

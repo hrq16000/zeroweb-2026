@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import {
+  listGeoIntelligenceMunicipalitiesForState,
   resolveGeoIntelligenceIpHint,
   searchGeoIntelligenceMunicipalityOptions,
 } from "./geo-intelligence-location.server";
@@ -29,4 +30,12 @@ export const searchGeoIntelligenceMunicipalities = createServerFn({ method: "POS
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     return await searchGeoIntelligenceMunicipalityOptions(data.query);
+  });
+
+/** The explicit fallback lists only the state the visitor selects, never a guessed city. */
+export const listGeoIntelligenceMunicipalitiesByUf = createServerFn({ method: "GET" })
+  .validator(z.object({ state: z.string().trim().length(2) }))
+  .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "private, no-store");
+    return await listGeoIntelligenceMunicipalitiesForState(data.state);
   });

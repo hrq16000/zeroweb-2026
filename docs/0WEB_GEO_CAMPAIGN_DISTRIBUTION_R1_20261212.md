@@ -69,3 +69,39 @@ Tornar a campanha GEO encontrável pela navegação institucional e por páginas
 - A comparação histórica da Home aponta drift anterior ao GEO: a baseline armazenada ainda mostra o hero antigo, enquanto o HEAD de `main` já contém o hero institucional atual. Nenhuma baseline ou threshold foi alterado nesta PR.
 - O runner visual agora captura separadamente a seção `home-geo-campaign-title` em desktop (1280×900), tablet (834×1112) e mobile (393×852), além da comparação histórica padrão. As imagens `home-geo-campaign-*.png` permitem revisão direta da peça nova sem mascarar o drift existente.
 - A revisão visual manual da seção GEO permanece pendente até inspeção desses três artefatos do CI.
+
+
+## R8 — reforço comercial e comprovação da entrega (16/12/2026)
+
+**Protocolo:** `0WEB-CHAT-20261216-GEO-CAMPAIGN-R8-CONVERSION`.
+
+- Oferta preservada em R$ 997,99: cinco perguntas estratégicas, 20 matérias GEO, 20 diretórios brasileiros e um fórum premium.
+- Hero, mídia embutida, vídeo, narrativa, marca, motion e página canônica R7 preservados. Nova seção responsiva de canais potenciais e comprovação; Reddit, LinkedIn, Facebook e Wix são exemplos a avaliar, não canais garantidos, afiliados ou previamente homologados.
+- Sete CTAs diretos ao funil dedicado, incluindo hero, flutuante e nova seção; UTMs e identificadores de mídia preservados. Formulário, consentimento, localidade e CRM não alterados.
+- Não há automação de execução das publicações nem geração automática do relatório nesta rodada. A prestação do serviço inclui **consolidação operacional manual** da evidência; o comercial deve alinhar canais elegíveis e acesso com o cliente antes da execução.
+- Relatório por cliente após execução: cinco perguntas e justificativas; cada uma das 20 matérias e 20 diretórios (canal, título ou entidade, URL pública quando disponível, data, status publicado/pendente/recusado, observação); registro do fórum (mesmos campos); pendências e substituições acordadas. Verificar links e respeitar regras do canal; sem posts de spam, falsas avaliações, contas simuladas ou promessa de ranking. Um item pendente não conta como publicação concluída.
+- Medir separadamente disponibilidade pública, eventual indexação e observações de descoberta por IA. Não converter mera publicação em prova de recomendação.
+- Verificação estática na montagem: sete âncoras únicas, sete CTAs dedicados, cinco ocorrências de mídia inline preservadas. E2E ampliado para conferir links, canais, UTMs, layout 390/768/1440 e abertura do briefing, sem criar lead. Build e E2E ainda dependem de execução comprovada.
+- Sem Home, Header global, Supabase, DNS, Max Mode, novos serviços ou mudança de preço. Rollback: revert normal da PR.
+
+### Texto comercial original para WhatsApp / Instagram / Facebook
+
+**Quando alguém pergunta à IA quem contratar, quais informações ela encontra sobre a sua empresa?**
+
+A 0WEB prepara sua presença digital para a nova geração de buscas. GEO Intelligence 360° reúne pesquisa, conteúdo e referências públicas alinhadas ao que seus clientes procuram.
+
+- 5 perguntas estratégicas
+- 20 matérias otimizadas com GEO
+- 20 diretórios brasileiros
+- 1 fórum premium
+- Relatório das ações, com status e links públicos disponíveis
+
+**Investimento: R$ 997,99.** Comece o briefing em https://0web.com.br/posicionamento-ia
+
+Serviço independente; resultados variam. Não há garantia de indexação, posição ou recomendação por IA. Plataformas definidas conforme o perfil do negócio, acessos e regras dos canais.
+
+### Variação curta para anúncio
+
+**Sua empresa está pronta para ser encontrada quando alguém pergunta a uma IA?** Conteúdo GEO, referências locais e pesquisa estratégica em um projeto 0WEB. R$ 997,99. Conheça o GEO Intelligence 360°: https://0web.com.br/posicionamento-ia
+
+Não há garantia de recomendação pelas IAs.

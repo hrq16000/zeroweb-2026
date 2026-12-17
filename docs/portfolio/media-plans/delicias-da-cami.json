@@ -96,9 +96,25 @@
       "asset": "/images/delicias-da-cami/cover.svg",
       "status": "USED",
       "alt": "Capa editorial Delícias da Cami com doces, salgados e tortas sob encomenda."
+    },
+    {
+      "section": "brand-symbol",
+      "role": "símbolo vetorial complementar de confeitaria",
+      "sourceType": "0WEB_AUTHORED_BRAND_EXTENSION",
+      "asset": "/images/delicias-da-cami/brand-mark.svg",
+      "status": "USED",
+      "alt": "Símbolo de bolo em camadas com cobertura rosa e detalhes dourados."
+    },
+    {
+      "section": "brand-lockup",
+      "role": "proposta de lockup vetorial autoral 0WEB baseada no nome e na paleta fornecidos; asset original preservado",
+      "sourceType": "0WEB_AUTHORED_BRAND_EXTENSION",
+      "asset": "/images/delicias-da-cami/logo-lockup.svg",
+      "status": "USED",
+      "alt": "Logotipo Delícias da Cami com símbolo de confeitaria, lettering preto e dourado."
     }
   ],
-  "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada.",
+  "note": "As cinco imagens fornecidas pelo operador foram hospedadas em Cloudinary na pasta 0web/portfolio/delicias-da-cami. A arte do combo completo é reutilizada no hero e na galeria; nenhuma imagem foi descartada. O novo símbolo e o lockup complementar foram criados pela 0WEB mantendo o asset original intacto e criando uma proposta visual separada; aprovação da marca permanece pendente.",
   "cover": {
     "asset": "/images/delicias-da-cami/cover.svg",
     "sourceType": "0WEB_AUTHORED",

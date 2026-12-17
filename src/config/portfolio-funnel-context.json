@@ -840,5 +840,15 @@
     "whatsappPrompt": "Olá, Delícias da Cami! Gostaria de confirmar uma encomenda do cardápio digital.",
     "whatsappSubject": "uma encomenda de doces, salgados e tortas",
     "proposalKind": "service"
+  },
+  "tapera-velha": {
+    "intent": "pedido",
+    "nextStepTitle": "Vamos organizar seu pedido na Tapera Velha.",
+    "nextStepBody": "Conte se deseja pizza, combo ou almoço e como prefere receber. A equipe confirma disponibilidade, valores e detalhes.",
+    "primaryCtaLabel": "Continuar pedido",
+    "theme": "gold",
+    "whatsappPrompt": "Olá! Gostaria de consultar um pedido na Tapera Velha. Pode confirmar disponibilidade, valores e entrega ou retirada?",
+    "whatsappSubject": "um pedido de pizza ou almoço",
+    "proposalKind": "service"
   }
 }

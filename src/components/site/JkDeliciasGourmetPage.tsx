@@ -1,3 +1,6 @@
+import { useGeoLocation } from "./GeoLocationProvider";
+import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
+import type { GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -154,7 +157,35 @@ export function JkDeliciasGourmetPage({
   const [street, setStreet] = useState("");
   const [number, setNumber] = useState("");
   const [district, setDistrict] = useState("");
-  const [city, setCity] = useState("");
+  const { location: detected } = useGeoLocation();
+  const lookup = useServerFn(searchGeoIntelligenceMunicipalities);
+  const lookupRef = useRef(lookup);
+  const [edit, setEdit] = useState<string | null>(null);
+  const [options, setOptions] = useState<GeoIntelligenceMunicipality[]>([]);
+  const [lookupFailed, setLookupFailed] = useState(false);
+  const suggested = detected ? detected.city + "/" + detected.state : "";
+  const query = edit ?? suggested;
+  const selected = options.find((item) =>
+    (item.city + "/" + item.state).toLowerCase() === query.trim().toLowerCase(),
+  );
+  const city = query === suggested ? suggested : selected ? selected.city + "/" + selected.state : "";
+  useEffect(() => { lookupRef.current = lookup; }, [lookup]);
+  useEffect(() => {
+    if (mode !== "entrega" || city || query.trim().length < 2) return;
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      try {
+        const matches = await lookupRef.current({ data: { query: query.trim() } });
+        if (active) setOptions(matches);
+      } catch {
+        if (active) setLookupFailed(true);
+      }
+    }, 280);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [query, city, mode]);
   const [extra, setExtra] = useState("");
   const [payment, setPayment] = useState("Combinar com a loja");
   const [note, setNote] = useState("");
@@ -287,7 +318,7 @@ export function JkDeliciasGourmetPage({
       !name.trim() ||
       (mode === "entrega" && ![street, number, district, city].every((s) => s.trim()))
     ) {
-      setError("Preencha seu nome, modalidade e os dados necessários para entrega.");
+      setError(mode === "entrega" && !city ? "Selecione uma cidade com UF na lista de municípios." : "Preencha seu nome, modalidade e os dados necessários para entrega.");
       return;
     }
     setError("");
@@ -941,14 +972,27 @@ export function JkDeliciasGourmetPage({
                       />
                     </label>
                     <label>
-                      Cidade
+                      Cidade / UF
                       <input
                         required
                         maxLength={90}
-                        autoComplete="address-level2"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
+                        autoComplete="off"
+                        list="jk-delivery-cities"
+                        placeholder="Digite e selecione a cidade/UF"
+                        value={query}
+                        onChange={(e) => {
+                          setEdit(e.target.value);
+                          setLookupFailed(false);
+                        }}
                       />
+                      <datalist id="jk-delivery-cities">
+                        {options.map((item) => (
+                          <option key={item.id} value={item.city + "/" + item.state} />
+                        ))}
+                      </datalist>
+                      {lookupFailed && !city && (
+                        <small role="alert">Consulta indisponível. Edite a cidade para tentar novamente.</small>
+                      )}
                     </label>
                     <label className="wide">
                       Complemento ou referência (opcional)

@@ -49,6 +49,7 @@ function readInventory(urls) {
 export function classifySitemapInventoryDelta(beforeUrls, afterUrls, {
   verifiedRedirects = [],
   verifiedGone = [],
+  intentionalNoindexRoutes = [],
 } = {}) {
   if (!Array.isArray(beforeUrls) || !Array.isArray(afterUrls)) {
     throw new TypeError("comparacao exige listas de URLs");
@@ -82,10 +83,13 @@ export function classifySitemapInventoryDelta(beforeUrls, afterUrls, {
   });
   const resolvedGone = disappeared.filter((p) =>
     verifiedGone.includes(p) && new URL(p, CANONICAL).pathname === "/rss.xml");
-  const knownRetirements = new Set([...resolvedRedirects, ...resolvedGone]);
+  const resolvedNoindex = disappeared.filter((p) => intentionalNoindexRoutes.includes(p));
+  const noindexStillPublished = intentionalNoindexRoutes.filter((p) => after.keys.has(p));
+  const knownRetirements = new Set([...resolvedRedirects, ...resolvedGone, ...resolvedNoindex]);
   const missingProtected = disappeared.filter((p) => !uncertain.has(p) && !knownRetirements.has(p));
   const hardProblems = [
     ...missingProtected.map((p) => "URL estática ausente no preview: " + p),
+    ...noindexStillPublished.map((p) => "URL noindex ainda presente no sitemap do preview: " + p),
     ...after.nonCanonical.map((p) => "URL não canônica no preview: " + p),
     ...after.invalid.map((p) => "URL inválida no preview: " + p),
     ...after.duplicatePaths.map((p) => "URL duplicada no preview: " + p),
@@ -101,6 +105,8 @@ export function classifySitemapInventoryDelta(beforeUrls, afterUrls, {
     missingProtected,
     resolvedRedirects,
     resolvedGone,
+    resolvedNoindex,
+    noindexStillPublished,
     nonCanonical: after.nonCanonical,
     invalid: after.invalid,
     duplicatePaths: after.duplicatePaths,

@@ -76,6 +76,20 @@ export const Route = createFileRoute("/funil-geo-intelligence-360")({
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://0web.com.br/funil-geo-intelligence-360" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: "https://0web.com.br/" },
+          { "@type": "ListItem", position: 2, name: "Soluções", item: "https://0web.com.br/solucoes" },
+          { "@type": "ListItem", position: 3, name: "SEO e Conteúdo", item: "https://0web.com.br/servicos/categoria/seo" },
+          { "@type": "ListItem", position: 4, name: "Posicionamento em IA", item: "https://0web.com.br/posicionamento-ia" },
+          { "@type": "ListItem", position: 5, name: "Briefing GEO", item: "https://0web.com.br/funil-geo-intelligence-360" },
+        ],
+      }),
+    }],
   }),
   component: GeoIntelligenceFunnelPage,
 });
@@ -309,6 +323,26 @@ function GeoIntelligenceFunnelPage() {
         </div>
       </header>
 
+      <nav aria-label="Breadcrumb" data-breadcrumbs="1" className="relative z-10 mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+        <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <li><a href="/" className="hover:text-emerald-200 underline-offset-4 hover:underline">Início</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/solucoes" className="hover:text-emerald-200 underline-offset-4 hover:underline">Soluções</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/servicos/categoria/seo" className="hover:text-emerald-200 underline-offset-4 hover:underline">SEO e Conteúdo</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/posicionamento-ia" className="hover:text-emerald-200 underline-offset-4 hover:underline">GEO Intelligence 360°</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" className="font-semibold text-emerald-200">Briefing</li>
+        </ol>
+      </nav>
+      <nav aria-label="Navegação relacionada ao GEO" className="relative z-10 mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pt-3 sm:px-6">
+        <a href="/posicionamento-ia" className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-slate-200 hover:border-emerald-300 hover:text-emerald-200">Ver estratégia</a>
+        <a href="/servicos" className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-slate-200 hover:border-emerald-300 hover:text-emerald-200">Catálogo de serviços</a>
+        <a href="/servicos/categoria/ia" className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-slate-200 hover:border-emerald-300 hover:text-emerald-200">Inteligência Artificial</a>
+        <a href="/solucoes" className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-slate-200 hover:border-emerald-300 hover:text-emerald-200">Soluções 0WEB</a>
+      </nav>
+
       <main className="relative z-10 mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:items-start lg:gap-10">
         <section className="min-w-0 lg:col-span-8">
           <div className="mb-7">
@@ -375,7 +409,7 @@ function GeoIntelligenceFunnelPage() {
                         </div>
                         <label className={labelClass} htmlFor="geo-company">
                           Nome da empresa *
-                          <input id="geo-company" className={fieldClass} maxLength={200} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Como seus clientes conhecem sua empresa?" />
+                          <input id="geo-company" className={fieldClass} maxLength={200} autoComplete="organization" value={answers.companyName} onChange={(event) => update("companyName", event.target.value)} placeholder="Ex.: 0WEB Tecnologia" />
                         </label>
                         <label className={labelClass} htmlFor="geo-segment">
                           Segmento de atuação *
@@ -406,7 +440,11 @@ function GeoIntelligenceFunnelPage() {
                             city: municipality?.city ?? "",
                             state: municipality?.state ?? "",
                             municipalityIbgeId: municipality?.id ?? null,
-                            locationSource: municipality?.source ?? "",
+                            // For the business funnel, a manual pick from the official list
+                            // is IBGE-verified; typed text has no municipality ID.
+                            locationSource: municipality?.source === "manual" && municipality.id
+                              ? "ibge"
+                              : municipality?.source ?? "",
                           }))}
                         />
                         <label className={labelClass} htmlFor="geo-coverage">

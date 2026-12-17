@@ -144,12 +144,13 @@
     "motionPresence": {
       "state": "MOTION_IMPLEMENTED",
       "evidence": [
-        "src/components/site/bruna-oliveira-studio.css: animação de moldura e transições curtas"
+        "src/components/site/bruna-oliveira-studio.css: animação de moldura e transições curtas",
+        "src/components/site/BrunaOliveiraStudioPage.tsx: quatro títulos com MotionReveal e CTA central via BlueprintFloatingCta; runtime pendente."
       ]
     },
     "floatingConversion": {
       "mode": "enabled",
-      "reason": "Contato flutuante do shell com o quiz contextual próprio."
+      "reason": "Contato lateral do shell em todos os tamanhos; CTA central contextual em desktop >=1100px, com ciclo global de rolagem/rodapé. Validação runtime pendente."
     },
     "embed": {
       "status": "WARNING",
@@ -157,6 +158,7 @@
     }
   },
   "warnings": [
-    "QA de navegador e build aguardando execução; não há aprovação comercial."
+    "QA de navegador e build aguardando execução; não há aprovação comercial.",
+    "R2 Premium 360: teste focal de visibilidade, rodapé e abertura do CTA central acrescentado à suíte E2E; ainda não homologado."
   ]
 }

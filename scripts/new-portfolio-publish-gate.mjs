@@ -112,15 +112,19 @@ function readiness(slug) {
   const result = spawnSync("node",
     ["scripts/check-portfolio-project-readiness.mjs", "--slug=" + slug, "--json"],
     { encoding: "utf8", env: { ...process.env, PORTFOLIO_READINESS_ENFORCE: "1" } });
-  if (result.status !== 0) return [result.stderr || result.stdout || "readiness falhou"];
+  let report;
   try {
-    const report = JSON.parse(result.stdout);
-    const check = report.results?.find((r) => r.slug === slug);
-    if (check?.status === "READY" && !check.blockers?.length) return [];
-    return check?.blockers?.length ? check.blockers : ["readiness não retornou READY para " + slug];
+    report = JSON.parse(result.stdout);
   } catch {
+    if (result.status !== 0) return [result.stderr || result.stdout || "readiness falhou"];
     return ["readiness retornou JSON inválido"];
   }
+  const check = report.results?.find((r) => r.slug === slug);
+  if (check?.status === "READY" && !check.blockers?.length) return [];
+  if (check?.blockers?.length) return check.blockers;
+  return result.status !== 0
+    ? [result.stderr || "readiness falhou sem lista de bloqueios"]
+    : ["readiness não retornou READY para " + slug];
 }
 
 function main() {

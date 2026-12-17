@@ -4,6 +4,7 @@ export function classifyIndexabilityDelta(before, after, {
   beforeInSitemap = false,
   afterInSitemap = false,
   redirectTargetInSitemap = false,
+  allowIntentionalNoindex = false,
 } = {}) {
   if (before && !after) return { hard: true, reason: "rota removida", schemaDelta: 0 };
   if (!before || !after) return { hard: false, reason: "", schemaDelta: 0 };
@@ -58,6 +59,26 @@ export function classifyIndexabilityDelta(before, after, {
     return {
       hard: false,
       reason: `redirect 301 verificado para ${redirectTarget}`,
+      schemaDelta: (after.schemas?.length ?? 0) - (before.schemas?.length ?? 0),
+    };
+  }
+
+  // Uma página explicitamente allowlisted pode sair do sitemap ao virar noindex,follow,
+  // desde que continue respondendo 200 e já estivesse publicada antes. A exceção
+  // não permite nofollow, erro HTTP, reindexação no sitemap nem perda de canonical existente.
+  const verifiedNoindexRetirement =
+    allowIntentionalNoindex === true &&
+    beforeInSitemap === true &&
+    afterInSitemap === false &&
+    before.status === 200 &&
+    after.status === 200 &&
+    after.noindex === true &&
+    after.nofollow === false &&
+    (!before.canonical || before.canonical === after.canonical);
+  if (verifiedNoindexRetirement) {
+    return {
+      hard: false,
+      reason: "noindex,follow intencional verificado; página permanece acessível e fora do sitemap",
       schemaDelta: (after.schemas?.length ?? 0) - (before.schemas?.length ?? 0),
     };
   }

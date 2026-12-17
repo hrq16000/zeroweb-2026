@@ -38,6 +38,7 @@ export const compositionPages: Record<string, LazyExoticComponent<ComponentType>
   "espaco-marli-nails-guaratuba": lazy(() => import("@/components/site/EspacoMarliNailsGuaratubaPage").then((m) => ({ default: m.EspacoMarliNailsGuaratubaPage }))),
   "bpl-locacoes-de-brinquedos": lazy(() => import("@/components/site/BplLocacoesBrinquedosPage").then((m) => ({ default: m.BplLocacoesBrinquedosPage }))),
   "toop-assados": lazy(() => import("@/components/site/ToopAssadosPreviewPage").then((m) => ({ default: m.ToopAssadosLivePage }))),
+  "tapera-velha": lazy(() => import("@/components/site/TaperaVelhaPage").then((m) => ({ default: m.TaperaVelhaPage }))),
   // "<slug>": lazy(() => import("@/components/site/<Componente>").then((m) => ({ default: m.<Componente> }))),
   "pousada-azul-atlantica": lazy(() => import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({ default: m.PousadaAzulAtlanticaPage }))),
   "infinito-spa": lazy(() => import("@/components/site/InfinitoSpaPage").then((m) => ({ default: m.InfinitoSpaPage }))),

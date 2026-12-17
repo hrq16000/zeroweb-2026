@@ -17,7 +17,7 @@ export const Route=createFileRoute("/portfolio/delicias-da-cami")({
    {property:"og:image",content:social},{property:"og:image:width",content:"1200"},{property:"og:image:height",content:"630"},{property:"og:image:alt",content:"Combos de torta, doces e salgados da Delícias da Cami"},
    {name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:title},{name:"twitter:description",content:description},{name:"twitter:image",content:social},{name:"twitter:image:alt",content:"Combos de torta, doces e salgados da Delícias da Cami"}
   ],
-  links:[{rel: "canonical",href:url},{rel:"alternate",hrefLang:"pt-BR",href:url},{rel:"icon",type:"image/webp",href:"https://0web.com.br/images/delicias-da-cami/icon.webp"}],
+  links:[{rel: "canonical",href:url},{rel:"alternate",hrefLang:"pt-BR",href:url},{rel:"icon",type:"image/svg+xml",href:"https://0web.com.br/images/delicias-da-cami/brand-mark.svg"}],
   scripts:[{type:"application/ld+json",children:graph([
    organizationNode(),
    {

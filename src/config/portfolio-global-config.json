@@ -1666,6 +1666,16 @@
         "showYear": true,
         "variant": "dark"
       }
+    },
+    "tapera-velha": {
+      "contactFloating": {
+        "enabled": true,
+        "label": "Monte seu pedido",
+        "theme": "gold"
+      },
+      "footer": {
+        "variant": "dark"
+      }
     }
   }
 }

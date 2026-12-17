@@ -69,6 +69,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     setWidgetReady(!shouldSuppressPortfolioHostOverlays());
   }, []);
 
+
   useEffect(() => {
     firedRef.current = false;
     setVisible(false);
@@ -321,7 +322,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
               setVisible(true);
               track("popup_view", { ...trackingBase, trigger: "widget" });
             }}
-            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="text-[8px] font-black tracking-[.08em]" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>0WEB</span>

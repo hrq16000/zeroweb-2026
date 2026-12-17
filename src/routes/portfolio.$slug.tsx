@@ -364,6 +364,9 @@ const WoodhouseHamburgueresPage = lazy(() =>
 const DlaraPizzariaPage = lazy(() =>
   import("@/components/site/DlaraPizzariaPage").then((m) => ({ default: m.DlaraPizzariaPage })),
 );
+const TaperaVelhaPage = lazy(() =>
+  import("@/components/site/TaperaVelhaPage").then((m) => ({ default: m.TaperaVelhaPage })),
+);
 const ToquinhoDeGenteBrechoPage = lazy(() =>
   import("@/components/site/ToquinhoDeGenteBrechoPage").then((m) => ({
     default: m.ToquinhoDeGenteBrechoPage,
@@ -475,6 +478,10 @@ const CarecasInfotecPage = lazy(() =>
   import("@/components/site/CarecasInfotecPage").then((m) => ({ default: m.CarecasInfotecPage })),
 );
 
+// Cache only the component, never request data. React.lazy still suspends
+// on its first render even when import() was awaited in the loader.
+let resolvedPousada: typeof import("@/components/site/PousadaAzulAtlanticaPage").PousadaAzulAtlanticaPage | undefined;
+
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
     // Resolve the Pousada hero composition before the Suspense boundary renders.
@@ -487,7 +494,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
       import("@/lib/portfolio-site-registry"),
       import("./sites.$vertical"),
     ]);
-    await criticalCompositionPreload;
+    if (criticalCompositionPreload) {
+      resolvedPousada = (await criticalCompositionPreload).PousadaAzulAtlanticaPage;
+    }
     const site = findPortfolioPrototype(params.slug);
     // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -532,6 +541,20 @@ export const Route = createFileRoute("/portfolio/$slug")({
     ]);
     const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
     const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
+    if (loaderData?.slug === "tapera-velha") {
+      const canonical = "https://0web.com.br/portfolio/tapera-velha";
+      const title = "Tapera Velha Restaurante & Pizzaria em Fazenda Rio Grande | Pizza, Marmitex e Buffet";
+      const description = "Tapera Velha no bairro Veneza, Fazenda Rio Grande–PR: pizzaria com combos de 10% de desconto, pizza Média, Grande, Big e Giga; restaurante com marmitex, feijoada e buffet no almoço. Peça pizza pela Saipos ou almoço pelo WhatsApp.";
+      const brandLogo = "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png";
+      const socialImage = "https://0web.com.br/images/tapera-velha/social-cover.jpg";
+      const schema = {"@context":"https://schema.org","@graph":[
+        {"@type":"Restaurant","@id":canonical+"#restaurant","name":"Tapera Velha Restaurante & Pizzaria","alternateName":["Tapera Velha Pizzaria","Restaurante Tapera Velha"],"url":canonical,"description":description,"image":[socialImage],"logo":brandLogo,"foundingDate":"2021","priceRange":"$–$$","servesCuisine":["Pizza","Brasileira","Comida caseira"],"address":{"@type":"PostalAddress","streetAddress":"Rua Jorge Amado, 290","addressLocality":"Fazenda Rio Grande","addressRegion":"PR","postalCode":"83825-295","addressCountry":"BR"},"hasMap":"https://share.google/BUPNnLoUWPcgsYWXX","areaServed":{"@type":"Place","name":"Veneza, Fazenda Rio Grande, Paraná"},"sameAs":["https://www.instagram.com/pizzariataperavelhaa/","https://www.instagram.com/taperavelha10/","https://www.instagram.com/natalybatistta/","https://taperavelha.startlocal.site/","https://pizzariataperavelha.saipos.com/home","https://share.google/BUPNnLoUWPcgsYWXX"],"contactPoint":[{"@type":"ContactPoint","contactType":"Pedidos de almoço e atendimento","url":"https://0web.com.br/portfolio/tapera-velha"}],"additionalProperty":[{"@type":"PropertyValue","name":"Horário de almoço divulgado no site complementar","value":"Segunda a sexta, 10h30–14h; sábado, 11h–14h30."},{"@type":"PropertyValue","name":"Tempo de atuação informado","value":"Desde 2021."}],"hasMenu":{"@type":"Menu","name":"Cardápio Tapera Velha — Pizzaria e Restaurante","url":"https://pizzariataperavelha.saipos.com/home","hasMenuSection":[{"@type":"MenuSection","name":"Combos de pizza","hasMenuItem":[{"@type":"MenuItem","name":"Combo Médio","description":"Pizza média de 6 pedaços, broto doce e refrigerante de 2 litros; 10% de desconto conforme material promocional.","offers":{"@type":"Offer","price":"71.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Grande","description":"Pizza grande de 8 pedaços, broto doce e refrigerante de 2 litros; 10% de desconto conforme material promocional.","offers":{"@type":"Offer","price":"80.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Big","description":"Pizza Big de 12 pedaços, broto doce e refrigerante de 2 litros; 10% de desconto conforme material promocional.","offers":{"@type":"Offer","price":"89.91","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Combo Giga","description":"Pizza Giga de 16 pedaços, broto doce e refrigerante de 2 litros; 10% de desconto conforme material promocional.","offers":{"@type":"Offer","price":"107.91","priceCurrency":"BRL"}}]},{"@type":"MenuSection","name":"Marmitex e feijoada","hasMenuItem":[{"@type":"MenuItem","name":"Marmitex Simples P","offers":{"@type":"Offer","price":"16.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Marmitex Simples M","offers":{"@type":"Offer","price":"20.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Marmitex Simples G","offers":{"@type":"Offer","price":"23.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Feijoada P","offers":{"@type":"Offer","price":"19.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Feijoada M","offers":{"@type":"Offer","price":"23.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Feijoada G","offers":{"@type":"Offer","price":"26.00","priceCurrency":"BRL"}}]},{"@type":"MenuSection","name":"Buffet","hasMenuItem":[{"@type":"MenuItem","name":"Buffet por quilo"},{"@type":"MenuItem","name":"Buffet livre"}]}]},"potentialAction":[{"@type":"OrderAction","name":"Pedir pizza pelo cardápio online","target":{"@type":"EntryPoint","urlTemplate":"https://pizzariataperavelha.saipos.com/home","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}},{"@type":"OrderAction","name":"Pedir almoço pelo WhatsApp","target":{"@type":"EntryPoint","urlTemplate":"https://0web.com.br/portfolio/tapera-velha","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}}]},
+        {"@type":"FAQPage","mainEntity":[["Onde fica a Tapera Velha?","Na Rua Jorge Amado, 290, bairro Veneza, Fazenda Rio Grande — PR, CEP 83825-295."],["Como faço um pedido de pizza?","O pedido de pizza é feito pelo cardápio oficial da Tapera Velha na Saipos."],["Como peço marmitex ou feijoada?","Os pedidos de almoço podem ser encaminhados pelo WhatsApp da Tapera Velha."],["Quais tamanhos de pizza estão disponíveis?","O material promocional apresenta combos Médio, Grande, Big e Giga; o cardápio também indica a opção Individual."],["O que vem nos combos?","Os quatro combos incluem pizza, broto doce e refrigerante de 2 litros, com 10% de desconto no material promocional."],["Há buffet no restaurante?","O site complementar informa buffet por quilo e buffet livre, além de marmitex e feijoada."],["Qual é o horário de almoço?","O site complementar informa segunda a sexta, das 10h30 às 14h, e sábado, das 11h às 14h30."],["Há acréscimo para sabores especiais?","O material promocional informa adicional de R$ 10,00 para sabores especiais e R$ 20,00 para sabores super especiais. Confirme no cardápio."]].map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},
+        {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://0web.com.br/"},{"@type":"ListItem","position":2,"name":"Portfólio","item":"https://0web.com.br/portfolio"},{"@type":"ListItem","position":3,"name":"Tapera Velha Restaurante & Pizzaria","item":canonical}]}
+      ]};
+      return {meta:[{title},{name:"description",content:description},{name:"keywords",content:"Tapera Velha Restaurante e Pizzaria, pizzaria em Fazenda Rio Grande PR, pizzaria no Veneza, pizza delivery, combos de pizza, marmitex Fazenda Rio Grande, feijoada Fazenda Rio Grande, buffet por quilo, buffet livre, comida caseira, almoço no bairro Veneza, Rua Jorge Amado 290"},{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:type",content:"website"},{property:"og:locale",content:"pt_BR"},{property:"og:site_name",content:"Tapera Velha Restaurante & Pizzaria"},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:url",content:canonical},{property:"og:image",content:socialImage},{property:"og:image:alt",content:"Logotipo oficial Tapera Velha Restaurante & Pizzaria"},{name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:title},{name:"twitter:description",content:description},{name:"twitter:image",content:socialImage}],links:[{rel:"canonical",href:canonical},{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"},{rel:"preconnect",href:"https://res.cloudinary.com"},{rel:"preload",as:"image",fetchPriority:"high",href:"https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_525/q_auto:eco/v1797404541/0web/portfolios/tapera-velha/tapera-velha-pizza-grande.webp"}],scripts:[{type:"application/ld+json",children:JSON.stringify(schema)}]};
+    }
+
     if (loaderData?.slug === "pousada-azul-atlantica") {
       const canonical = "https://0web.com.br/portfolio/pousada-azul-atlantica";
       const title = "Pousada Azul Atlântica em Guarapari | Praia do Morro";
@@ -1031,6 +1054,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
         { rel: "alternate", hrefLang: "x-default", href: eff.canonicalUrl },
         { rel: "icon", href: effIcon.replace(/^https:\/\/0web\.com\.br(?=\/)/i, "") },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+        ...(isAutoescolaAptos ? [{ rel: "preload", as: "image", href: "/images/autoescola-aptos/carro-aptos.webp", fetchPriority: "high" as const }] : []),
         ...(isArildoMadeiras
           ? [
               { rel: "preconnect", href: "https://arildomadeiras.guiapinhais.com.br" },
@@ -1522,13 +1546,14 @@ function PortfolioPrototypePage() {
   );
   // Composição autoral (padrão para projetos novos) ou Blueprint legado dos
   // três pilotos. A plataforma resolve o slug; a composição é do cliente.
-  const BlueprintPage = getCompositionPage(slug) ?? getBlueprintPage(slug);
+  const BlueprintPage = (slug === "pousada-azul-atlantica" ? resolvedPousada : undefined)
+    ?? getCompositionPage(slug) ?? getBlueprintPage(slug);
   if (BlueprintPage) {
     return (
       <PortfolioRuntimeProvider value={effective}>
         <>
           {slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : null}
-          <PortfolioStandardShell slug={slug} includePlatformFooter={false} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
+          <PortfolioStandardShell slug={slug} includePlatformFooter={false} shareButtonInClientContent={slug === "tapera-velha"} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
             <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash loading /> : <div className="min-h-dvh" aria-busy="true" />}>
               <BlueprintPage />
             </Suspense>
@@ -1634,6 +1659,8 @@ function PortfolioPrototypePage() {
           <BetoPasteisPage />
         ) : slug === "woodhouse-hamburgueres" ? (
           <WoodhouseHamburgueresPage />
+        ) : slug === "tapera-velha" ? (
+          <TaperaVelhaPage />
         ) : slug === "dlara-pizzaria" ? (
           <DlaraPizzariaPage />
         ) : slug === "toquinho-de-gente-brecho" ? (
