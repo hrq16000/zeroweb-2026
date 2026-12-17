@@ -1,4 +1,3 @@
-import { portfolioMessageFrame } from "./portfolio-message-frame";
 import { resolveVersionedPortfolioWhatsApp } from "@/lib/portfolio-whatsapp-registry.server";
 
 const places = ["Residência", "Sítio", "Chácara", "Empresa", "Outro"];
@@ -20,9 +19,8 @@ export function handlePodaWhatsAppRedirect(request: Request): Response {
   if ((!wood && service !== "Poda de árvores") || !places.includes(place) || !(wood ? woodDetails : treeDetails).includes(detail) || (wood && !purposes.includes(purpose))) {
     return new Response("Seleção inválida. Volte ao portfólio e revise sua consulta.", { status: 400, headers });
   }
-  const frame = portfolioMessageFrame(new URL("/portfolio/poda-arvores-curitiba", request.url).href);
-  const message = ["*PEDIDO DE ORÇAMENTO*", "", "Olá, Poda & Lenha! Tudo bem?", ...frame.opening, "", "Gostaria de consultar preço e disponibilidade.", "Serviço: " + service, "Tipo de imóvel: " + place, (wood ? "Quantidade: " : "Motivo: ") + detail, ...(wood ? ["Finalidade: " + purpose] : [])].join("\n");
+  const message = ["Olá! Encontrei o anúncio de Poda & Lenha pelo portfólio da 0WEB.", "Gostaria de consultar preço e disponibilidade.", "Serviço: " + service, "Tipo de imóvel: " + place, (wood ? "Quantidade: " : "Motivo: ") + detail, ...(wood ? ["Finalidade: " + purpose] : [])].join("\n");
   const target = new URL("https://wa.me/" + phone);
-  target.searchParams.set("text", message + (frame.footer ? "\n" + frame.footer : ""));
+  target.searchParams.set("text", message);
   return new Response(null, { status: 302, headers: { ...headers, Location: target.toString() } });
 }

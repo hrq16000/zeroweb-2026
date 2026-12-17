@@ -9,12 +9,13 @@ type Order = {
   pickup?: string;
   note?: string;
   originUrl?: string;
+  visitorLocation?: { city: string; state: string } | null;
 };
 
 const pageUrl = "https://0web.com.br/portfolio/old-school-bakecheri";
 const clean = (value: string | undefined, max: number) => value?.trim().replace(/\s+/g, " ").slice(0, max);
 
-export function buildOldSchoolOrderMessage({ choice, quantity, item, pickup, note, originUrl = pageUrl }: Order) {
+export function buildOldSchoolOrderMessage({ choice, quantity, item, pickup, note, originUrl = pageUrl, visitorLocation }: Order) {
   const menuOnly = choice === "Consultar cardápio";
   const extra = clean(note, 240);
   const flavor = menuOnly ? "" : clean(item, 80);
@@ -30,6 +31,7 @@ export function buildOldSchoolOrderMessage({ choice, quantity, item, pickup, not
     "",
     "Olá, Old School Bakecheri! Tudo bem?",
     ...frame.opening,
+    ...(visitorLocation ? [`📍 Sou de ${visitorLocation.city}/${visitorLocation.state}.`] : []),
     "",
     menuOnly
       ? "Queria consultar o cardápio e os horários de hoje."

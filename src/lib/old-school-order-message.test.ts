@@ -19,6 +19,15 @@ describe("mensagem revisada do Old School Bakecheri", () => {
     expect(message).toContain("A página é linda, parabéns!");
     expect(message).toContain("Aguardo a confirmação");
   });
+  it("usa a região do visitante no topo sem assumir o bairro do comércio", () => {
+    const draft = { choice: "Doces artesanais" as const, quantity: 1 };
+    const message = buildOldSchoolOrderMessage({ ...draft, visitorLocation: { city: "São José dos Pinhais", state: "PR" } });
+    const region = "📍 Sou de São José dos Pinhais/PR.";
+    expect(message).toContain(region);
+    expect(message.indexOf(region)).toBeLessThan(message.indexOf("retirada de 1 porção"));
+    expect(message).not.toContain("Bacacheri");
+    expect(buildOldSchoolOrderMessage(draft)).not.toContain("Sou de");
+  });
   it("não vaza detalhes anteriores de retirada numa consulta só de cardápio", () => {
     const message = buildOldSchoolOrderMessage({ choice: "Consultar cardápio", quantity: 2, item: "Cenoura", pickup: "sábado", note: "Tem opção vegana?" });
     expect(message).toContain("consultar o cardápio");
