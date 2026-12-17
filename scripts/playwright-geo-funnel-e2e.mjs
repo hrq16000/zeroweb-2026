@@ -82,8 +82,14 @@ try {
   await page.setViewportSize({ width: 1280, height: 900 });
   assert.match(page.url(), /utm_source=geo-funnel-e2e/);
 
+  const headingByFirstField = {
+    "geo-company": "Vamos começar pela sua empresa.",
+    "geo-city": "Onde sua empresa quer ser encontrada?",
+    "geo-question": "O que seus futuros clientes perguntam?",
+  };
   const checkStepFocus = async (firstField) => {
-    await page.locator("form h2:focus").waitFor({ state: "visible", timeout: 5000 });
+    const heading = page.locator("form h2:focus").filter({ hasText: headingByFirstField[firstField] });
+    await heading.waitFor({ state: "visible", timeout: 5000 });
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement?.id), firstField);
   };
@@ -154,10 +160,10 @@ try {
   await submit.click();
   await page.getByText(/ETAPA 3 DE 4/).waitFor({ state: "visible" });
 
-  // Also advance with a different official municipality, without reverting to GeoIP.
+  // The progress label updates before the animated step mounts. Verify the
+  // destination heading and first field before starting the backward transition.
+  await checkStepFocus("geo-question");
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
-  // The previous heading can still hold focus while AnimatePresence exits.
-  await page.locator("#geo-city").waitFor({ state: "visible", timeout: 5000 });
   await checkStepFocus("geo-city");
   await page.locator("#geo-city").fill("São Paulo");
   await page.getByRole("option", { name: "São Paulo/SP", exact: true }).click();
