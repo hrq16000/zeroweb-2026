@@ -475,6 +475,10 @@ const CarecasInfotecPage = lazy(() =>
   import("@/components/site/CarecasInfotecPage").then((m) => ({ default: m.CarecasInfotecPage })),
 );
 
+// Cache only the component, never request data. React.lazy still suspends
+// on its first render even when import() was awaited in the loader.
+let resolvedPousada: typeof import("@/components/site/PousadaAzulAtlanticaPage").PousadaAzulAtlanticaPage | undefined;
+
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: async ({ params, location }) => {
     // Resolve the Pousada hero composition before the Suspense boundary renders.
@@ -487,7 +491,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
       import("@/lib/portfolio-site-registry"),
       import("./sites.$vertical"),
     ]);
-    await criticalCompositionPreload;
+    if (criticalCompositionPreload) {
+      resolvedPousada = (await criticalCompositionPreload).PousadaAzulAtlanticaPage;
+    }
     const site = findPortfolioPrototype(params.slug);
     // A existência no registry controla a rota; indexable controla apenas SEO.
     // O catálogo controla a rota, sem solicitar dynamic_forms no servidor.
@@ -1522,7 +1528,8 @@ function PortfolioPrototypePage() {
   );
   // Composição autoral (padrão para projetos novos) ou Blueprint legado dos
   // três pilotos. A plataforma resolve o slug; a composição é do cliente.
-  const BlueprintPage = getCompositionPage(slug) ?? getBlueprintPage(slug);
+  const BlueprintPage = (slug === "pousada-azul-atlantica" ? resolvedPousada : undefined)
+    ?? getCompositionPage(slug) ?? getBlueprintPage(slug);
   if (BlueprintPage) {
     return (
       <PortfolioRuntimeProvider value={effective}>
