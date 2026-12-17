@@ -69,6 +69,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: client-privacy-report
           path: seo-reports/client-privacy-report.json
           if-no-files-found: ignore
@@ -77,6 +78,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: dyzpromo-changelog
           path: seo-reports/dyzpromo-changelog.md
           if-no-files-found: ignore

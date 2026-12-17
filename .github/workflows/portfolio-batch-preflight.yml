@@ -40,4 +40,4 @@ jobs:
         with:
           name: portfolio-batch-preflight
           path: portfolio-preflight-report.json
-          retention-days: 7
+          retention-days: 2

@@ -51,3 +51,14 @@ seo-reports/visual/
 *.dump
 *.toc
 migration-private/
+
+# Relatórios reproduzíveis: não versionar saídas temporárias nem screenshots.
+# Manter somente os snapshots consumidos pelos gates de qualidade.
+/portfolio-preflight-report.json
+/artifacts/pwe-*.png
+/reports/*
+!/reports/portfolio-originality.baseline.json
+!/reports/portfolio-originality.baseline.v2.json
+!/reports/portfolio-originality.json
+!/reports/portfolio-funnel-context.json
+!/reports/portfolio-visual-runtime.json
