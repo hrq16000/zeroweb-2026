@@ -254,6 +254,8 @@ A simulação deve ser tecnicamente honesta: só chamar de física/simulação f
 | [Igloo Inc.](https://www.igloo.inc/) | referência visual para experiência espacial 3D/WebGL e navegação/transições imersivas | reavaliar diretamente no navegador; não inferir detalhes técnicos não verificados |
 | Cena 3D enviada pelo operador em 15/12/2026 | câmera reativa ao mouse, personagem, partículas ambientais, reação de objetos, revelação de cenário e loop | usar como gramática de interação; criar cenário e comportamento autorais para cada projeto |
 
+Mabiê e Andrade também integram o acervo canônico: [evidências PX360 e tradução autoral](research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md). Catálogo, sacola, diagnóstico e composição audiovisual são repertórios selecionáveis, não templates; preservar funis, GEO e camada institucional da 0WEB.
+
 Toda referência deve passar por: **princípio transferível → tradução específica para o projeto → elementos que não serão copiados**. A decisão final considera marca, conteúdo real, objetivo, público, mídia disponível, funil e capacidade dos dispositivos.
 
 #### Awwwards como biblioteca de pesquisa — não como referência unitária

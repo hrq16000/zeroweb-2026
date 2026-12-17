@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "updatedAt": "2026-12-15",
+  "version": 11,
+  "updatedAt": "2026-12-17",
   "status": "CANONICAL_ADDITIVE_REFERENCE_LIBRARY",
   "principles": {
     "absorbGrammarNeverCopySilhouette": true,
@@ -1026,6 +1026,101 @@
         "order_tracking_and_kitchen_operations",
         "responsive_visual_quality_and_motion"
       ]
+    },
+    {
+      "url": "https://mabieds.com.br/",
+      "label": "Mabiê — comércio, motion temático e catálogo portátil",
+      "clusters": [
+        "COMMERCE_STOREFRONT_LED",
+        "FOUNDER_LED",
+        "PRODUCT_DEMO_LED"
+      ],
+      "use": "ADAPT",
+      "signals": [
+        "product_led_hero_depth",
+        "category_filtered_product_browsing",
+        "known_price_and_quote_only_items",
+        "cart_quantity_and_local_persistence_code",
+        "reviewed_order_summary",
+        "portable_html_catalog",
+        "mobile_specific_composition",
+        "thematic_motion"
+      ],
+      "experienceEngine": [
+        "INVENTORY_OR_PRODUCT_BROWSING",
+        "PROCESS_AND_TRANSPARENCY"
+      ],
+      "reject": [
+        "generic_ifood_destination",
+        "conflicting_whatsapp_destination",
+        "copy_brand_medallion_particles_or_assets",
+        "unsafe_local_cart_rendering",
+        "bypass_client_funnel"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_MHTML_ZIP_CSS_JS_AND_DESKTOP_MOBILE_VIDEO_SAMPLES_2026-12-09; RUNTIME_E2E_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md",
+      "observed": [
+        "desktop_mobile_visual_samples",
+        "static_cart_logic",
+        "product_data_attributes",
+        "portable_catalog_html"
+      ],
+      "notVerified": [
+        "runtime_cart_persistence",
+        "end_to_end_order_handoff",
+        "motion_runtime_metrics",
+        "all_internal_routes"
+      ]
+    },
+    {
+      "url": "https://siteandrade.com.br/index.html",
+      "label": "Andrade — narrativa audiovisual e diagnóstico",
+      "clusters": [
+        "DIAGNOSTIC_LED",
+        "FOUNDER_LED",
+        "MULTI_OFFER_ECOSYSTEM"
+      ],
+      "use": "ADAPT",
+      "signals": [
+        "session_conditional_cinematic_intro",
+        "skip_and_replay_controls",
+        "pointer_reactive_depth",
+        "video_and_photo_storytelling",
+        "scroll_progress",
+        "contextual_floating_controls",
+        "three_question_rule_based_diagnostic",
+        "mobile_specific_composition"
+      ],
+      "experienceEngine": [
+        "PROBLEM_TO_DIAGNOSIS",
+        "FOUNDER_OR_SPECIALIST_TRUST"
+      ],
+      "reject": [
+        "copy_brand_hud_video_or_code",
+        "blocking_intro_or_guaranteed_audible_autoplay",
+        "unmeasured_canvas_and_video_cost",
+        "diagnostic_misrepresented_as_ai",
+        "bypass_client_funnel",
+        "hide_institutional_layer_on_scroll"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_MHTML_ZIP_CSS_JS_AND_DESKTOP_MOBILE_VIDEO_SAMPLES_2026-12-09; RUNTIME_E2E_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md",
+      "observed": [
+        "desktop_mobile_visual_samples",
+        "static_intro_video_control_code",
+        "static_diagnostic_logic",
+        "floating_visibility_code"
+      ],
+      "notVerified": [
+        "full_intro_playback_and_audio",
+        "end_to_end_diagnostic_handoff",
+        "motion_runtime_metrics",
+        "all_internal_routes"
+      ]
     }
   ],
   "experienceEngines": [
@@ -1062,7 +1157,8 @@
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R5_2026-09-24.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R6_2026-09-24.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R7_2026-09-24.md",
-    "docs/research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md"
+    "docs/research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md",
+    "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md"
   ],
   "sourceClasses": [
     "COMPOSITION_REFERENCE",
