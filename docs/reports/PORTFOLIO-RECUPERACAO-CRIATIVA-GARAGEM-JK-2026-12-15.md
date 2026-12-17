@@ -93,3 +93,17 @@ A direção de cada projeto deverá definir de modo próprio: conceito, composi�
 **Não executado deliberadamente:** redesign, implementação, alteração de dados, merge de código de produto, deploy, publicação ou mudança de indexabilidade.
 
 `DOCUMENTED_NOT_STARTED` — aguardar ordem expressa para iniciar a recuperação criativa de cada página.
+
+
+## Addendum — nova autorização do responsável (16/12/2026)
+
+O responsável autorizou a execução autônoma da recuperação criativa de Garagem & Girassol e JK Delícias Gourmet, com referências de repertório em https://astro.build/themes/. O estado DOCUMENTED_NOT_STARTED deste registro histórico foi encerrado por nova ordem; o trabalho agora está em branch isolada:
+
+- Branch: feat/garagem-jk-cinematic-r2-20261216
+- Base: main fe3212e4dc122622a538df5d88644bca4a7219a0
+- Escopo: reconstrução autoral independente das duas experiências, scroll 3D, profundidade, textura, motion, microinterações, responsive e reduced-motion.
+- Preservação: rotas, catálogo, SEO, mídia real, dados comerciais, funis e jornada de pedido.
+- Nenhum outro portfólio será alterado.
+- Nenhuma limpeza destrutiva de relatórios, branches ou artefatos será feita sem identificar consumidores ativos e trabalho exclusivo. A limpeza controlada existente será reconciliada separadamente.
+
+Estado atual: IMPLEMENTATION_IN_PROGRESS. Não declarar publicação até merge na main e verificação do deployment no domínio canônico.
