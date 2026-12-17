@@ -1,3 +1,4 @@
+import { PortfolioFunnelPromotion } from "@/components/portfolio/PortfolioFunnelPromotion";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -159,6 +160,9 @@ export function FunnelModalContent({
                     onComplete={() => setCompleted(true)}
                   />
                 </Suspense>
+                {intent?.companySlug && /^\/portfolio\/[a-z0-9-]+\/?$/.test(intent.pagePath) && (
+                  <div className="px-4 pb-4 sm:px-8"><PortfolioFunnelPromotion /></div>
+                )}
               </div>
             )}
 

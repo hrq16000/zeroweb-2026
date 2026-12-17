@@ -1,3 +1,4 @@
+import { PortfolioFunnelPromotion } from "@/components/portfolio/PortfolioFunnelPromotion";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useServerFn } from "@tanstack/react-start";
@@ -536,6 +537,7 @@ export function BeautyBookingQuiz({
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     {spanish ? "Editar observación" : "Ajustar observação"}
                   </button>
+                  <PortfolioFunnelPromotion locale={spanish ? "es-CL" : "pt-BR"} />
                 </div>
               )}
             </div>

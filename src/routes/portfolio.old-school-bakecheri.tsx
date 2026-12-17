@@ -1,7 +1,9 @@
+import { PortfolioFunnelPromotion } from "@/components/portfolio/PortfolioFunnelPromotion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import { useRef, useState, type FormEvent } from "react";
+import { portfolioFunnelSignature } from "@/lib/portfolio-funnel-promotion";
 import { getOldSchoolOrderContact } from "@/lib/old-school-order-contact.functions";
 import { OldSchoolStreet } from "./-old-school-street";
 import "./old-school-bakecheri.css";
@@ -62,7 +64,7 @@ function OldSchoolPage() {
     if (choice !== choices[3] && (!Number.isInteger(q) || q < 1 || q > 99)) return;
     const request = choice === choices[3] ? "Queria consultar o cardápio e os horários de hoje." :
       "Gostaria de consultar disponibilidade e valor para retirada: " + q + " × " + choice + ".";
-    setReview(["Olá, Old School Bakecheri! " + request, note.trim() && "Detalhes: " + note.trim()].filter(Boolean).join("\n"));
+    setReview(["Olá, Old School Bakecheri! " + request, note.trim() && "Detalhes: " + note.trim()].filter(Boolean).join("\n") + "\n\n" + portfolioFunnelSignature());
     requestAnimationFrame(() => summary.current?.focus());
   }
   return <main className="os-main" id="os-inicio">
@@ -104,6 +106,7 @@ function OldSchoolPage() {
             requestAnimationFrame(() => document.getElementById("os-request-options")?.focus());
           }}>Editar consulta</button>
           <p className="os-hint">Nada é enviado automaticamente. Não é uma reserva confirmada.</p>
+          <PortfolioFunnelPromotion />
         </> : <>
           <fieldset id="os-request-options" tabIndex={-1}><legend>O que você quer consultar?</legend>
             {choices.map((item) => <label className="os-radio" key={item}><input type="radio" name="choice" value={item} checked={choice === item} onChange={() => setChoice(item)}/>{item}</label>)}
