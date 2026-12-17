@@ -43,7 +43,7 @@ export function GeoIntelligenceLocationField({
   locationSource,
   onChange,
   id = "geo-city",
-  label = "Cidade principal *",
+  label,
   placeholder = "Ex.: Curitiba/PR",
   variant = "dark",
   locationScope = "visitor",
@@ -260,6 +260,7 @@ export function GeoIntelligenceLocationField({
   const inputClass = light
     ? "mt-1 w-full min-h-11 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
     : "mt-2 min-h-12 w-full rounded-xl border border-white/30 bg-[#13243a] px-4 py-3 text-base text-white placeholder:text-slate-200 outline-none transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25";
+  const resolvedLabel = label ?? (locationScope === "business" ? "Cidade principal *" : "Cidade / UF *");
   const labelClass = light ? "block text-sm font-medium text-foreground" : "block text-sm font-semibold text-white";
   const listClass = light
     ? "mt-2 max-h-48 overflow-y-auto rounded-xl border border-border bg-card p-1 shadow-xl"
@@ -270,7 +271,7 @@ export function GeoIntelligenceLocationField({
 
   return (
     <div className="min-w-0">
-      <label className={labelClass} htmlFor={id}>{label}</label>
+      <label className={labelClass} htmlFor={id}>{resolvedLabel}</label>
       <input
         id={id}
         className={inputClass}
@@ -299,7 +300,7 @@ export function GeoIntelligenceLocationField({
         <p className={light ? "mt-1.5 text-xs text-muted-foreground" : "mt-1.5 text-xs text-slate-300"} role="status">
           {locationScope === "business"
             ? "Preenchemos com a sua região. Ajuste só se a empresa atende em outra cidade."
-            : "Preenchemos com a sua região. Ajuste só se o atendimento for em outro local."}
+            : "Cidade e UF aproximadas detectadas automaticamente. Ajuste somente se necessário."}
         </p>
       )}
       {canOfferGps && (
