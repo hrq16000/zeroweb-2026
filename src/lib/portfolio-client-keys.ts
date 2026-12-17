@@ -111,6 +111,8 @@ export const PORTFOLIO_CLIENT_KEYS = [
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+
+  "tapera-velha",
 ] as const;
 export type PortfolioClientKey = (typeof PORTFOLIO_CLIENT_KEYS)[number];
 

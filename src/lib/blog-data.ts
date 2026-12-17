@@ -2,6 +2,8 @@ export type BlogFAQ = { q: string; a: string };
 
 export type BlogPost = {
   slug: string;
+  /** Slug canônico quando este registro preserva uma URL editorial legada. */
+  canonicalSlug?: string;
   title: string;
   excerpt: string;
   category: string;
@@ -101,9 +103,9 @@ export const posts: BlogPost[] = [
     content:
       "Tráfego pago só é bom investimento quando você sabe medir. Sem números, qualquer campanha parece boa nas primeiras semanas — e ruim no fim do mês. Este guia é o mínimo absoluto que todo dono de negócio local precisa saber sobre ROI antes de investir o próximo real em Google Ads ou Meta Ads.\n\n## As 5 siglas que decidem o jogo\n\n- CPL (Custo por Lead): quanto custou cada contato gerado\n- CAC (Custo de Aquisição de Cliente): quanto custou cada cliente que efetivamente comprou\n- LTV (Lifetime Value): quanto cada cliente gera de receita ao longo do relacionamento\n- ROAS (Return on Ad Spend): receita gerada dividida pelo gasto em anúncio\n- ROI (Return on Investment): lucro líquido dividido pelo investimento total\n\n## Fórmulas simples\n\n- CPL = verba gasta ÷ número de leads\n- CAC = verba gasta ÷ número de clientes\n- ROAS = receita gerada ÷ verba gasta\n- ROI (%) = ((receita − custo total) ÷ custo total) × 100\n\n## Exemplo real: clínica de estética\n\n- Verba mensal: R$ 2.000 (mídia) + R$ 499 (gestão) = R$ 2.499\n- Leads gerados: 80 → CPL = R$ 31\n- Clientes fechados: 12 → CAC = R$ 208\n- Ticket médio: R$ 850\n- Receita: 12 × 850 = R$ 10.200\n- ROAS = 10.200 ÷ 2.499 = 4,08x\n- ROI = ((10.200 − 2.499) ÷ 2.499) × 100 = 308%\n\nPara cada R$1 investido, voltaram R$4,08 — e o lucro líquido foi de R$7.701 no mês.\n\n## O ROI verdadeiro considera LTV\n\nSe esse cliente volta 3x ao ano, o LTV é R$2.550 — e o CAC de R$208 vira ridículo. Pense ROI no horizonte de 6 a 12 meses, não em uma única compra.\n\n## Quanto de ROAS é \"bom\"?\n\n- Abaixo de 1x: você está perdendo dinheiro\n- Entre 1x e 2x: empata ou paga só o gestor\n- Entre 2x e 4x: saudável para a maioria dos negócios locais\n- Acima de 4x: ótimo — hora de escalar a verba\n\nNichos de baixa margem (alimentação, varejo popular) precisam de ROAS maior. Nichos de alta margem (serviços, infoprodutos, B2B) sobrevivem com ROAS menor.\n\n## Os 4 erros que mascaram o ROI\n\n1. Não rastrear conversão (não saber qual canal trouxe a venda)\n2. Misturar receita orgânica com paga\n3. Esquecer custo de gestão e impostos no cálculo\n4. Olhar só a primeira semana — Ads pede 21 a 30 dias para estabilizar\n\n## Checklist mensal de ROI\n\n- [ ] CPL caiu ou subiu vs. mês anterior?\n- [ ] Taxa de fechamento do comercial está estável?\n- [ ] ROAS está acima do mínimo do meu nicho?\n- [ ] Quais criativos estão puxando os melhores leads?\n- [ ] Posso reinvestir 30% do lucro em mais mídia?\n\n## A conta que muda tudo\n\nSe seu ROI passa de 200%, cada real \"travado\" no caixa está custando crescimento. Reinvestir parte do lucro mensalmente é o que separa quem dobra de tamanho em 12 meses de quem fica estagnado.\n\nQuer ajuda para montar essa medição do zero e rodar campanhas que entregam ROI mensurável? Conheça a página de Tráfego Pago Local da 0WEB, com planos a partir de R$499/mês, sem contrato — e com relatórios claros mostrando CPL, ROAS e ROI semana a semana.",
   },
-
   {
     slug: "trafego-pago-local-499-mais-clientes-mais-vendas",
+    canonicalSlug: "trafego-pago-para-negocios-locais-planejamento-e-mensuracao",
     title: "Tráfego Pago para Negócios Locais: como ter mais clientes e mais vendas a partir de R$499/mês",
     excerpt:
       "Enquanto você espera indicações, seus concorrentes aparecem na frente de quem já quer comprar. Veja como o tráfego pago local da 0WEB gera mensagens, ligações e vendas reais — sem contrato e sem fidelidade.",
@@ -258,14 +260,6 @@ export const posts: BlogPost[] = [
       },
     ],
   },
-
-  // ════════════════════════════════════════════════════════════════════
-  // CLUSTER: Criação de Sites Robustos (1 pilar + 5 sub-artigos)
-  // Padrão GF10: dor → dados de mercado → tabelas → depoimentos → CTA
-  // Todos com FAQ schema + relatedServiceSlug + links internos cruzados
-  // ════════════════════════════════════════════════════════════════════
-
-  // ── PÁGINA-PILAR ──────────────────────────────────────────────────
   {
     slug: "criacao-de-sites-profissionais-e-robustos",
     title: "Criação de Sites Profissionais e Robustos – do básico ao e-commerce (Guia Completo 2026)",
@@ -432,10 +426,9 @@ Em 30 minutos a equipe da 0web analisa seu site atual, identifica os 3 pontos ma
       { q: "Quem fica com o código e o domínio do site?", a: "Sempre você. Contrato profissional deixa claro que o domínio é registrado no CNPJ do cliente e o código-fonte é entregue ao final. Fuja de fornecedor que retém domínio ou código como refém para te prender." },
     ],
   },
-
-  // ── SUB-ARTIGO 1 ──────────────────────────────────────────────────
   {
     slug: "quanto-custa-um-site-profissional-em-2026",
+    canonicalSlug: "quanto-custa-criar-um-site-profissional",
     title: "Quanto custa um site profissional em 2026? Tabela de preços atualizada",
     excerpt:
       "Preços reais de mercado em 2026: landing page, institucional, e-commerce e SaaS — por tipo, por fornecedor (freelancer vs. agência) e o que precisa estar incluso para não sair caro depois.",
@@ -543,8 +536,6 @@ Veja a página de [criação de sites profissionais da 0web](/servicos/criacao-d
       { q: "Quanto custa manter o site depois de pronto?", a: "Hospedagem de R$ 15 a R$ 200/mês, manutenção opcional de R$ 199 a R$ 1.500/mês (atualizações, backup, ajustes), e SEO/conteúdo contínuo a partir de R$ 999/mês quando aplicável. SSL geralmente é gratuito." },
     ],
   },
-
-  // ── SUB-ARTIGO 2 ──────────────────────────────────────────────────
   {
     slug: "site-institucional-vs-landing-page",
     title: "Site institucional vs. landing page: qual o ideal para sua empresa em 2026?",
@@ -663,10 +654,9 @@ Pronto para decidir? Conheça os planos de [criação de sites profissionais da 
       { q: "Posso ter os dois?", a: "Sim — e essa é a recomendação para quem leva o digital a sério. Site institucional como base de autoridade e SEO, landing pages específicas para cada campanha de tráfego pago. Combinação reduz CAC e diversifica risco." },
     ],
   },
-
-  // ── SUB-ARTIGO 3 ──────────────────────────────────────────────────
   {
     slug: "o-que-e-um-site-robusto",
+    canonicalSlug: "criacao-de-sites-profissionais-e-robustos",
     title: "O que é um site robusto? Performance, segurança e escalabilidade em 2026",
     excerpt:
       "Site robusto não é o que parece bonito — é o que carrega rápido, não cai sob tráfego, está seguro e escala. Os 5 pilares mensuráveis e como testar o seu hoje.",
@@ -804,8 +794,6 @@ Para começar pelo diagnóstico (gratuito), acesse [criação de sites profissio
       { q: "Como saber se meu site aguenta um pico de tráfego?", a: "Faça um load test (k6, Loader.io, Artillery) simulando 5x a 10x o tráfego normal. Se o LCP passar de 4s ou o site cair, sua arquitetura precisa de cache, CDN ou migração para cloud escalável." },
     ],
   },
-
-  // ── SUB-ARTIGO 4 ──────────────────────────────────────────────────
   {
     slug: "seo-tecnico-para-sites-novos-checklist",
     title: "SEO técnico para sites novos: checklist completo 2026",
@@ -947,10 +935,9 @@ Quer auditoria gratuita do seu site atual? Acesse [SEO da 0web](/servicos/seo) �
       { q: "Como verifico se meu site tem SEO técnico bom?", a: "Use Google Search Console, PageSpeed Insights, Rich Results Test, Mobile-Friendly Test e Screaming Frog (gratuito até 500 URLs). Aplique o checklist de 32 itens deste artigo e veja quantos passam." },
     ],
   },
-
-  // ── SUB-ARTIGO 5 ──────────────────────────────────────────────────
   {
     slug: "cases-de-sucesso-como-a-0web-aumentou-em-300-o-trafego-de-clientes",
+    canonicalSlug: "como-avaliar-cases-de-sucesso-com-metricas-verificaveis",
     title: "Cases de sucesso: como a 0web aumentou em 300% o tráfego de clientes",
     excerpt:
       "Três casos reais de clientes que dobraram, triplicaram e quadruplicaram tráfego orgânico em até 9 meses. O que foi feito, em quanto tempo, com qual investimento.",
@@ -1098,6 +1085,7 @@ Veja também:
   },
   {
     slug: "o-que-e-um-site-para-que-serve-quanto-custa",
+    canonicalSlug: "quanto-custa-criar-um-site-profissional",
     title: "O que é um site, para que serve e quanto custa em 2026",
     excerpt:
       "Site institucional, landing page, loja virtual ou sistema web? Entenda o que cada tipo de site faz, para que serve e quanto custa hoje no Brasil — sem enrolação.",
@@ -1118,6 +1106,7 @@ Veja também:
   },
   {
     slug: "site-vs-landing-page-qual-escolher",
+    canonicalSlug: "site-institucional-vs-landing-page",
     title: "Site institucional vs landing page: qual escolher para vender mais",
     excerpt:
       "Site institucional e landing page parecem a mesma coisa, mas servem para coisas opostas. Veja quando cada um faz sentido — e por que escolher errado custa caro.",
@@ -1156,6 +1145,7 @@ Veja também:
   },
   {
     slug: "quanto-custa-um-site-profissional",
+    canonicalSlug: "quanto-custa-criar-um-site-profissional",
     title: "Quanto custa um site profissional no Brasil em 2026 (tabela real)",
     excerpt:
       "Tabela transparente de preços de site profissional no Brasil em 2026 — landing page, institucional, e-commerce e sistema. Sem enrolação, sem 'sob consulta'.",
@@ -1176,6 +1166,7 @@ Veja também:
   },
   {
     slug: "quanto-custa-criar-um-site-institucional",
+    canonicalSlug: "quanto-custa-criar-um-site-profissional",
     title: "Quanto custa criar um site institucional? Faixas de preço e o que está incluído",
     excerpt: "Descubra os custos para criar um site institucional em 2026, o que cada faixa de preço inclui e como montar um orçamento realista sem surpresas.",
     category: "Sites",
@@ -1224,6 +1215,7 @@ Veja também:
   },
   {
     slug: "site-institucional-ou-landing-page-qual-escolher",
+    canonicalSlug: "site-institucional-vs-landing-page",
     title: "Site institucional ou landing page: qual escolher para o seu objetivo",
     excerpt: "Entenda a diferença entre site institucional e landing page, quando cada formato faz sentido e como combinar os dois sem desperdiçar orçamento.",
     category: "Sites",
@@ -1256,6 +1248,7 @@ Veja também:
   },
   {
     slug: "seo-para-site-institucional-checklist",
+    canonicalSlug: "seo-tecnico-para-sites-novos-checklist",
     title: "SEO para site institucional: checklist técnico e de conteúdo para 2026",
     excerpt: "Checklist prático de SEO para site institucional: estrutura de páginas, dados estruturados, performance, conteúdo e medição de resultados.",
     category: "SEO",
@@ -1270,8 +1263,62 @@ Veja também:
       { q: "Dados estruturados garantem rich snippet?", a: "Não. Eles tornam a página elegível, mas a exibição é decisão do buscador." },
     ],
   },
+  {
+    slug: "como-avaliar-cases-de-sucesso-com-metricas-verificaveis",
+    title: "Como avaliar cases de sucesso com métricas verificáveis",
+    excerpt: "Um método transparente para apresentar resultados: contexto, período, fonte, atribuição, limitações e autorização.",
+    category: "Negócios",
+    relatedServiceSlug: "portfolio-empresarial",
+    date: "2026-12-14",
+    readTime: "6 min",
+    content: "Um case de sucesso só é útil quando o leitor consegue entender o contexto e avaliar a origem dos resultados. Um percentual isolado, sem período, base de comparação ou método de atribuição, não comprova impacto.\n\n## O que um case precisa informar\n\n- **Contexto:** segmento, desafio e situação anterior, respeitando confidencialidade.\n\n- **Escopo:** o que foi contratado, o que foi executado e o que ficou fora.\n\n- **Período:** datas de início e fim e eventuais mudanças relevantes.\n\n- **Métrica:** definição exata do indicador, unidade, fonte e método de cálculo.\n\n- **Comparação:** baseline, período comparável e fatores externos conhecidos.\n\n- **Atribuição:** como se relaciona a mudança observada com o trabalho realizado, sem atribuir causalidade indevida.\n\n- **Autorização:** consentimento documentado para divulgar nome, marca, imagem, depoimento e dados.\n\n## Preserve a integridade dos dados\n\nNão arredonde números para produzir uma narrativa mais forte, não misture receita com lucro e não apresente correlação como causalidade. Se houver dados ausentes, limitações ou sazonalidade, explique-os.\n\n## Proteja clientes e informações\n\nAnonimização não dispensa autorização quando o contexto permite identificar a organização ou a pessoa. Remova dados pessoais, informações comerciais confidenciais e detalhes operacionais que não tenham sido autorizados.\n\n## Como a 0WEB deve publicar\n\nA publicação de um case depende de documentação identificável, revisão dos números, autorização e aprovação do responsável. Enquanto essa evidência não existir, a página deve explicar metodologia, processo e entregáveis, sem inventar cliente, depoimento ou resultado.\n\n## Checklist editorial\n\n- A fonte original pode ser consultada?\n\n- O período e a base de comparação estão explícitos?\n\n- A métrica é reproduzível?\n\n- Os fatores externos foram considerados?\n\n- Há autorização para cada elemento divulgado?\n\n- O texto evita garantias e generalizações?",
+    faq: [{"q":"Um depoimento anônimo pode ser publicado sem autorização?","a":"Não se deve presumir autorização. Se o contexto permitir identificar a pessoa ou organização, a publicação exige autorização adequada."},{"q":"Um aumento percentual prova que o projeto causou o resultado?","a":"Não sozinho. É necessário explicar método, período, fatores externos e limites da atribuição."},{"q":"O que fazer quando não há evidência suficiente?","a":"Não publicar a alegação. Apresente processo, escopo e critérios verificáveis em vez de inventar resultados."}],
+  },
+  {
+    slug: "trafego-pago-para-negocios-locais-planejamento-e-mensuracao",
+    title: "Tráfego pago para negócios locais: planejamento, campanhas e mensuração",
+    excerpt: "Como planejar mídia local com oferta clara, área atendida, página de destino, orçamento discriminado e acompanhamento comercial.",
+    category: "Marketing Digital",
+    relatedServiceSlug: "marketing-digital",
+    date: "2026-12-14",
+    readTime: "7 min",
+    content: "Tráfego pago é a distribuição de anúncios por meio de plataformas de mídia. Para negócios locais, o planejamento precisa conectar oferta, território, público, destino e capacidade de atendimento.\n\n## Valide a oferta antes de anunciar\n\nDefina o serviço, o público, os diferenciais comprováveis, as condições comerciais e as regiões atendidas. Não anuncie preço, prazo, estoque ou disponibilidade sem confirmação operacional.\n\n## Escolha o canal pelo comportamento do público\n\nPesquisa pode atender uma intenção já expressa; redes sociais podem apresentar uma oferta a pessoas que ainda estão descobrindo uma solução. A escolha depende do segmento, do ciclo de compra e dos ativos existentes.\n\n## Prepare o funil\n\nA página de destino deve continuar a mensagem do anúncio, explicar escopo e limites, coletar somente os dados necessários e encaminhar o contato para um canal funcional. Mantenha a origem da campanha sem expor dados pessoais na URL.\n\n## Separe os custos\n\nDiferencie verba de mídia, gestão, criação de peças, landing page, ferramentas e serviços de terceiros. Defina quem aprova anúncios, quem responde aos contatos e como serão tratados pedidos fora da área atendida.\n\n## Acompanhe a jornada completa\n\nRegistre impressões, cliques, contatos, leads qualificados, propostas e vendas com definições claras. Analise custo e qualidade por canal, sem tratar clique ou mensagem como venda concluída.\n\n## Otimize com responsabilidade\n\nTeste hipóteses, documente alterações e revise termos de pesquisa, criativos e páginas. Não prometa volume de leads, retorno ou prazo universal: o resultado depende de fatores que precisam ser medidos no próprio negócio.",
+    faq: [{"q":"O orçamento de mídia é o mesmo que a taxa de gestão?","a":"Não. A verba paga à plataforma e o serviço de gestão são componentes distintos e devem ser discriminados."},{"q":"Anunciar garante novos clientes?","a":"Não. Anúncios geram distribuição e oportunidades de contato; vendas dependem da oferta, do mercado, do atendimento e de outros fatores."},{"q":"Devo anunciar em toda a cidade?","a":"Somente nas regiões que a empresa consegue atender e onde a oferta faz sentido."}],
+  },
 ];
+
+const canonicalRecords = posts.filter((post) => !post.canonicalSlug);
+
+/**
+ * Consolida o conteúdo dos slugs históricos dentro do guia proprietário.
+ * Os aliases deixam de ser páginas independentes, mas seus textos e FAQs
+ * continuam visíveis na página de serviço, sob uma seção identificada.
+ */
+export const canonicalPosts = canonicalRecords.map((post) => {
+  const legacyPosts = posts.filter((legacy) => legacy.canonicalSlug === post.slug);
+  if (legacyPosts.length === 0) return post;
+
+  const preservedContent = legacyPosts
+    .filter((legacy) => legacy.content.trim().length > 0)
+    .map((legacy) => `\n\n## Conteúdo histórico preservado: ${legacy.title}\n\n${legacy.content}`)
+    .join("");
+
+  const preservedFaq = legacyPosts.flatMap((legacy) => legacy.faq ?? []);
+
+  return {
+    ...post,
+    content: `${post.content}${preservedContent}`,
+    faq: [...(post.faq ?? []), ...preservedFaq],
+  };
+});
 
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
+}
+
+export function getCanonicalPost(slug: string) {
+  const post = getPost(slug);
+  if (!post) return undefined;
+  const canonicalSlug = post.canonicalSlug ?? post.slug;
+  return canonicalPosts.find((candidate) => candidate.slug === canonicalSlug);
 }

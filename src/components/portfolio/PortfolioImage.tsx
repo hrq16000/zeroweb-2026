@@ -61,7 +61,7 @@ export function PortfolioImage({
       sizes={srcSet ? sizes : undefined}
       loading={priority ? "eager" : loading ?? "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      decoding={priority ? "sync" : requestedDecoding ?? "async"}
+      decoding={requestedDecoding ?? (priority ? "sync" : "async")}
       {...rest}
     />
   );

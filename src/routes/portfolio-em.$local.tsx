@@ -20,16 +20,18 @@ import {
   getPortfolioPlaceSeo,
   portfolioPlaceIsPublished,
 } from "@/lib/portfolio-place-seo.functions";
+import { getPortfolioReferenceVisibilityOverrides } from "@/lib/portfolio-runtime.functions";
 
 export const Route = createFileRoute("/portfolio-em/$local")({
   loader: async ({ params }) => {
-    const hub = findPortfolioPlaceHub(params.local);
+    const referenceVisibility = await getPortfolioReferenceVisibilityOverrides().catch(() => ({}));
+    const hub = findPortfolioPlaceHub(params.local, referenceVisibility);
     if (!hub) throw notFound();
     const [seo, states] = await Promise.all([
       getPortfolioPlaceSeo({ data: { slug: hub.slug } }).catch(() => null),
       getPortfolioPlacePublicationStates().catch(() => []),
     ]);
-    return { hub, seo, states };
+    return { hub, seo, states, referenceVisibility };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -92,13 +94,13 @@ export const Route = createFileRoute("/portfolio-em/$local")({
 });
 
 function PlacePage() {
-  const { hub, seo, states } = Route.useLoaderData();
+  const { hub, seo, states, referenceVisibility } = Route.useLoaderData();
   const groups = portfolioPlaceDirectoryGroups(hub);
   const generatedIntro = portfolioPlaceDirectoryIntro(hub);
   const relatedCandidates =
     hub.kind === "city"
-      ? portfolioNeighborhoodHubs(hub.city)
-      : portfolioNeighborhoodHubs(hub.city).filter((h) => h.slug !== hub.slug);
+      ? portfolioNeighborhoodHubs(hub.city, referenceVisibility)
+      : portfolioNeighborhoodHubs(hub.city, referenceVisibility).filter((h) => h.slug !== hub.slug);
   const related = relatedCandidates.filter((item) =>
     portfolioPlaceIsPublished(item.slug, states),
   );

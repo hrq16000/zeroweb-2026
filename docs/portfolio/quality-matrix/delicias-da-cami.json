@@ -15,7 +15,7 @@
     },
     "MEDIA": {
       "status": "PASS",
-      "notes": "As cinco artes originais aparecem na página; logo derivado e capa vetorial editorial locais."
+      "notes": "As cinco artes originais aparecem na página; arquivo de lettering original preservado e nova proposta de símbolo/lockup vetorial 0WEB registrada como pendente de aprovação."
     },
     "VISUAL_COMPOSITION": {
       "status": "PASS",
@@ -87,7 +87,7 @@
     },
     "MOTION_DESIGN": {
       "status": "PASS",
-      "notes": "Assinatura de cartazes, reveals, feedback contextual e reduced-motion revisados; no-brand estrutural preserva hierarquia e ritmo."
+      "notes": "Perfil BALANCED: microinterações funcionais em filtros, quantidades e comanda; sem reveal cinematográfico, parallax ou marquee."
     }
   },
   "hero": {
@@ -139,20 +139,20 @@
   "p0": [],
   "motion": {
     "profile": {
-      "intensity": "EXPRESSIVE",
-      "personality": "Vitrine noturna festiva",
-      "entrance": "Revelação curta do cartaz e stagger dos combos",
-      "scroll": "Reveals pontuais, sem parallax obrigatório",
-      "hover": "Lift discreto e borda realçada",
+      "intensity": "BALANCED",
+      "personality": "Vitrine de confeitaria leve, acolhedora e festiva",
+      "entrance": "Conteúdo visível de imediato; cartaz principal sem máscara",
+      "scroll": "Scroll natural, sem reveal obrigatório ou parallax",
+      "hover": "Elevação discreta e feedback de borda",
       "typography": "Títulos fortes e corpo legível",
       "media": "Cinco cartazes originais, sem stock",
-      "transitions": "CSS transform/opacity e feedback de quantidade",
+      "transitions": "Transições curtas em filtros, quantidades e botões",
       "signatureEffects": [
-        "Parede de cartazes",
-        "Realce dourado/rosa",
-        "Comanda responsiva"
+        "Símbolo de confeitaria integrado ao lettering original",
+        "Cartões de combos com resposta tátil",
+        "Comanda flutuante com subtotal"
       ],
-      "reducedMotionStrategy": "Desativa marquee/reveals e mantém conteúdo visível"
+      "reducedMotionStrategy": "prefers-reduced-motion remove transições; conteúdo sempre visível"
     },
     "gate": {
       "motionProfileDefined": {
@@ -209,11 +209,11 @@
       }
     },
     "qualityProfile": {
-      "motionIntensity": "EXPRESSIVE",
-      "motionPurpose": "Revelar cartazes e orientar a escolha de combos",
+      "motionIntensity": "BALANCED",
+      "motionPurpose": "Dar feedback e clareza à escolha dos combos sem efeitos cinematográficos",
       "interactionDensity": "Média, centrada em filtros e comanda",
-      "scrollExperience": "Reveals pontuais e navegação por âncoras",
-      "microinteractionQuality": "Feedback de quantidade, subtotal e estados de envio",
+      "scrollExperience": "Navegação natural sem reveals ou parallax",
+      "microinteractionQuality": "Feedback direto em filtros, quantidade e subtotal",
       "reducedMotionCoverage": "prefers-reduced-motion",
       "motionPerformance": "CSS nativo, sem dependência pesada"
     }

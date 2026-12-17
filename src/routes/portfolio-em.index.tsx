@@ -13,6 +13,7 @@ import {
   getPortfolioPlacePublicationStates,
   portfolioPlaceIsPublished,
 } from "@/lib/portfolio-place-seo.functions";
+import { getPortfolioReferenceVisibilityOverrides } from "@/lib/portfolio-runtime.functions";
 
 const URL = `${SITE_URL}/portfolio-em`;
 const TITLE = "Projetos do portfólio por cidade e bairro · 0WEB";
@@ -21,12 +22,16 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/portfolio-em/")({
   loader: async () => {
-    const states = await getPortfolioPlacePublicationStates().catch(() => []);
-    return { states };
+    const [states, referenceVisibility] = await Promise.all([
+      getPortfolioPlacePublicationStates().catch(() => []),
+      getPortfolioReferenceVisibilityOverrides().catch(() => ({})),
+    ]);
+    return { states, referenceVisibility };
   },
   head: ({ loaderData }) => {
     const states = loaderData?.states ?? [];
-    const cities = portfolioCityHubs().filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
+    const referenceVisibility = loaderData?.referenceVisibility ?? {};
+    const cities = portfolioCityHubs(referenceVisibility).filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
     return ({
     meta: [
       { title: TITLE },
@@ -68,9 +73,9 @@ export const Route = createFileRoute("/portfolio-em/")({
 });
 
 function PlacesIndex() {
-  const { states } = Route.useLoaderData();
-  const cities = portfolioCityHubs().filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
-  const hoods = portfolioNeighborhoodHubs().filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
+  const { states, referenceVisibility } = Route.useLoaderData();
+  const cities = portfolioCityHubs(referenceVisibility).filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
+  const hoods = portfolioNeighborhoodHubs(undefined, referenceVisibility).filter((hub) => portfolioPlaceIsPublished(hub.slug, states));
   return (
     <div className="min-h-screen bg-background">
       <Header />

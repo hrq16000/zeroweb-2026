@@ -3133,7 +3133,7 @@
       "compositionFingerprint": {
         "heroGeometry": "Orla vertical em perspectiva ao lado de título editorial em azul profundo",
         "headerTreatment": "Marca da pousada, menu de âncoras e consulta de datas",
-        "sectionGraph": "orla → experiência → quartos → café → galeria → pet → mapa → dúvidas → reserva",
+        "sectionGraph": "horizonte costeiro → experiência de estadia → quartos → café → mosaico de fotos → pets → mapa → FAQ → consulta de datas",
         "contentOrder": [
           "Praia do Morro",
           "acomodações",
@@ -3147,8 +3147,8 @@
         "gridTopology": "Foto inclinada em coluna, mosaico fotográfico e perguntas expansíveis",
         "mediaDistribution": "Vista da janela na abertura, galeria no meio da jornada",
         "backgroundRhythm": "Azul oceano, áreas claras e retorno ao azul no fechamento",
-        "proofPlacement": "Travelmyth 2023 na seção pet friendly",
-        "ctaDistribution": "Datas no cabeçalho e consulta contextual de hospedagem no encerramento",
+        "proofPlacement": "Fatos de estadia: distância da Praia do Morro, café incluso, política pet, endereço e mapa; referência histórica identificada separadamente.",
+        "ctaDistribution": "Consulta de datas no cabeçalho e CTA flutuante de reserva que abre o mesmo modal de datas e hóspedes.",
         "navigationPattern": "Âncoras de estadia com menu compacto móvel",
         "motionSignature": "Paralaxe da orla, entrada lateral da foto e elevação dos recortes da galeria",
         "closingStructure": "Consulta de estadia antes do rodapé da pousada",
@@ -3241,16 +3241,18 @@
       "structuralSignature": {
         "segment": "hospedagem",
         "layoutFamily": "showcase-visual",
-        "heroFamily": "media-led",
-        "sectionRhythm": "alternating-contrast",
-        "proofStyle": "local-seal",
-        "mediaNarrative": "mosaic-gallery",
-        "ctaStyle": "floating-persistent",
+        "heroFamily": "coastal-horizon-editorial",
+        "sectionRhythm": "coastal-story-arc",
+        "proofStyle": "coastal-stay-facts",
+        "mediaNarrative": "coastal-stay-mosaic",
+        "ctaStyle": "date-anchored-booking",
         "motionProfile": "Paralaxe de orla e revelação lateral"
       },
       "structuralOriginalityReview": {
         "approved": true,
-        "notes": "O percurso permite conferir a acomodação, o café e a política para pets antes de escolher datas."
+        "notes": "Assinatura autoral específica da hospedagem costeira: horizonte editorial, arco narrativo da estadia, prova por fatos práticos, mosaico costeiro e consulta de datas ancorada. Os seis eixos foram diferenciados no manifesto.",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "0WEB structural originality gate"
       }
     },
     "delicias-da-cami": {
@@ -3480,6 +3482,235 @@
         "reviewer": "0WEB QA — ChatGPT visual review",
         "notes": "As capturas sem marca preservam a geometria e removem texto, logotipos, mídia e paleta de marca. A composição mantém palco assimétrico com cartaz vertical, prateleiras de combos, parede de cinco artes, seção de centos, processo de encomenda, localização e FAQ; não colapsa em hero/cards genéricos. O gate de originalidade estrutural compara a assinatura com o catálogo de portfólios. A camada 0WEB (popup e widget de reabertura) é global e intencionalmente suprimida em preview/iframe."
       }
+    },
+    "tapera-velha": {
+      "slug": "tapera-velha",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "published",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
+      },
+      "compositionContract": 2,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "src/components/site/TaperaVelhaPage.tsx: abertura cinematográfica autoral, cena 3D em três planos, cardápio de pizzas, capítulo de almoço, FAQ e CTAs separados por canal.",
+            "src/components/portfolio/PortfolioStandardShell.tsx: share, prova factual, rodapé e funil flutuante compartilhados."
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/tapera-velha.json: entidade RESOLVED, endereço, canais e ledger de pesquisa."
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "src/routes/portfolio.$slug.tsx: canonical, robots index,follow, Restaurant/Menu/FAQ/Breadcrumb JSON-LD e endereço.",
+            "Rua Jorge Amado, 290, Jardim Veneza/Veneza, Fazenda Rio Grande — PR, conforme briefing do operador."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/tapera-velha.json: marca original e fotografias de produtos do cardápio Saipos.",
+            "Nove fotografias originais do cardápio Saipos espelhadas no Cloudinary em WebP otimizado, com dimensões limitadas ao contexto de exibição."
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json",
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical própria e robots index,follow na rota compartilhada.",
+            "Catálogo live=true, indexable=true e status published; PORTFOLIO_PROTOTYPES registra a rota com indexable=true.",
+            "Sitemap de portfólios consome catálogo e registry; confirmação de rastreamento por Google permanece externa."
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.$slug.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/tapera-velha.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/tapera-velha.json",
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "restaurante e pizzaria local",
+        "layoutFamily": "local-de-bairro",
+        "heroFamily": "local-narrative",
+        "sectionRhythm": "long-scroll-immersive",
+        "proofStyle": "trust-bar",
+        "mediaNarrative": "photo-cards",
+        "ctaStyle": "post-proof",
+        "motionProfile": "cinematic-scroll-3d-depth"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "reviewedAt": "2026-12-16",
+        "notes": "A composição combina masthead de papel texturizado, narrativa local em hero cinematográfico com foto real flutuante, cena 3D de três planos ligada ao scroll, trilho de tamanhos e capítulo independente de almoço. A família local-narrative/local-de-bairro, o ritmo long-scroll-immersive e a narrativa fotográfica em profundidade diferem da parede de cartazes/comanda da Delícias da Cami, do mosaico da Pousada e da abertura split-editorial da Agropet Filt."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "cinematic local-narrative stage with floating real-pizza photography, a perspective poster and textured masthead",
+        "headerTreatment": "compressed paper-textured trattoria masthead with crest, chapter anchors and direct Saipos action",
+        "sectionGraph": "brand-masthead > split-poster-hero > 3d-cinematic-scene > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
+        "contentOrder": [
+          "brand-and-proposition",
+          "cinematic-scene",
+          "pizza-combos",
+          "pizza-sizes",
+          "house-story",
+          "drinks",
+          "lunch",
+          "locality",
+          "faq"
+        ],
+        "gridTopology": "three-plane 3D photographic stage, asymmetrical combo panels and horizontal pizza-size rail",
+        "mediaDistribution": "real menu photography in floating hero layer, three-plane scroll scene and product chapters; original logo; no stock imagery",
+        "backgroundRhythm": "textured cream masthead, dark poster stage, deep-green cinematic scene, warm product chapters, editorial house story, separate lunch chapter and dark local close",
+        "proofPlacement": "tenure since 2021, supplied promotional menu and verified address; no customer-rating claim",
+        "ctaDistribution": "Saipos checkout for pizza; contextual quiz for lunch and questions; shared floating CTA appears after the hero and poster leave view; permanent 0WEB side tab remains visible",
+        "navigationPattern": "compact trattoria masthead with anchors for combos, pizzas, lunch and location",
+        "motionSignature": "cinematic scroll-driven 3D parallax across three photographic planes, film grain, floating product media and tactile depth hovers",
+        "closingStructure": "local address, social profiles and factual FAQ before the shared 0WEB footer",
+        "roleGraph": [
+          "orient visitors between pizza and lunch",
+          "compare combo sizes",
+          "choose pizza checkout",
+          "understand lunch choices",
+          "confirm location",
+          "start the appropriate order funnel"
+        ],
+        "mediaCadence": [
+          "original crest",
+          "floating real pizza photograph",
+          "three-plane 3D menu scene",
+          "four combo product photos",
+          "five pizza-size photos",
+          "typographic lunch menu",
+          "locality close"
+        ],
+        "interactionLoci": [
+          "chapter anchors",
+          "Saipos checkout links",
+          "lunch quiz",
+          "floating funnel after hero CTA leaves view",
+          "share control"
+        ],
+        "decisionAidPlacement": [
+          "combo prices and contents",
+          "pizza-size piece counts",
+          "lunch prices and availability note",
+          "address and map"
+        ],
+        "densityRhythm": [
+          "cinematic brand opening",
+          "three-plane scroll scene",
+          "high-impact product comparison",
+          "spacious house story",
+          "scannable lunch menu",
+          "calm local close"
+        ],
+        "mobileCompositionStrategy": "vertical cinematic hero with floating pizza photo; stacked three-plane scene with controlled 3D depth; compact chapter cards; no horizontal overflow; reduced-motion fallback"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "Nome, endereço, marca e canais fornecidos pelo operador.",
+          "Combos, tamanhos e preços promocionais transcritos do material do cliente.",
+          "Fotos de produtos obtidas do cardápio público Saipos indicado pelo operador.",
+          "Serviços de almoço, marmitex, feijoada e buffet descritos no site complementar informado."
+        ],
+        "sources": [
+          "Briefing e materiais visuais enviados pelo operador em 16/12/2026.",
+          "https://pizzariataperavelha.saipos.com/home",
+          "https://taperavelha.startlocal.site/",
+          "https://share.google/BUPNnLoUWPcgsYWXX"
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "Tapera Velha Restaurante e Pizzaria Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "pizzaria em Fazenda Rio Grande PR",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "pizza delivery no bairro Veneza",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "marmitex no bairro Veneza Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "feijoada e buffet em Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "restaurante Rua Jorge Amado Jardim Veneza",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        }
+      ],
+      "visualQa": {
+        "status": "PASS",
+        "screenshots": {
+          "390": "tests/visual/baseline/tapera-velha-mobile.png",
+          "768": "tests/visual/baseline/tapera-velha-tablet.png",
+          "1440": "tests/visual/baseline/tapera-velha-desktop.png"
+        },
+        "reviewedAt": "2026-12-16",
+        "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; aba lateral 0WEB permanente em largura compacta e FAB oculto enquanto hero/pôster estão visíveis."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/tapera-velha-mobile.png",
+          "768": "tests/visual/baseline/tapera-velha-tablet.png",
+          "1440": "tests/visual/baseline/tapera-velha-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/tapera-velha/no-brand-390.png",
+          "1440": "docs/portfolio/qa/tapera-velha/no-brand-1440.png"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "delicias-da-cami",
+          "pousada-azul-atlantica"
+        ],
+        "reviewedAt": "2026-12-16",
+        "reviewer": "0WEB QA — ChatGPT visual review",
+        "notes": "A geometria sem marca preserva a abertura assimétrica, o pôster dominante, o trilho de tamanhos e o capítulo separado de almoço. Não colapsa na parede de pôsteres/comanda da Delícias da Cami nem no mosaico fotográfico da Pousada Azul Atlântica."
+      },
+      "blockers": [],
+      "warnings": [
+        "A disponibilidade e o preço final de cada item devem ser confirmados no checkout Saipos.",
+        "O funil de almoço prepara a mensagem para o WhatsApp; não foi enviada mensagem real de teste.",
+        "Lighthouse final e auditoria axe/E2E completos permanecem pendentes; não foram inventados scores.",
+        "Não há avaliação ou contagem pública de reviews publicada nesta versão."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-16"
     }
   }
 }

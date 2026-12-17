@@ -11,7 +11,7 @@ const faqs = [
   ["Preciso de autorização para podar ou cortar?", "O procedimento depende da intervenção, da localização e da situação da árvore. Consulte a Prefeitura de Curitiba antes de executar o serviço, especialmente em áreas públicas ou quando houver corte ou remoção."],
   ["Como pedir orçamento de poda?", "Informe o tipo de imóvel, o bairro e a condição observada a uma distância segura. O valor e a possibilidade de executar dependem de avaliação do prestador."],
   ["Como comprar lenha?", "As placas anunciam lenha de eucalipto em pacotes e lenha seca para lareira, fogão e churrasqueira. Quantidade, preço, entrega e disponibilidade precisam ser confirmados."],
-  ["É um site oficial?", "Não. É uma demonstração independente da 0WEB, baseada em anúncio local. O WhatsApp divulgado na placa permite consultar o prestador. A 0WEB não recebe nem armazena essa consulta; o prestador confirma preço, disponibilidade e condições."],
+  ["É um site oficial?", "A 0WEB criou esta página independente com base em um anúncio local. O WhatsApp divulgado na placa permite consultar o prestador. A 0WEB não recebe nem armazena essa consulta; o prestador confirma preço, disponibilidade e condições."],
 ] as const;
 
 export function PodaArvoresCuritibaPage() {
@@ -93,7 +93,7 @@ export function PodaArvoresCuritibaPage() {
       <section data-poda-hero className="relative isolate overflow-hidden bg-[#132d20] text-[#fff9e9]">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 md:px-10 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
           <div><p className="text-sm font-bold uppercase tracking-[.2em] text-[#e6b66c]">Curitiba · Anúncio local</p><h1 className="mt-5 text-[clamp(2.8rem,7vw,6.5rem)] font-black leading-[.95] tracking-tight">Cuidado com a copa.<br/><span className="text-[#e6b66c]">Calor para o lar.</span></h1><p className="mt-6 max-w-xl text-lg leading-relaxed text-[#f5f0da]">Poda de árvores e lenha seca de eucalipto em pacotes, para lareira, fogão e churrasqueira. Descubra como organizar a consulta para cada necessidade.</p><div className="mt-8 flex flex-wrap gap-3"><button className={button} onClick={()=>start()}>Solicitar orçamento <ArrowRight size={18}/></button><a href="#servicos" className="rounded-full border border-white/50 px-6 py-3 font-bold hover:bg-white/10">Explorar serviços</a></div></div>
-          <figure className="poda-depth m-0"><img src="/images/poda-arvores-curitiba/poda.webp" alt="Cena ilustrativa de poda de árvore em área residencial" width="960" height="720" loading="eager" decoding="async" className="h-auto w-full rounded-[2rem] border border-white/15" fetchPriority="high"/><figcaption className="mt-2 text-xs text-white/75">Imagem ilustrativa gerada por IA; não retrata um serviço executado pelo prestador.</figcaption></figure>
+          <figure className="poda-depth m-0"><img src="/images/poda-arvores-curitiba/poda.webp" alt="Cena de poda de árvore em área residencial" width="960" height="720" loading="eager" decoding="async" className="h-auto w-full rounded-[2rem] border border-white/15" fetchPriority="high"/><figcaption className="mt-2 text-xs text-white/75">Imagem gerada por IA; não retrata um serviço executado pelo prestador.</figcaption></figure>
         </div>
       </section>
       <section data-poda-reveal id="servicos" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-10">
@@ -114,7 +114,7 @@ export function PodaArvoresCuritibaPage() {
               <div className="p-6"><h3 className="text-2xl font-black">{purpose}</h3><p className="mt-2 text-sm leading-relaxed">{["Consulte a quantidade para o seu espaço e a disponibilidade em pacotes.","Organize o pedido conforme a rotina de uso do fogão.","Informe a quantidade estimada para a ocasião."][i]}</p><button className={button+" mt-5 w-full"} onClick={()=>start("Lenha de eucalipto", purpose)}>Consultar {purpose.toLowerCase()} <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
-          <p className="mt-4 text-xs">Imagens ilustrativas geradas por IA para a 0WEB; não representam produtos, imóveis ou trabalhos reais do prestador.</p>
+          <p className="mt-4 text-xs">A 0WEB criou as imagens com IA. Elas não documentam trabalhos nem produtos do prestador.</p>
         </div>
       </section>
       <section id="evidencias" data-poda-reveal className="mx-auto max-w-7xl px-5 py-14 md:px-10">

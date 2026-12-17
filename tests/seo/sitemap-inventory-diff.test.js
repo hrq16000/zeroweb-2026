@@ -43,6 +43,33 @@ describe("inventario sitemap de producao vs preview", () => {
     expect(report.hardProblems).toEqual([]);
   });
 
+  it("aceita somente a URL explicitamente noindex,follow retirada do sitemap", () => {
+    const before = urls(["/", "/privacidade", "/portfolio/centro-mega"]);
+    const after = urls(["/", "/portfolio/centro-mega"]);
+    const report = classifySitemapInventoryDelta(before, after, {
+      intentionalNoindexRoutes: ["/privacidade"],
+    });
+    expect(report.resolvedNoindex).toEqual(["/privacidade"]);
+    expect(report.missingProtected).toEqual([]);
+    expect(report.hardProblems).toEqual([]);
+  });
+
+  it("bloqueia rota não allowlisted e rota noindex que continua no sitemap", () => {
+    const before = urls(["/", "/privacidade", "/termos"]);
+    const after = urls(["/", "/termos"]);
+    const unapproved = classifySitemapInventoryDelta(before, after);
+    expect(unapproved.missingProtected).toEqual(["/privacidade"]);
+    expect(unapproved.hardProblems).toHaveLength(1);
+
+    const stillPublished = classifySitemapInventoryDelta(before, before, {
+      intentionalNoindexRoutes: ["/privacidade"],
+    });
+    expect(stillPublished.noindexStillPublished).toEqual(["/privacidade"]);
+    expect(stillPublished.hardProblems).toContain(
+      "URL noindex ainda presente no sitemap do preview: /privacidade",
+    );
+  });
+
   it("não aceita redirect editorial sem destino ainda publicado", () => {
     const report = classifySitemapInventoryDelta(
       urls(["/servicos", "/blog/seo"]),

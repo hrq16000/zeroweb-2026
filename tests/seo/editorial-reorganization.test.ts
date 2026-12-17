@@ -10,6 +10,10 @@ const footer = read("../../src/components/site/Footer.tsx");
 const serviceRoute = read("../../src/routes/servicos.$slug.tsx");
 const articleRoute = read("../../src/routes/blog.$slug.tsx");
 const serviceKnowledge = read("../../src/components/site/ServiceKnowledge.tsx");
+const blogCards = read("../../src/components/site/Blog.tsx");
+const skyscraperRoute = read("../../src/routes/blog-skyscraper.$slug.tsx");
+const skyscraperCalendar = read("../../src/lib/skyscraper-calendar.ts");
+const skyscraperRenderer = read("../../src/lib/skyscraper-render.ts");
 const legacyEditorialRoutes = [
   read("../../src/routes/blog.index.tsx"),
   read("../../src/routes/blog.automacao.tsx"),
@@ -29,6 +33,9 @@ const legacyEditorialRoutes = [
 ];
 const sitemapIndex = read("../../src/routes/sitemap[.]xml.ts");
 const sitemapPages = read("../../src/routes/sitemap-pages[.]xml.ts");
+const sitemapServices = read("../../src/routes/sitemap-services[.]xml.ts");
+const blogContent = read("../../src/components/site/BlogContent.tsx");
+const markdownParser = read("../../src/lib/blog-markdown.ts");
 const retiredSitemaps = [
   read("../../src/routes/sitemap-blog[.]xml.ts"),
   read("../../src/routes/sitemap-editorial[.]xml.ts"),
@@ -37,19 +44,31 @@ const retiredSitemaps = [
 ];
 
 describe("0WEB editorial information architecture R1", () => {
-  test("all 30 editorial records belong to a canonical service page", () => {
+  test("32 editorial records resolve to 22 canonical guides and 10 legacy aliases", () => {
     const postSource = blogData.slice(blogData.indexOf("export const posts: BlogPost[]"));
     const blocks = [...postSource.matchAll(/^  \{\n([\s\S]*?)^  \},/gm)].map((match) => match[1] ?? "");
     const serviceSlugs = new Set([...servicesData.matchAll(/^  "([^"]+)": \{/gm)].map((match) => match[1]));
-    const unmapped = blocks.filter((block) => !/relatedServiceSlug:\s*"[^"]+"/.test(block));
+    const aliases = blocks.filter((item) => /canonicalSlug:\s*"[^"]+"/.test(item));
+    const canonical = blocks.filter((item) => !/canonicalSlug:\s*"[^"]+"/.test(item));
+    const unmapped = blocks.filter((item) => !/relatedServiceSlug:\s*"[^"]+"/.test(item));
     const invalid = blocks
-      .map((block) => block.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
+      .map((item) => item.match(/relatedServiceSlug:\s*"([^"]+)"/)?.[1] ?? "")
       .filter((service) => service && !serviceSlugs.has(service));
-    expect(blocks).toHaveLength(30);
+    const canonicalSlugs = new Set(canonical.map((item) => item.match(/slug:\s*"([^"]+)"/)?.[1] ?? ""));
+    const invalidAliases = aliases
+      .map((item) => item.match(/canonicalSlug:\s*"([^"]+)"/)?.[1] ?? "")
+      .filter((target) => !canonicalSlugs.has(target));
+    const contentRecords = blocks.filter((item) => /^\s*content:/m.test(item));
+    const emptyContentRecords = blocks.filter((item) => /^\s*content:\s*""\s*,/m.test(item));
+    expect(blocks).toHaveLength(32);
+    expect(canonical).toHaveLength(22);
+    expect(aliases).toHaveLength(10);
     expect(unmapped).toEqual([]);
     expect(invalid).toEqual([]);
+    expect(invalidAliases).toEqual([]);
+    expect(contentRecords).toHaveLength(32);
+    expect(emptyContentRecords).toEqual([]);
   });
-
   test("Blog is absent from desktop, mobile and footer navigation", () => {
     expect(header).not.toContain('to: "/blog"');
     expect(footer).not.toContain('to: "/blog"');
@@ -60,6 +79,26 @@ describe("0WEB editorial information architecture R1", () => {
     expect(serviceRoute).toContain("<ServiceKnowledge serviceSlug={slug} />");
     expect(articleRoute).toContain("const anchor = post.relatedServiceSlug ? `#guia-${post.slug}` : \"\";");
     expect(articleRoute).toContain("href: `${target}${location.searchStr}${anchor}`");
+    expect(articleRoute).toContain("statusCode: 301");
+  });
+
+  test("public editorial discovery surfaces use canonical records and preserve legacy aliases", () => {
+    expect(blogData).toContain("const canonicalRecords = posts.filter((post) => !post.canonicalSlug)");
+    expect(blogData).toContain("const legacyPosts = posts.filter((legacy) => legacy.canonicalSlug === post.slug)");
+    expect(blogData).toContain("Conteúdo histórico preservado");
+    expect(blogData).toContain("legacy.content");
+    expect(blogData).toContain("legacy.faq ?? []");
+    expect(articleRoute).toContain("getCanonicalPost(params.slug)");
+    expect(serviceKnowledge).toContain("canonicalPosts.filter");
+    expect(blogCards).toContain("canonicalPosts.slice(0, 6)");
+    expect(blogCards).toContain('to="/servicos/$slug"');
+    expect(blogCards).toContain("params={{ slug: p.relatedServiceSlug! }}");
+    expect(blogCards).toContain("hash={`guia-${p.slug}`}");
+    expect(blogCards).not.toContain('to="/blog"');
+    expect(blogCards).not.toContain('to="/blog/$slug"');
+    expect(blogCards).toContain("Ver todos os serviços e guias");
+    expect(sitemapServices).toContain("canonicalPosts");
+    expect(articleRoute).toContain("location.searchStr");
     expect(articleRoute).toContain("statusCode: 301");
   });
 
@@ -75,6 +114,36 @@ describe("0WEB editorial information architecture R1", () => {
     expect(serviceKnowledge).toContain("post.landingLink &&");
     expect(serviceKnowledge).toContain("post.landingLink.path");
     expect(serviceKnowledge).toContain("Ver a página e fazer o diagnóstico");
+  });
+
+  test("editorial knowledge is rendered as semantic headings, lists and working contextual links", () => {
+    expect(blogContent).toContain("parseBlogMarkdown");
+    expect(blogContent).toContain("normalizeEditorialHref");
+    expect(blogContent).toContain("resolveEditorialContactIntent(href, context)");
+    expect(blogContent).toContain("<FunnelCTAButton");
+    expect(markdownParser).toContain('params.set("pagePath", context.pagePath)');
+    expect(markdownParser).toContain('type: "heading"');
+    expect(markdownParser).toContain('type: "unordered-list"');
+    expect(markdownParser).toContain('type: "table"');
+    expect(markdownParser).toContain('type: "link"');
+    expect(serviceKnowledge).toContain('data-testid="service-knowledge-index"');
+    expect(serviceKnowledge).toContain('data-testid="editorial-related-links"');
+    expect(serviceKnowledge).toContain("<h3");
+  });
+
+  test("Skyscraper blueprints redirect to the relevant knowledge section but are not promoted as finished articles", () => {
+    expect(skyscraperCalendar).toContain("export const SKYSCRAPER_CALENDAR");
+    expect(skyscraperRoute).toContain("hasIntegratedKnowledge");
+    expect(skyscraperRoute).toContain("#conhecimento-integrado");
+    expect(skyscraperRenderer).toContain("Editar com dados reais antes de publicar");
+    expect(skyscraperRenderer).toContain("Estrutura sugerida");
+  });
+
+  test("canonical editorial owner services are included in the service sitemap", () => {
+    expect(sitemapServices).toContain("relatedServiceSlug");
+    expect(sitemapServices).toContain("editorialOwnerSlugs");
+    expect(sitemapServices).toContain("selectEditorialServiceSitemapSlugs");
+    expect(sitemapServices).toContain("solutionSitemapSlugs: nav.solutionsSitemap");
   });
 
   test("the sitemap index no longer advertises editorial-only sitemaps", () => {

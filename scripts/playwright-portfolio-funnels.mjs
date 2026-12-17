@@ -135,7 +135,14 @@ async function runTarget(target, viewport) {
     if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
   }
   const id = `${target.slug} [${viewport.name}]`;
-  const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    extraHTTPHeaders: target.slug === "delicias-da-cami" ? {
+      "x-vercel-ip-country": "BR",
+      "x-vercel-ip-country-region": "PR",
+      "x-vercel-ip-city": "Curitiba",
+    } : undefined,
+  });
   const page = await context.newPage();
   const serverErrors = [];
   const submittedKeys = [];
@@ -430,7 +437,21 @@ async function runTarget(target, viewport) {
       }
       await order.getByRole("button", { name: "Continuar", exact: true }).click();
       await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
-      await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      if (target.slug === "delicias-da-cami") {
+        await order.getByLabel(/Tele-entrega/i).check();
+        const locality = order.locator("#dc-city-uf");
+        await locality.waitFor({ state: "visible" });
+        await page.waitForFunction(
+          (input) => input.value === "Curitiba/PR",
+          await locality.elementHandle(),
+          { timeout: 12000 },
+        );
+        await order.getByLabel(/^Rua \/ avenida$/i).fill("Rua das Flores");
+        await order.getByLabel(/^Número$/i).fill("100");
+        await order.getByLabel(/^Bairro$/i).fill("Centro");
+      } else {
+        await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      }
       await order.getByRole("button", { name: /Revisar (?:pedido|encomenda)/i }).click();
       const send = order.getByRole("button", { name: /Enviar (?:pedido|encomenda) pelo WhatsApp/i });
       if (!(await send.isDisabled()) || !(await order.innerText()).includes(expectedSubtotal)) {
@@ -479,6 +500,31 @@ async function runTarget(target, viewport) {
       return;
     }
 
+    // Premium 360 pilot: same global scroll lifecycle as JKL Decor.
+    const isBrunaPilot = target.slug === "bruna-oliveira-studio-de-beleza";
+    const brunaCentral = page.locator("[data-bruna-persistent-conversion] [data-blueprint-floating-cta]");
+    if (isBrunaPilot) {
+      const scrollTo = (position) => page.evaluate((value) => {
+        window.scrollTo({ top: value === "footer" ? document.documentElement.scrollHeight : value === "middle" ? window.innerHeight : 0, behavior: "instant" });
+      }, position);
+      await scrollTo("top");
+      if (viewport.width >= 1100) {
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="hidden"]').waitFor({ state: "attached", timeout: 5000 });
+        if (await brunaCentral.getAttribute("inert") === null) throw new Error("CTA central ativo antes da rolagem");
+        await scrollTo("middle");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="visible"]').waitFor({ state: "visible", timeout: 5000 });
+        await scrollTo("footer");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="hidden"]').waitFor({ state: "attached", timeout: 5000 });
+        if (await brunaCentral.getAttribute("inert") === null) throw new Error("CTA central oculto ainda permite foco");
+        await scrollTo("middle");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="visible"]').waitFor({ state: "visible", timeout: 5000 });
+      } else {
+        await scrollTo("middle");
+        if (await brunaCentral.isVisible()) throw new Error("CTA central duplicado no mobile");
+      }
+      await dismissOverlays();
+    }
+
     const ctas = page.locator('[data-funnel-cta="portfolio"]');
     const ctaCount = await ctas.count();
     if (ctaCount === 0) {
@@ -500,13 +546,18 @@ async function runTarget(target, viewport) {
       : page.locator('[role=dialog][aria-labelledby="portfolio-cta-quiz-title"]').last();
     let opened = false;
     for (let attempt = 0; attempt < 3 && !opened; attempt += 1) {
-      const trigger = ctas.nth(Math.max(ctaCount - 1 - attempt, 0));
+      const trigger = isBrunaPilot && viewport.width >= 1100 && attempt === 0
+        ? brunaCentral.locator('[data-funnel-cta="portfolio"]')
+        : ctas.nth(Math.max(ctaCount - 1 - attempt, 0));
       await trigger.scrollIntoViewIfNeeded().catch(() => {});
       await trigger.click({ timeout: 8000 }).catch(() => {});
       opened = await dialog
         .waitFor({ state: "visible", timeout: 5000 })
         .then(() => true)
         .catch(() => false);
+      if (!opened && isBrunaPilot && viewport.width >= 1100 && attempt === 0) {
+        throw new Error("CTA central da Bruna não abriu seu próprio funil");
+      }
       if (!opened) await dismissOverlays();
     }
     if (!opened) {

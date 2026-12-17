@@ -17,6 +17,19 @@ describe("indexability diff policy", () => {
     expect(delta.schemaDelta).toBe(-1);
   });
 
+  it("aceita apenas a retirada explícita de /privacidade como noindex,follow", () => {
+    const before = { ...base, route: "/privacidade", canonical: null };
+    const after = { ...before, noindex: true, problems: ["noindex"] };
+    const allowed = { beforeInSitemap: true, afterInSitemap: false, allowIntentionalNoindex: true };
+    expect(classifyIndexabilityDelta(before, after, allowed).hard).toBe(false);
+    expect(classifyIndexabilityDelta(before, after, allowed).reason).toContain("noindex,follow intencional");
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, allowIntentionalNoindex: false }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, { ...after, nofollow: true }, allowed).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, { ...after, status: 404 }, allowed).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, afterInSitemap: true }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, beforeInSitemap: false }).hard).toBe(true);
+  });
+
   it("bloqueia status, canonical, noindex, nofollow e sitemap", () => {
     expect(classifyIndexabilityDelta(base, { ...base, status: 500 }).hard).toBe(true);
     expect(classifyIndexabilityDelta(base, { ...base, canonical: null }).hard).toBe(true);

@@ -17,6 +17,7 @@ export type PortfolioSitemapOverride = {
   updated_at?: string | null;
   /** "managed" = projeto criado pelo painel, sem entrada no catálogo versionado. */
   project_kind?: string | null;
+  reference_visible?: boolean | null;
 };
 
 type CatalogItem = {
@@ -24,6 +25,7 @@ type CatalogItem = {
   status?: string;
   live?: boolean;
   indexable?: boolean;
+  referenceVisible?: boolean;
 };
 
 /**
@@ -44,6 +46,7 @@ export function normalizePortfolioSitemapOverride(
     published: Boolean(row.published) && !["draft", "imported", "archived"].includes(lifecycle),
     updated_at: row.updated_at,
     project_kind: row.project_kind,
+    reference_visible: typeof row.reference_visible === "boolean" ? row.reference_visible : undefined,
   };
 }
 
@@ -64,7 +67,7 @@ export function buildApprovedPortfolioEntries(
   // Projetos criados pelo painel não existem no catálogo versionado: entram no
   // sitemap apenas enquanto estiverem publicados, e saem ao serem arquivados.
   const managedSlugs = overrides
-    .filter((item) => (item as { project_kind?: string }).project_kind === "managed" && item.published)
+    .filter((item) => (item as { project_kind?: string }).project_kind === "managed" && item.published && item.reference_visible !== false)
     .map((item) => item.slug);
 
   const slugs = [...new Set([...knownSlugs, ...managedSlugs])].filter((slug) => {
@@ -72,10 +75,12 @@ export function buildApprovedPortfolioEntries(
     const site = PORTFOLIO_PROTOTYPES.find((candidate) => candidate.slug === slug);
     const override = runtime.get(slug);
     if (!item && !site) return Boolean(override?.published);
+    const referenceVisible = override?.reference_visible ?? item?.referenceVisible ?? true;
+    if (!referenceVisible) return false;
     // Autorização editorial explícita não depende do estado comercial do banco.
-    if (item && isPublicPortfolioDemo(item)) return true;
+    if (item && isPublicPortfolioDemo({ ...item, referenceVisible })) return true;
     const approved = item
-      ? isPublicPortfolioCatalogItem(item)
+      ? isPublicPortfolioCatalogItem({ ...item, referenceVisible })
       : Boolean(site?.indexable);
     return approved && (!override || override.published);
   });
@@ -112,10 +117,13 @@ export function buildApprovedPortfolioEntries(
 export async function getPublishedPortfolioOverrides(): Promise<PortfolioSitemapOverride[]> {
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await (supabaseAdmin as any)
-      .from("portfolio_client_settings")
-      .select("slug,published,updated_at,project_kind,lifecycle_status")
-      .limit(1000);
+    const fields = "slug,published,updated_at,project_kind,lifecycle_status";
+    const load = (columns: string) => (supabaseAdmin as any)
+      .from("portfolio_client_settings").select(columns).limit(1000);
+    const result = await load(fields + ",reference_visible");
+    const { data, error } = result.error?.message.includes("reference_visible")
+      ? await load(fields)
+      : result;
     if (error) throw new Error(error.message);
     return ((data ?? []) as PortfolioSitemapSettingsRow[]).map(normalizePortfolioSitemapOverride);
   } catch (error) {

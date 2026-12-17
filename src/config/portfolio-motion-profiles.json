@@ -1642,20 +1642,38 @@
       "narrative": "A vista do mar abre a história, seguida de acomodações, café, galeria e condições para pets."
     },
     "delicias-da-cami": {
-      "intensity": "EXPRESSIVE",
-      "personality": "Vitrine noturna festiva, acolhedora e artesanal",
-      "entrance": "Revelação curta do cartaz principal e entrada escalonada das prateleiras, sem esconder conteúdo",
-      "scroll": "Reveals pontuais por IntersectionObserver; sem parallax obrigatório",
-      "hover": "Elevação discreta e realce de borda nos cartões; nenhuma ação depende de hover",
-      "typography": "Títulos de alto impacto com corpo simples, legível e contraste forte",
-      "media": "Cinco artes originais preservadas em molduras independentes; capa vetorial editorial sem preço/contato",
-      "transitions": "CSS transform/opacity de curta duração; controles com feedback de quantidade e estado",
+      "intensity": "BALANCED",
+      "personality": "Vitrine de confeitaria leve, acolhedora e festiva",
+      "entrance": "Abertura imediata do conteúdo; marca e cartaz principal sem animação cinematográfica",
+      "scroll": "Navegação natural, sem parallax e sem reveals obrigatórios",
+      "hover": "Elevação curta dos cartões e realce de borda; ações sempre visíveis sem hover",
+      "typography": "Títulos expressivos com corpo de leitura confortável e contraste alto",
+      "media": "Cinco artes originais preservadas; lockup vetorial complementar e capa editorial",
+      "transitions": "Microinterações rápidas em filtros, quantidades, botões e comanda",
       "signatureEffects": [
-        "Parede de cartazes com revelação escalonada",
-        "Realce dourado/rosa contextual nos combos",
-        "Feedback imediato de quantidade e subtotal da comanda"
+        "Símbolo de confeitaria integrado ao lettering original",
+        "Catálogo de combos com filtros simples",
+        "Comanda flutuante com subtotal em tempo real"
       ],
-      "reducedMotionStrategy": "prefers-reduced-motion desativa marquee e reveals, mantém conteúdo visível e transições praticamente nulas"
+      "reducedMotionStrategy": "prefers-reduced-motion remove transições; conteúdo e controles permanecem imediatamente visíveis"
+    },
+    "tapera-velha": {
+      "intensity": "IMMERSIVE",
+      "preset": "CINEMATIC",
+      "heroMotion": "layered",
+      "sectionReveal": "mask",
+      "imageReveal": "clip",
+      "textReveal": "line",
+      "iconMotion": "pop",
+      "hoverBehavior": "depth",
+      "depthBehavior": "crossing",
+      "scrollBehavior": "progress",
+      "staggerPattern": "diagonal",
+      "reducedMotionFallback": "opacityOnly",
+      "desktopBehavior": "Abertura em camadas com fotografia real flutuante, textura de filme, poster em perspectiva, cena editorial 3D e planos com parallax guiado pelo scroll; capítulos com profundidade e movimento coreografado.",
+      "tabletBehavior": "Cena 3D preserva três planos e paralaxe com profundidade reduzida; texto fica fora das áreas de sobreposição; navegação e CTAs permanecem acessíveis.",
+      "mobileBehavior": "Composição vertical própria, planos fotográficos em 3D com deslocamento contido, sem dependência de hover, sem overflow horizontal e com reduced-motion respeitado.",
+      "wave": "ONDA_2"
     }
   },
   "decisions": {
@@ -2203,6 +2221,6 @@
       "accessibilityNotes": "reduced motion preserva toda a informação e retira hover transform.",
       "originalityNotes": "Matriz industrial 01–04 diverge da Oficina Moreira e demais assistências."
     },
-    "delicias-da-cami": "Perfil EXPRESSIVE/CINEMATIC autoral para confeitaria de encomendas: cartaz editorial, parede de artes originais, prateleiras filtráveis e comanda persistente. Sem animação bloqueante; reduced-motion explícito."
+    "delicias-da-cami": "Perfil BALANCED para catálogo de confeitaria: identidade gráfica calorosa, cartões táteis e comanda clara. Sem reveals cinematográficos, parallax ou marquee."
   }
 }

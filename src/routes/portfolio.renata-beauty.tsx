@@ -29,7 +29,7 @@ export const Route = createFileRoute("/portfolio/renata-beauty")({
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: SOCIAL_IMAGE },
     ],
-    links: [{ rel: "canonical", href: URL }, { rel: "icon", type: "image/webp", href: ICON }],
+    links: [{ rel: "canonical", href: URL }, { rel: "preload", as: "image", href: "/images/renata-beauty/hero.webp", fetchPriority: "high" }, { rel: "icon", type: "image/webp", href: ICON }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": URL, url: URL, name: TITLE, description: DESC, image: SOCIAL_IMAGE, inLanguage: "pt-BR", about: { "@type": "BeautySalon", name: "Renata Beauty Studio" } }),

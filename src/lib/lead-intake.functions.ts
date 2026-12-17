@@ -1,3 +1,4 @@
+import { isPortfolioInformationOnly } from "@/lib/portfolio-funnel-authorization";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
@@ -142,6 +143,9 @@ async function persistPublicLead(data: PublicLeadInput) {
 export const submitPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    if (data.source?.startsWith("portfolio:") && isPortfolioInformationOnly(data.source.slice("portfolio:".length))) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
     // The shared persistence helper writes through the server-only supabaseAdmin client.
     return persistPublicLead(data);
   });
@@ -353,6 +357,9 @@ export const getInfinitoSpaWhatsAppAvailability = createServerFn({ method: "GET"
 export const submitInfinitoSpaPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly("infinito-spa")) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
     if (data.source !== "portfolio:infinito-spa") {
       return { ok: false as const, reason: "invalid_source" as const };
     }
