@@ -100,6 +100,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         return routeId === "/servicos/" || routeId === "/servicos/gestao-redes-sociais";
       }) ||
       (Boolean(serviceSlugMatch) && ["criacao-de-sites", "landing-pages", "seo", "marketing-digital", "automacao-com-ia"].includes(serviceSlug));
+    // These showcases use their own styles/fallback stack for the first frame.
+    // Keep all app/route CSS synchronous; defer only the shared external font stylesheet.
+    const portfolioSlugsWithDeferredFonts = ["renata-beauty", "tapera-velha"];
+    const isPortfolioPerfRoute = matches.some(({ routeId, params }) => {
+      const id = String(routeId);
+      return portfolioSlugsWithDeferredFonts.some((slug) => id === "/portfolio/" + slug) ||
+        (id === "/portfolio/$slug" &&
+          portfolioSlugsWithDeferredFonts.includes(String((params as { slug?: string }).slug ?? "")));
+    });
+    const deferSharedFontCss = isPwe || isServicePerfRoute || isPortfolioPerfRoute;
     return ({
     meta: [
       { charSet: "utf-8" },
@@ -129,12 +139,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
-        ...((isPwe || isServicePerfRoute) ? { media: "print", id: "0web-fonts" } : {}),
+        ...(deferSharedFontCss ? { media: "print", id: "0web-fonts" } : {}),
       },
     ],
     scripts: [
       { children: HYDRATION_GUARD_SCRIPT },
-      ...((isPwe || isServicePerfRoute) ? [{
+      ...(deferSharedFontCss ? [{
         children: `(() => { const link = document.getElementById("0web-fonts"); if (!link) return; const activate = () => { link.media = "all"; }; if (document.readyState === "complete") activate(); else window.addEventListener("load", activate, { once: true }); })();`,
       }] : []),
       ...(!isPwe ? [{ children: FUNNEL_EARLY_CLICK_SCRIPT }] : []),

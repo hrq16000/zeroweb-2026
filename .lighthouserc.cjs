@@ -153,6 +153,15 @@ const baselineAssertions = {
   "uses-long-cache-ttl": ["warn", { maxNumericValue: 200000 }],
 };
 
+// Ecommerce On is reachable but deliberately omitted from the reference shelf and
+// sitemap (covered by portfolio-sitemap.test.ts). Keep collecting Lighthouse for
+// it; only its aggregate SEO grade is advisory. All individual audits still run.
+const hiddenReferencePath = "/portfolio/ecommerce-on";
+const isHiddenReference = portfolioCatalog.some(({ slug, referenceVisible }) =>
+  slug === "ecommerce-on" && referenceVisible === false);
+const hiddenReferenceSuffix = hiddenReferencePath + "/?(?:[?#]|$)";
+const auditsHiddenReference = isHiddenReference && portfolioUrls.some((url) => new URL(url).pathname === hiddenReferencePath);
+
 module.exports = {
   ci: {
     collect: {
@@ -181,6 +190,14 @@ module.exports = {
         // Tighten only the acquisition landing; retain every existing assertion on all eight routes.
         { matchingUrlPattern: "^https?://[^/]+/presenca-web-essencial(?:[/?#]|$)", assertions: {
           "total-blocking-time": ["error", { maxNumericValue: 150 }],
+        } },
+      ],
+    } : auditsHiddenReference && !PREVIEW_ONLY && !DEMO_ONLY ? {
+      assertMatrix: [
+        { matchingUrlPattern: "^https?://[^/?#]+(?=/)(?!" + hiddenReferenceSuffix + ")", assertions: baselineAssertions },
+        { matchingUrlPattern: "^https?://[^/?#]+" + hiddenReferenceSuffix, assertions: {
+          ...baselineAssertions,
+          "categories:seo": ["warn", { minScore: 0.95 }],
         } },
       ],
     } : { assertions: baselineAssertions },
