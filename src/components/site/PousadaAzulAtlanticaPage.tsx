@@ -1,3 +1,4 @@
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -91,6 +92,8 @@ function BookingModal({ onClose }: { onClose: () => void }) {
   const [protocol,setProtocol]=useState("");
   const dialog=useRef<HTMLDivElement>(null);
   const submitPortfolio=useFunnelBooking();
+  const {location}=useGeoLocation();
+  const [reviewLocation,setReviewLocation]=useState("");
 
   useEffect(()=>{
     setMinDate(localDate());
@@ -117,7 +120,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     if(step===2&&!draft.name.trim())return "Informe seu nome para identificar a solicitação.";
     return "";
   };
-  const next=()=>{const message=validate();if(message){setError(message);return;}setError("");setStep(s=>Math.min(3,s+1));};
+  const next=()=>{const message=validate();if(message){setError(message);return;}setError("");if(step===2)setReviewLocation(location?location.city+"/"+location.state:"");setStep(s=>Math.min(3,s+1));};
   const back=()=>{setError("");setStep(s=>Math.max(0,s-1));};
   const send=async()=>{
     const message=validate();if(message){setError(message);return;}
@@ -131,6 +134,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
       const result=await submitPortfolio({data:{
         reviewConfirmed:step===3,clientKey:"pousada-azul-atlantica",studioName:"Pousada Azul Atlântica",recipientName:"equipe da pousada",
         mode:"booking",proposalKind:"service",contactName:draft.name.trim(),pageUrl:window.location.href,
+        ...(reviewLocation?{previewLocation:reviewLocation}:{}),
         answers:{service:"Consulta de hospedagem na Pousada Azul Atlântica",experience:guests+" | Pet: "+(draft.pets?"Sim":"Não"),period,timing:"Consultar disponibilidade e valores para o período informado",note:notes},
         orderContext:{order_items:"Hospedagem na Pousada Azul Atlântica — "+guests,fulfillment:period,customer_note:notes}
       }});
@@ -159,7 +163,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <p className="paa-hint">A quantidade final depende da acomodação disponível e será confirmada no atendimento.</p>
         </div>:null}
         {step===2?<div className="paa-fields"><label>Seu nome<input autoComplete="name" maxLength={120} value={draft.name} onChange={e=>update({name:e.target.value})} placeholder="Como podemos chamar você?"/></label><label>Alguma observação? <small>Opcional</small><textarea rows={3} maxLength={1000} value={draft.notes} onChange={e=>update({notes:e.target.value})} placeholder="Idades das crianças, preferências ou dúvidas..."/></label></div>:null}
-        {step===3?<div className="paa-review"><div><span>Período</span><strong>{formatDate(draft.checkIn)} — {formatDate(draft.checkOut)}</strong><small>{nights} {nights===1?"diária":"diárias"}</small></div><div><span>Hóspedes</span><strong>{draft.adults} adultos · {draft.children} crianças</strong><small>{draft.adults+draft.children} pessoa(s)</small></div><div><span>Pet</span><strong>{draft.pets?"Sim":"Não"}</strong><small>{draft.pets?(draft.petDetails||"Detalhes a combinar"):"Sem pet nesta viagem"}</small></div><div><span>Solicitante</span><strong>{draft.name}</strong><small>{draft.notes||"Sem observações adicionais"}</small></div><p>Ao enviar, a solicitação será registrada e o WhatsApp poderá abrir com os dados organizados. Nenhum pagamento ou reserva será confirmado automaticamente.</p></div>:null}
+        {step===3?<div className="paa-review"><div><span>Período</span><strong>{formatDate(draft.checkIn)} — {formatDate(draft.checkOut)}</strong><small>{nights} {nights===1?"diária":"diárias"}</small></div><div><span>Hóspedes</span><strong>{draft.adults} adultos · {draft.children} crianças</strong><small>{draft.adults+draft.children} pessoa(s)</small></div><div><span>Pet</span><strong>{draft.pets?"Sim":"Não"}</strong><small>{draft.pets?(draft.petDetails||"Detalhes a combinar"):"Sem pet nesta viagem"}</small></div><div><span>Solicitante</span><strong>{draft.name}</strong><small>{draft.notes||"Sem observações adicionais"}</small></div>{reviewLocation?<p>📍 Sou de {reviewLocation}.</p>:null}<p>Ao enviar, a solicitação será registrada e o WhatsApp poderá abrir com os dados organizados. Nenhum pagamento ou reserva será confirmado automaticamente.</p></div>:null}
         {error?<p className="paa-error" role="alert">{error}</p>:null}
         <div className="paa-modal-actions">{step>0?<button className="paa-btn paa-btn-quiet" onClick={back}><ChevronLeft size={17}/> Voltar</button>:<button className="paa-btn paa-btn-quiet" onClick={onClose}>Cancelar</button>}{step<3?<button className="paa-btn paa-btn-primary" onClick={next}>Continuar <ArrowRight size={17}/></button>:<button className="paa-btn paa-btn-primary" onClick={send} disabled={busy}>{busy?"Registrando solicitação...":"Enviar consulta pelo WhatsApp"} <ArrowRight size={17}/></button>}</div>
       </>}
