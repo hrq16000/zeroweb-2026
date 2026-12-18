@@ -6,7 +6,7 @@
 @font-face{font-family:"Tapera Editorial";font-style:italic;font-weight:500 600;font-display:optional;src:url("/fonts/tapera-velha/playfair-latin-italic-500-600.woff2") format("woff2")}
 .tv-page{--tv-ink:#15120f;--tv-night:#100f0d;--tv-panel:#1c1814;--tv-cream:#f0e5d2;--tv-paper:#f8f1e6;--tv-copper:#d9792e;--tv-amber:#f2a12a;--tv-muted:#b8a891;--tv-line:rgba(222,132,54,.34);width:100%;overflow:clip;color:var(--tv-paper);background:radial-gradient(circle at 12% 6%,rgba(215,112,38,.13),transparent 28rem),radial-gradient(circle at 88% 32%,rgba(215,112,38,.08),transparent 30rem),linear-gradient(180deg,#100f0d 0%,#1b1712 56%,#100f0d 100%);font-family:"Tapera Text",Arial,sans-serif}
 .tv-page *{box-sizing:border-box}.tv-page a{color:inherit;text-decoration:none}.tv-page img{display:block;max-width:100%}.tv-page a:focus-visible,.tv-page summary:focus-visible{outline:2px solid var(--tv-amber);outline-offset:4px}
-.tv-header{position:sticky;z-index:40;top:0;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:82px;padding:.8rem clamp(1rem,4vw,4rem);border-bottom:1px solid rgba(217,121,46,.3);background:rgba(16,15,13,.92);backdrop-filter:blur(18px)}
+.tv-header{position:sticky;z-index:40;top:0;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:82px;padding:.8rem clamp(1rem,4vw,4rem);border-bottom:1px solid rgba(217,121,46,.3);background:rgba(16,15,13,.98)}
 .tv-brand{display:inline-flex;align-items:center;gap:.75rem;min-width:0}.tv-brand img{width:54px;height:54px;border-radius:50%;object-fit:cover}.tv-brand-wordmark{display:grid;gap:.12rem}.tv-brand-wordmark strong{color:var(--tv-cream);font-family:"Tapera Editorial",Georgia,"Times New Roman",serif;font-size:1.2rem;letter-spacing:-.03em}.tv-brand-wordmark small{color:var(--tv-amber);font-family:"Tapera Labels","Arial Narrow",Arial,sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase}
 .tv-nav{display:flex;align-items:center;gap:clamp(1rem,2.3vw,2.3rem)}.tv-nav a{color:rgba(248,241,230,.72);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.tv-nav a:hover{color:var(--tv-amber)}
 .tv-header-order{display:inline-flex;align-items:center;gap:.55rem;padding:.78rem 1.1rem;border:1px solid var(--tv-copper);border-radius:2px;color:var(--tv-cream);font-family:"Tapera Labels","Arial Narrow",Arial,sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:all .2s}.tv-header-order:hover{transform:translateY(-2px);background:var(--tv-copper);color:var(--tv-ink)}
@@ -83,7 +83,7 @@
 
 /* 0WEB Cinematic Motion 360° — composição autoral Tapera Velha */
 .tv-page-cinematic{position:relative;isolation:isolate;scroll-behavior:smooth;background-image:radial-gradient(circle at 12% 6%,rgba(215,112,38,.16),transparent 28rem),radial-gradient(circle at 88% 32%,rgba(40,68,56,.16),transparent 32rem),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),linear-gradient(180deg,#100f0d 0%,#1b1712 56%,#100f0d 100%)}
-.tv-film-grain{position:fixed;z-index:90;inset:0;pointer-events:none;opacity:.055;background-image:radial-gradient(rgba(255,245,224,.55) .45px,transparent .7px),radial-gradient(rgba(0,0,0,.7) .5px,transparent .8px);background-position:0 0,2px 3px;background-size:5px 5px,7px 7px}
+.tv-film-grain{position:absolute;z-index:90;inset:0 0 auto;height:100svh;pointer-events:none;opacity:.055;background-image:radial-gradient(rgba(255,245,224,.55) .45px,transparent .7px),radial-gradient(rgba(0,0,0,.7) .5px,transparent .8px);background-position:0 0,2px 3px;background-size:5px 5px,7px 7px}
 .tv-scroll-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#a9281e,#d9792e,#f2a12a);box-shadow:0 0 18px rgba(242,161,42,.55)}
 @supports (animation-timeline:scroll()){.tv-scroll-progress{animation:tv-scroll-progress linear both;animation-timeline:scroll(root block)}}
 @keyframes tv-scroll-progress{to{transform:scaleX(1)}}
@@ -153,3 +153,10 @@
 @media(prefers-reduced-motion:reduce){.tv-combo-body,.tv-pizza-content{animation:none!important}}
 
 .tv-share-inline{display:flex;justify-content:center;margin-top:1.4rem}
+
+/* Keep the viewport and the title stable while panels mount. The deeper scene keeps its own texture and motion. */
+html:has(.tv-page-cinematic){scrollbar-gutter:stable}
+@media(min-width:781px){
+  .tv-masthead-brand{min-height:148px}
+  .tv-hero{padding-block-start:clamp(2.25rem,4.1vw,4rem)}
+}
