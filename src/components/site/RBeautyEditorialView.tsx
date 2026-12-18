@@ -157,7 +157,7 @@ export function RBeautyEditorialView() {
                   alt="Convite de inauguração do R_Beauty Studio, com oferta de cílios e endereço"
                   loading="eager"
                   fetchPriority="high"
-                  decoding="sync"
+                  decoding="async"
                   className="block mx-auto h-auto max-h-[660px] w-full object-contain"
                   width={682} height={1024}
                   onError={(e) => {
