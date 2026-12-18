@@ -145,7 +145,8 @@ export function RBeautyEditorialView() {
           </div>
 
           {/* Hero Visual Card */}
-          <motion.figure id="localizacao" initial={reduceMotion ? false : { scale: 0.98 }} animate={{ scale: 1 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="lg:col-span-5 relative scroll-mt-32">
+          {/* Mantenha a mídia crítica visível já na primeira pintura SSR. */}
+            <figure id="localizacao" className="lg:col-span-5 relative scroll-mt-32">
             <div className="mb-3 flex justify-between border-b border-[#D4AF37]/35 pb-3 text-[10px] uppercase tracking-[.22em] text-[#D4AF37]"><span>Convite do studio</span><span>01 / Boneca do Iguaçu</span></div>
             <div className="overflow-hidden border border-[#D4AF37]/30 p-3 bg-[#171315]">
               <div className="overflow-hidden relative bg-black">
@@ -178,7 +179,7 @@ export function RBeautyEditorialView() {
                     <Compass className="w-4 h-4" />
                   </a>
             </figcaption>
-          </motion.figure>
+          </figure>
 
         </div>
       </section>
