@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -7,8 +7,13 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { absUrl, ORIGIN, breadcrumbLd, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { STATES, type Region, type StateInfo } from "@/lib/geo-data";
 
+const isStatePage = (matches: readonly { routeId: string }[]) =>
+  matches.some((match) => match.routeId === "/estados/$state");
+
 export const Route = createFileRoute("/estados")({
-  head: () => {
+  head: ({ matches }) => {
+    // A rota filha fornece o próprio canonical, breadcrumbs e dados estruturados.
+    if (isStatePage(matches)) return {};
     const url = absUrl("/estados");
     const title = "Estados atendidos · 0WEB Marketing Digital e Tecnologia";
     const desc = "Conheça os estados brasileiros com cobertura ativa da 0WEB para sites, SEO, marketing digital e tecnologia.";
@@ -45,8 +50,13 @@ export const Route = createFileRoute("/estados")({
       ],
     };
   },
-  component: EstadosHub,
+  component: EstadosLayout,
 });
+
+function EstadosLayout() {
+  const detail = useRouterState({ select: (state) => isStatePage(state.matches) });
+  return detail ? <Outlet /> : <EstadosHub />;
+}
 
 function EstadosHub() {
   const byRegion = Object.values(STATES).reduce<Record<Region, StateInfo[]>>((acc, s) => {
