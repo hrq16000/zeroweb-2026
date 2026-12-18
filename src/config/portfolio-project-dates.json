@@ -2,6 +2,10 @@
   "source": "git-author-date",
   "note": "Gerado por scripts/build-portfolio-project-dates.mjs; não editar à mão.",
   "projects": {
+    "amadu-cafe": {
+      "createdAt": "2026-12-18T02:05:39.000Z",
+      "updatedAt": "2026-12-18T02:05:39.000Z"
+    },
     "acai-total-araucaria": {
       "createdAt": "2026-08-28T09:14:01.000Z",
       "updatedAt": "2026-09-30T01:13:58.000Z"
