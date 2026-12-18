@@ -6,7 +6,7 @@ const scene=root.querySelector<HTMLElement>('.reel')!, pin=scene.firstElementChi
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frame=0;
 const clamp=(n: number)=>Math.max(0,Math.min(1,n));
-function paint(){frame=0;const p=reduced.matches?0:clamp(-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight-pin.offsetHeight));const delta=clamp((p-.34)/.3);const next=clamp((p-.58)/.23);for(const [k,v] of Object.entries({p,move:(-p*5)+'%',z:(p*65)+'px',yaw:(p*-3.3)+'deg',blade:(p*-19)+'%',lift:(p*9)+'%',intro:1-delta,ty:(delta*-32)+'px',finish:next,by:((1-next)*35)+'px'}))pin.style.setProperty('--'+k,v);intro.inert=delta>=.96;id('quick').hidden=scene.getBoundingClientRect().bottom>pin.offsetHeight*.72&&delta<.86;}
+function paint(){frame=0;const p=reduced.matches?0:clamp(-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight-pin.offsetHeight));const delta=clamp((p-.34)/.3);const next=clamp((p-.58)/.23);for(const [k,v] of Object.entries({p,move:(-p*5)+'%',z:(p*65)+'px',yaw:(p*-3.3)+'deg',blade:(p*-19)+'%',lift:(p*9)+'%',intro:1-delta,ty:(delta*-32)+'px',finish:next,by:((1-next)*35)+'px'}))pin.style.setProperty('--'+k,String(v));intro.inert=delta>=.96;id('quick').hidden=scene.getBoundingClientRect().bottom>pin.offsetHeight*.72&&delta<.86;}
 function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
 addEventListener('scroll',schedule,{passive:true, signal});addEventListener('resize',schedule,{signal});reduced.addEventListener('change',schedule,{signal});schedule();
 const audio=id('ambience') as HTMLAudioElement,sound=id('sound');
