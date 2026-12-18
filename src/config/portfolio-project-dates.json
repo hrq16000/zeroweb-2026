@@ -190,6 +190,10 @@
       "createdAt": "2026-09-01T16:18:27.000Z",
       "updatedAt": "2026-10-03T16:55:58.000Z"
     },
+    "fonte-construcoes-pintura": {
+      "createdAt": "2026-12-18T02:05:39.000Z",
+      "updatedAt": "2026-12-18T02:05:39.000Z"
+    },
     "galileu-locacao-brinquedos": {
       "createdAt": "2026-09-01T07:54:11.000Z",
       "updatedAt": "2026-09-12T22:14:19.000Z"
@@ -430,6 +434,10 @@
       "createdAt": "2026-08-28T06:41:27.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
     },
+    "tapera-velha": {
+      "createdAt": "2026-12-16T00:00:00.000Z",
+      "updatedAt": "2026-12-16T00:00:00.000Z"
+    },
     "thays-camilla": {
       "createdAt": "2026-09-01T13:48:26.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
@@ -465,10 +473,6 @@
     "your-brutus-burguer": {
       "createdAt": "2026-09-08T04:01:39.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
-    },
-    "tapera-velha": {
-      "createdAt": "2026-12-16T00:00:00.000Z",
-      "updatedAt": "2026-12-16T00:00:00.000Z"
     }
   }
 }

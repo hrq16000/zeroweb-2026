@@ -1,5 +1,32 @@
 [
   {
+    "slug": "fonte-construcoes-pintura",
+    "clientKey": "fonte-construcoes-pintura",
+    "title": "Fonte Construções e Reformas",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "indexable": true,
+    "city": "Palhoça",
+    "state": "SC",
+    "tags": [
+      "pintura residencial",
+      "restauração",
+      "Grande Florianópolis",
+      "Palhoça",
+      "São José",
+      "Biguaçu"
+    ],
+    "subtitle": "Pintura e restauração residencial na Grande Florianópolis",
+    "location": "Grande Florianópolis — SC",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/fonte-construcoes-pintura/depois.webp",
+    "fallbackImage": "/images/fonte-construcoes-pintura/social.jpg",
+    "metrics": "Orçamento via WhatsApp",
+    "summary": "Portfólio autoral 0WEB com comparador de fachada, oferta de pintura residencial e orçamento pelo canal comercial confirmado."
+  },
+  {
     "slug": "old-school-bakecheri",
     "clientKey": "old-school-bakecheri",
     "title": "Old School Bakecheri Burguer & Café",
