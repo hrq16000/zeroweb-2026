@@ -1,5 +1,30 @@
 [
   {
+    "slug": "barbearia-do-guizao",
+    "clientKey": "barbearia-do-guizao",
+    "title": "Barbearia do Guizão",
+    "segment": "beleza",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "indexable": true,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "barbearia",
+      "degradê",
+      "corte infantil",
+      "Ouro Fino"
+    ],
+    "subtitle": "Barbearia e agendamento no Ouro Fino",
+    "location": "Ouro Fino · São José dos Pinhais — PR",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/barbearia-do-guizao/cadeira.webp",
+    "fallbackImage": "/images/barbearia-do-guizao/social.jpg",
+    "metrics": "Agendamento via WhatsApp",
+    "summary": "Portfólio autoral 0WEB com abertura cinematográfica, trilha e agendamento para a Barbearia do Guizão."
+  },
+  {
     "slug": "old-school-bakecheri",
     "clientKey": "old-school-bakecheri",
     "title": "Old School Bakecheri Burguer & Café",
