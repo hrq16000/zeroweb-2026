@@ -304,14 +304,19 @@ export function RenataBeautyView() {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
                 <img 
                   src="/images/renata-beauty/hero.webp"
+                  srcSet="/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w"
+                  sizes="(min-width: 640px) 394px, min(354px, calc(100vw - 56px))"
                   alt="Espaço Renata Beauty Studio Inauguração" 
                   loading="eager"
                   fetchPriority="high"
-                  decoding="async"
+                  decoding="sync"
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   width={1024} height={1536}
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/images/renata-beauty-promo.png";
+                    const img = e.currentTarget;
+                    if (img.getAttribute("src") === "/images/renata-beauty-promo.webp") return;
+                    img.removeAttribute("srcset");
+                    img.src = "/images/renata-beauty-promo.webp";
                   }}
                 />
 

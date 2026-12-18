@@ -83,7 +83,7 @@
 @keyframes tv-scroll-progress{to{transform:scaleX(1)}}
 .tv-hero{position:relative;isolation:isolate;transform-style:preserve-3d;perspective:1600px}
 .tv-hero:before{content:"";position:absolute;z-index:-1;inset:4% -8% 0 28%;pointer-events:none;background:radial-gradient(ellipse at 58% 44%,rgba(217,121,46,.2),transparent 58%),radial-gradient(ellipse at 78% 72%,rgba(40,68,56,.28),transparent 52%);filter:blur(18px)}
-.tv-hero-copy{transform:translateZ(34px)}
+/* A tipografia crítica fica no fluxo normal; a perspectiva permanece nos planos de arte. */
 .tv-hero-art{perspective:1500px;transform-style:preserve-3d}
 .tv-poster-frame{position:relative;transform:perspective(1400px) rotateY(-5deg) rotateX(2deg) rotateZ(.8deg) translateZ(18px);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1),box-shadow .8s}
 .tv-poster-frame:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 22%,transparent 74%,rgba(0,0,0,.16));mix-blend-mode:screen}
