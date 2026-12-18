@@ -309,7 +309,7 @@ export function RenataBeautyView() {
                   alt="Espaço Renata Beauty Studio Inauguração" 
                   loading="eager"
                   fetchPriority="high"
-                  decoding="sync"
+                  decoding="async"
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   width={1024} height={1536}
                   onError={(e) => {
