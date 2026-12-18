@@ -567,6 +567,12 @@
           "artifactId": 17138176421,
           "artifactDigest": "sha256:d0b105f21cf166c6562676d669a1b877817b34f8b6e57e1ace36b91a074ace7c",
           "headSha": "a7fc585c531a8016e416e487939123e7754d4c7c"
+        },
+        {
+          "runId": 50206534080,
+          "artifactId": 17188357905,
+          "artifactDigest": "sha256:38b2cf7ec38e372b3f2f9fb5ec64b8609d465e71a91927e72e03df8b6fb8085f",
+          "headSha": "d416ac4fac4507472b8f82dd93f9e37c14d24c0d"
         }
       ]
     },
@@ -594,7 +600,8 @@
         "height": 844,
         "pixelSha256": "04663cfb861ccbf6f244ca1ce6e79f55bd2faa70ba18797ecfcda339f9d9069c",
         "pixelSha256Alternates": [
-          "115112c78fd922e4d06d00e909e2cb076d423e1fe26b7a453e6c8ccdd2862c60"
+          "115112c78fd922e4d06d00e909e2cb076d423e1fe26b7a453e6c8ccdd2862c60",
+          "1c130cfb8ef8f158b75d4088b4456aefac81c4cc406529823c0824845a7fa52d"
         ]
       }
     }
