@@ -155,6 +155,7 @@ import { Route as PortfolioRenataBeautyRouteImport } from './routes/portfolio.re
 import { Route as PortfolioSalgadosDaFranRouteImport } from './routes/portfolio.salgados-da-fran'
 import { Route as PortfolioDeliciasDaCamiRouteImport } from './routes/portfolio.delicias-da-cami'
 import { Route as PortfolioOldSchoolBakecheriRouteImport } from './routes/portfolio.old-school-bakecheri'
+import { Route as PortfolioAmaduCafeRouteImport } from './routes/portfolio.amadu-cafe'
 import { Route as PortfolioSaoFranciscoPetCenterRouteImport } from './routes/portfolio.sao-francisco-pet-center'
 import { Route as PortfolioToopAssadosRouteImport } from './routes/portfolio.toop-assados'
 import { Route as PortfolioVidracariaCaliforniaRouteImport } from './routes/portfolio.vidracaria-california'
@@ -1046,6 +1047,11 @@ const PortfolioDeliciasDaCamiRoute = PortfolioDeliciasDaCamiRouteImport.update({
 const PortfolioOldSchoolBakecheriRoute = PortfolioOldSchoolBakecheriRouteImport.update({
   id: '/portfolio/old-school-bakecheri',
   path: '/portfolio/old-school-bakecheri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioAmaduCafeRoute = PortfolioAmaduCafeRouteImport.update({
+  id: '/portfolio/amadu-cafe',
+  path: '/portfolio/amadu-cafe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioSaoFranciscoPetCenterRoute =
@@ -1975,6 +1981,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
+  '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -2258,6 +2265,7 @@ export interface FileRoutesByTo {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
+  '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -2545,6 +2553,7 @@ export interface FileRoutesById {
   '/portfolio/salgados-da-fran': typeof PortfolioSalgadosDaFranRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/old-school-bakecheri': typeof PortfolioOldSchoolBakecheriRoute
+  '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/sao-francisco-pet-center': typeof PortfolioSaoFranciscoPetCenterRoute
   '/portfolio/toop-assados': typeof PortfolioToopAssadosRoute
   '/portfolio/vidracaria-california': typeof PortfolioVidracariaCaliforniaRoute
@@ -3673,6 +3682,7 @@ export interface RootRouteChildren {
   PortfolioSalgadosDaFranRoute: typeof PortfolioSalgadosDaFranRoute
   PortfolioDeliciasDaCamiRoute: typeof PortfolioDeliciasDaCamiRoute
   PortfolioOldSchoolBakecheriRoute: typeof PortfolioOldSchoolBakecheriRoute
+  PortfolioAmaduCafeRoute: typeof PortfolioAmaduCafeRoute
   PortfolioSaoFranciscoPetCenterRoute: typeof PortfolioSaoFranciscoPetCenterRoute
   PortfolioToopAssadosRoute: typeof PortfolioToopAssadosRoute
   PortfolioVidracariaCaliforniaRoute: typeof PortfolioVidracariaCaliforniaRoute
@@ -4743,6 +4753,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/old-school-bakecheri'
       fullPath: '/portfolio/old-school-bakecheri'
       preLoaderRoute: typeof PortfolioOldSchoolBakecheriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/amadu-cafe': {
+      id: '/portfolio/amadu-cafe'
+      path: '/portfolio/amadu-cafe'
+      fullPath: '/portfolio/amadu-cafe'
+      preLoaderRoute: typeof PortfolioAmaduCafeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/sao-francisco-pet-center': {
@@ -6221,6 +6238,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioSalgadosDaFranRoute: PortfolioSalgadosDaFranRoute,
   PortfolioDeliciasDaCamiRoute: PortfolioDeliciasDaCamiRoute,
   PortfolioOldSchoolBakecheriRoute: PortfolioOldSchoolBakecheriRoute,
+  PortfolioAmaduCafeRoute: PortfolioAmaduCafeRoute,
   PortfolioSaoFranciscoPetCenterRoute: PortfolioSaoFranciscoPetCenterRoute,
   PortfolioToopAssadosRoute: PortfolioToopAssadosRoute,
   PortfolioVidracariaCaliforniaRoute: PortfolioVidracariaCaliforniaRoute,

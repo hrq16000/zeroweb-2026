@@ -1,5 +1,30 @@
 [
   {
+    "slug": "amadu-cafe",
+    "clientKey": "amadu-cafe",
+    "title": "Amadú Café",
+    "segment": "restaurantes",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "indexable": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "cafeteria",
+      "brunch",
+      "Santa Felicidade",
+      "Curitiba"
+    ],
+    "subtitle": "Café e brunch na Avenida Manoel Ribas",
+    "location": "Santa Felicidade · Curitiba — PR",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/amadu-cafe/espresso.webp",
+    "fallbackImage": "/images/amadu-cafe/social.jpg",
+    "metrics": "Consulta pelo WhatsApp",
+    "summary": "Portfólio independente 0WEB com narrativa cinematográfica e consulta de brunch pelo canal divulgado pelo Amadú Café."
+  },
+  {
     "slug": "old-school-bakecheri",
     "clientKey": "old-school-bakecheri",
     "title": "Old School Bakecheri Burguer & Café",
