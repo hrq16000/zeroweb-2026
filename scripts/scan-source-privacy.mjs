@@ -89,6 +89,9 @@ for (const file of listFiles()) {
       if (p.id === "telefone BR" && /https?:\/\/|placeholder=|setAttribute/.test(line)) return;
       p.re.lastIndex = 0;
       if (!p.re.test(line)) return;
+      // Canal público da Fonte confirmado para este portfólio; não libera outros links.
+      if (p.id === "wa.me" && file === "src/routes/-fonte-pintura-runtime.ts" &&
+          !/wa\.me/.test(line.replace(/https:\/\/wa\.me\/5548998458006(?=['"`])/g, ""))) return;
       findings.push({
         file: relative(root, file),
         line: i + 1,
