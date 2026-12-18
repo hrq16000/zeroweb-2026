@@ -51,6 +51,9 @@ describe("Poda ASSISTED_CONTACT quality policy", () => {
     fail({ assistedContact: { ...proof, routeSource: proof.routeSource.replace('if (token === "portfolio-poda-arvores-curitiba")', 'await fetch("/api/leads"); if (token === "portfolio-poda-arvores-curitiba")') } });
     fail({ componentSource: componentSource + "\nfetch('/api/leads');" });
   });
+  it("rejects imports beyond the contact registry and the pure formatter", () => {
+    fail({ assistedContact: { ...proof, handlerSource: 'import "./unverified";\n' + proof.handlerSource } });
+  });
   it("preserves conventional funnel requirements", () => {
     fail({ client: { ...client, funnelVariant: undefined }, componentSource: "<div />" });
     expect(run({ client: { ...client, funnelVariant: undefined }, componentSource: "<FunnelCTAButton />" }).failures).toEqual([]);
