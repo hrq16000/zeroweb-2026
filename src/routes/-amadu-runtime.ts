@@ -1,3 +1,5 @@
+import { portfolioMessageFrame } from "@/lib/portfolio-message-frame";
+
 export function mountAmadu(root: HTMLElement) {
 const abort = new AbortController();
 const signal = abort.signal;
@@ -5,17 +7,13 @@ const signal = abort.signal;
 const q = (id: string) => root.querySelector<HTMLElement>('#'+id)!;
 const funnel=q('funil') as HTMLDialogElement;let trigger: HTMLButtonElement | null=null;
 root.querySelectorAll<HTMLButtonElement>('[data-open-funnel]').forEach(button=>button.addEventListener('click',()=>{
-  if(funnel.open)return;trigger=button;funnel.showModal();q('funil-titulo').focus();
+  if(funnel.open)return;trigger=button;{ funnel.showModal(); window.dispatchEvent(new Event("0web:portfolio-funnel-open")); }q('funil-titulo').focus();
 },{signal}));
 funnel.querySelector('[data-close-funnel]')!.addEventListener('click',()=>funnel.close(),{signal});
-funnel.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null},{signal});
+funnel.addEventListener('close',()=>{window.dispatchEvent(new Event("0web:portfolio-funnel-close"));trigger?.focus({preventScroll:true});trigger=null},{signal});
 const form=q('form'),review=q('review'),date=q('data') as HTMLInputElement,group=q('grupo') as HTMLInputElement,message=q('msg') as HTMLTextAreaElement;const now=new Date();date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-function draft({day,period,people,extra,origin}: Record<'day'|'period'|'people'|'extra'|'origin', string>){return ['*CONSULTA DE BRUNCH*','','Olá, Amadú Café! Tudo bem?','Vim pela página da cafeteria e gostaria de consultar disponibilidade.','🔗 Página: '+origin,'✨ A página é linda, parabéns!','','📅 Dia: '+day,'🕒 Período: '+period,'👥 Pessoas: '+people,...(extra?['📝 Observação: '+extra]:[]),'','Podem confirmar disponibilidade e orientar como funciona?','','Site criado pela 0WEB. Tenha sua página com domínio próprio, design exclusivo e um funil para receber pedidos, agendamentos ou orçamentos.','Conheça: https://0web.com.br/servicos/criacao-de-sites'].join('\n')}
-const whats=q('whats') as HTMLAnchorElement;
-const whatsTarget=whats.href;
-function updateWhats(){whats.href=whatsTarget+'?text='+encodeURIComponent(message.value)}
-message.addEventListener('input',updateWhats,{signal});
-form.addEventListener('submit',e=>{e.preventDefault();const day=date.value.split('-').reverse().join('/');message.value=draft({day,period:(q('periodo') as HTMLSelectElement).value,people:group.value,extra:(q('obs') as HTMLInputElement).value.trim(),origin:'https://0web.com.br/portfolio/amadu-cafe'});updateWhats();form.hidden=true;review.hidden=false;q('status').textContent='';q('rtitle').focus()},{signal});
+function draft({day,period,people,extra,origin}: Record<'day'|'period'|'people'|'extra'|'origin', string>){const frame=portfolioMessageFrame(origin);return ['*CONSULTA DE BRUNCH*','','Olá, Amadú Café! Tudo bem?','Vim pela página da cafeteria e gostaria de consultar disponibilidade.',...frame.opening,'','📅 Dia: '+day,'🕒 Período: '+period,'👥 Pessoas: '+people,...(extra?['📝 Observação: '+extra]:[]),'','Podem confirmar disponibilidade e orientar como funciona?'].join('\n')+frame.footer}
+form.addEventListener('submit',e=>{e.preventDefault();const day=date.value.split('-').reverse().join('/');message.value=draft({day,period:(q('periodo') as HTMLSelectElement).value,people:group.value,extra:(q('obs') as HTMLInputElement).value.trim(),origin:window.location.href});form.hidden=true;review.hidden=false;q('status').textContent='';q('rtitle').focus()},{signal});
 q('edit').addEventListener('click',()=>{review.hidden=true;form.hidden=false;date.focus()},{signal});q('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);q('status').textContent='Mensagem copiada. Nada foi enviado.'}catch{message.select();q('status').textContent='Texto selecionado. Use a opção Copiar do seu dispositivo.'}},{signal});
 
 const film=root.querySelector<HTMLElement>('.film')!;

@@ -13,6 +13,10 @@ const title = name + " | Brunch em Santa Felicidade, Curitiba";
 const description = "Uma pausa com alma latina na Avenida Manoel Ribas. Veja a experiência do Amadú Café e consulte a disponibilidade do brunch.";
 const social = "https://0web.com.br/images/amadu-cafe/social.jpg";
 export const Route = createFileRoute("/portfolio/amadu-cafe")({
+  server: { handlers: { POST: async ({ request }) => {
+    const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
+    return handlePortfolioMessageHandoff(request, slug);
+  } } },
   head: () => ({
     meta: [
       { title }, { name: "description", content: description },

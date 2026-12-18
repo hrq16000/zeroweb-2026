@@ -12,6 +12,10 @@ const title = name + " | Ouro Fino, São José dos Pinhais";
 const description = "Degradê, fio navalha, design personalizado e corte infantil no Ouro Fino. Escolha o serviço e agende na Barbearia do Guizão pelo WhatsApp.";
 const img = "https://0web.com.br/images/barbearia-do-guizao/social.jpg";
 export const Route = createFileRoute("/portfolio/barbearia-do-guizao")({
+  server: { handlers: { POST: async ({ request }) => {
+    const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
+    return handlePortfolioMessageHandoff(request, slug);
+  } } },
   head: () => ({
     meta: [
       { title }, { name: "description", content: description },

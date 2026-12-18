@@ -14,6 +14,10 @@ const description = "Pintura e restauração interna e externa na Grande Florian
 const image = "https://0web.com.br/images/" + slug + "/social.jpg";
 
 export const Route = createFileRoute("/portfolio/fonte-construcoes-pintura")({
+  server: { handlers: { POST: async ({ request }) => {
+    const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
+    return handlePortfolioMessageHandoff(request, slug);
+  } } },
   head: () => ({
     meta: [
       { title }, { name: "description", content: description },
