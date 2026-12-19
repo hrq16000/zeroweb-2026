@@ -109,7 +109,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         (id === "/portfolio/$slug" &&
           portfolioSlugsWithDeferredFonts.includes(String((params as { slug?: string }).slug ?? "")));
     });
-    const deferSharedFontCss = isPwe || isServicePerfRoute || isPortfolioPerfRoute;
+    const isPortfolioGallery = matches.some(({ routeId }) => String(routeId) === "/portfolio/");
+    const deferSharedFontCss = isPwe || isServicePerfRoute || isPortfolioPerfRoute || isPortfolioGallery;
     return ({
     meta: [
       { charSet: "utf-8" },
