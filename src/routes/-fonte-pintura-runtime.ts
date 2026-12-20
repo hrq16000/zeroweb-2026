@@ -1,6 +1,7 @@
+import { portfolioVisitorOrigin } from "@/lib/portfolio-visitor-origin";
 import { portfolioMessageFrame } from "@/lib/portfolio-message-frame";
 
-export function mountFonte(root: HTMLElement) {
+export function mountFonte(root: HTMLElement, getVisitorLocation: () => { city: string; state: string } | null) {
   const events = new AbortController();
   const { signal } = events;
   const id = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>("#" + name)!;
@@ -68,7 +69,7 @@ export function mountFonte(root: HTMLElement) {
     const messageFrame = portfolioMessageFrame(window.location.href);
     message.value = [
       "*PEDIDO DE ORÇAMENTO DE PINTURA*", "", "Olá, Lucas! Tudo bem?",
-      "Vim pela página de pintura e restauração.", ...messageFrame.opening, "", "📍 Cidade do imóvel: " + city.value,
+      "Vim pela página de pintura e restauração.", ...messageFrame.opening, ...portfolioVisitorOrigin(getVisitorLocation()), "", "📍 Cidade do imóvel: " + city.value,
       "📐 Área: " + area, "🎨 Escopo: " + scope, "🧱 Estado das paredes: " + walls, "",
       "Podem confirmar as condições, o valor e o prazo para o meu imóvel?",
     ].join("\n") + messageFrame.footer;

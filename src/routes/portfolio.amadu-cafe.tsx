@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { useNativePortfolioVisitorLocation } from "@/components/portfolio/NativePortfolioVisitorLocation";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import markup from "./-amadu-markup.html?raw";
@@ -40,13 +41,16 @@ export const Route = createFileRoute("/portfolio/amadu-cafe")({
 const content = { __html: markup };
 function AmaduPortfolio() {
   const root = useRef<HTMLDivElement>(null);
+  const visitor = useNativePortfolioVisitorLocation(root, "amadu-visitor-geo", "dark");
+  const locationRef = visitor.read;
   useEffect(() => {
-    if (root.current) return mountAmadu(root.current);
-  }, []);
+    if (root.current) return mountAmadu(root.current, () => locationRef.current);
+  }, [locationRef]);
   return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride={name}
     contactFloatingEnabled={false} conversionNarrativeEnabled={false}
     seoContextOverride={{ city: "Curitiba", state: "PR", neighborhood: "Santa Felicidade" }}>
     {/* Markup is authored, versioned and contains no user or server input. */}
     <div className="ad-page no-film-js" ref={root} dangerouslySetInnerHTML={content} />
+    {visitor.field}
   </PortfolioStandardShell>;
 }

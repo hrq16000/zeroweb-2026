@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { useNativePortfolioVisitorLocation } from "@/components/portfolio/NativePortfolioVisitorLocation";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import markup from "./-guizao-markup.html?raw";
@@ -41,13 +42,16 @@ export const Route = createFileRoute("/portfolio/barbearia-do-guizao")({
 const content = { __html: markup };
 function GuizaoPortfolio() {
   const root = useRef<HTMLDivElement>(null);
+  const visitor = useNativePortfolioVisitorLocation(root, "guizao-visitor-geo", "dark");
+  const locationRef = visitor.read;
   useEffect(() => {
-    if (root.current) return mountGuizao(root.current);
-  }, []);
+    if (root.current) return mountGuizao(root.current, () => locationRef.current);
+  }, [locationRef]);
   return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride={name}
     contactFloatingEnabled={false} conversionNarrativeEnabled={false}
     seoContextOverride={{ city: "São José dos Pinhais", state: "PR", neighborhood: "Ouro Fino" }}>
     {/* Markup is static, versioned with the route and contains no user or server input. */}
     <div ref={root} className="gz-page" dangerouslySetInnerHTML={content} />
+    {visitor.field}
   </PortfolioStandardShell>;
 }

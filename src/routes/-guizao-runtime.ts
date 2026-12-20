@@ -1,6 +1,7 @@
+import { portfolioVisitorOrigin } from "@/lib/portfolio-visitor-origin";
 import { portfolioMessageFrame } from "@/lib/portfolio-message-frame";
 
-export function mountGuizao(root: HTMLElement) {
+export function mountGuizao(root: HTMLElement, getVisitorLocation: () => { city: string; state: string } | null) {
 const events = new AbortController();
 const signal = events.signal;
 const id = (x: string) => root.querySelector<HTMLElement>("#" + x)!;
@@ -26,7 +27,7 @@ for(const button of root.querySelectorAll<HTMLButtonElement>('[data-funnel]')){b
 id('close').addEventListener('click',()=>dlg.close(),{signal});
 dlg.addEventListener('close',()=>{window.dispatchEvent(new Event("0web:portfolio-funnel-close"));opener?.focus({preventScroll:true});opener=undefined},{signal});
 day.addEventListener('input',()=>day.setCustomValidity(''),{signal});
-form.addEventListener('submit',e=>{e.preventDefault();const d=new Date(day.value+'T12:00:00');if(d.getDay()===0||d.getDay()===1){day.setCustomValidity('Escolha um dia de terça a sábado.');day.reportValidity();return}const pretty=day.value.split('-').reverse().join('/');const frame=portfolioMessageFrame(window.location.href);msg.value=['*PEDIDO DE AGENDAMENTO*','','Olá, Guizão! Tudo bem?','Vim pela página da Barbearia do Guizão e queria agendar um horário.',...frame.opening,'','✂️ Serviço: '+(id('service') as HTMLSelectElement).value,'📅 Data de preferência: '+pretty,'🕒 Período: '+(id('slot') as HTMLSelectElement).value,'','Pode me confirmar a disponibilidade?'].join('\n')+frame.footer;form.hidden=true;review.hidden=false;id('rt').focus();},{signal});
+form.addEventListener('submit',e=>{e.preventDefault();const d=new Date(day.value+'T12:00:00');if(d.getDay()===0||d.getDay()===1){day.setCustomValidity('Escolha um dia de terça a sábado.');day.reportValidity();return}const pretty=day.value.split('-').reverse().join('/');const frame=portfolioMessageFrame(window.location.href);msg.value=['*PEDIDO DE AGENDAMENTO*','','Olá, Guizão! Tudo bem?','Vim pela página da Barbearia do Guizão e queria agendar um horário.',...frame.opening, ...portfolioVisitorOrigin(getVisitorLocation()),'','✂️ Serviço: '+(id('service') as HTMLSelectElement).value,'📅 Data de preferência: '+pretty,'🕒 Período: '+(id('slot') as HTMLSelectElement).value,'','Pode me confirmar a disponibilidade?'].join('\n')+frame.footer;form.hidden=true;review.hidden=false;id('rt').focus();},{signal});
 id('edit').addEventListener('click',()=>{review.hidden=true;form.hidden=false;id('service').focus()},{signal});
 
 return () => { events.abort(); audio.pause(); if(frame) cancelAnimationFrame(frame); };

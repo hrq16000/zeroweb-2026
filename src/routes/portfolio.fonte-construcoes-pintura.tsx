@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { useNativePortfolioVisitorLocation } from "@/components/portfolio/NativePortfolioVisitorLocation";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 import markup from "./-fonte-pintura-markup.html?raw";
@@ -43,11 +44,14 @@ export const Route = createFileRoute("/portfolio/fonte-construcoes-pintura")({
 const content = { __html: markup }; // Static versioned content, not user/server input.
 function FontePortfolio() {
   const root = useRef<HTMLDivElement>(null);
+  const visitor = useNativePortfolioVisitorLocation(root, "fonte-pintura-visitor-geo", "light");
+  const locationRef = visitor.read;
   useEffect(() => {
-    if (root.current) return mountFonte(root.current);
-  }, []);
+    if (root.current) return mountFonte(root.current, () => locationRef.current);
+  }, [locationRef]);
   return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride={name}
     contactFloatingEnabled={false} conversionNarrativeEnabled={false}>
     <div className="fonte-page" ref={root} dangerouslySetInnerHTML={content} />
+    {visitor.field}
   </PortfolioStandardShell>;
 }

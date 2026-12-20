@@ -696,6 +696,63 @@ await Promise.all(
   }),
 );
 
+// These authorial portfolios use native dialogs, not the catalog quiz.
+const nativeVisitorCases = [
+  { slug: "amadu-cafe", trigger: "[data-open-funnel]", form: "#form", day: "#data", message: "#msg" },
+  { slug: "barbearia-do-guizao", trigger: "[data-funnel]", form: "#booking", day: "#day", message: "#message" },
+  { slug: "fonte-construcoes-pintura", trigger: "[data-quote]", form: "#form", message: "#message" },
+];
+for (const [index, test] of nativeVisitorCases.entries()) {
+  if (index % shardCount !== shardIndex || (onlySlugs.length && !onlySlugs.includes(test.slug))) continue;
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+    const id = test.slug + "/geo/" + viewport.name;
+    try {
+      await context.addInitScript(() => {
+        sessionStorage.setItem("0web_geo_location_v1", JSON.stringify({
+          id: 4106902, city: "Curitiba", state: "PR", source: "manual",
+        }));
+      });
+      const page = await context.newPage();
+      // Never open a real recipient or submit the handoff from this test.
+      const response = await page.goto(baseUrl + "/portfolio/" + test.slug, { waitUntil: "domcontentloaded" });
+      if (!response?.ok()) throw new Error("rota nativa não abriu");
+      await page.locator("[data-visitor-location] input").waitFor({ state: "attached" });
+      await page.locator(test.trigger + ":visible").first().click({ timeout: 10000 });
+      const dialog = page.locator("dialog[open]").filter({ has: page.locator("[data-visitor-location]") });
+      const form = dialog.locator(test.form);
+      const locality = form.getByRole("combobox", { name: "Sua cidade e UF (opcional)" });
+      await page.waitForFunction(el => el.value === "Curitiba/PR", await locality.elementHandle());
+      if (test.day) {
+        const date = new Date();
+        date.setDate(date.getDate() + 2);
+        while (date.getDay() < 2) date.setDate(date.getDate() + 1);
+        const local = [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+        await form.locator(test.day).fill(local);
+      } else {
+        await form.locator("#city").selectOption("Palhoça");
+      }
+      const review = form.locator('button[type="submit"]');
+      const draft = dialog.locator("#review " + test.message);
+      await review.click();
+      await draft.waitFor();
+      const text = await draft.inputValue();
+      if (!text.includes("📍 Sou de Curitiba · PR.")) throw new Error("origem compartilhada ausente na revisão");
+      if (!test.day && !text.includes("Cidade do imóvel: Palhoça")) throw new Error("origem do visitante substituiu o local do imóvel");
+      await dialog.locator("#review #edit").click();
+      await locality.fill("");
+      await review.click();
+      if ((await draft.inputValue()).includes("📍 Sou de")) throw new Error("não foi possível omitir a origem");
+      dryRunOk.push(id);
+      console.log("✓ " + id + " — região reaproveitada, omitível e sem envio");
+    } catch (error) {
+      failures.push(id + ": " + String(error).split("\n")[0]);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 await browser.close();
 
 // Relatório de evidência (JSON + HTML). Nenhum número/telefone é gravado:
