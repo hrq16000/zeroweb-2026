@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       }) ||
       (Boolean(serviceSlugMatch) && ["criacao-de-sites", "landing-pages", "seo", "marketing-digital", "automacao-com-ia"].includes(serviceSlug));
     // These showcases use their own styles/fallback stack for the first frame.
-    // Keep all app/route CSS synchronous; defer only the shared external font stylesheet.
+    // Keep route and first-frame CSS blocking; load shared enhancements later.
     const isPortfolioPerfRoute = matches.some(({ routeId, params }) => {
       const id = String(routeId);
       return portfolioSlugsWithFastPaint.some((slug) => id === "/portfolio/" + slug) ||
@@ -131,10 +131,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...(hasErrorMatch ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
     links: [
-      { rel: "stylesheet", href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : usePortfolioFirstFrame ? portfolioFirstFrameCss : appCss },
-      ...(usePortfolioFirstFrame ? [{
-        rel: "stylesheet", href: appCss, media: "print", id: portfolioFastPaintStylesheetId, fetchPriority: "low" as const,
-      }] : []),
+      ...(usePortfolioFirstFrame ? [{ rel: "stylesheet", href: portfolioFirstFrameCss }] : []),
+      {
+        rel: "stylesheet",
+        href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss,
+        ...(usePortfolioFirstFrame ? { media: "print", id: portfolioFastPaintStylesheetId, fetchPriority: "low" as const } : {}),
+      },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       ...(isPwe ? [] : [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]),
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
