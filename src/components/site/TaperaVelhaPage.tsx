@@ -6,7 +6,6 @@ import { PortfolioCTAQuiz, type PortfolioQuizConfig } from "@/components/site/Be
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
-import "./tapera-velha.css";
 
 const ORDER_URL = "https://pizzariataperavelha.saipos.com/home";
 const MAPS_URL = "https://share.google/BUPNnLoUWPcgsYWXX";
