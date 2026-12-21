@@ -13,3 +13,8 @@
 @media(max-width:760px){.dc-social{display:block;padding:82px 20px}.dc-social h2{font-size:clamp(55px,11vw,78px)}.dc-social-intro>p:not(.dc-section-label){font-size:15px}.dc-social-art{margin-top:55px;max-width:475px}.dc-social-card{min-height:390px}.dc-social-card-center strong{font-size:clamp(40px,9vw,60px)}.dc-ticker-track>span{font-size:18px;gap:1.3rem}.dc-ticker{padding:12px 0}.dc-location-whatsapp{justify-content:center}.dc-actions .dc-button-warm{width:100%}}
 @media(max-width:400px){.dc-social-art{padding-right:20px}.dc-social-card{min-height:355px}.dc-social-card-top,.dc-social-card-bottom{padding:17px}.dc-social-card-center strong{font-size:40px}.dc-social-cta{width:100%;gap:8px}.dc-social-note{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.dc-ticker-track{animation:none!important;transform:none!important}.dc-social-card{transform:none!important}.dc-social-art:hover .dc-social-card{transform:none!important}}
+
+/* Keep each hero action on its own row in the narrow two-column layout. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .dc-site .dc-hero .dc-actions { flex-direction: column; align-items: flex-start; }
+}
