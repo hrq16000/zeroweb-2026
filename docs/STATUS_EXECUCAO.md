@@ -194,3 +194,11 @@
 - Preservação: conteúdo fonte não é apagado; cada URL antiga de artigo aponta para a seção correspondente na página de serviço.
 - Governança: uma PR proprietária; sem alteração de banco, credenciais, secrets, Lovable Max ou reescrita de histórico.
 - Estado inicial registrado antes da conclusão; resultado final e estado de publicação estão no checkpoint de encerramento no topo deste documento.
+## 09/12/2026 — Mikaela Diarista | 0WEB-MIKAELA-R3-RELEASE-20261212
+
+- R1 `8ffc34a078c69ce82db8e92f312a7ac7c0de7a33` e R2 `4913f5e94b14ea5b2eacc70447de22d93a1fdeb2` preservadas na branch `feat/mikaela-diarista-r1`; main verificada em `161517c345407a472f892f7ef1a6c02b8726256d`.
+- Implementação preparada: identidade, landing, funil sem banco, guarda de data/canal, rota/SEO e shell institucional. Nenhum merge ou ativação comercial executado.
+- Pendências: cadastro de canal e registros canônicos somente após 12/12/2026 (America/Sao_Paulo), geração OG, testes/build, QA, PR e homologação real. Foto depende de autorização e acesso ao original.
+- Retomada operacional: [runbook R3](portfolio/MIKAELA_DIARISTA_R3_RELEASE.md). Não reiniciar R1/R2 nem presumir automação ativa; consulta anterior retornou 404.
+
+- 20/12/2026 · R3 em revisão. 0web-skill-router e padrão de clientes aplicados. Contato de intermediação autorizado, consentimento atualizado, catálogo independente, sitemap e JPEG social preparados. Oito testes locais e validação de isolamento passaram. Aguardando CI e homologação.

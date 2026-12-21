@@ -1,5 +1,29 @@
 [
   {
+    "slug": "mikaela-diarista",
+    "clientKey": "mikaela-diarista",
+    "title": "Mikaela Diarista",
+    "segment": "servicos",
+    "projectType": "landing",
+    "status": "published",
+    "live": true,
+    "indexable": true,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "diarista",
+      "limpeza residencial",
+      "diária de limpeza"
+    ],
+    "subtitle": "Diárias de limpeza em São José dos Pinhais",
+    "location": "São José dos Pinhais e região — PR",
+    "badge": "Novo projeto",
+    "image": "/images/mikaela-diarista/social-og.jpg",
+    "fallbackImage": "/images/mikaela-diarista/logo.svg",
+    "metrics": "R$ 175,00 · até 8 horas",
+    "summary": "Diárias promocionais de limpeza residencial, com consulta de disponibilidade e confirmação direta pelo WhatsApp."
+  },
+  {
     "slug": "amadu-cafe",
     "clientKey": "amadu-cafe",
     "title": "Amadú Café",
