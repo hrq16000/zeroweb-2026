@@ -1,5 +1,6 @@
 import type { ImgHTMLAttributes } from "react";
 import { usePortfolioRuntime } from "@/components/portfolio/PortfolioRuntimeContext";
+import { buildCloudinaryResponsiveSrcSet } from "@/lib/cloudinary-responsive-image";
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   src: string;
@@ -12,6 +13,8 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
    * caso contrário deixe vazio e o navegador usa o arquivo único.
    */
   widths?: number[];
+  /** Responsive Cloudinary widths; each candidate is generated from the same versioned asset. */
+  cloudinaryWidths?: number[];
   sizes?: string;
   /**
    * Campo administrável correspondente. Quando o admin salva um override
@@ -37,6 +40,7 @@ export function PortfolioImage({
   alt,
   priority = false,
   widths,
+  cloudinaryWidths,
   sizes = "(min-width: 1024px) 960px, 100vw",
   managedField,
   loading,
@@ -47,10 +51,14 @@ export function PortfolioImage({
   const override = managedField ? runtime?.[managedField] : undefined;
   const managedSrc = typeof override === "string" && override.trim() ? override : src;
   const isManaged = managedSrc !== src;
-  const srcSet =
-    !isManaged && widths && widths.length > 0
+  const cloudinarySrcSet = !isManaged && cloudinaryWidths
+    ? buildCloudinaryResponsiveSrcSet(managedSrc, cloudinaryWidths)
+    : undefined;
+  const srcSet = !isManaged
+    ? cloudinarySrcSet ?? (widths && widths.length > 0
       ? widths.map((w) => `${variantSrc(managedSrc, w)} ${w}w`).join(", ")
-      : undefined;
+      : undefined)
+    : undefined;
 
   return (
     <img

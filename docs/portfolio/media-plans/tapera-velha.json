@@ -59,7 +59,7 @@
       "purpose": "localização Google Maps"
     }
   ],
-  "responsive": "390/768/1440; imagem de marca prioritária; fotos de produto lazy-loaded abaixo da dobra.",
+  "responsive": "390/768/1440; fotos e marca em WebP com srcset responsivo via transformações Cloudinary c_limit; hero com prioridade alta e fotos abaixo da dobra lazy-loaded.",
   "rights": "Logo hospedado no site complementar oficial; fotos de produto servidas pelo cardápio Saipos; materiais de marca enviados pelo operador orientam a direção de arte.",
   "cover": {
     "asset": "public/images/tapera-velha/capa-card.webp",

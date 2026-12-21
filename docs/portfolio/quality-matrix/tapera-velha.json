@@ -47,7 +47,7 @@
     },
     "PERFORMANCE": {
       "status": "WARNING",
-      "notes": "Imagens do cardápio carregam com dimensões e sizes; Lighthouse final do release ainda não foi executado."
+      "notes": "Imagens de produto e marca usam srcset responsivo gerado por transformações c_limit do Cloudinary, preservando WebP e q_auto:eco; Lighthouse final do release permanece pendente até a execução do gate."
     },
     "ACCESSIBILITY": {
       "status": "WARNING",
@@ -67,7 +67,7 @@
     },
     "MEDIA_NARRATIVE": {
       "status": "PASS",
-      "notes": "Nove imagens originais do cardápio servidas em WebP otimizado pelo Cloudinary, com largura máxima adequada aos contextos de hero, cena 3D e cards."
+      "notes": "Dez fotografias originais do cardápio e marca servidas em WebP otimizado; srcset Cloudinary entrega variantes por largura sem duplicar arquivos."
     },
     "SECTION_VARIETY": {
       "status": "PASS",
@@ -254,7 +254,8 @@
     }
   },
   "warnings": [
-    "Lighthouse e auditoria axe/E2E finais pendentes.",
-    "Não foi enviada mensagem real ao WhatsApp; o funil prepara o handoff após revisão do visitante."
+    "Não foi enviada mensagem real ao WhatsApp; o funil prepara o handoff após revisão do visitante.",
+    "Auditoria axe/E2E final permanece pendente; não foi simulada interação real de envio ao WhatsApp.",
+    "Lighthouse final e auditoria axe/E2E completos permanecem pendentes; não foram inventados scores."
   ]
 }
