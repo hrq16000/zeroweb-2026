@@ -13,7 +13,9 @@ const isStatePage = (matches: readonly { routeId: string }[]) =>
 export const Route = createFileRoute("/estados")({
   head: ({ matches }) => {
     // A rota filha fornece o próprio canonical, breadcrumbs e dados estruturados.
-    if (isStatePage(matches)) return {};
+    // O head pai pode continuar ativo na renderização SSR da rota filha.
+    // Retorne um array vazio para substituir os links herdados no TanStack Router.
+    if (isStatePage(matches)) return { links: [] };
     const url = absUrl("/estados");
     const title = "Estados atendidos · 0WEB Marketing Digital e Tecnologia";
     const desc = "Conheça os estados brasileiros com cobertura ativa da 0WEB para sites, SEO, marketing digital e tecnologia.";
