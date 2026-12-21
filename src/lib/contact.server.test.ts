@@ -1,3 +1,4 @@
+import { getOperationalContact } from "./contact.server";
 import { describe, expect, it } from "bun:test";
 import {
   getPortfolioContactClientKeys,
@@ -21,6 +22,7 @@ describe("portfolio WhatsApp data", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
     expect(keys).toContain("pousada-azul-atlantica");
     const added = {
+      "mikaela-diarista": getOperationalContact().whatsappNumber,
       "amadu-cafe": "5541988915268",
       "barbearia-do-guizao": "5541996873334",
       "fonte-construcoes-pintura": "5548998458006",
