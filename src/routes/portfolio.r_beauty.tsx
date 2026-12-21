@@ -29,7 +29,7 @@ export const Route = createFileRoute("/portfolio/r_beauty")({
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: SOCIAL_IMAGE },
     ],
-    links: [{ rel: "canonical", href: URL }, { rel: "icon", type: "image/webp", href: ICON }],
+    links: [{ rel: "canonical", href: URL }, { rel: "preload", as: "image", imageSrcSet: "/images/r-beauty/flyer-360.webp 360w, /images/r-beauty/flyer-520.webp 520w, /images/r-beauty/flyer-682.webp 682w", imageSizes: "(min-width: 1280px) 440px, (min-width: 1024px) 37vw, calc(100vw - 64px)", fetchPriority: "high" }, { rel: "icon", type: "image/webp", href: ICON }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": URL, url: URL, name: TITLE, description: DESC, image: SOCIAL_IMAGE, inLanguage: "pt-BR", about: { "@type": "BeautySalon", name: "R_Beauty Studio" } }),

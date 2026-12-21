@@ -20,10 +20,18 @@ describe("portfolio WhatsApp data", () => {
   it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
     expect(keys).toContain("pousada-azul-atlantica");
-    expect(keys).toHaveLength(77);
-    expect(
-      keys.filter((key) => key !== "pousada-azul-atlantica" && key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
-    ).toHaveLength(74);
+    const added = {
+      "amadu-cafe": "5541988915268",
+      "barbearia-do-guizao": "5541996873334",
+      "fonte-construcoes-pintura": "5548998458006",
+    };
+    expect(keys).toHaveLength(77 + Object.keys(added).length);
+    for (const [key, phone] of Object.entries(added)) {
+      expect(keys).toContain(key);
+      expect(resolveVersionedPortfolioWhatsApp(key)).toBe(phone);
+    }
+    const previousAdditions = new Set(["pousada-azul-atlantica", "dona-garimpeira-brecho", "jk-delicias-gourmet", ...Object.keys(added)]);
+    expect(keys.filter((key) => !previousAdditions.has(key))).toHaveLength(74);
     expect(new Set(keys).size).toBe(keys.length);
     expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
     expect(keys).not.toContain("salgados-da-fran");

@@ -178,7 +178,7 @@ export function RenataBeautyView() {
       />
 
       {/* Top Banner Promo Bar with Shimmer Animation */}
-      <div className="bg-gradient-to-r from-[#1E0916] via-[#E6007A] to-[#1E0916] border-b border-pink-500/30 text-white text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 shadow-xl backdrop-blur-md">
+      <div className="bg-gradient-to-r from-[#1E0916] via-[#E6007A] to-[#1E0916] border-b border-pink-500/30 text-white text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 shadow-xl">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-medium">
             <span className="bg-white/20 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
@@ -193,7 +193,7 @@ export function RenataBeautyView() {
       </div>
 
       {/* Header */}
-      <header className="border-b border-white/10 bg-[#0B0609]/85 backdrop-blur-xl sticky top-[38px] z-40">
+      <header className="border-b border-white/10 bg-[#0B0609] sticky top-[38px] z-40">
         <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
           
           <Link to="/portfolio" search={{}} className="flex items-center gap-3 group">
@@ -299,11 +299,13 @@ export function RenataBeautyView() {
 
           {/* Hero Right: Real Lash Extension Imagery & Flyer Frame */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-[380px] sm:max-w-[420px] rounded-3xl p-3 bg-gradient-to-b from-pink-500/40 via-pink-500/10 to-transparent border border-pink-500/30 shadow-2xl shadow-pink-900/50 backdrop-blur-xl">
+            <div className="relative mx-auto max-w-[380px] sm:max-w-[420px] rounded-3xl p-3 bg-gradient-to-b from-pink-500/40 via-pink-500/10 to-transparent border border-pink-500/30 shadow-2xl shadow-pink-900/50">
               
               <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
                 <img 
                   src="/images/renata-beauty/hero.webp"
+                  srcSet="/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w"
+                  sizes="(min-width: 640px) 394px, min(354px, calc(100vw - 56px))"
                   alt="Espaço Renata Beauty Studio Inauguração" 
                   loading="eager"
                   fetchPriority="high"
@@ -311,14 +313,17 @@ export function RenataBeautyView() {
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   width={1024} height={1536}
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/images/renata-beauty-promo.png";
+                    const img = e.currentTarget;
+                    if (img.getAttribute("src") === "/images/renata-beauty-promo.webp") return;
+                    img.removeAttribute("srcset");
+                    img.src = "/images/renata-beauty-promo.webp";
                   }}
                 />
 
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0609] via-transparent to-transparent opacity-60 pointer-events-none" />
 
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 p-3 rounded-xl bg-[#140810]/95 backdrop-blur-md border border-pink-500/30">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 p-3 rounded-xl bg-[#140810]/95 border border-pink-500/30">
                   <div className="flex items-center gap-2">
                     <Instagram className="w-5 h-5 text-pink-400" />
                     <div>

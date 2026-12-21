@@ -24,6 +24,41 @@ Aplicável a todos os novos portfólios, novas páginas públicas e reformulaç�
 - Proteger apenas dados realmente privados, credenciais, tokens, segredos e informações pessoais não autorizadas para divulgação. A proteção não pode impedir o contato comercial que o cliente deseja tornar público.
 - Implementar validação, estados de erro e confirmação e fallback compreensível.
 
+## Mensagem de WhatsApp dos portfólios — padrão obrigatório
+
+**Escopo:** todos os portfólios da vitrine 0WEB, novos e existentes, inclusive os que têm funil personalizado. Padronizar exclusivamente o início e o fim da mensagem. Não mudar perguntas, etapas, respostas, regras de triagem, destinos, canais, layout nem lógica comercial para aplicar esta norma.
+
+1. **Abertura:** título conforme a intenção real (pedido, orçamento, agendamento, reserva etc.), saudação ao negócio, referência à página visitada, URL pública canônica completa e um elogio já presente no texto inicial. O elogio não depende de checkbox ou opt-in separado. A redação pode variar conforme negócio e idioma. Mostrar a mensagem para revisão antes do WhatsApp; nada é enviado sem a ação do visitante. Informar a localidade somente quando for relevante e já estiver disponível ou confirmada; não obrigar redigitação nem inventar dados.
+2. **Corpo:** conservar a mensagem do funil daquele negócio, com os dados coletados e o próximo passo correspondente. A padronização não transforma todos os funis no mesmo fluxo.
+3. **Fechamento:** separar do pedido o bloco institucional 0WEB, com o convite e o link completo abaixo. Incluir uma única vez e dentro da mensagem do WhatsApp, não apenas no rodapé visual da página. Não deixar que um limite de texto corte o bloco ou a URL.
+4. **Domínio próprio:** na versão com domínio próprio contratado pelo cliente, remover a propaganda 0WEB da mensagem e os elementos promocionais 0WEB da página (incluindo widget e popup institucionais). Preservar o funil, seus controles comerciais, a saudação e a URL do próprio negócio. A exceção vale para a versão do cliente, não para a versão hospedada na vitrine 0WEB. Aplicar pela configuração da versão/domínio, não por preferência do visitante.
+
+### Exemplo aprovado: abertura, corpo preservado e assinatura
+
+```text
+*PEDIDO DE ORÇAMENTO*
+
+Olá, Chyrley! Tudo bem?
+
+Vim pela página da *Chyrley Doces & Festas* e quero conversar sobre um serviço.
+🔗 URL completa: https://0web.com.br/portfolio/confeitaria-chyrley
+✨ A página é linda, parabéns! Encontrei exatamente o que procurava.
+📍 Sou de Curitiba · Água Verde.
+Deixei os detalhes abaixo para facilitar a avaliação e o orçamento:
+
+[Corpo existente do funil: detalhes da solicitação e próximo passo.]
+
+Site criado pela 0WEB. Tenha sua página com domínio próprio, design exclusivo e um funil para receber pedidos, agendamentos ou orçamentos.
+Conheça: https://0web.com.br/servicos/criacao-de-sites
+```
+
+### Critérios de aceite da mensagem
+
+- Conferir em produção um exemplo de cada gerador compartilhado e os funis personalizados afetados, sem enviar mensagens de teste a negócios.
+- Confirmar que a revisão e o texto preparado para WhatsApp são idênticos após decodificar o link, com URL canônica, elogio presente por padrão e oferta 0WEB no fechamento da versão de vitrine.
+- Confirmar que a versão de domínio próprio contratado não leva a propaganda 0WEB e que o corpo e o destino do pedido continuam intactos.
+- Se um portfólio não cumprir o padrão, registrar a exceção e o responsável pela correção; a aprovação da norma não comprova cobertura de produção.
+
 ## SEO e descoberta
 - Title, description, canonical, Open Graph, Twitter Card e imagem social próprios.
 - JSON-LD coerente com a entidade; sem AggregateRating inventado.
