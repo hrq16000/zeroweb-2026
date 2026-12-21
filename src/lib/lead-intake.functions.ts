@@ -1,8 +1,27 @@
+import { isPortfolioInformationOnly } from "@/lib/portfolio-funnel-authorization";
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
+import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  resolveGeoIntelligenceMunicipality,
+  resolveRequestGeoIntelligenceLocation,
+  verifySubmittedGeoIntelligenceLocation,
+  serializeGeoIntelligenceLocation,
+} from "@/lib/geo-intelligence-location.server";
+import {
+  normalizeGeoIntelligenceText,
+  parseVercelGeoIntelligenceHint,
+  type GeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location";
 import { z } from "zod";
+import {
+  buildGeoIntelligenceLeadRecord,
+  isGeoIntelligenceUF,
+  isGeoIntelligencePhone,
+  type GeoIntelligenceAttribution,
+  type GeoIntelligenceFormAnswers,
+} from "@/lib/geo-intelligence-funnel";
 
 const leadInput = z.object({
   name: z.string().max(200).nullable().optional(),
@@ -38,6 +57,45 @@ async function requestFingerprint() {
   return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+const resolveRequestGeoLocation = resolveRequestGeoIntelligenceLocation;
+const verifySubmittedGeoLocation = verifySubmittedGeoIntelligenceLocation;
+const serializeLeadGeoLocation = serializeGeoIntelligenceLocation;
+
+/** Sanitize optional locality metadata without blocking lead capture when GeoIP/IBGE is unavailable. */
+async function sanitizePublicLeadGeoPayload(value: unknown): Promise<unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  const payload = { ...(value as Record<string, unknown>) };
+
+  if (Object.prototype.hasOwnProperty.call(payload, "geo_location")) {
+    const location = payload.geo_location == null
+      ? await resolveRequestGeoLocation()
+      : await verifySubmittedGeoLocation(payload.geo_location);
+    payload.geo_location = location ? serializeLeadGeoLocation(location) : null;
+  }
+
+  const flatGeoKeys = ["geo_city", "geo_region", "geo_municipality_ibge_id", "geo_source"];
+  if (flatGeoKeys.some((key) => Object.prototype.hasOwnProperty.call(payload, key))) {
+    const location = await verifySubmittedGeoLocation({
+      city: payload.geo_city,
+      state: payload.geo_region,
+      municipality_ibge_id: payload.geo_municipality_ibge_id,
+      source: payload.geo_source,
+    });
+    if (location) {
+      payload.geo_city = location.city;
+      payload.geo_region = location.state;
+      payload.geo_country = "BR";
+      payload.geo_municipality_ibge_id = location.id;
+      payload.geo_source = location.source;
+    } else {
+      for (const key of [...flatGeoKeys, "geo_country"]) delete payload[key];
+    }
+  }
+
+  return payload;
+}
+
+
 // Best-effort por instância; a RLS do Supabase continua sendo a barreira de escrita.
 const leadRateBuckets = new Map<string, number[]>();
 function allowPublicLeadIntake(fingerprint: string) {
@@ -58,27 +116,234 @@ function allowPublicLeadIntake(fingerprint: string) {
   return true;
 }
 
+type PublicLeadInput = z.infer<typeof leadInput>;
+
+async function persistPublicLead(data: PublicLeadInput) {
+  if (!data.phone && !data.email) return { ok: false as const, reason: "missing_contact" as const };
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
+    p_scope: "public_lead_intake",
+    p_ip_hash: await requestFingerprint(),
+    p_window_seconds: 300,
+    p_max_hits: 12,
+  });
+  if (allowed === false) return { ok: false as const, reason: "rate_limited" as const };
+  const safePayload = await sanitizePublicLeadGeoPayload(data.payload_json);
+  const insert = { ...data, payload_json: safePayload } as Database["public"]["Tables"]["lead_submissions"]["Insert"];
+  const { data: row, error } = await supabaseAdmin
+    .from("lead_submissions")
+    .insert(insert)
+    .select("id")
+    .single();
+  if (error || !row?.id) return { ok: false as const, reason: "db_error" as const };
+  return { ok: true as const, leadId: row.id as string };
+}
+
 /** Generic legacy intake for existing portfolio funnels; behavior preserved for other clients. */
 export const submitPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
-    if (!data.phone && !data.email) return { ok: false as const, reason: "missing_contact" as const };
+    if (data.source?.startsWith("portfolio:") && isPortfolioInformationOnly(data.source.slice("portfolio:".length))) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
+    // The shared persistence helper writes through the server-only supabaseAdmin client.
+    return persistPublicLead(data);
+  });
+
+
+const homeChatbotLeadSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  phone: z.string().trim().min(10).max(40),
+  service: z.object({
+    slug: z.string().max(160),
+    name: z.string().max(160),
+  }).nullable().optional(),
+  profile: z.string().max(120).nullable().optional(),
+  deadline: z.string().max(120).nullable().optional(),
+  consent: z.literal(true),
+  attribution: z.object({
+    page_path: z.string().max(1000),
+    page_url: z.string().max(2000),
+    referrer: z.string().max(2000).optional(),
+    utm_source: z.string().max(500),
+    utm_medium: z.string().max(500),
+    utm_campaign: z.string().max(500),
+    utm_term: z.string().max(500).optional(),
+    utm_content: z.string().max(500).optional(),
+  }).optional(),
+  sourceUrl: z.string().max(2000).optional(),
+  geoLocation: z.object({
+    city: z.string().trim().min(2).max(120),
+    state: z.string().trim().length(2),
+    municipalityIbgeId: z.number().int().positive(),
+    source: z.enum(["ip", "ibge", "manual", "gps"]),
+  }).nullable().optional(),
+});
+
+/** Home chatbot keeps the existing dynamic_form_leads destination but validates locality server-side. */
+export const submitHomeChatbotLead = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => homeChatbotLeadSchema.parse(input))
+  .handler(async ({ data }) => {
+    if (!isGeoIntelligencePhone(data.phone)) {
+      return { ok: false as const, reason: "invalid_phone" as const };
+    }
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: allowed } = await supabaseAdmin.rpc("check_and_record_rate_limit", {
-      p_scope: "public_lead_intake",
-      p_ip_hash: await requestFingerprint(),
-      p_window_seconds: 300,
-      p_max_hits: 12,
-    });
-    if (allowed === false) return { ok: false as const, reason: "rate_limited" as const };
-    const insert = data as Database["public"]["Tables"]["lead_submissions"]["Insert"];
-    const { data: row, error } = await supabaseAdmin
-      .from("lead_submissions")
-      .insert(insert)
-      .select("id")
-      .single();
-    if (error || !row?.id) return { ok: false as const, reason: "db_error" as const };
-    return { ok: true as const, leadId: row.id as string };
+    const { data: form, error: formError } = await supabaseAdmin
+      .from("dynamic_forms")
+      .select("id, slug, status")
+      .eq("slug", "home-chatbot")
+      .maybeSingle();
+    if (formError || !form || form.slug !== "home-chatbot" || form.status !== "published") {
+      return { ok: false as const, reason: "form_unavailable" as const };
+    }
+
+    let ip: string | null = null;
+    try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no request context */ }
+    const { allowPublicIntake } = await import("@/lib/public-intake-throttle.server");
+    if (!(await allowPublicIntake("funnel_submit", ip))) {
+      return { ok: false as const, reason: "rate_limited" as const };
+    }
+
+    const location = data.geoLocation == null
+      ? await resolveRequestGeoLocation()
+      : await verifySubmittedGeoLocation(data.geoLocation);
+    let userAgent = "";
+    try { userAgent = getRequest().headers.get("user-agent") ?? ""; } catch { /* test/prerender */ }
+    const submittedAt = new Date().toISOString();
+    const answers = {
+      servico_escolhido: data.service ?? null,
+      perfil: data.profile ?? null,
+      prazo: data.deadline ?? null,
+      nome: data.name,
+      whatsapp: data.phone,
+      localidade_visitante: location ? `${location.city}/${location.state}` : null,
+      consent_lgpd: true,
+      consent_at: submittedAt,
+    };
+    const metadata = {
+      source: "home-chatbot",
+      source_url: data.sourceUrl ?? null,
+      user_agent: userAgent,
+      submitted_at: submittedAt,
+      attribution: data.attribution ?? {},
+      geo_location: location ? serializeLeadGeoLocation(location) : null,
+    };
+
+    const { error: insertError } = await supabaseAdmin
+      .from("dynamic_form_leads")
+      .insert({
+        form_id: form.id,
+        contact_name: data.name,
+        contact_phone: data.phone,
+        answers_json: answers,
+        metadata_json: metadata,
+      } as Database["public"]["Tables"]["dynamic_form_leads"]["Insert"]);
+    if (insertError) return { ok: false as const, reason: "db_error" as const };
+    return { ok: true as const };
+  });
+
+const geoAnswersSchema = z.object({
+  companyName: z.string().trim().min(1).max(200),
+  segment: z.string().trim().min(1).max(160),
+  mainOffer: z.string().trim().min(1).max(1000),
+  city: z.string().trim().min(1).max(120),
+  state: z.string().trim().refine(isGeoIntelligenceUF, "UF brasileira inválida"),
+  municipalityIbgeId: z.number().int().positive().nullable(),
+  locationSource: z.enum(["ip", "ibge"]),
+  coverage: z.enum(["local", "regional", "nacional", "internacional"]),
+  website: z.string().trim().max(500).default(""),
+  instagram: z.string().trim().max(160).default(""),
+  customerQuestion: z.string().trim().min(1).max(1200),
+  objective: z.string().trim().min(1).max(200),
+  digitalPresence: z.array(z.string().max(80)).max(12).default([]),
+  contactName: z.string().trim().min(1).max(200),
+  consent: z.literal(true),
+  email: z.union([z.string().trim().email().max(200), z.literal("")]).default(""),
+  phone: z.string().trim().max(40).default(""),
+}).refine(
+  (answers) => answers.phone ? isGeoIntelligencePhone(answers.phone) : Boolean(answers.email),
+  { message: "Informe um e-mail válido ou WhatsApp com DDD.", path: ["phone"] },
+);
+
+const geoAttributionSchema = z.object({
+  utm_source: z.string().max(255).nullable().optional(),
+  utm_medium: z.string().max(255).nullable().optional(),
+  utm_campaign: z.string().max(255).nullable().optional(),
+  utm_content: z.string().max(255).nullable().optional(),
+  utm_term: z.string().max(255).nullable().optional(),
+  gclid: z.string().max(255).nullable().optional(),
+  fbclid: z.string().max(255).nullable().optional(),
+  referrer: z.string().max(500).nullable().optional(),
+}).default({});
+
+const geoIntelligenceLeadSchema = z.object({
+  answers: geoAnswersSchema,
+  attribution: geoAttributionSchema,
+  consentedAt: z.string().datetime(),
+});
+
+/** Dedicated, server-validated intake for the GEO Intelligence 360° offer. */
+export const submitGeoIntelligenceLead = createServerFn({ method: "POST" })
+  .validator(geoIntelligenceLeadSchema)
+  .handler(async ({ data }) => {
+    const submittedAnswers = data.answers as GeoIntelligenceFormAnswers;
+    const attribution = data.attribution as GeoIntelligenceAttribution;
+    let answers: GeoIntelligenceFormAnswers;
+
+    if (submittedAnswers.locationSource === "ip") {
+      const hint = parseVercelGeoIntelligenceHint({
+        country: getRequestHeader("x-vercel-ip-country") ?? null,
+        region: getRequestHeader("x-vercel-ip-country-region") ?? null,
+        city: getRequestHeader("x-vercel-ip-city") ?? null,
+      });
+      let municipality: GeoIntelligenceMunicipality | null = null;
+      try {
+        municipality = hint
+          ? await resolveGeoIntelligenceMunicipality(hint.city, hint.state)
+          : null;
+      } catch {
+        return { ok: false as const, reason: "location_unavailable" as const };
+      }
+      if (!hint || !municipality ||
+        submittedAnswers.municipalityIbgeId !== municipality.id ||
+        hint.state !== submittedAnswers.state ||
+        normalizeGeoIntelligenceText(hint.city) !== normalizeGeoIntelligenceText(submittedAnswers.city)) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: municipality.city,
+        state: municipality.state,
+        municipalityIbgeId: municipality.id,
+        locationSource: "ip",
+      };
+    } else if (submittedAnswers.locationSource === "ibge" && submittedAnswers.municipalityIbgeId !== null) {
+      let municipality: GeoIntelligenceMunicipality | null;
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(
+          submittedAnswers.city,
+          submittedAnswers.state,
+        );
+      } catch {
+        return { ok: false as const, reason: "location_unavailable" as const };
+      }
+      if (!municipality || municipality.id !== submittedAnswers.municipalityIbgeId) {
+        return { ok: false as const, reason: "invalid_location" as const };
+      }
+      answers = {
+        ...submittedAnswers,
+        city: municipality.city,
+        state: municipality.state,
+        municipalityIbgeId: municipality.id,
+        locationSource: "ibge",
+      };
+    } else {
+      return { ok: false as const, reason: "invalid_location" as const };
+    }
+
+    const record = buildGeoIntelligenceLeadRecord(answers, attribution, data.consentedAt);
+    return persistPublicLead(record);
   });
 
 /** Only exposes availability, never the operational destination. */
@@ -92,6 +357,9 @@ export const getInfinitoSpaWhatsAppAvailability = createServerFn({ method: "GET"
 export const submitInfinitoSpaPublicLead = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly("infinito-spa")) {
+      return { ok: false as const, reason: "invalid_source" as const };
+    }
     if (data.source !== "portfolio:infinito-spa") {
       return { ok: false as const, reason: "invalid_source" as const };
     }

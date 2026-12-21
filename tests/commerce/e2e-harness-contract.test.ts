@@ -21,7 +21,7 @@ describe("commerce browser E2E harness", () => {
   });
 
   test("modo de escrita cobre saída explícita e retorno de cancelamento sem concluir venda", () => {
-    expect(script).toContain("Voltar à loja");
+    expect(script).toContain("Voltar ao catálogo");
     expect(script).toContain("payment=cancelled");
     expect(script).not.toContain('click({ force: true })');
     expect(script).not.toContain("Pagar agora\").click");

@@ -1,3 +1,4 @@
+import { SITE_EXPRESS_PRICE } from "@/lib/service-commercial-scope";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
@@ -34,7 +35,7 @@ const URL = absUrl(PATH);
 const TITLE = "Site Express · Turnkey Profissional · A partir de R$ 499 · 0WEB";
 const DESC =
   "Site profissional sob medida, mobile-first e focado em conversão, entregue chave-na-mão pelo nosso time. A partir de R$ 499. Briefing de 5 minutos pelo WhatsApp.";
-const PRICE = "499.00";
+const PRICE = SITE_EXPRESS_PRICE.toFixed(2);
 
 export const Route = createFileRoute("/servicos/site-express")({
   head: () => ({

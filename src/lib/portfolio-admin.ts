@@ -52,6 +52,7 @@ export type SeedProject = {
   gallery: string[];
   shareCopy: string;
   published: boolean;
+  referenceVisible?: boolean;
   status: ConformanceStatus;
   issues: ConformanceCode[];
   blocking: ConformanceCode[];
@@ -89,6 +90,7 @@ export type AdminOverrides = Partial<Record<AdminEditableField, unknown>> & {
   slug?: string;
   lifecycle_status?: LifecycleStatus;
   published?: boolean;
+  reference_visible?: boolean | null;
   content_version?: number;
   updated_at?: string;
   archived_at?: string | null;
@@ -129,6 +131,7 @@ export type MergedProject = {
   brandColors: Record<string, string>;
   lifecycleStatus: LifecycleStatus;
   published: boolean;
+  referenceVisible: boolean;
   contentVersion: number;
   updatedAt: string | null;
   archivedAt: string | null;
@@ -244,6 +247,7 @@ export function mergeProject(seed: SeedProject, db?: AdminOverrides | null): Mer
     brandColors,
     lifecycleStatus: (db?.lifecycle_status ?? (seed.published ? "published" : "imported")) as LifecycleStatus,
     published: db ? Boolean(db.published) : seed.published,
+    referenceVisible: typeof db?.reference_visible === "boolean" ? db.reference_visible : seed.referenceVisible !== false,
     contentVersion: Number(db?.content_version ?? 0),
     updatedAt: db?.updated_at ?? null,
     archivedAt: db?.archived_at ?? null,

@@ -1,6 +1,7 @@
 // Índice enxuto para a busca compartilhada de /servicos/*.
 // Não carrega conteúdo completo nem assina imagens/galerias: a busca precisa
 // apenas de texto suficiente para encontrar e encaminhar o visitante.
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_DESCRIPTION } from "./social-media-offers";
 import { createServerFn } from "@tanstack/react-start";
 import { SERVICES, type ServiceData } from "@/lib/services-data";
 import { getSupabasePublicServer } from "@/lib/supabase-public.server";
@@ -65,7 +66,7 @@ export const listServicesSearch = createServerFn({ method: "GET" }).handler(asyn
       slug: row.slug,
       name: row.name,
       category: row.category,
-      description: row.description ?? "",
+      description: row.slug === SOCIAL_MEDIA_SLUG ? SOCIAL_MEDIA_DESCRIPTION : row.description ?? "",
       keywords: asKeywords(row.keywords),
     }));
 

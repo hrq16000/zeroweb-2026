@@ -36,27 +36,64 @@ describe("Lighthouse escopado por portfolios alterados", () => {
     expect(config).toContain('[`${TARGET_URL}/portfolio`]');
   });
 
+  test("mudança cromática isolada da faixa mantém A11y/visual sem disparar Lighthouse", () => {
+    expect(workflow).toContain("HOME_MOTION_ONLY=true");
+    expect(workflow).toContain("MODE=home-motion");
+    expect(workflow).toContain("RUN=false");
+    expect(workflow).toContain("src/components/site/home-agency-motion.css");
+    expect(workflow).toContain("scripts/playwright-visual-regression.mjs");
+    expect(workflow).toContain("if [ \"$HOME_MOTION_ONLY\" = true ]");
+  });
+
+  test("PR usa o HEAD atual da branch base, não o base.sha congelado no evento", () => {
+    expect(workflow).toContain("PR_BASE_REF: ${{ github.event.pull_request.base.ref }}");
+    expect(workflow).toContain('refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}');
+    expect(workflow).toContain('git rev-parse "refs/remotes/origin/${BASE_REF}"');
+  });
+
+  test("GEO funnel mede a rota dedicada, mantém Performance/A11y e trata SEO como noindex", () => {
+    expect(workflow).toContain('elif [ "$ONLY" = "geo-funnel" ]; then');
+    expect(workflow).toContain("MODE=geo-funnel");
+    expect(config).toContain('const GEO_FUNNEL_ONLY = LIGHTHOUSE_SCOPE === "geo-funnel";');
+    expect(config).toContain("const geoFunnelUrls = GEO_FUNNEL_ONLY && shardIndex === 0");
+    expect(config).toContain("...geoFunnelUrls");
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:accessibility": ["error", { minScore: 0.95 }]');
+    expect(config).toContain('PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error"');
+  });
+
+  test("Home-only mede a raiz institucional sem converter home em slug de portfólio", () => {
+    expect(workflow).toContain('elif [ "$ONLY" = "home" ]; then');
+    expect(workflow).toContain("MODE=home");
+    expect(config).toContain('LIGHTHOUSE_SCOPE === "home"');
+    expect(config).toContain("const homeUrls = HOME_ONLY && shardIndex === 0");
+    expect(config).toContain("...homeUrls");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? 1 : 2");
+    expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+  });
+
   test("navegação institucional mede quatro rotas relevantes em um shard, sem afrouxar budgets", () => {
     expect(workflow).toContain("MODE=navigation");
     expect(workflow).toContain("SHARDS='[0]'");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "navigation"');
     expect(config).toContain('`${TARGET_URL}/mapa-do-site`');
-    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || PWE_ONLY ? 1 : 2");
+    expect(config).toContain("numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? 1 : 2");
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
   });
 
   test("PWE mede campanha e serviços em mobile com budgets estritos e sem noindex local", () => {
     expect(workflow).toContain("PWE_ONLY=true");
     expect(workflow).toContain("MODE=pwe");
-    expect(workflow).toContain("LHCI_ALLOW_INDEXABLE_LOCAL");
+    expect(config).toContain("LHCI_ALLOW_INDEXABLE_LOCAL=1 bun run preview:prod");
     expect(config).toContain('LIGHTHOUSE_SCOPE === "pwe"');
     expect(config).toContain('`${TARGET_URL}/presenca-web-essencial`');
     expect(config).toContain('`${TARGET_URL}/servicos/automacao-com-ia`');
     expect(config).toContain('formFactor: "mobile"');
     expect(config).toContain('throttlingMethod: "devtools"');
     expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
-    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }]');
+    expect(config).toContain('"categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }]');
     expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
     expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');
     expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 150 }]');

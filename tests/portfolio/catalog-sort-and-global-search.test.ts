@@ -28,6 +28,11 @@ describe("busca global do catálogo", () => {
     expect(slugs("rascunho")).toHaveLength(drafts.length);
   });
 
+  it("Bruna Oliveira é encontrada por marca e slug", () => {
+    expect(slugs("Bruna Oliveira")).toContain("bruna-oliveira-studio-de-beleza");
+    expect(slugs("bruna-oliveira-studio-de-beleza")).toContain("bruna-oliveira-studio-de-beleza");
+  });
+
   it("identificador interno diferente do nome comercial também encontra", () => {
     expect(slugs("clinica-integrada").length).toBeGreaterThan(0);
     expect(slugs("Paraná").length).toBeGreaterThan(3);

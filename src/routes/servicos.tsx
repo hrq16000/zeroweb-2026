@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "motion/react";
@@ -7,7 +7,7 @@ import { ServicosBreadcrumbs } from "@/components/site/ServicosBreadcrumbs";
 
 
 /**
- * Layout da loja virtual (/servicos/*). Barra de busca + carrinho aparece
+ * Layout do catálogo (/servicos/*). Barra de busca + carrinho aparece
  * com animação suave abaixo do header. Páginas filhas renderizam no <Outlet />.
  */
 export const Route = createFileRoute("/servicos")({
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/servicos")({
 
 function ServicosLayout() {
   const { searchable } = Route.useLoaderData();
+  const isCatalog = useLocation({ select: ({ pathname }) => pathname.replace(/\/$/, "") === "/servicos" });
   const [q, setQ] = useState("");
   const [cartCount, setCartCount] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -57,7 +58,7 @@ function ServicosLayout() {
   return (
     <>
       <motion.nav
-        aria-label="Busca de serviços e carrinho"
+        aria-label={isCatalog ? "Carrinho" : "Busca de serviços e carrinho"}
         data-top-bar="1"
         initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -68,19 +69,19 @@ function ServicosLayout() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <motion.div
             style={prefersReducedMotion ? undefined : { scale, opacity, transformOrigin: "top center", willChange: "transform" }}
-            className="group relative rounded-2xl border border-border/70 bg-card/70 backdrop-blur-xl shadow-[0_8px_30px_-12px_hsl(var(--primary)/0.18)] hover:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.28)] focus-within:border-primary/60 focus-within:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.35)] transition-shadow"
+            className={isCatalog ? "" : "group relative rounded-2xl border border-border/70 bg-card/70 backdrop-blur-xl shadow-[0_8px_30px_-12px_hsl(var(--primary)/0.18)] hover:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.28)] focus-within:border-primary/60 focus-within:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.35)] transition-shadow"}
           >
             <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-2.5">
               <div className="flex-1 min-w-0">
-                <SmartServiceSearch
+                {!isCatalog && <SmartServiceSearch
                   services={searchable}
                   value={q}
                   onChange={setQ}
                   trending={["Site Express", "Tráfego pago", "SEO", "Google Meu Negócio"]}
-                />
+                />}
               </div>
 
-              <div className="h-7 w-px bg-border/60 hidden sm:block" aria-hidden="true" />
+              {!isCatalog && <div className="h-7 w-px bg-border/60 hidden sm:block" aria-hidden="true" />}
 
               <button
                 type="button"

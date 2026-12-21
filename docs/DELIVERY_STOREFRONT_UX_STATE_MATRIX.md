@@ -1,7 +1,7 @@
 # 0WEB — Delivery storefront UX e estados (Rodada 2/8)
 
-**Status:** `SPEC_COMPLETE / JUMA_INTERACTIVE_EVIDENCE_BLOCKED`  
-**Data:** 2026-11-01  
+**Status:** `SPEC_COMPLETE / JUMA_PUBLIC_CRAWL_CAPTURED / INTERACTIVE_QA_PENDING`  
+**Data:** 2026-12-15  
 **Escopo:** experiência pública do comprador, especialmente celulares, e QA de ponta a ponta do fluxo de pedidos.  
 **Norma-mãe:** [DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md](./DELIVERY_FUNCTIONAL_SYSTEM_STANDARD.md).
 
@@ -9,7 +9,8 @@
 
 | Fonte | Tipo | Leitura nesta rodada | Confiança |
 |---|---|---|---|
-| https://pdvslim.com.br/loja/jumapizzaria | Referência principal pedida pelo responsável | A ferramenta pública devolveu `DisabledError`/conteúdo não legível; não houve screenshot nem teste JS interativo | `BLOCKED` para UI/fluxos reais |
+| https://pdvslim.com.br/loja/jumapizzaria | Referência principal pedida pelo responsável | URL pública sem conteúdo textual na ferramenta; snapshot HTML/DOM fornecido pelo operador mostra consentimento, seleção de entrega, categorias, cards, combos, promoção e navegação inferior | `PUBLIC_DOM_CAPTURED`; interações não testadas |
+| 2026-12-15 — snapshot HTML/DOM fornecido pelo operador | Evidência direta do conteúdo visível | Categorias Todos/Mais Vendidas/Combos/Pizzas/Queridinhas/Bebidas; cards com mídia/nome/preço; combos; entrega no endereço informado; cookie consent; brinde promocional; navegação Cardápio/Carrinho/Pedidos/Perfil. Nenhum estado fechado aparece no snapshot | `OPERATOR_SUPPLIED_DOM_CAPTURED`; sem interação validada |
 | https://pdvslim.com.br/ | Oferta institucional do produto | A própria plataforma anuncia gestão de pedidos, KDS, delivery e balcão, estoque, caixa, papéis e multi-lojas | `VENDOR_CLAIM`, não teste |
 | https://pdvslim.com.br/auth | Entrada operacional | URL informada; conteúdo não legível e sem credenciais autorizadas. Nenhum login feito | `UNVERIFIED` |
 | https://pdvslim.com.br/termos | Termos públicos | Regras sobre dados do lojista e segregação; não provam implementação de controles | `DOCUMENTED_CLAIM` |
@@ -178,3 +179,22 @@ A próxima inspeção efetiva da referência precisa registrar:
 **Rodadas 5–8:** operação, segurança, gates executáveis e integração completa aos manifests.
 
 **Sem alteração de runtime nesta rodada.**
+
+
+## 10. R3 — Snapshot HTML/DOM fornecido pelo operador (2026-12-15)
+
+O snapshot da [Juma Pizzaria](https://pdvslim.com.br/loja/jumapizzaria), fornecido pelo operador, atualiza a evidência textual anterior. O conteúdo visível confirma:
+
+- consentimento de cookies necessários e analíticos com ações de recusa/aceite;
+- seleção de entrega no endereço informado com ação para trocar;
+- categorias **Todos, Mais Vendidas, Combos, Pizzas, Queridinhas e Bebidas**;
+- cards com imagem, nome, descrição em parte dos itens e preço;
+- combos com composição resumida;
+- chamada promocional de brinde com condição textual de pedido mínimo;
+- navegação inferior para Cardápio, Carrinho, Pedidos e Perfil.
+
+**Não aparece estado de loja fechada** neste snapshot. Não houve clique, teste de JavaScript, screenshot, login ou compra. Carrinho funcional, persistência, variantes, endereço, frete, checkout, pagamento, tracking e operação interna permanecem não verificados. A oferta de brinde é conteúdo observado, mas sua validade e regras completas não foram verificadas.
+
+A matriz de aplicabilidade cross-segmento e os limites de evidência estão em [PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md](./research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md). A consideração da referência é universal para projetos 0WEB; ativação é condicionada à intenção, ao segmento e à fonte de verdade.
+
+**Delícias da Cami:** a implementação atual é ASSISTED_ORDER, com carrinho e envio consentido via WhatsApp. Não deve ser apresentada como checkout transacional, PDV, sistema de estoque ou operação de cozinha.

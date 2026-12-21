@@ -138,7 +138,7 @@ Do not silently turn fabricated copy into real-looking reviews.
 
 ## 7. Motion and interaction
 
-Every new portfolio client needs a per-client motion override; segment defaults
+Cinematic Motion 360° is the minimum for every plan, adapted to the client. Every new portfolio client needs a per-client motion override; segment defaults
 are fallback for legacy pages only.
 
 Use up to three signature moments when justified. Prefer transform, opacity and
@@ -170,7 +170,7 @@ merely because an external skill prefers it. Heavy libraries require a concrete
 client need, security review and performance justification.
 
 Keep all contact server-side. Use the client's `clientKey`, own funnel and the
-canonical secret `PORTFOLIO_WHATSAPP_<CLIENT_KEY>`.
+versioned `src/config/portfolio-whatsapp.json` registry, without a vault or environment secret.
 
 ## 10. Definition of done
 

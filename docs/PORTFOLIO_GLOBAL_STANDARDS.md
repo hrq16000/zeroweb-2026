@@ -172,3 +172,47 @@ Best Practices) roda em `.github/workflows/lighthouse.yml` com os budgets de
 - A home não publica preço fixo fora do quadro de planos; o quadro de planos
   carrega a nota sobre domínio e escopo.
 - Nenhuma métrica de resultado sem fonte auditável.
+
+## 7. Referência funcional JKL Decor — Premium 360° (09/12/2026)
+
+Diretriz do operador: o [JKL Decor](https://0web.com.br/portfolio/jkl-decor) é referência
+de maturidade funcional para todo o catálogo atual e futuro, **não um template visual**.
+Complementa os contratos de experiência premium, motion, funil e originalidade existentes;
+a política enxuta de entrega de AGENTS.md mantém precedência. Não criar novo gate burocrático.
+
+### Contrato de experiência por projeto
+
+| Capacidade | Comportamento esperado |
+|---|---|
+| Captação 0WEB | Um único popup institucional, fechável, sem reaparecer indevidamente na sessão; não interrompe o funil nem captura foco concorrente. |
+| Divulgação do cliente | Popup editorial quando houver conteúdo comprovado e configuração aplicável; não inventar avaliações ou alegações. |
+| Distribuição | Copiar texto contextual e compartilhar URL canônica do próprio projeto. |
+| CTAs | Header, conteúdo, fechamento e flutuantes apontam à jornada individual; seleção de serviço/produto preservada. |
+| Rolagem | CTA central persistente quando aplicável, oculto na primeira dobra e próximo ao rodapé; contato lateral respeita rodapé; retorno ao topo surge após rolagem. |
+| Coordenação | Sem sobreposição entre popup, CTA, navegação, retorno ao topo e modais; controles ocultos sem foco ou clique; respeitar safe-area. |
+| Motion | Revelações, transições, microinterações, navegação dinâmica e profundidade selecionadas pela narrativa do negócio; não impor parallax, animação intensa ou layout idêntico. |
+| Funil | Abrir, navegar, revisar, editar, fechar e reiniciar sem erro; preservar origem, contexto, clientKey e destino autorizado; dry-run sem lead real. |
+| Rede e rodapé | Interlinks relevantes, conteúdo próprio primeiro, rodapé canônico único com crédito da 0WEB; preservar SEO, catálogo e sitemap. |
+| Responsividade | 390/768/1440 px, teclado, foco, reduced-motion, sem overflow e sem degradação funcional. |
+
+Para páginas editoriais estáticas, lojas externas e formulários hospedados, respeitar a variante
+operacional e validar a jornada aplicável, sem ativar captação não autorizada. N/A exige justificativa.
+O fato de existir um perfil de motion ou um componente compartilhado não comprova sua execução.
+Não alterar o JKL Decor, baselines homologadas, identidade, conteúdo, preço ou destinatários para
+forçar equivalência. Melhorias aditivas; reutilizar primitivas e scripts de teste.
+
+### Plano de execução em três rodadas
+
+- R1: inventário de cobertura e lacunas por slug; validar runtime por lotes usando scripts existentes,
+  começando por JKL (controle) e Bruna Oliveira (piloto). Inventário inicial:
+  [PREMIUM_360_R1_INVENTORY_2026-12-09.md](portfolio/PREMIUM_360_R1_INVENTORY_2026-12-09.md).
+- R2: corrigir lacunas comprovadas em pequenos lotes, separando cinco frentes: (F1) coordenação de
+  CTAs/rolagem; (F2) popups e divulgação; (F3) motion individual; (F4) jornadas e destinos;
+  (F5) responsividade, SEO e release. Um integrador concilia os deltas; não abrir implementações concorrentes do mesmo componente.
+- R3: homologar rotas alteradas e publicar incrementalmente no host efetivo; comprovar URL pública,
+  descoberta no catálogo, sitemap e comportamento em navegador. Manter o backlog de casos residuais.
+
+Evidência por recurso: PASS, FAIL, NOT_APPLICABLE (motivo) ou NOT_TESTED; registrar SHA, URL, viewport
+e observação reproduzível. Aprovação editorial, aprovação técnica, ativação comercial e indexação
+efetiva são estados distintos. Não declarar conformidade global por amostragem. Git-first,
+sem Max mode, sem banco, sem lead real, sem reconstrução global ou publicação redundante.

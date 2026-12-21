@@ -10,7 +10,7 @@ type Item = {
 };
 
 const ALL: Item[] = [
-  { to: "/servicos/trafego-pago-local", title: "Tráfego pago para negócios locais", desc: "Anúncios no Google e Meta a partir de R$499/mês, sem contrato.", anchor: "Ver tráfego pago local", icon: Megaphone },
+  { to: "/servicos/trafego-pago-local", title: "Tráfego pago para negócios locais", desc: "Gestão de anúncios no Google ou Meta, com escopo definido na proposta e verba de mídia à parte.", anchor: "Ver tráfego pago local", icon: Megaphone },
   { to: "/servicos/trafego-pago", title: "Tráfego pago (Google e Meta Ads)", desc: "Campanhas com CPA otimizado e atribuição completa.", anchor: "Quero rodar anúncios", icon: Megaphone },
   { to: "/servicos/criacao-de-sites", title: "Criação de sites profissionais", desc: "Sites rápidos, otimizados para SEO e prontos para converter.", anchor: "Criar meu site agora", icon: Globe },
   { to: "/servicos/site-express", title: "Site Express profissional", desc: "Pacote único de R$499 — site sob medida em fluxo turnkey.", anchor: "Quero meu Site Express", icon: Globe },

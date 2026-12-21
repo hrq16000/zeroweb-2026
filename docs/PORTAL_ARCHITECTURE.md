@@ -20,9 +20,9 @@ Responsabilidades:
 
 A Home não deve duplicar a loja nem a galeria inteira.
 
-## 2. Loja `/servicos`
+## 2. Catálogo de Serviços `/servicos`
 
-`/servicos` é a loja virtual de serviços da 0WEB.
+`/servicos` é o Catálogo de Serviços da 0WEB, com jornada de contratação direta. Tecnicamente, exerce a função de loja virtual de serviços, preservando carrinho, checkout e pedidos; a nomenclatura pública permanece Catálogo de Serviços.
 
 Responsabilidades:
 - exibir somente produtos prontos para venda;
@@ -69,7 +69,7 @@ Regras obrigatórias:
 - funil próprio;
 - `clientKey` próprio;
 - destino WhatsApp próprio quando houver;
-- modo amostra quando o contato oficial estiver `null`;
+- outro canal comercial verificado quando WhatsApp estiver ausente; sem canal, informar indisponibilidade de encaminhamento sem rotular o site como amostra;
 - zero fallback para outro cliente ou para contato institucional da 0WEB;
 - nenhum CTA institucional deve substituir o funil do projeto.
 
@@ -91,7 +91,7 @@ deve terminar em `/servicos/<slug>`.
 | `/servicos` e produto | ação do produto, carrinho ou checkout |
 | `/portfolio` catálogo | descoberta de projeto / captação 0WEB |
 | `/portfolio/:slug` | funil exclusivo do cliente |
-| Projeto sem WhatsApp | lead + protocolo + aviso de amostra |
+| Projeto sem WhatsApp | outro canal verificado; sem canal, conclusão honesta sem prometer envio |
 
 ## Loja operacional de cliente delivery (capacidade independente)
 
@@ -411,3 +411,29 @@ Os sinais que persistem telemetria (saída explícita e retorno de cancelamento)
 só rodam com `E2E_COMMERCE_WRITE=1`, preferencialmente em QA/local. Mesmo
 nesse modo o teste não conclui lead nem pagamento. O contrato do harness roda
 no prebuild para impedir que essa proteção seja removida silenciosamente.
+
+## 33. Conhecimento editorial integrado às páginas de serviço
+
+A 0WEB não mantém o Blog como uma seção pública independente. O conteúdo
+editorial versionado é associado ao serviço que resolve a intenção do visitante
+e renderizado dentro da página canônica desse serviço.
+
+Regras permanentes:
+
+- Cada artigo publicado deve possuir relatedServiceSlug válido.
+- A página /servicos/:slug é a proprietária do conteúdo e do contexto comercial.
+- Guias e orientações aparecem em blocos expansíveis dentro da página de serviço,
+  preservando texto, FAQs, marcadores de CTA e contexto de origem.
+- URLs antigas /blog/:slug respondem com 301 para /servicos/:slug#guia-:slug.
+- O índice /blog, hubs temáticos e mapas editoriais redirecionam para os
+  serviços correspondentes; hubs sem correspondência vão para /servicos.
+- As antigas páginas de blueprint /blog-skyscraper/:slug são encaminhadas
+  para o serviço correspondente ao pilar editorial.
+- Sitemaps de Blog/Editorial/Skyscraper deixam de ser publicados; o sitemap
+  principal mantém apenas os mapas canônicos ativos.
+- O conteúdo fonte não é apagado. Alterações editoriais futuras devem consolidar
+  duplicidades dentro da página proprietária, sem recriar páginas paralelas.
+- CTAs incorporados devem manter pagePath e serviceSlug da página de serviço.
+
+Esta camada complementa as fronteiras de Home, Catálogo, Soluções e Portfólio
+definidas acima. Não transformar /servicos em blog nem /solucoes em loja.

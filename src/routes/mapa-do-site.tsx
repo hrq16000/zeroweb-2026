@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Map as MapIcon, ExternalLink } from "lucide-react";
 import { listServicesPublic } from "@/lib/services-public.functions";
+import { geoCampaignHref } from "@/lib/geo-campaign-links";
 
 export const Route = createFileRoute("/mapa-do-site")({
   loader: async () => {
@@ -144,6 +145,17 @@ function SiteMapPage() {
           </section>
         ))}
       </div>
+
+      <section className="mt-8 rounded-xl border border-primary/20 bg-gradient-to-br from-slate-950 to-blue-950 p-5 text-white">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Campanha em destaque</p>
+        <h2 className="mt-2 text-xl font-bold">GEO Intelligence 360°</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200">
+          Estratégia de pesquisa, conteúdo e referências públicas para preparar a presença da empresa nas experiências de busca com IA.
+        </p>
+        <a href={geoCampaignHref("human-sitemap")} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+          Conhecer a campanha <span aria-hidden="true">↗</span>
+        </a>
+      </section>
 
       <section className="mt-10 rounded-xl border border-border bg-card p-5">
         <h2 className="font-semibold text-lg mb-4 flex items-center gap-2">

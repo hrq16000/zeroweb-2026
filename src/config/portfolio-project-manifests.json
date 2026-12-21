@@ -2484,6 +2484,1233 @@
         "indexable": true,
         "followUp": "Manter pendências comerciais, de identidade, canais, mídia e homologação; não afirmar indexação efetiva Google."
       }
+    },
+    "bruna-oliveira-studio-de-beleza": {
+      "slug": "bruna-oliveira-studio-de-beleza",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "in_progress",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
+        },
+        "evidence": {
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/bruna-oliveira-studio-de-beleza.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Localidade e referência de endereço corroboradas por ficha de nome e prefixo coincidentes."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/bruna-oliveira-studio-de-beleza.json"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "Catálogo, termos de busca e SEO network próprios."
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical e robots implementados; validação de produção pendente."
+          ],
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Rota individual, shell canônico, funil de cliente, mídia e FAQ; QA de produção pendente."
+          ]
+        }
+      },
+      "blockers": [],
+      "warnings": [
+        "Aprovação comercial e homologação em produção pendentes.",
+        "Sem procedimentos detalhados, preços ou horários confirmados."
+      ],
+      "ownerRequired": [
+        "Confirmar condições de agendamento e horário atual; fornecer fotos de trabalhos quando disponíveis."
+      ],
+      "searchQa": [
+        {
+          "query": "Bruna Oliveira Studio de Beleza",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "manicure Santo Antônio São José dos Pinhais",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "studio de beleza",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "sobrancelhas São José dos Pinhais",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        },
+        {
+          "query": "massagem Santo Antônio",
+          "expect": "must_find",
+          "slug": "bruna-oliveira-studio-de-beleza"
+        }
+      ],
+      "lastUpdatedAt": "2026-12-04",
+      "visualQa": {
+        "status": "PASS",
+        "notes": "SSR HTTP 200, sem overflow, imagens carregadas, 5 categorias e canonical/robots corretos em 390/768/1440. Interação do funil não confirmada no dev local; retestar em produção. Não enviar lead de teste."
+      },
+      "notes": {
+        "enrichment": "docs/portfolio/enrichment/bruna-oliveira-studio-de-beleza.json",
+        "mediaPlan": "docs/portfolio/media-plans/bruna-oliveira-studio-de-beleza.json",
+        "brief": "docs/portfolio/briefs/bruna-oliveira-studio-de-beleza.md"
+      },
+      "publicationException": {
+        "date": "2026-12-04",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "scope": "Apresentação pública com funil para o contato divulgado na placa; estado comercial permanece draft até aprovação do negócio."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "dark documentary brand medallion framed beside asymmetric single headline",
+        "headerTreatment": "charcoal compact sticky wordmark with monogram and champagne booking pill",
+        "sectionGraph": "framed-signage-cover→indexed-service-ledger→documentary-entrance-split→address-card→accordion→dark-close",
+        "contentOrder": [
+          "marca reconhecível",
+          "índice de cuidados",
+          "entrada do studio",
+          "referência de endereço",
+          "clareza da consulta",
+          "escolha final"
+        ],
+        "gridTopology": "asymmetric masthead with photo crop then numbered textual rows and alternating editorial splits",
+        "mediaDistribution": "sign artwork crop above fold; vertical real entry below; branded social crop",
+        "backgroundRhythm": "charcoal→warm linen→dusty rose→linen→warm sand→charcoal",
+        "proofPlacement": "service signage provenance, facade caption and address reference note",
+        "ctaDistribution": "sticky header, masthead, five service-specific actions, visit, closing and floating",
+        "navigationPattern": "three anchored desktop sections, compact booking action mobile",
+        "motionSignature": "single framed image gentle rise; affordance on service rows and native accordion",
+        "closingStructure": "monogram, editorial invitation and inline promotion copy",
+        "roleGraph": [
+          "brand recognition",
+          "intent selection",
+          "comfort and place reassurance",
+          "visit planning",
+          "expectation clarification",
+          "contact"
+        ],
+        "mediaCadence": [
+          "signage crop",
+          "text index",
+          "entrance portrait",
+          "typographic address"
+        ],
+        "interactionLoci": [
+          "preselected service quiz",
+          "map reference",
+          "native FAQ",
+          "inline share"
+        ],
+        "decisionAidPlacement": [
+          "category before questions",
+          "location before FAQ",
+          "uncertainty before handoff"
+        ],
+        "densityRhythm": [
+          "large",
+          "indexed compact",
+          "spacious photograph",
+          "address focus",
+          "answers",
+          "closing"
+        ],
+        "mobileCompositionStrategy": "stack documentary image under heading, condensed service index with 44px arrow button and stacked location"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Fotografias públicas fornecidas pelo operador e ficha comercial corroborada"
+      },
+      "structuralSignature": {
+        "layoutFamily": "asymmetric-documentary-editorial",
+        "heroFamily": "framed-signage",
+        "sectionRhythm": "dark cover / lined index / rose photography / address and FAQ / dark close",
+        "proofStyle": "documentary-source",
+        "mediaNarrative": "signage to entrance",
+        "ctaStyle": "context-prefilled row + booking pill",
+        "motionProfile": "subtle"
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/390.jpg",
+          "1440": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/1440.jpg"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/no-brand-390.jpg",
+          "1440": "docs/portfolio/qa/bruna-oliveira-studio-de-beleza/no-brand-1440.jpg"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "catharine-lima-studio"
+        ],
+        "notes": "Comparação visual em browser local a 390 e 1440: capa escura documental, lista em linhas, imagem da fachada e cartão de endereço versus hero claro e grade de cards; estruturas distintas sem marca/cor."
+      }
+    },
+    "poda-arvores-curitiba": {
+      "slug": "poda-arvores-curitiba",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "design",
+      "compositionContract": 2,
+      "compositionFingerprint": {
+        "heroGeometry": "split editorial title with documentary-style contextual tree image, warm ivory typography",
+        "headerTreatment": "forest-green wordmark with amber ring symbol and three anchor links",
+        "sectionGraph": "photo-hero→dual-service-path→three-use-photo-gallery→source-trust→guidance→faq→warm-close",
+        "contentOrder": [
+          "poda e lenha",
+          "duas jornadas",
+          "três finalidades da lenha",
+          "origem dos anúncios",
+          "orientações",
+          "FAQ",
+          "encerramento"
+        ],
+        "gridTopology": "asymmetric stacked headline, dual path cards, narrow decision panel",
+        "mediaDistribution": "five original photorealistic AI editorial scenes, explicitly illustrative, with botanical brand mark",
+        "backgroundRhythm": "deep forest→warm paper→olive→cream→deep forest",
+        "proofPlacement": "source-led trust section after wood uses, timed factual toast, explicit limits",
+        "ctaDistribution": "two branching service cards, three purpose-specific entries, scroll-aware single CTA, closing",
+        "navigationPattern": "short in-page anchors to paths, triage and FAQ",
+        "motionSignature": "canopy depth travel, three-purpose illustration zoom, section arrival and reading progress with reduced motion",
+        "closingStructure": "warm amber ring and final CTA",
+        "roleGraph": [
+          "service orientation",
+          "choice between tree work and firewood",
+          "situational qualification",
+          "environmental decision support",
+          "review"
+        ],
+        "mediaCadence": [
+          "tree pruning scene",
+          "bundled wood",
+          "fireplace, wood stove, barbecue triptych"
+        ],
+        "interactionLoci": [
+          "service CTA",
+          "native dialog",
+          "review",
+          "FAQ"
+        ],
+        "decisionAidPlacement": [
+          "context strip",
+          "municipal guidance",
+          "conditional intake"
+        ],
+        "densityRhythm": [
+          "immersive",
+          "airy",
+          "structured",
+          "calm",
+          "focused"
+        ],
+        "mobileCompositionStrategy": "stacked botanical use cases, no parallax, single context-sensitive floating CTA hidden near closing and modal"
+      },
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "in_progress",
+        "evidence": "complete",
+        "media": "in_progress",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "in_progress",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "not_started"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "in_progress",
+          "PORTFOLIO_ENTITY_GATE": "in_progress",
+          "PORTFOLIO_LOCAL_SEO_GATE": "in_progress",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "in_progress",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "in_progress",
+          "PORTFOLIO_INDEXABILITY_GATE": "in_progress"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "QA Playwright R2: run 49476051421 — rotas, CTAs, jornadas poda/lenha, revisão/edição, handoff e overflow aprovados em 390/768/1440."
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "Pesquisa externa 2026-12-11 sem correspondência verificável; ledger atualizado."
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Rota versionada com canonical, robots, metadata e WebPage/Breadcrumb; cobertura não confirmada."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "5 imagens ilustrativas rotuladas; fotos reais pendentes; media plan existente."
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "7/7 consultas em Chromium no preview do PR, posição 1 no catálogo e link para /portfolio/poda-arvores-curitiba; contagens e viewports registrados em searchQa. Não representa ranking Google."
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Card público em https://0web.com.br/portfolio; head index,follow e canonical no código; landing/sitemap/robots não reconfirmados ao vivo."
+          ]
+        }
+      },
+      "blockers": [
+        "Nome formal e condições de atendimento não confirmados; apresentação independente com canal comercial anunciado autorizado pelo operador."
+      ],
+      "warnings": [
+        "Demonstração editorial pública e indexável; não é site oficial nem comprova aprovação comercial do prestador.",
+        "Handoff ASSISTED_CONTACT autorizado: seleção enumerada, revisão e clique final para WhatsApp; sem persistência central, sem envio automático e sem alegar lead salvo.",
+        "Cinco imagens geradas por IA são ilustrativas e não comprovam serviços, imóveis, produtos ou trabalhos realizados.",
+        "Nome formal, cobertura, preços, horários e condições de atendimento permanecem sem confirmação; fotos reais de trabalhos não fornecidas.",
+        "Lighthouse Poda passou os limites; oportunidade não bloqueante de imagens responsivas em cinco imagens.",
+        "Quality matrix v4 criada, sem technicalPass/editorialPass presumidos; validação oficial pendente.",
+        "Pesquisa web realizada sem identidade/site oficial verificável; busca estática 7/7 rank 1; filtros públicos não confirmados.",
+        "O QA de descoberta foi executado no preview do PR; não representa posição ou indexação efetiva no Google.",
+        "Falhas globais de QA de outros projetos (Pousada Azul Atlântica e Doce Coração) permanecem fora do escopo desta PR."
+      ],
+      "ownerRequired": [
+        "Confirmar nome formal/identidade comercial.",
+        "Confirmar cobertura efetiva e localização comercial (Anita Garibaldi é local do anúncio).",
+        "Confirmar preços e horários.",
+        "Confirmar condições de retirada e entrega.",
+        "Fornecer fotografias reais autorizadas de trabalhos e eventual identidade oficial."
+      ],
+      "searchQa": [
+        {
+          "query": "Poda de árvores",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 7,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "Lenha de eucalipto",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 2,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "Lenha para churrasqueira",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 2,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "Lenha para lareira",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 4,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "Serviços de poda em Curitiba",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 36,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "Anita Garibaldi",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 2,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "query": "poda Anita Garibaldi",
+          "expect": "must_find",
+          "slug": "poda-arvores-curitiba",
+          "verifiedAt": "2026-12-15",
+          "result": "found",
+          "rank": 1,
+          "resultCount": 1,
+          "score": 1,
+          "scope": "pull_request_preview_chromium",
+          "method": "Playwright Chromium; busca no catálogo, primeiro card e link canônico verificados",
+          "publicBrowserStatus": "preview_pass",
+          "viewports": [
+            {
+              "width": 390,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 768,
+              "status": "PASS",
+              "rank": 1
+            },
+            {
+              "width": 1440,
+              "status": "PASS",
+              "rank": 1
+            }
+          ]
+        }
+      ],
+      "lastUpdatedAt": "2026-12-11",
+      "visualQa": {
+        "status": "PASS",
+        "notes": "QA focal R1 concluído em desktop, mobile e tablet. Run 48624546286 / artifact 16444172298: poda e lenha, revisão, edição, fechamento, SEO, destino WhatsApp e zero envio real. Lighthouse individual no run 48624546203: accessibility 1.00; não equivale à conclusão dos gates de entidade, SEO local, mídia, descoberta ou indexabilidade."
+      },
+      "publicationException": {
+        "scope": "Demonstração editorial indexável com encaminhamento explícito ao WhatsApp comercial anunciado",
+        "authorizedBy": "Operador 0WEB",
+        "date": "2026-12-09",
+        "mode": "public-editorial-indexable",
+        "ownerDirective": true,
+        "indexable": true,
+        "followUp": "Demonstração pública verificada em R1 e card reconfirmado em R2; manter draft. Pesquisa, matriz e QA estático documentados; readiness integral, identidade e indexabilidade formal pendentes. Sem alegação de atendimento confirmado ou lead armazenado."
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Três fotografias do operador, duas placas comerciais com o mesmo telefone anunciado."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 390.png",
+          "768": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 768.png",
+          "1440": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · 1440.png"
+        },
+        "noBrandScreenshots": {
+          "390": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-390.png",
+          "768": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-768.png",
+          "1440": "https://github.com/hrq16000/zeroweb-2026/actions/runs/48433355966/artifacts/16346614889 · no-brand-1440.png"
+        },
+        "comparedWith": [
+          "jkl-decor"
+        ],
+        "noBrandTest": "PASS",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "Revisão visual ChatGPT das capturas reais",
+        "notes": "ZIP do artefato efetivamente baixado e capturas 390 e 1440, incluindo versões neutralizadas de ambos os projetos, inspecionadas. Poda & Lenha preserva hero escuro bipartido, duas rotas comerciais, tríptico de usos, bloco factual e fechamento compacto; JKL Decor tem hierarquia editorial clara, galeria de ambientes, narrativa processual e fechamento distinto. A geometria, a ordem e o ritmo permanecem diferentes em escala de cinza sem imagens/marca no cabeçalho. PASS limitado à originalidade perceptual, não aprovação de performance ou publicação. Card de poda tem mais espaço vazio que card de lenha no desktop; refinamento editorial possível após homologação."
+      }
+    },
+    "pousada-azul-atlantica": {
+      "slug": "pousada-azul-atlantica",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "published",
+      "compositionContract": 2,
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
+      },
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "src/components/site/PousadaAzulAtlanticaPage.tsx"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/pousada-azul-atlantica.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "src/routes/portfolio.$slug.tsx"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/pousada-azul-atlantica.json"
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json",
+            "src/routes/portfolio.$slug.tsx"
+          ]
+        }
+      },
+      "visualQa": {
+        "status": "PASS",
+        "screenshots": {
+          "390": "tests/visual/baseline/pousada-azul-atlantica-mobile.png",
+          "768": "tests/visual/baseline/pousada-azul-atlantica-tablet.png",
+          "1440": "tests/visual/baseline/pousada-azul-atlantica-desktop.png"
+        },
+        "reviewedAt": "2026-12-14",
+        "notes": "Revisão visual do operador e autorização de publicação em 14/12/2026 no protocolo 0WEB-PORTFOLIO-AZUL-ATLANTICA-20261214-R1.",
+        "source": "https://github.com/hrq16000/zeroweb-2026/actions/runs/49441200379"
+      },
+      "blockers": [],
+      "warnings": [
+        "O encaminhamento real pelo WhatsApp não foi exercitado. Não há confirmação de reserva."
+      ],
+      "lastUpdatedAt": "2026-12-15",
+      "ownerRequired": [],
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "source": "Fotografia da orla fornecida pelo operador, galeria da pousada e referência histórica Travelmyth de 2023."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "Orla vertical em perspectiva ao lado de título editorial em azul profundo",
+        "headerTreatment": "Marca da pousada, menu de âncoras e consulta de datas",
+        "sectionGraph": "horizonte costeiro → experiência de estadia → quartos → café → mosaico de fotos → pets → mapa → FAQ → consulta de datas",
+        "contentOrder": [
+          "Praia do Morro",
+          "acomodações",
+          "café da manhã",
+          "fotos",
+          "pets",
+          "localização",
+          "FAQ",
+          "datas"
+        ],
+        "gridTopology": "Foto inclinada em coluna, mosaico fotográfico e perguntas expansíveis",
+        "mediaDistribution": "Vista da janela na abertura, galeria no meio da jornada",
+        "backgroundRhythm": "Azul oceano, áreas claras e retorno ao azul no fechamento",
+        "proofPlacement": "Fatos de estadia: distância da Praia do Morro, café incluso, política pet, endereço e mapa; referência histórica identificada separadamente.",
+        "ctaDistribution": "Consulta de datas no cabeçalho e CTA flutuante de reserva que abre o mesmo modal de datas e hóspedes.",
+        "navigationPattern": "Âncoras de estadia com menu compacto móvel",
+        "motionSignature": "Paralaxe da orla, entrada lateral da foto e elevação dos recortes da galeria",
+        "closingStructure": "Consulta de estadia antes do rodapé da pousada",
+        "roleGraph": [
+          "orientar na praia",
+          "apresentar hospedagem",
+          "mostrar café",
+          "confirmar condições para pets",
+          "planejar chegada",
+          "consultar datas"
+        ],
+        "mediaCadence": [
+          "orla vertical",
+          "galeria da pousada",
+          "marca no rodapé"
+        ],
+        "interactionLoci": [
+          "menu da pousada",
+          "modal de datas",
+          "FAQ expansível",
+          "mapa de chegada"
+        ],
+        "decisionAidPlacement": [
+          "distância do mar",
+          "inclusão de café",
+          "condições para pets",
+          "consulta de disponibilidade"
+        ],
+        "densityRhythm": [
+          "panorâmica",
+          "leitura curta",
+          "mosaico",
+          "perguntas",
+          "convite"
+        ],
+        "mobileCompositionStrategy": "Navegação recolhível, foto vertical da praia e ações do modal empilhadas"
+      },
+      "searchQa": [
+        {
+          "query": "Pousada Azul Atlântica",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "pousada",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "hospedagem pet friendly",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "café da manhã incluso",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "Praia do Morro",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        },
+        {
+          "query": "Guarapari",
+          "expect": "must_find",
+          "slug": "pousada-azul-atlantica"
+        }
+      ],
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/pousada-azul-atlantica-mobile.png",
+          "768": "tests/visual/baseline/pousada-azul-atlantica-tablet.png",
+          "1440": "tests/visual/baseline/pousada-azul-atlantica-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/pousada-azul-atlantica/390-sem-marca.png",
+          "768": "docs/portfolio/qa/pousada-azul-atlantica/768-sem-marca.png",
+          "1440": "docs/portfolio/qa/pousada-azul-atlantica/1440-sem-marca.png"
+        },
+        "comparedWith": [
+          "bruna-oliveira-studio-de-beleza"
+        ],
+        "noBrandTest": "PASS",
+        "reviewedAt": "2026-12-14",
+        "reviewer": "Revisão comparativa 0WEB",
+        "notes": "Mesmo sem título e marca, o arco da orla, mosaico de hospedagem e sequência quarto, café e consulta de datas distinguem a pousada do estúdio. Referência comparada em docs/portfolio/qa/bruna-oliveira-studio-de-beleza/390.jpg."
+      },
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "hospedagem",
+        "layoutFamily": "showcase-visual",
+        "heroFamily": "coastal-horizon-editorial",
+        "sectionRhythm": "coastal-story-arc",
+        "proofStyle": "coastal-stay-facts",
+        "mediaNarrative": "coastal-stay-mosaic",
+        "ctaStyle": "date-anchored-booking",
+        "motionProfile": "Paralaxe de orla e revelação lateral"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "notes": "Assinatura autoral específica da hospedagem costeira: horizonte editorial, arco narrativo da estadia, prova por fatos práticos, mosaico costeiro e consulta de datas ancorada. Os seis eixos foram diferenciados no manifesto.",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "0WEB structural originality gate"
+      }
+    },
+    "delicias-da-cami": {
+      "slug": "delicias-da-cami",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "published",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
+      },
+      "compositionContract": 2,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "Dedicated route, authorial JSX and standalone order page"
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/delicias-da-cami.json"
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "Address from owner: Rua Ceará, 87, Jardim América, Caxias do Sul/RS, CEP 95050-110",
+            "PostalAddress and local copy in JSON-LD and page"
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "Five original owner-supplied artworks hosted in Cloudinary folder 0web/portfolio/delicias-da-cami",
+            "docs/portfolio/media-plans/delicias-da-cami.json",
+            "Logo principal, variante para fundo claro e ícone derivados do lettering original fornecido; armazenados em public/images/delicias-da-cami.",
+            "Capa editorial vetorial própria em public/images/delicias-da-cami/cover.svg, sem preços/contatos rasterizados; logo claro e favicon locais."
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json",
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical and robots index,follow",
+            "Catalog live=true and indexable=true",
+            "Portfolio sitemap consumes catalog and registry"
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.delicias-da-cami.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/delicias-da-cami.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/delicias-da-cami.json",
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "confeitaria e encomendas para festas",
+        "layoutFamily": "showcase-visual",
+        "heroFamily": "poster-led",
+        "sectionRhythm": "crescendo",
+        "proofStyle": "captioned-gallery",
+        "mediaNarrative": "five-poster-wall",
+        "ctaStyle": "persistent-order-cart",
+        "motionProfile": "celebration-expressive"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "reviewedAt": "2026-12-15",
+        "notes": "Composição própria com hero poster-led ancorado em arte original, narrativa em crescendo, parede de cinco cartazes e comanda persistente. A classificação evita colisão com projetos de hero split-editorial e preserva a gramática visual independente da Delícias da Cami."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "poster-led asymmetric stage with tall artwork on the right and stacked editorial copy on the left",
+        "headerTreatment": "black compact masthead with white wordmark, gold and pink accent rules, anchor navigation",
+        "sectionGraph": "night-stage→gold-ribbon→combo-shelves→five-poster-wall→cento-counter→three-step-order→local-close→faq",
+        "contentOrder": [
+          "proposta",
+          "combos",
+          "artes-originais",
+          "centos",
+          "pedido",
+          "localidade",
+          "duvidas"
+        ],
+        "gridTopology": "three-column menu shelves with category filters and a separate five-poster wall",
+        "mediaDistribution": "five owner-supplied posters with dedicated gallery roles",
+        "backgroundRhythm": "near-black→gold-lit panel→charcoal shelves→pink poster wall→warm black local close",
+        "proofPlacement": "prices next to each combo, owner-supplied address beside fulfillment options",
+        "ctaDistribution": "hero menu anchor, per-item quantity controls, persistent cart, reviewed WhatsApp handoff",
+        "navigationPattern": "section anchors and native three-step order dialog",
+        "motionSignature": "poster mask reveal, staggered shelf entrance, restrained gold glint and press feedback",
+        "closingStructure": "local address and pickup/delivery choices followed by factual FAQ and direct contact",
+        "roleGraph": [
+          "orientation:poster stage",
+          "selection:combo shelves",
+          "evidence:owner poster wall",
+          "decision:live cart",
+          "conversion:consented WhatsApp",
+          "local:address"
+        ],
+        "mediaCadence": [
+          "hero poster",
+          "combo poster wall",
+          "cento poster",
+          "typographic order guide"
+        ],
+        "interactionLoci": [
+          "category filters",
+          "quantity steppers",
+          "cart review",
+          "fulfillment selection",
+          "consent and WhatsApp handoff"
+        ],
+        "decisionAidPlacement": [
+          "prices beside each combo",
+          "live subtotal before details",
+          "freight and availability clearly pending confirmation"
+        ],
+        "densityRhythm": [
+          "high-impact opening",
+          "scannable combo shelves",
+          "visual poster wall",
+          "calm local close"
+        ],
+        "mobileCompositionStrategy": "single-column poster hero, two-column poster wall, one-column product cards, fixed cart bar, bottom-sheet order dialog"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "Endereço e contato fornecidos pelo operador.",
+          "Cinco artes originais com quantidades, sabores e preços fornecidos pelo operador.",
+          "Modalidades de tele-entrega e retirada informadas pelo operador.",
+          "Telefone e Instagram foram transcritos das artes enviadas pelo operador."
+        ],
+        "sources": [
+          "Mensagem do operador e cinco artes de cardápio enviadas em 15/12/2026.",
+          "Perfil público FindGlocal da Delícias da Cami, Caxias do Sul: https://www.findglocal.com/BR/Caxias-do-Sul/102372164497401/Del%C3%ADcias-da-Cami (nome, cidade, operação sob encomenda; endereço e telefone não publicados)."
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "Delícias da Cami Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "combos de doces e salgados Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "cento de salgados Jardim América Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "tortas e salgados sob encomenda Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        },
+        {
+          "query": "combo de doces salgados e torta para aniversário Caxias do Sul",
+          "expect": "must_find",
+          "slug": "delicias-da-cami"
+        }
+      ],
+      "visualQa": {
+        "status": "PASS",
+        "notes": "Revisão visual concluída com capturas reais 1440/768/390 e comparação estrutural sem marca em 1440/390. A composição permanece autoral; tablet simplificado, conteúdo mobile em coluna, seção genérica duplicada removida, rodapé harmonizado e share reposicionado. O widget institucional é suprimido no preview embutido por política e validado por teste de posse/abertura."
+      },
+      "blockers": [],
+      "warnings": [
+        "Tele-entrega, área atendida, frete, prazo, horários e pagamento devem ser confirmados diretamente; não foram inventados.",
+        "Pedido assistido pelo WhatsApp: sem pagamento online, estoque ou persistência central.",
+        "Diretório público consultado informa horário de segunda a sábado, 09h–19h; horários não são exibidos até confirmação do operador.",
+        "Telefone aplicado conforme texto explícito do operador: +55 54 8400-7453; não acrescentar nono dígito por inferência.",
+        "Não foram fornecidas avaliações ou depoimentos verificáveis; não fabricar prova social. A página usa as cinco artes originais, cardápio, preços e processo transparente como evidência factual."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-15",
+      "assistedRelease": {
+        "status": "READY_TO_PUBLISH",
+        "url": "https://0web.com.br/portfolio/delicias-da-cami",
+        "evidence": [
+          "Cinco artes originais hospedadas em Cloudinary; rota, catálogo, pedido assistido e SEO incluídos nesta entrega.",
+          "Capturas 1440/768/390 e no-brand 1440/390 registradas em tests/visual/baseline e docs/portfolio/qa/delicias-da-cami.",
+          "Referência PDV Slim/Juma documentada em docs/research e src/config/portfolio-reference-pattern-library.json; consideração universal de capacidades compatíveis."
+        ],
+        "limitations": [
+          "Confirmação humana obrigatória de disponibilidade, prazo, frete e pagamento; não é checkout transacional."
+        ]
+      },
+      "qaPreparation": {
+        "targetCompositionContract": 2,
+        "completed": false,
+        "evidence": "Composição autoral, cinco artes originais, carrinho com subtotal calculado no servidor, handoff consentido e capa vetorial própria; aguardando CI e inspeção das três larguras."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/delicias-da-cami-mobile.png",
+          "768": "tests/visual/baseline/delicias-da-cami-tablet.png",
+          "1440": "tests/visual/baseline/delicias-da-cami-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/delicias-da-cami/no-brand-390.png",
+          "1440": "docs/portfolio/qa/delicias-da-cami/no-brand-1440.png"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "jk-delicias-gourmet",
+          "salgados-da-fran",
+          "manu-pasteis"
+        ],
+        "reviewedAt": "2026-12-15",
+        "reviewer": "0WEB QA — ChatGPT visual review",
+        "notes": "As capturas sem marca preservam a geometria e removem texto, logotipos, mídia e paleta de marca. A composição mantém palco assimétrico com cartaz vertical, prateleiras de combos, parede de cinco artes, seção de centos, processo de encomenda, localização e FAQ; não colapsa em hero/cards genéricos. O gate de originalidade estrutural compara a assinatura com o catálogo de portfólios. A camada 0WEB (popup e widget de reabertura) é global e intencionalmente suprimida em preview/iframe."
+      }
+    },
+    "tapera-velha": {
+      "slug": "tapera-velha",
+      "lifecycleContract": 1,
+      "contractVersion": 4,
+      "stage": "published",
+      "lifecycle": {
+        "intake": "complete",
+        "entityDiscovery": "complete",
+        "entityResolution": "complete",
+        "evidence": "complete",
+        "media": "complete",
+        "mediaPlan": "complete",
+        "content": "complete",
+        "discovery": "complete",
+        "blueprint": "complete",
+        "seo": "complete",
+        "funnel": "complete",
+        "cover": "complete",
+        "qa": "complete",
+        "publish": "complete"
+      },
+      "compositionContract": 2,
+      "individualSiteContract": {
+        "version": 1,
+        "standard": "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",
+        "gates": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": "complete",
+          "PORTFOLIO_ENTITY_GATE": "complete",
+          "PORTFOLIO_LOCAL_SEO_GATE": "complete",
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": "complete",
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": "complete",
+          "PORTFOLIO_INDEXABILITY_GATE": "complete"
+        },
+        "evidence": {
+          "PORTFOLIO_INDIVIDUAL_SITE_GATE": [
+            "src/components/site/TaperaVelhaPage.tsx: abertura cinematográfica autoral, cena 3D em três planos, cardápio de pizzas, capítulo de almoço, FAQ e CTAs separados por canal.",
+            "src/components/portfolio/PortfolioStandardShell.tsx: share, prova factual, rodapé e funil flutuante compartilhados."
+          ],
+          "PORTFOLIO_ENTITY_GATE": [
+            "docs/portfolio/enrichment/tapera-velha.json: entidade RESOLVED, endereço, canais e ledger de pesquisa."
+          ],
+          "PORTFOLIO_LOCAL_SEO_GATE": [
+            "src/routes/portfolio.$slug.tsx: canonical, robots index,follow, Restaurant/Menu/FAQ/Breadcrumb JSON-LD e endereço.",
+            "Rua Jorge Amado, 290, Jardim Veneza/Veneza, Fazenda Rio Grande — PR, conforme briefing do operador."
+          ],
+          "PORTFOLIO_MEDIA_RICHNESS_GATE": [
+            "docs/portfolio/media-plans/tapera-velha.json: marca original e fotografias de produtos do cardápio Saipos.",
+            "Nove fotografias originais do cardápio Saipos espelhadas no Cloudinary em WebP otimizado, com dimensões limitadas ao contexto de exibição."
+          ],
+          "PORTFOLIO_DISCOVERY_GRAPH_GATE": [
+            "src/config/portfolio-discovery.json",
+            "src/lib/portfolio-site-registry.ts",
+            "src/config/portfolio-catalog.json"
+          ],
+          "PORTFOLIO_INDEXABILITY_GATE": [
+            "Canonical própria e robots index,follow na rota compartilhada.",
+            "Catálogo live=true, indexable=true e status published; PORTFOLIO_PROTOTYPES registra a rota com indexable=true.",
+            "Sitemap de portfólios consome catálogo e registry; confirmação de rastreamento por Google permanece externa."
+          ]
+        }
+      },
+      "routeFile": "src/routes/portfolio.$slug.tsx",
+      "creativeBriefFile": "docs/portfolio/briefs/tapera-velha.md",
+      "mediaPlanFile": "docs/portfolio/media-plans/tapera-velha.json",
+      "structuralContract": 1,
+      "structuralSignature": {
+        "segment": "restaurante e pizzaria local",
+        "layoutFamily": "local-de-bairro",
+        "heroFamily": "local-narrative",
+        "sectionRhythm": "long-scroll-immersive",
+        "proofStyle": "trust-bar",
+        "mediaNarrative": "photo-cards",
+        "ctaStyle": "post-proof",
+        "motionProfile": "cinematic-scroll-3d-depth"
+      },
+      "structuralOriginalityReview": {
+        "approved": true,
+        "reviewedAt": "2026-12-16",
+        "notes": "A composição combina masthead de papel texturizado, narrativa local em hero cinematográfico com foto real flutuante, cena 3D de três planos ligada ao scroll, trilho de tamanhos e capítulo independente de almoço. A família local-narrative/local-de-bairro, o ritmo long-scroll-immersive e a narrativa fotográfica em profundidade diferem da parede de cartazes/comanda da Delícias da Cami, do mosaico da Pousada e da abertura split-editorial da Agropet Filt."
+      },
+      "compositionFingerprint": {
+        "heroGeometry": "cinematic local-narrative stage with floating real-pizza photography, a perspective poster and textured masthead",
+        "headerTreatment": "compressed paper-textured trattoria masthead with crest, chapter anchors and direct Saipos action",
+        "sectionGraph": "brand-masthead > split-poster-hero > 3d-cinematic-scene > combo-wall > pizza-size-rail > house-story > drinks-band > lunch-chapter > local-close > faq",
+        "contentOrder": [
+          "brand-and-proposition",
+          "cinematic-scene",
+          "pizza-combos",
+          "pizza-sizes",
+          "house-story",
+          "drinks",
+          "lunch",
+          "locality",
+          "faq"
+        ],
+        "gridTopology": "three-plane 3D photographic stage, asymmetrical combo panels and horizontal pizza-size rail",
+        "mediaDistribution": "real menu photography in floating hero layer, three-plane scroll scene and product chapters; original logo; no stock imagery",
+        "backgroundRhythm": "textured cream masthead, dark poster stage, deep-green cinematic scene, warm product chapters, editorial house story, separate lunch chapter and dark local close",
+        "proofPlacement": "tenure since 2021, supplied promotional menu and verified address; no customer-rating claim",
+        "ctaDistribution": "Saipos checkout for pizza; contextual quiz for lunch and questions; shared floating CTA appears after the hero and poster leave view; permanent 0WEB side tab remains visible",
+        "navigationPattern": "compact trattoria masthead with anchors for combos, pizzas, lunch and location",
+        "motionSignature": "cinematic scroll-driven 3D parallax across three photographic planes, film grain, floating product media and tactile depth hovers",
+        "closingStructure": "local address, social profiles and factual FAQ before the shared 0WEB footer",
+        "roleGraph": [
+          "orient visitors between pizza and lunch",
+          "compare combo sizes",
+          "choose pizza checkout",
+          "understand lunch choices",
+          "confirm location",
+          "start the appropriate order funnel"
+        ],
+        "mediaCadence": [
+          "original crest",
+          "floating real pizza photograph",
+          "three-plane 3D menu scene",
+          "four combo product photos",
+          "five pizza-size photos",
+          "typographic lunch menu",
+          "locality close"
+        ],
+        "interactionLoci": [
+          "chapter anchors",
+          "Saipos checkout links",
+          "lunch quiz",
+          "floating funnel after hero CTA leaves view",
+          "share control"
+        ],
+        "decisionAidPlacement": [
+          "combo prices and contents",
+          "pizza-size piece counts",
+          "lunch prices and availability note",
+          "address and map"
+        ],
+        "densityRhythm": [
+          "cinematic brand opening",
+          "three-plane scroll scene",
+          "high-impact product comparison",
+          "spacious house story",
+          "scannable lunch menu",
+          "calm local close"
+        ],
+        "mobileCompositionStrategy": "vertical cinematic hero with floating pizza photo; stacked three-plane scene with controlled 3D depth; compact chapter cards; no horizontal overflow; reduced-motion fallback"
+      },
+      "contentFacts": {
+        "ownSourcedContent": true,
+        "facts": [
+          "Nome, endereço, marca e canais fornecidos pelo operador.",
+          "Combos, tamanhos e preços promocionais transcritos do material do cliente.",
+          "Fotos de produtos obtidas do cardápio público Saipos indicado pelo operador.",
+          "Serviços de almoço, marmitex, feijoada e buffet descritos no site complementar informado."
+        ],
+        "sources": [
+          "Briefing e materiais visuais enviados pelo operador em 16/12/2026.",
+          "https://pizzariataperavelha.saipos.com/home",
+          "https://taperavelha.startlocal.site/",
+          "https://share.google/BUPNnLoUWPcgsYWXX"
+        ]
+      },
+      "searchQa": [
+        {
+          "query": "Tapera Velha Restaurante e Pizzaria Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "pizzaria em Fazenda Rio Grande PR",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "pizza delivery no bairro Veneza",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "marmitex no bairro Veneza Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "feijoada e buffet em Fazenda Rio Grande",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        },
+        {
+          "query": "restaurante Rua Jorge Amado Jardim Veneza",
+          "expect": "must_find",
+          "slug": "tapera-velha"
+        }
+      ],
+      "visualQa": {
+        "status": "PASS",
+        "screenshots": {
+          "390": "tests/visual/baseline/tapera-velha-mobile.png",
+          "768": "tests/visual/baseline/tapera-velha-tablet.png",
+          "1440": "tests/visual/baseline/tapera-velha-desktop.png"
+        },
+        "reviewedAt": "2026-12-16",
+        "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; aba lateral 0WEB permanente em largura compacta e FAB oculto enquanto hero/pôster estão visíveis."
+      },
+      "perceptualReview": {
+        "screenshots": {
+          "390": "tests/visual/baseline/tapera-velha-mobile.png",
+          "768": "tests/visual/baseline/tapera-velha-tablet.png",
+          "1440": "tests/visual/baseline/tapera-velha-desktop.png"
+        },
+        "noBrandScreenshots": {
+          "390": "docs/portfolio/qa/tapera-velha/no-brand-390.png",
+          "1440": "docs/portfolio/qa/tapera-velha/no-brand-1440.png"
+        },
+        "noBrandTest": "PASS",
+        "comparedWith": [
+          "delicias-da-cami",
+          "pousada-azul-atlantica"
+        ],
+        "reviewedAt": "2026-12-16",
+        "reviewer": "0WEB QA — ChatGPT visual review",
+        "notes": "A geometria sem marca preserva a abertura assimétrica, o pôster dominante, o trilho de tamanhos e o capítulo separado de almoço. Não colapsa na parede de pôsteres/comanda da Delícias da Cami nem no mosaico fotográfico da Pousada Azul Atlântica."
+      },
+      "blockers": [],
+      "warnings": [
+        "A disponibilidade e o preço final de cada item devem ser confirmados no checkout Saipos.",
+        "O funil de almoço prepara a mensagem para o WhatsApp; não foi enviada mensagem real de teste.",
+        "Lighthouse final e auditoria axe/E2E completos permanecem pendentes; não foram inventados scores.",
+        "Não há avaliação ou contagem pública de reviews publicada nesta versão."
+      ],
+      "ownerRequired": [],
+      "lastUpdatedAt": "2026-12-16"
     }
   }
 }

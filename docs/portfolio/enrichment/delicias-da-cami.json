@@ -1,0 +1,178 @@
+{
+  "slug": "delicias-da-cami",
+  "entity": {
+    "name": "Delícias da Cami",
+    "category": "confeitaria e alimentação sob encomenda",
+    "address": {
+      "streetAddress": "Rua Ceará, 87, Jardim América",
+      "addressLocality": "Caxias do Sul",
+      "addressRegion": "RS",
+      "postalCode": "95050-110",
+      "addressCountry": "BR"
+    },
+    "phone": "+55 54 8400-7453",
+    "instagram": "https://www.instagram.com/deliciasdacamiii/",
+    "fulfillment": [
+      "tele-entrega",
+      "retirada"
+    ],
+    "orderPolicy": "Trabalha sob encomenda.",
+    "resolutionStatus": "UNRESOLVED",
+    "unresolvedJustification": "Há um perfil público homônimo exato em Caxias do Sul no FindGlocal, mas ele informa apenas a cidade e não publica o endereço da Rua Ceará nem o telefone. O número e o endereço usados no portfólio permanecem dados fornecidos pelo operador; não associar a ficha a um homônimo sem confirmação adicional."
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "Delícias da Cami",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem e artes enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "address",
+      "value": "Rua Ceará, 87, Jardim América, Caxias do Sul/RS, 95050-110",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem do operador em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "phone",
+      "value": "+55 54 8400-7453",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Texto explícito do operador em 15/12/2026; aplicado sem acrescentar dígito não informado.",
+      "confidence": "high"
+    },
+    {
+      "field": "instagram",
+      "value": "@deliciasdacamiii",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Handle legível na arte enviada",
+      "confidence": "high"
+    },
+    {
+      "field": "menu",
+      "value": "Combos de doces/salgados, torta/salgados, torta/doces/salgados e centos",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Cinco artes enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "prices",
+      "value": "Combos de R$ 120,00 a R$ 525,00; cento de doces e cento de salgados por R$ 80,00",
+      "sourceType": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Artes de cardápio enviadas em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "fulfillment",
+      "value": "Tele-entrega e retirada sob encomenda",
+      "sourceType": "OWNER_SUPPLIED",
+      "source": "Mensagem do operador em 15/12/2026",
+      "confidence": "high"
+    },
+    {
+      "field": "public_listing",
+      "value": "FindGlocal lista Delícias da Cami como loja de sobremesas em Caxias do Sul, descreve doces caseiros e posts de encomendas; a ficha não exibe endereço de rua nem telefone.",
+      "sourceType": "PUBLIC_DIRECTORY",
+      "source": "https://www.findglocal.com/BR/Caxias-do-Sul/102372164497401/Del%C3%ADcias-da-Cami",
+      "confidence": "medium"
+    },
+    {
+      "field": "public_hours",
+      "value": "O diretório exibe segunda a sábado, 09:00–19:00; dado não confirmado pelo operador e não publicado na página.",
+      "sourceType": "PUBLIC_DIRECTORY_UNVERIFIED",
+      "source": "https://www.findglocal.com/BR/Caxias-do-Sul/102372164497401/Del%C3%ADcias-da-Cami",
+      "confidence": "low"
+    }
+  ],
+  "notPublished": [
+    "horários de funcionamento não fornecidos",
+    "prazo mínimo de encomenda não fornecido",
+    "taxa e raio de tele-entrega não fornecidos",
+    "formas de pagamento não fornecidas",
+    "avaliações e depoimentos não fornecidos",
+    "horário 09h–19h de segunda a sábado aparece apenas em diretório público e aguarda confirmação do operador",
+    "endereço de rua e telefone não foram corroborados pela ficha pública encontrada"
+  ],
+  "lastVerified": "2026-12-15",
+  "identity": {
+    "businessName": "Delícias da Cami",
+    "businessType": "Doces, salgados e tortas sob encomenda",
+    "address": "Rua Ceará, 87, Jardim América, Caxias do Sul, RS, 95050-110, Brasil",
+    "phone": "+55 54 8400-7453",
+    "instagram": "@deliciasdacamiii",
+    "fulfillment": "Tele-entrega e retirada",
+    "orderPolicy": "Trabalha sob encomenda",
+    "provenance": "Nome, endereço, telefone, Instagram, regra de encomenda e artes fornecidos pelo operador; dados públicos adicionais registrados separadamente."
+  },
+  "lastResearchAt": "2026-12-15",
+  "providerCalls": [
+    {
+      "provider": "web.business",
+      "query": "Delícias da Cami confeitaria Caxias do Sul RS",
+      "result": "Nenhuma ficha comercial exata correspondente ao endereço e telefone fornecidos; resultados de outras confeitarias não foram associados."
+    },
+    {
+      "provider": "web.fast",
+      "query": "Delícias da Cami Caxias do Sul",
+      "result": "Perfil FindGlocal com nome exato, categoria loja de sobremesas, cidade Caxias do Sul e menções a encomendas; sem endereço de rua ou telefone."
+    },
+    {
+      "provider": "web.fast",
+      "query": "Delícias da Cami 8400-7453 Caxias do Sul",
+      "result": "Sem confirmação independente do telefone; prevalece o número exato escrito pelo operador."
+    },
+    {
+      "provider": "web.fast",
+      "query": "deliciasdacamiii Instagram",
+      "result": "Nenhum resultado indexado inequívoco; handle preservado como dado das artes fornecidas."
+    },
+    {
+      "provider": "FindGlocal",
+      "query": "perfil público Delícias da Cami",
+      "result": "A ficha liga a uma página Facebook de ID 102372164497401 e lista horário 09h–19h de segunda a sábado; Facebook não pôde ser aberto e o horário não foi confirmado."
+    }
+  ],
+  "researchLedger": {
+    "businessName": {
+      "searched": true,
+      "source": "web.business + FindGlocal",
+      "result": "Perfil com nome exato em Caxias do Sul; não há correspondência independente de endereço/telefone."
+    },
+    "address": {
+      "searched": true,
+      "source": "web.business + web.fast",
+      "result": "Perfil público localizado informa somente Caxias do Sul, sem Rua Ceará, 87; endereço continua owner-supplied."
+    },
+    "phone": {
+      "searched": true,
+      "source": "web.fast + mensagem do operador",
+      "result": "Nenhuma confirmação pública independente; número usado é exatamente +55 54 8400-7453."
+    },
+    "instagram": {
+      "searched": true,
+      "source": "web.fast",
+      "result": "Handle @deliciasdacamiii extraído das artes; perfil não localizado de forma inequívoca no índice."
+    },
+    "facebook": {
+      "searched": true,
+      "source": "FindGlocal",
+      "result": "Ficha aponta para facebook.com/102372164497401; conteúdo Facebook não acessível para confirmação."
+    },
+    "hours": {
+      "searched": true,
+      "source": "FindGlocal",
+      "result": "Diretório exibe segunda a sábado 09:00–19:00; não confirmado e não publicado."
+    },
+    "menu": {
+      "searched": true,
+      "source": "cinco artes originais fornecidas pelo operador",
+      "result": "Combos, quantidades, sabores e preços transcritos das cinco peças."
+    },
+    "fulfillment": {
+      "searched": true,
+      "source": "mensagem do operador e ficha pública",
+      "result": "Operador informou tele-entrega e retirada; perfil público informa encomendas."
+    }
+  }
+}

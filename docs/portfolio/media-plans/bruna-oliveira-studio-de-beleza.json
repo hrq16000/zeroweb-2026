@@ -1,0 +1,78 @@
+{
+  "slug": "bruna-oliveira-studio-de-beleza",
+  "status": "REAL_BUSINESS_PHOTOS",
+  "inventory": {
+    "realBusinessPhotos": [
+      {
+        "asset": "public/images/bruna-oliveira-studio-de-beleza/marca.webp",
+        "classification": "REAL_BUSINESS_MEDIA",
+        "source": "832000.jpg entregue pelo operador, recorte da marca excluindo contato",
+        "purpose": "hero",
+        "documentary": true
+      },
+      {
+        "asset": "public/images/bruna-oliveira-studio-de-beleza/fachada.webp",
+        "classification": "REAL_BUSINESS_MEDIA",
+        "source": "848554.jpg entregue pelo operador, recorte da entrada",
+        "purpose": "place",
+        "documentary": true
+      }
+    ],
+    "officialBrandAssets": [],
+    "externalMedia": [],
+    "licensedMedia": [],
+    "generatedMedia": [
+      {
+        "asset": "public/images/bruna-oliveira-studio-de-beleza/capa.webp",
+        "classification": "COVER_MEDIA",
+        "source": "Composição editorial derivada de foto da entrada",
+        "purpose": "catalog-cover",
+        "documentary": false
+      },
+      {
+        "asset": "public/images/bruna-oliveira-studio-de-beleza/social-og.jpg",
+        "classification": "OG_MEDIA",
+        "source": "Composição editorial derivada de foto da entrada",
+        "purpose": "social-preview",
+        "documentary": false
+      }
+    ],
+    "graphicMedia": [
+      {
+        "asset": "public/images/bruna-oliveira-studio-de-beleza/logo.svg",
+        "classification": "GENERATED_BRAND_ASSET",
+        "purpose": "favicon/editorial-monogram",
+        "documentary": false,
+        "notes": "Monograma original inspirado na placa, não substitui a marca fotografada."
+      }
+    ],
+    "missingMedia": [
+      "Fotos de procedimentos reais, ambiente interno e publicações recentes autorizadas"
+    ]
+  },
+  "discovery": {
+    "searched": true,
+    "sources": [
+      "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "PUBLIC_WEB",
+      "INSTAGRAM"
+    ],
+    "result": "Fotos fornecidas utilizadas; perfil social não acessível à ingestão. Nenhuma foto falsa de procedimento."
+  },
+  "sections": [
+    {
+      "section": "hero",
+      "asset": "public/images/bruna-oliveira-studio-de-beleza/marca.webp"
+    },
+    {
+      "section": "espaço",
+      "asset": "public/images/bruna-oliveira-studio-de-beleza/fachada.webp"
+    }
+  ],
+  "cover": {
+    "strategy": "HYBRID",
+    "asset": "public/images/bruna-oliveira-studio-de-beleza/capa.webp",
+    "approved": true,
+    "notes": "Revisão editorial do operador executor: capa fotográfica/typográfica sem contatos, 800x450; OG 1200x630."
+  }
+}

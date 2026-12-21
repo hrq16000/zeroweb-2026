@@ -19,17 +19,28 @@ describe("portfolio WhatsApp data", () => {
 
   it("preserva destinos comprovados e mantém Fran e Doce Coração sem encaminhamento", () => {
     const keys = getVersionedPortfolioWhatsAppClientKeys();
-    expect(keys).toHaveLength(72);
-    expect(
-      keys.filter((key) => key !== "dona-garimpeira-brecho" && key !== "jk-delicias-gourmet"),
-    ).toHaveLength(70);
+    expect(keys).toContain("pousada-azul-atlantica");
+    const added = {
+      "amadu-cafe": "5541988915268",
+      "barbearia-do-guizao": "5541996873334",
+      "fonte-construcoes-pintura": "5548998458006",
+    };
+    expect(keys).toHaveLength(77 + Object.keys(added).length);
+    for (const [key, phone] of Object.entries(added)) {
+      expect(keys).toContain(key);
+      expect(resolveVersionedPortfolioWhatsApp(key)).toBe(phone);
+    }
+    const previousAdditions = new Set(["pousada-azul-atlantica", "dona-garimpeira-brecho", "jk-delicias-gourmet", ...Object.keys(added)]);
+    expect(keys.filter((key) => !previousAdditions.has(key))).toHaveLength(74);
     expect(new Set(keys).size).toBe(keys.length);
     expect(resolveVersionedPortfolioWhatsApp("salgados-da-fran")).toBeNull();
     expect(keys).not.toContain("salgados-da-fran");
     expect(resolveVersionedPortfolioWhatsApp("panificadora-doce-coracao-santo-antonio")).toBeNull();
     expect(keys).not.toContain("panificadora-doce-coracao-santo-antonio");
     expect(resolveVersionedPortfolioWhatsApp("jk-delicias-gourmet")).toBe("554198798191");
+    expect(resolveVersionedPortfolioWhatsApp("delicias-da-cami")).toBe("555484007453");
     expect(resolveVersionedPortfolioWhatsApp("dona-garimpeira-brecho")).toBe("5541995523363");
+    expect(resolveVersionedPortfolioWhatsApp("bruna-oliveira-studio-de-beleza")).toBe("5541996087171");
     expect(resolveVersionedPortfolioWhatsApp("cliente-inexistente")).toBeNull();
     expect(resolveVersionedPortfolioWhatsApp("carecas-infotec")).toBe("5541995072700");
     expect(resolveVersionedPortfolioWhatsApp("jkl-decor")).toBe("5541991425088");
@@ -39,6 +50,7 @@ describe("portfolio WhatsApp data", () => {
     // renata-beauty foi removida): portfolio lead-only.
     expect(resolveVersionedPortfolioWhatsApp("r-beauty")).toBeNull();
     expect(resolveVersionedPortfolioWhatsApp("simone-lacerda-vaz")).toBe("5541995129384");
+    expect(resolveVersionedPortfolioWhatsApp("poda-arvores-curitiba")).toBe("5541998145163");
   });
 
   it("trata portfolio sem número como estado normal", () => {

@@ -138,7 +138,7 @@ try {
 
   if (allowTelemetryWrites) {
     // Saída explícita: persiste somente progresso/telemetria e mantém o carrinho.
-    const exit = page.getByRole("button", { name: /Voltar à loja/i });
+    const exit = page.getByRole("button", { name: /Voltar ao catálogo/i });
     await exit.click();
     await page.waitForURL(/\/servicos/, { timeout: 15_000 });
     const afterExit = JSON.parse(

@@ -16,7 +16,7 @@ projeto do cliente.
 
 ## 2. Popup institucional obrigatório
 
-Toda landing pública e publicada em `/portfolio/:slug` DEVE apresentar o
+Toda landing pública e publicada em `/portfolio/:slug` DEVE apresentar por padrão (salvo desativação autorizada Master/Ouro) o
 componente institucional oficial (`PortfolioUpsellPopup`, experiência
 "Gostou desta página?"), independentemente de: legado ou Blueprint, segmento,
 identidade visual, tipo de funil, número de seções, motion profile, footer
@@ -51,22 +51,13 @@ institucional. Não pode encobrir: CTA principal do cliente, funil aberto,
 conteúdo legal, referência da cidade, `PortfolioHostCredit`, navegação
 crítica ou outro elemento fixo.
 
-## 6. Frequência e QA determinístico
+## 6. Frequência e QA determinístico — decisão de 11/12/2026
 
-Regras de frequência atuais, auditáveis:
-
-| Regra | Valor padrão |
-|---|---|
-| storage | `sessionStorage` `0web:portfolio-upsell-shown:v3:<slug>` |
-| cota | uma exibição por sessão e por projeto |
-| gatilhos | timer, fallback e scroll (configuráveis por painel) |
-| supressão | iframe/embed e `0web_preview=1` / `0web_overlays_off=1` |
-| prioridade | funil do cliente aberto oculta; ao fechar, rearma |
-
-Ausência visual não é ausência de implementação. Para QA existe override
-determinístico: `?force_0web_popup_qa=1` (ou `window.FORCE_0WEB_POPUP_QA`),
-que ignora **somente** a cota de sessão e antecipa o gatilho. O
-comportamento do visitante real não muda.
+- Widget institucional fixo, independente do atendimento do cliente, permite reabrir popup a qualquer momento.
+- Popup abre automaticamente e permanece até fechamento manual; não fecha por timer, scroll ou rodapé. Fechamento voluntário não obriga nova abertura automática. Ao suspender por diálogo/funil, restaurar o estado anterior ao fechar.
+- Master e titular Ouro podem desativar widget/popup por configuração explícita, autorizada no servidor e isolada por cliente. Default ligado em todos os planos. Copiar, compartilhar e crédito continuam universais.
+- Preview privado pode ter controle específico; URL pública canônica não deve perder recursos por query arbitrária.
+- QA deve observar comportamento normal, não apenas gatilho acelerado; validar fechamento manual, reabertura, scroll e suspensão/restauração. Cota de sessão não pode impedir reabertura. Implementação atual ainda precisa ser ajustada.
 
 ## 7. Gate obrigatório — `PLATFORM_0WEB_LAYER`
 

@@ -1,11 +1,14 @@
 // Sprint 12 — Hub dedicado /blog/marketing-local
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { HubPage, buildHubHead } from "@/components/site/HubPage";
 import { findCluster } from "@/lib/content-taxonomy";
 
 const CLUSTER_SLUG = "marketing-local";
 
 export const Route = createFileRoute("/blog/marketing-local")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos/marketing-digital${location.searchStr}`, statusCode: 301, replace: true });
+  },
   loader: () => {
     const cluster = findCluster(CLUSTER_SLUG);
     if (!cluster) throw notFound();

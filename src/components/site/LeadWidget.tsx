@@ -7,6 +7,7 @@ import { persistLead } from "@/lib/persistence";
 import { trackConversion } from "@/lib/analytics";
 import { useNearFooter } from "@/hooks/useNearFooter";
 import { FLOATING_SLOT, FLOATING_Z, hideNearFooter } from "@/lib/floating-stack";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 
 const STORAGE_KEY = "0web_lead_widget_v1";
 const TOTAL_STEPS = 4;
@@ -90,6 +91,7 @@ function saveState(s: WidgetState) {
 }
 
 export function LeadWidget() {
+  const { location } = useGeoLocation();
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<WidgetState>(initial);
   const [services, setServices] = useState<Array<{ slug: string; title: string }>>(FALLBACK_SERVICES);
@@ -188,6 +190,12 @@ export function LeadWidget() {
           service_label: state.serviceLabel,
           budget: state.budget,
           message: state.message,
+          geo_location: location ? {
+            city: location.city,
+            state: location.state,
+            municipality_ibge_id: location.id,
+            source: location.source,
+          } : null,
         },
       });
       trackConversion("lead_widget_submit", {

@@ -30,10 +30,7 @@ export const getPortfolioRuntimeOverrides = createServerFn({ method: "GET" })
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: row, error } = await supabaseAdmin
-        .from("portfolio_client_settings")
-        .select(
-          [
+      const fields = [
             "slug",
             "client_key",
             "display_name",
@@ -57,13 +54,42 @@ export const getPortfolioRuntimeOverrides = createServerFn({ method: "GET" })
             "content_version",
             "motion_settings",
             "seo_schema",
-          ].join(","),
-        )
+      ].join(",");
+      const load = (columns: string) => supabaseAdmin
+        .from("portfolio_client_settings")
+        .select(columns)
         .eq("slug", data.slug)
         .maybeSingle();
+      const result = await load(fields + ",reference_visible");
+      const { data: row, error } = result.error?.message.includes("reference_visible")
+        ? await load(fields)
+        : result;
       if (error || !row) return null;
       return sanitizePortfolioRuntimeRow(data.slug, row as unknown as PortfolioRuntimeRow);
     } catch {
       return null;
+    }
+  });
+
+/** Overrides públicos de visibilidade, sem expor conteúdo ou dados operacionais. */
+export const getPortfolioReferenceVisibilityOverrides = createServerFn({ method: "GET" })
+  .handler(async (): Promise<Record<string, boolean>> => {
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return {};
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data, error } = await supabaseAdmin
+        .from("portfolio_client_settings")
+        .select("slug,reference_visible")
+        .limit(1000);
+      if (error) throw new Error(error.message);
+      const { default: catalog } = await import("@/config/portfolio-catalog.json");
+      const known = new Set<string>(catalog.map((item) => item.slug));
+      return Object.fromEntries(
+        (data ?? [])
+          .filter((row) => known.has(row.slug) && typeof row.reference_visible === "boolean")
+          .map((row: any) => [row.slug, row.reference_visible]),
+      );
+    } catch {
+      return {};
     }
   });

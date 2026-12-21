@@ -1,96 +1,357 @@
-import { ArrowUpRight, MapPin, Flame, MessageCircle, Flower2, IceCreamBowl } from "lucide-react";
-import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronDown,
+  Flame,
+  MapPin,
+  MessageCircle,
+  Sparkles,
+  Sun,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useAdaptiveScrollMotion } from "@/lib/use-adaptive-scroll-motion";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
+import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import type { PortfolioQuizConfig } from "@/components/site/BeautyBookingQuiz";
+import "./garagem-girassol.css";
 
 const base = "/images/garagem-girassol";
-const mapUrl = "https://www.google.com/maps/search/?api=1&query=Rua%20Quirino%20Zagonel%20988%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais%2C%20PR";
+const mapUrl =
+  "https://www.google.com/maps/search/?api=1&query=Rua%20Quirino%20Zagonel%20988%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais%2C%20PR";
+
 export const garagemQuiz: PortfolioQuizConfig = {
   proposalKind: "service",
   services: ["Espetinhos", "Crepe suíço", "Morango com nata", "Uva com nata", "Consultar o cardápio"],
   experienceOptions: ["Consultar sabores e valores", "Quero visitar o estabelecimento", "Consultar disponibilidade"],
   periodOptions: ["Hoje", "Outro dia", "Ainda não sei"],
   timingOptions: ["Tenho uma dúvida", "Quero combinar diretamente"],
-  stepTitles: { service: "O que deu vontade de comer?", experience: "Como podemos ajudar?", period: "Quando você pretende ir?", timing: "Algo mais?" },
-  notePlaceholder: "Escreva sua dúvida, sabores desejados ou quantidade. O atendimento confirma as opções.",
+  stepTitles: {
+    service: "O que deu vontade de experimentar?",
+    experience: "Como podemos ajudar?",
+    period: "Quando você pretende ir?",
+    timing: "Algo mais?",
+  },
+  notePlaceholder:
+    "Escreva sua dúvida, os sabores desejados ou a quantidade. O atendimento confirma as opções.",
 };
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98c18]";
-function CTA({ children = "Consultar cardápio" }: { children?: React.ReactNode }) {
-  return <PortfolioCTAQuiz clientKey="garagem-girassol" studioName="Garagem & Girassol"
-    recipientName="Garagem & Girassol" theme="gold" mode="proposal" quizConfig={garagemQuiz}
-    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ffc83d] px-6 py-3.5 text-sm font-extrabold text-[#291913] shadow-[0_5px_0_#a85c19] transition motion-safe:hover:-translate-y-1 ${focus}`}>
-    <MessageCircle aria-hidden="true" size={19} /> {children} <ArrowUpRight aria-hidden="true" size={17}/>
-  </PortfolioCTAQuiz>;
+
+function CTA({ children = "Consultar opções" }: { children?: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      className="gg-cta-motion"
+      whileHover={reduceMotion ? undefined : { y: -2 }}
+      whileTap={reduceMotion ? undefined : { y: 1 }}
+      transition={{ type: "spring", stiffness: 280, damping: 22 }}
+    >
+    <PortfolioCTAQuiz
+      clientKey="garagem-girassol"
+      studioName="Garagem & Girassol"
+      recipientName="Garagem & Girassol"
+      theme="gold"
+      mode="proposal"
+      quizConfig={garagemQuiz}
+      className="gg-button"
+    >
+      <MessageCircle size={18} aria-hidden="true" />
+      <span>{children}</span>
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </PortfolioCTAQuiz>
+    </motion.div>
+  );
 }
-const items = [
-  { name: "Espetinhos", description: "Uma escolha para quem está com vontade de um lanche salgado. Consulte os tipos disponíveis.", Icon: Flame, image: null },
-  { name: "Crepe suíço", description: "Crocante por fora e macio por dentro, como anuncia o banner do estabelecimento. Consulte os recheios.", Icon: Flower2, image: "crepe-suico.webp" },
-  { name: "Morango e uva com nata", description: "Duas opções doces anunciadas na fachada: morango com nata e uva com nata.", Icon: IceCreamBowl, image: "sobremesas.webp" },
-] as const;
+
+const questions = [
+  {
+    question: "Quais opções encontro na Garagem & Girassol?",
+    answer:
+      "A comunicação visual do estabelecimento anuncia espetinhos, crepe suíço, morango com nata e uva com nata.",
+  },
+  {
+    question: "Quais são os preços, sabores e horários?",
+    answer:
+      "Essas informações não estão confirmadas nesta página. Consulte diretamente o estabelecimento para receber os dados atualizados.",
+  },
+  {
+    question: "Onde fica?",
+    answer: "Na Rua Quirino Zagonel, 988, em São José dos Pinhais, Paraná.",
+  },
+  {
+    question: "Há entrega?",
+    answer:
+      "A modalidade de entrega não foi confirmada. O atendimento pode informar as opções disponíveis.",
+  },
+];
 
 export function GaragemGirassolPage() {
-  return <div lang="pt-BR" data-portfolio-client="garagem-girassol" className="overflow-x-clip bg-[#fff6e5] text-[#291913]">
-    <header className="border-b border-[#f7cb50]/20 bg-[#291913] text-[#fff6e5]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
-        <a href="#inicio" className={`flex min-h-12 items-center gap-3 rounded-lg ${focus}`} aria-label="Garagem e Girassol, início">
-          <img src={base+"/logo.svg"} width="44" height="44" loading="lazy" decoding="async" alt="" className="h-11 w-11"/>
-          <span className="font-serif text-xl font-bold leading-tight">Garagem <span className="text-[#ffc83d]">& Girassol</span><span className="block font-sans text-[10px] tracking-[0.19em] text-[#e9ca9b] uppercase">Espetinhos e crepe suíço</span></span>
+  const cinematic = useAdaptiveScrollMotion();
+
+  return (
+    <div
+      lang="pt-BR"
+      className="gg-page"
+      data-portfolio-client="garagem-girassol"
+      data-cinematic-motion={cinematic ? "active" : "static"}
+    >
+      <a className="gg-skip" href="#gg-sabores">
+        Pular para os sabores
+      </a>
+
+      <header className="gg-header">
+        <a href="#inicio" className="gg-brand" aria-label="Garagem & Girassol — início">
+          <img src={base + "/logo.svg"} width="54" height="54" alt="" loading="lazy" fetchPriority="low" decoding="async" />
+          <span>
+            <strong>
+              GARAGEM <i>&</i> GIRASSOL
+            </strong>
+            <small>ESPETINHOS · CREPE SUÍÇO · SOBREMESAS</small>
+          </span>
         </a>
-        <nav aria-label="Navegação" className="flex flex-wrap items-center gap-5 text-sm font-semibold">
-          <a className={`py-2 hover:text-[#ffc83d] ${focus}`} href="#sabores">Sabores</a>
-          <a className={`py-2 hover:text-[#ffc83d] ${focus}`} href="#local">Localização</a>
+        <nav aria-label="Navegação Garagem & Girassol">
+          <a href="#gg-sabores">A vitrine</a>
+          <a href="#gg-local">Como chegar</a>
         </nav>
-      </div>
-    </header>
-    <main id="inicio">
-      <section className="relative isolate bg-[#291913] px-5 pb-10 pt-8 text-[#fff6e5] sm:py-12 lg:py-16">
-        <div className="mx-auto grid max-w-6xl items-end gap-7 lg:grid-cols-[0.95fr_1.05fr]">
-          <div>
-            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#ffc83d]"><MapPin size={16} aria-hidden="true"/> São José dos Pinhais · PR</p>
-            <h1 className="font-serif text-[clamp(3rem,7vw,6.8rem)] leading-[0.9] font-black tracking-[-0.065em]">Garagem<br/><span className="text-[#ffc83d]">& Girassol</span></h1>
-            <p className="mt-6 max-w-md text-xl leading-relaxed sm:text-2xl">Espetinhos, crepe suíço e uma pausa doce com morango ou uva com nata.</p>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-4 items-center"><CTA/><a href="#local" className={`font-bold underline underline-offset-4 ${focus}`}>Como chegar</a></div>
-            <p className="mt-6 text-sm text-[#e9ca9b]">Rua Quirino Zagonel, 988</p>
+      </header>
+
+      <main id="inicio">
+        <section className="gg-opening" aria-labelledby="gg-opening-title">
+          <div className="gg-sunflower-halo" aria-hidden="true" />
+          <div className="gg-opening-copy">
+            <p className="gg-overline">
+              <MapPin size={15} aria-hidden="true" />
+              SÃO JOSÉ DOS PINHAIS · PR
+            </p>
+            <p className="gg-edition">CADERNO DE SABORES <span>— 01</span></p>
+            <h1 id="gg-opening-title">
+              Um pouco de
+              <em>sol</em>
+              em cada escolha.
+            </h1>
+            <p className="gg-opening-lead">
+              Espetinhos, crepe suíço e sobremesas com nata. Conheça as opções anunciadas pela
+              Garagem & Girassol.
+            </p>
+            <div className="gg-opening-actions">
+              <CTA>Explorar sabores</CTA>
+              <a className="gg-text-link" href="#gg-local">
+                Encontrar no mapa <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="gg-address-line">RUA QUIRINO ZAGONEL, 988</p>
           </div>
-          <figure className="relative rounded-[1.8rem] border-[6px] border-[#a66e2a] bg-[#39231b] p-2 shadow-2xl">
-            <img src={base+"/fachada.webp"} width="685" height="461" alt="Fotografia da placa da Garagem & Girassol com girassóis, espetinhos e crepe suíço" loading="eager" fetchPriority="high" decoding="async" className="block aspect-[1.49] w-full rounded-[1.15rem] object-cover"/>
-            <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-[#e9ca9b]"><span>Identidade real do estabelecimento</span><span className="font-bold text-[#ffc83d]">✺</span></figcaption>
+
+          <figure className="gg-photo-stage">
+            <div className="gg-photo-depth" aria-hidden="true" />
+            <img
+              src={base + "/fachada.webp"}
+              width="685"
+              height="461"
+              alt="Placa fotografada da Garagem & Girassol com girassóis e o nome do estabelecimento"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <figcaption>
+              <span>FACHADA · IDENTIDADE ORIGINAL</span>
+              <Sun size={17} aria-hidden="true" />
+            </figcaption>
           </figure>
-        </div>
-      </section>
-      <div className="bg-[#ffc83d] px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.12em] text-[#291913] sm:text-sm">Espetinhos <span aria-hidden="true">✺</span> Crepe suíço <span aria-hidden="true">✺</span> Morango e uva com nata</div>
-      <section id="sabores" className="mx-auto max-w-6xl px-5 py-12 sm:py-20">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#945123]">Conheça as opções anunciadas</p>
-        <h2 className="mt-2 font-serif text-4xl font-black tracking-tight sm:text-6xl">Qual é a sua vontade?</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-[0.85fr_1.15fr_1fr]">
-          {items.map(({name,description,Icon,image})=><article key={name} className="group flex min-w-0 flex-col overflow-hidden rounded-[1.6rem] border border-[#d9c4a1] bg-[#fffdf5]">
-            {image ? <div className="h-56 overflow-hidden bg-[#291913]"><img src={base+"/"+image} alt={`Banner real anunciando ${name}`} width="650" height="1016" loading="lazy" decoding="async" className="h-full w-full object-contain transition duration-500 motion-safe:group-hover:scale-[1.025]"/></div> :
-              <div className="flex h-56 items-center justify-center bg-[#712a18] text-[#ffc83d]"><Flame size={90} strokeWidth={1.1} aria-hidden="true"/></div>}
-            <div className="flex flex-1 flex-col p-5"><div className="flex gap-2 items-start"><Icon size={24} className="mt-1 shrink-0 text-[#a65d22]" aria-hidden="true"/><h3 className="font-serif text-2xl font-bold">{name}</h3></div><p className="mt-3 flex-1 leading-7 text-[#644e3c]">{description}</p></div>
-          </article>)}
-        </div>
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#ebd6b5] p-5"><p className="max-w-lg text-sm leading-relaxed">O cardápio completo, os preços e a disponibilidade podem ser consultados no atendimento.</p><CTA>Consultar opções</CTA></div>
-      </section>
-      <section id="local" className="bg-[#3a271b] px-5 py-12 text-[#fff6e5] sm:py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_.9fr]">
-          <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ffc83d]">Onde encontrar</p><h2 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">Seu próximo lanche está aqui.</h2><p className="mt-5 text-lg"><MapPin aria-hidden="true" className="mr-2 inline text-[#ffc83d]"/>Rua Quirino Zagonel, 988<br/><span className="ml-8">São José dos Pinhais — PR</span></p>
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#ffc83d] px-5 py-3 font-bold text-[#ffc83d] hover:bg-[#ffc83d] hover:text-[#291913] ${focus}`}>Abrir no Google Maps <ArrowUpRight size={18} aria-hidden="true"/></a>
+
+          <figure className="gg-floating-photo gg-floating-crepe">
+            <img
+              src={base + "/crepe-suico.webp"}
+              width="641"
+              height="1016"
+              alt="Banner do estabelecimento anunciando crepe suíço"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>CREPE SUÍÇO</figcaption>
+          </figure>
+          <figure className="gg-floating-photo gg-floating-sweet">
+            <img
+              src={base + "/sobremesas.webp"}
+              width="241"
+              height="350"
+              alt="Placa anunciando morango com nata e uva com nata"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>COM NATA</figcaption>
+          </figure>
+
+          <div className="gg-scroll-cue" aria-hidden="true">
+            <span>ROLE PARA DESCOBRIR</span>
+            <ArrowDown size={16} />
           </div>
-          <img src={base+"/placa.webp"} width="683" height="459" alt="Outro ângulo da placa do estabelecimento Garagem & Girassol" loading="lazy" decoding="async" className="w-full rounded-2xl border-4 border-[#b17b35] object-cover"/>
+        </section>
+
+        <div className="gg-ribbon" aria-label="Opções anunciadas">
+          <span>ESPETINHOS</span>
+          <i aria-hidden="true">✳</i>
+          <span>CREPE SUÍÇO</span>
+          <i aria-hidden="true">✳</i>
+          <span>MORANGO & UVA COM NATA</span>
         </div>
-      </section>
-      <section className="mx-auto max-w-3xl px-5 py-14">
-        <h2 className="font-serif text-4xl font-bold">Antes de ir</h2>
-        {[
-          ["Quais produtos encontro na Garagem & Girassol?", "A placa anuncia espetinhos e crepe suíço, além de morango com nata e uva com nata."],
-          ["Quais são os preços, sabores e horários?", "Essas informações ainda não foram divulgadas nesta página. Consulte o atendimento para confirmar."],
-          ["Onde fica?", "Na Rua Quirino Zagonel, 988, em São José dos Pinhais, Paraná."],
-          ["Tem entrega?", "A modalidade de entrega não foi confirmada. Consulte diretamente o estabelecimento."],
-        ].map(([q,a])=><details key={q} className="border-b border-[#d9c4a1] py-4"><summary className={`cursor-pointer rounded text-lg font-bold ${focus}`}>{q}</summary><p className="pt-3 leading-7 text-[#644e3c]">{a}</p></details>)}
-        <p className="mt-7 text-sm text-[#644e3c]">Apresentação demonstrativa da 0WEB com base nas imagens e no endereço fornecidos. Confirme as informações comerciais diretamente.</p>
-        <div className="mt-5"><CTA>Falar com a Garagem & Girassol</CTA></div>
-      </section>
-    </main>
-    <footer className="bg-[#291913] p-6 text-center text-sm text-[#e9ca9b]"><PortfolioHostCredit linkClassName="font-bold underline"/></footer>
-  </div>;
+
+        <section className="gg-story" id="gg-sabores" aria-labelledby="gg-story-title">
+          <div className="gg-story-stage">
+            <div className="gg-story-copy">
+              <p className="gg-section-no">02 / A VITRINE</p>
+              <h2 id="gg-story-title">
+                Do salgado
+                <br />
+                ao <em>doce.</em>
+              </h2>
+              <p>
+                Três caminhos anunciados na própria identidade do estabelecimento. Consulte
+                sabores, valores e disponibilidade diretamente no atendimento.
+              </p>
+              <CTA>Consultar o cardápio</CTA>
+              <span className="gg-story-footnote">OPÇÕES CONFIRMADAS PELO ATENDIMENTO</span>
+            </div>
+            <div className="gg-story-art">
+              <div className="gg-story-sunflower" aria-hidden="true">
+                <span />
+              </div>
+              <figure className="gg-story-poster">
+                <img
+                  src={base + "/crepe-suico.webp"}
+                  width="641"
+                  height="1016"
+                  alt="Banner original de crepe suíço do estabelecimento"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>O CARTAZ ORIGINAL · CREPE SUÍÇO</figcaption>
+              </figure>
+              <div className="gg-story-stamp" aria-hidden="true">
+                <Sparkles size={19} />
+                <span>UM SABOR<br />PARA CADA VONTADE</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="gg-chapters" aria-label="Conheça as opções">
+          <article className="gg-chapter gg-chapter-skewer">
+            <div className="gg-chapter-topline">
+              <span>03 / 01</span>
+              <Flame size={18} aria-hidden="true" />
+            </div>
+            <div className="gg-skewer-mark" aria-hidden="true">
+              <Flame size={86} strokeWidth={1.05} />
+              <i />
+            </div>
+            <h3>Espetinhos<span>.</span></h3>
+            <p>
+              Uma escolha salgada para o seu momento. Consulte os tipos e a disponibilidade
+              diretamente com a Garagem & Girassol.
+            </p>
+          </article>
+
+          <article className="gg-chapter gg-chapter-crepe">
+            <figure>
+              <img
+                src={base + "/crepe-suico.webp"}
+                width="641"
+                height="1016"
+                alt="Banner original do crepe suíço anunciado pela Garagem & Girassol"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>02 / CROCANTE POR FORA</figcaption>
+            </figure>
+            <div className="gg-chapter-copy">
+              <h3>Crepe <em>suíço.</em></h3>
+              <p>
+                O banner do estabelecimento descreve a combinação: crocante por fora e macio por
+                dentro. Consulte os sabores disponíveis.
+              </p>
+            </div>
+          </article>
+
+          <article className="gg-chapter gg-chapter-sweet">
+            <div className="gg-chapter-copy">
+              <p className="gg-section-no">03 / 03 · SOBREMESA</p>
+              <h3>
+                Morango &<br /><em>uva com nata.</em>
+              </h3>
+              <p>Duas opções doces anunciadas na comunicação visual da Garagem & Girassol.</p>
+            </div>
+            <figure>
+              <img
+                src={base + "/sobremesas.webp"}
+                width="241"
+                height="350"
+                alt="Banner original anunciando morango com nata e uva com nata"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>03 / COM NATA</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section className="gg-local" id="gg-local" aria-labelledby="gg-local-title">
+          <figure className="gg-local-photo">
+            <img
+              src={base + "/placa.webp"}
+              width="683"
+              height="459"
+              alt="Outro ângulo da placa original da Garagem & Girassol"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>OUTRO ÂNGULO · FOTOGRAFIA FORNECIDA</figcaption>
+          </figure>
+          <div className="gg-local-copy">
+            <p className="gg-section-no">04 / COMO CHEGAR</p>
+            <h2 id="gg-local-title">
+              O próximo
+              <br />
+              capítulo é <em>perto.</em>
+            </h2>
+            <p className="gg-local-address">
+              Rua Quirino Zagonel, 988
+              <span>São José dos Pinhais — PR</span>
+            </p>
+            <a className="gg-map-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin size={18} aria-hidden="true" />
+              Abrir localização no Google Maps
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <p className="gg-local-note">
+              Preços, horários, disponibilidade e modalidade de atendimento são confirmados
+              diretamente pelo estabelecimento.
+            </p>
+            <CTA>Falar com a Garagem & Girassol</CTA>
+          </div>
+        </section>
+
+        <section className="gg-faq" aria-labelledby="gg-faq-title">
+          <div className="gg-faq-heading">
+            <p className="gg-section-no">05 / INFORMAÇÕES</p>
+            <h2 id="gg-faq-title">
+              Antes de <em>combinar.</em>
+            </h2>
+          </div>
+          <div className="gg-faq-list">
+            {questions.map(({ question, answer }) => (
+              <details key={question} className="gg-faq-item">
+                <summary>
+                  {question}
+                  <ChevronDown size={19} aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer><PortfolioHostCredit linkClassName="gg-credit-link" /></footer>
+    </div>
+  );
 }

@@ -189,6 +189,7 @@ export function buildRecords(root) {
         .map((file) => `/images/${slug}/${file}`),
       shareCopy: shareCopy[slug] ?? "",
       published,
+      ...(item.referenceVisible === false ? { referenceVisible: false } : {}),
       status,
       issues,
       blocking,

@@ -1,3 +1,4 @@
+import { SOCIAL_MEDIA_SLUG, SOCIAL_MEDIA_CATALOG, SOCIAL_MEDIA_CONDITIONS } from "../../social-media-offers";
 import { defineTool, ToolError } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { supabaseForUser } from "../supabase";
@@ -15,7 +16,7 @@ export default defineTool({
       .or("is_solution.is.null,is_solution.eq.false").abortSignal(ctx.signal).maybeSingle();
     if (error) throw new ToolError("Não foi possível consultar o produto com suas permissões.");
     if (!data) throw new ToolError("Produto ativo não encontrado.");
-    const product = { ...data, path: `/servicos/${data.slug}` };
+    const product = { ...data, ...(data.slug === SOCIAL_MEDIA_SLUG ? { ...SOCIAL_MEDIA_CATALOG, conditions: SOCIAL_MEDIA_CONDITIONS } : {}), path: `/servicos/${data.slug}` };
     return { content: [{ type: "text", text: JSON.stringify(product) }], structuredContent: { product } };
   },
 });

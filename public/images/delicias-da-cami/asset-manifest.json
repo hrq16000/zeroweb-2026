@@ -1,0 +1,80 @@
+{
+  "slug": "delicias-da-cami",
+  "provider": "Cloudinary + local derivatives",
+  "folder": "0web/portfolio/delicias-da-cami",
+  "note": "Cinco artes originais do operador preservadas em Cloudinary; o arquivo original logo-light.webp permanece intacto. Símbolo e lockup vetoriais autorais 0WEB foram criados como proposta visual pendente de aprovação.",
+  "assets": [
+    {
+      "name": "combos-doces-salgados.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376961/0web/portfolio/delicias-da-cami/combos-doces-salgados.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376977/0web/portfolio/delicias-da-cami/combos-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "combos-rosa-doces-salgados-torta.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377001/0web/portfolio/delicias-da-cami/combos-rosa-doces-salgados-torta.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "cardapio-salgados-doces.webp",
+      "url": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797377013/0web/portfolio/delicias-da-cami/cardapio-salgados-doces.webp",
+      "source": "owner-supplied",
+      "used": true
+    },
+    {
+      "name": "logo-light.webp",
+      "url": "/images/delicias-da-cami/logo-light.webp",
+      "source": "owner-supplied-derivative",
+      "used": true
+    },
+    {
+      "name": "icon.webp",
+      "url": "/images/delicias-da-cami/icon.webp",
+      "source": "owner-supplied-derivative",
+      "used": true
+    },
+    {
+      "name": "cover.svg",
+      "url": "/images/delicias-da-cami/cover.svg",
+      "source": "0WEB_AUTHORED_BRAND_EDITORIAL",
+      "used": true
+    },
+    {
+      "name": "brand-mark.svg",
+      "url": "/images/delicias-da-cami/brand-mark.svg",
+      "source": "0WEB_AUTHORED_BRAND_EXTENSION",
+      "used": true
+    },
+    {
+      "name": "logo-lockup.svg",
+      "url": "/images/delicias-da-cami/logo-lockup.svg",
+      "source": "0WEB_AUTHORED_BRAND_EXTENSION",
+      "used": true
+    }
+  ],
+  "localAssets": [
+    {
+      "role": "social-image",
+      "file": "social.jpg",
+      "path": "/images/delicias-da-cami/social.jpg",
+      "width": 1200,
+      "height": 630,
+      "format": "jpg",
+      "sourceUrl": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_jpg/v1797376990/0web/portfolio/delicias-da-cami/combos-doces-salgados-torta.jpg",
+      "note": "Derivado 1200x630 da arte original do cardápio; utilizado em Open Graph e compartilhamento."
+    }
+  ]
+}

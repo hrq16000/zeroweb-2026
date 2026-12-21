@@ -1,0 +1,19 @@
+{
+  "slug": "bruna-oliveira-studio-de-beleza",
+  "lastResearchAt": "2026-12-04",
+  "entity": {"resolutionStatus":"RESOLVED","resolutionBasis":"OWNER_SUPPLIED_PUBLIC_EVIDENCE","notes":"Nome e WhatsApp repetidos na fachada e placa. Ficha Planeta Brasileiro coincide no nome e prefixo de telefone, informando a referência de endereço; não se afirma confirmação presencial."},
+  "researchLedger": {
+    "ownerEvidence":{"searched":true,"found":true,"resolved":true,"verified":true,"source":"Dez fotos fornecidas pelo operador; placa, fachada e anúncio."},
+    "googleSearch":{"searched":true,"found":true,"resolved":true,"verified":false,"url":"https://www.planetabrasileiro.com/studio-de-beleza-bruna-oliveira-F1608C5041BD142","note":"Ficha pública com nome e prefixo de número coincidentes."},
+    "instagram":{"searched":true,"found":true,"resolved":true,"verified":false,"accessible":false,"url":"https://www.instagram.com/brunaoliveira_studiodebeleza/","note":"Perfil impresso na fachada; consulta web bloqueada. Não copiar posts sem acesso/proveniência."},
+    "facebook":{"searched":true,"found":true,"resolved":false,"verified":false,"note":"Diretório referencia perfil, não confirmado; excluído da apresentação."},
+    "website":{"searched":true,"found":false,"resolved":false,"verified":false},
+    "photos":{"searched":true,"found":true,"resolved":true,"verified":true,"note":"Fotografias de placa e entrada fornecidas; não há fotos de resultados."},
+    "videos":{"searched":true,"found":false,"resolved":false,"verified":false}
+  },
+  "identity":{"name":"Bruna Oliveira Studio de Beleza","segment":"beleza","locality":"Santo Antônio, São José dos Pinhais — PR","address":"Rua Tobias da Cruz, 46 (referência de ficha pública, confirmar)","instagram":"https://www.instagram.com/brunaoliveira_studiodebeleza/"},
+  "services":["Cabelo","Manicure","Sobrancelhas","Estética","Massagem"],
+  "facts":[{"field":"comfort","value":"Ar condicionado","source":"Placa comercial fotografada","confidence":"high"}],
+  "unknowns":["Procedimentos específicos","Valores","Horário atual","Disponibilidade","Aprovação comercial"],
+  "contact":{"status":"VERIFIED","source":"Placa comercial explícita WhatsApp; destino no registro operacional server-only","note":"Sem envio de mensagem em QA."}
+}

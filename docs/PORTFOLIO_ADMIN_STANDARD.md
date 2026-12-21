@@ -10,7 +10,7 @@ Não existe segunda fonte de verdade por campo.
 | Domínio | Fonte canônica | Onde muda |
 |---|---|---|
 | Slug, rota, componente, diretório de assets, modo de CTA | registries versionados (`src/config/portfolio-*.json`) | código/PR |
-| Identidade, SEO, imagens, galeria, CTA (texto), divulgação, publicação, ciclo de vida | `public.portfolio_client_settings` | `/app/portfolio` |
+| Identidade, SEO, imagens, galeria, CTA (texto), divulgação, publicação, ciclo de vida e visibilidade pública nas referências | `public.portfolio_client_settings` | `/app/portfolio` |
 
 Precedência em leitura: **banco > seed**. Campo vazio no banco herda o valor do
 registry. Isso permite rollback (basta limpar o campo) e mantém o comportamento
@@ -47,6 +47,11 @@ Regras da tela de detalhe:
 
 - **Salvar** grava rascunho; **Publicar** é ação separada e bloqueada quando
   houver falha bloqueante de conformidade.
+- **Ocultar das referências** é independente de publicar/arquivar: `reference_visible=false`
+  remove o projeto do catálogo público, busca, filtros, contagens, hubs regionais,
+  JSON-LD de listagem e sitemap. A rota direta continua preservada, respondendo
+  com `noindex,nofollow`; o conteúdo e o estado `published` não são alterados.
+  O controle reversível do painel permite reexibir o projeto sem reconstrução.
 - **Arquivar** nunca apaga: muda `lifecycle_status` para `archived`, despublica
   e remove do sitemap. Restaurar volta para `draft`.
 - Slug, rota e componente são exibidos, mas não editáveis — projetos com
@@ -54,6 +59,9 @@ Regras da tela de detalhe:
 - Concorrência otimista por `content_version`: salvar com versão defasada
   retorna erro pedindo recarregar.
 - Todo campo alterado entra em `portfolio_client_settings_history`.
+- A visibilidade pública é auditada no mesmo histórico (`field=reference_visible`);
+  o resumo administrativo mantém a contagem separada de projetos ocultos, sem
+  removê-los da gestão.
 
 ## Segurança e privacidade
 
@@ -174,3 +182,6 @@ submetidos aos gates do projeto.
 A pesquisa usa a infraestrutura server-side existente. Quando não há ficha
 Google, amplia para web e redes sociais; quando não há presença digital, registra
 `footprint=NONE` e segue sem inventar fatos.
+
+## Mandato vigente — 11/12/2026
+Complementa e substitui regras conflitantes deste documento: reutilizar painel/runtime existentes; Master e painel individual com isolamento por cliente, convite ou reivindicação verificada, edição limitada Free e ampliada Bronze/Ouro, prévia, publicar e restaurar versão/composição original. Ouro e Master podem desativar widget/popup institucional; domínio próprio adicional em qualquer plano. Criação assistida autoral com Cinematic Motion 360° inclusive Free, sem preset genérico como entrega final. Free sem expiração enquanto conforme. Infraestrutura compartilhada e independente de provedor, preservando legado funcional; não exigir banco por site. Separar publicação pública, contratação e autorização do titular. Cadastro de contato comercial versionado sem segredo, com mudança autorizada e validada por cliente. Estas são metas normativas, não comprovação de runtime concluído. Ver precedência em AGENTS.md.

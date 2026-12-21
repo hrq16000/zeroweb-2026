@@ -1,3 +1,4 @@
+import { portfolioMessageFrame } from "./portfolio-message-frame";
 import { jkOrder, normalizeJkCart, jkMoney, jkOrderOrigin } from "./jk-order";
 const recipient = "554198798191"; // supplied public business WhatsApp; server only
 const storeAddress =
@@ -9,7 +10,7 @@ const clean = (v: unknown, limit: number) =>
         .trim()
         .slice(0, limit)
     : "";
-export function buildJkHandoff(body: any) {
+export function buildJkHandoff(body: any, trustedOrigin?: string) {
   if (!body || body.consent !== true) throw new Error("Revise e autorize o envio.");
   const order = jkOrder(normalizeJkCart(body.cart));
   const name = clean(body.name, 120);
@@ -29,9 +30,14 @@ export function buildJkHandoff(body: any) {
   }
   const payment = clean(body.payment, 100) || "Combinar com a loja";
   const note = clean(body.note, 500);
+  const origin = jkOrderOrigin(body.pageUrl);
+  const frame = portfolioMessageFrame(trustedOrigin ? new URL("/portfolio/jk-delicias-gourmet", trustedOrigin).href : origin);
   const lines = [
+    "*PEDIDO DE ENCOMENDA*",
+    "",
     "Olá, JK Delícias Gourmet! ❤️",
-    "Gostaria de solicitar este pedido pelo cardápio digital 0WEB:",
+    ...frame.opening,
+    "Gostaria de solicitar este pedido pelo cardápio digital:",
     "",
     ...order.lines,
     "",
@@ -43,12 +49,12 @@ export function buildJkHandoff(body: any) {
       : "Modalidade: retirada a confirmar\nLocal: " + storeAddress,
     "Preferência de pagamento: " + payment,
     ...(note ? ["Observações: " + note] : []),
-    "Origem: " + jkOrderOrigin(body.pageUrl),
+    "Origem: " + origin,
     "",
     "Por favor, confirme disponibilidade, prazo, frete (se aplicável) e valor final. Obrigado(a)!",
   ];
   return {
-    redirect: "https://wa.me/" + recipient + "?text=" + encodeURIComponent(lines.join("\n")),
+    redirect: "https://wa.me/" + recipient + "?text=" + encodeURIComponent(lines.join("\n") + (frame.footer ? "\n" + frame.footer : "")),
     subtotalCents: order.cents,
   };
 }

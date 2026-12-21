@@ -1,3 +1,32 @@
+## 12/12/2026 — `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1` — publicação visual; CRM pendente
+
+- **Feito:** PR #633 (funil legível) integrada em `e430a32b`; PR #635 (acabamento da landing) integrada em `569a94cf`. #626/#629 fechadas como substituídas. Lovable recebeu ambos os merges, informou “Seu site foi atualizado” após “Publicar alterações”, e o domínio exibiu título novo, resumo único e cartões redundantes removidos. Landing pública respondeu com três CTAs ao funil e UTMs preservadas; navegação sem envio avançou pelas quatro etapas.
+- **Gates:** #635 cinco workflows PASS. #633 build/hidratação/publication gate PASS, Lighthouse shard 0 FAIL por imagens em portfólios e `portfolio-gates` FAIL por 32 diferenças visuais amplas. Não tratar os dois HEADs como o mesmo gate.
+- **Pendente:** envio controlado, protocolo, persistência/CRM/planilha, retry sem duplicação; QA 390/768/1440, teclado, validações de contato/consentimento e axe da rota. Motor de recomendações GEO é fase separada. O teste de contato vazio foi interrompido antes do resultado; nenhum lead de teste foi confirmado.
+- **Detalhes:** `docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md`. Publicação visual observada não equivale à homologação operacional do CRM.
+
+---
+
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1 — ENCERRAMENTO
+
+- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628 **MERGED**; merge commit `6d0c12b8ac07fce1352031e9718a82a491578ad6`; `main` verificada exatamente nesse SHA no momento do merge.
+- Implementação R1: 30 artigos editoriais finalizados associados a serviços canônicos; guias, FAQs e CTAs integrados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas redirecionadas; sitemaps editoriais/RSS aposentados.
+- Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço. Nenhuma alteração na campanha ou no funil GEO.
+- Redirects route-level cobrem navegação SPA, preservam query strings/UTMs e anchors. Os seis cartões `landingLink` foram restaurados e os testes verificam sua renderização.
+- Os 24 registros Skyscraper são blueprints, não artigos finalizados: renderer usa prosa e tabelas placeholder. Permanecem versionados para produção editorial futura, mas não são expostos como conteúdo público; URLs antigas redirecionam ao serviço do pilar.
+- Integridade institucional: manifesto atualizado com os hashes SHA-256 finais de Header/Footer. As duas observações P2 foram corrigidas e resolvidas.
+- **Gates da PR aprovados:** TypeScript, testes unitários, integridade institucional, privacidade, catálogo, limites/originalidade, builds de desenvolvimento/produção, SSR/hidratação, sitemap HTTP, responsividade 375/390/768/1440 e evidência visual mobile. SEO Diff e validação JSON-LD pós-merge também passaram.
+- **Em execução no checkpoint pós-merge:** workflows de build/hidratação pós-merge, regressão ampla de portfólios (109 registros) e quatro shards Lighthouse. Lighthouse é métrica não bloqueante conforme AGENTS; o sweep amplo de pop-ups/funis cobre portfólios não alterados nesta R1. Não declarar esses dois conjuntos como aprovados enquanto não concluírem.
+- **Publicação pública:** merge na `main` concluído. Sincronização do repositório no Lovable e clique manual em **Publicar** ainda são etapas separadas; não há confirmação de deployment público neste registro.
+
+---
+
+## 04/12/2026 — Bruna Oliveira Studio de Beleza | 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204
+
+- Nova landing editorial indexável, catálogo, funil contextual, cinco serviços anunciados, fotos reais otimizadas e endereço público sujeito a confirmação. Estado comercial draft preservado; sem preços ou avaliações inventadas.
+- TypeScript PASS; SSR local 200, imagens, canonical, robots index/follow e reflow PASS em 390/768/1440; revisão perceptual no-brand PASS contra Catharine Lima. Questionário aberto no browser local após hidratação SSR; categoria Cabelo preselecionada, etapa 2/5. Homologação do host ainda pendente; não foi enviado lead de teste.
+- PR #605, head inicial 407114f3c7738baae512ec7106c4775ed2f195e8; pré-voo e Publication Gate PASS. Registros derivados, teste de destino e busca corrigidos após CI inicial. Publicação e confirmação do domínio oficial dependem do build e deploy; Lovable já indicava builds anteriores malsucedidos.
+
 ## 03/12/2026 — C1 catálogo e release
 
 - PR #592 integrada, merge `547276a601ff6275b0bf278bc832966035c0fb72`; QA funcional Doce Coração PASS, diferença estética de tablet preexistente registrada. PR #586 em reconciliação aditiva; card editorial Letícia e Vidraçaria sem ativação comercial. Evidências e pendências de publicação em [GROWTH_C1_CATALOGO_RELEASE_STATUS.md](GROWTH_C1_CATALOGO_RELEASE_STATUS.md).
@@ -138,3 +167,30 @@
 - Entrega pública em https://jk-delicias-gourmet-0web.vercel.app/ com 23 itens, cesta, revisão e handoff ao WhatsApp exclusivo da JK. HTTP 200, revisão ao vivo e POST de teste com valor e destino corretos; Playwright local PASS 390/768/1440. Sem mensagem real de teste.
 - Padrão R1 funcional/URL pública até 45 minutos registrado em AGENTS.md e PORTFOLIO_FUNNELS.md. Rodadas extras apenas para refinamento.
 - Publicação isolada sem checkout/pagamento automático nem persistência central. Integração nativa em preparação no Git; domínio principal preservado até build e QA aplicáveis.
+
+
+## 04/12/2026 — 0WEB-SOCIAL-PRECIFICACAO-R1-20261204
+
+- **Implementado na branch `fix/social-media-commercial-alignment-20261204`**, base `e500340e`: fonte comercial única (4 artes R$ 150/mês; 8 artes R$ 300/mês; reestruturação desde R$ 300 em pagamento único; gestão desde R$ 450/mês). Entregáveis e exclusões explícitos. Atualizados página dedicada, FAQ, metadados, JSON-LD, comparativo, simulador, catálogo público/fallback, busca, navegação, MCP de catálogo e novos pedidos. Serviços consultivos passam pelo funil de proposta; carrinhos antigos precisam selecionar nova oferta, sem editar pedidos históricos.
+- **Validação focal:** três testes Node novos de contrato aprovados e diff sem erros de whitespace. Build/CI e publicação ainda não comprovados no momento deste registro. Sem manipulação de dados reais de clientes ou mensagens de teste.
+- **Pendente:** integrar a PR após verificações aplicáveis, sincronizar o host efetivo e verificar página pública; a migration de catálogo, se aplicada pelo fluxo autorizado, alinha o CMS. Não alterar DNS, preços de outros itens ou contratos existentes. Sem Max Mode.
+
+## 04/12/2026 — 0WEB-REFORMULACAO-COMERCIAL-R1-20261204
+
+- **Escopo:** catálogo completo e jornada de contratação por objetivo, base `b48b8027`; sem apagar produtos, páginas, portfólios, dados ou contratos. Seis famílias apresentadas em /servicos, preservando a vitrine com preço/capa e acrescentando diretório de opções complementares do mesmo cadastro ativo. Filtros com busca sem acentos; proposta integrada no funil canônico.
+- **Comercial:** criação de artes R$ 150/4 e R$ 300/8 preservadas; conteúdo com legendas a partir de R$ 300/mês via proposta, referência de quatro peças; reestruturação R$ 300+ pontual; gestão R$ 450+ mensal com escopo inicial restrito. Referências consultadas: https://wcria.com.br/midias-sociais/ (arte + legenda, 4 peças R$ 448/mês), https://mytrus.com.br/social-media (gestão mais ampla de 8 conteúdos R$ 690/mês), https://massaneirodigital.com.br/social-media (gestão com criativos/vídeos a partir de R$ 797/mês). Não são equivalências diretas nem tabelas universais; a 0WEB precifica o próprio escopo.
+- **Calculadora e detalhe:** retiradas alegações percentuais sem evidência da calculadora, preservadas as faixas existentes como estimativas de escopo ampliado, distinguidos projeto e recorrência; contexto completo encaminhado ao funil. Regras de escopo e adicionais visíveis nas páginas genéricas. Migration restrita ao item social, sem editar pedidos antigos.
+- **Publicação:** integração e validação da branch seguidas de confirmação do host oficial. Lovable projeto 18313c7b-223e-4a34-8548-d2c238b6caf1; acesso por conector retornou erro antes desta intervenção. Vercel live=false, não alterar DNS nem implantar host alternativo sem escopo específico. Verificar novamente antes de declarar publicação.
+- **Comparativos:** Site START/Express alinhado ao valor publicado a partir de R$ 499, sem prazo fictício de 24h ou garantia de ranking; Site Pro preservado R$ 7.900+. Mantidos os planos mensais R$ 1.490 e R$ 3.490; verba de mídia separada, contexto de plano enviado à proposta.
+
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
+
+- Protocolo de continuidade: 0WEB-CHAT-20261212-IA-REORG-R1.
+- Repositório: hrq16000/zeroweb-2026.
+- Base inicial: 7d14f408be34bd15c4c7e0d155a6ccf86b12e968.
+- Branch de execução: feat/0web-ia-reorg-r1-20261212.
+- Objetivo: retirar o Blog como seção independente e integrar o conteúdo editorial às páginas canônicas de serviço, simplificando menus e reduzindo rotas duplicadas.
+- Escopo da R1: navegação desktop/mobile/rodapé; associação dos 30 artigos aos serviços; blocos de conhecimento nas páginas de serviço; redirecionamentos 301 para URLs antigas; redirecionamento dos hubs e blueprints; retirada dos sitemaps editoriais e RSS descontinuados; testes e documentação.
+- Preservação: conteúdo fonte não é apagado; cada URL antiga de artigo aponta para a seção correspondente na página de serviço.
+- Governança: uma PR proprietária; sem alteração de banco, credenciais, secrets, Lovable Max ou reescrita de histórico.
+- Estado inicial registrado antes da conclusão; resultado final e estado de publicação estão no checkpoint de encerramento no topo deste documento.

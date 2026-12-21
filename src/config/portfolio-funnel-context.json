@@ -806,5 +806,49 @@
     "whatsappPrompt": "",
     "whatsappSubject": "relógios de ponto e controle de acesso",
     "proposalKind": "service"
+  },
+  "bruna-oliveira-studio-de-beleza": {
+    "intent": "agendamento",
+    "nextStepTitle": "Seu próximo cuidado começa com uma consulta.",
+    "nextStepBody": "Escolha o cuidado e sua preferência de horário. Revise antes de continuar pelo canal divulgado; o studio confirma a agenda.",
+    "primaryCtaLabel": "Consultar agenda",
+    "theme": "gold"
+  },
+  "poda-arvores-curitiba": {
+    "intent": "orcamento",
+    "nextStepTitle": "Qual cuidado com árvores ou tipo de lenha você procura?",
+    "nextStepBody": "Escolha poda ou lenha, revise a consulta e abra o WhatsApp anunciado pelo prestador.",
+    "primaryCtaLabel": "Solicitar orçamento",
+    "theme": "gold",
+    "whatsappPrompt": "",
+    "whatsappSubject": "poda de árvores ou lenha de eucalipto",
+    "proposalKind": "service"
+  },
+  "pousada-azul-atlantica": {
+    "intent": "reserva",
+    "nextStepTitle": "Quando você pretende visitar Guarapari?",
+    "nextStepBody": "Informe a chegada, a saída e quem vai viajar. Revise a consulta e confirme a disponibilidade com a pousada pelo WhatsApp.",
+    "primaryCtaLabel": "Consultar disponibilidade",
+    "theme": "gold"
+  },
+  "delicias-da-cami": {
+    "intent": "pedido",
+    "nextStepTitle": "Sua encomenda começa com o combo certo.",
+    "nextStepBody": "Escolha combos de doces, salgados e tortas ou centos de doces e salgados. Revise as quantidades e envie a solicitação para confirmar prazo, tele-entrega ou retirada.",
+    "primaryCtaLabel": "Montar encomenda",
+    "theme": "gold",
+    "whatsappPrompt": "Olá, Delícias da Cami! Gostaria de confirmar uma encomenda do cardápio digital.",
+    "whatsappSubject": "uma encomenda de doces, salgados e tortas",
+    "proposalKind": "service"
+  },
+  "tapera-velha": {
+    "intent": "pedido",
+    "nextStepTitle": "Vamos organizar seu pedido na Tapera Velha.",
+    "nextStepBody": "Conte se deseja pizza, combo ou almoço e como prefere receber. A equipe confirma disponibilidade, valores e detalhes.",
+    "primaryCtaLabel": "Continuar pedido",
+    "theme": "gold",
+    "whatsappPrompt": "Olá! Gostaria de consultar um pedido na Tapera Velha. Pode confirmar disponibilidade, valores e entrega ou retirada?",
+    "whatsappSubject": "um pedido de pizza ou almoço",
+    "proposalKind": "service"
   }
 }

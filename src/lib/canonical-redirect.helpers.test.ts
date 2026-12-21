@@ -32,13 +32,13 @@ describe("computeCanonicalRedirect — host/proto normalization (308)", () => {
   test("redirects www → apex with 308", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://www.0web.com.br/blog",
+      url: "https://www.0web.com.br/servicos",
       forwardedProto: "https",
       redirects: empty,
     });
     expect(d).not.toBeNull();
     expect(d!.status).toBe(308);
-    expect(d!.location).toBe("https://0web.com.br/blog");
+    expect(d!.location).toBe("https://0web.com.br/servicos");
     expect(d!.source).toBe("host");
   });
 
@@ -69,12 +69,12 @@ describe("computeCanonicalRedirect — trailing slash (308)", () => {
   test("strips trailing slash", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://0web.com.br/blog/",
+      url: "https://0web.com.br/servicos/",
       forwardedProto: "https",
       redirects: empty,
     });
     expect(d!.status).toBe(308);
-    expect(d!.location).toBe("https://0web.com.br/blog");
+    expect(d!.location).toBe("https://0web.com.br/servicos");
   });
 
   test("does not strip root", () => {
@@ -91,11 +91,11 @@ describe("computeCanonicalRedirect — trailing slash (308)", () => {
   test("preserves query string when stripping slash", () => {
     const d = computeCanonicalRedirect({
       method: "GET",
-      url: "https://0web.com.br/blog/?utm_source=x",
+      url: "https://0web.com.br/servicos/?utm_source=x",
       forwardedProto: "https",
       redirects: empty,
     });
-    expect(d!.location).toBe("https://0web.com.br/blog?utm_source=x");
+    expect(d!.location).toBe("https://0web.com.br/servicos?utm_source=x");
   });
 });
 
@@ -196,7 +196,7 @@ describe("computeCanonicalRedirect — pass-through cases", () => {
     expect(
       computeCanonicalRedirect({
         method: "GET",
-        url: "https://0web.com.br/blog",
+        url: "https://0web.com.br/servicos",
         forwardedProto: "https",
         redirects: empty,
       }),
@@ -245,5 +245,34 @@ describe("detectRedirectConflicts", () => {
         { from_path: "/c", to_path: "/d", status_code: 308 },
       ]),
     ).toEqual([]);
+  });
+});
+
+
+describe("computeCanonicalRedirect — integração editorial 301", () => {
+  test.each([
+    ["/blog", "/servicos"],
+    ["/blog/seo", "/servicos/criacao-de-sites"],
+    ["/blog/google-meu-negocio", "/servicos/marketing-digital"],
+    ["/blog/sites", "/servicos/criacao-de-sites"],
+    ["/blog/landing-pages", "/servicos/landing-pages"],
+    ["/blog/ia", "/servicos/automacao-com-ia"],
+    ["/blog/trafego-pago", "/servicos/marketing-digital"],
+    ["/blog/marketing-local", "/servicos/marketing-digital"],
+    ["/blog/automacao", "/servicos/automacao-com-ia"],
+    ["/blog/conversao", "/servicos/landing-pages"],
+    ["/blog/vendas", "/servicos/marketing-digital"],
+    ["/blog/mapa", "/servicos"],
+    ["/blog-skyscraper", "/servicos"],
+  ])("redirects %s to %s", (from, to) => {
+    const decision = computeCanonicalRedirect({
+      method: "GET",
+      url: `https://0web.com.br${from}?utm_source=legacy`,
+      forwardedProto: "https",
+      redirects: empty,
+    });
+    expect(decision?.status).toBe(301);
+    expect(decision?.location).toBe(`https://0web.com.br${to}?utm_source=legacy`);
+    expect(decision?.source).toBe("custom");
   });
 });

@@ -1,3 +1,4 @@
+import { isCurrentSocialMediaCartItem } from "./social-media-offers";
 // Server fns para persistir progresso do funil do carrinho.
 // Usado pelo CartDrawer (abrir, adicionar, remover) e pelo checkout
 // (iniciar pagamento, pagar, atendimento assistido). Aceita usuários
@@ -67,6 +68,8 @@ export const saveCartFunnelStep = createServerFn({ method: "POST" })
           await assistedCheckoutProtocol(data.sessionKey);
         return { ok: true, protocol, idempotent: true as const };
       }
+
+      if (data.cart.some((item) => !isCurrentSocialMediaCartItem(item))) return { ok: false, error: "social_offer_reselect" };
 
       let fingerprintSource = "unknown";
       try {

@@ -5,6 +5,7 @@ import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { FloatingFunnelCTA } from "@/components/funnel/FloatingFunnelCTA";
 import { Check, Sparkles } from "lucide-react";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
+import { COMMERCIAL_SCOPE_RULE } from "@/lib/service-commercial-scope";
 
 const URL = "https://0web.com.br/planos";
 const TITLE = "Planos e Preços · Sites, SEO, Tráfego e Automações · 0WEB";
@@ -36,7 +37,7 @@ const plans = [
     features: [
       "Tudo do Essencial",
       "SEO técnico + 4 artigos otimizados/mês",
-      "Tráfego pago Google e Meta (até R$ 5k de verba)",
+      "Gestão de Google e Meta Ads (verba de até R$ 5 mil à parte)",
       "1 landing page de conversão/mês",
       "Automação de leads e CRM básico",
       "Dashboard de performance em tempo real",
@@ -89,7 +90,7 @@ export const Route = createFileRoute("/planos")({
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Planos 0WEB",
-          itemListElement: plans.map((p, i) => ({
+          itemListElement: plans.filter((p) => p.price !== "Sob consulta").map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
             item: {
@@ -132,7 +133,7 @@ function PlansPage() {
             Planos para empresas que querem <span className="text-gradient">crescer com previsibilidade</span>
           </h1>
           <p className="mt-6 text-muted-foreground max-w-2xl mx-auto text-lg">
-            Escolha o plano ideal para o seu momento. Sem fidelidade abusiva, sem custos escondidos.
+            Escolha um pacote mensal integrado ou combine serviços individuais. Condições, prazo e entregas são confirmados na proposta.
           </p>
         </section>
 
@@ -162,6 +163,7 @@ function PlansPage() {
                 <FunnelCTAButton
                   intent={{ purpose: "proposal", source: `planos_${p.name.toLowerCase()}`, pagePath: "/planos", placement: "section", campaign: p.name.toLowerCase() }}
                   label={p.cta}
+                  context={{ "Plano": p.name, "Investimento": p.price + p.period, "Escopo": p.features.join("; ") }}
                   location={`planos_${p.name.toLowerCase()}`}
                   showArrow={false}
                   className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold ${
@@ -186,8 +188,7 @@ function PlansPage() {
               desenhado para metas agressivas de receita, com squad dedicado e estratégia omnichannel.
             </p>
             <p>
-              Todos os planos incluem dashboards de performance, suporte humano pelo funil e contrato
-              flexível. Quer ajuda para escolher?{" "}
+              {COMMERCIAL_SCOPE_RULE} Verba de mídia, ferramentas e ampliações de escopo são discriminadas na proposta. Quer ajuda para escolher?{" "}
               <FunnelCTAButton
                 intent={{ purpose: "proposal", source: "planos_inline", pagePath: "/planos", placement: "section" }}
                 label="Fale com um especialista"
@@ -197,6 +198,11 @@ function PlansPage() {
               />
               .
             </p>
+            <div className="not-prose mt-6 flex flex-wrap gap-3 text-sm font-semibold text-primary">
+              <Link to="/servicos" className="rounded-full border border-border px-4 py-2">Ver todos os serviços</Link>
+              <Link to="/planos-comparativo" className="rounded-full border border-border px-4 py-2">Comparar projetos de sites</Link>
+              <Link to="/calculadora-orcamento" className="rounded-full border border-border px-4 py-2">Simular investimento</Link>
+            </div>
           </div>
         </section>
       </main>

@@ -19,7 +19,7 @@ export type Cluster = {
   slug: string;
   title: string;
   description: string;
-  hubPath: string; // ex: /blog/seo
+  hubPath: string; // canonical service page that owns this knowledge
   pillarKeyword: string;
   relatedServices: string[]; // paths
   relatedCities?: boolean;
@@ -38,9 +38,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "seo",
     title: "SEO",
     description: "Otimização para motores de busca, autoridade tópica e Core Web Vitals.",
-    hubPath: "/blog/seo",
+    hubPath: "/servicos/criacao-de-sites",
     pillarKeyword: "seo",
-    relatedServices: ["/seo"],
+    relatedServices: ["/servicos/criacao-de-sites", "/servicos/marketing-digital"],
     relatedCities: true,
     subclusters: [
       { slug: "o-que-e-seo", title: "O que é SEO", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 2 },
@@ -59,9 +59,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "google-meu-negocio",
     title: "Google Meu Negócio",
     description: "Perfil da empresa no Google, Maps e busca local.",
-    hubPath: "/blog/google-meu-negocio",
+    hubPath: "/servicos/marketing-digital",
     pillarKeyword: "google meu negócio",
-    relatedServices: ["/servicos/google-meu-negocio"],
+    relatedServices: ["/servicos/marketing-digital"],
     relatedCities: true,
     subclusters: [
       { slug: "como-criar-perfil", title: "Como criar perfil GMN", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 3 },
@@ -78,9 +78,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "sites",
     title: "Criação de Sites",
     description: "Desenvolvimento e estratégia de sites comerciais.",
-    hubPath: "/blog/sites",
+    hubPath: "/servicos/criacao-de-sites",
     pillarKeyword: "criação de sites",
-    relatedServices: ["/servicos/site-pro", "/servicos/criacao-de-sites", "/servicos/site-express"],
+    relatedServices: ["/servicos/criacao-de-sites", "/servicos/landing-pages"],
     relatedCities: true,
     subclusters: [
       { slug: "como-criar-site", title: "Como criar um site", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 3 },
@@ -96,9 +96,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "landing-pages",
     title: "Landing Pages",
     description: "Páginas de conversão para campanhas pagas e orgânicas.",
-    hubPath: "/blog/landing-pages",
+    hubPath: "/servicos/landing-pages",
     pillarKeyword: "landing page",
-    relatedServices: ["/servicos/landing-pages", "/servicos/site-pro"],
+    relatedServices: ["/servicos/landing-pages", "/servicos/criacao-de-sites"],
     subclusters: [
       { slug: "o-que-e-landing-page", title: "O que é landing page", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 2 },
       { slug: "lp-alta-conversao", title: "Landing pages de alta conversão", intent: "informational", funnel: "mofu", priority: 1, commercialValue: 4 },
@@ -111,9 +111,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "ia",
     title: "IA para Empresas",
     description: "Aplicações práticas de inteligência artificial em negócios.",
-    hubPath: "/blog/ia",
+    hubPath: "/servicos/automacao-com-ia",
     pillarKeyword: "inteligência artificial para empresas",
-    relatedServices: ["/ia", "/automacao"],
+    relatedServices: ["/servicos/automacao-com-ia", "/servicos/chatbot-whatsapp"],
     subclusters: [
       { slug: "ia-para-empresas", title: "IA para empresas", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 4 },
       { slug: "agentes-ia-whatsapp", title: "Agentes de IA no WhatsApp", intent: "commercial", funnel: "mofu", priority: 1, commercialValue: 5 },
@@ -127,9 +127,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "trafego-pago",
     title: "Tráfego Pago",
     description: "Google Ads, Meta Ads e mídia de performance.",
-    hubPath: "/blog/trafego-pago",
+    hubPath: "/servicos/marketing-digital",
     pillarKeyword: "tráfego pago",
-    relatedServices: ["/servicos/trafego-pago"],
+    relatedServices: ["/servicos/marketing-digital", "/servicos/gestao-redes-sociais"],
     relatedCities: true,
     subclusters: [
       { slug: "o-que-e-trafego-pago", title: "O que é tráfego pago", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 3 },
@@ -145,9 +145,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "marketing-local",
     title: "Marketing Local",
     description: "Estratégias geo-targetadas para captar clientes próximos.",
-    hubPath: "/blog/marketing-local",
+    hubPath: "/servicos/marketing-digital",
     pillarKeyword: "marketing local",
-    relatedServices: ["/seo", "/servicos/google-meu-negocio"],
+    relatedServices: ["/servicos/marketing-digital"],
     relatedCities: true,
     subclusters: [
       { slug: "marketing-para-pequenas-empresas", title: "Marketing para pequenas empresas", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 4 },
@@ -160,9 +160,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "automacao",
     title: "Automação",
     description: "Workflows, integrações e ferramentas no-code/low-code.",
-    hubPath: "/blog/automacao",
+    hubPath: "/servicos/automacao-com-ia",
     pillarKeyword: "automação",
-    relatedServices: ["/automacao"],
+    relatedServices: ["/servicos/automacao-com-ia"],
     subclusters: [
       { slug: "automacao-de-marketing", title: "Automação de marketing", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 4 },
       { slug: "automacao-whatsapp", title: "Automação de WhatsApp", intent: "commercial", funnel: "mofu", priority: 1, commercialValue: 5 },
@@ -174,9 +174,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "conversao",
     title: "Conversão",
     description: "CRO, otimização de funil e ciência da conversão.",
-    hubPath: "/blog/conversao",
+    hubPath: "/servicos/landing-pages",
     pillarKeyword: "otimização de conversão",
-    relatedServices: ["/criacao-sites", "/servicos/consultoria"],
+    relatedServices: ["/servicos/landing-pages", "/servicos/marketing-digital"],
     subclusters: [
       { slug: "o-que-e-cro", title: "O que é CRO", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 3 },
       { slug: "ab-testing", title: "Testes A/B", intent: "informational", funnel: "mofu", priority: 2, commercialValue: 3 },
@@ -188,9 +188,9 @@ export const CLUSTERS: Cluster[] = [
     slug: "vendas",
     title: "Vendas e Leads",
     description: "Geração, qualificação e fechamento de leads B2B/B2C.",
-    hubPath: "/blog/vendas",
+    hubPath: "/servicos/marketing-digital",
     pillarKeyword: "geração de leads",
-    relatedServices: ["/servicos/consultoria", "/servicos/trafego-pago"],
+    relatedServices: ["/servicos/marketing-digital", "/servicos/landing-pages"],
     subclusters: [
       { slug: "geracao-de-leads", title: "Geração de leads", intent: "informational", funnel: "tofu", priority: 1, commercialValue: 5 },
       { slug: "leads-qualificados", title: "Leads qualificados (MQL/SQL)", intent: "informational", funnel: "mofu", priority: 1, commercialValue: 4 },

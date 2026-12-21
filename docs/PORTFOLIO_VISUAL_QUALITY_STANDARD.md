@@ -131,3 +131,29 @@ bun run check:portfolio-visual-quality -- --enforce       # exit 1 se houver P0
 
 Saídas: `reports/portfolio-visual-quality.md`, `reports/portfolio-visual-quality.json`
 e `src/config/portfolio-visual-quality.json` (consumido por `/app/portfolio`).
+
+
+## 10. Padrão Cinematic Motion 360° — requisito para novos portfólios
+
+A direção visual de um portfólio novo deve ser concebida como uma experiência autoral,
+não como preenchimento de template. O padrão mínimo de execução é Cinematic Motion 360°,
+calibrado ao segmento, à identidade e ao material real de cada cliente.
+
+Requisitos de experiência:
+- **Abertura cinematográfica:** primeiro impacto com composição, hierarquia, atmosfera e identidade próprias — não apenas logotipo e título estáticos.
+- **Textura e materialidade:** camadas visuais coerentes com a marca (papel, grão, luz, madeira, metal, tecido, película ou outras superfícies justificadas pelo segmento).
+- **Profundidade real:** composição em múltiplos planos, perspectiva, parallax e efeitos 3D quando adequados ao conteúdo.
+- **Scroll narrativo:** movimento ligado ao percurso da página, com capítulos, transições e revelações coreografadas; não limitar motion a fade-up genérico.
+- **Microinterações:** resposta visual em elementos de navegação, fotografia, produto e conversão, sem prejudicar legibilidade ou operação.
+- **Mobile autoral:** layout, ritmo, enquadramento e intensidade revistos para 390px e tablet; não basta empilhar a versão desktop.
+- **Acessibilidade e performance:** respeitar `prefers-reduced-motion`, evitar movimento obrigatório para compreender conteúdo e manter imagens otimizadas, SSR e carregamento progressivo.
+
+Referências como Awwwards, Astro Themes, landonorris.com e igloo.inc são repertório
+de pesquisa e inspiração, nunca layouts para copiar. A estrutura, a composição, a
+narrativa e a assinatura de movimento devem ser diferentes entre clientes. Reutilizar
+infraestrutura, tokens, componentes acessíveis e mecanismos de animação é permitido;
+reutilizar o mesmo esqueleto visual não é.
+
+Um projeto só deve ser apresentado como cinematográfico após evidência real em desktop,
+tablet e mobile, incluindo abertura, percurso de scroll, interações, contraste e
+fallback de movimento reduzido.
