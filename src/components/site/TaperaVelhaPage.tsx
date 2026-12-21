@@ -6,7 +6,6 @@ import { PortfolioCTAQuiz, type PortfolioQuizConfig } from "@/components/site/Be
 import type { PortfolioComposition } from "@/lib/portfolio-composition";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
-import "./tapera-velha.css";
 
 const ORDER_URL = "https://pizzariataperavelha.saipos.com/home";
 const MAPS_URL = "https://share.google/BUPNnLoUWPcgsYWXX";
@@ -152,7 +151,7 @@ export function TaperaVelhaPage() {
         <div className="tv-hero-art">
           <div className="tv-poster-frame" data-portfolio-hide-floating><div className="tv-promo-poster"><div className="tv-promo-logo"><PortfolioImage src={BRAND_LOGO_URL} cloudinaryWidths={[128, 256, 360]} sizes="76px" alt="Tapera Velha" width={76} height={76}/></div><p className="tv-promo-eyebrow">Pizzaria · Desde 2021</p><h3>Escolha seu tamanho,<em> seu sabor, sua noite!</em></h3><span className="tv-promo-discount">10% DE DESCONTO NOS COMBOS</span>{COMBOS.map(combo=><div className="tv-promo-combo" key={combo.name}><div><b>{combo.name}</b><small>{combo.slices} · Pizza + broto doce + refri 2L</small></div><strong>{combo.price}</strong></div>)}<p className="tv-promo-footer">Qualidade, sabor e tradição em cada mordida.</p></div></div>
           <figure className="tv-hero-food-layer">
-            <PortfolioImage src={PIZZAS[2].image} cloudinaryWidths={[240, 360, 525]} priority decoding="async" alt="Pizza grande da Tapera Velha fotografada no cardápio oficial" width={420} height={420} sizes="(min-width:1100px) 18vw,42vw"/>
+            <PortfolioImage src={PIZZAS[2].image} cloudinaryWidths={[240, 360]} decoding="async" alt="Pizza grande da Tapera Velha fotografada no cardápio oficial" width={420} height={420} sizes="(min-width:1100px) 18vw,42vw"/>
             <figcaption>Feita para compartilhar</figcaption>
           </figure>
           <div className="tv-emblem-stamp"><PortfolioImage src={BRAND_LOGO_URL} cloudinaryWidths={[128, 256, 360]} sizes="180px" alt="Marca oficial Tapera Velha Pizzaria" width={180} height={180}/></div>

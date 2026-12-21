@@ -1,3 +1,4 @@
+import { portfolioCompliment, portfolioMessageFrame } from "./portfolio-message-frame";
 /**
  * Pure helpers reused by whatsapp-redirect.server.ts. Split out so unit tests
  * can import them without hitting the .server import guard. No side effects,
@@ -25,6 +26,7 @@ export function sanitizeText(input: unknown, maxLen = ANSWER_VALUE_MAX): string 
 
 export type LeadMessageContext = {
   protocol: string;
+  isPortfolio?: boolean;
   /** Identidade da amostra/cliente, quando o handoff veio de um portfólio. */
   brandName?: string | null;
   recipientName?: string | null;
@@ -141,11 +143,18 @@ export function buildWhatsAppLeadMessage(ctx: LeadMessageContext): string {
     : ctx.requestKind === "service"
       ? "um serviço"
       : "um atendimento";
+  const frame = portfolioMessageFrame(ctx.pageUrl);
+  const portfolio = ctx.isPortfolio ?? Boolean(frame.footer);
   header.push(brand
     ? `Olá${recipient ? `, ${recipient}` : ""}! Vim pela página da *${brand}* e quero conversar sobre ${requestSubject}.`
-    : "Olá! Acabei de preencher uma solicitação na 0WEB.");
-  if (ctx.pageUrl) header.push(`🔗 URL completa: ${sanitizeText(ctx.pageUrl, 300)}`);
-  header.push("✨ A página é linda, parabéns! Encontrei exatamente o que procurava.");
+    : portfolio ? "Olá! Vim pela página do seu negócio e gostaria de fazer uma solicitação."
+      : "Olá! Acabei de preencher uma solicitação na 0WEB.");
+  if (portfolio) {
+    header.push(...frame.opening);
+  } else {
+    if (ctx.pageUrl) header.push(`🔗 URL completa: ${sanitizeText(ctx.pageUrl, 300)}`);
+    header.push(portfolioCompliment);
+  }
   header.push("");
   push(header, `PROTOCOLO`);
   push(header, ctx.protocol);
@@ -221,19 +230,19 @@ export function buildWhatsAppLeadMessage(ctx: LeadMessageContext): string {
     return out.join("\n").trim();
   };
 
+  const suffix = portfolio && frame.footer ? "\n" + frame.footer : "";
+  const bodyLimit = WHATSAPP_MESSAGE_MAX_LENGTH - suffix.length;
   let msg = assemble(sections);
-  if (msg.length > WHATSAPP_MESSAGE_MAX_LENGTH) {
+  if (msg.length > bodyLimit) {
     const trimmed = [...sections].sort((a, b) => b.priority - a.priority);
     for (const s of trimmed) {
       s.lines = [];
       msg = assemble(sections);
-      if (msg.length <= WHATSAPP_MESSAGE_MAX_LENGTH) break;
+      if (msg.length <= bodyLimit) break;
     }
   }
-  if (msg.length > WHATSAPP_MESSAGE_MAX_LENGTH) {
-    msg = `${msg.slice(0, WHATSAPP_MESSAGE_MAX_LENGTH - 40)}…\n\nPROTOCOLO\n${ctx.protocol}`;
-  }
-  return msg;
+  if (msg.length > bodyLimit) msg = msg.slice(0, bodyLimit - 1).trimEnd() + "…";
+  return msg + suffix;
 }
 
 export function buildWaMeUrl(digits: string, message: string): string {

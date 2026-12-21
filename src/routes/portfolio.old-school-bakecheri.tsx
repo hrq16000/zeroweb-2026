@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { getOldSchoolOrderContact } from "@/lib/old-school-order-contact.functions";
 import { buildOldSchoolOrderMessage, oldSchoolOrderChoices as choices, type OldSchoolOrderChoice as Choice } from "@/lib/old-school-order-message";
 import { OldSchoolStreet } from "./-old-school-street";
+import { useGeoLocation, type SharedGeoLocation } from "@/components/site/GeoLocationProvider";
 import "./old-school-bakecheri.css";
 
 const slug = "old-school-bakecheri";
@@ -56,13 +57,15 @@ function OldSchoolPage() {
   const [item, setItem] = useState("");
   const [pickup, setPickup] = useState("");
   const [reviewing, setReviewing] = useState(false);
-  const [includeCompliment, setIncludeCompliment] = useState(false);
-  const review = buildOldSchoolOrderMessage({ choice, quantity: Number(quantity), item, pickup, note, includeCompliment });
+  const { location } = useGeoLocation();
+  const [reviewLocation, setReviewLocation] = useState<Pick<SharedGeoLocation, "city" | "state"> | null>(null);
+  const review = buildOldSchoolOrderMessage({ choice, quantity: Number(quantity), item, pickup, note, visitorLocation: reviewLocation, originUrl: reviewing ? window.location.href : undefined });
   const summary = useRef<HTMLHeadingElement>(null);
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const q = Number(quantity);
     if (choice !== choices[3] && (!Number.isInteger(q) || q < 1 || q > 99)) return;
+    setReviewLocation(location ? { city: location.city, state: location.state } : null);
     setReviewing(true);
     requestAnimationFrame(() => summary.current?.focus());
   }
@@ -97,10 +100,6 @@ function OldSchoolPage() {
         <p className="os-label">FICHA DE CONSULTA / 092</p>
         {reviewing ? <>
           <h3 ref={summary} tabIndex={-1}>Revise sua mensagem</h3>
-          <label className="os-radio">
-            <input type="checkbox" checked={includeCompliment} onChange={(event) => setIncludeCompliment(event.target.checked)} />
-            Incluir na mensagem: “A página é linda, parabéns!”
-          </label>
           <p className="os-review">{review}</p>
           <a className="os-button" href={contact + "?text=" + encodeURIComponent(review)} target="_blank" rel="noreferrer">Abrir WhatsApp ↗</a>
           <button type="button" className="os-edit" key="edit" onClick={(event) => {

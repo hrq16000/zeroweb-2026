@@ -153,7 +153,12 @@ describe("Infinito Spa — HTTP redirect", () => {
       const location = new URL(configured.headers.get("location")!);
       expect(location.hostname).toBe("wa.me");
       expect(location.pathname).toBe("/56200000000");
-      expect(location.searchParams.get("text")).toBe("Hola Roze");
+      const message = location.searchParams.get("text") ?? "";
+      expect(message).toContain("Hola Roze");
+      expect(message).not.toMatch(/[\u0000\u007F]/);
+      expect(message).toContain("https://0web.com.br/portfolio/infinito-spa");
+      expect(message).toContain("¡La página es hermosa, felicitaciones!");
+      expect(message.endsWith("https://0web.com.br/servicos/criacao-de-sites")).toBe(true);
       expect(configured.headers.get("referrer-policy")).toBe("no-referrer");
       delete process.env[key];
       const unavailable = handleInfinitoSpaWhatsAppRedirect(request);

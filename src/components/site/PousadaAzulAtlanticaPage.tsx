@@ -1,3 +1,6 @@
+import { listGeoIntelligenceMunicipalitiesByUf } from "@/lib/geo-intelligence-location.functions";
+import { GEO_INTELLIGENCE_UFS, type GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -91,6 +94,24 @@ function BookingModal({ onClose }: { onClose: () => void }) {
   const [protocol,setProtocol]=useState("");
   const dialog=useRef<HTMLDivElement>(null);
   const submitPortfolio=useFunnelBooking();
+  const {location,setManualLocation,requestGpsFallback}=useGeoLocation();
+  const listMunicipalities=useServerFn(listGeoIntelligenceMunicipalitiesByUf);
+  const [omitted,setOmitted]=useState(false);
+  const [editing,setEditing]=useState(false);
+  const [uf,setUf]=useState("");
+  const [cities,setCities]=useState<GeoIntelligenceMunicipality[]>([]);
+  const [cityStatus,setCityStatus]=useState("");
+  const lookup=useRef(0);
+  const reviewLocation=!omitted&&location?location.city+"/"+location.state:"";
+  const chooseState=async(state:string)=>{
+    const request=++lookup.current;
+    setUf(state);setCities([]);setCityStatus(state?"Buscando municípios…":"");
+    if(!state)return;
+    try{
+      const options=await listMunicipalities({data:{state}});
+      if(request===lookup.current){setCities(options);setCityStatus(options.length?"":"Nenhum município disponível.");}
+    }catch{if(request===lookup.current)setCityStatus("Lista indisponível. Volte e tente novamente ou prossiga sem informar.");}
+  };
 
   useEffect(()=>{
     setMinDate(localDate());
@@ -101,7 +122,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     const key=(event:KeyboardEvent)=>{
       if(event.key==="Escape") onClose();
       if(event.key!=="Tab"||!dialog.current) return;
-      const list=Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),textarea:not([disabled])')).filter(x=>x.offsetParent!==null);
+      const list=Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled])')).filter(x=>x.offsetParent!==null);
       if(!list.length)return;
       if(event.shiftKey&&document.activeElement===list[0]){event.preventDefault();list[list.length-1].focus();}
       else if(!event.shiftKey&&document.activeElement===list[list.length-1]){event.preventDefault();list[0].focus();}
@@ -131,6 +152,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
       const result=await submitPortfolio({data:{
         reviewConfirmed:step===3,clientKey:"pousada-azul-atlantica",studioName:"Pousada Azul Atlântica",recipientName:"equipe da pousada",
         mode:"booking",proposalKind:"service",contactName:draft.name.trim(),pageUrl:window.location.href,
+        ...(reviewLocation?{previewLocation:reviewLocation}:{}),
         answers:{service:"Consulta de hospedagem na Pousada Azul Atlântica",experience:guests+" | Pet: "+(draft.pets?"Sim":"Não"),period,timing:"Consultar disponibilidade e valores para o período informado",note:notes},
         orderContext:{order_items:"Hospedagem na Pousada Azul Atlântica — "+guests,fulfillment:period,customer_note:notes}
       }});
@@ -159,9 +181,19 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <p className="paa-hint">A quantidade final depende da acomodação disponível e será confirmada no atendimento.</p>
         </div>:null}
         {step===2?<div className="paa-fields"><label>Seu nome<input autoComplete="name" maxLength={120} value={draft.name} onChange={e=>update({name:e.target.value})} placeholder="Como podemos chamar você?"/></label><label>Alguma observação? <small>Opcional</small><textarea rows={3} maxLength={1000} value={draft.notes} onChange={e=>update({notes:e.target.value})} placeholder="Idades das crianças, preferências ou dúvidas..."/></label></div>:null}
-        {step===3?<div className="paa-review"><div><span>Período</span><strong>{formatDate(draft.checkIn)} — {formatDate(draft.checkOut)}</strong><small>{nights} {nights===1?"diária":"diárias"}</small></div><div><span>Hóspedes</span><strong>{draft.adults} adultos · {draft.children} crianças</strong><small>{draft.adults+draft.children} pessoa(s)</small></div><div><span>Pet</span><strong>{draft.pets?"Sim":"Não"}</strong><small>{draft.pets?(draft.petDetails||"Detalhes a combinar"):"Sem pet nesta viagem"}</small></div><div><span>Solicitante</span><strong>{draft.name}</strong><small>{draft.notes||"Sem observações adicionais"}</small></div><p>Ao enviar, a solicitação será registrada e o WhatsApp poderá abrir com os dados organizados. Nenhum pagamento ou reserva será confirmado automaticamente.</p></div>:null}
+        {step===3?<div className="paa-review"><div><span>Período</span><strong>{formatDate(draft.checkIn)} — {formatDate(draft.checkOut)}</strong><small>{nights} {nights===1?"diária":"diárias"}</small></div><div><span>Hóspedes</span><strong>{draft.adults} adultos · {draft.children} crianças</strong><small>{draft.adults+draft.children} pessoa(s)</small></div><div><span>Pet</span><strong>{draft.pets?"Sim":"Não"}</strong><small>{draft.pets?(draft.petDetails||"Detalhes a combinar"):"Sem pet nesta viagem"}</small></div><div><span>Solicitante</span><strong>{draft.name}</strong><small>{draft.notes||"Sem observações adicionais"}</small></div><section aria-label="Localidade de origem">
+          <p>{reviewLocation?"📍 Localidade de origem: "+reviewLocation:"Localidade de origem não informada (opcional)."}</p>
+          <button type="button" className="paa-btn paa-btn-quiet" aria-expanded={editing} disabled={busy} onClick={()=>{setEditing(!editing);if(!editing)void chooseState(uf||location?.state||"");}}>{editing?"Fechar edição":reviewLocation?"Corrigir cidade e UF":"Escolher cidade e UF"}</button>
+          {reviewLocation?<button type="button" className="paa-btn paa-btn-quiet" disabled={busy} onClick={()=>{setOmitted(true);setEditing(false);}}>Não incluir localidade</button>:null}
+          {editing?<div className="paa-fields">
+            {!location?<button type="button" className="paa-btn paa-btn-quiet" disabled={busy||cityStatus==="Buscando sua localização…"} onClick={async()=>{setCityStatus("Buscando sua localização…");const found=await requestGpsFallback();if(found){setOmitted(false);setEditing(false);}setCityStatus(found?"":"GPS indisponível. Use a lista de municípios.");}}>Usar GPS</button>:null}
+            <label>Estado<select value={uf} disabled={busy} onChange={e=>void chooseState(e.target.value)}><option value="">Selecione o estado</option>{[...GEO_INTELLIGENCE_UFS].sort().map(state=><option key={state} value={state}>{state}</option>)}</select></label>
+            <label>Município<select value="" disabled={busy||!cities.length} onChange={e=>{const city=cities.find(item=>String(item.id)===e.target.value);if(city){setManualLocation(city);setOmitted(false);setEditing(false);}}}><option value="">Selecione o município</option>{cities.map(city=><option key={city.id} value={city.id}>{city.city}</option>)}</select></label>
+            <p role="status">{cityStatus}</p>
+          </div>:null}
+        </section><p>Ao enviar, a solicitação será registrada e o WhatsApp poderá abrir com os dados organizados. Nenhum pagamento ou reserva será confirmado automaticamente.</p></div>:null}
         {error?<p className="paa-error" role="alert">{error}</p>:null}
-        <div className="paa-modal-actions">{step>0?<button className="paa-btn paa-btn-quiet" onClick={back}><ChevronLeft size={17}/> Voltar</button>:<button className="paa-btn paa-btn-quiet" onClick={onClose}>Cancelar</button>}{step<3?<button className="paa-btn paa-btn-primary" onClick={next}>Continuar <ArrowRight size={17}/></button>:<button className="paa-btn paa-btn-primary" onClick={send} disabled={busy}>{busy?"Registrando solicitação...":"Enviar consulta pelo WhatsApp"} <ArrowRight size={17}/></button>}</div>
+        <div className="paa-modal-actions">{step>0?<button className="paa-btn paa-btn-quiet" onClick={back}><ChevronLeft size={17}/> Voltar</button>:<button className="paa-btn paa-btn-quiet" onClick={onClose}>Cancelar</button>}{step<3?<button className="paa-btn paa-btn-primary" onClick={next}>Continuar <ArrowRight size={17}/></button>:<button className="paa-btn paa-btn-primary" onClick={send} disabled={busy||editing}>{busy?"Registrando solicitação...":"Enviar consulta pelo WhatsApp"} <ArrowRight size={17}/></button>}</div>
       </>}
     </div>
   </div>;

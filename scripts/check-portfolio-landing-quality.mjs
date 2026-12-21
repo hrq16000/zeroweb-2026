@@ -460,8 +460,12 @@ export function evaluateAssistedContact({ slug, client, componentSource = "", ro
     /step===2\?<div[\s\S]*?<dl[\s\S]*?\{kind\}[\s\S]*?\{place\}[\s\S]*?\{detail\}[\s\S]*?\{use\}[\s\S]*?onClick=\{\(\)=>setStep\(1\)\}>Editar<\/button>[\s\S]*?onClick=\{\(\)=>setStep\(3\)\}>Preparar WhatsApp<\/button>/.test(componentSource), "revisão e edição não comprovadas");
   const finalLink = /<a\b[^>]*href=\{handoffPath\}[^>]*>[\s\S]*?Abrir WhatsApp<\/a>/g;
   check((componentSource.match(finalLink) ?? []).length === 1 && /Preparar WhatsApp<\/button>[\s\S]*?<\/div><\/div>:<div[\s\S]*?href=\{handoffPath\}[\s\S]*?Abrir WhatsApp<\/a>/.test(componentSource), "clique final explícito não comprovado");
-  const imports = [...handlerSource.matchAll(/(?:from\s*|import\s*\()\s*["']([^"']+)["']/g)].map(m => m[1]);
-  check(imports.length === 1 && imports[0] === "@/lib/portfolio-whatsapp-registry.server" &&
+  const imports = [...handlerSource.matchAll(/(?:from\s*|import\s*\(|\bimport\s+)\s*["']([^"']+)["']/g)].map(m => m[1]);
+  // Permit only the versioned contact registry and the pure formatting helper.
+  const copySource = readFileSync(path.resolve(root, "src/lib/portfolio-message-frame.ts"), "utf8");
+  check(imports.length === 2 && imports.includes("@/lib/portfolio-whatsapp-registry.server") &&
+    imports.includes("./portfolio-message-frame") && !central.test(copySource) &&
+    !/^\s*import\b/m.test(copySource) && !/\bimport\s*\(/.test(copySource) &&
     !central.test(handlerSource) && !central.test(componentSource) &&
     componentSource.includes("A 0WEB não armazena a consulta.") &&
     handlerSource.includes('status: 302') && handlerSource.includes('"Cache-Control": "no-store"'), "persistência central ou privacidade não comprovada");
