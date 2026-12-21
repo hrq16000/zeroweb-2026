@@ -130,12 +130,19 @@ async function validateDemoSeo(page, slug, robots) {
 }
 
 async function runTarget(target, viewport) {
-  if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
+  if ((target.slug === "relopar" && target.funnelVariant === "local_demo") || (target.slug === "poda-arvores-curitiba" && target.funnelVariant === "assisted_contact")) {
     if (viewport.name === "desktop") viewport = { name: "desktop", width: 1440, height: 900 };
     if (viewport.name === "mobile") viewport = { name: "mobile", width: 390, height: 844 };
   }
   const id = `${target.slug} [${viewport.name}]`;
-  const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    extraHTTPHeaders: target.slug === "delicias-da-cami" ? {
+      "x-vercel-ip-country": "BR",
+      "x-vercel-ip-country-region": "PR",
+      "x-vercel-ip-city": "Curitiba",
+    } : undefined,
+  });
   const page = await context.newPage();
   const serverErrors = [];
   const submittedKeys = [];
@@ -250,6 +257,49 @@ async function runTarget(target, viewport) {
       return;
     }
 
+    if (target.slug === "poda-arvores-curitiba" && target.funnelVariant === "assisted_contact") {
+      const dialog = page.locator('dialog[data-funnel-provider="assisted_contact"][data-client-key="' + target.clientKey + '"]');
+      await page.getByRole("button", { name: "Solicitar consulta de lenha" }).click();
+      await dialog.waitFor({ state: "visible" });
+      if (await dialog.getByLabel("Serviço", { exact: true }).inputValue() !== "Lenha de eucalipto") throw new Error("contexto da lenha incorreto");
+      await dialog.getByLabel("Quantidade estimada").selectOption("2 a 5 pacotes");
+      await dialog.getByLabel("Finalidade").selectOption("Churrasqueira");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      if (!(await dialog.innerText()).includes("Churrasqueira") || !(await dialog.innerText()).includes("2 a 5 pacotes")) throw new Error("resumo de lenha incompleto");
+      await dialog.getByRole("button", { name: "Editar" }).click();
+      if (await dialog.getByLabel("Finalidade").inputValue() !== "Churrasqueira") throw new Error("edição perdeu a finalidade");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      await dialog.getByRole("button", { name: "Preparar WhatsApp" }).click();
+      await dialog.getByRole("heading", { name: "Consulta preparada" }).waitFor();
+      if (submittedKeys.length || redirect) throw new Error("consulta tentou enviar dados antes da ação explícita");
+      const href = await dialog.getByRole("link", { name: "Abrir WhatsApp" }).getAttribute("href");
+      const response = await page.request.get(new URL(href, page.url()).toString(), { maxRedirects: 0 });
+      const destination = new URL(response.headers()["location"] || "https://invalid.example");
+      if (response.status() !== 302 || destination.hostname !== "wa.me" || destination.pathname !== "/" + whatsappRegistry.contacts[target.clientKey].whatsapp || !destination.searchParams.get("text")?.includes("Churrasqueira")) throw new Error("destino ou mensagem de lenha incorretos");
+      await dialog.getByRole("button", { name: "Voltar à página" }).click();
+      await dialog.waitFor({ state: "hidden" });
+      await page.getByRole("button", { name: "Solicitar consulta de poda" }).click();
+      await dialog.waitFor({ state: "visible" });
+      if (await dialog.getByLabel("Serviço", { exact: true }).inputValue() !== "Poda de árvores") throw new Error("contexto da poda incorreto");
+      await dialog.getByLabel("Motivo da avaliação").selectOption("Avaliar copa");
+      await dialog.getByRole("button", { name: "Revisar seleção" }).click();
+      if (!(await dialog.innerText()).includes("Avaliar copa")) throw new Error("resumo de poda incompleto");
+      const bounds = await dialog.boundingBox();
+      if (!bounds || bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.width > viewport.width + 1 || bounds.y + bounds.height > viewport.height + 1) throw new Error("modal fora da viewport");
+      await dialog.getByRole("button", { name: "Preparar WhatsApp" }).click();
+      await dialog.getByRole("heading", { name: "Consulta preparada" }).waitFor();
+      if (submittedKeys.length || redirect) throw new Error("consulta tentou enviar dados antes da ação explícita");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) throw new Error("overflow horizontal");
+      const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+      await validateDemoSeo(page, target.slug, robots);
+      if (serverErrors.length || pageErrors.length) throw new Error("erros durante demonstração: " + [...serverErrors, ...pageErrors].join("; "));
+      dryRunOk.push(id);
+      console.log("✓ " + id + " — poda e lenha, revisão, edição, fechamento, SEO, destino WhatsApp e zero envio real");
+      return;
+    }
+
     if (target.slug === "relopar" && target.funnelVariant === "local_demo") {
       // Demonstrations are functional locally, not lead-only or hosted forms.
       // Exercise the real scoped dialog, without any personal data or network submission.
@@ -347,26 +397,64 @@ async function runTarget(target, viewport) {
     }
 
     if (target.funnelVariant === "assisted_order") {
-      // Pedidos assistidos têm uma jornada própria (cesta, dados, revisão),
-      // não as cinco perguntas do quiz genérico. Nunca enviar pedido fictício.
+      // Pedidos assistidos têm cesta, dados, revisão e consentimento.
+      // O teste usa seletores semânticos por item, sem pressupor o catálogo de outro cliente.
       const shop = page.locator(`[data-client-key="${target.clientKey}"][data-funnel-variant="assisted_order"]`);
       await shop.waitFor({ state: "visible" });
-      const add = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
-      await add.click();
-      await add.click();
-      await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').click();
+
+      const add = shop.locator('[data-order-add="true"]').first();
+      let expectedSubtotal = "20,00";
+      if (await add.count()) {
+        const unitPriceCents = Number(await add.getAttribute("data-order-unit-price-cents"));
+        if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) {
+          throw new Error("produto sem preço unitário verificável");
+        }
+        expectedSubtotal = (unitPriceCents * 2 / 100).toLocaleString("pt-BR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        await add.click();
+        await add.click();
+      } else {
+        // Compatibilidade temporária com a primeira loja assistida legada.
+        const legacyAdd = shop.getByRole("button", { name: "Adicionar Pães caseiros Caseiro tradicional", exact: true });
+        await legacyAdd.click();
+        await legacyAdd.click();
+      }
+
+      const cartTrigger = shop.locator('[data-order-cart="true"]').first();
+      if (await cartTrigger.count()) {
+        await cartTrigger.click();
+      } else {
+        await shop.locator('[data-funnel-cta="portfolio"][data-funnel-client="' + target.clientKey + '"]').last().click();
+      }
+
       const order = shop.getByRole("dialog");
       await order.waitFor({ state: "visible" });
-      if (!/20,00/.test(await order.innerText())) {
-        failures.push(`${id}: subtotal da cesta incorreto`);
+      if (!(await order.innerText()).includes(expectedSubtotal)) {
+        failures.push(`${id}: subtotal da cesta incorreto (esperado ${expectedSubtotal})`);
         return;
       }
       await order.getByRole("button", { name: "Continuar", exact: true }).click();
       await order.getByLabel("Seu nome").fill("Teste automatizado — não enviar");
-      await order.getByLabel("Retirar no local").check();
-      await order.getByRole("button", { name: "Revisar pedido", exact: true }).click();
-      const send = order.getByRole("button", { name: "Enviar pedido pelo WhatsApp" });
-      if (!(await send.isDisabled()) || !/20,00/.test(await order.innerText())) {
+      if (target.slug === "delicias-da-cami") {
+        await order.getByLabel(/Tele-entrega/i).check();
+        const locality = order.locator("#dc-city-uf");
+        await locality.waitFor({ state: "visible" });
+        await page.waitForFunction(
+          (input) => input.value === "Curitiba/PR",
+          await locality.elementHandle(),
+          { timeout: 12000 },
+        );
+        await order.getByLabel(/^Rua \/ avenida$/i).fill("Rua das Flores");
+        await order.getByLabel(/^Número$/i).fill("100");
+        await order.getByLabel(/^Bairro$/i).fill("Centro");
+      } else {
+        await order.getByLabel(/Retir(?:ar|ada) no local/i).check();
+      }
+      await order.getByRole("button", { name: /Revisar (?:pedido|encomenda)/i }).click();
+      const send = order.getByRole("button", { name: /Enviar (?:pedido|encomenda) pelo WhatsApp/i });
+      if (!(await send.isDisabled()) || !(await order.innerText()).includes(expectedSubtotal)) {
         failures.push(`${id}: revisão ou consentimento de pedido inválido`);
         return;
       }
@@ -376,7 +464,7 @@ async function runTarget(target, viewport) {
         return;
       }
       dryRunOk.push(id);
-      console.log(`✓ ${id} → cesta, subtotal, retirada, revisão e consentimento (dry-run sem envio)`);
+      console.log(`✓ ${id} → cesta, subtotal dinâmico, retirada, revisão e consentimento (dry-run sem envio)`);
       return;
     }
 
@@ -412,6 +500,31 @@ async function runTarget(target, viewport) {
       return;
     }
 
+    // Premium 360 pilot: same global scroll lifecycle as JKL Decor.
+    const isBrunaPilot = target.slug === "bruna-oliveira-studio-de-beleza";
+    const brunaCentral = page.locator("[data-bruna-persistent-conversion] [data-blueprint-floating-cta]");
+    if (isBrunaPilot) {
+      const scrollTo = (position) => page.evaluate((value) => {
+        window.scrollTo({ top: value === "footer" ? document.documentElement.scrollHeight : value === "middle" ? window.innerHeight : 0, behavior: "instant" });
+      }, position);
+      await scrollTo("top");
+      if (viewport.width >= 1100) {
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="hidden"]').waitFor({ state: "attached", timeout: 5000 });
+        if (await brunaCentral.getAttribute("inert") === null) throw new Error("CTA central ativo antes da rolagem");
+        await scrollTo("middle");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="visible"]').waitFor({ state: "visible", timeout: 5000 });
+        await scrollTo("footer");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="hidden"]').waitFor({ state: "attached", timeout: 5000 });
+        if (await brunaCentral.getAttribute("inert") === null) throw new Error("CTA central oculto ainda permite foco");
+        await scrollTo("middle");
+        await page.locator('[data-bruna-persistent-conversion] [data-blueprint-floating-cta="visible"]').waitFor({ state: "visible", timeout: 5000 });
+      } else {
+        await scrollTo("middle");
+        if (await brunaCentral.isVisible()) throw new Error("CTA central duplicado no mobile");
+      }
+      await dismissOverlays();
+    }
+
     const ctas = page.locator('[data-funnel-cta="portfolio"]');
     const ctaCount = await ctas.count();
     if (ctaCount === 0) {
@@ -427,16 +540,24 @@ async function runTarget(target, viewport) {
     }
 
     // Prioriza o botão flutuante padrão da hospedagem; cai para o CTA principal.
-    const dialog = page.locator('[role=dialog][aria-labelledby="portfolio-cta-quiz-title"]').last();
+    const isStay = target.slug === "pousada-azul-atlantica";
+    const dialog = isStay
+      ? page.locator('[role=dialog][aria-labelledby="paa-modal-title"][data-client-key="' + target.clientKey + '"]')
+      : page.locator('[role=dialog][aria-labelledby="portfolio-cta-quiz-title"]').last();
     let opened = false;
     for (let attempt = 0; attempt < 3 && !opened; attempt += 1) {
-      const trigger = ctas.nth(Math.max(ctaCount - 1 - attempt, 0));
+      const trigger = isBrunaPilot && viewport.width >= 1100 && attempt === 0
+        ? brunaCentral.locator('[data-funnel-cta="portfolio"]')
+        : ctas.nth(Math.max(ctaCount - 1 - attempt, 0));
       await trigger.scrollIntoViewIfNeeded().catch(() => {});
       await trigger.click({ timeout: 8000 }).catch(() => {});
       opened = await dialog
         .waitFor({ state: "visible", timeout: 5000 })
         .then(() => true)
         .catch(() => false);
+      if (!opened && isBrunaPilot && viewport.width >= 1100 && attempt === 0) {
+        throw new Error("CTA central da Bruna não abriu seu próprio funil");
+      }
       if (!opened) await dismissOverlays();
     }
     if (!opened) {
@@ -445,31 +566,51 @@ async function runTarget(target, viewport) {
     }
 
 
-    for (let step = 0; step < 6; step += 1) {
-      const text = await dialog.innerText();
-      if (/indispon[ií]vel/i.test(text)) {
-        failures.push(`${id}: funil indisponível na etapa ${step}`);
-        return;
+    if (isStay) {
+      const advance = dialog.getByRole("button", { name: "Continuar", exact: true });
+      const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+      await advance.click();
+      await dialog.getByRole("alert").waitFor({ timeout: 5000 });
+      await dialog.getByLabel("Check-in").fill(day(8));
+      await dialog.getByLabel("Check-out").fill(day(10));
+      await advance.click();
+      await dialog.getByRole("button", { name: "Aumentar adultos" }).click();
+      await dialog.getByText("Vou viajar com pet").click();
+      await dialog.getByLabel("Conte um pouco sobre seu pet").fill("Um cão pequeno");
+      await advance.click();
+      await dialog.getByLabel("Seu nome").fill("Teste de hospedagem");
+      await advance.click();
+      const recap = await dialog.locator(".paa-review").innerText();
+      if (!["2 diárias", "3 adultos", "Um cão pequeno", "Teste de hospedagem"].every(part => recap.includes(part))) {
+        throw new Error("A revisão da estadia perdeu dados ou calculou diárias incorretamente");
       }
-      if (/mensagem est[áa] personalizada/i.test(text)) break;
-
-      const note = dialog.locator("textarea");
-      if (await note.count()) {
-        await note.first().fill("Teste automatizado de funil.");
-        await dialog.getByRole("button", { name: /Ver minha mensagem pronta/i }).click({ timeout: 8000 });
-      } else {
-        const options = dialog.locator("div.grid > button");
-        if (!(await options.count())) {
-          failures.push(`${id}: etapa ${step} sem opções clicáveis`);
+    } else {
+      for (let step = 0; step < 6; step += 1) {
+        const text = await dialog.innerText();
+        if (/indispon[ií]vel/i.test(text)) {
+          failures.push(`${id}: funil indisponível na etapa ${step}`);
           return;
         }
-        await options.first().click({ timeout: 8000 });
+        if (/mensagem est[áa] personalizada/i.test(text)) break;
+
+        const note = dialog.locator("textarea");
+        if (await note.count()) {
+          await note.first().fill("Teste automatizado de funil.");
+          await dialog.getByRole("button", { name: /Ver minha mensagem pronta/i }).click({ timeout: 8000 });
+        } else {
+          const options = dialog.locator("div.grid > button");
+          if (!(await options.count())) {
+            failures.push(`${id}: etapa ${step} sem opções clicáveis`);
+            return;
+          }
+          await options.first().click({ timeout: 8000 });
+        }
+        await page.waitForTimeout(300);
       }
-      await page.waitForTimeout(300);
     }
 
-    const finish = dialog.getByRole("button", { name: /Continuar/i }).first();
-    if (!(await finish.count())) {
+    const finish = dialog.getByRole("button", { name: isStay ? /Enviar consulta pelo WhatsApp/i : /Continuar/i }).first();
+    if (!(await finish.count()) || !(await finish.isVisible()) || !(await finish.isEnabled())) {
       failures.push(`${id}: etapa final sem botão de conclusão`);
       return;
     }
@@ -539,7 +680,7 @@ const STATIC_VIEWPORTS = [{ name: "mobile-390", width: 390, height: 844 }, { nam
 for (const target of TARGETS) for (const viewport of target.funnelVariant === "static_info" ? STATIC_VIEWPORTS : VIEWPORTS) queue.push([target, viewport]);
 // Relopar retains the standard desktop/mobile coverage and additionally tests
 // its tablet layout. Use exact 390/768/1440 dimensions only for this demo.
-for (const target of TARGETS.filter(t => t.slug === "relopar" && t.funnelVariant === "local_demo")) {
+for (const target of TARGETS.filter(t => (t.slug === "relopar" && t.funnelVariant === "local_demo") || (t.slug === "poda-arvores-curitiba" && t.funnelVariant === "assisted_contact"))) {
   queue.push([target, { name: "tablet", width: 768, height: 1024 }]);
 }
 
@@ -554,6 +695,63 @@ await Promise.all(
     }
   }),
 );
+
+// These authorial portfolios use native dialogs, not the catalog quiz.
+const nativeVisitorCases = [
+  { slug: "amadu-cafe", trigger: "[data-open-funnel]", form: "#form", day: "#data", message: "#msg" },
+  { slug: "barbearia-do-guizao", trigger: "[data-funnel]", form: "#booking", day: "#day", message: "#message" },
+  { slug: "fonte-construcoes-pintura", trigger: "[data-quote]", form: "#form", message: "#message" },
+];
+for (const [index, test] of nativeVisitorCases.entries()) {
+  if (index % shardCount !== shardIndex || (onlySlugs.length && !onlySlugs.includes(test.slug))) continue;
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+    const id = test.slug + "/geo/" + viewport.name;
+    try {
+      await context.addInitScript(() => {
+        sessionStorage.setItem("0web_geo_location_v1", JSON.stringify({
+          id: 4106902, city: "Curitiba", state: "PR", source: "manual",
+        }));
+      });
+      const page = await context.newPage();
+      // Never open a real recipient or submit the handoff from this test.
+      const response = await page.goto(baseUrl + "/portfolio/" + test.slug, { waitUntil: "domcontentloaded" });
+      if (!response?.ok()) throw new Error("rota nativa não abriu");
+      await page.locator("[data-visitor-location] input").waitFor({ state: "attached" });
+      await page.locator(test.trigger + ":visible").first().click({ timeout: 10000 });
+      const dialog = page.locator("dialog[open]").filter({ has: page.locator("[data-visitor-location]") });
+      const form = dialog.locator(test.form);
+      const locality = form.getByRole("combobox", { name: "Sua cidade e UF (opcional)" });
+      await page.waitForFunction(el => el.value === "Curitiba/PR", await locality.elementHandle());
+      if (test.day) {
+        const date = new Date();
+        date.setDate(date.getDate() + 2);
+        while (date.getDay() < 2) date.setDate(date.getDate() + 1);
+        const local = [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+        await form.locator(test.day).fill(local);
+      } else {
+        await form.locator("#city").selectOption("Palhoça");
+      }
+      const review = form.locator('button[type="submit"]');
+      const draft = dialog.locator("#review " + test.message);
+      await review.click();
+      await draft.waitFor();
+      const text = await draft.inputValue();
+      if (!text.includes("📍 Sou de Curitiba · PR.")) throw new Error("origem compartilhada ausente na revisão");
+      if (!test.day && !text.includes("Cidade do imóvel: Palhoça")) throw new Error("origem do visitante substituiu o local do imóvel");
+      await dialog.locator("#review #edit").click();
+      await locality.fill("");
+      await review.click();
+      if ((await draft.inputValue()).includes("📍 Sou de")) throw new Error("não foi possível omitir a origem");
+      dryRunOk.push(id);
+      console.log("✓ " + id + " — região reaproveitada, omitível e sem envio");
+    } catch (error) {
+      failures.push(id + ": " + String(error).split("\n")[0]);
+    } finally {
+      await context.close();
+    }
+  }
+}
 
 await browser.close();
 

@@ -4,7 +4,10 @@ import { getLgpdSettings } from "@/lib/visitor-analytics.functions";
 
 export const lgpdQuery = queryOptions({
   queryKey: ["lgpd-settings"],
-  queryFn: () => getLgpdSettings(),
+  queryFn: async () => {
+    try { return await getLgpdSettings(); }
+    catch { return null; }
+  },
 });
 
 export const Route = createFileRoute("/privacidade")({
@@ -12,6 +15,7 @@ export const Route = createFileRoute("/privacidade")({
     meta: [
       { title: "Política de Privacidade & LGPD" },
       { name: "description", content: "Como tratamos seus dados, prazos de retenção e seus direitos sob a LGPD." },
+      { name: "robots", content: "noindex,follow" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(lgpdQuery),
@@ -40,12 +44,12 @@ function PrivacyPage() {
       </ul>
 
       <h2>Prazos de retenção</h2>
-      <ul>
+      {data ? <ul>
         <li><strong>Anonimização parcial:</strong> após <strong>{data.anonymizeAfterDays} dias</strong>, removemos UTMs,
           user-agent, referenciador e cidade dos registros — restam apenas caminho, dia e contagem.</li>
         <li><strong>Exclusão definitiva:</strong> após <strong>{data.purgeAfterDays} dias</strong>, os registros são
           apagados e apenas a contagem agregada por dia é mantida.</li>
-      </ul>
+      </ul> : <p>Os prazos estão temporariamente indisponíveis. Consulte a <a href="/politica-privacidade">política de privacidade</a>.</p>}
 
       <h2>Consentimento</h2>
       <p>

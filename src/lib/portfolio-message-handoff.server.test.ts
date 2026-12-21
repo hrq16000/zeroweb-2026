@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { handlePortfolioMessageHandoff } from "./portfolio-message-handoff.server";
+
+const post = (body: URLSearchParams, origin = "https://0web.com.br") =>
+  new Request("https://0web.com.br/portfolio/teste", { method: "POST", body, headers: { Origin: origin } });
+
+describe("handoff da vitrine sem persistência", () => {
+  it.each(["amadu-cafe", "barbearia-do-guizao", "fonte-construcoes-pintura"])("resolve o destino no servidor para %s", async (slug) => {
+    const response = await handlePortfolioMessageHandoff(post(new URLSearchParams({ message: "Consulta revisada ✨ & café" })), slug);
+    expect(response.status).toBe(303);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const target = new URL(response.headers.get("location")!);
+    expect(target.origin).toBe("https://wa.me");
+    expect(target.pathname).toMatch(/^\/55\d{11}$/);
+    expect(target.searchParams.get("text")).toBe("Consulta revisada ✨ & café");
+  });
+  it("não aceita destino de outro site ou cliente desconhecido", async () => {
+    const data = new URLSearchParams({ message: "Consulta" });
+    expect((await handlePortfolioMessageHandoff(post(data, "https://example.com"), "amadu-cafe")).status).toBe(403);
+    expect((await handlePortfolioMessageHandoff(post(data), "loja-inexistente")).status).toBe(404);
+  });
+  it("não encaminha mensagem vazia, duplicada ou maior que o limite", async () => {
+    for (const data of [new URLSearchParams("message="), new URLSearchParams("message=A&message=B"), new URLSearchParams({message: "z".repeat(1801)})]) {
+      const response = await handlePortfolioMessageHandoff(post(data), "amadu-cafe");
+      expect(response.status).toBe(400);
+      expect(response.headers.has("location")).toBe(false);
+    }
+  });
+});

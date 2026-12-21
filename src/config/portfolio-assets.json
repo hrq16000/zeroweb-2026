@@ -1351,6 +1351,64 @@
       },
       "socialVersion": "d83c3cf6"
     },
+    "poda-arvores-curitiba": {
+      "icon": "/images/poda-arvores-curitiba/logo.svg",
+      "socialImage": "/images/poda-arvores-curitiba/social-og.svg",
+      "sourceSvg": "/images/poda-arvores-curitiba/social-og.svg",
+      "proof": {
+        "enabled": true,
+        "eyebrow": "Informações do anúncio",
+        "title": "Poda de árvores e lenha seca em pacotes",
+        "description": "Duas placas comerciais fotografadas em Curitiba anunciam poda e lenha para lareira, fogão e churrasqueira. Conheça as informações de origem.",
+        "ctaLabel": "Ver informações",
+        "ctaHref": "#evidencias",
+        "delayMs": 6000,
+        "autoDismissMs": 3500
+      }
+    },
+    "pousada-azul-atlantica": {
+      "icon": "/images/pousada-azul-atlantica/icone.svg",
+      "socialImage": "/images/pousada-azul-atlantica/social.jpg",
+      "socialVersion": "paa-cinematic-r2-20261214",
+      "proof": {
+        "enabled": true,
+        "eyebrow": "Travelmyth · 2023",
+        "title": "Referência Dog-Friendly",
+        "description": "Conheça a referência histórica e consulte as condições atuais para levar seu pet.",
+        "ctaLabel": "Ver condições",
+        "ctaHref": "#pet-friendly",
+        "delayMs": 6000,
+        "autoDismissMs": 6000
+      }
+    },
+    "delicias-da-cami": {
+      "icon": "/images/delicias-da-cami/brand-mark.svg",
+      "socialImage": "/images/delicias-da-cami/social.jpg",
+      "socialVersion": "20261215",
+      "proof": {
+        "enabled": false,
+        "eyebrow": "Cardápio de encomendas",
+        "title": "Monte sua encomenda",
+        "description": "Escolha combos de doces, salgados e tortas e revise sua solicitação antes de enviar.",
+        "ctaLabel": "Ver cardápio",
+        "ctaHref": "#cardapio"
+      },
+      "logo": "/images/delicias-da-cami/logo-lockup.svg",
+      "logoLight": "/images/delicias-da-cami/logo-lockup.svg"
+    },
+    "tapera-velha": {
+      "icon": "/images/tapera-velha/logo.svg",
+      "socialImage": "/images/tapera-velha/social-cover.jpg",
+      "proof": {
+        "eyebrow": "Tapera Velha · Desde 2021",
+        "title": "Desde 2021",
+        "description": "Pizzaria e restaurante no bairro Veneza, em Fazenda Rio Grande — PR. Cardápio de pizzas e almoço com marmitex, feijoada e buffet.",
+        "ctaLabel": "Ver cardápio e pedir",
+        "ctaHref": "https://pizzariataperavelha.saipos.com/home"
+      },
+      "sourceSvg": "/images/tapera-velha/social-source.svg",
+      "socialVersion": "4c8c78a4"
+    },
     "mikaela-diarista": {
       "icon": "/images/mikaela-diarista/logo.svg",
       "socialImage": "/images/mikaela-diarista/social-og.jpg",

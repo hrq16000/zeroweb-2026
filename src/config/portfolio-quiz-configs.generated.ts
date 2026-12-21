@@ -2247,6 +2247,42 @@ export const PORTFOLIO_QUIZ_CONFIGS: Record<string, PortfolioQuizConfig> = {
     },
     "notePlaceholder": "Ex.: prefiro um efeito delicado, tenho uma referência ou preciso de manutenção."
   },
+  "tapera-velha": {
+    "proposalKind": "service",
+    "services": [
+      "Pizza e combos",
+      "Marmitex simples",
+      "Feijoada",
+      "Buffet por quilo",
+      "Buffet livre"
+    ],
+    "experienceOptions": [
+      "Consumo no local",
+      "Retirada",
+      "Entrega (consultar disponibilidade)",
+      "Quero apenas tirar uma dúvida"
+    ],
+    "periodOptions": [
+      "Pizza à noite",
+      "Almoço durante a semana",
+      "Almoço aos sábados",
+      "Ainda não sei"
+    ],
+    "timingOptions": [
+      "Quero pedir agora",
+      "Hoje",
+      "Próximo dia de atendimento",
+      "Só estou consultando"
+    ],
+    "stepTitles": {
+      "service": "O que você deseja pedir?",
+      "experience": "Como prefere receber?",
+      "period": "Qual linha de atendimento?",
+      "timing": "Para quando?",
+      "note": "Detalhes do pedido"
+    },
+    "notePlaceholder": "Informe sabores, tamanho, quantidades, bairro e observações. A equipe confirma disponibilidade, valores e entrega ou retirada."
+  },
   "thays-camilla": {
     "services": [
       "Kit promocional: caneca + azulejo",

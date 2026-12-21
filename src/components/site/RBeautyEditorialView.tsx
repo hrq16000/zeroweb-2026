@@ -145,12 +145,15 @@ export function RBeautyEditorialView() {
           </div>
 
           {/* Hero Visual Card */}
-          <motion.figure id="localizacao" initial={reduceMotion ? false : { scale: 0.98 }} animate={{ scale: 1 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="lg:col-span-5 relative scroll-mt-32">
+          {/* Mantenha a mídia crítica visível já na primeira pintura SSR. */}
+            <figure id="localizacao" className="lg:col-span-5 relative scroll-mt-32">
             <div className="mb-3 flex justify-between border-b border-[#D4AF37]/35 pb-3 text-[10px] uppercase tracking-[.22em] text-[#D4AF37]"><span>Convite do studio</span><span>01 / Boneca do Iguaçu</span></div>
             <div className="overflow-hidden border border-[#D4AF37]/30 p-3 bg-[#171315]">
               <div className="overflow-hidden relative bg-black">
                 <img 
-                  src="/images/renata-beauty-flyer.jpg" 
+                  src="/images/r-beauty/flyer-520.webp"
+                  srcSet="/images/r-beauty/flyer-360.webp 360w, /images/r-beauty/flyer-520.webp 520w, /images/r-beauty/flyer-682.webp 682w"
+                  sizes="(min-width: 1280px) 440px, (min-width: 1024px) 37vw, calc(100vw - 64px)" 
                   alt="Convite de inauguração do R_Beauty Studio, com oferta de cílios e endereço"
                   loading="eager"
                   fetchPriority="high"
@@ -158,7 +161,10 @@ export function RBeautyEditorialView() {
                   className="block mx-auto h-auto max-h-[660px] w-full object-contain"
                   width={682} height={1024}
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/images/r-beauty-cilios.jpg";
+                    const img = e.currentTarget;
+                    if (img.getAttribute("src") === "/images/r-beauty-cilios.jpg") return;
+                    img.removeAttribute("srcset");
+                    img.src = "/images/r-beauty-cilios.jpg";
                   }}
                 />
               </div>
@@ -178,7 +184,7 @@ export function RBeautyEditorialView() {
                     <Compass className="w-4 h-4" />
                   </a>
             </figcaption>
-          </motion.figure>
+          </figure>
 
         </div>
       </section>

@@ -1,0 +1,260 @@
+{
+  "slug": "tapera-velha",
+  "contractVersion": 4,
+  "evaluatedAt": "2026-12-16",
+  "technicalPass": true,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Nome, endereço, identidade visual e canais informados pelo operador; entidade resolvida e procedência registrada no enrichment."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Conteúdo próprio para pizzaria e restaurante: combos, tamanhos, marmitex, feijoada, buffet, bebidas, horários informados e FAQ factual."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "Marca original e dez fotografias de produtos do cardápio Saipos, distribuídas entre combos e tamanhos; sem stock."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "PASS",
+      "notes": "Masthead texturizado, hero editorial assimétrico com fotografia real flutuante e cena cinematográfica 3D com três planos em parallax."
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "Assinatura própria de trattoria editorial, com dois atos comerciais e dois canais de pedido; não reutiliza o esqueleto de outros portfólios."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Termos de pizzaria, pizza delivery, marmitex, feijoada, buffet e localização ligados ao catálogo e ao registro canônico."
+    },
+    "SEO": {
+      "status": "PASS",
+      "notes": "Canonical, robots index,follow, Open Graph, Restaurant/Menu/FAQ/Breadcrumb JSON-LD e conteúdo local SSR."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "Saipos mantém o checkout de pizza; o funil contextual organiza pedidos de almoço. Nenhuma mensagem real foi enviada para não gerar contato de teste."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Provas factuais: marca original, atuação desde 2021 informada, endereço e material promocional fornecido. Sem reviews ou contagens não verificadas."
+    },
+    "RESPONSIVENESS": {
+      "status": "PASS",
+      "notes": "Capturas reais em 390, 768 e 1440 px; logotipo móvel sem deformação; aba lateral 0WEB permanece disponível em largura compacta e o FAB não cobre hero/pôster."
+    },
+    "PERFORMANCE": {
+      "status": "WARNING",
+      "notes": "Imagens do cardápio carregam com dimensões e sizes; Lighthouse final do release ainda não foi executado."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Alt text, navegação semântica, controles nomeados e reduced-motion implementados; auditoria axe/E2E final pendente."
+    },
+    "QA": {
+      "status": "WARNING",
+      "notes": "SSR e capturas responsivas executados no preview; teste final do funil e Lighthouse ficam como validação pós-build sem envio real."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Duas linhas completas de negócio, combos, cinco tamanhos, bebidas, cardápio de almoço, endereço, redes sociais e oito perguntas frequentes."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Rolagem longa imersiva com abertura em camadas, cena 3D dedicada, capítulos de produto e segunda jornada de almoço."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Nove imagens originais do cardápio servidas em WebP otimizado pelo Cloudinary, com largura máxima adequada aos contextos de hero, cena 3D e cards."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Masthead, hero em perspectiva, cena cinematográfica 3D, combos, tamanhos, história, bebidas, almoço, localização, FAQ e fechamento."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Fotografia real flutuante na abertura, cena de três planos com scroll 3D e capítulo de almoço com narrativa própria."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Preços e composições transcritos do material promocional, endereço e tempo de operação informado; sem métricas ou reviews."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "WARNING",
+      "notes": "Dois destinos são claros: Saipos para pizza e funil WhatsApp para almoço; validação final do handoff sem mensagem real pendente."
+    },
+    "MOTION_DESIGN": {
+      "status": "PASS",
+      "notes": "Cinematic Motion 360° com scroll-driven 3D, paralaxe em três planos, textura de película, microinterações e reduced-motion."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Hero editorial assimétrico, marca original, proposta local e dois caminhos de pedido claros."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Capa editorial de catálogo independente da imagem social OG: foto real de produto do cardápio Saipos com o logotipo original em selo discreto, sem preço, contato, endereço ou QR code."
+  },
+  "coverage": [
+    {
+      "section": "masthead-and-hero",
+      "mediaDecision": "Logotipo original e pôster editorial com quatro combos.",
+      "status": "PASS"
+    },
+    {
+      "section": "combos",
+      "mediaDecision": "Quatro fotografias do cardápio Saipos com preço e composição.",
+      "status": "PASS"
+    },
+    {
+      "section": "pizza-sizes",
+      "mediaDecision": "Cinco fotografias do menu agrupadas por tamanho.",
+      "status": "PASS"
+    },
+    {
+      "section": "house-story",
+      "mediaDecision": "Narrativa factual de operação desde 2021 e contexto do bairro.",
+      "status": "PASS"
+    },
+    {
+      "section": "drinks",
+      "mediaDecision": "Lista textual com opções e disponibilidade confirmada no cardápio.",
+      "status": "PASS"
+    },
+    {
+      "section": "lunch",
+      "mediaDecision": "Menu tipográfico de marmitex, feijoada e buffet.",
+      "status": "PASS"
+    },
+    {
+      "section": "location",
+      "mediaDecision": "Endereço fornecido e link de localização.",
+      "status": "PASS"
+    },
+    {
+      "section": "faq-and-close",
+      "mediaDecision": "FAQ factual e CTAs para o canal apropriado.",
+      "status": "PASS"
+    }
+  ],
+  "deadZones": [],
+  "p0": [],
+  "motion": {
+    "profile": {
+      "intensity": "IMMERSIVE",
+      "personality": "Trattoria cinematográfica de bairro",
+      "entrance": "Masthead de papel texturizado, cartaz em perspectiva e fotografia real flutuante no primeiro impacto.",
+      "scroll": "Cena 3D de três planos fotográficos com parallax vinculado ao scroll; capítulos revelados em profundidade.",
+      "hover": "Cartões de produto com perspectiva, elevação e profundidade de imagem.",
+      "typography": "Playfair Display para narrativa e Oswald para cardápio/preços.",
+      "media": "Nove imagens originais do cardápio servidas em WebP responsivo pelo Cloudinary.",
+      "transitions": "CSS nativo com scroll timelines, transforms 3D e reveals compartilhados.",
+      "signatureEffects": [
+        "Fotografia real flutuante em primeiro plano",
+        "Cena de três planos com parallax 3D ligado ao scroll",
+        "Textura de película e progresso cinematográfico"
+      ],
+      "reducedMotionStrategy": "prefers-reduced-motion desativa deslocamentos e preserva integralmente conteúdo, imagens e navegação."
+    },
+    "gate": {
+      "motionProfileDefined": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "effectsMatchBrand": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "entranceNotRepetitive": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "contextualMicrointeraction": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "signatureMotion": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "ctaFeedback": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "mobileAdapted": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "reducedMotionCovered": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "contentAccessibleWithoutMotion": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "noTransformOverflow": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "noHeavyDependency": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "noAggressiveLoop": {
+        "status": "PASS",
+        "notes": "Implementado e coerente com a assinatura visual da Tapera Velha."
+      },
+      "noPerformanceRegression": {
+        "status": "WARNING",
+        "notes": "Lighthouse final pendente; não afirmar ausência de regressão sem medição no preview da revisão atual."
+      }
+    },
+    "qualityProfile": {
+      "motionIntensity": "IMMERSIVE",
+      "motionPurpose": "Criar uma experiência de restaurante própria, com presença fotográfica, profundidade e narrativa de scroll.",
+      "interactionDensity": "Média-alta; capítulos, cards com perspectiva, checkout Saipos e quiz contextual de almoço.",
+      "scrollExperience": "Scroll narrativo com parallax 3D em três planos, sem bloquear leitura nem navegação.",
+      "microinteractionQuality": "Hover de profundidade, foco cobre, fotografia flutuante e feedback nos CTAs.",
+      "reducedMotionCoverage": "prefers-reduced-motion mantém o conteúdo e reduz transformações/loops.",
+      "motionPerformance": "CSS nativo, Cloudinary WebP e srcset responsivo; sem biblioteca 3D adicional."
+    }
+  },
+  "autonomy": {
+    "identity": {
+      "decision": "REAL_LOGO",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_360/q_auto:eco/v1797405675/0web/portfolios/tapera-velha/tapera-velha-logo-official.webp",
+      "provenance": "OWNER_SUPPLIED"
+    },
+    "aboveTheFold": {
+      "status": "PASS",
+      "notes": "Marca original, headline local, CTA de pedido e fotografia real em perspectiva aparecem na abertura cinematográfica."
+    },
+    "heroMedia": {
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/c_limit,w_525/q_auto:eco/v1797404541/0web/portfolios/tapera-velha/tapera-velha-pizza-grande.webp",
+      "strategy": "Fotografia real de pizza em primeiro plano, cartaz promocional em perspectiva e cena 3D de produtos em três planos."
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "TaperaVelhaPage.tsx: MotionFirstPaint, MotionReveal, PortfolioCompositionRoot e cena 3D com três planos fotográficos.",
+        "tapera-velha.css: scroll timelines, parallax 3D, textura de película, perspectiva, hover e prefers-reduced-motion."
+      ]
+    },
+    "floatingConversion": {
+      "mode": "disabled",
+      "reason": "A casca universal 0WEB injeta o funil individual; o CTA flutuante reaparece após hero e pôster saírem da viewport. A aba lateral 0WEB permanece sempre disponível, com largura compacta para não cobrir o conteúdo."
+    },
+    "embed": {
+      "status": "PASS",
+      "notes": "Rota /portfolio/tapera-velha renderizada em preview Vercel; SSR HTTP 200, 20 imagens sem falhas e imagens do cardápio em WebP otimizado. Lighthouse final e release gate seguem pendentes."
+    }
+  },
+  "warnings": [
+    "Lighthouse e auditoria axe/E2E finais pendentes.",
+    "Não foi enviada mensagem real ao WhatsApp; o funil prepara o handoff após revisão do visitante."
+  ]
+}

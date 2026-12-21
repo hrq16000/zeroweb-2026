@@ -1,3 +1,11 @@
+export const SITE_EXPRESS_PRICE = 499;
+export const GOOGLE_BUSINESS_ONE_TIME_PRICE = 397;
+
+export const LOCAL_TRAFFIC_OFFER = {
+  slug: "trafego-pago-local",
+  minimumMonthlyFee: 499,
+} as const;
+
 // Contrato comercial institucional. As descrições não substituem o escopo
 // do produto cadastrado, nem autorizam serviços adicionais automaticamente.
 export const COMMERCIAL_FAMILIES = [

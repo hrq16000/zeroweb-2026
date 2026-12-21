@@ -70,7 +70,7 @@ function BookingForm() {
           </dl>
           <label className="flex items-start gap-3 text-sm leading-relaxed">
             <input type="checkbox" required checked={request.consent} onChange={(e) => setRequest({ ...request, consent: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[#234f43]" />
-            <span>Autorizo o encaminhamento dos dados desta solicitação ao WhatsApp da prestadora. A data e o serviço serão confirmados na conversa.</span>
+            <span>Autorizo o encaminhamento dos dados desta solicitação à equipe da 0WEB pelo WhatsApp para intermediar o atendimento com Mikaela. A data e o serviço serão confirmados na conversa.</span>
           </label>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="min-h-12 rounded-full border border-[#234f43] px-5 font-semibold" disabled={busy} onClick={() => { setReview(false); patch({}); }}>Editar</button>

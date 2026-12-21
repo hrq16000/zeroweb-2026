@@ -1,9 +1,25 @@
-## 09/12/2026 — Mikaela Diarista | 0WEB-MIKAELA-R3-RELEASE-20261212
+## 12/12/2026 — `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1` — publicação visual; CRM pendente
 
-- R1 `8ffc34a078c69ce82db8e92f312a7ac7c0de7a33` e R2 `4913f5e94b14ea5b2eacc70447de22d93a1fdeb2` preservadas na branch `feat/mikaela-diarista-r1`; main verificada em `161517c345407a472f892f7ef1a6c02b8726256d`.
-- Implementação preparada: identidade, landing, funil sem banco, guarda de data/canal, rota/SEO e shell institucional. Nenhum merge ou ativação comercial executado.
-- Pendências: cadastro de canal e registros canônicos somente após 12/12/2026 (America/Sao_Paulo), geração OG, testes/build, QA, PR e homologação real. Foto depende de autorização e acesso ao original.
-- Retomada operacional: [runbook R3](portfolio/MIKAELA_DIARISTA_R3_RELEASE.md). Não reiniciar R1/R2 nem presumir automação ativa; consulta anterior retornou 404.
+- **Feito:** PR #633 (funil legível) integrada em `e430a32b`; PR #635 (acabamento da landing) integrada em `569a94cf`. #626/#629 fechadas como substituídas. Lovable recebeu ambos os merges, informou “Seu site foi atualizado” após “Publicar alterações”, e o domínio exibiu título novo, resumo único e cartões redundantes removidos. Landing pública respondeu com três CTAs ao funil e UTMs preservadas; navegação sem envio avançou pelas quatro etapas.
+- **Gates:** #635 cinco workflows PASS. #633 build/hidratação/publication gate PASS, Lighthouse shard 0 FAIL por imagens em portfólios e `portfolio-gates` FAIL por 32 diferenças visuais amplas. Não tratar os dois HEADs como o mesmo gate.
+- **Pendente:** envio controlado, protocolo, persistência/CRM/planilha, retry sem duplicação; QA 390/768/1440, teclado, validações de contato/consentimento e axe da rota. Motor de recomendações GEO é fase separada. O teste de contato vazio foi interrompido antes do resultado; nenhum lead de teste foi confirmado.
+- **Detalhes:** `docs/0WEB_GEO_INTELLIGENCE_360_STATUS_20261212.md`. Publicação visual observada não equivale à homologação operacional do CRM.
+
+---
+
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1 — ENCERRAMENTO
+
+- Repositório `hrq16000/zeroweb-2026`; PR proprietária #628 **MERGED**; merge commit `6d0c12b8ac07fce1352031e9718a82a491578ad6`; `main` verificada exatamente nesse SHA no momento do merge.
+- Implementação R1: 30 artigos editoriais finalizados associados a serviços canônicos; guias, FAQs e CTAs integrados às páginas de serviço; menu desktop/mobile e rodapé simplificados; Blog removido da navegação; URLs legadas redirecionadas; sitemaps editoriais/RSS aposentados.
+- Preservados os links GEO introduzidos pela PR #627 em Header, Footer e páginas de serviço. Nenhuma alteração na campanha ou no funil GEO.
+- Redirects route-level cobrem navegação SPA, preservam query strings/UTMs e anchors. Os seis cartões `landingLink` foram restaurados e os testes verificam sua renderização.
+- Os 24 registros Skyscraper são blueprints, não artigos finalizados: renderer usa prosa e tabelas placeholder. Permanecem versionados para produção editorial futura, mas não são expostos como conteúdo público; URLs antigas redirecionam ao serviço do pilar.
+- Integridade institucional: manifesto atualizado com os hashes SHA-256 finais de Header/Footer. As duas observações P2 foram corrigidas e resolvidas.
+- **Gates da PR aprovados:** TypeScript, testes unitários, integridade institucional, privacidade, catálogo, limites/originalidade, builds de desenvolvimento/produção, SSR/hidratação, sitemap HTTP, responsividade 375/390/768/1440 e evidência visual mobile. SEO Diff e validação JSON-LD pós-merge também passaram.
+- **Em execução no checkpoint pós-merge:** workflows de build/hidratação pós-merge, regressão ampla de portfólios (109 registros) e quatro shards Lighthouse. Lighthouse é métrica não bloqueante conforme AGENTS; o sweep amplo de pop-ups/funis cobre portfólios não alterados nesta R1. Não declarar esses dois conjuntos como aprovados enquanto não concluírem.
+- **Publicação pública:** merge na `main` concluído. Sincronização do repositório no Lovable e clique manual em **Publicar** ainda são etapas separadas; não há confirmação de deployment público neste registro.
+
+---
 
 ## 04/12/2026 — Bruna Oliveira Studio de Beleza | 0WEB-PORTFOLIO-BRUNA-OLIVEIRA-20261204
 
@@ -166,3 +182,23 @@
 - **Calculadora e detalhe:** retiradas alegações percentuais sem evidência da calculadora, preservadas as faixas existentes como estimativas de escopo ampliado, distinguidos projeto e recorrência; contexto completo encaminhado ao funil. Regras de escopo e adicionais visíveis nas páginas genéricas. Migration restrita ao item social, sem editar pedidos antigos.
 - **Publicação:** integração e validação da branch seguidas de confirmação do host oficial. Lovable projeto 18313c7b-223e-4a34-8548-d2c238b6caf1; acesso por conector retornou erro antes desta intervenção. Vercel live=false, não alterar DNS nem implantar host alternativo sem escopo específico. Verificar novamente antes de declarar publicação.
 - **Comparativos:** Site START/Express alinhado ao valor publicado a partir de R$ 499, sem prazo fictício de 24h ou garantia de ranking; Site Pro preservado R$ 7.900+. Mantidos os planos mensais R$ 1.490 e R$ 3.490; verba de mídia separada, contexto de plano enviado à proposta.
+
+## 12/12/2026 — 0WEB-CHAT-20261212-IA-REORG-R1
+
+- Protocolo de continuidade: 0WEB-CHAT-20261212-IA-REORG-R1.
+- Repositório: hrq16000/zeroweb-2026.
+- Base inicial: 7d14f408be34bd15c4c7e0d155a6ccf86b12e968.
+- Branch de execução: feat/0web-ia-reorg-r1-20261212.
+- Objetivo: retirar o Blog como seção independente e integrar o conteúdo editorial às páginas canônicas de serviço, simplificando menus e reduzindo rotas duplicadas.
+- Escopo da R1: navegação desktop/mobile/rodapé; associação dos 30 artigos aos serviços; blocos de conhecimento nas páginas de serviço; redirecionamentos 301 para URLs antigas; redirecionamento dos hubs e blueprints; retirada dos sitemaps editoriais e RSS descontinuados; testes e documentação.
+- Preservação: conteúdo fonte não é apagado; cada URL antiga de artigo aponta para a seção correspondente na página de serviço.
+- Governança: uma PR proprietária; sem alteração de banco, credenciais, secrets, Lovable Max ou reescrita de histórico.
+- Estado inicial registrado antes da conclusão; resultado final e estado de publicação estão no checkpoint de encerramento no topo deste documento.
+## 09/12/2026 — Mikaela Diarista | 0WEB-MIKAELA-R3-RELEASE-20261212
+
+- R1 `8ffc34a078c69ce82db8e92f312a7ac7c0de7a33` e R2 `4913f5e94b14ea5b2eacc70447de22d93a1fdeb2` preservadas na branch `feat/mikaela-diarista-r1`; main verificada em `161517c345407a472f892f7ef1a6c02b8726256d`.
+- Implementação preparada: identidade, landing, funil sem banco, guarda de data/canal, rota/SEO e shell institucional. Nenhum merge ou ativação comercial executado.
+- Pendências: cadastro de canal e registros canônicos somente após 12/12/2026 (America/Sao_Paulo), geração OG, testes/build, QA, PR e homologação real. Foto depende de autorização e acesso ao original.
+- Retomada operacional: [runbook R3](portfolio/MIKAELA_DIARISTA_R3_RELEASE.md). Não reiniciar R1/R2 nem presumir automação ativa; consulta anterior retornou 404.
+
+- 20/12/2026 · R3 em revisão. 0web-skill-router e padrão de clientes aplicados. Contato de intermediação autorizado, consentimento atualizado, catálogo independente, sitemap e JPEG social preparados. Oito testes locais e validação de isolamento passaram. Aguardando CI e homologação.

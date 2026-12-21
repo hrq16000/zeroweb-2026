@@ -45,5 +45,10 @@ test("R_Beauty critical hero is visible in SSR and on first paint", () => {
   expect(hero).not.toContain("<motion.div");
   expect(hero).not.toContain("initial={{ opacity: 0");
   expect(src).toContain("useReducedMotion()");
-  expect(src).toContain("duration: reduceMotion ? 0 : 0.35");
+  const heroVisual = src.split("{/* Hero Visual Card */}")[1]?.split("</figure>")[0] ?? "";
+  expect(heroVisual).toContain('<figure id="localizacao"');
+  expect(heroVisual).not.toContain("<motion.figure");
+  expect(heroVisual).not.toContain("initial=");
+  expect(heroVisual).toContain('loading="eager"');
+  expect(heroVisual).toContain('fetchPriority="high"');
 });

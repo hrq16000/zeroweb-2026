@@ -6,6 +6,7 @@ export type GeoInfo = {
   neighborhood?: string;
   region?: string;
   country?: string;
+  stateCode?: string;
   latitude?: number;
   longitude?: number;
   source: "ip" | "gps" | "ip+gps";
@@ -17,12 +18,23 @@ function readCache(): GeoInfo | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as GeoInfo) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as GeoInfo;
+    const safe = { ...parsed };
+    delete safe.latitude;
+    delete safe.longitude;
+    if ("latitude" in parsed || "longitude" in parsed) {
+      sessionStorage.setItem(KEY, JSON.stringify(safe));
+    }
+    return safe;
   } catch { return null; }
 }
 
 function writeCache(g: GeoInfo) {
-  try { sessionStorage.setItem(KEY, JSON.stringify(g)); } catch { /* noop */ }
+  const safe = { ...g };
+  delete safe.latitude;
+  delete safe.longitude;
+  try { sessionStorage.setItem(KEY, JSON.stringify(safe)); } catch { /* noop */ }
 }
 
 let inflight: Promise<GeoInfo | null> | null = null;
@@ -38,7 +50,7 @@ export async function getIpGeo(): Promise<GeoInfo | null> {
       // Serviço de terceiros: pode devolver 429 (rate limit) ou cair.
       // Nesse caso a geolocalização é apenas omitida — nunca bloqueia a página.
       const r = await fetch(
-        "https://ipwho.is/?fields=success,city,region,country,latitude,longitude,district,suburb,neighborhood",
+        "https://ipwho.is/?fields=success,city,region,country,district,suburb,neighborhood",
         { cache: "force-cache", signal: AbortSignal.timeout(2500) },
       );
       if (!r.ok) return null;
@@ -49,8 +61,6 @@ export async function getIpGeo(): Promise<GeoInfo | null> {
         neighborhood: j.district || j.suburb || j.neighborhood || undefined,
         region: j.region || undefined,
         country: j.country || undefined,
-        latitude: typeof j.latitude === "number" ? j.latitude : undefined,
-        longitude: typeof j.longitude === "number" ? j.longitude : undefined,
         source: "ip",
       };
       writeCache(g);
@@ -61,31 +71,32 @@ export async function getIpGeo(): Promise<GeoInfo | null> {
   return inflight;
 }
 
-/** Ask the user for GPS. Falls back to IP geo when denied/unavailable. */
-export async function requestGpsThenFallback(): Promise<GeoInfo | null> {
+/** GPS only after an explicit user action. Pass null to skip any legacy IP lookup. */
+export async function requestGpsThenFallback(ipOverride?: GeoInfo | null): Promise<GeoInfo | null> {
   if (typeof window === "undefined") return null;
-  const ip = await getIpGeo();
+  const ip = ipOverride === undefined ? await getIpGeo() : ipOverride;
   if (!("geolocation" in navigator)) return ip;
   return new Promise((resolve) => {
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const merged: GeoInfo = {
-          ...(ip || { source: "ip" as const }),
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
+          ...(ip || { source: "gps" as const }),
           source: ip ? "ip+gps" : "gps",
         };
-        // Try reverse-geocode city for higher accuracy (best-effort)
+        // Reverse-geocode only after the visitor explicitly requests GPS.
+        // Coordinates stay transient and are never written to sessionStorage or lead metadata.
         try {
-          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`, {
+          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&addressdetails=1&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`, {
             headers: { "Accept-Language": "pt-BR" },
           });
           const j = await r.json();
           const addr = j?.address ?? {};
           merged.city = addr.city || addr.town || addr.village || addr.municipality || merged.city;
           merged.region = addr.state || merged.region;
+          const stateCode = addr["ISO3166-2-lvl4"] || addr.state_code;
+          merged.stateCode = typeof stateCode === "string" ? stateCode : undefined;
           merged.country = addr.country || merged.country;
-        } catch { /* keep ip values */ }
+        } catch { /* keep any existing locality; never persist coordinates */ }
         writeCache(merged);
         resolve(merged);
       },

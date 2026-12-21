@@ -840,22 +840,23 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Node.js and **Bun 1.4.0**. The canonical dependency file is `bun.lock`. Use the same frozen installation locally and in CI.
 
 This repository already uses TanStack React Start for SSR. The codebase includes server and client entrypoints (src/server.ts, src/client.tsx) and file-based routes (src/routes/). The README has been updated to reflect the actual stack.
 
 ```sh
 git clone https://github.com/hrq16000/zeroweb-2026.git
 cd zeroweb-2026
-npm install
-npm run dev
+bun --version
+bun install --frozen-lockfile
+bun run dev
 ```
 
 ## Notes about running in production
 
 - The server entry exports a Cloud-Worker-style `fetch` handler (src/server.ts) that delegates to `@tanstack/react-start/server-entry` and applies middleware from `src/start.ts`.
-- For local development `npm run dev` starts Vite; the SSR entry is exercised during production builds / previews.
-- The project uses Bun for some postbuild steps (see bun.lock / bunfig.toml). Having Bun installed is recommended for `npm run build` to run `bun run postbuild`.
+- Run `bun run dev` for Vite and `bun run build` to exercise the production SSR entry.
+- Run `bun test` and `bun run lint` to check changes. For intentional dependency updates, use Bun 1.4.0, review the changes to `package.json` and `bun.lock` together, then repeat the frozen installation. Do not generate a second lockfile.
 
 ---
 

@@ -26,6 +26,7 @@ const ledger = JSON.parse(readFileSync("src/config/portfolio-funnel-destinations
 
 const VARIANTS = [
   ["assisted_order", /data-funnel-variant=["']assisted_order["']/],
+  ["assisted_contact", /data-funnel-provider="assisted_contact"/],
   ["portfolio_quiz", /BeautyBookingQuiz|PortfolioCTAQuiz|submitPortfolioQuiz/],
   ["dynamic_funnel", /FunnelCTAButton|FunnelModalWrapper|FloatingFunnelCTA/],
   ["direct_lead_form", /InfinitoSpaLeadForm|submitInfinitoSpaPublicLead/],
@@ -116,6 +117,9 @@ const destinationConfirm = readFileSync("src/lib/portfolio-destination-confirm.s
 const registry = readFileSync("src/lib/portfolio-whatsapp-registry.server.ts", "utf8");
 const redirectRoute = readFileSync("src/routes/r.whatsapp.$token.ts", "utf8");
 const messageSyncTest = "tests/leads/funnel-message-sync.test.ts";
+const podaContactComponent = readFileSync("src/components/site/PodaArvoresCuritibaPage.tsx", "utf8");
+const podaContactHandler = readFileSync("src/lib/poda-whatsapp.server.ts", "utf8");
+const podaContactRoute = readFileSync("src/routes/r.whatsapp.$token.ts", "utf8");
 
 const leadInsert = funnelFns.indexOf('.from("dynamic_form_leads")');
 const destinationLookup = funnelFns.indexOf("getPortfolioWhatsAppChannelStateAsync");
@@ -137,6 +141,7 @@ const adminReadsOrWritesLegacyPrivateTable = privateTableReadOrWrite.test(destin
 
 const structural = [
   ["lead salvo antes de resolver destino", leadInsert >= 0 && destinationLookup >= 0 && leadInsert < destinationLookup],
+  ["Poda & Lenha usa handoff explícito do número versionado sem banco", podaContactComponent.includes('data-funnel-provider="assisted_contact"') && podaContactComponent.includes("href={handoffPath}") && podaContactRoute.includes('token === "portfolio-poda-arvores-curitiba"') && podaContactRoute.includes("handlePodaWhatsAppRedirect") && podaContactHandler.includes('resolveVersionedPortfolioWhatsApp("poda-arvores-curitiba")') && !/(supabase|dynamic_form_leads|portfolio_client_settings)/i.test(podaContactHandler)],
   ["Infinito Spa captures contact details and stores the correct client/source", infinitoLeadForm.includes("name: name.trim()") && infinitoLeadForm.includes("phone: phone.trim()") && (infinitoPage.includes('clientKey="infinito-spa"') || (staticOverrides["infinito-spa"]?.staticPresentation === true && infinitoPage.includes('data-client-key="infinito-spa"') && infinitoPage.includes('data-portfolio-conversion="static-info"'))) && infinitoLeadForm.includes("clientKey,") && infinitoLeadForm.includes('source: `portfolio:${clientKey}`') && infinitoLeadForm.includes("submitInfinitoSpaPublicLead") && whatsappRoute.includes('token === "portfolio-infinito-spa"') && whatsappRoute.includes('return handleInfinitoSpaWhatsAppRedirect(request)') &&
     readFileSync("src/lib/infinito-spa-whatsapp.server.ts", "utf8").includes('resolveVersionedPortfolioWhatsApp("infinito-spa")')],
   ["token só é criado quando existe destino", /destinationConfigured\s*\n?\s*\?\s*await createWhatsAppRedirectToken|channel !== "CONFIGURED"/.test(funnelFns)],

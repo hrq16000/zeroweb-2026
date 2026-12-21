@@ -4,10 +4,12 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type PaymentSettings = {
   stripeEnabled: boolean;
+  stripeAvailable: boolean;
 };
 
 const DEFAULTS: PaymentSettings = {
   stripeEnabled: false,
+  stripeAvailable: false,
 };
 
 /**
@@ -24,6 +26,7 @@ export const getPaymentSettings = createServerFn({ method: "GET" }).handler(
     if (error) return DEFAULTS;
     const map = new Map((data ?? []).map((r) => [r.key, r.value]));
     return {
+      stripeAvailable: Boolean(process.env.STRIPE_SECRET_KEY),
       stripeEnabled: (map.get("payments.stripe_enabled") ?? "false").toLowerCase() === "true",
     };
   },

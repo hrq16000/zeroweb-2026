@@ -1,34 +1,16 @@
-// Sprint 12 — Sitemap específico para hubs editoriais
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { resolveBaseUrl } from "@/lib/sitemap-utils";
-import { CLUSTERS } from "@/lib/content-taxonomy";
 
+// sitemap-editorial.xml foi descontinuado na reorganização editorial 0WEB R1.
+// As URLs antigas recebem redirecionamentos 301 para as páginas de serviço.
 export const Route = createFileRoute("/sitemap-editorial.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        // Publicar somente URLs canônicas, nunca o hostname de preview.
-        const base = resolveBaseUrl(request);
-        const today = new Date().toISOString().slice(0, 10);
-        const urls = [
-          `${base}/blog/mapa`,
-          ...CLUSTERS.map((c) => `${base}${c.hubPath}`),
-          ...CLUSTERS.map((c) => `${base}/blog/cluster/${c.slug}`),
-        ];
-        const xml = [
-          `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-          ...urls.map(
-            (u) =>
-              `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-          ),
-          `</urlset>`,
-        ].join("\n");
-        return new Response(xml, {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
-        });
-      },
+      GET: async () =>
+        new Response(null, {
+          status: 410,
+          headers: { "Cache-Control": "public, max-age=86400" },
+        }),
     },
   },
 });

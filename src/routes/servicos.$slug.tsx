@@ -8,6 +8,8 @@ import { ServiceCTA } from "@/components/site/ServiceCTA";
 import { ProductActionGate } from "@/components/site/ProductActionGate";
 import { absUrl, ORIGIN, DEFAULT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
 import { GEO_SERVICE_SLUGS, SERVICES, relatedServices } from "@/lib/services-data";
+import { posts } from "@/lib/blog-data";
+import { ServiceKnowledge } from "@/components/site/ServiceKnowledge";
 import { CITIES } from "@/lib/geo-data";
 import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.functions";
 import { AddToCartButton } from "@/components/site/AddToCartButton";
@@ -18,6 +20,7 @@ import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
 import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 
 const RelatedServicesCarousel = lazy(() =>
   import("@/components/site/RelatedServicesCarousel").then(({ RelatedServicesCarousel }) => ({ default: RelatedServicesCarousel })),
@@ -31,6 +34,16 @@ const PWE_RELATED_SERVICE_SLUGS = new Set([
   "marketing-digital",
   "gestao-redes-sociais",
   "automacao-com-ia",
+]);
+
+const GEO_RELATED_SERVICE_SLUGS = new Set([
+  "seo",
+  "marketing-digital",
+  "criacao-de-sites",
+  "landing-pages",
+  "automacao-com-ia",
+  "chatbot-whatsapp",
+  "google-meu-negocio",
 ]);
 
 // Garante que toda Offer emitida no JSON-LD tenha priceValidUntil + seller,
@@ -82,6 +95,7 @@ export const Route = createFileRoute("/servicos/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Serviço · 0WEB" }] };
     const url = absUrl(`/servicos/${params.slug}`);
+    const knowledgePosts = posts.filter((post) => post.relatedServiceSlug === params.slug);
     // Crawlers não resolvem `data:` nem caminhos relativos: só publicamos
     // uma imagem social absoluta, senão caímos no share padrão da 0WEB.
     const shareCandidates = [loaderData.ogImageUrl, loaderData.imageUrl];
@@ -199,18 +213,30 @@ export const Route = createFileRoute("/servicos/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@graph": [...baseGraph, ...extraGraph],
+            "@graph": [
+              ...baseGraph,
+              ...knowledgePosts.map((post) => ({
+                "@type": "Article",
+                "@id": `${url}#guia-${post.slug}`,
+                headline: post.title,
+                description: post.excerpt,
+                datePublished: new Date(`${post.date}T09:00:00-03:00`).toISOString(),
+                dateModified: new Date(`${post.updatedAt ?? post.date}T09:00:00-03:00`).toISOString(),
+                articleSection: post.category,
+                inLanguage: "pt-BR",
+                isAccessibleForFree: true,
+                isPartOf: { "@id": url },
+                about: { "@id": `${url}#service` },
+                mainEntityOfPage: { "@id": url },
+              })),
+              ...extraGraph,
+            ],
           }),
         },
       ],
     };
   },
   component: ServicePage,
-  notFoundComponent: () => (
-    <div className="min-h-screen grid place-items-center">
-      <Link to="/" className="text-primary underline">Voltar ao início</Link>
-    </div>
-  ),
 });
 
 function ServicePage() {
@@ -218,6 +244,7 @@ function ServicePage() {
   const { slug } = Route.useParams();
   const geoSet = new Set(GEO_SERVICE_SLUGS);
   const showPweCrossLink = PWE_RELATED_SERVICE_SLUGS.has(slug);
+  const showGeoCampaignCrossLink = GEO_RELATED_SERVICE_SLUGS.has(slug);
   type AiItem = Awaited<ReturnType<typeof import("@/lib/services-public.functions").listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
   const relatedRef = useRef<HTMLDivElement | null>(null);
@@ -295,7 +322,7 @@ function ServicePage() {
 
   const isProduct = !isTrafegoPago && data.price != null && data.price > 0;
 
-  // Constrói galeria da loja: imagem principal + imagens da galeria (sem duplicar).
+  // Constrói galeria do serviço: imagem principal + imagens da galeria (sem duplicar).
   const shopImages = (() => {
     const arr: { url: string; alt?: string }[] = [];
     if (data.imageUrl) arr.push({ url: data.imageUrl, alt: data.imageAlt || data.h1 });
@@ -312,7 +339,7 @@ function ServicePage() {
       <Header />
       <main className="pt-6">
         {isProduct ? (
-          // Layout estilo loja virtual: galeria à esquerda, info do produto à direita.
+          // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.
           <section className="py-10 lg:py-14">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">{data.category}</p>
@@ -330,7 +357,7 @@ function ServicePage() {
                     {priceLabel && (
                       <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm">
                         <BadgeCheck className="w-4 h-4" />
-                        A partir de {priceLabel}
+                        {slug === "site-express" ? "A partir de " : ""}{priceLabel}
                         {data.pricePeriod ? <span className="opacity-70">/{data.pricePeriod}</span> : null}
                       </span>
                     )}
@@ -369,7 +396,7 @@ function ServicePage() {
                         placement: "hero",
                         serviceSlug: slug,
                       }}
-                      label="Tirar dúvida sobre este produto"
+                      label="Tirar dúvida sobre este serviço"
                       variant="outline"
                       className="w-full"
                     />
@@ -583,6 +610,8 @@ function ServicePage() {
 
         <WorkProcess className="bg-muted/20" />
 
+        <ServiceKnowledge serviceSlug={slug} />
+
         <section className="py-16">
           <div className="mx-auto max-w-3xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-8 flex items-center gap-3">
@@ -669,6 +698,25 @@ function ServicePage() {
                 </Link>
               </aside>
             ) : null}
+            {showGeoCampaignCrossLink ? (
+              <aside className="mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-slate-950 to-blue-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Estratégia complementar</p>
+                  <h3 className="mt-2 text-xl font-bold">GEO Intelligence 360°</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                    Conheça uma estratégia complementar de pesquisa, conteúdo e referências públicas para ampliar a preparação da sua empresa para experiências de busca com inteligência artificial. Não substitui SEO nem garante citações ou posições.
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                    Conhecer GEO <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a href={geoFunnelHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+                    Preencher briefing
+                  </a>
+                </div>
+              </aside>
+            ) : null}
             <div className="mt-10 flex justify-center">
               {isProduct ? (
                 <ProductActionGate
@@ -687,7 +735,7 @@ function ServicePage() {
                     placement: "section",
                     serviceSlug: slug,
                   }}
-                  label="Tirar dúvida sobre este produto"
+                  label="Tirar dúvida sobre este serviço"
                   variant="outline"
                 />
               ) : (

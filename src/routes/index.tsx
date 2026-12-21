@@ -4,7 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { MotionChoreo, MotionScope } from "@/components/motion";
+import { MotionChoreo, MotionFirstPaint, MotionScope } from "@/components/motion";
 import {
   HomeAgencyFinalCTA,
   HomeAgencyHero,
@@ -14,6 +14,7 @@ import {
 import { HomeAgencyPageProgress } from "@/components/site/HomeAgencyMotion";
 import { getPageSections } from "@/lib/site-sections.functions";
 import { servicesNavQuery } from "@/lib/services-nav-query";
+import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
 
 const FeaturedServices = lazy(() =>
   import("@/components/site/FeaturedServices").then((m) => ({ default: m.FeaturedServices })),
@@ -216,11 +217,13 @@ function Index() {
       <HomeAgencyPageProgress />
 
       <MotionScope intensity="BALANCED">
-        <main>
+        <main style={{ animation: "none" }}>
           {on("hero") ? (
-            <MotionChoreo surface="root-editorial" role="hero">
-              <HomeAgencyHero />
-            </MotionChoreo>
+            <MotionFirstPaint>
+              <MotionChoreo surface="root-editorial" role="hero">
+                <HomeAgencyHero />
+              </MotionChoreo>
+            </MotionFirstPaint>
           ) : null}
 
           <section aria-labelledby="pwe-home-link-title" className="mx-auto max-w-7xl px-5 pb-8 lg:px-8">
@@ -239,6 +242,44 @@ function Index() {
                 Conhecer o pacote <span aria-hidden="true">→</span>
               </span>
             </Link>
+          </section>
+
+          <section aria-labelledby="home-geo-campaign-title" className="mx-auto max-w-7xl px-5 pb-10 lg:px-8">
+            <a
+              href={geoCampaignHref("home-feature")}
+              aria-label="Conhecer GEO Intelligence 360°, estratégia de posicionamento nas buscas com inteligência artificial"
+              className="group relative isolate grid overflow-hidden rounded-[2rem] border border-primary/25 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-6 text-white shadow-elegant transition duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-glow-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8 lg:p-10"
+            >
+              <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl" />
+              <div className="relative z-10">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Nova estratégia 0WEB · GEO Intelligence 360°</p>
+                <h2 id="home-geo-campaign-title" className="mt-3 max-w-2xl text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+                  Sua empresa está preparada para a nova busca com inteligência artificial?
+                </h2>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                  Uma estratégia que conecta perguntas do seu mercado, conteúdo e referências públicas para organizar a presença digital da sua empresa nas experiências de busca com IA.
+                </p>
+                <span className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition group-hover:bg-cyan-100">
+                  Conhecer GEO Intelligence 360° <span aria-hidden="true">↗</span>
+                </span>
+                <p className="mt-4 text-xs leading-relaxed text-slate-300">
+                  Estratégia independente. Não há garantia de ranking, citação ou recomendação por plataformas de IA.
+                </p>
+              </div>
+              <div className="relative z-10 mt-2 grid grid-cols-2 gap-3 lg:mt-0">
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"><strong className="block text-2xl font-bold text-cyan-200">05</strong><span className="mt-1 block text-xs font-medium text-slate-200">perguntas estratégicas</span></div>
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"><strong className="block text-2xl font-bold text-cyan-200">20</strong><span className="mt-1 block text-xs font-medium text-slate-200">matérias com GEO</span></div>
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"><strong className="block text-2xl font-bold text-cyan-200">20</strong><span className="mt-1 block text-xs font-medium text-slate-200">diretórios brasileiros</span></div>
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm"><strong className="block text-2xl font-bold text-cyan-200">01</strong><span className="mt-1 block text-xs font-medium text-slate-200">fórum premium</span></div>
+              </div>
+            </a>
+            <div className="mx-auto mt-3 flex max-w-7xl flex-wrap items-center gap-2 px-1 text-xs">
+              <a href={geoFunnelHref("home-briefing")} className="inline-flex min-h-9 items-center rounded-full border border-primary/30 px-4 py-2 font-semibold text-primary hover:bg-primary/5">Preencher briefing GEO</a>
+              <Link to="/servicos/categoria/$slug" params={{ slug: "seo" }} className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">SEO e Conteúdo</Link>
+              <Link to="/servicos/categoria/$slug" params={{ slug: "ia" }} className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">Inteligência Artificial</Link>
+              <Link to="/solucoes" className="inline-flex min-h-9 items-center rounded-full border border-border px-4 py-2 font-semibold text-muted-foreground hover:border-primary hover:text-primary">Soluções 0WEB</Link>
+            </div>
           </section>
 
           {on("solutions") ? (

@@ -110,3 +110,32 @@ enganosa:
 
 Assim, o link compartilhado entrega valor imediato e abre uma conversa para o
 pacote adequado, sem depender de o comércio já ter Instagram ou materiais.
+
+
+## Presença institucional persistente — popup e widget lateral
+
+Todo portfólio individual deve manter uma única instância da apresentação institucional
+0WEB. O pop-up pode surgir por temporizador/scroll e permanece disponível até o
+visitante fechá-lo manualmente. Após o fechamento, um widget lateral estreito
+identificado como **0WEB** permanece visível e reabre a mesma apresentação, sem
+criar uma segunda instância ou duplicar o funil.
+
+A camada institucional deve ser suprimida apenas em previews embutidos e contextos
+internos de QA; nunca por parâmetros genéricos de terceiros na visita pública.
+O widget precisa ter rótulo acessível, foco visível e não pode encobrir conteúdo
+essencial nem o CTA principal do cliente.
+
+O CTA do cliente permanece independente: encomenda, orçamento, reserva ou
+agendamento conforme o negócio. Não substituir o fluxo próprio por um formulário
+genérico da 0WEB. Um CTA flutuante do cliente pode ser contextual (por exemplo,
+comanda/carrinho) e coexistir com o widget institucional.
+
+## Prova social e factualidade
+
+Usar avaliações públicas verificáveis, depoimentos autorizados, cases comprovados
+ou métricas com fonte. Não inventar compradores recentes, avaliações, estrelas,
+quantidades de pedidos, depoimentos ou resultados. Quando o cliente não fornecer
+prova social verificável, registrar `NOT_PROVIDED` e reforçar a confiança com
+prova de produto/processo: mídia original, cardápio real, preços fornecidos,
+endereço, etapas de atendimento e limites comerciais explícitos. A ausência de
+depoimentos não autoriza fabricar social proof.

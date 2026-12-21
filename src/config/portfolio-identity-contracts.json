@@ -1668,6 +1668,47 @@
       ],
       "identityStatus": "EDITORIAL_IDENTITY_PENDING_OWNER_REVIEW",
       "logoFile": "/images/agropet-filt/logo.svg"
+    },
+    "tapera-velha": {
+      "brandCharacter": [
+        "rústico",
+        "acolhedor",
+        "familiar",
+        "artesanal",
+        "caseiro"
+      ],
+      "visualConcept": "Casa entre pinheiros, noite de pizza e almoço de comida caseira; letreiros em cobre, carvão e papel creme conectam pizzaria e restaurante sem apagar as duas frentes.",
+      "heroComposition": "masthead-editorial-tipografico-com-poster-promocional-html",
+      "sectionRhythm": [
+        "masthead-editorial",
+        "hero-poster-promocional",
+        "combos-pizza",
+        "tamanhos-pizza",
+        "restaurante-almoco",
+        "bebidas",
+        "historia-da-casa",
+        "localizacao",
+        "faq",
+        "fechamento-de-marca"
+      ],
+      "typographicCharacter": "Playfair Display editorial para narrativa, Oswald condensada para preços e etiquetas, DM Sans para leitura.",
+      "colorBehavior": "Carvão profundo, creme envelhecido, cobre e âmbar; contraste de preço em laranja quente.",
+      "imageDirection": "Logo oficial hospedado em Cloudinary; fotografias de produtos do cardápio Saipos; banner, pôster, selo e fachada enviados pelo operador orientam a composição.",
+      "signatureElement": "Pôster de combos recriado como HTML acessível, identidade circular e fotografia de produto do cardápio oficial.",
+      "logoStatus": "OFFICIAL_BRAND_ASSET",
+      "coverStatus": "BRAND_COMPOSITION",
+      "forbiddenSimilarities": [
+        "dlara-pizzaria",
+        "paraiso-do-hot-dog",
+        "toop-assados",
+        "your-brutus-burguer",
+        "jk-delicias-gourmet",
+        "garagem-girassol"
+      ],
+      "identityStatus": "OFFICIAL_IDENTITY_PRESERVED",
+      "logoFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "socialFile": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+      "identityNote": "Identidade única Tapera Velha, com duas frentes comerciais explícitas: restaurante de almoço e pizzaria. Logo oficial do site complementar; pôster e demais imagens fornecidos pelo operador orientaram a direção de arte e as ofertas reproduzidas em HTML."
     }
   }
 }

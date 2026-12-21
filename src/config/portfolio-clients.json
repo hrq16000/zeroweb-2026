@@ -1553,5 +1553,93 @@
       "reference": "docs/portfolio/enrichment/relopar.json"
     },
     "funnelVariant": "local_demo"
+  },
+  {
+    "clientKey": "poda-arvores-curitiba",
+    "slug": "poda-arvores-curitiba",
+    "siteName": "Poda de Árvores e Lenha de Eucalipto",
+    "routeFile": "src/routes/portfolio.poda-arvores-curitiba.tsx",
+    "componentFile": "src/components/site/PodaArvoresCuritibaPage.tsx",
+    "assetsDir": "public/images/poda-arvores-curitiba",
+    "ctaMode": "proposal",
+    "contactMode": "funnelOnly",
+    "funnelType": "orcamento",
+    "hostCaptureRequired": false,
+    "socialProofRequired": false,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/poda-arvores-curitiba.md",
+    "provenance": {
+      "kind": "USER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Duas fotografias da sinalização comercial, 09/12/2026; nome formal e área de cobertura não confirmados.",
+      "reference": "docs/portfolio/enrichment/poda-arvores-curitiba.json"
+    },
+    "funnelVariant": "assisted_contact"
+  },
+  {
+    "clientKey": "pousada-azul-atlantica",
+    "slug": "pousada-azul-atlantica",
+    "siteName": "Pousada Azul Atlântica",
+    "routeFile": "src/routes/portfolio.$slug.tsx",
+    "componentFile": "src/components/site/PousadaAzulAtlanticaPage.tsx",
+    "assetsDir": "public/images/pousada-azul-atlantica",
+    "ctaMode": "booking",
+    "funnelType": "reservas",
+    "contactMode": "funnelOnly",
+    "socialProofRequired": false,
+    "hostCaptureRequired": true,
+    "creativeContractVersion": 3,
+    "creativeBriefFile": "docs/portfolio/briefs/pousada-azul-atlantica.md"
+  },
+  {
+    "clientKey": "delicias-da-cami",
+    "slug": "delicias-da-cami",
+    "siteName": "Delícias da Cami",
+    "routeFile": "src/routes/portfolio.delicias-da-cami.tsx",
+    "componentFile": "src/components/site/DeliciasDaCamiPage.tsx",
+    "assetsDir": "public/images/delicias-da-cami",
+    "ctaMode": "proposal",
+    "funnelType": "pedido",
+    "contactMode": "funnelOnly",
+    "socialProofRequired": false,
+    "hostCaptureRequired": true,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/delicias-da-cami.md",
+    "provenance": {
+      "kind": "OWNER_SUPPLIED",
+      "source": "Endereço, contato, regra de encomenda e cinco artes de cardápio fornecidos pelo operador em 15/12/2026.",
+      "reference": "docs/portfolio/enrichment/delicias-da-cami.json"
+    },
+    "funnelVariant": "assisted_order"
+  },
+  {
+    "clientKey": "tapera-velha",
+    "slug": "tapera-velha",
+    "siteName": "Tapera Velha Restaurante & Pizzaria",
+    "routeFile": "src/routes/portfolio.$slug.tsx",
+    "componentFile": "src/components/site/TaperaVelhaPage.tsx",
+    "ctaMode": "order",
+    "funnelType": "proposal:service",
+    "contactMode": "funnelOnly",
+    "funnelVariant": "portfolio_quiz",
+    "externalOrderUrl": "https://pizzariataperavelha.saipos.com/home",
+    "socialProofRequired": true,
+    "hostCaptureRequired": true,
+    "funnelRecipientConfigured": true,
+    "creativeContractVersion": 2,
+    "creativeBriefFile": "docs/portfolio/briefs/tapera-velha.md",
+    "provenance": {
+      "kind": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "source": "Logo, banner, pôster de combos, fachada, endereço e canais enviados pelo operador em 16/12/2026; cardápio Saipos consultado.",
+      "reference": "docs/portfolio/enrichment/tapera-velha.json"
+    },
+    "businessType": "restaurant_and_pizzeria",
+    "serviceLines": [
+      "pizzaria e pedidos Saipos",
+      "marmitex e feijoada no almoço",
+      "buffet por quilo e buffet livre"
+    ],
+    "assetsDir": "public/images/tapera-velha"
   }
 ]

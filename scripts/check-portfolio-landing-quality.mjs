@@ -15,6 +15,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluateTruthFreshness } from "./lib/portfolio-truth-freshness.mjs";
 import { extractSkeleton, skeletonSimilarity, SKELETON_SIMILARITY_LIMIT } from "./portfolio-skeleton.mjs";
 import { evaluateStructuralOriginality } from "./portfolio-structural-originality.mjs";
 
@@ -235,10 +236,21 @@ export function evaluateAutonomy({
   if (presence.state && presence.state !== "MOTION_DECLARED") {
     const evidence = Array.isArray(presence.evidence) ? presence.evidence : [];
     if (!evidence.length) push("MOTION_PRESENCE_GATE: sem evidência de comportamento executado (§15)");
+    // Poda uses native React/DOM motion instead of shared Motion primitives.
+    // Keep this exception slug-scoped and require reveal, scroll and reduced motion.
+    const nativePodaMotion =
+      slug === "poda-arvores-curitiba" &&
+      componentSource.includes("data-poda-reveal") &&
+      componentSource.includes("IntersectionObserver") &&
+      componentSource.includes('entry.target.classList.add("poda-revealed")') &&
+      componentSource.includes("requestAnimationFrame(update)") &&
+      componentSource.includes('matchMedia("(prefers-reduced-motion: reduce)")') &&
+      componentSource.includes("reduced.matches");
     const motionInRuntime =
       /motion:\s*\{/.test(componentSource) ||
       /Motion(Reveal|Stagger|Parallax)/.test(componentSource) ||
-      /motionIntensity:\s*"/.test(componentSource);
+      /motionIntensity:\s*"/.test(componentSource) ||
+      nativePodaMotion;
     if (!motionInRuntime) {
       push("MOTION_PRESENCE_GATE: nenhuma seção configura motion no runtime");
     }
@@ -262,10 +274,17 @@ export function evaluateAutonomy({
   // Conversão persistente (§10–§13)
   const floating = autonomy.floatingConversion ?? {};
   if (floating.mode === "enabled") {
+    // Poda's native FAB calls start(), which opens the project's own dialog.
+    const nativePodaFloating =
+      slug === "poda-arvores-curitiba" &&
+      componentSource.includes("data-poda-floating") &&
+      componentSource.includes("onClick={()=>start(floating===") &&
+      componentSource.includes("dialog.current?.showModal()");
     const floatingInRuntime =
       /floatingConversion:\s*\{[\s\S]{0,200}mode:\s*"enabled"/.test(componentSource) ||
       /placement=["'`]floating["'`]/.test(componentSource) ||
-      /placement:\s*"floating"/.test(componentSource);
+      /placement:\s*"floating"/.test(componentSource) ||
+      nativePodaFloating;
     if (!floatingInRuntime) {
       push("floatingConversion declarado como enabled, mas ausente no runtime da landing");
     }
@@ -308,6 +327,8 @@ export function evaluateMatrix(slug, matrix, options = {}) {
       editorialPass: false,
     };
   }
+
+  failures.push(...evaluateTruthFreshness(matrix, { version: options.truthFreshnessContract, now: options.now }));
 
   for (const dim of DIMENSIONS) {
     const entry = matrix.dimensions?.[dim];
@@ -396,9 +417,73 @@ export function evaluateMatrix(slug, matrix, options = {}) {
   };
 }
 
-export function evaluatePolicyGates({ slug, client, componentSource = "", mediaPlan }) {
+// The sole authorized exception. Static evidence complements (does not replace) the
+// handler and browser tests. Fail closed on a missing or changed contract.
+export function evaluateAssistedContact({ slug, client, componentSource = "", routeSource = "", handlerSource = "", contacts = {}, evidence = {} }) {
+  const key = "poda-arvores-curitiba";
+  const failures = [];
+  const check = (ok, message) => { if (!ok) failures.push("CONTACT_FUNNEL_GATE: ASSISTED_CONTACT — " + message); };
+  check(slug === key && client?.slug === key && client?.clientKey === key && client?.contactMode === "funnelOnly" && client?.funnelVariant === "assisted_contact", "projeto/clientKey/modo não autorizado");
+  check(componentSource.includes('data-funnel-provider="assisted_contact"') &&
+    (/data-client-key="poda-arvores-curitiba"/.test(componentSource) ||
+      (/data-client-key=\{clientContext\.clientKey\}/.test(componentSource) && /const clientContext\s*=\s*\{\s*clientKey:\s*"poda-arvores-curitiba"\s*\}/.test(componentSource))), "provider/clientKey divergente");
+  check(/const handoffPath\s*=\s*"\/r\/whatsapp\/portfolio-poda-arvores-curitiba\?"\s*\+\s*new URLSearchParams\(\{\s*service:\s*kind,\s*place,\s*detail,\s*\.\.\.\(kind === "Lenha de eucalipto" \? \{ purpose: use \} : \{\}\)\s*\}\)/.test(componentSource), "rota ou parâmetros do handoff incorretos");
+  const earlyRoute = /if\s*\(token === "portfolio-poda-arvores-curitiba"\)\s*\{\s*const \{ handlePodaWhatsAppRedirect \} = await import\("@\/lib\/poda-whatsapp\.server"\);\s*return handlePodaWhatsAppRedirect\(request\);\s*\}/.exec(routeSource);
+  const central = /\b(?:supabase\w*|dynamic_form_leads|portfolio_client_settings|visitor_funnel_sessions|recordLeadDelivery|submitPublicLead|submitPortfolioQuiz|markLeadDelivered|consumeWhatsAppRedirectToken|localStorage|sessionStorage|indexedDB|sendBeacon|fetch|XMLHttpRequest)\b|\.from\s*\(|\.rpc\s*\(|\.insert\s*\(|\.upsert\s*\(|\.save\s*\(/i;
+  const before = earlyRoute ? routeSource.slice(0, earlyRoute.index) : routeSource;
+  // Only the actual prefix of the shared GET handler can affect this exception.
+  check(Boolean(earlyRoute) && /GET:\s*async\s*\(\{\s*params,\s*request\s*\}\)\s*=>\s*\{\s*const token = String\(params\.token \?\? ""\)\.trim\(\);\s*$/.test(before) && !central.test(before), "handler exclusivo não retorna antes da lógica genérica");
+  const phone = contacts[key]?.whatsapp;
+  check(typeof phone === "string" && /^55\d{11}$/.test(phone) &&
+    phone === evidence?.business?.officialWhatsapp &&
+    evidence?.facts?.some(f => f.field === "commercial_whatsapp" && f.value === phone && f.status === "authorized_public_contact_2026-12-10") &&
+    Object.entries(contacts).every(([other, row]) => other === key || row?.whatsapp !== phone) &&
+    handlerSource.includes('resolveVersionedPortfolioWhatsApp("poda-arvores-curitiba")') &&
+    handlerSource.includes('new URL("https://wa.me/" + phone)') &&
+    /Location:\s*target\.toString\(\)/.test(handlerSource), "destino próprio versionado ausente/inválido");
+  const expected = {
+    places: ["Residência", "Sítio", "Chácara", "Empresa", "Outro"],
+    treeDetails: ["Avaliar galhos", "Avaliar copa", "Condição da árvore", "Outro motivo"],
+    woodDetails: ["1 pacote", "2 a 5 pacotes", "Mais de 5 pacotes", "Consultar quantidade"],
+    purposes: ["Lareira", "Fogão a lenha", "Churrasqueira", "Outra finalidade"],
+  };
+  const readList = (name) => {
+    const match = handlerSource.match(new RegExp("const\\s+" + name + "\\s*=\\s*(\\[[^\\]]*\\])\\s*;"));
+    try { return JSON.parse(match?.[1] ?? "null"); } catch { return null; }
+  };
+  check(Object.entries(expected).every(([name, values]) => {
+    const actual = readList(name);
+    return JSON.stringify(actual) === JSON.stringify(values) && values.every(value => componentSource.includes(JSON.stringify(value)));
+  }) && /const wood = service === "Lenha de eucalipto";/.test(handlerSource) &&
+    /if\s*\(\(!wood && service !== "Poda de árvores"\)\s*\|\|\s*!places\.includes\(place\)\s*\|\|\s*!\(wood \? woodDetails : treeDetails\)\.includes\(detail\)\s*\|\|\s*\(wood && !purposes\.includes\(purpose\)\)\)\s*\{\s*return new Response\([^;]*status:\s*400/.test(handlerSource), "allowlist ou rejeição server-side inválida");
+  check(/onSubmit=\{next\}/.test(componentSource) && /function next\([^)]*\)\s*\{\s*event\.preventDefault\(\);\s*setStep\(2\)/.test(componentSource) &&
+    /step===2\?<div[\s\S]*?<dl[\s\S]*?\{kind\}[\s\S]*?\{place\}[\s\S]*?\{detail\}[\s\S]*?\{use\}[\s\S]*?onClick=\{\(\)=>setStep\(1\)\}>Editar<\/button>[\s\S]*?onClick=\{\(\)=>setStep\(3\)\}>Preparar WhatsApp<\/button>/.test(componentSource), "revisão e edição não comprovadas");
+  const finalLink = /<a\b[^>]*href=\{handoffPath\}[^>]*>[\s\S]*?Abrir WhatsApp<\/a>/g;
+  check((componentSource.match(finalLink) ?? []).length === 1 && /Preparar WhatsApp<\/button>[\s\S]*?<\/div><\/div>:<div[\s\S]*?href=\{handoffPath\}[\s\S]*?Abrir WhatsApp<\/a>/.test(componentSource), "clique final explícito não comprovado");
+  const imports = [...handlerSource.matchAll(/(?:from\s*|import\s*\(|\bimport\s+)\s*["']([^"']+)["']/g)].map(m => m[1]);
+  // Permit only the versioned contact registry and the pure formatting helper.
+  const copySource = readFileSync(path.resolve(root, "src/lib/portfolio-message-frame.ts"), "utf8");
+  check(imports.length === 2 && imports.includes("@/lib/portfolio-whatsapp-registry.server") &&
+    imports.includes("./portfolio-message-frame") && !central.test(copySource) &&
+    !/^\s*import\b/m.test(copySource) && !/\bimport\s*\(/.test(copySource) &&
+    !central.test(handlerSource) && !central.test(componentSource) &&
+    componentSource.includes("A 0WEB não armazena a consulta.") &&
+    handlerSource.includes('status: 302') && handlerSource.includes('"Cache-Control": "no-store"'), "persistência central ou privacidade não comprovada");
+  return failures;
+}
+
+export function evaluatePolicyGates({ slug, client, componentSource = "", mediaPlan, assistedContact }) {
   const failures = [];
   const contactMode = client?.contactMode;
+  if (client?.funnelVariant === "assisted_contact") {
+    const proof = assistedContact ?? {
+      routeSource: readFileSync(path.resolve(root, "src/routes/r.whatsapp.$token.ts"), "utf8"),
+      handlerSource: readFileSync(path.resolve(root, "src/lib/poda-whatsapp.server.ts"), "utf8"),
+      contacts: readJson("src/config/portfolio-whatsapp.json", {}).contacts ?? {},
+      evidence: readJson("docs/portfolio/enrichment/poda-arvores-curitiba.json", {}),
+    };
+    failures.push(...evaluateAssistedContact({ ...proof, slug, client, componentSource }));
+  }
   if (contactMode === "funnelOnly") {
     if (/href\s*=\s*["'`]tel:/i.test(componentSource) || /tel:\+?\d/i.test(componentSource)) {
       failures.push("CONTACT_FUNNEL_GATE: contactMode=funnelOnly proíbe tel:");
@@ -416,7 +501,7 @@ export function evaluatePolicyGates({ slug, client, componentSource = "", mediaP
       /^https:\/\/form\.jotform\.com\/\d+$/.test(provider?.url ?? "") &&
       componentSource.includes(provider.url) &&
       componentSource.includes('data-funnel-provider="jotform"');
-    if (!/PortfolioCTAQuiz|FunnelCTAButton|submitPortfolioQuiz|useFunnel|renderCta/.test(componentSource) && !verifiedHosted) {
+    if (client?.funnelVariant !== "assisted_contact" && !/PortfolioCTAQuiz|FunnelCTAButton|submitPortfolioQuiz|useFunnel|renderCta/.test(componentSource) && !verifiedHosted) {
       failures.push("CONTACT_FUNNEL_GATE: mecanismo de funil ou formulário hospedado verificado não encontrado");
     }
   }
@@ -442,7 +527,11 @@ export function evaluateProjectQuality(slug, matrix, options = {}) {
   const manifests = readJson("src/config/portfolio-project-manifests.json", { projects: {} }).projects ?? {};
   const contractVersion =
     options.contractVersion ?? manifests[slug]?.contractVersion ?? matrix?.contractVersion ?? 0;
-  const matrixResult = evaluateMatrix(slug, matrix, { contractVersion });
+  const matrixResult = evaluateMatrix(slug, matrix, {
+    contractVersion,
+    truthFreshnessContract: manifests[slug]?.truthFreshnessContract,
+    now: options.now,
+  });
   const clients = readJson("src/config/portfolio-clients.json", []);
   const client = clients.find((item) => item.slug === slug);
   const componentSource = client?.componentFile

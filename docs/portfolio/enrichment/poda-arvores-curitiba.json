@@ -1,0 +1,221 @@
+{
+  "slug": "poda-arvores-curitiba",
+  "lastVerifiedAt": "2026-12-09",
+  "stage": "design",
+  "business": {
+    "name": "Poda de Árvores e Lenha de Eucalipto",
+    "city": "Curitiba",
+    "state": "PR",
+    "formalName": null,
+    "officialWhatsapp": "5541998145163"
+  },
+  "facts": [
+    {
+      "field": "services",
+      "value": [
+        "poda de árvores",
+        "lenha de eucalipto em pacotes"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "audience",
+      "value": [
+        "residências",
+        "sítios",
+        "chácaras",
+        "empresas"
+      ],
+      "status": "observed_on_sign"
+    },
+    {
+      "field": "location",
+      "value": "Região da Anita Garibaldi, Curitiba",
+      "status": "operator_reported_location_of_sign_not_business_address"
+    },
+    {
+      "field": "firewood_characteristics",
+      "value": [
+        "lenha seca",
+        "para lareira",
+        "para fogão",
+        "para churrasqueira"
+      ],
+      "sourceType": "USER_SUPPLIED_PHOTO",
+      "status": "observed_on_second_sign"
+    },
+    {
+      "field": "commercial_whatsapp_match",
+      "value": "Mesmo número visível nas duas placas comerciais",
+      "status": "corroborated_by_two_signs_not_owner_authorization"
+    },
+    {
+      "field": "commercial_whatsapp",
+      "value": "5541998145163",
+      "sourceType": "USER_SUPPLIED_PUBLIC_SIGN+OPERATOR_CONFIRMED",
+      "status": "authorized_public_contact_2026-12-10"
+    }
+  ],
+  "media": {
+    "realBusinessPhotos": [
+      {
+        "filename": "868107.jpg",
+        "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868108.jpg",
+        "ingestion": "not_published_residential_facade"
+      },
+      {
+        "filename": "868116.jpg",
+        "ingestion": "source_evidence_only"
+      }
+    ],
+    "illustration": "/images/poda-arvores-curitiba/social-og.svg",
+    "generatedContextualMedia": [
+      {
+        "asset": "/images/poda-arvores-curitiba/poda.webp",
+        "alt": "Cena ilustrativa de poda de árvore em área residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 190736,
+        "gitBlob": "5f41b7d8977a4e3058724f1a542f764ad0c318f4",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lenha.webp",
+        "alt": "Pacotes de lenha empilhados em abrigo",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 177682,
+        "gitBlob": "9a4b3c1d2a39febc8998641c6c56b6f621913f79",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/lareira.webp",
+        "alt": "Lareira acesa em sala residencial",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88300,
+        "gitBlob": "cd85c1246395346a41c2520d59f428ffae6ab535",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/fogao.webp",
+        "alt": "Fogão a lenha em cozinha rústica",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 88864,
+        "gitBlob": "724308859080ca18b36cd2ee26348b845c6e8aa7",
+        "evidence": false
+      },
+      {
+        "asset": "/images/poda-arvores-curitiba/churrasqueira.webp",
+        "alt": "Churrasqueira de tijolos em varanda",
+        "origin": "AI_GENERATED_ILLUSTRATIVE",
+        "width": 960,
+        "height": 720,
+        "bytes": 123964,
+        "gitBlob": "a7bec32810a7954bde1e540765864c90ae1b65fd",
+        "evidence": false
+      }
+    ]
+  },
+  "researchLedger": {
+    "publicContactSearch": {
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Busca web por número, serviço e contexto local não encontrou correspondência externa verificável. Resultados com dígitos ou nomes semelhantes não foram associados. Placas e confirmação do operador continuam como fonte do canal, sem confirmação independente de titularidade."
+    },
+    "officialWebsite": {
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Nenhum site oficial verificável encontrado nesta pesquisa. 0WEB é demonstração independente, não site oficial."
+    },
+    "municipalGuidance": {
+      "sourceUrl": "https://servicos.curitiba.pr.gov.br/titulo/577",
+      "verified": true,
+      "verifiedAt": "2026-12-11",
+      "remark": "Guia oficial sobre licenciamento ambiental para poda/corte; orientação institucional geral, não evidência de habilitação do prestador."
+    },
+    "publicPresence": {
+      "searched": true,
+      "found": true,
+      "resolved": false,
+      "verified": true,
+      "accessible": true,
+      "ingestable": false,
+      "usable": false,
+      "sourceUrl": "https://0web.com.br/portfolio/poda-arvores-curitiba",
+      "verifiedAt": "2026-12-15",
+      "remark": "A rota pública da demonstração independente 0WEB foi aberta e o conteúdo verificado. Ela informa explicitamente que não é site oficial e não comprova identidade comercial do prestador."
+    },
+    "socialProfiles": {
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"41 99814-5163\" Curitiba poda lenha",
+        "\"41998145163\" Curitiba",
+        "\"998145163\" \"Anita Garibaldi\" Curitiba",
+        "\"Poda e Lenha\" Curitiba WhatsApp",
+        "Pesquisa local de mapas: poda de árvores e lenha de eucalipto em Curitiba"
+      ],
+      "rejectedCandidates": [
+        {
+          "name": "JV Madeiras",
+          "sourceUrl": "https://www.jvmadeiras.com.br/instagram/",
+          "reason": "Resultado menciona Rua Anita Garibaldi, mas publica outro telefone e não apresenta correspondência independente com as placas da Poda & Lenha; não associar."
+        }
+      ],
+      "remark": "Pesquisa dedicada por telefone exato, serviço, contexto local e resultados de mapas executada em 15/12/2026. Nenhum perfil social ou ficha Maps foi associado com evidência independente. Resultados locais de outros prestadores/fornecedores foram tratados apenas como concorrentes/contexto, não como resolução da entidade."
+    },
+    "entityResolution": {
+      "status": "UNRESOLVED",
+      "remark": "Nenhuma identidade formal corroborada por dois sinais independentes; não inferir cobertura, endereço ou condições."
+    }
+  },
+  "missing": [
+    "nome formal",
+    "fotos autorizadas de serviços",
+    "preços",
+    "cobertura",
+    "horários",
+    "condições de retirada e entrega",
+    "identidade comercial corroborada externamente"
+  ],
+  "lastResearchAt": "2026-12-15"
+}

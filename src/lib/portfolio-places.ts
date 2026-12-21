@@ -48,6 +48,7 @@ type CatalogItem = {
   state?: string;
   status?: string;
   live?: boolean;
+  referenceVisible?: boolean;
 };
 
 export function slugifyPlace(value: string): string {
@@ -75,19 +76,17 @@ export function extractNeighborhood(location: string | undefined, city: string):
   return clean.replace(/^Bairro\s+/i, "").trim();
 }
 
-function isPublished(item: CatalogItem) {
-  return (item.status === "published" || item.status === "approved") && item.live !== false;
+function isPublished(item: CatalogItem, visibility: Record<string, boolean>) {
+  const referenceVisible = visibility[item.slug] ?? item.referenceVisible ?? true;
+  return referenceVisible && (item.status === "published" || item.status === "approved") && item.live !== false;
 }
 
-let cache: PortfolioPlaceHub[] | null = null;
-
-export function portfolioPlaceHubs(): PortfolioPlaceHub[] {
-  if (cache) return cache;
+export function portfolioPlaceHubs(visibility: Record<string, boolean> = {}): PortfolioPlaceHub[] {
   const byCity = new Map<string, PortfolioPlaceHub>();
   const byNeighborhood = new Map<string, PortfolioPlaceHub>();
 
   for (const raw of portfolioCatalog as CatalogItem[]) {
-    if (!isPublished(raw)) continue;
+    if (!isPublished(raw, visibility)) continue;
     const city = (raw.city ?? "").trim();
     const state = (raw.state ?? "").trim();
     if (!city || !state) continue;
@@ -141,33 +140,32 @@ export function portfolioPlaceHubs(): PortfolioPlaceHub[] {
     }
   }
 
-  cache = [...byCity.values(), ...byNeighborhood.values()]
+  return [...byCity.values(), ...byNeighborhood.values()]
     .filter((hub) => hub.projects.length > 0)
     .sort((a, b) => b.projects.length - a.projects.length || a.label.localeCompare(b.label, "pt-BR"));
-  return cache;
 }
 
-export function findPortfolioPlaceHub(slug: string): PortfolioPlaceHub | undefined {
-  return portfolioPlaceHubs().find((hub) => hub.slug === slug);
+export function findPortfolioPlaceHub(slug: string, visibility: Record<string, boolean> = {}): PortfolioPlaceHub | undefined {
+  return portfolioPlaceHubs(visibility).find((hub) => hub.slug === slug);
 }
 
 export function portfolioPlacePath(slug: string): string {
   return `/portfolio-em/${slug}`;
 }
 
-export function portfolioCityHubs(): PortfolioPlaceHub[] {
-  return portfolioPlaceHubs().filter((hub) => hub.kind === "city");
+export function portfolioCityHubs(visibility: Record<string, boolean> = {}): PortfolioPlaceHub[] {
+  return portfolioPlaceHubs(visibility).filter((hub) => hub.kind === "city");
 }
 
-export function portfolioNeighborhoodHubs(city?: string): PortfolioPlaceHub[] {
-  return portfolioPlaceHubs().filter(
+export function portfolioNeighborhoodHubs(city?: string, visibility: Record<string, boolean> = {}): PortfolioPlaceHub[] {
+  return portfolioPlaceHubs(visibility).filter(
     (hub) => hub.kind === "neighborhood" && (!city || hub.city === city),
   );
 }
 
 /** Hubs regionais (cidade e bairro) que contêm um projeto específico. */
-export function portfolioPlaceHubsForProject(slug: string): PortfolioPlaceHub[] {
-  return portfolioPlaceHubs()
+export function portfolioPlaceHubsForProject(slug: string, visibility: Record<string, boolean> = {}): PortfolioPlaceHub[] {
+  return portfolioPlaceHubs(visibility)
     .filter((hub) => hub.projects.some((project) => project.slug === slug))
     .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "neighborhood" ? -1 : 1));
 }

@@ -9,9 +9,11 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS } from "@/config/portfolio-authorial-compositions";
 
 export const compositionPages: Record<string, LazyExoticComponent<ComponentType>> = {
+  "poda-arvores-curitiba": lazy(() => import("@/components/site/PodaArvoresCuritibaPage").then((m) => ({ default: m.PodaArvoresCuritibaPage }))),
   "bruna-oliveira-studio-de-beleza": lazy(() => import("@/components/site/BrunaOliveiraStudioPage").then((m) => ({ default: m.BrunaOliveiraStudioPage }))),
   "relopar": lazy(() => import("@/components/site/ReloparPage").then((m) => ({ default: m.ReloparPage }))),
   "jk-delicias-gourmet": lazy(() => import("@/components/site/JkDeliciasGourmetPage").then((m) => ({ default: m.JkDeliciasGourmetPage }))),
+  "delicias-da-cami": lazy(() => import("@/components/site/DeliciasDaCamiPage").then((m) => ({ default: m.DeliciasDaCamiPage }))),
   "garagem-girassol": lazy(() => import("@/components/site/GaragemGirassolPage").then((m) => ({ default: m.GaragemGirassolPage }))),
   "salgados-da-fran": lazy(() => import("@/components/site/SalgadosDaFranPage").then((m) => ({ default: m.SalgadosDaFranPage }))),
   "panificadora-doce-coracao-santo-antonio": lazy(() =>
@@ -36,7 +38,9 @@ export const compositionPages: Record<string, LazyExoticComponent<ComponentType>
   "espaco-marli-nails-guaratuba": lazy(() => import("@/components/site/EspacoMarliNailsGuaratubaPage").then((m) => ({ default: m.EspacoMarliNailsGuaratubaPage }))),
   "bpl-locacoes-de-brinquedos": lazy(() => import("@/components/site/BplLocacoesBrinquedosPage").then((m) => ({ default: m.BplLocacoesBrinquedosPage }))),
   "toop-assados": lazy(() => import("@/components/site/ToopAssadosPreviewPage").then((m) => ({ default: m.ToopAssadosLivePage }))),
+  "tapera-velha": lazy(() => import("@/components/site/TaperaVelhaPage").then((m) => ({ default: m.TaperaVelhaPage }))),
   // "<slug>": lazy(() => import("@/components/site/<Componente>").then((m) => ({ default: m.<Componente> }))),
+  "pousada-azul-atlantica": lazy(() => import("@/components/site/PousadaAzulAtlanticaPage").then((m) => ({ default: m.PousadaAzulAtlanticaPage }))),
   "infinito-spa": lazy(() => import("@/components/site/InfinitoSpaPage").then((m) => ({ default: m.InfinitoSpaPage }))),
 };
 

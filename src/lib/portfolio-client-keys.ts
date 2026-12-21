@@ -1,8 +1,11 @@
 /** Chaves públicas de roteamento. Contatos e credenciais permanecem server-only. */
 export const PORTFOLIO_CLIENT_KEYS = [
+  "pousada-azul-atlantica",
+  "poda-arvores-curitiba",
   "bruna-oliveira-studio-de-beleza",
   "relopar",
   "jk-delicias-gourmet",
+  "delicias-da-cami",
   "garagem-girassol",
   "salgados-da-fran",
   "panificadora-doce-coracao-santo-antonio",
@@ -108,6 +111,8 @@ export const PORTFOLIO_CLIENT_KEYS = [
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+
+  "tapera-velha",
 ] as const;
 export type PortfolioClientKey = (typeof PORTFOLIO_CLIENT_KEYS)[number];
 

@@ -1,6 +1,7 @@
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { ManagedText } from "@/components/portfolio/ManagedText";
 import { useState, type ReactNode } from "react";
+import { composeServiceQuote, MAX_SERVICE_QUANTITY, type QuoteSelection } from "@/lib/service-quote";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -32,6 +33,95 @@ const services = [
   ["Manutenção preventiva", "Checklist de pequenos problemas antes que virem prejuízo."],
   ["Adequações para imóveis", "Preparação para mudança, locação, venda ou vistoria."],
 ];
+
+// Specific items are derived from the already published service descriptions.
+const repairItems = [
+  {
+    "id": "prateleira",
+    "group": "Instalações",
+    "label": "Instalar prateleira"
+  },
+  {
+    "id": "suporte",
+    "group": "Instalações",
+    "label": "Instalar suporte"
+  },
+  {
+    "id": "varal",
+    "group": "Instalações",
+    "label": "Instalar varal"
+  },
+  {
+    "id": "cortina",
+    "group": "Instalações",
+    "label": "Instalar cortina"
+  },
+  {
+    "id": "luminaria",
+    "group": "Instalações",
+    "label": "Instalar luminária"
+  },
+  {
+    "id": "torneira",
+    "group": "Reparos hidráulicos",
+    "label": "Ajustar torneira"
+  },
+  {
+    "id": "sifao",
+    "group": "Reparos hidráulicos",
+    "label": "Ajustar sifão"
+  },
+  {
+    "id": "registro",
+    "group": "Reparos hidráulicos",
+    "label": "Ajustar registro"
+  },
+  {
+    "id": "vazamento",
+    "group": "Reparos hidráulicos",
+    "label": "Avaliar vazamento simples"
+  },
+  {
+    "id": "movel",
+    "group": "Montagem e ajustes",
+    "label": "Montar ou ajustar móvel"
+  },
+  {
+    "id": "porta",
+    "group": "Montagem e ajustes",
+    "label": "Ajustar porta"
+  },
+  {
+    "id": "gaveta",
+    "group": "Montagem e ajustes",
+    "label": "Ajustar gaveta"
+  },
+  {
+    "id": "dobradica",
+    "group": "Montagem e ajustes",
+    "label": "Ajustar dobradiça"
+  },
+  {
+    "id": "retoque",
+    "group": "Pintura e acabamento",
+    "label": "Retoque de pintura"
+  },
+  {
+    "id": "vedacao",
+    "group": "Pintura e acabamento",
+    "label": "Vedação ou acabamento"
+  },
+  {
+    "id": "manutencao",
+    "group": "Manutenção preventiva",
+    "label": "Avaliar manutenção preventiva"
+  },
+  {
+    "id": "adequacao",
+    "group": "Adequações para imóveis",
+    "label": "Avaliar adequação do imóvel"
+  }
+] as const;
 
 const mestreQuiz = {
   services: [
@@ -65,7 +155,7 @@ const mestreQuiz = {
     "Ex.: instalar duas prateleiras e ajustar uma torneira. Apartamento com elevador.",
 };
 
-function MestreCTA({ children, className }: { children: ReactNode; className: string }) {
+function MestreCTA({ children, className, serviceSummary }: { children: ReactNode; className: string; serviceSummary?: string }) {
   return (
     <PortfolioCTAQuiz
       clientKey="marido-de-aluguel"
@@ -74,6 +164,8 @@ function MestreCTA({ children, className }: { children: ReactNode; className: st
       theme="navy"
       mode="proposal"
       quizConfig={mestreQuiz}
+      initialAnswers={serviceSummary ? { service: serviceSummary } : undefined}
+      skipPrefilledSteps={Boolean(serviceSummary)}
       className={className}
     >
       {children}
@@ -83,6 +175,11 @@ function MestreCTA({ children, className }: { children: ReactNode; className: st
 
 export function MaridoDeAluguelPage() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [selection, setSelection] = useState<QuoteSelection>({});
+  const quote = composeServiceQuote(repairItems, selection);
+  function changeQuantity(id: string, delta: number) {
+    setSelection((current) => ({ ...current, [id]: Math.max(0, Math.min(MAX_SERVICE_QUANTITY, (current[id] ?? 0) + delta)) }));
+  }
   return (
     <div className="portfolio-theme-prototype min-h-screen bg-[#f7f8fa] text-slate-950">
       <header className="border-b border-slate-200 bg-white/90 px-5 py-4 backdrop-blur lg:px-8">
@@ -98,7 +195,7 @@ export function MaridoDeAluguelPage() {
             <a href="#processo">Como funciona</a>
             <a href="#faq">Dúvidas</a>
           </nav>
-          <MestreCTA className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173b67] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#102d50]">
+          <MestreCTA serviceSummary={quote.summary} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173b67] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#102d50]">
             Pedir orçamento
           </MestreCTA>
         </div>
@@ -147,7 +244,7 @@ export function MaridoDeAluguelPage() {
             <ManagedText field="heroSubheadline" fallback={"Instala\u00e7\u00f5es, montagens, manuten\u00e7\u00e3o e pequenos reparos para casas, apartamentos, escrit\u00f3rios e im\u00f3veis de aluguel."} />
           </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <MestreCTA className="inline-flex min-h-12 items-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 font-bold text-slate-950 hover:bg-amber-200">
+                <MestreCTA serviceSummary={quote.summary} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 font-bold text-slate-950 hover:bg-amber-200">
                   Pedir orçamento seguro
                 </MestreCTA>
                 <a
@@ -201,6 +298,7 @@ export function MaridoDeAluguelPage() {
             <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold">
               Pequenos reparos que devolvem tempo e tranquilidade.
             </h2>
+            <p className="mt-4 max-w-2xl text-slate-600">Marque os reparos abaixo e informe uma quantidade aproximada. Você poderá descrever os detalhes e revisar a solicitação antes de continuar.</p>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map(([title, text], index) => (
                 <article
@@ -210,8 +308,58 @@ export function MaridoDeAluguelPage() {
                   <span className="text-sm font-bold text-[#173b67]">0{index + 1}</span>
                   <h3 className="mt-8 text-xl font-semibold">{title}</h3>
                   <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
+                  <div className="mt-5 space-y-3">
+                    {repairItems.filter((item) => item.group === title).map((item) => {
+                      const quantity = selection[item.id] ?? 0;
+                      return (
+                        <div key={item.id} className="rounded-xl border border-slate-200 p-2.5">
+                          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-800">
+                            <input type="checkbox" checked={quantity > 0}
+                              onChange={(event) => {
+                                const checked = event.target.checked;
+                                setSelection((current) => ({ ...current, [item.id]: checked ? 1 : 0 }));
+                              }}
+                              className="h-5 w-5 shrink-0 accent-[#173b67] focus-visible:ring-2 focus-visible:ring-[#173b67]" />
+                            <span>{item.label}</span>
+                          </label>
+                          {quantity > 0 && (
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2">
+                              <span className="text-sm text-slate-600">Quantidade</span>
+                              <div className="flex items-center gap-1">
+                                <button type="button" aria-label={`Diminuir quantidade: ${item.label}`}
+                                  disabled={quantity <= 1} onClick={() => changeQuantity(item.id, -1)}
+                                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 font-bold text-[#173b67] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-[#173b67]">−</button>
+                                <output aria-label={`Quantidade: ${item.label}`} className="min-w-8 text-center text-sm font-bold tabular-nums">{quantity}</output>
+                                <button type="button" aria-label={`Aumentar quantidade: ${item.label}`}
+                                  disabled={quantity >= MAX_SERVICE_QUANTITY} onClick={() => changeQuantity(item.id, 1)}
+                                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 font-bold text-[#173b67] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-[#173b67]">+</button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+              <h3 className="text-xl font-bold text-slate-950">Sua lista de reparos</h3>
+              <p aria-live="polite" className="mt-2 text-sm text-slate-600">{quote.rows.length} tipos de serviço · {quote.quantity} itens</p>
+              {quote.rows.length > 0 ? (
+                <>
+                  <ul className="mt-4 space-y-1 text-sm leading-6">
+                    {quote.rows.map((item) => <li key={item.id}>{item.quantity}× {item.label}</li>)}
+                  </ul>
+                  <p className="mt-4 text-sm text-slate-600">Valores sob avaliação: quantidade, materiais, complexidade e localização serão confirmados.</p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <MestreCTA serviceSummary={quote.summary} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#173b67] px-5 py-3 font-bold text-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#173b67]">
+                      Continuar com os serviços selecionados <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </MestreCTA>
+                    <button type="button" onClick={() => setSelection({})} className="min-h-12 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 focus-visible:ring-2 focus-visible:ring-[#173b67]">Limpar lista</button>
+                  </div>
+                </>
+              ) : <p className="mt-3 text-sm text-slate-600">Escolha pelo menos um item ou use o botão de orçamento para descrever outro reparo.</p>}
             </div>
           </div>
         </section>
@@ -285,7 +433,7 @@ export function MaridoDeAluguelPage() {
                 Envie seu pedido pelo funil e receba orientação para comparar escopo, prazo e
                 condições antes de contratar.
               </p>
-              <MestreCTA className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-300 px-5 py-3 font-bold text-slate-950 hover:bg-amber-200">
+              <MestreCTA serviceSummary={quote.summary} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-300 px-5 py-3 font-bold text-slate-950 hover:bg-amber-200">
                 Solicitar orçamento
               </MestreCTA>
             </div>
@@ -322,7 +470,7 @@ export function MaridoDeAluguelPage() {
                 <Star className="h-5 w-5 text-amber-500" />
                 Avaliações e experiências são conectadas ao sistema de reviews.
               </div>
-              <MestreCTA className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173b67] px-5 py-3 text-sm font-semibold text-white">
+              <MestreCTA serviceSummary={quote.summary} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173b67] px-5 py-3 text-sm font-semibold text-white">
                 Falar sobre meu reparo
               </MestreCTA>
             </div>

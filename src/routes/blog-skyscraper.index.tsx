@@ -1,9 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SKYSCRAPER_CALENDAR } from "@/lib/skyscraper-calendar";
 
 export const Route = createFileRoute("/blog-skyscraper/")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos${location.searchStr}`, statusCode: 301, replace: true });
+  },
   head: () => ({
     meta: [
       { title: "Skyscraper · 24 guias definitivos · 0WEB" },

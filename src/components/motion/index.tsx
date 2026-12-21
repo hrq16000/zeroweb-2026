@@ -10,6 +10,7 @@
  */
 import {
   createContext,
+  useSyncExternalStore,
   useContext,
   useEffect,
   useRef,
@@ -61,22 +62,18 @@ export function useMotionIntensity(): MotionIntensity {
   return useContext(IntensityContext);
 }
 
+const motionPreference = () => typeof window !== "undefined" && typeof window.matchMedia === "function"
+  ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+function subscribeMotionPreference(onChange: () => void) {
+  const query = motionPreference();
+  query?.addEventListener("change", onChange);
+  return () => query?.removeEventListener("change", onChange);
+}
+
+// A hidratação começa com o mesmo estado do servidor. Montagens locais leem a preferência imediatamente.
 export function usePrefersReducedMotion(): boolean {
-  // Lê a preferência já no primeiro render do cliente: esperar o efeito deixava
-  // um frame de conteúdo oculto para quem pediu movimento reduzido.
-  const [reduced, setReduced] = useState(() =>
-    typeof window !== "undefined" && typeof window.matchMedia === "function"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(subscribeMotionPreference, () => motionPreference()?.matches ?? false, () => false);
 }
 
 /** Observa a entrada na viewport uma única vez (thresholds do contrato global). */
@@ -458,9 +455,12 @@ export function MotionParallax({
   children: ReactNode;
 }) {
   const reduced = usePrefersReducedMotion();
+  const firstPaint = useContext(FirstPaintContext);
   const isDesktop = useDesktopViewport();
+  // O hero crítico mantém o primeiro frame estático; o parallax continua nas
+  // demais seções, depois que a composição inicial já pode ser pintada.
   // Mobile/touch e reduced motion nunca recebem parallax (contrato global).
-  const enabled = !reduced && (!desktopOnly || isDesktop) && MOTION_MOBILE.parallax !== undefined;
+  const enabled = !firstPaint && !reduced && (!desktopOnly || isDesktop) && MOTION_MOBILE.parallax !== undefined;
   const capped = Math.min(speed, MOTION_LIMITS.maxParallaxOffsetPx);
   const active = enabled && (isDesktop || !desktopOnly);
   const { ref, progress } = useScrollProgress<HTMLDivElement>(active);

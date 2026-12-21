@@ -1,3 +1,5 @@
+import { isPortfolioInformationOnly, portfolioFormOwner, portfolioSubmissionAllowed } from "@/lib/portfolio-funnel-authorization";
+import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -5,6 +7,16 @@ import { PORTFOLIO_CLIENT_KEYS, isPortfolioClientKey } from "@/lib/portfolio-cli
 import { PORTFOLIO_FUNNEL_INTENTS } from "@/lib/portfolio-funnel-context";
 import { DONA_GARIMPEIRA_CLIENT_KEY } from "@/lib/dona-garimpeira-funnel-guard";
 import { scoreLead } from "./lead-scoring";
+import {
+  collectGeoIntelligenceLocationAnswerPairs,
+  findGeoIntelligenceLocationFields,
+  normalizeGeoIntelligenceUF,
+  type GeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location";
+import {
+  resolveGeoIntelligenceIpHint,
+  resolveGeoIntelligenceMunicipality,
+} from "@/lib/geo-intelligence-location.server";
 
 // ============ Types (also used by the client UI) ============
 export type FunnelQuestionType =
@@ -79,7 +91,9 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
       .eq("status", "published")
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!form) return null;
+    if (!form || !portfolioSubmissionAllowed(form.slug, null, form.config_json)) return null;
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
+    if (formOwner && !(await resolvePortfolioRoutingKind(supabaseAdmin, formOwner))) return null;
     // Apenas este portfolio exige prova de uma versão realmente publicada.
     // Um UPDATE isolado de status não pode expor o funil em estado incompleto.
     if (form.slug === "funnel-dona-garimpeira-brecho" && !form.published_version_id) return null;
@@ -120,7 +134,7 @@ export const getPublicFunnel = createServerFn({ method: "GET" })
     // O campo whatsapp_enabled representa alerta institucional, nunca o
     // destino privado do funil do cliente. Evitar sinalização enganosa.
     const operationalWhatsApp =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !formOwner
         ? resolveOperationalWhatsAppContact()
         : null;
     return {
@@ -165,9 +179,12 @@ const submitSchema = z.object({
       gclid: z.string().max(255).optional(),
       fbclid: z.string().max(255).optional(),
       started_at: z.string().max(50).optional(),
+      cta_id: z.string().max(160).optional(),
+      funnel_intent: z.string().max(80).optional(),
+      review_confirmed: z.boolean().optional(),
       session_id: z.string().min(4).max(120).optional(),
       // Chave do cliente de portfólio: isola o lead e o destino pelo clientKey.
-      client_key: z.enum(PORTFOLIO_CLIENT_KEYS).optional(),
+      client_key: portfolioRoutingKeySchema.optional(),
       // Contexto de carrinho/pedido preservado em todas as transições.
       order_context: z
         .object({
@@ -184,20 +201,24 @@ const submitSchema = z.object({
   recovery_contact: z.string().max(40).optional(),
 });
 
-async function lookupGeo(ip: string | null): Promise<Record<string, unknown>> {
-  if (!ip || ip === "127.0.0.1" || ip === "::1") return {};
+async function lookupGeo(): Promise<Record<string, unknown>> {
   try {
-    const r = await fetch(`https://ipwho.is/${ip}`, { signal: AbortSignal.timeout(2500) });
-    if (!r.ok) return {};
-    const j = (await r.json()) as Record<string, unknown>;
-    if (j && j.success === false) return {};
+    const location = await resolveGeoIntelligenceIpHint({
+      country: getRequestHeader("x-vercel-ip-country") ?? null,
+      region: getRequestHeader("x-vercel-ip-country-region") ?? null,
+      city: getRequestHeader("x-vercel-ip-city") ?? null,
+    });
+    if (!location) return {};
     return {
-      city: j.city, region: j.region, country: j.country,
-      neighborhood: j.district ?? j.suburb ?? j.neighborhood,
-      isp: (j.connection as Record<string, unknown> | undefined)?.isp,
-      org: (j.connection as Record<string, unknown> | undefined)?.org,
+      city: location.city,
+      region: location.state,
+      country: "Brasil",
+      municipality_ibge_id: location.id,
+      geo_source: "ip",
     };
-  } catch { return {}; }
+  } catch {
+    return {};
+  }
 }
 
 function fmtAnswers(answers: Record<string, unknown>, questions: { key: string; label: string; options: FunnelOption[] }[]): string {
@@ -216,8 +237,6 @@ function fmtAnswers(answers: Record<string, unknown>, questions: { key: string; 
 function fmtMetadata(meta: Record<string, unknown>): string {
   const lines: string[] = [];
   if (meta.city || meta.region) lines.push(`📍 ${meta.city ?? "?"} - ${meta.region ?? "?"} ${meta.country ? `(${meta.country})` : ""}`);
-  if (meta.isp) lines.push(`🌐 ISP: ${meta.isp}`);
-  if (meta.ip) lines.push(`🔢 IP: ${meta.ip}`);
   if (meta.page_url) lines.push(`📄 Página: ${meta.page_url}`);
   if (meta.referrer) lines.push(`↩️ Referrer: ${meta.referrer}`);
   const utm = meta.utm as Record<string, string> | undefined;
@@ -240,14 +259,26 @@ export const submitFunnel = createServerFn({ method: "POST" })
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const submittedAnswers: Record<string, unknown> = { ...data.answers };
 
     const { data: form, error: fErr } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, name, slug, status, published_version_id, whatsapp_config")
+      .select("id, name, slug, status, published_version_id, whatsapp_config, config_json")
       .eq("id", data.form_id)
       .maybeSingle();
     if (fErr) throw new Error(fErr.message);
     if (!form || form.status !== "published") throw new Error("Funil não disponível");
+    if (!portfolioSubmissionAllowed(form.slug, data.client_metadata?.client_key, form.config_json)) {
+      throw new Error("Funil não disponível para este projeto.");
+    }
+    const formOwner = portfolioFormOwner(form.slug, form.config_json);
+    if (formOwner) data.client_metadata = { ...data.client_metadata, client_key: formOwner };
+    if (data.client_metadata?.client_key && !(await resolvePortfolioRoutingKind(supabaseAdmin, data.client_metadata.client_key))) {
+      throw new Error("Projeto de portfólio não registrado.");
+    }
+    if (data.client_metadata?.client_key && data.client_metadata.review_confirmed !== true) {
+      throw new Error("Revise e confirme a solicitação antes de continuar.");
+    }
     if (form.slug === "portfolio-infinito-spa" || form.slug === "funnel-infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
     }
@@ -292,6 +323,48 @@ export const submitFunnel = createServerFn({ method: "POST" })
       options: Array.isArray(q.options_json) ? (q.options_json as unknown as FunnelOption[]) : [],
     }));
 
+    // Validate recognizable Brazilian municipality/UF answers against IBGE before persistence.
+    const locationFields = findGeoIntelligenceLocationFields(questions);
+    const locationPairs = collectGeoIntelligenceLocationAnswerPairs(questions, submittedAnswers);
+    const requestCountry = (getRequestHeader("x-vercel-ip-country") ?? "").trim().toUpperCase();
+    if (requestCountry === "BR") {
+      for (const key of [...locationFields.cityKeys, ...locationFields.combinedKeys]) {
+        const value = submittedAnswers[key];
+        if (typeof value === "string" && value.trim() &&
+          !locationPairs.some((pair) => pair.cityKey === key || pair.combinedKey === key)) {
+          throw new Error("Informe município e UF juntos para validar a localização.");
+        }
+      }
+    }
+    let answerMunicipality: GeoIntelligenceMunicipality | null = null;
+    for (const pair of locationPairs) {
+      const state = normalizeGeoIntelligenceUF(pair.state);
+      if (!state) {
+        if (requestCountry === "BR" && /^[a-z]{2}$/i.test(pair.state)) {
+          throw new Error("Informe uma UF brasileira válida para a cidade selecionada.");
+        }
+        continue; // Foreign jurisdictions remain manually editable.
+      }
+      let municipality: GeoIntelligenceMunicipality | null = null;
+      try {
+        municipality = await resolveGeoIntelligenceMunicipality(pair.city, state);
+      } catch {
+        throw new Error("Não foi possível validar o município agora. Tente novamente.");
+      }
+      if (!municipality) {
+        throw new Error("A cidade e a UF informadas não correspondem a um município brasileiro.");
+      }
+      if (pair.cityKey) submittedAnswers[pair.cityKey] = municipality.city;
+      if (pair.stateKey) submittedAnswers[pair.stateKey] = municipality.state;
+      if (pair.combinedKey) submittedAnswers[pair.combinedKey] = `${municipality.city}/${municipality.state}`;
+      answerMunicipality = municipality;
+    }
+
+    const portfolioOrigin = data.client_metadata?.client_key
+      ? portfolioConversionOrigin(data.client_metadata.page_url, data.client_metadata.cta_id,
+          data.client_metadata.funnel_intent, { ...(data.client_metadata.utm ?? {}), gclid: data.client_metadata.gclid, fbclid: data.client_metadata.fbclid })
+      : null;
+
     // ---- metadata ----
     let ip: string | null = null;
     try { ip = getRequestIP({ xForwardedFor: true }) ?? null; } catch { /* no req ctx */ }
@@ -308,14 +381,16 @@ export const submitFunnel = createServerFn({ method: "POST" })
       throw new Error("Muitos envios seguidos. Aguarde alguns minutos e tente novamente.");
     }
 
-    const geo = await lookupGeo(ip);
+    const geo = await lookupGeo();
     const metadata: Record<string, unknown> = {
-      ip, user_agent,
-      referrer: data.client_metadata?.referrer ?? referrer,
-      page_url: data.client_metadata?.page_url,
-      utm: data.client_metadata?.utm ?? {},
-      gclid: data.client_metadata?.gclid,
-      fbclid: data.client_metadata?.fbclid,
+      user_agent,
+      referrer: portfolioOrigin ? portfolioConversionOrigin(data.client_metadata?.referrer ?? referrer, null, null).pageUrl : data.client_metadata?.referrer ?? referrer,
+      page_url: portfolioOrigin ? portfolioOrigin.pageUrl : data.client_metadata?.page_url,
+      utm: portfolioOrigin ? portfolioOrigin.attribution : data.client_metadata?.utm ?? {},
+      gclid: portfolioOrigin ? portfolioOrigin.attribution.gclid : data.client_metadata?.gclid,
+      fbclid: portfolioOrigin ? portfolioOrigin.attribution.fbclid : data.client_metadata?.fbclid,
+      ...(portfolioOrigin ? { cta_id: portfolioOrigin.ctaId, funnel_intent: portfolioOrigin.intent,
+        review_confirmed: data.client_metadata?.review_confirmed === true } : {}),
       started_at: data.client_metadata?.started_at,
       // Identificador técnico da sessão de telemetria (sem PII), quando o
       // cliente o envia: é o que liga o lead à origem já medida.
@@ -329,12 +404,19 @@ export const submitFunnel = createServerFn({ method: "POST" })
         : {}),
       completed_at: new Date().toISOString(),
       ...geo,
+      ...(answerMunicipality ? {
+        submitted_location: {
+          city: answerMunicipality.city,
+          state: answerMunicipality.state,
+          municipality_ibge_id: answerMunicipality.id,
+        },
+      } : {}),
     };
 
     // pull contact fields
-    const contact_name = (data.answers.nome ?? data.answers.name ?? null) as string | null;
-    const contact_email = (data.answers.email ?? null) as string | null;
-    const answeredPhone = (data.answers.telefone ?? data.answers.phone ?? data.answers.whatsapp ?? null) as string | null;
+    const contact_name = (submittedAnswers.nome ?? submittedAnswers.name ?? null) as string | null;
+    const contact_email = (submittedAnswers.email ?? null) as string | null;
+    const answeredPhone = (submittedAnswers.telefone ?? submittedAnswers.phone ?? submittedAnswers.whatsapp ?? null) as string | null;
 
     const { normalizeRecoveryPhone, RECOVERY_CONTACT_PURPOSE } = await import(
       "@/lib/lead-recoverability"
@@ -355,22 +437,22 @@ export const submitFunnel = createServerFn({ method: "POST" })
     // WhatsApp institucional; o único destino futuro é o clientKey próprio,
     // resolvido após a gravação pela rotina de token.
     const operationalAlert =
-      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled
+      form.slug !== "funnel-dona-garimpeira-brecho" && wa.enabled && !data.client_metadata?.client_key
         ? resolveOperationalWhatsAppContact()
         : null;
-    const answersText = fmtAnswers(data.answers, questions);
+    const answersText = fmtAnswers(submittedAnswers, questions);
     const metadataText = fmtMetadata(metadata);
     const whatsapp_user_url: string | null = null;
 
     // ---- Scoring + tags ----
-    const scoring = scoreLead(data.answers);
+    const scoring = scoreLead(submittedAnswers);
 
     // ---- Insert lead: sempre antes da decisão de redirect ----
     const { data: lead, error: insErr } = await supabaseAdmin
       .from("dynamic_form_leads")
       .insert({
         form_id: form.id,
-        answers_json: data.answers,
+        answers_json: submittedAnswers,
         metadata_json: metadata as any,
         contact_name, contact_email, contact_phone,
         whatsapp_user_url,
@@ -595,6 +677,9 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     funnelIntent: z.enum(PORTFOLIO_FUNNEL_INTENTS).optional(),
     locale: z.enum(["pt-BR", "es-CL"]).optional(),
     pageUrl: z.string().url().max(500).optional(),
+    ctaId: z.string().max(160).optional(),
+    attribution: z.record(z.string(), z.string().max(255)).optional(),
+    reviewConfirmed: z.boolean().optional(),
     sessionId: z.string().min(4).max(120).optional(),
     visitorId: z.string().min(4).max(120).optional(),
     orderContext: z.object({
@@ -617,6 +702,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
   }).parse(data))
 
   .handler(async ({ data }) => {
+    if (isPortfolioInformationOnly(data.clientKey)) throw new Error("Demonstração informativa: captação não autorizada.");
     // Clientes com formulário dedicado não podem cair no funil legado.
     if (data.clientKey === "infinito-spa") {
       throw new Error("Use o formulário próprio da Infinito Spa.");
@@ -625,6 +711,10 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
     if (data.clientKey === DONA_GARIMPEIRA_CLIENT_KEY) {
       throw new Error("Use o formulário próprio da Dona Garimpeira.");
     }
+
+    // JK uses its own explicit order review (documented assisted-order exception).
+    const assistedOrder = data.clientKey === "jk-delicias-gourmet" && data.funnelIntent === "pedido" && Boolean(data.orderContext?.order_items);
+    if (data.reviewConfirmed !== true && !assistedOrder) throw new Error("Revise e confirme a solicitação antes de continuar.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const routingKind = await resolvePortfolioRoutingKind(supabaseAdmin as any, data.clientKey);
@@ -645,7 +735,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
         : [clientFunnelSlug, clientFunnelSlugAlt, "funnel-service"];
     const { data: forms, error: formError } = await supabaseAdmin
       .from("dynamic_forms")
-      .select("id, slug")
+      .select("id, slug, config_json")
       .in("slug", funnelSlugs)
       .eq("status", "published");
     if (formError) throw new Error("Funil de atendimento indisponível");
@@ -680,12 +770,12 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
             },
             { onConflict: "slug" },
           )
-          .select("id, slug")
+          .select("id, slug, config_json")
           .maybeSingle();
         if (provisioned) form = provisioned;
       }
     }
-    if (!form) throw new Error("Funil de atendimento indisponível");
+    if (!form || !portfolioSubmissionAllowed(form.slug, data.clientKey, form.config_json)) throw new Error("Funil de atendimento indisponível");
 
     let ip: string | null = null;
     let pageUrl = "";
@@ -699,7 +789,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       throw new Error("Muitos envios seguidos. Aguarde alguns minutos e tente novamente.");
     }
 
-    const geo = await lookupGeo(ip);
+    const geo = await lookupGeo();
     const { normalizeRecoveryPhone, decideLeadRecoverability, RECOVERY_CONTACT_PURPOSE } =
       await import("@/lib/lead-recoverability");
     const recoveryPhone = normalizeRecoveryPhone(data.recoveryContact ?? null, data.locale ?? "pt-BR");
@@ -711,6 +801,7 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       throw new Error("Ingresa un WhatsApp chileno válido para registrar la consulta.");
     }
 
+    const origin = portfolioConversionOrigin(data.pageUrl ?? pageUrl, data.ctaId ?? `portfolio_quiz:${data.clientKey}`, data.funnelIntent ?? data.mode, data.attribution);
     const quizMetadata: Record<string, unknown> = {
       source: "portfolio_client",
       client_key: data.clientKey,
@@ -723,14 +814,19 @@ export const submitPortfolioQuiz = createServerFn({ method: "POST" })
       ...(data.locale ? { locale: data.locale } : {}),
       ...(hasOrderContext ? { order_context: orderContext } : {}),
       completed_at: new Date().toISOString(),
-      page_url: data.pageUrl ?? pageUrl,
+      page_url: origin.pageUrl,
+      cta_id: origin.ctaId,
+      utm: origin.attribution,
+      gclid: origin.attribution.gclid,
+      fbclid: origin.attribution.fbclid,
+      ...(data.reviewConfirmed === true ? { review_confirmed: true } : {}),
       ...(data.previewLocation ? { preview_location: data.previewLocation } : {}),
       ...(data.sessionId ? { session_id: data.sessionId } : {}),
       ...(data.visitorId ? { visitor_id: data.visitorId } : {}),
       ...(geo.city ? { city: geo.city } : {}),
       ...(geo.region ? { region: geo.region } : {}),
-      ...(geo.neighborhood ? { neighborhood: geo.neighborhood } : {}),
-      ...(geo.isp ? { isp: geo.isp } : {}),
+      ...(geo.municipality_ibge_id ? { municipality_ibge_id: geo.municipality_ibge_id } : {}),
+      ...(geo.geo_source ? { geo_source: geo.geo_source } : {}),
       ...(recoveryPhone
         ? {
             recovery_contact_kind: "whatsapp",
