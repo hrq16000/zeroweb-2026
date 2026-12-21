@@ -62,6 +62,8 @@ try {
       assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content") || "").includes(slug));
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
       assert.ok(schemas.some(s => s.includes("Bakery")), "schema Bakery");
+      // The server-rendered heading can appear before the hydrated sections settle.
+      await page.locator("#momentos").waitFor({ state: "visible", timeout: 20000 });
       for (const section of ["momentos","sabores","localizacao","redes","perguntas"])
         assert.equal(await page.locator("#" + section).count(), 1, "seção " + section);
       assert.ok(await page.locator('a[href*="google.com/maps"]').count() > 0);
