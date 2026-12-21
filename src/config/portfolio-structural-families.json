@@ -2,63 +2,285 @@
   "doc": "STRUCTURAL_ORIGINALITY — docs/PORTFOLIO_STRUCTURAL_ORIGINALITY_ADDENDUM.md. Vocabulário de composição das landings /portfolio/:slug. O Blueprint é motor de composições autorais: escolher aqui é decisão criativa por projeto, nunca default herdado.",
   "version": 1,
   "layoutFamilies": [
-    { "id": "editorial-premium", "label": "Editorial Premium", "notes": "Tipografia dominante, respiros largos, mídia como pausa." },
-    { "id": "local-de-bairro", "label": "Local de Bairro", "notes": "Presença física, região e rotina de atendimento no centro." },
-    { "id": "industrial-institucional", "label": "Industrial/Institucional", "notes": "Capacidade, estrutura e aplicações antes da prova." },
-    { "id": "servico-tecnico", "label": "Serviço Técnico", "notes": "Sintoma, diagnóstico e resolução como espinha dorsal." },
-    { "id": "showcase-visual", "label": "Showcase Visual", "notes": "Mídia domina; texto é legenda contextual." },
-    { "id": "processo-e-etapas", "label": "Processo e Etapas", "notes": "Dramaturgia sequencial: o como conduz a página." },
-    { "id": "autoridade-e-prova", "label": "Autoridade e Prova", "notes": "Prova e reputação assumem a primeira dobra." },
-    { "id": "catalogo-capacidades", "label": "Catálogo/Capacidades", "notes": "Linhas de serviço e escopo como grade navegável." }
+    {
+      "id": "editorial-premium",
+      "label": "Editorial Premium",
+      "notes": "Tipografia dominante, respiros largos, mídia como pausa."
+    },
+    {
+      "id": "local-de-bairro",
+      "label": "Local de Bairro",
+      "notes": "Presença física, região e rotina de atendimento no centro."
+    },
+    {
+      "id": "industrial-institucional",
+      "label": "Industrial/Institucional",
+      "notes": "Capacidade, estrutura e aplicações antes da prova."
+    },
+    {
+      "id": "servico-tecnico",
+      "label": "Serviço Técnico",
+      "notes": "Sintoma, diagnóstico e resolução como espinha dorsal."
+    },
+    {
+      "id": "showcase-visual",
+      "label": "Showcase Visual",
+      "notes": "Mídia domina; texto é legenda contextual."
+    },
+    {
+      "id": "processo-e-etapas",
+      "label": "Processo e Etapas",
+      "notes": "Dramaturgia sequencial: o como conduz a página."
+    },
+    {
+      "id": "autoridade-e-prova",
+      "label": "Autoridade e Prova",
+      "notes": "Prova e reputação assumem a primeira dobra."
+    },
+    {
+      "id": "catalogo-capacidades",
+      "label": "Catálogo/Capacidades",
+      "notes": "Linhas de serviço e escopo como grade navegável."
+    }
   ],
   "heroFamilies": [
-    { "id": "split-editorial", "label": "Split editorial", "notes": "Texto dominante + imagem secundária." },
-    { "id": "cinematic-fullbleed", "label": "Cinemático full-bleed", "notes": "Imagem em tela cheia + texto sobreposto." },
-    { "id": "media-led", "label": "Guiado por mídia", "notes": "Mídia primeiro, texto apoiando." },
-    { "id": "centered-institutional", "label": "Centrado institucional", "notes": "Composição centralizada e sóbria." },
-    { "id": "proof-first", "label": "Prova social na dobra", "notes": "Avaliação, números e confiança já no topo." },
-    { "id": "process-first", "label": "Processo na dobra", "notes": "Como funciona abre a página." },
-    { "id": "catalog-first", "label": "Catálogo na dobra", "notes": "Linhas de serviço abrem a página." },
-    { "id": "local-narrative", "label": "Narrativo/local", "notes": "Bairro, região e presença física abrem a narrativa." }
+    {
+      "id": "split-editorial",
+      "label": "Split editorial",
+      "notes": "Texto dominante + imagem secundária."
+    },
+    {
+      "id": "cinematic-fullbleed",
+      "label": "Cinemático full-bleed",
+      "notes": "Imagem em tela cheia + texto sobreposto."
+    },
+    {
+      "id": "media-led",
+      "label": "Guiado por mídia",
+      "notes": "Mídia primeiro, texto apoiando."
+    },
+    {
+      "id": "centered-institutional",
+      "label": "Centrado institucional",
+      "notes": "Composição centralizada e sóbria."
+    },
+    {
+      "id": "proof-first",
+      "label": "Prova social na dobra",
+      "notes": "Avaliação, números e confiança já no topo."
+    },
+    {
+      "id": "process-first",
+      "label": "Processo na dobra",
+      "notes": "Como funciona abre a página."
+    },
+    {
+      "id": "catalog-first",
+      "label": "Catálogo na dobra",
+      "notes": "Linhas de serviço abrem a página."
+    },
+    {
+      "id": "local-narrative",
+      "label": "Narrativo/local",
+      "notes": "Bairro, região e presença física abrem a narrativa."
+    },
+    {
+      "id": "poster-led",
+      "label": "Poster-led",
+      "notes": "Cartaz original de produto ou combo como âncora visual dominante, com narrativa e chamada editorial próprias."
+    },
+    {
+      "id": "dual-product-poster",
+      "label": "Dual product poster",
+      "description": "Abertura editorial assimétrica com um pôster dominante de combos ao lado da narrativa e do masthead da marca."
+    },
+    {
+      "id": "coastal-horizon-editorial",
+      "label": "Horizonte costeiro editorial",
+      "notes": "Foto vertical da orla em perspectiva ao lado de título editorial em azul profundo; a praia conduz a descoberta da hospedagem."
+    }
   ],
   "sectionRhythms": [
-    { "id": "dense-technical", "label": "Denso técnico" },
-    { "id": "airy-editorial", "label": "Arejado editorial" },
-    { "id": "alternating-contrast", "label": "Alternância clara/escura" },
-    { "id": "crescendo", "label": "Crescendo até o fechamento" },
-    { "id": "modular-grid", "label": "Modular em grade" },
-    { "id": "long-scroll-immersive", "label": "Rolagem longa imersiva" }
+    {
+      "id": "dense-technical",
+      "label": "Denso técnico"
+    },
+    {
+      "id": "airy-editorial",
+      "label": "Arejado editorial"
+    },
+    {
+      "id": "alternating-contrast",
+      "label": "Alternância clara/escura"
+    },
+    {
+      "id": "crescendo",
+      "label": "Crescendo até o fechamento"
+    },
+    {
+      "id": "modular-grid",
+      "label": "Modular em grade"
+    },
+    {
+      "id": "long-scroll-immersive",
+      "label": "Rolagem longa imersiva"
+    },
+    {
+      "id": "two-act-menu-flow",
+      "label": "Two-act menu flow",
+      "description": "Jornada em dois atos — pizzaria e jantar primeiro; almoço e restaurante depois — com história e localização entre eles."
+    },
+    {
+      "id": "coastal-story-arc",
+      "label": "Arco narrativo da estadia",
+      "notes": "Percurso próprio praia → experiência → quartos → café → galeria → pets → mapa → dúvidas → consulta de datas."
+    }
   ],
   "proofStyles": [
-    { "id": "trust-bar", "label": "Barra de confiança" },
-    { "id": "highlighted-rating", "label": "Avaliação destacada" },
-    { "id": "review-cards", "label": "Depoimentos em cards" },
-    { "id": "animated-numbers", "label": "Números animados" },
-    { "id": "local-seal", "label": "Selo local" },
-    { "id": "why-they-search", "label": "Por que procuram esta empresa" },
-    { "id": "service-timeline", "label": "Timeline de atendimento" },
-    { "id": "situation-compare", "label": "Comparativo de situações" },
-    { "id": "captioned-gallery", "label": "Galeria com legenda contextual" }
+    {
+      "id": "trust-bar",
+      "label": "Barra de confiança"
+    },
+    {
+      "id": "highlighted-rating",
+      "label": "Avaliação destacada"
+    },
+    {
+      "id": "review-cards",
+      "label": "Depoimentos em cards"
+    },
+    {
+      "id": "animated-numbers",
+      "label": "Números animados"
+    },
+    {
+      "id": "local-seal",
+      "label": "Selo local"
+    },
+    {
+      "id": "why-they-search",
+      "label": "Por que procuram esta empresa"
+    },
+    {
+      "id": "service-timeline",
+      "label": "Timeline de atendimento"
+    },
+    {
+      "id": "situation-compare",
+      "label": "Comparativo de situações"
+    },
+    {
+      "id": "captioned-gallery",
+      "label": "Galeria com legenda contextual"
+    },
+    {
+      "id": "tenure-menu-proof",
+      "label": "Tenure and menu proof",
+      "description": "Prova baseada em tempo de operação informado, cardápio promocional fornecido e endereço; sem reviews ou métricas não verificadas."
+    },
+    {
+      "id": "coastal-stay-facts",
+      "label": "Fatos práticos de hospedagem",
+      "notes": "Prova por distância do mar, café da manhã, política pet, endereço e mapa; sem depender de rating ou depoimento."
+    }
   ],
   "mediaNarratives": [
-    { "id": "hero-full-image", "label": "Hero full image" },
-    { "id": "mosaic-gallery", "label": "Galeria em mosaico" },
-    { "id": "editorial-band", "label": "Faixa editorial" },
-    { "id": "technical-collage", "label": "Colagem técnica" },
-    { "id": "photo-cards", "label": "Cards com fotos reais" },
-    { "id": "before-after", "label": "Comparativo antes/depois" },
-    { "id": "media-timeline", "label": "Timeline com mídia" },
-    { "id": "storefront-proof", "label": "Prova local/fachada" },
-    { "id": "environment-portrait", "label": "Retrato de ambiente" },
-    { "id": "service-in-action", "label": "Serviço em execução" }
+    {
+      "id": "hero-full-image",
+      "label": "Hero full image"
+    },
+    {
+      "id": "mosaic-gallery",
+      "label": "Galeria em mosaico"
+    },
+    {
+      "id": "editorial-band",
+      "label": "Faixa editorial"
+    },
+    {
+      "id": "technical-collage",
+      "label": "Colagem técnica"
+    },
+    {
+      "id": "photo-cards",
+      "label": "Cards com fotos reais"
+    },
+    {
+      "id": "before-after",
+      "label": "Comparativo antes/depois"
+    },
+    {
+      "id": "media-timeline",
+      "label": "Timeline com mídia"
+    },
+    {
+      "id": "storefront-proof",
+      "label": "Prova local/fachada"
+    },
+    {
+      "id": "environment-portrait",
+      "label": "Retrato de ambiente"
+    },
+    {
+      "id": "service-in-action",
+      "label": "Serviço em execução"
+    },
+    {
+      "id": "five-poster-wall",
+      "label": "Parede de cinco cartazes",
+      "notes": "Cinco artes originais de cardápio com papéis independentes em uma parede editorial de produtos."
+    },
+    {
+      "id": "menu-product-rail",
+      "label": "Menu product rail",
+      "description": "Fotografia real de produtos agrupada por combo e tamanho, seguida de conteúdo textual independente para o almoço."
+    },
+    {
+      "id": "coastal-stay-mosaic",
+      "label": "Mosaico narrativo de hospedagem costeira",
+      "notes": "Orla vertical na abertura e mosaico de fotos reais distribuídas por quarto, café, fachada, entrada e áreas da pousada."
+    }
   ],
   "ctaStyles": [
-    { "id": "hero-primary", "label": "CTA no hero" },
-    { "id": "mid-banner", "label": "Banner intermediário" },
-    { "id": "post-proof", "label": "Contextual após prova" },
-    { "id": "floating-persistent", "label": "Fixo flutuante" },
-    { "id": "immersive-close", "label": "Fechamento imersivo" },
-    { "id": "next-step-block", "label": "Bloco de próximo passo" }
+    {
+      "id": "hero-primary",
+      "label": "CTA no hero"
+    },
+    {
+      "id": "mid-banner",
+      "label": "Banner intermediário"
+    },
+    {
+      "id": "post-proof",
+      "label": "Contextual após prova"
+    },
+    {
+      "id": "floating-persistent",
+      "label": "Fixo flutuante"
+    },
+    {
+      "id": "immersive-close",
+      "label": "Fechamento imersivo"
+    },
+    {
+      "id": "next-step-block",
+      "label": "Bloco de próximo passo"
+    },
+    {
+      "id": "persistent-order-cart",
+      "label": "Comanda persistente",
+      "notes": "Barra de cesta sempre acessível que abre a revisão do pedido e o handoff assistido."
+    },
+    {
+      "id": "dual-channel-order",
+      "label": "Dual-channel order",
+      "description": "Checkout externo oficial para pizza e funil contextual próprio para almoço, com CTA flutuante compartilhado."
+    },
+    {
+      "id": "date-anchored-booking",
+      "label": "Consulta de datas ancorada",
+      "notes": "Ação flutuante específica de reserva, conectada ao modal de datas e hóspedes e à consulta no cabeçalho."
+    }
   ],
   "comparisonWindow": {
     "recentProjects": 12,
@@ -72,5 +294,12 @@
     "axisRepeatWarn": 2,
     "skinSwapMinDistinctAxes": 3
   },
-  "axes": ["layoutFamily", "heroFamily", "sectionRhythm", "proofStyle", "mediaNarrative", "ctaStyle"]
+  "axes": [
+    "layoutFamily",
+    "heroFamily",
+    "sectionRhythm",
+    "proofStyle",
+    "mediaNarrative",
+    "ctaStyle"
+  ]
 }

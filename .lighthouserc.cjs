@@ -29,6 +29,8 @@ const shardIndex = Math.max(0, Number(process.env.LHCI_SHARD_INDEX || 0));
 const LIGHTHOUSE_SCOPE = process.env.LHCI_SCOPE || "full";
 const PREVIEW_ONLY = LIGHTHOUSE_SCOPE === "preview";
 const NAVIGATION_ONLY = LIGHTHOUSE_SCOPE === "navigation";
+const HOME_ONLY = LIGHTHOUSE_SCOPE === "home";
+const GEO_FUNNEL_ONLY = LIGHTHOUSE_SCOPE === "geo-funnel";
 const PWE_ONLY = LIGHTHOUSE_SCOPE === "pwe";
 const pweUrls = PWE_ONLY && shardIndex === 0
   ? [
@@ -57,6 +59,11 @@ const DEMO_ONLY =
 const selectedPortfolioSlugs = LIGHTHOUSE_ONLY.filter(
   (slug) => DEMO_ONLY || !draftPortfolioSlugs.has(slug),
 );
+
+const homeUrls = HOME_ONLY && shardIndex === 0 ? [`${TARGET_URL}/`] : [];
+const geoFunnelUrls = GEO_FUNNEL_ONLY && shardIndex === 0
+  ? [`${TARGET_URL}/funil-geo-intelligence-360`]
+  : [];
 
 const regionalUrls =
   LIGHTHOUSE_SCOPE === "regional" && shardIndex === 0
@@ -90,7 +97,7 @@ const previewUrls = PREVIEW_ONLY && shardIndex === 0
   : [];
 const portfolioIndexOnly = LIGHTHOUSE_ONLY.includes("portfolio-index");
 const individualPortfolioOnly = selectedPortfolioSlugs.filter((slug) => slug !== "portfolio-index");
-const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
+const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? [] : individualPortfolioOnly.length
   ? individualPortfolioOnly.map((slug) => `${TARGET_URL}/portfolio/${slug}`)
   : LIGHTHOUSE_ONLY.length
     ? []
@@ -100,7 +107,7 @@ const portfolioUrls = LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGAT
           .filter(({ slug }, index) => !draftPortfolioSlugs.has(slug) && index % shardCount === shardIndex)
           .map(({ slug }) => `${TARGET_URL}/portfolio/${slug}`);
 const commonUrls =
-  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || PWE_ONLY ? [] :
+  LIGHTHOUSE_SCOPE === "services" || PREVIEW_ONLY || NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? [] :
   portfolioIndexOnly && shardIndex === 0
     ? [`${TARGET_URL}/portfolio`]
     : LIGHTHOUSE_ONLY.length === 0 && LIGHTHOUSE_SCOPE !== "regional" && shardIndex === 0
@@ -119,7 +126,7 @@ const baselineAssertions = {
   "categories:performance": ["error", { minScore: 0.9 }],
   // Uma prévia deliberadamente noindex não é uma página elegível ao Google.
   // SEO público permanece obrigatório nos portfolios indexáveis.
-  "categories:seo": [PREVIEW_ONLY || DEMO_ONLY ? "warn" : "error", { minScore: 0.95 }],
+  "categories:seo": [PREVIEW_ONLY || DEMO_ONLY || GEO_FUNNEL_ONLY ? "warn" : "error", { minScore: 0.95 }],
   "categories:accessibility": ["error", { minScore: 0.95 }],
   "categories:best-practices": ["warn", { minScore: 0.9 }],
 
@@ -146,10 +153,19 @@ const baselineAssertions = {
   "uses-long-cache-ttl": ["warn", { maxNumericValue: 200000 }],
 };
 
+// Ecommerce On is reachable but deliberately omitted from the reference shelf and
+// sitemap (covered by portfolio-sitemap.test.ts). Keep collecting Lighthouse for
+// it; only its aggregate SEO grade is advisory. All individual audits still run.
+const hiddenReferencePath = "/portfolio/ecommerce-on";
+const isHiddenReference = portfolioCatalog.some(({ slug, referenceVisible }) =>
+  slug === "ecommerce-on" && referenceVisible === false);
+const hiddenReferenceSuffix = hiddenReferencePath + "/?(?:[?#]|$)";
+const auditsHiddenReference = isHiddenReference && portfolioUrls.some((url) => new URL(url).pathname === hiddenReferencePath);
+
 module.exports = {
   ci: {
     collect: {
-      url: [...pweUrls, ...navigationUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
+      url: [...pweUrls, ...navigationUrls, ...homeUrls, ...geoFunnelUrls, ...previewUrls, ...regionalUrls, ...serviceUrls, ...commonUrls, ...portfolioUrls],
       ...(USE_LOCAL_SERVER
         ? {
             // PR e push em main medem o artefato do próprio commit.
@@ -162,7 +178,7 @@ module.exports = {
             startServerReadyTimeout: 180000,
           }
         : {}),
-      numberOfRuns: NAVIGATION_ONLY || PWE_ONLY ? 1 : 2,
+      numberOfRuns: NAVIGATION_ONLY || HOME_ONLY || GEO_FUNNEL_ONLY || PWE_ONLY ? 1 : 2,
       settings: {
         ...(PWE_ONLY ? { formFactor: "mobile", throttlingMethod: "devtools" } : { preset: "desktop" }),
         chromeFlags: "--no-sandbox --headless=new",
@@ -174,6 +190,14 @@ module.exports = {
         // Tighten only the acquisition landing; retain every existing assertion on all eight routes.
         { matchingUrlPattern: "^https?://[^/]+/presenca-web-essencial(?:[/?#]|$)", assertions: {
           "total-blocking-time": ["error", { maxNumericValue: 150 }],
+        } },
+      ],
+    } : auditsHiddenReference && !PREVIEW_ONLY && !DEMO_ONLY ? {
+      assertMatrix: [
+        { matchingUrlPattern: "^https?://[^/?#]+(?=/)(?!" + hiddenReferenceSuffix + ")", assertions: baselineAssertions },
+        { matchingUrlPattern: "^https?://[^/?#]+" + hiddenReferenceSuffix, assertions: {
+          ...baselineAssertions,
+          "categories:seo": ["warn", { minScore: 0.95 }],
         } },
       ],
     } : { assertions: baselineAssertions },

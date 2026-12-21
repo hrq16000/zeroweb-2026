@@ -1,11 +1,14 @@
 // Sprint 12 — Hub dedicado /blog/seo
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { HubPage, buildHubHead } from "@/components/site/HubPage";
 import { findCluster } from "@/lib/content-taxonomy";
 
 const CLUSTER_SLUG = "seo";
 
 export const Route = createFileRoute("/blog/seo")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos/criacao-de-sites${location.searchStr}`, statusCode: 301, replace: true });
+  },
   validateSearch: (search: Record<string, unknown>) => {
     const raw = Number(search.page);
     const page = Number.isFinite(raw) && raw > 1 ? Math.floor(raw) : 1;

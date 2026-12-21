@@ -346,6 +346,27 @@
       "brandReview": "UNREVIEWED",
       "authored": true,
       "notes": "Marca principal fotografada na placa fornecida; ícone BO editorial derivado e não oficial."
+    },
+    "delicias-da-cami": {
+      "brandOrigin": "DEMO_CREATED_BY_0WEB",
+      "brandReview": "PENDING_CLIENT_APPROVAL",
+      "classification": "BRAND_CONCEPT_PENDING_CLIENT_CONFIRMATION",
+      "authored": true,
+      "logo": "/images/delicias-da-cami/logo-lockup.svg",
+      "originalWordmark": "/images/delicias-da-cami/logo-light.webp",
+      "direction": {
+        "concept": "bolo em camadas com cobertura rosa e detalhes de açúcar dourado, acompanhado do lettering original Delícias da Cami",
+        "personality": "acolhedora, festiva, artesanal e luminosa",
+        "shapeLanguage": "camadas de bolo, cobertura ondulada e pequenos brilhos assimétricos",
+        "typography": "lettering original preservado; descritor em sans geométrica de alto peso",
+        "colors": [
+          "#30211c",
+          "#d59a32",
+          "#e86d91",
+          "#fff8ef"
+        ]
+      },
+      "notes": "O arquivo original logo-light.webp permanece intacto como referência. A 0WEB propôs um novo símbolo e lockup vetorial com o nome e a paleta do material fornecido; a proposta não deve ser tratada como marca oficial até aprovação da cliente."
     }
   }
 }

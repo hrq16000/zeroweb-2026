@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "updatedAt": "2026-11-23",
+  "version": 11,
+  "updatedAt": "2026-12-17",
   "status": "CANONICAL_ADDITIVE_REFERENCE_LIBRARY",
   "principles": {
     "absorbGrammarNeverCopySilhouette": true,
@@ -18,7 +18,9 @@
     "segmentDefaultEngineForbidden": true,
     "classifySourceBeforeUse": true,
     "entitySourceMustNotDefineComposition": true,
-    "metaMethodMustNotActAsClientEvidence": true
+    "metaMethodMustNotActAsClientEvidence": true,
+    "universalConsiderationRequired": true,
+    "activationConditionalOnCompatibility": true
   },
   "clusters": [
     "DIAGNOSTIC_LED",
@@ -30,7 +32,8 @@
     "PROFESSION_RISK_LED",
     "PRODUCT_DEMO_LED",
     "MULTI_OFFER_ECOSYSTEM",
-    "CONSOLIDATED_PROVIDER_LED"
+    "CONSOLIDATED_PROVIDER_LED",
+    "COMMERCE_STOREFRONT_LED"
   ],
   "sources": [
     {
@@ -966,6 +969,158 @@
       "evidenceStatus": "GITHUB_STATIC_SOURCE_REVIEW_2026-11-08",
       "motionObserved": "NOT_VERIFIED",
       "sourceClass": "COMPOSITION_REFERENCE"
+    },
+    {
+      "url": "https://pdvslim.com.br/loja/jumapizzaria",
+      "label": "PDV Slim — Juma Pizzaria storefront",
+      "clusters": [
+        "COMMERCE_STOREFRONT_LED",
+        "PRODUCT_DEMO_LED",
+        "MULTI_OFFER_ECOSYSTEM"
+      ],
+      "use": "USE",
+      "signals": [
+        "cookie_consent_notice_necessary_and_optional_analytics",
+        "delivery_destination_selector",
+        "category_filter_chips",
+        "bestseller_category",
+        "combo_bundle_shelf",
+        "product_media_name_description_and_price_cards",
+        "bundle_composition_descriptions",
+        "promotional_gift_threshold_message",
+        "bottom_navigation_menu_cart_orders_profile",
+        "multiple_product_categories"
+      ],
+      "experienceEngine": [
+        "INVENTORY_OR_PRODUCT_BROWSING",
+        "PROCESS_AND_TRANSPARENCY"
+      ],
+      "reject": [
+        "copy_exact_brand_visual_silhouette_or_code",
+        "reuse_product_names_prices_images_or_text",
+        "assume_store_closed_or_deferred_submission_without_evidence",
+        "assume_cart_variants_payment_or_order_tracking_without_interactive_evidence",
+        "assume_kds_inventory_or_admin_features_from_public_storefront"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_DOM_SNAPSHOT_CAPTURED_2026-12-15; INTERACTIVE_BEHAVIOR_AND_SCREENSHOTS_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "Conversation attachment: Texto colado(20261215-235511).txt; public storefront URL supplied by operator.",
+      "observed": [
+        "store_identity_and_product_orientation",
+        "cookie_consent_choices",
+        "delivery_destination_label_and_change_action",
+        "category_navigation",
+        "product_cards_with_media_and_prices",
+        "combo_composition_copy",
+        "promotional_gift_threshold_copy",
+        "bottom_navigation_for_menu_cart_orders_profile"
+      ],
+      "notVerified": [
+        "closed_store_state",
+        "button_click_behavior",
+        "cart_persistence",
+        "variants_and_customization",
+        "address_validation_and_delivery_fee",
+        "checkout_and_payment",
+        "order_tracking_and_kitchen_operations",
+        "responsive_visual_quality_and_motion"
+      ]
+    },
+    {
+      "url": "https://mabieds.com.br/",
+      "label": "Mabiê — comércio, motion temático e catálogo portátil",
+      "clusters": [
+        "COMMERCE_STOREFRONT_LED",
+        "FOUNDER_LED",
+        "PRODUCT_DEMO_LED"
+      ],
+      "use": "ADAPT",
+      "signals": [
+        "product_led_hero_depth",
+        "category_filtered_product_browsing",
+        "known_price_and_quote_only_items",
+        "cart_quantity_and_local_persistence_code",
+        "reviewed_order_summary",
+        "portable_html_catalog",
+        "mobile_specific_composition",
+        "thematic_motion"
+      ],
+      "experienceEngine": [
+        "INVENTORY_OR_PRODUCT_BROWSING",
+        "PROCESS_AND_TRANSPARENCY"
+      ],
+      "reject": [
+        "generic_ifood_destination",
+        "conflicting_whatsapp_destination",
+        "copy_brand_medallion_particles_or_assets",
+        "unsafe_local_cart_rendering",
+        "bypass_client_funnel"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_MHTML_ZIP_CSS_JS_AND_DESKTOP_MOBILE_VIDEO_SAMPLES_2026-12-09; RUNTIME_E2E_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md",
+      "observed": [
+        "desktop_mobile_visual_samples",
+        "static_cart_logic",
+        "product_data_attributes",
+        "portable_catalog_html"
+      ],
+      "notVerified": [
+        "runtime_cart_persistence",
+        "end_to_end_order_handoff",
+        "motion_runtime_metrics",
+        "all_internal_routes"
+      ]
+    },
+    {
+      "url": "https://siteandrade.com.br/index.html",
+      "label": "Andrade — narrativa audiovisual e diagnóstico",
+      "clusters": [
+        "DIAGNOSTIC_LED",
+        "FOUNDER_LED",
+        "MULTI_OFFER_ECOSYSTEM"
+      ],
+      "use": "ADAPT",
+      "signals": [
+        "session_conditional_cinematic_intro",
+        "skip_and_replay_controls",
+        "pointer_reactive_depth",
+        "video_and_photo_storytelling",
+        "scroll_progress",
+        "contextual_floating_controls",
+        "three_question_rule_based_diagnostic",
+        "mobile_specific_composition"
+      ],
+      "experienceEngine": [
+        "PROBLEM_TO_DIAGNOSIS",
+        "FOUNDER_OR_SPECIALIST_TRUST"
+      ],
+      "reject": [
+        "copy_brand_hud_video_or_code",
+        "blocking_intro_or_guaranteed_audible_autoplay",
+        "unmeasured_canvas_and_video_cost",
+        "diagnostic_misrepresented_as_ai",
+        "bypass_client_funnel",
+        "hide_institutional_layer_on_scroll"
+      ],
+      "evidenceStatus": "OPERATOR_SUPPLIED_HTML_MHTML_ZIP_CSS_JS_AND_DESKTOP_MOBILE_VIDEO_SAMPLES_2026-12-09; RUNTIME_E2E_NOT_VERIFIED",
+      "motionObserved": "NOT_VERIFIED",
+      "sourceClass": "COMPOSITION_REFERENCE",
+      "evidenceSource": "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md",
+      "observed": [
+        "desktop_mobile_visual_samples",
+        "static_intro_video_control_code",
+        "static_diagnostic_logic",
+        "floating_visibility_code"
+      ],
+      "notVerified": [
+        "full_intro_playback_and_audio",
+        "end_to_end_diagnostic_handoff",
+        "motion_runtime_metrics",
+        "all_internal_routes"
+      ]
     }
   ],
   "experienceEngines": [
@@ -988,7 +1143,11 @@
     "WARRANTY_ELIGIBILITY_TRIAGE",
     "PRODUCT_IDENTITY_CAPTURE",
     "MULTI_NEED_SCOPE_BUILDER",
-    "ASSESSMENT_TO_AUTHORIZATION"
+    "ASSESSMENT_TO_AUTHORIZATION",
+    "CATEGORY_FILTERED_PRODUCT_BROWSING",
+    "BUNDLE_AND_COMBO_DISCOVERY",
+    "STORE_CLOSED_ORDER_DEFERMENT",
+    "PRODUCT_CARD_PRICE_DISCOVERY"
   ],
   "researchLedgers": [
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R1_2026-09-23.md",
@@ -997,7 +1156,9 @@
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R4_2026-09-23.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R5_2026-09-24.md",
     "docs/research/PORTFOLIO_REFERENCE_CORPUS_R6_2026-09-24.md",
-    "docs/research/PORTFOLIO_REFERENCE_CORPUS_R7_2026-09-24.md"
+    "docs/research/PORTFOLIO_REFERENCE_CORPUS_R7_2026-09-24.md",
+    "docs/research/PORTFOLIO_REFERENCE_PDVSLIM_JUMA_2026-12-15.md",
+    "docs/research/PORTFOLIO_REFERENCE_MABIE_ANDRADE_PX360_2026-12-17.md"
   ],
   "sourceClasses": [
     "COMPOSITION_REFERENCE",

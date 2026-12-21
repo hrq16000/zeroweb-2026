@@ -1,0 +1,22 @@
+{
+  "source": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+  "logo": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp",
+  "hero": "hero.webp",
+  "originals": {
+    "fachada.webp": "168.jpg",
+    "entrada.webp": "167.jpg",
+    "quarto.webp": "184.jpg",
+    "casal.webp": "188.jpg",
+    "cafe.webp": "178.jpg"
+  },
+  "motionReferences": [
+    {
+      "source": "Vídeo enviado — ondas quebrando na praia (15,6 s)",
+      "application": "Referência visual para o sweep de luz e a abertura cinematográfica da hero."
+    },
+    {
+      "source": "Vídeo enviado — mar azul e horizonte (6,5 s)",
+      "application": "Referência visual para a atmosfera litorânea e transições suaves."
+    }
+  ]
+}

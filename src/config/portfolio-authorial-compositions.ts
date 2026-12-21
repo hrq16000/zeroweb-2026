@@ -23,10 +23,13 @@ export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
   "dona-garimpeira-brecho",
   "autoescola-aptos",
   "adhonep-curitiba",
+  "pousada-azul-atlantica",
   "infinito-spa",
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+  "tapera-velha",
+  "delicias-da-cami",
 ] as const;
 
 const AUTHORIAL_SET = new Set<string>(PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS);

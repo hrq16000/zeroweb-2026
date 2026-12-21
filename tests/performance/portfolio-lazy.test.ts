@@ -51,10 +51,9 @@ describe("abstrações de performance", () => {
   test("PortfolioImage é lazy por padrão e eager apenas com priority", () => {
     expect(image).toContain('loading={priority ? "eager" : loading ?? "lazy"}');
     expect(image).toContain('fetchPriority={priority ? "high" : "auto"}');
-    // Priority/LCP images use synchronous decoding; ordinary images retain
-    // async by default, with explicit caller override outside the priority path.
+    // Priority controls eager/high fetch priority; explicit decoding remains overridable for large LCP assets.
     expect(image).toContain('decoding: requestedDecoding,');
-    expect(image).toContain('decoding={priority ? "sync" : requestedDecoding ?? "async"}');
+    expect(image).toContain('decoding={requestedDecoding ?? (priority ? "sync" : "async")}');
   });
 
   test("PortfolioImage só emite srcset quando há variantes declaradas", () => {
@@ -205,5 +204,14 @@ describe("captura visual: aguardar imagem realmente decodificada", () => {
     expect(visual).toContain('page.emulateMedia({ reducedMotion: "reduce" })');
     expect(visual).toContain("await img.decode()");
     expect(visual).toContain("requestAnimationFrame");
+  });
+});
+
+describe("Paraíso: first paint do H1 medido como LCP", () => {
+  test("somente o título crítico usa first paint; os cards preservam MotionReveal", () => {
+    const page = read("src/components/site/ParaisoHotDogPage.tsx");
+    expect(page).toMatch(/<MotionFirstPaint>\s*<MotionReveal as="h1"[\s\S]*?heroHeadline[\s\S]*?<\/MotionReveal>\s*<\/MotionFirstPaint>/);
+    expect(page).toContain('as="article"');
+    expect(page).toContain('variant="up"');
   });
 });

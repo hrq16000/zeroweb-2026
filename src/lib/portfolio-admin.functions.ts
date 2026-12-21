@@ -96,6 +96,7 @@ function managedToAdminProject(project: ManagedProject): AdminListProject {
     brandColors: project.brandColors,
     lifecycleStatus: project.lifecycle === "ready" ? "draft" : project.lifecycle,
     published: project.published,
+    referenceVisible: true,
     contentVersion: project.contentVersion,
     updatedAt: null,
     archivedAt: null,
@@ -144,6 +145,7 @@ export const listPortfolioAdminProjects = createServerFn({ method: "GET" })
         legacy: projects.filter((p) => p.conformance.status === "LEGACY").length,
         imported: projects.filter((p) => p.imported).length,
         archived: projects.filter((p) => p.lifecycleStatus === "archived").length,
+        hidden: projects.filter((p) => !p.referenceVisible).length,
       },
     };
   });
@@ -228,6 +230,7 @@ export const importPortfolioAdminProjects = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const admin = await assertAdmin(context.userId);
     const rows = await loadRows(admin);
+    const { error: visibilityError } = await admin.from("portfolio_client_settings").select("reference_visible").limit(0);
     const created: string[] = [];
     const skipped: string[] = [];
 
@@ -255,6 +258,7 @@ export const importPortfolioAdminProjects = createServerFn({ method: "POST" })
           share_copy: seed.shareCopy,
           gallery: seed.gallery,
           published: seed.published,
+          ...(visibilityError ? {} : { reference_visible: seed.referenceVisible !== false }),
           lifecycle_status: seed.published ? "published" : "imported",
           source_snapshot: seed,
           updated_by: context.userId,
@@ -445,6 +449,68 @@ export const setPortfolioAdminPublication = createServerFn({ method: "POST" })
 
     const { syncPortfolioSitemapAndIndexing } = await import("@/lib/portfolio-sitemap.server");
     await syncPortfolioSitemapAndIndexing(admin, data.published ? [seed.slug] : []);
+
+    return { project: mergeProject(seed, saved) };
+  });
+
+/** Oculta/restaura somente a descoberta pública, sem despublicar ou arquivar a página. */
+export const setPortfolioAdminReferenceVisibility = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: unknown) =>
+    z.object({ slug: z.string().trim().min(1).max(120), visible: z.boolean() }).parse(data),
+  )
+  .handler(async ({ data, context }) => {
+    const admin = await assertAdmin(context.userId);
+    const seed = seedBySlug(data.slug);
+    if (!seed) throw new Error("Projeto inexistente no registry.");
+
+    const { data: existing, error: readError } = await admin
+      .from("portfolio_client_settings")
+      .select("*")
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (readError) throw new Error(readError.message);
+
+    const { error: visibilityError } = await admin.from("portfolio_client_settings").select("reference_visible").limit(0);
+    if (visibilityError) throw new Error("O controle de visibilidade ainda está indisponível no painel.");
+    const current = typeof existing?.reference_visible === "boolean"
+      ? existing.reference_visible
+      : seed.referenceVisible !== false;
+    if (current === data.visible) return { project: mergeProject(seed, existing ?? null) };
+
+    const { data: saved, error } = await admin
+      .from("portfolio_client_settings")
+      .upsert(
+        {
+          client_key: seed.clientKey,
+          slug: seed.slug,
+          reference_visible: data.visible,
+          ...(existing ? {} : {
+            published: seed.published,
+            lifecycle_status: seed.published ? "published" : "imported",
+          }),
+          content_version: Number(existing?.content_version ?? 0) + 1,
+          updated_by: context.userId,
+          updated_at: new Date().toISOString(),
+          ...(existing ? {} : { source_snapshot: seed }),
+        },
+        { onConflict: "client_key" },
+      )
+      .select("*")
+      .single();
+    if (error) throw new Error(error.message);
+
+    const { error: historyError } = await admin.from("portfolio_client_settings_history").insert({
+      client_key: seed.clientKey,
+      field: "reference_visible",
+      old_value: String(current),
+      new_value: String(data.visible),
+      actor: context.userId,
+    });
+    if (historyError) throw new Error(historyError.message);
+
+    const { syncPortfolioSitemapAndIndexing } = await import("@/lib/portfolio-sitemap.server");
+    await syncPortfolioSitemapAndIndexing(admin, [seed.slug]);
 
     return { project: mergeProject(seed, saved) };
   });

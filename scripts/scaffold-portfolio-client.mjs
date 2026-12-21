@@ -516,6 +516,13 @@ write(
       slug,
       matrixVersion: 2,
       contractVersion: 3,
+      truthFreshnessContract: 1,
+      scopeTruth: {
+        supported: [], notSupported: [], conditional: [], requiresDiagnosis: [],
+        claims: [], geography: null, availabilityDependency: null,
+        evidence: null, customerImpact: null, placement: null,
+      },
+      freshness: [],
       evaluatedAt: null,
       technicalPass: false,
       editorialPass: false,
@@ -647,6 +654,7 @@ if (existsSync(manifestPath)) {
        * operacional "cada portfolio = site individual".
        */
       contractVersion: 4,
+      truthFreshnessContract: 1,
       individualSiteContract: {
         version: 1,
         standard: "docs/PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -13,6 +13,9 @@ import {
   type FunnelDefinition,
   type FunnelQuestion,
 } from "@/lib/dynamic-funnel.functions";
+import { portfolioFormOwner } from "@/lib/portfolio-funnel-authorization";
+import { resolvePortfolioFunnelContext } from "@/lib/portfolio-funnel-context";
+import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
 import { normalizeRecoveryPhone } from "@/lib/lead-recoverability";
 import {
   createVisitorFunnelSession,
@@ -24,7 +27,9 @@ import { getLeadAttribution } from "@/lib/lead-attribution";
 import { saveAttributionSnapshot } from "@/lib/lead-attribution-snapshot";
 import { getVisitorId, newFunnelSessionId, collectTechnicalContext } from "@/lib/visitor-id";
 import { readCart } from "@/lib/cart";
-import { getGeoForLead, inferNeighborhoodSlug, slugifyGeo } from "@/lib/geo-location";
+import { inferNeighborhoodSlug, slugifyGeo } from "@/lib/geo-location";
+import { buildGeoIntelligenceLocationPrefill } from "@/lib/geo-intelligence-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 
 function readUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -90,6 +95,8 @@ export function FunnelRunner({
   prefill,
   context,
   clientKey,
+  ctaId,
+  commercialIntent,
 }: {
   funnel: FunnelDefinition;
   embedded?: boolean;
@@ -100,10 +107,16 @@ export function FunnelRunner({
   context?: Record<string, string>;
   /** Cliente de portfólio dono do funil — roteia o lead no servidor. */
   clientKey?: string;
+  ctaId?: string;
+  commercialIntent?: string;
 }) {
+  const portfolioKey = clientKey ?? portfolioFormOwner(funnel.slug, funnel.config);
+  const portfolioIntent = portfolioKey ? commercialIntent ?? resolvePortfolioFunnelContext(portfolioKey).intent : commercialIntent;
+  const originRef = useRef<ReturnType<typeof portfolioConversionOrigin> | null>(null);
   const submit = useServerFn(submitFunnel);
   const createSession = useServerFn(createVisitorFunnelSession);
   const updateSession = useServerFn(updateVisitorFunnelSession);
+  const { location: geoLocation } = useGeoLocation();
   const ordered = useMemo(
     () => [...funnel.questions].sort((a, b) => a.order_index - b.order_index),
     [funnel.questions],
@@ -117,8 +130,7 @@ export function FunnelRunner({
       if (keys.has(k) && v != null && v !== "") out[k] = v;
     }
     return out;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ordered]);
+  }, [ordered, prefill]);
   const initialIdx = useMemo(() => {
     const idx = ordered.findIndex((q) => initialAnswers[q.key] === undefined);
     return idx < 0 ? 0 : idx;
@@ -128,6 +140,9 @@ export function FunnelRunner({
 
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [reviewAnswers, setReviewAnswers] = useState<Answers | null>(null);
+  const reviewTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (reviewAnswers) reviewTitle.current?.focus(); }, [reviewAnswers]);
   const [done, setDone] = useState<null | {
     nextPath: string;
     redirectPath: string | null;
@@ -148,12 +163,53 @@ export function FunnelRunner({
   const [startedAt] = useState(() => new Date().toISOString());
   const [funnelSessionId] = useState<string>(() => newFunnelSessionId());
   const [sessionStarted, setSessionStarted] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
+  const autoLocationKeys = useRef(new Set<string>());
+  const editedAnswerKeys = useRef(new Set<string>());
+  const sessionCreated = useRef(false);
+  const geoEnrichmentKeyRef = useRef<string | null>(null);
+  const geoEnrichmentQueuedRef = useRef(new Set<string>());
+  const geoEnrichmentQueueRef = useRef<Promise<void>>(Promise.resolve());
+
+  // GeoIP preenche apenas campos municipais vazios; respostas explícitas e edições do visitante prevalecem.
+  useEffect(() => {
+    if (!geoLocation) return;
+    setAnswers((currentAnswers) => {
+      const answersForCompatibility = { ...currentAnswers };
+      for (const key of autoLocationKeys.current) {
+        if (!editedAnswerKeys.current.has(key)) delete answersForCompatibility[key];
+      }
+      const locationPrefill = buildGeoIntelligenceLocationPrefill(
+        ordered,
+        geoLocation,
+        answersForCompatibility,
+      );
+      const entries = Object.entries(locationPrefill);
+      if (!entries.length) return currentAnswers;
+      const next = { ...currentAnswers };
+      let changed = false;
+      for (const [key, value] of entries) {
+        if (editedAnswerKeys.current.has(key)) continue;
+        const wasEmpty = next[key] == null || next[key] === "";
+        if (next[key] !== value) {
+          next[key] = value;
+          changed = true;
+        }
+        if (wasEmpty || autoLocationKeys.current.has(key)) autoLocationKeys.current.add(key);
+      }
+      return changed ? next : currentAnswers;
+    });
+  }, [geoLocation, ordered]);
 
   // Fire-and-forget: cria a visitor_funnel_session ao abrir o funil.
+  // A sessão não espera GeoIP; inclui o par municipal quando já está resolvido na abertura.
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || sessionCreated.current) return;
+    sessionCreated.current = true;
     const url = new URL(window.location.href);
-    const utm = readUtm();
+    if (portfolioKey && !originRef.current) originRef.current = portfolioConversionOrigin(url.href, ctaId ?? `portfolio_form:${portfolioKey}`, portfolioIntent);
+    const origin = originRef.current;
+    const utm = origin?.attribution ?? readUtm();
     const cartSnap = readCart().map((c) => ({
       slug: c.slug,
       name: c.name,
@@ -161,41 +217,79 @@ export function FunnelRunner({
       qty: c.qty,
     }));
     const neighborhoodSlug = inferNeighborhoodSlug(window.location.pathname);
-    void getGeoForLead().then((geo) =>
-    createSession({
+    void createSession({
       data: {
         visitor_id: getVisitorId(),
         session_id: funnelSessionId,
         funnel_slug: funnel.slug,
         origin: {
-          city_slug: slugifyGeo(geo?.city),
+          city_slug: slugifyGeo(geoLocation?.city),
           neighborhood_slug: neighborhoodSlug,
-          geo_city: geo?.city,
-          geo_region: geo?.region,
-          geo_source: geo?.source,
+          geo_city: geoLocation?.city,
+          geo_region: geoLocation?.state,
+          geo_source: geoLocation?.source,
+          geo_municipality_ibge_id: geoLocation?.id,
           page_path: window.location.pathname,
-          page_url: window.location.href,
-          referrer: document.referrer || undefined,
+          page_url: portfolioKey ? origin?.pageUrl : window.location.href,
+          referrer: portfolioKey ? portfolioConversionOrigin(document.referrer, null, null).pageUrl : document.referrer || undefined,
           utm_source: utm.utm_source,
           utm_medium: utm.utm_medium,
           utm_campaign: utm.utm_campaign,
           utm_content: utm.utm_content,
           utm_term: utm.utm_term,
-          gclid: url.searchParams.get("gclid") ?? undefined,
-          fbclid: url.searchParams.get("fbclid") ?? undefined,
+          gclid: portfolioKey ? origin?.attribution.gclid : url.searchParams.get("gclid") ?? undefined,
+          fbclid: portfolioKey ? origin?.attribution.fbclid : url.searchParams.get("fbclid") ?? undefined,
+          ...(portfolioKey ? { intent_purpose: origin?.intent, intent_source: origin?.ctaId } : {}),
           funnel_slug: funnel.slug,
           page_title: document.title?.slice(0, 200) || undefined,
           page_context: context && Object.keys(context).length ? context : undefined,
         },
-
         technical_context: collectTechnicalContext(),
         cart_snapshot_open: cartSnap.length ? cartSnap : undefined,
       },
+    }).then((result) => {
+      if (result.ok) setSessionReady(true);
+      else console.warn("[FunnelRunner] visitor funnel session was not created", result);
     }).catch((err) => {
       console.warn("[FunnelRunner] createVisitorFunnelSession failed", err);
-    }));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [createSession, funnel.slug, funnelSessionId]);
+    });
+  }, [createSession, funnel.slug, funnelSessionId, geoLocation, context, portfolioKey, ctaId, portfolioIntent]);
+
+  // GeoIP can resolve after a direct funnel visit has already created its session.
+  // Enrich the existing origin snapshot without replacing page attribution or answers.
+  useEffect(() => {
+    if (!sessionReady || !geoLocation) return;
+    const citySlug = slugifyGeo(geoLocation.city);
+    if (!citySlug) return;
+    const key = [geoLocation.id, geoLocation.state, geoLocation.source].join(":");
+    if (geoEnrichmentKeyRef.current === key || geoEnrichmentQueuedRef.current.has(key)) return;
+
+    geoEnrichmentQueuedRef.current.add(key);
+    geoEnrichmentQueueRef.current = geoEnrichmentQueueRef.current.then(async () => {
+      try {
+        if (geoEnrichmentKeyRef.current === key) return;
+        const result = await updateSession({
+          data: {
+            session_id: funnelSessionId,
+            geo_location: {
+              city_slug: citySlug,
+              geo_city: geoLocation.city,
+              geo_region: geoLocation.state,
+              geo_municipality_ibge_id: geoLocation.id,
+              geo_source: geoLocation.source,
+            },
+          },
+        });
+        if (result.ok) geoEnrichmentKeyRef.current = key;
+        else console.warn("[FunnelRunner] geo session enrichment failed", result);
+      } catch (err) {
+        console.warn("[FunnelRunner] geo session enrichment failed", err);
+      } finally {
+        geoEnrichmentQueuedRef.current.delete(key);
+      }
+    });
+  }, [sessionReady, geoLocation, updateSession, funnelSessionId]);
+
 
 
   const currentIdx = stack[stack.length - 1];
@@ -207,7 +301,7 @@ export function FunnelRunner({
   // Track question view whenever the current question changes
   useEffect(() => {
     if (!current || done) return;
-    const utm = readUtm();
+    const utm = originRef.current?.attribution ?? readUtm();
     trackEvent("funnel_question_view", {
       funnel_slug: funnel.slug,
       funnel_id: funnel.id,
@@ -224,23 +318,25 @@ export function FunnelRunner({
   const finalize = useCallback(async (finalAnswers: Answers) => {
     setSubmitting(true);
     try {
-      const utm = readUtm();
       const url = new URL(window.location.href);
+      const origin = portfolioKey ? originRef.current ?? portfolioConversionOrigin(url.href, ctaId ?? `portfolio_form:${portfolioKey}`, portfolioIntent) : null;
+      const utm = origin?.attribution ?? readUtm();
       const result = await submit({
         data: {
           form_id: funnel.id,
           answers: finalAnswers,
           client_metadata: {
-            page_url: window.location.href,
-            referrer: document.referrer || undefined,
+            page_url: portfolioKey ? origin?.pageUrl : window.location.href,
+            referrer: portfolioKey ? portfolioConversionOrigin(document.referrer, null, null).pageUrl : document.referrer || undefined,
             // Correlaciona a conclusão com a sessão que contém o carrinho,
             // contexto da página e modalidade do pedido.
             session_id: funnelSessionId,
             utm,
-            gclid: url.searchParams.get("gclid") ?? undefined,
-            fbclid: url.searchParams.get("fbclid") ?? undefined,
+            gclid: portfolioKey ? origin?.attribution.gclid : url.searchParams.get("gclid") ?? undefined,
+            fbclid: portfolioKey ? origin?.attribution.fbclid : url.searchParams.get("fbclid") ?? undefined,
             started_at: startedAt,
-            client_key: clientKey,
+            client_key: portfolioKey ?? undefined,
+            ...(portfolioKey ? { cta_id: origin?.ctaId, funnel_intent: origin?.intent, review_confirmed: true } : {}),
             // Redundância proposital: mesmo se a sessão não tiver sido criada,
             // o pedido do carrinho chega ao lead e à mensagem final.
             order_context: context
@@ -329,7 +425,7 @@ export function FunnelRunner({
         // Small delay so the transition frame is visible.
         setTimeout(() => {
           try {
-            trackEvent("whatsapp_message_sent", {
+            trackEvent(portfolioKey ? "whatsapp_handoff_started" : "whatsapp_message_sent", {
               funnel_slug: funnel.slug,
               funnel_id: funnel.id,
               protocol: protocol ?? undefined,
@@ -360,27 +456,28 @@ export function FunnelRunner({
       setError(e instanceof Error ? e.message : "Erro ao enviar. Tente novamente.");
       setSubmitting(false);
     }
-  }, [funnel.id, funnel.slug, submit, startedAt, total, embedded, onComplete, updateSession, funnelSessionId]);
+  }, [funnel.id, funnel.slug, submit, startedAt, total, embedded, onComplete, updateSession, funnelSessionId, portfolioKey, ctaId, portfolioIntent, context]);
 
   const goNext = useCallback((overrideValue?: unknown) => {
     setError(null);
     const value = overrideValue !== undefined ? overrideValue : answers[current.key];
     const err = validate(current, value);
     if (err) { setError(err); return; }
+    editedAnswerKeys.current.add(current.key);
     const nextAnswers = overrideValue !== undefined
       ? { ...answers, [current.key]: overrideValue as Answers[string] }
       : answers;
     if (overrideValue !== undefined) setAnswers(nextAnswers);
 
     // Track answer
-    const utm = readUtm();
+    const utm = originRef.current?.attribution ?? readUtm();
     trackEvent("funnel_answer", {
       funnel_slug: funnel.slug,
       funnel_id: funnel.id,
       question_key: current.key,
       question_type: current.type,
       question_index: currentIdx,
-      answer_preview: Array.isArray(value) ? value.join(",").slice(0, 80) : String(value ?? "").slice(0, 80),
+      ...(!portfolioKey ? { answer_preview: Array.isArray(value) ? value.join(",").slice(0, 80) : String(value ?? "").slice(0, 80) } : {}),
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
       utm_campaign: utm.utm_campaign,
@@ -409,27 +506,30 @@ export function FunnelRunner({
     }
 
     const cond = evaluateCondition(current, nextAnswers, funnel);
-    if (cond.end) { void finalize(nextAnswers); return; }
+    if (cond.end) { if (portfolioKey) setReviewAnswers(nextAnswers); else void finalize(nextAnswers); return; }
     let nextIdx = currentIdx + 1;
     if (cond.skipTo) {
       const found = ordered.findIndex((q) => q.id === cond.skipTo);
       if (found >= 0) nextIdx = found;
     }
-    if (nextIdx >= ordered.length) { void finalize(nextAnswers); return; }
+    if (nextIdx >= ordered.length) { if (portfolioKey) setReviewAnswers(nextAnswers); else void finalize(nextAnswers); return; }
     setStack([...stack, nextIdx]);
-  }, [answers, current, currentIdx, finalize, funnel, ordered, stack, sessionStarted, updateSession, funnelSessionId]);
+  }, [answers, current, currentIdx, finalize, funnel, ordered, stack, sessionStarted, updateSession, funnelSessionId, portfolioKey]);
 
   const goBack = () => {
     setError(null);
     if (stack.length > 1) setStack(stack.slice(0, -1));
   };
 
-  const setValue = (val: Answers[string]) => setAnswers((a) => ({ ...a, [current.key]: val }));
+  const setValue = (val: Answers[string]) => {
+    editedAnswerKeys.current.add(current.key);
+    setAnswers((a) => ({ ...a, [current.key]: val }));
+  };
 
   // keyboard: Enter to advance (except in textarea)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (done || submitting) return;
+      if (done || submitting || reviewAnswers) return;
       if (e.key === "Enter" && !e.shiftKey && current?.type !== "long_text") {
         e.preventDefault();
         goNext();
@@ -437,7 +537,7 @@ export function FunnelRunner({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, done, submitting, goNext]);
+  }, [current, done, submitting, goNext, reviewAnswers]);
 
   if (recovery && !done) {
     const saveRecovery = async () => {
@@ -530,7 +630,7 @@ export function FunnelRunner({
             {showFallback
               ? hasRedirect
                 ? "Se o WhatsApp não abriu automaticamente, use o botão abaixo para continuar."
-                : "Recebemos sua solicitação. Nossa equipe entrará em contato em instantes."
+                : portfolioKey ? "Sua solicitação foi registrada. Guarde o protocolo; ainda não há confirmação de atendimento." : "Recebemos sua solicitação. Nossa equipe entrará em contato em instantes."
               : "Estamos preparando sua mensagem com o resumo da solicitação."}
           </p>
           {done.protocol && (
@@ -556,14 +656,12 @@ export function FunnelRunner({
               <ArrowRight className="h-4 w-4" />
             </a>
           )}
-          {!hasRedirect && clientKey && (
+          {!hasRedirect && portfolioKey && (
             <p
               data-testid="funnel-sample-notice"
               className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground"
             >
-              Este site é uma <strong className="text-foreground">amostra de demonstração</strong>:
-              ele mostra como a presença digital desta marca pode funcionar. Sua solicitação fica
-              registrada com o protocolo acima e é acompanhada pela equipe responsável.
+              Sem redirecionamento ao WhatsApp deste estabelecimento. O protocolo identifica a solicitação registrada; não representa confirmação de pedido ou retorno.
             </p>
           )}
           {!hasRedirect && (
@@ -576,6 +674,25 @@ export function FunnelRunner({
           )}
         </motion.div>
       </div>
+    );
+  }
+
+  if (reviewAnswers) {
+    return (
+      <section data-testid="funnel-review" className="mx-auto w-full max-w-xl space-y-5 p-6 text-foreground">
+        <h2 ref={reviewTitle} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">Revise sua solicitação</h2>
+        <p className="text-sm text-muted-foreground">Confira os dados antes de registrar o atendimento. Você pode voltar e corrigir as respostas.</p>
+        <dl className="space-y-3 max-h-[45vh] overflow-auto rounded-xl border border-border p-4">
+          {ordered.filter(q => q.type !== "statement" && reviewAnswers[q.key] != null && reviewAnswers[q.key] !== "").map(q => {
+            const values = Array.isArray(reviewAnswers[q.key]) ? reviewAnswers[q.key] as string[] : [String(reviewAnswers[q.key])];
+            return <div key={q.id} className="break-words"><dt className="text-xs font-semibold text-muted-foreground">{q.label}</dt><dd className="text-sm">{values.map(v => q.options.find(o => o.value === v)?.label ?? v).join(", ")}</dd></div>;
+          })}
+        </dl>
+        <p className="text-xs text-muted-foreground">As informações serão utilizadas para atender esta solicitação, conforme a finalidade indicada no funil. Nenhuma mensagem é enviada antes da confirmação.</p>
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <Button type="button" disabled={submitting} className="w-full min-h-11" onClick={() => void finalize(reviewAnswers)}>{submitting ? "Registrando…" : "Confirmar e continuar"}</Button>
+        <Button type="button" variant="outline" disabled={submitting} className="w-full min-h-11" onClick={() => { setReviewAnswers(null); setError(null); }}>Voltar e corrigir</Button>
+      </section>
     );
   }
 
@@ -646,7 +763,7 @@ export function FunnelRunner({
                   <Button data-testid="funnel-next" onClick={() => goNext()} disabled={submitting} size="lg">
                     {submitting ? <Loader2 className="h-4 w-4 animate-spin" />
                       : currentIdx === ordered.length - 1
-                        ? <>Enviar <Check className="ml-2 h-4 w-4" /></>
+                        ? <>{portfolioKey ? "Revisar" : "Enviar"} <Check className="ml-2 h-4 w-4" /></>
                         : <>Continuar <ArrowRight className="ml-2 h-4 w-4" /></>}
                   </Button>
                 )}

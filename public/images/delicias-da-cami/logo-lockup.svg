@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 144" role="img" aria-labelledby="title desc">
+  <title id="title">Delícias da Cami</title>
+  <desc id="desc">Marca de doces, salgados e tortas, com símbolo de bolo em camadas.</desc>
+  <rect x="2" y="2" width="516" height="140" rx="25" fill="#fffaf2" stroke="#ead9c3" stroke-width="2"/>
+  <g transform="translate(14 16) scale(1.15)">
+    <rect x="3" y="3" width="90" height="90" rx="25" fill="#fff8ed" stroke="#e8d8c5" stroke-width="2"/>
+    <path d="M24 60h48l-5 19H29z" fill="#6b3428"/>
+    <path d="M29 61h38l-3 7H32z" fill="#e8ad43"/>
+    <path d="M31 69h34l-3 8H34z" fill="#f5d79b"/>
+    <path d="M22 57c0-4 4-7 9-7 1-8 8-13 17-13s16 5 17 13c5 0 9 3 9 7 0 4-4 7-9 7H31c-5 0-9-3-9-7z" fill="#e86d91"/>
+    <path d="M36 46c2-5 6-8 12-8 5 0 9 2 11 7" fill="none" stroke="#fff4e8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 27c-3-5 1-9 5-10" fill="none" stroke="#d59a32" stroke-width="3" stroke-linecap="round"/>
+    <path d="M53 18c5-2 8 2 7 6-4 1-7-1-7-6z" fill="#7f9b59"/>
+    <path d="M20 36l3 5 5 2-5 2-3 5-2-5-5-2 5-2z" fill="#d59a32"/>
+    <path d="M74 29l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#e86d91"/>
+  </g>
+  <text x="140" y="68" fill="#2d1b16" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="900" letter-spacing="1.5">DELÍCIAS</text>
+  <text x="143" y="111" fill="#bd8427" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" letter-spacing="5">DA CAMI</text>
+  <path d="M145 121h300" stroke="#e8d8c5" stroke-width="1.5"/>
+  <text x="146" y="135" fill="#795d4c" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.1">DOCES  ·  SALGADOS  ·  TORTAS</text>
+</svg>

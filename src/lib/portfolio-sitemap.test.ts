@@ -76,16 +76,18 @@ test("noindex explícito prevalece sobre publicação de catálogo e override ru
   expect(buildApprovedPortfolioEntries([], [{ ...catalog[0], indexable: true }]).map((entry) => entry.path)).toContain(path);
 });
 
-test("F1 — todo catálogo público consta uma vez no sitemap, inclusive demos", () => {
+test("F1 — todo catálogo público visível consta uma vez no sitemap, inclusive demos", () => {
   const drafts = portfolioCatalog.filter((item) => item.status === "draft");
   expect(drafts.map(({slug}) => slug)).toContain("relopar");
   expect(drafts.map(({slug}) => slug)).toContain("dona-garimpeira-brecho");
   const overrides = drafts.map(({slug}) => normalizePortfolioSitemapOverride({ slug, published: false, lifecycle_status: "draft" }));
   const paths = buildApprovedPortfolioEntries(overrides).map((entry) => entry.path);
-  for (const item of portfolioCatalog) {
+  const publicCatalog = portfolioCatalog.filter((item) => (item as { referenceVisible?: boolean }).referenceVisible !== false);
+  for (const item of publicCatalog) {
     expect(paths.filter((path) => path === `/portfolio/${item.slug}`)).toHaveLength(1);
     expect(item.indexable).toBe(true);
   }
+  expect(paths).not.toContain("/portfolio/ecommerce-on");
   for (const item of drafts) expect(item.live).toBe(true);
   expect(PORTFOLIO_PROTOTYPES.every(site => site.indexable)).toBe(true);
   expect(paths).toContain("/portfolio-preview/leticia-reiche");

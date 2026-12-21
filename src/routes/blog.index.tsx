@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
-import { posts, categories } from "@/lib/blog-data";
+import { canonicalPosts, categories } from "@/lib/blog-data";
 import { coverForCategory } from "@/components/site/Blog";
 import { Picture } from "@/components/site/Picture";
 
@@ -14,6 +14,9 @@ const DESC =
   "Conteúdo prático sobre marketing digital, SEO, criação de sites, IA, automação e crescimento de negócios.";
 
 export const Route = createFileRoute("/blog/")({
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: `/servicos${location.searchStr}`, statusCode: 301, replace: true });
+  },
   head: () => ({
     meta: [
       { title: TITLE },
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/blog/")({
               url: "https://0web.com.br/blog",
               inLanguage: "pt-BR",
               publisher: { "@type": "Organization", name: "0WEB", url: "https://0web.com.br" },
-              blogPost: posts.map((p) => ({
+              blogPost: canonicalPosts.map((p) => ({
                 "@type": "BlogPosting",
                 headline: p.title,
                 description: p.excerpt,
@@ -71,7 +74,7 @@ export const Route = createFileRoute("/blog/")({
             },
             {
               "@type": "ItemList",
-              itemListElement: posts.map((p, i) => ({
+              itemListElement: canonicalPosts.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 url: `https://0web.com.br/blog/${p.slug}`,
@@ -88,7 +91,7 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndex() {
   const [cat, setCat] = useState<string | null>(null);
-  const filtered = cat ? posts.filter((p) => p.category === cat) : posts;
+  const filtered = cat ? canonicalPosts.filter((p) => p.category === cat) : canonicalPosts;
 
   return (
     <div className="min-h-screen bg-background text-foreground">

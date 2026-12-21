@@ -48,7 +48,42 @@ export function PortfolioContactFloating({
   slug,
 }: Props) {
   const [nearFooter, setNearFooter] = useState(false);
+  const [nearPrimaryAction, setNearPrimaryAction] = useState(true);
 
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll("[data-portfolio-hide-floating]"));
+    const isVisible = (element: Element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    };
+    const visible = new Set<Element>(targets.filter(isVisible));
+    setNearPrimaryAction(visible.size > 0);
+
+    if (!targets.length) {
+      setNearPrimaryAction(false);
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      const update = () => setNearPrimaryAction(targets.some(isVisible));
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      return () => {
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      };
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setNearPrimaryAction(visible.size > 0);
+    }, { threshold: 0.05 });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [slug]);
   useEffect(() => {
     const footer = document.querySelector("[data-portfolio-canonical-footer]") ?? document.querySelector("footer");
     if (!footer || typeof IntersectionObserver === "undefined") return;
@@ -74,8 +109,8 @@ export function PortfolioContactFloating({
           page_type: "portfolio_client",
         })
       }
-      className={`fixed ${FLOATING_Z.fab} inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${POSITION[position]} ${THEME[theme]} ${hideNearFooter(nearFooter)}`}
-      aria-hidden={nearFooter}
+      className={`fixed ${FLOATING_Z.fab} inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${POSITION[position]} ${THEME[theme]} ${hideNearFooter(nearFooter || nearPrimaryAction)}`}
+      aria-hidden={nearFooter || nearPrimaryAction}
     >
       <MessageCircle className="h-4 w-4" aria-hidden="true" />
       <span className="hidden sm:inline">{label}</span>

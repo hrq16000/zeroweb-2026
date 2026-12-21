@@ -194,13 +194,17 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  /* Keep the decorative rail readable without relying on low-opacity text. */
   color: var(--foreground);
   transform: translate3d(calc(var(--ha-rail, 0) * -1px), 0, 0);
   will-change: transform;
 }
-.ha-rail-track > span:nth-child(4n + 2) {
-  color: color-mix(in oklab, var(--primary) 70%, transparent);
+/* Texto decorativo continua legível sobre o fundo claro da Home.
+   nth-of-type alterna somente palavras (os ícones <i> não entram na contagem). */
+.ha-rail-track > span {
+  color: #172033;
+}
+.ha-rail-track > span:nth-of-type(even) {
+  color: #334155;
 }
 .ha-rail-track > i {
   font-style: normal;

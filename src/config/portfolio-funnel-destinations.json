@@ -379,6 +379,28 @@
         "Operador confirmou titularidade do número anunciado e autorizou encaminhamento em 10/12/2026.",
         "Destino versionado; não se declara mensagem entregue, conta ativa ou atendimento confirmado."
       ]
+    },
+    "pousada-azul-atlantica": {
+      "status": "CONFIGURED_UNVERIFIED",
+      "source": "OWNER_SUPPLIED_PROMOTIONAL_MATERIAL",
+      "confidence": 90,
+      "verifiedAt": null,
+      "evidence": [
+        "Número WhatsApp identificado no material promocional fornecido para a Pousada Azul Atlântica: (27) 99695-9491.",
+        "Destino registrado no catálogo server-side; não foi realizado envio de mensagem de teste.",
+        "A página usa submitPortfolioQuiz e redirecionamento tokenizado; nenhum telefone é embutido no bundle público."
+      ]
+    },
+    "tapera-velha": {
+      "status": "VERIFIED",
+      "source": "OWNER_PROVIDED_LINK",
+      "confidence": 90,
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        "O operador forneceu diretamente o link de atendimento via WhatsApp da Tapera Velha.",
+        "O número está registrado server-side em src/config/portfolio-whatsapp.json no clientKey tapera-velha.",
+        "A origem do contato está confirmada pelo operador; nenhuma mensagem de teste foi enviada e a entrega não foi simulada."
+      ]
     }
   }
 }

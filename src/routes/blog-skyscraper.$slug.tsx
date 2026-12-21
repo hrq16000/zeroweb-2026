@@ -1,11 +1,33 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SKYSCRAPER_CALENDAR } from "@/lib/skyscraper-calendar";
+import { posts } from "@/lib/blog-data";
 import { renderSkyscraperArticle } from "@/lib/skyscraper-render";
 
+const PILLAR_SERVICE_SLUG: Record<string, string> = {
+  "marketing-digital": "marketing-digital",
+  "redes-sociais": "gestao-redes-sociais",
+  "grafica": "comunicacao-visual",
+  "solucoes-web": "sistemas-web",
+  "seo": "criacao-de-sites",
+  "trafego-pago": "marketing-digital",
+};
+
 export const Route = createFileRoute("/blog-skyscraper/$slug")({
+  beforeLoad: ({ params, location }) => {
+    const article = SKYSCRAPER_CALENDAR.find((item) => item.slug === params.slug);
+    if (!article) throw notFound();
+    const slug = PILLAR_SERVICE_SLUG[article.pillar] ?? "marketing-digital";
+    const hasIntegratedKnowledge = posts.some((post) => post.relatedServiceSlug === slug);
+    const anchor = hasIntegratedKnowledge ? "#conhecimento-integrado" : "";
+    throw redirect({
+      href: `/servicos/${slug}${location.searchStr}${anchor}`,
+      statusCode: 301,
+      replace: true,
+    });
+  },
   loader: ({ params }) => {
     const article = SKYSCRAPER_CALENDAR.find((a) => a.slug === params.slug);
     if (!article) throw notFound();

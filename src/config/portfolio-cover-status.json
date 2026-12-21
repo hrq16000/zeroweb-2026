@@ -2,13 +2,13 @@
   "generator": "scripts/build-portfolio-cover-status.mjs",
   "contract": "src/lib/portfolio-cover-status.mjs",
   "doc": "docs/PORTFOLIO_COVER_STATUS_CONTRACT.md",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-16",
   "summary": {
-    "total": 110,
-    "valid": 53,
+    "total": 113,
+    "valid": 56,
     "pending": 57,
     "byStatus": {
-      "VALID": 53,
+      "VALID": 56,
       "NEEDS_CROP": 0,
       "CONTACT_OR_PII": 7,
       "PROMOTIONAL_MATERIAL": 2,
@@ -382,6 +382,19 @@
       "cardValid": false,
       "businessName": "Cris Presentes · Colônia Rio Grande",
       "segment": "comercios"
+    },
+    {
+      "slug": "delicias-da-cami",
+      "asset": "public/images/delicias-da-cami/cover.svg",
+      "catalogImage": "/images/delicias-da-cami/cover.svg",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "0WEB_AUTHORED",
+      "reviewedAt": "2026-12-15",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "Delícias da Cami",
+      "segment": "restaurantes"
     },
     {
       "slug": "denise-gomes-psicologa",
@@ -1138,6 +1151,19 @@
       "segment": "servicos"
     },
     {
+      "slug": "pousada-azul-atlantica",
+      "asset": "public/images/pousada-azul-atlantica/quarto.webp",
+      "catalogImage": "/images/pousada-azul-atlantica/quarto.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "OFFICIAL_WEBSITE",
+      "reviewedAt": "2026-12-14",
+      "status": "VALID",
+      "reason": null,
+      "cardValid": true,
+      "businessName": "Pousada Azul Atlântica",
+      "segment": "hospedagem"
+    },
+    {
       "slug": "premium-envelopamentos",
       "asset": "public/images/premium-envelopamentos/galeria-oficina.png",
       "catalogImage": null,
@@ -1344,6 +1370,19 @@
       "cardValid": false,
       "businessName": "Studio de Cílios",
       "segment": "beleza"
+    },
+    {
+      "slug": "tapera-velha",
+      "asset": "public/images/tapera-velha/capa-card.webp",
+      "catalogImage": "/images/tapera-velha/capa-card.webp",
+      "catalogImageRole": "EDITORIAL",
+      "origin": "VISUAL_REVIEW",
+      "reviewedAt": "2026-12-16",
+      "status": "VALID",
+      "reason": "Fotografia editorial real com marca original em selo discreto; sem preço, telefone, endereço, QR code ou peça promocional.",
+      "cardValid": true,
+      "businessName": "Tapera Velha Restaurante & Pizzaria",
+      "segment": "restaurantes"
     },
     {
       "slug": "thays-camilla",

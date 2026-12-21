@@ -2,6 +2,15 @@
   "version": 1,
   "source": "Migrated from portfolio_client_settings on 2026-09-16; r-beauty and simone-lacerda-vaz preserved from already-versioned proven history in PR #106.",
   "contacts": {
+    "amadu-cafe": {
+      "whatsapp": "5541988915268"
+    },
+    "barbearia-do-guizao": {
+      "whatsapp": "5541996873334"
+    },
+    "fonte-construcoes-pintura": {
+      "whatsapp": "5548998458006"
+    },
     "acai-total-araucaria": {
       "whatsapp": "5541995211560"
     },
@@ -331,6 +340,16 @@
     },
     "poda-arvores-curitiba": {
       "whatsapp": "5541998145163"
+    },
+    "pousada-azul-atlantica": {
+      "whatsapp": "5527996959491"
+    },
+    "delicias-da-cami": {
+      "whatsapp": "555484007453"
+    },
+    "tapera-velha": {
+      "whatsapp": "5541987834439",
+      "provenance": "Link público fornecido pelo operador e número visível nos materiais de marca enviados."
     }
   }
 }

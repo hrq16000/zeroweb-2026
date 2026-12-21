@@ -823,5 +823,32 @@
     "whatsappPrompt": "",
     "whatsappSubject": "poda de árvores ou lenha de eucalipto",
     "proposalKind": "service"
+  },
+  "pousada-azul-atlantica": {
+    "intent": "reserva",
+    "nextStepTitle": "Quando você pretende visitar Guarapari?",
+    "nextStepBody": "Informe a chegada, a saída e quem vai viajar. Revise a consulta e confirme a disponibilidade com a pousada pelo WhatsApp.",
+    "primaryCtaLabel": "Consultar disponibilidade",
+    "theme": "gold"
+  },
+  "delicias-da-cami": {
+    "intent": "pedido",
+    "nextStepTitle": "Sua encomenda começa com o combo certo.",
+    "nextStepBody": "Escolha combos de doces, salgados e tortas ou centos de doces e salgados. Revise as quantidades e envie a solicitação para confirmar prazo, tele-entrega ou retirada.",
+    "primaryCtaLabel": "Montar encomenda",
+    "theme": "gold",
+    "whatsappPrompt": "Olá, Delícias da Cami! Gostaria de confirmar uma encomenda do cardápio digital.",
+    "whatsappSubject": "uma encomenda de doces, salgados e tortas",
+    "proposalKind": "service"
+  },
+  "tapera-velha": {
+    "intent": "pedido",
+    "nextStepTitle": "Vamos organizar seu pedido na Tapera Velha.",
+    "nextStepBody": "Conte se deseja pizza, combo ou almoço e como prefere receber. A equipe confirma disponibilidade, valores e detalhes.",
+    "primaryCtaLabel": "Continuar pedido",
+    "theme": "gold",
+    "whatsappPrompt": "Olá! Gostaria de consultar um pedido na Tapera Velha. Pode confirmar disponibilidade, valores e entrega ou retirada?",
+    "whatsappSubject": "um pedido de pizza ou almoço",
+    "proposalKind": "service"
   }
 }

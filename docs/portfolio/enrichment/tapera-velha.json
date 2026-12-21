@@ -1,0 +1,443 @@
+{
+  "slug": "tapera-velha",
+  "entity": {
+    "name": "Tapera Velha Restaurante & Pizzaria",
+    "alternateName": "Restaurante Tapera Velha",
+    "category": "Restaurant / PizzaPlace",
+    "founded": "2021",
+    "address": {
+      "streetAddress": "Rua Jorge Amado, 290",
+      "neighborhood": "Veneza / Jardim Veneza",
+      "city": "Fazenda Rio Grande",
+      "state": "PR",
+      "postalCode": "83825-295",
+      "country": "Brasil"
+    },
+    "resolutionStatus": "RESOLVED",
+    "resolutionEvidence": [
+      "Nome, endereço e identidade visual convergem entre o briefing do operador, o cardápio oficial Saipos e o site complementar.",
+      "Os canais de Instagram e a localização Google Maps foram fornecidos no briefing ou identificados no site complementar."
+    ]
+  },
+  "channels": {
+    "saipos": {
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "source": "OFFICIAL_WEBSITE",
+      "confidence": "HIGH"
+    },
+    "whatsapp": {
+      "url": "https://wa.me/5541987834439",
+      "digits": "5541987834439",
+      "source": "OWNER_SUPPLIED_PUBLIC_EVIDENCE",
+      "confidence": "HIGH",
+      "evidence": "Link fornecido pelo operador e número visível na faixa/fachada enviada."
+    },
+    "instagram": {
+      "handle": "@pizzariataperavelhaa",
+      "url": "https://www.instagram.com/pizzariataperavelhaa/",
+      "source": "OWNER_SUPPLIED",
+      "confidence": "HIGH"
+    },
+    "owner": {
+      "handle": "@natalybatistta",
+      "url": "https://www.instagram.com/natalybatistta/",
+      "source": "OWNER_SUPPLIED",
+      "confidence": "HIGH"
+    },
+    "googleMaps": {
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "source": "OWNER_SUPPLIED",
+      "confidence": "HIGH"
+    },
+    "complementarySite": {
+      "url": "https://taperavelha.startlocal.site/",
+      "source": "OWNER_SUPPLIED",
+      "confidence": "HIGH"
+    },
+    "publicPhone": {
+      "display": "+55 41 99815-5374",
+      "source": "PUBLIC_DIRECTORY",
+      "confidence": "MEDIUM",
+      "note": "Cadastro público consultado; número distinto do WhatsApp fornecido."
+    }
+  },
+  "menuSource": {
+    "url": "https://pizzariataperavelha.saipos.com/home",
+    "source": "OFFICIAL_WEBSITE",
+    "verifiedAt": "2026-12-16",
+    "note": "Itens e preços transcritos da captura do cardápio público; confirmar valor final no checkout."
+  },
+  "combos": [
+    {
+      "name": "Combo Médio",
+      "slices": 6,
+      "oldPrice": 79.9,
+      "price": 71.91,
+      "discount": 10,
+      "includes": [
+        "1 pizza média",
+        "1 broto doce",
+        "1 refrigerante 2L"
+      ]
+    },
+    {
+      "name": "Combo Grande",
+      "slices": 8,
+      "oldPrice": 89.9,
+      "price": 80.91,
+      "discount": 10,
+      "includes": [
+        "1 pizza grande",
+        "1 broto doce",
+        "1 refrigerante 2L"
+      ]
+    },
+    {
+      "name": "Combo Big",
+      "slices": 12,
+      "oldPrice": 99.9,
+      "price": 89.91,
+      "discount": 10,
+      "includes": [
+        "1 pizza Big",
+        "1 broto doce",
+        "1 refrigerante 2L"
+      ]
+    },
+    {
+      "name": "Combo Giga",
+      "slices": 16,
+      "oldPrice": 119.9,
+      "price": 107.91,
+      "discount": 10,
+      "includes": [
+        "1 pizza Giga",
+        "1 broto doce",
+        "1 refrigerante 2L"
+      ]
+    }
+  ],
+  "pizzaSizes": [
+    {
+      "name": "Individual",
+      "slices": 4,
+      "flavors": 2,
+      "price": 29.9
+    },
+    {
+      "name": "Média",
+      "slices": 6,
+      "flavors": 2,
+      "price": 39.9
+    },
+    {
+      "name": "Grande",
+      "slices": 8,
+      "flavors": 3,
+      "startingPrice": 69.9
+    },
+    {
+      "name": "Big",
+      "slices": 12,
+      "flavors": 3,
+      "startingPrice": 79.9
+    },
+    {
+      "name": "Giga",
+      "slices": 16,
+      "flavors": 4,
+      "startingPrice": 89.9
+    }
+  ],
+  "flavorAddons": {
+    "special": 10,
+    "superSpecial": 20,
+    "source": "OWNER_SUPPLIED_PROMOTIONAL_ART"
+  },
+  "drinks": [
+    {
+      "name": "Coca-Cola Zero 2L",
+      "price": 15
+    },
+    {
+      "name": "Coca-Cola 600ml",
+      "price": 8
+    },
+    {
+      "name": "Coca-Cola 2L",
+      "price": 15
+    },
+    {
+      "name": "Pepsi Zero 2L",
+      "price": 12
+    },
+    {
+      "name": "Brahma 330ml",
+      "price": 7.99
+    },
+    {
+      "name": "Suco natural 500ml",
+      "price": 12
+    },
+    {
+      "name": "Refrigerante Tubaína Cini 2L",
+      "price": 10
+    },
+    {
+      "name": "Água mineral com gás",
+      "price": 4.5
+    },
+    {
+      "name": "Água mineral sem gás",
+      "price": 4.5
+    },
+    {
+      "name": "Fanta Laranja 2L",
+      "price": 15
+    },
+    {
+      "name": "Fanta Uva 2L",
+      "price": 15
+    },
+    {
+      "name": "Coca-Cola lata 355ml",
+      "price": 7
+    },
+    {
+      "name": "Coca-Cola Zero lata 350ml",
+      "price": 7
+    },
+    {
+      "name": "Fanta Uva lata 350ml",
+      "price": 7
+    },
+    {
+      "name": "Fanta Laranja lata 350ml",
+      "price": 7
+    },
+    {
+      "name": "Refrigerante Abacaxi Cini 2L",
+      "price": 10
+    },
+    {
+      "name": "Refrigerante Guaraná Cini 2L",
+      "price": 10
+    }
+  ],
+  "ownerMedia": [
+    {
+      "file": "logo circular",
+      "role": "logo oficial",
+      "status": "USED",
+      "publishedUrl": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png"
+    },
+    {
+      "file": "banner casa/pinheiros",
+      "role": "direção de arte do masthead",
+      "status": "REFERENCE_USED"
+    },
+    {
+      "file": "menu poster",
+      "role": "fonte de dados dos combos e promoções",
+      "status": "CONTENT_RECREATED_IN_HTML"
+    },
+    {
+      "file": "storefront",
+      "role": "referência de fachada e localização",
+      "status": "REFERENCE_USED"
+    },
+    {
+      "file": "restaurant emblem",
+      "role": "direção de arte",
+      "status": "REFERENCE_USED"
+    }
+  ],
+  "unverified": [
+    "horários atuais",
+    "raio e taxa de entrega",
+    "meios de pagamento",
+    "lista completa e disponibilidade de sabores",
+    "disponibilidade atual de buffet livre e marmitex"
+  ],
+  "sourceNotes": [
+    "Dados fornecidos pelo operador neste chat.",
+    "Página oficial Saipos consultada em 16/12/2026.",
+    "Ficha pública local consultada em 16/12/2026.",
+    "Imagens e materiais visuais enviados pelo operador.",
+    "Avaliações e quantidade de reviews não foram publicadas nesta versão por falta de confirmação consistente."
+  ],
+  "businessName": "Tapera Velha Restaurante & Pizzaria",
+  "siteInspection": {
+    "saipos": {
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "purpose": "Cardápio e checkout oficial da pizzaria",
+      "finding": "O crawler não expôs os itens dinâmicos na inspeção; por isso, preços individuais de pizza e bebidas não são afirmados como confirmados."
+    },
+    "startlocal": {
+      "url": "https://taperavelha.startlocal.site/",
+      "purpose": "Site complementar do restaurante",
+      "findings": [
+        "Comida caseira",
+        "Marmitex simples P/M/G",
+        "Feijoada P/M/G",
+        "Buffet por quilo",
+        "Buffet livre",
+        "Atendimento de almoço: segunda a sexta 10h30–14h; sábado 11h–14h30",
+        "Instagram @taperavelha10"
+      ]
+    },
+    "google": {
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "purpose": "Localização Google Maps"
+    }
+  },
+  "businessLines": [
+    {
+      "name": "Pizzaria",
+      "orderChannel": "Saipos",
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "products": [
+        "Pizza Individual",
+        "Pizza Média",
+        "Pizza Grande",
+        "Pizza Big",
+        "Pizza Giga",
+        "Combo Médio",
+        "Combo Grande",
+        "Combo Big",
+        "Combo Giga"
+      ]
+    },
+    {
+      "name": "Restaurante",
+      "orderChannel": "WhatsApp",
+      "url": "https://wa.me/5541987834439",
+      "products": [
+        "Marmitex Simples P/M/G",
+        "Feijoada P/M/G",
+        "Buffet por quilo",
+        "Buffet livre"
+      ],
+      "lunchHours": "Segunda a sexta 10h30–14h; sábado 11h–14h30"
+    }
+  ],
+  "contacts": {
+    "whatsapp": "5541987834439",
+    "phone": "+55 41 99815-5374",
+    "instagramPizzeria": "@pizzariataperavelhaa",
+    "instagramRestaurant": "@taperavelha10",
+    "owner": "@natalybatistta"
+  },
+  "menuFacts": {
+    "combos": [
+      {
+        "name": "Médio",
+        "pieces": 6,
+        "originalPrice": "79.90",
+        "promoPrice": "71.91",
+        "discount": "10%",
+        "includes": [
+          "pizza média",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Grande",
+        "pieces": 8,
+        "originalPrice": "89.90",
+        "promoPrice": "80.91",
+        "discount": "10%",
+        "includes": [
+          "pizza grande",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Big",
+        "pieces": 12,
+        "originalPrice": "99.90",
+        "promoPrice": "89.91",
+        "discount": "10%",
+        "includes": [
+          "pizza Big",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      },
+      {
+        "name": "Giga",
+        "pieces": 16,
+        "originalPrice": "119.90",
+        "promoPrice": "107.91",
+        "discount": "10%",
+        "includes": [
+          "pizza Giga",
+          "broto doce",
+          "refrigerante 2L"
+        ]
+      }
+    ],
+    "extras": {
+      "saboresEspeciais": "+R$ 10,00",
+      "saboresSuperEspeciais": "+R$ 20,00"
+    }
+  },
+  "identity": {
+    "resolvedName": "Tapera Velha Restaurante & Pizzaria",
+    "logoUrl": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797386493/tapera-velha-logo-official.png",
+    "logoSource": "STARTLOCAL_OFFICIAL_SITE",
+    "socialHandles": [
+      "@pizzariataperavelhaa",
+      "@taperavelha10",
+      "@natalybatistta"
+    ],
+    "confidence": "HIGH",
+    "notes": "O logotipo original é usado na apresentação principal; o SVG local gerado é apenas fallback de identidade/ícone."
+  },
+  "lastResearchAt": "2026-12-15T23:49:00-03:00",
+  "researchLedger": [
+    {
+      "source": "official-saipos",
+      "url": "https://pizzariataperavelha.saipos.com/home",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Cardápio e checkout oficial da pizzaria; itens dinâmicos não são totalmente expostos pelo crawler."
+    },
+    {
+      "source": "complementary-site",
+      "url": "https://taperavelha.startlocal.site/",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Conteúdo de almoço, marmitex, feijoada, buffet, horário e perfil social registrado na pesquisa existente."
+    },
+    {
+      "source": "instagram-pizzeria",
+      "url": "https://www.instagram.com/pizzariataperavelhaa/",
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "note": "Perfil indicado pelo operador; não foi feita nova verificação de login ou publicação."
+    },
+    {
+      "source": "instagram-restaurant",
+      "url": "https://www.instagram.com/taperavelha10/",
+      "searched": true,
+      "status": "CAPTURED",
+      "note": "Perfil identificado no site complementar; conteúdo dinâmico não foi revalidado nesta rodada."
+    },
+    {
+      "source": "google-maps",
+      "url": "https://share.google/BUPNnLoUWPcgsYWXX",
+      "searched": true,
+      "status": "OWNER_SUPPLIED_LINK",
+      "note": "Link de localização fornecido pelo operador; detalhes do local não foram revalidados nesta rodada."
+    },
+    {
+      "source": "owner-brief",
+      "searched": true,
+      "status": "OWNER_SUPPLIED",
+      "note": "Nome, endereço, contatos, referências visuais e materiais enviados pelo operador."
+    }
+  ]
+}

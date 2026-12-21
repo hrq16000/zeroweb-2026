@@ -44,6 +44,10 @@ if (/get\(["']preview["']\)/.test(previewSource)) {
 const shellPath = resolve(root, "src/components/portfolio/PortfolioStandardShell.tsx");
 const shellSource = existsSync(shellPath) ? readFileSync(shellPath, "utf8") : "";
 const shellOwnsUpsell = /<PortfolioUpsellPopup/.test(shellSource);
+const footerPath = resolve(root, "src/components/portfolio/PortfolioStandardFooter.tsx");
+const footerSource = existsSync(footerPath) ? readFileSync(footerPath, "utf8") : "";
+const shellOwnsSocialProof = shellSource.includes("PortfolioSocialProofPopup");
+const shellOwnsHostCredit = shellSource.includes("PortfolioStandardFooter") && footerSource.includes("PortfolioHostCredit");
 if (!shellOwnsUpsell) {
   errors.push("casca padrão do portfólio não monta o pop-up de captação da 0WEB");
 }
@@ -154,7 +158,7 @@ for (const client of clients) {
   if (!hasExplicitClientKey && !hasImportedDirectLeadForm) {
     errors.push(`${label}: CTA sem clientKey explícita`);
   }
-  if (client.socialProofRequired && !component.includes("PortfolioSocialProofPopup")) {
+  if (client.socialProofRequired && !component.includes("PortfolioSocialProofPopup") && !shellOwnsSocialProof) {
     errors.push(`${label}: mecanismo de prova social ausente`);
   }
   // Camada obrigatória da hospedagem: a casca padrão monta o pop-up para todo
@@ -169,7 +173,7 @@ for (const client of clients) {
       `${label}: pop-up de captação montado manualmente na landing (a camada é da casca padrão)`,
     );
   }
-  if (!component.includes("PortfolioHostCredit")) {
+  if (!component.includes("PortfolioHostCredit") && !shellOwnsHostCredit) {
     errors.push(`${label}: crédito universal com link da 0WEB ausente`);
   }
   for (const forbidden of forbiddenImports) {

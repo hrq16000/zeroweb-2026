@@ -335,13 +335,14 @@ function PortfolioAdminList() {
         <p role="status" className="text-sm text-muted-foreground">{loading ? "Carregando…" : `${filtered.length} de ${rows.length} projetos nos filtros`}</p>
       </section>
       {summary && (
-        <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-6">
           {[
             ["Projetos", summary.total],
             ["COMPLETE", summary.complete],
             ["PARTIAL", summary.partial],
             ["LEGACY", summary.legacy],
             ["Importados", summary.imported],
+            ["Ocultos", summary.hidden ?? 0],
           ].map(([label, value]) => (
             <div key={String(label)} className="rounded-lg border border-border bg-card p-4">
               <dt className="text-xs uppercase tracking-wide text-muted-foreground">{label}</dt>
@@ -419,6 +420,7 @@ function PortfolioAdminList() {
                     {p.driftFromSeed.length} campo(s) editado(s)
                   </span>
                 )}
+                {!p.referenceVisible && <span className="rounded bg-muted px-2 py-1 text-[11px] font-semibold text-muted-foreground">Oculto da vitrine</span>}
                 <span className={`rounded px-2 py-1 text-[11px] font-semibold ${STATUS_STYLE[p.conformance.status]}`}>
                   {p.conformance.status}
                 </span>

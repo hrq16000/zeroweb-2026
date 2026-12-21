@@ -16,7 +16,7 @@ const STORAGE_KEY = "0web:portfolio-upsell-shown:v3";
 /** Tempo de espera antes de rearmar a captação após o funil do cliente fechar. */
 const FUNNEL_REARM_MS = 20_000;
 
-type Trigger = "timer" | "scroll" | "fallback";
+type Trigger = "timer" | "scroll" | "fallback" | "widget";
 
 /**
  * Guard de instância única POR PROJETO (rota + componente do cliente).
@@ -56,10 +56,19 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   const slug = useMemo(() => portfolioSlugFromPath(routePath), [routePath]);
   const baseCfg = useMemo(() => resolvePortfolioUpsellConfig(slug), [slug]);
   const [cfg, setCfg] = useState(baseCfg);
+  const [widgetReady, setWidgetReady] = useState(false);
   const telemetryRef = useRef({ sampleRate: 1, simulationEnabled: false });
   // Chave por projeto: a casca e a página do cliente compartilham o mesmo
   // estado "já exibido", e cada projeto novo volta a exibir uma vez.
   const storageKey = `${STORAGE_KEY}:${slug || pageName}`;
+
+  // O widget lateral permanece disponível para reabrir a apresentação da 0WEB
+  // após o visitante fechar o pop-up; previews embutidos não exibem a camada.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setWidgetReady(!shouldSuppressPortfolioHostOverlays());
+  }, []);
+
 
   useEffect(() => {
     firedRef.current = false;
@@ -290,7 +299,38 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   );
 
 
-  if (!visible) return funnelModal;
+  if (!visible) {
+    return (
+      <>
+        {funnelModal}
+        {widgetReady && enabled && !funnelOpen ? (
+          <button
+            type="button"
+            data-portfolio-upsell-widget
+            data-testid="portfolio-upsell-widget"
+            aria-label={cfg.locale === "es-CL" ? "Abrir apresentação 0WEB" : "Reabrir apresentação 0WEB"}
+            title={cfg.locale === "es-CL" ? "Abrir apresentação 0WEB" : "Reabrir apresentação 0WEB"}
+            onClick={() => {
+              firedRef.current = true;
+              triggerRef.current = "widget";
+              try {
+                sessionStorage.setItem(storageKey, "1");
+              } catch {
+                /* noop */
+              }
+              lastFocusRef.current = document.activeElement as HTMLElement;
+              setVisible(true);
+              track("popup_view", { ...trackingBase, trigger: "widget" });
+            }}
+            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="text-[8px] font-black tracking-[.08em]" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>0WEB</span>
+          </button>
+        ) : null}
+      </>
+    );
+  }
 
   return (
     <>

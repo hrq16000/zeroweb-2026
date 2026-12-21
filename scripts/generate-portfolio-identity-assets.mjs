@@ -105,7 +105,7 @@ for (const item of catalog) {
   assets.clients[item.slug] = {
     icon: `/images/${item.slug}/logo.svg`,
     socialImage: `/images/${item.slug}/hero-og.jpg`,
-    proof: {
+    proof: existing?.proof ?? {
       eyebrow: item.title,
       title: `${item.title} com uma presença que explica o que faz.`,
       description: item.summary || `Conheça os serviços de ${item.title} em ${item.city} — ${item.state}.`,

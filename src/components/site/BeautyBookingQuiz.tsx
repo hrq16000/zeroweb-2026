@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, Sparkles, X } from "lucide-react";
@@ -6,6 +6,7 @@ import { trackConversion, trackEvent, trackWhatsAppClick } from "@/lib/analytics
 import { persistWaFunnelConversion, persistWaFunnelOpen, persistWaFunnelStep } from "@/lib/persistence";
 import { getSessionId, getVisitorId } from "@/lib/visitor";
 import { getPortfolioFunnelDelivery, submitPortfolioQuiz } from "@/lib/dynamic-funnel.functions";
+import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
 import { normalizeRecoveryPhone } from "@/lib/lead-recoverability";
 
 import { mergePortfolioFunnelConfig } from "@/lib/portfolio-funnel-config";
@@ -15,6 +16,7 @@ import {
   type PortfolioFunnelIntent,
 } from "@/lib/portfolio-funnel-context";
 import { formatLocation, getGeoForLead } from "@/lib/geo-location";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import {
   applyPortfolioFunnelIntentCopy,
   buildPortfolioQuizPreviewMessage,
@@ -179,6 +181,23 @@ export function BeautyBookingQuiz({
   const [redirecting, setRedirecting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [previewLocation, setPreviewLocation] = useState("");
+  const { location: visitorLocation, status: visitorLocationStatus } = useGeoLocation();
+  useEffect(() => {
+    if (!open || visitorLocationStatus !== "resolved") return;
+    if (visitorLocation) {
+      setPreviewLocation(visitorLocation.city + "/" + visitorLocation.state);
+      return;
+    }
+    let active = true;
+    void getGeoForLead().then((geo) => {
+      if (!active || !geo?.city) return;
+      const country = (geo.country ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (country && country !== "brazil" && country !== "brasil") {
+        setPreviewLocation(formatLocation(geo));
+      }
+    });
+    return () => { active = false; };
+  }, [open, visitorLocation, visitorLocationStatus]);
   const [savedProtocol, setSavedProtocol] = useState<string | null>(null);
   // Quando este projeto ainda não tem atendimento direto configurado, pedimos
   // um WhatsApp de retorno antes de concluir — assim o pedido nunca se perde.
@@ -191,6 +210,8 @@ export function BeautyBookingQuiz({
   const loadDelivery = useServerFn(getPortfolioFunnelDelivery);
 
   const dialogRef = useRef<HTMLDivElement>(null);
+  const ctaInstance = useId();
+  const originRef = useRef<ReturnType<typeof portfolioConversionOrigin> | null>(null);
   // Tema desconhecido (config inválida) não pode derrubar o SSR do projeto.
   const look = THEMES[theme] ?? THEMES.navy;
   const { accent, accentText, optionClass, primaryClass, panel, titleClass } = look;
@@ -235,7 +256,10 @@ export function BeautyBookingQuiz({
 
   const funnelContext = { location: "portfolio_cta_quiz", studio_name: studioName, recipient_name: recipientName, page_type: "portfolio_client", client_key: clientKey };
 
-  const start = () => {
+  const start = (event: MouseEvent<HTMLButtonElement>) => {
+    const section = event.currentTarget.closest("section[id]")?.id;
+    originRef.current = portfolioConversionOrigin(window.location.href,
+      `portfolio_quiz:${clientKey}:${section || ctaInstance.replace(/[^a-zA-Z0-9_-]/g, "")}`, intentContext.intent);
     onOpen?.();
     window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-open", { detail: { clientKey } }));
     const seeded = buildSeedAnswers();
@@ -246,7 +270,6 @@ export function BeautyBookingQuiz({
     setContactNameError(null);
     setRecoveryContact("");
     setNeedsRecoveryContact(false);
-    void getGeoForLead().then((geo) => setPreviewLocation(formatLocation(geo)));
     setOpen(true);
     // Telemetria fora do caminho crítico: o modal abre no mesmo frame do clique.
     queueTelemetry(() => {
@@ -309,7 +332,7 @@ export function BeautyBookingQuiz({
       return;
     }
     setContactNameError(null);
-    const conversion = { ...funnelContext, steps: 5, service: answers.service || "orientacao" };
+    const conversion = { ...funnelContext, steps: 5, cta_id: originRef.current?.ctaId, funnel_intent: intentContext.intent };
     trackConversion("wa_funnel_complete", conversion);
     trackEvent("funnel_completed", conversion);
     trackWhatsAppClick("portfolio_cta_quiz_complete", conversion);
@@ -327,7 +350,10 @@ export function BeautyBookingQuiz({
         funnelIntent: intentContext.intent,
         locale: quizConfig?.locale,
         answers,
-        pageUrl: window.location.href,
+        pageUrl: originRef.current?.pageUrl,
+        ctaId: originRef.current?.ctaId,
+        attribution: originRef.current?.attribution,
+        reviewConfirmed: true,
         // A entrega server-side reutiliza exatamente a localização exibida na
         // prévia, evitando drift causado por uma segunda resolução geográfica.
         ...(previewLocation ? { previewLocation } : {}),
@@ -485,7 +511,7 @@ export function BeautyBookingQuiz({
                     <p className="text-sm leading-relaxed text-gray-400">{spanish ? `${recipientName} recibirá tus datos organizados para preparar el siguiente paso.` : `${recipientName} receberá seus dados organizados e já poderá preparar o próximo passo.`}</p>
                   </div>
                   <div className="max-h-40 overflow-auto rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-relaxed whitespace-pre-wrap text-gray-300">
-                    {buildPortfolioQuizPreviewMessage({ studioName, answers, recipientName, mode, proposalKind: quizConfig?.proposalKind, locale: quizConfig?.locale, pageUrl: typeof window !== "undefined" ? window.location.href : "", location: previewLocation, contactName: requireContactDetails ? contactName.trim() : undefined, contactPhone: requireContactDetails ? normalizeRecoveryPhone(recoveryContact, quizConfig?.locale) ?? undefined : undefined, funnelContext: intentContext })}
+                    {buildPortfolioQuizPreviewMessage({ studioName, answers, recipientName, mode, proposalKind: quizConfig?.proposalKind, locale: quizConfig?.locale, pageUrl: originRef.current?.pageUrl ?? "", location: previewLocation, contactName: requireContactDetails ? contactName.trim() : undefined, contactPhone: requireContactDetails ? normalizeRecoveryPhone(recoveryContact, quizConfig?.locale) ?? undefined : undefined, funnelContext: intentContext })}
                   </div>
                   {needsRecoveryContact && !requireContactDetails && (
                     <div className="space-y-2 rounded-2xl border border-white/15 bg-white/5 p-4">

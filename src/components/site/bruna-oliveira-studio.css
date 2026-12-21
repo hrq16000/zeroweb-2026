@@ -49,3 +49,11 @@
 @media(max-width:900px){.bo-nav nav{display:none}.bo-hero-layout{grid-template-columns:1fr 0.75fr;gap:2rem}.bo-care-layout{grid-template-columns:1fr;gap:2rem}.bo-close-layout{grid-template-columns:70px 1fr}.bo-end-actions{grid-column:2}}
 @media(max-width:640px){.bo-nav{min-height:64px;gap:.45rem;padding-inline:.8rem}.bo-wordmark{font-size:.95rem;gap:.4rem}.bo-wordmark img{width:34px;height:34px}.bo-wordmark small{font-size:.52rem;letter-spacing:.1em}.bo-nav-button{padding:.5rem .7rem;font-size:.72rem}.bo-nav-button svg{display:none}.bo-hero-layout,.bo-space-layout,.bo-visit-layout,.bo-faq-layout{grid-template-columns:1fr;gap:2rem}.bo-brand-frame{max-width:400px;margin-inline:.4rem}.bo-service{grid-template-columns:1.3rem 1.8rem minmax(0,1fr) auto;gap:.45rem}.bo-service-icon{width:24px}.bo-service h3{font-size:1.31rem}.bo-service-action{padding:.5rem;justify-content:center}.bo-service-action>span:not(.sr-only){display:none}.bo-service p{font-size:.75rem}.bo-space-layout .bo-facade{max-width:350px}.bo-amenities{gap:1rem}.bo-close-layout{grid-template-columns:1fr}.bo-end-actions{grid-column:auto}.bo-site h1{font-size:clamp(2.95rem,12vw,4.2rem)}}
 @media(prefers-reduced-motion:reduce){.bo-site *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bo-button:hover{transform:none}}
+
+/* Premium 360: central desktop CTA shares the global scroll/footer lifecycle.
+   Smaller screens retain the shell contact button; never stack two bottom CTAs. */
+.bo-persistent-conversion{display:none}
+@media(min-width:1100px){.bo-persistent-conversion{display:block}}
+.bo-persistent-conversion [data-blueprint-floating-cta]>div{background:#fbf5ee;border-color:#cdb5ad;color:#211b20}
+.bo-persistent-conversion [data-blueprint-floating-cta]>div>span{color:#75493f}
+.bo-persistent-button{min-height:44px;padding:.65rem 1.2rem;white-space:nowrap}

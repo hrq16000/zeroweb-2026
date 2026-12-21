@@ -11,10 +11,12 @@ export type PortfolioPrototype = {
 };
 
 export const PORTFOLIO_PROTOTYPES: readonly PortfolioPrototype[] = [
+  { slug: "pousada-azul-atlantica", vertical: "comercios", siteName: "Pousada Azul Atlântica · Guarapari — ES", kind: "prototype", indexable: true },
   { slug: "poda-arvores-curitiba", vertical: "prestadores-de-servicos", siteName: "Poda de Árvores e Lenha de Eucalipto · Curitiba", kind: "prototype", indexable: true },
   { slug: "bruna-oliveira-studio-de-beleza", vertical: "beleza", siteName: "Bruna Oliveira Studio de Beleza · São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "relopar", vertical: "comercios", siteName: "Relopar — Relógios de Ponto · Curitiba", kind: "prototype", indexable: true },
   { slug: "jk-delicias-gourmet", vertical: "restaurantes", siteName: "JK Delícias Gourmet · Colônia Rio Grande, São José dos Pinhais", kind: "prototype", indexable: true },
+  { slug: "delicias-da-cami", vertical: "restaurantes", siteName: "Delícias da Cami · Jardim América, Caxias do Sul — RS", kind: "prototype", indexable: true },
   { slug: "garagem-girassol", vertical: "restaurantes", siteName: "Garagem & Girassol · São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "salgados-da-fran", vertical: "restaurantes", siteName: "Salgados da Fran · Águas Belas, São José dos Pinhais", kind: "prototype", indexable: true },
   { slug: "panificadora-doce-coracao-santo-antonio", vertical: "comercios", siteName: "Panificadora Doce Coração · Santo Antônio, São José dos Pinhais", kind: "prototype", indexable: true },
@@ -638,6 +640,7 @@ export const PORTFOLIO_PROTOTYPES: readonly PortfolioPrototype[] = [
   { slug: "espaco-marli-nails-guaratuba", vertical: "beleza", siteName: "Espaço Marli Nails Designer · Guaratuba (demonstração)", kind: "prototype", indexable: true },
   { slug: "bpl-locacoes-de-brinquedos", vertical: "comercios", siteName: "BPL Locações de Brinquedos · São José dos Pinhais — PR", kind: "prototype", indexable: true },
   { slug: "toop-assados", vertical: "restaurantes", siteName: "Toop Assados · Xaxim, Curitiba (demonstração)", kind: "prototype", indexable: true },
+  { slug: "tapera-velha", vertical: "restaurantes", siteName: "Tapera Velha Restaurante & Pizzaria · Veneza, Fazenda Rio Grande — PR", kind: "prototype", indexable: true },
 ];
 
 export function findPortfolioPrototype(slug: string) {

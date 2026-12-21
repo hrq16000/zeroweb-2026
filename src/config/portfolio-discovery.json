@@ -1133,6 +1133,231 @@
         "lenha para lareira Curitiba",
         "lenha para fogão Curitiba"
       ]
+    },
+    "pousada-azul-atlantica": {
+      "aliases": [
+        "Azul Atlântica",
+        "Pousada Azul Atlântica"
+      ],
+      "categories": [
+        "Pousada",
+        "Hospedagem"
+      ],
+      "services": [
+        "Hospedagem em Guarapari",
+        "Hospedagem pet friendly",
+        "Café da manhã incluso"
+      ],
+      "products": [],
+      "equipment": [],
+      "problems": [],
+      "useCases": [
+        "Consultar datas de hospedagem",
+        "Viajar com pet",
+        "Hospedagem para famílias"
+      ],
+      "locality": [
+        "Praia do Morro",
+        "Guarapari",
+        "ES"
+      ],
+      "keywords": [
+        "Pousada na Praia do Morro",
+        "Pousada pet friendly em Guarapari",
+        "Hospedagem com café da manhã",
+        "Pousada Azul Atlântica Guarapari ES"
+      ]
+    },
+    "delicias-da-cami": {
+      "aliases": [
+        "Delícias da Cami",
+        "Delícias da Cami Caxias do Sul",
+        "Delícias da Cami Jardim América",
+        "Delicias da Cami RS"
+      ],
+      "categories": [
+        "confeitaria por encomenda",
+        "doceria",
+        "salgados para festas",
+        "doces para festas",
+        "tortas por encomenda",
+        "combos para festas"
+      ],
+      "services": [
+        "encomendas de doces e salgados",
+        "combos para festas",
+        "encomenda de tortas",
+        "cento de salgados",
+        "cento de doces",
+        "tele-entrega",
+        "retirada"
+      ],
+      "equipment": [],
+      "products": [
+        "combo de doces e salgados",
+        "combo de torta e salgados",
+        "combo de torta, doces e salgados",
+        "cento de salgados",
+        "cento de doces",
+        "pastel de carne",
+        "pastel de frango",
+        "enroladinho",
+        "brigadeiro",
+        "beijinho",
+        "paçoca",
+        "tortas"
+      ],
+      "problems": [
+        "preciso organizar doces e salgados para uma festa",
+        "quero encomendar salgados para aniversário",
+        "preciso de doces para uma comemoração",
+        "quero um combo de torta, doces e salgados",
+        "quero consultar cento de salgados em Caxias do Sul"
+      ],
+      "useCases": [
+        "festa de aniversário",
+        "confraternização",
+        "reunião de família",
+        "evento e comemoração",
+        "montar encomenda de doces e salgados",
+        "consultar tele-entrega ou retirada"
+      ],
+      "locality": [
+        "Jardim América",
+        "Caxias do Sul",
+        "Rio Grande do Sul",
+        "RS"
+      ],
+      "keywords": [
+        "Delícias da Cami Caxias do Sul",
+        "doces e salgados para festas em Caxias do Sul",
+        "salgados por encomenda Jardim América Caxias do Sul",
+        "combos de doces e salgados Caxias do Sul",
+        "combo de torta doces e salgados para aniversário",
+        "cento de salgados Caxias do Sul",
+        "cento de doces para festa Caxias do Sul",
+        "tortas e salgados sob encomenda em Caxias do Sul",
+        "tele-entrega de doces e salgados Caxias do Sul",
+        "encomendar docinhos brigadeiro beijinho e paçoca Caxias do Sul",
+        "Delícias da Cami Rua Ceará 87"
+      ]
+    },
+    "tapera-velha": {
+      "aliases": [
+        "Tapera Velha Restaurante & Pizzaria",
+        "Tapera Velha Pizzaria",
+        "Restaurante Tapera Velha",
+        "Pizzaria Tapera Velha",
+        "Tapera Velha",
+        "@pizzariataperavelhaa",
+        "@taperavelha10"
+      ],
+      "categories": [
+        "pizzaria",
+        "restaurante",
+        "pizza delivery",
+        "comida caseira",
+        "marmitex",
+        "feijoada",
+        "buffet por quilo",
+        "buffet livre",
+        "almoço",
+        "bebidas"
+      ],
+      "services": [
+        "pedido online de pizza",
+        "pizza individual",
+        "pizza média",
+        "pizza grande",
+        "pizza Big",
+        "pizza Giga",
+        "combos com broto doce e refrigerante 2L",
+        "marmitex simples P, M e G",
+        "marmita com feijoada P, M e G",
+        "buffet por quilo",
+        "buffet livre",
+        "almoço no local",
+        "retirada",
+        "delivery pelo WhatsApp"
+      ],
+      "equipment": [
+        "pizza",
+        "embalagens de pedido",
+        "bebidas"
+      ],
+      "products": [
+        "Combo Médio",
+        "Combo Grande",
+        "Combo Big",
+        "Combo Giga",
+        "Pizza Individual",
+        "Pizza Média",
+        "Pizza Grande",
+        "Pizza Big",
+        "Pizza Giga",
+        "Marmitex Simples P",
+        "Marmitex Simples M",
+        "Marmitex Simples G",
+        "Feijoada P",
+        "Feijoada M",
+        "Feijoada G",
+        "Buffet por quilo",
+        "Buffet livre",
+        "refrigerantes",
+        "sucos",
+        "água mineral"
+      ],
+      "problems": [
+        "onde pedir pizza em Fazenda Rio Grande",
+        "pizzaria no bairro Veneza",
+        "pizza delivery em Fazenda Rio Grande",
+        "combo de pizza para família",
+        "pizzaria perto de Jardim Veneza",
+        "onde pedir pizza online em Fazenda Rio Grande",
+        "onde pedir marmitex em Fazenda Rio Grande",
+        "marmitex no bairro Veneza",
+        "onde comer feijoada em Fazenda Rio Grande",
+        "buffet por quilo no Veneza",
+        "buffet livre em Fazenda Rio Grande",
+        "almoço caseiro perto da Rua Jorge Amado"
+      ],
+      "useCases": [
+        "jantar em família",
+        "noite da pizza",
+        "pedido de pizza para compartilhar",
+        "combo para casal ou grupo",
+        "almoço durante a semana",
+        "marmitex para retirada ou delivery",
+        "feijoada no almoço",
+        "almoço em buffet"
+      ],
+      "locality": [
+        "Fazenda Rio Grande",
+        "Veneza",
+        "Jardim Veneza",
+        "Rua Jorge Amado",
+        "Paraná"
+      ],
+      "keywords": [
+        "Tapera Velha Restaurante e Pizzaria Fazenda Rio Grande",
+        "pizzaria em Fazenda Rio Grande PR",
+        "pizzaria no Veneza Fazenda Rio Grande",
+        "pizza delivery Veneza Fazenda Rio Grande",
+        "pedir pizza online Fazenda Rio Grande",
+        "combos de pizza em Fazenda Rio Grande",
+        "pizza média 6 pedaços Fazenda Rio Grande",
+        "pizza grande 8 pedaços Fazenda Rio Grande",
+        "pizza Big 12 pedaços Fazenda Rio Grande",
+        "pizza Giga 16 pedaços Fazenda Rio Grande",
+        "marmitex Fazenda Rio Grande PR",
+        "marmitex no bairro Veneza",
+        "feijoada Fazenda Rio Grande",
+        "buffet por quilo Fazenda Rio Grande",
+        "buffet livre Fazenda Rio Grande",
+        "comida caseira no Veneza",
+        "almoço perto da Rua Jorge Amado 290",
+        "restaurante Tapera Velha Fazenda Rio Grande"
+      ]
     }
   }
 }

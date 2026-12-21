@@ -128,18 +128,84 @@
   },
   "researchLedger": {
     "publicContactSearch": {
-      "searched": false,
-      "found": null,
+      "searched": true,
+      "found": false,
+      "resolved": false,
       "verified": false,
-      "remark": "Corroboração pelas placas; pesquisa externa não comprovada."
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Busca web por número, serviço e contexto local não encontrou correspondência externa verificável. Resultados com dígitos ou nomes semelhantes não foram associados. Placas e confirmação do operador continuam como fonte do canal, sem confirmação independente de titularidade."
     },
     "officialWebsite": {
-      "searched": false,
-      "found": null
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"99814-5163\" poda lenha Curitiba",
+        "\"998145163\" lenha Curitiba",
+        "\"Poda de Árvores\" \"Lenha\" \"Anita Garibaldi\" Curitiba",
+        "\"41 99814-5163\" poda Curitiba",
+        "site:0web.com.br/portfolio/poda-arvores-curitiba"
+      ],
+      "remark": "Nenhum site oficial verificável encontrado nesta pesquisa. 0WEB é demonstração independente, não site oficial."
     },
     "municipalGuidance": {
-      "sourceUrl": "https://www.curitiba.pr.gov.br/",
-      "remark": "Portal municipal; procedimento específico não confirmado neste turno."
+      "sourceUrl": "https://servicos.curitiba.pr.gov.br/titulo/577",
+      "verified": true,
+      "verifiedAt": "2026-12-11",
+      "remark": "Guia oficial sobre licenciamento ambiental para poda/corte; orientação institucional geral, não evidência de habilitação do prestador."
+    },
+    "publicPresence": {
+      "searched": true,
+      "found": true,
+      "resolved": false,
+      "verified": true,
+      "accessible": true,
+      "ingestable": false,
+      "usable": false,
+      "sourceUrl": "https://0web.com.br/portfolio/poda-arvores-curitiba",
+      "verifiedAt": "2026-12-15",
+      "remark": "A rota pública da demonstração independente 0WEB foi aberta e o conteúdo verificado. Ela informa explicitamente que não é site oficial e não comprova identidade comercial do prestador."
+    },
+    "socialProfiles": {
+      "searched": true,
+      "found": false,
+      "resolved": false,
+      "verified": false,
+      "accessible": null,
+      "ingestable": false,
+      "usable": false,
+      "queries": [
+        "\"41 99814-5163\" Curitiba poda lenha",
+        "\"41998145163\" Curitiba",
+        "\"998145163\" \"Anita Garibaldi\" Curitiba",
+        "\"Poda e Lenha\" Curitiba WhatsApp",
+        "Pesquisa local de mapas: poda de árvores e lenha de eucalipto em Curitiba"
+      ],
+      "rejectedCandidates": [
+        {
+          "name": "JV Madeiras",
+          "sourceUrl": "https://www.jvmadeiras.com.br/instagram/",
+          "reason": "Resultado menciona Rua Anita Garibaldi, mas publica outro telefone e não apresenta correspondência independente com as placas da Poda & Lenha; não associar."
+        }
+      ],
+      "remark": "Pesquisa dedicada por telefone exato, serviço, contexto local e resultados de mapas executada em 15/12/2026. Nenhum perfil social ou ficha Maps foi associado com evidência independente. Resultados locais de outros prestadores/fornecedores foram tratados apenas como concorrentes/contexto, não como resolução da entidade."
+    },
+    "entityResolution": {
+      "status": "UNRESOLVED",
+      "remark": "Nenhuma identidade formal corroborada por dois sinais independentes; não inferir cobertura, endereço ou condições."
     }
   },
   "missing": [
@@ -147,6 +213,9 @@
     "fotos autorizadas de serviços",
     "preços",
     "cobertura",
-    "horários"
-  ]
+    "horários",
+    "condições de retirada e entrega",
+    "identidade comercial corroborada externamente"
+  ],
+  "lastResearchAt": "2026-12-15"
 }

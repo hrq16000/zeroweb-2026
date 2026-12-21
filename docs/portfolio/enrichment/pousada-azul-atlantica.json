@@ -1,0 +1,34 @@
+{
+  "slug": "pousada-azul-atlantica",
+  "lastResearchAt": "2026-12-15T01:45:00Z",
+  "entity": {
+    "name": "Pousada Azul Atlântica",
+    "resolutionStatus": "RESOLVED",
+    "address": "Avenida Atlântica, 656, Praia do Morro, Guarapari, ES"
+  },
+  "identity": {
+    "site": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+    "brief": "docs/portfolio/briefs/pousada-azul-atlantica.md",
+    "photos": "public/images/pousada-azul-atlantica/assets.json"
+  },
+  "researchLedger": {
+    "gallery": {
+      "searched": true,
+      "source": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada",
+      "run": "https://github.com/hrq16000/zeroweb-2026/actions/runs/49440903647"
+    },
+    "identity": {
+      "searched": true,
+      "source": "Fotografias 167 e 168 da fachada com identificação da pousada e briefing do operador."
+    }
+  },
+  "providerCalls": [
+    {
+      "provider": "Site da pousada",
+      "url": "https://www.pousadaazulatlantica.com.br/home.php?valor=12&tipo_pag=padrao&nome_menu=Fotos%20da%20Pousada"
+    }
+  ],
+  "notes": {
+    "pet": "Travelmyth Dog-Friendly é referência histórica de 2023. Confirmar condições atuais na consulta."
+  }
+}

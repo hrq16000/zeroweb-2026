@@ -17,6 +17,19 @@ describe("indexability diff policy", () => {
     expect(delta.schemaDelta).toBe(-1);
   });
 
+  it("aceita apenas a retirada explícita de /privacidade como noindex,follow", () => {
+    const before = { ...base, route: "/privacidade", canonical: null };
+    const after = { ...before, noindex: true, problems: ["noindex"] };
+    const allowed = { beforeInSitemap: true, afterInSitemap: false, allowIntentionalNoindex: true };
+    expect(classifyIndexabilityDelta(before, after, allowed).hard).toBe(false);
+    expect(classifyIndexabilityDelta(before, after, allowed).reason).toContain("noindex,follow intencional");
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, allowIntentionalNoindex: false }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, { ...after, nofollow: true }, allowed).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, { ...after, status: 404 }, allowed).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, afterInSitemap: true }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(before, after, { ...allowed, beforeInSitemap: false }).hard).toBe(true);
+  });
+
   it("bloqueia status, canonical, noindex, nofollow e sitemap", () => {
     expect(classifyIndexabilityDelta(base, { ...base, status: 500 }).hard).toBe(true);
     expect(classifyIndexabilityDelta(base, { ...base, canonical: null }).hard).toBe(true);
@@ -39,6 +52,28 @@ describe("indexability diff policy", () => {
     expect(classifyIndexabilityDelta(absent, nofollowDraft).hard).toBe(true);
     expect(classifyIndexabilityDelta(base, nofollowDraft, options).hard).toBe(true);
     expect(classifyIndexabilityDelta(absent, { ...draft, noindex: false, problems: ["ausente do sitemap"] }, options).hard).toBe(true);
+  });
+
+
+  it("aceita somente redirect editorial 301 para destino canônico indexável no sitemap", () => {
+    const redirected = {
+      ...base,
+      route: "/blog",
+      redirectedTo: "/servicos",
+      redirectStatus: 301,
+      canonical: "https://0web.com.br/servicos",
+      problems: ["ausente do sitemap"],
+    };
+    const options = { beforeInSitemap: true, redirectTargetInSitemap: true };
+    expect(classifyIndexabilityDelta(base, redirected, options).hard).toBe(false);
+    expect(classifyIndexabilityDelta(base, redirected, options).reason).toContain("redirect 301 verificado");
+    expect(classifyIndexabilityDelta(base, { ...redirected, redirectStatus: 302 }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, redirected, { beforeInSitemap: true, redirectTargetInSitemap: false }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, redirected, { redirectTargetInSitemap: true }).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, route: "/portfolio/x" }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, canonical: "https://0web.com.br/blog" }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, noindex: true }, options).hard).toBe(true);
+    expect(classifyIndexabilityDelta(base, { ...redirected, nofollow: true }, options).hard).toBe(true);
   });
 
   it("bloqueia rota removida", () => {

@@ -505,6 +505,7 @@ export function SsConsPage() {
 
         <main>
           {/* ------------------------------------------------ Hero */}
+          <MotionFirstPaint>
           <section
             id="inicio"
             className="relative isolate flex min-h-[calc(100dvh-72px)] items-center overflow-hidden bg-[var(--ss-charcoal-deep)] text-white"
@@ -586,7 +587,7 @@ export function SsConsPage() {
                   </div>
                 </MotionReveal>
 
-                <MotionReveal variant="fade" delay={640}>
+                <MotionFirstPaint>
                   <ul className="mt-14 grid max-w-xl grid-cols-1 gap-3 text-sm text-white/70 sm:grid-cols-3">
                     {[
                       { icon: HardHat, label: "Obra do planejamento à entrega" },
@@ -599,7 +600,7 @@ export function SsConsPage() {
                       </li>
                     ))}
                   </ul>
-                </MotionReveal>
+                </MotionFirstPaint>
               </div>
             </div>
 
@@ -611,6 +612,7 @@ export function SsConsPage() {
               <span className="h-10 w-px bg-gradient-to-b from-[var(--ss-gold)] to-transparent" />
             </div>
           </section>
+          </MotionFirstPaint>
 
           {/* ------------------------------------------------ Serviços */}
           <section

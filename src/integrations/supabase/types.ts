@@ -4338,6 +4338,7 @@ export type Database = {
           preset: string
           project_kind: string
           published: boolean
+          reference_visible: boolean
           ready_at: string | null
           segment: string
           seo_description: string
@@ -4383,6 +4384,7 @@ export type Database = {
           preset?: string
           project_kind?: string
           published?: boolean
+          reference_visible?: boolean
           ready_at?: string | null
           segment?: string
           seo_description?: string
@@ -4428,6 +4430,7 @@ export type Database = {
           preset?: string
           project_kind?: string
           published?: boolean
+          reference_visible?: boolean
           ready_at?: string | null
           segment?: string
           seo_description?: string

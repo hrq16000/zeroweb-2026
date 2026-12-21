@@ -1,0 +1,220 @@
+{
+  "slug": "pousada-azul-atlantica",
+  "contractVersion": 4,
+  "technicalPass": true,
+  "editorialPass": true,
+  "dimensions": {
+    "ENTITY": {
+      "status": "PASS",
+      "notes": "Nome, endereço, fachada e galeria localizados em Guarapari."
+    },
+    "CONTENT": {
+      "status": "PASS",
+      "notes": "Detalhes de hospedagem, café, pets e localização."
+    },
+    "MEDIA": {
+      "status": "PASS",
+      "notes": "Orla e cinco fotografias originais do site da pousada; dois vídeos enviados foram inspecionados e documentados como referências de movimento litorâneo."
+    },
+    "VISUAL_COMPOSITION": {
+      "status": "PASS",
+      "notes": "Abertura por sweep de luz dentro da hero, sem overlay fixo sobre o LCP; galeria em mosaico."
+    },
+    "ORIGINALITY": {
+      "status": "PASS",
+      "notes": "Assinatura estrutural própria nos seis eixos: horizonte costeiro editorial, arco narrativo da estadia, fatos práticos, mosaico costeiro e consulta de datas ancorada."
+    },
+    "DISCOVERY": {
+      "status": "PASS",
+      "notes": "Busca por nome, hospedagem, café e Praia do Morro."
+    },
+    "SEO": {
+      "status": "PASS",
+      "notes": "Canonical, card social e LodgingBusiness da rota."
+    },
+    "CONVERSION": {
+      "status": "WARNING",
+      "notes": "Modal aberto em 390, 768 e 1440 px. Sem envio real."
+    },
+    "PROOF": {
+      "status": "PASS",
+      "notes": "Menção histórica de 2023 com confirmação atual solicitada."
+    },
+    "RESPONSIVENESS": {
+      "status": "PASS",
+      "notes": "Larguras renderizadas coincidem com os três viewports."
+    },
+    "PERFORMANCE": {
+      "status": "PASS",
+      "notes": "Lighthouse CI da build de produção: Performance 91/95; LCP 1,20–1,70 s; TBT 0 ms; CLS 0,012–0,026."
+    },
+    "ACCESSIBILITY": {
+      "status": "WARNING",
+      "notes": "Diálogo nomeado com tratamento de foco, Escape e movimento reduzido. Sem auditoria completa de leitor de tela."
+    },
+    "QA": {
+      "status": "PASS",
+      "notes": "Capturas do workflow 49441200379 e autorização do operador."
+    },
+    "CONTENT_DEPTH": {
+      "status": "PASS",
+      "notes": "Estadia, café, pets, chegada e perguntas frequentes."
+    },
+    "VISUAL_RHYTHM": {
+      "status": "PASS",
+      "notes": "Alternância de fundos azul e creme."
+    },
+    "MEDIA_NARRATIVE": {
+      "status": "PASS",
+      "notes": "Da localização ao quarto e ao café."
+    },
+    "SECTION_VARIETY": {
+      "status": "PASS",
+      "notes": "Mosaico, selo, mapa e FAQ."
+    },
+    "SIGNATURE_MOMENTS": {
+      "status": "PASS",
+      "notes": "Foto da praia em arco e bloco do café."
+    },
+    "PROOF_DENSITY": {
+      "status": "PASS",
+      "notes": "Fotos, endereço e referência histórica."
+    },
+    "CONVERSION_CONTINUITY": {
+      "status": "PASS",
+      "notes": "Ações de consulta na mesma janela de datas."
+    },
+    "MOTION_DESIGN": {
+      "status": "PASS",
+      "notes": "Sweep e bloom de luz inspirados nos vídeos do mar, paralaxe, profundidade e microinterações com alternativa de movimento reduzido."
+    }
+  },
+  "hero": {
+    "status": "PASS",
+    "notes": "Orla em perspectiva com CTA de hospedagem visível."
+  },
+  "cover": {
+    "status": "PASS",
+    "notes": "Quarto real da galeria sem telefone na imagem."
+  },
+  "coverage": [
+    {
+      "section": "inicio",
+      "mediaDecision": "Orla em arco",
+      "status": "PASS"
+    },
+    {
+      "section": "experiencia",
+      "mediaDecision": "Texto e distância",
+      "status": "PASS"
+    },
+    {
+      "section": "acomodacoes",
+      "mediaDecision": "Foto do quarto",
+      "status": "PASS"
+    },
+    {
+      "section": "cafe",
+      "mediaDecision": "Mesa de café",
+      "status": "PASS"
+    },
+    {
+      "section": "galeria",
+      "mediaDecision": "Mosaico da pousada",
+      "status": "PASS"
+    },
+    {
+      "section": "pet-friendly",
+      "mediaDecision": "Referência pet friendly",
+      "status": "PASS"
+    },
+    {
+      "section": "localizacao",
+      "mediaDecision": "Mapa e fachada",
+      "status": "PASS"
+    },
+    {
+      "section": "faq",
+      "mediaDecision": "Perguntas expansíveis",
+      "status": "PASS"
+    },
+    {
+      "section": "fechamento",
+      "mediaDecision": "Consulta de datas",
+      "status": "PASS"
+    }
+  ],
+  "p0": [],
+  "deadZones": [],
+  "autonomy": {
+    "identity": {
+      "decision": "REAL_LOGO",
+      "asset": "https://res.cloudinary.com/dqnwlodjs/image/upload/v1797292558/pousada-azul-atlantica/logo-lockup.webp"
+    },
+    "motionPresence": {
+      "state": "MOTION_IMPLEMENTED",
+      "evidence": [
+        "Sweep de luz e bloom contextual na hero, inspirados nos vídeos enviados",
+        "MotionParallax na vista da praia",
+        "MotionImageReveal nas imagens secundárias",
+        "Camada 3D com resposta ao ponteiro e scroll"
+      ]
+    },
+    "aboveTheFold": {
+      "status": "PASS"
+    },
+    "floatingConversion": {
+      "mode": "enabled",
+      "destination": "funnel"
+    },
+    "embed": {
+      "status": "PASS",
+      "notes": "Validado em 2026-12-15 por Playwright no catálogo /portfolio: busca da Pousada Azul Atlântica, abertura do botão “Abrir preview”, iframe “Preview de Pousada Azul Atlântica” carregado em /portfolio/pousada-azul-atlantica?preview=1&v=20260826, dimensões 1150x688, 5.609 caracteres no documento interno, .paa-page[data-interactive=true] presente e fotografia principal decodificada. Evidência: artifact GitHub Actions 16943273830, captura pousada-embedded-viewer.png e trace pousada-lcp-hydration-trace.zip."
+    }
+  },
+  "motion": {
+    "profile": {
+      "intensity": "IMMERSIVE",
+      "personality": "Litoral",
+      "entrance": "Sweep de luz litoral na hero, sem bloquear a fotografia LCP",
+      "scroll": "Paralaxe da praia",
+      "hover": "Elevação da galeria",
+      "typography": "Título em duas cores",
+      "media": "Fotografias reais e vídeos de referência inspecionados",
+      "transitions": "Revelação por seção",
+      "signatureEffects": [
+        "Arco da praia",
+        "Paralaxe leve"
+      ],
+      "reducedMotionStrategy": "Preferência do sistema e CSS sem transições longas"
+    },
+    "qualityProfile": {
+      "motionIntensity": "IMMERSIVE",
+      "motionPurpose": "Contexto de praia",
+      "interactionDensity": "CTAs de estadia",
+      "scrollExperience": "Âncoras e revelação",
+      "microinteractionQuality": "Elevação de botões",
+      "reducedMotionCoverage": "Testes nas três larguras",
+      "motionPerformance": "CSS e componentes existentes, sem medição comparativa de campo"
+    },
+    "gate": {
+      "motionProfileDefined": "PASS",
+      "effectsMatchBrand": "PASS",
+      "entranceNotRepetitive": "WARNING",
+      "contextualMicrointeraction": "PASS",
+      "signatureMotion": "PASS",
+      "ctaFeedback": "PASS",
+      "mobileAdapted": "PASS",
+      "reducedMotionCovered": "PASS",
+      "contentAccessibleWithoutMotion": "PASS",
+      "noTransformOverflow": "PASS",
+      "noHeavyDependency": "PASS",
+      "noPerformanceRegression": "PASS",
+      "noAggressiveLoop": "PASS"
+    }
+  },
+  "warnings": [
+    "Funil validado até o seletor de datas; não foi executada reserva ou submissão real.",
+    "Acessibilidade do diálogo ainda requer auditoria completa com leitor de tela."
+  ]
+}

@@ -1,8 +1,9 @@
 /**
  * Dados canônicos de WhatsApp dos portfolios.
  *
- * Clientes legados usam o registro versionado. Projetos novos podem apontar
- * para um segredo Vercel PORTFOLIO_WHATSAPP_<CLIENT_KEY>, sempre server-only.
+ * O destino comercial não é segredo; novos clientes usam número ou null no
+ * registro versionado. Referências env: são compatibilidade legada, não
+ * requisito de onboarding; migrar somente com o número comercial comprovado.
  * A referência deve corresponder exatamente ao clientKey; sem fallback entre clientes.
  */
 if (typeof window !== "undefined") {
