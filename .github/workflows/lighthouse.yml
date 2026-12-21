@@ -288,6 +288,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         shard: ${{ fromJSON(needs.scope.outputs.shards) }}
     steps:
