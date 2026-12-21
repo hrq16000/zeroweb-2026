@@ -37,7 +37,7 @@ jobs:
 
       # Gate canônico de PR: valida o HTML realmente gerado pelo head da PR.
       # Reaproveita o artefato
-      # de produção construído acima e sobe UM preview local para os três gates.
+      # de produção construído acima e sobe UM preview local para as verificações de SEO.
       # Nenhum destes checks consulta a produção durante pull_request.
       - name: SEO preview da PR — JSON-LD, sitemap/robots e diff
         env:
@@ -47,6 +47,7 @@ jobs:
           bash -lc
           'node scripts/validate-jsonld.mjs &&
            node scripts/validate-sitemaps.mjs &&
+           node scripts/validate-state-pages.mjs &&
            node scripts/run-seo-diff.mjs'
 
       # Regressão de privacidade: falha o CI se um chunk público voltar a
