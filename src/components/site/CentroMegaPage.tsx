@@ -421,16 +421,16 @@ export function CentroMegaPage() {
 
               <div className="grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:items-center">
                 <div>
-                  <MotionReveal as="p" variant="left" className="text-xs font-black uppercase tracking-[.28em] text-cyan-300">
+                  <p className="text-xs font-black uppercase tracking-[.28em] text-cyan-300">
                     Centro Mega // loja viva
-                  </MotionReveal>
-                  <MotionReveal as="h1" variant="mask" className="mt-5 max-w-5xl text-[clamp(4rem,9vw,9rem)] font-black uppercase leading-[.78] tracking-[-.07em]">
+                  </p>
+                  <h1 className="mt-5 max-w-5xl text-[clamp(4rem,9vw,9rem)] font-black uppercase leading-[.78] tracking-[-.07em]">
                     Tech.
                     <span className="block bg-gradient-to-r from-cyan-200 via-white to-violet-300 bg-clip-text text-transparent">
                       Outlet.
                     </span>
                     <span className="block text-white/92">Mega.</span>
-                  </MotionReveal>
+                  </h1>
                   <MotionReveal variant="up" delay={140}>
                     <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65 sm:text-xl">
                       Uma loja virtual que transforma posts, ofertas e categorias da Centro Mega em uma experiência de compra visual, pesquisável e pronta para gerar pedidos.
