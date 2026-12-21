@@ -63,9 +63,11 @@ try {
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
       assert.ok(schemas.some(s => s.includes("Bakery")), "schema Bakery");
       // The server-rendered heading can appear before the hydrated sections settle.
-      await page.locator("#momentos").waitFor({ state: "visible", timeout: 20000 });
-      for (const section of ["momentos","sabores","localizacao","redes","perguntas"])
-        assert.equal(await page.locator("#" + section).count(), 1, "seção " + section);
+      for (const section of ["momentos", "sabores", "localizacao", "redes", "perguntas"]) {
+        const target = page.locator("#" + section);
+        await target.waitFor({ state: "visible", timeout: 20000 });
+        assert.equal(await target.count(), 1, "seção " + section);
+      }
       assert.ok(await page.locator('a[href*="google.com/maps"]').count() > 0);
       assert.ok(await page.locator('a[href*="instagram.com/docecoracao.mina"]').count() > 0);
       const hero = page.locator('img[src*="hero-ilustracao.svg"]');
