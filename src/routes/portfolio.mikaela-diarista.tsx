@@ -94,7 +94,7 @@ export const Route = createFileRoute("/portfolio/mikaela-diarista")({
 function MikaelaPortfolio() {
   return (
     <PortfolioStandardShell slug={slug} siteNameOverride="Mikaela Diarista"
-      contactFloatingEnabled={false} conversionNarrativeEnabled={false}
+      shareButtonInClientContent contactFloatingEnabled={false} conversionNarrativeEnabled={false}
       seoContextOverride={{ city: "São José dos Pinhais", state: "PR" }}>
       <PortfolioCompositionRoot composition={composition}><MikaelaDiaristaPage /></PortfolioCompositionRoot>
     </PortfolioStandardShell>

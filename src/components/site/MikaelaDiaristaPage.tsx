@@ -1,3 +1,4 @@
+import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Sparkles } from "lucide-react";
@@ -117,6 +118,7 @@ export function MikaelaDiaristaPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center gap-3 font-serif text-xl font-bold"><img src="/images/mikaela-diarista/logo.svg" alt="" width="46" height="46" /> Mikaela <span className="text-sm font-sans font-medium">Diárias de limpeza</span></a>
           <nav aria-label="Navegação" className="flex flex-wrap gap-4 text-sm font-semibold"><a href="#diaria">A diária</a><a href="#sobre">Sobre</a><a href="#agenda">Agendamento</a></nav>
+          <PortfolioShareButton slug="mikaela-diarista" siteName="Mikaela Diarista" placement="inline" />
         </div>
       </header>
       <main id="inicio">
@@ -163,7 +165,7 @@ export function MikaelaDiaristaPage() {
           ].map(([question, answer]) => <details key={question} className="py-5"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 leading-7">{answer}</p></details>)}
         </div></section>
       </main>
-      <a href="#agenda" aria-label="Consultar diária de limpeza" className={button + " fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-30 shadow-lg"}><CalendarDays size={20} aria-hidden="true" /> Agendar</a>
+      <a href="#agenda" aria-label="Consultar diária de limpeza" className={button + " mx-auto mb-8 flex! w-fit shadow-lg lg:fixed lg:bottom-5 lg:right-5 lg:z-30 lg:mb-0"}><CalendarDays size={20} aria-hidden="true" /> Agendar</a>
     </div>
   );
 }
