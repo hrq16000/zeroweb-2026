@@ -43,9 +43,11 @@ function render(){
     if(op[i]===0||reduced.matches)continue;
     const move=limit((p-[0,.245,.605][i])/[.385,.5,.395][i]);
     const camera=[-1.7,1.4,-.8][i]*(1-move);
-    shot.style.transform='rotateY('+motion(camera)+'deg) rotateX('+motion(1.25*(1-move))+'deg)';
-    (shot.firstElementChild as HTMLElement).style.transform='translate3d('+motion((i===1?-1:1)*move*2)+'%, '+motion(-.9*move)+'%, '+motion(move*47)+'px) scale('+motion(1+move*.1)+')';
-    (shot.lastElementChild as HTMLElement).style.transform='translate3d('+motion((i===1?1:-1)*move*8)+'%, '+motion(move*3)+'%, '+motion(25+move*55)+'px)';
+    const approach=[1.12,.94,1.16][i], drift=[-1,1,-1][i];
+    shot.style.transform='translate3d('+motion(drift*move*1.6)+'%, '+motion((i-1)*move*1.1)+'%, 0) rotateZ('+motion((i===1?-.45:.35)*(1-move))+'deg)';
+    (shot.firstElementChild as HTMLElement).style.transform='translate3d('+motion(drift*move*3.5)+'%, '+motion(-move*1.1)+'%, '+motion(move*70)+'px) scale('+motion(approach-move*.12)+')';
+    (shot.lastElementChild as HTMLElement).style.transform='translate3d('+motion(-drift*move*11)+'%, '+motion(move*4)+'%, '+motion(35+move*75)+'px) rotateZ('+motion((i===1?1:-1)*move*.65)+'deg)';
+    shot.style.setProperty('--shot-temp',String([1,-.35,.7][i]));
   }
 }
 function request(){if(!raf)raf=requestAnimationFrame(render)}

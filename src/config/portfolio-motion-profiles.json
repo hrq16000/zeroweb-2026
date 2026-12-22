@@ -1674,6 +1674,58 @@
       "tabletBehavior": "Cena 3D preserva três planos e paralaxe com profundidade reduzida; texto fica fora das áreas de sobreposição; navegação e CTAs permanecem acessíveis.",
       "mobileBehavior": "Composição vertical própria, planos fotográficos em 3D com deslocamento contido, sem dependência de hover, sem overflow horizontal e com reduced-motion respeitado.",
       "wave": "ONDA_2"
+    },
+    "mikaela-diarista": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "BALANCED",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "fonte-construcoes-pintura": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "amadu-cafe": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "barbearia-do-guizao": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "EXPRESSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
     }
   },
   "decisions": {
@@ -2221,6 +2273,83 @@
       "accessibilityNotes": "reduced motion preserva toda a informação e retira hover transform.",
       "originalityNotes": "Matriz industrial 01–04 diverge da Oficina Moreira e demais assistências."
     },
-    "delicias-da-cami": "Perfil BALANCED para catálogo de confeitaria: identidade gráfica calorosa, cartões táteis e comanda clara. Sem reveals cinematográficos, parallax ou marquee."
+    "delicias-da-cami": "Perfil BALANCED para catálogo de confeitaria: identidade gráfica calorosa, cartões táteis e comanda clara. Sem reveals cinematográficos, parallax ou marquee.",
+    "mikaela-diarista": {
+      "effectsAvoided": [
+        "parallax de fundo",
+        "scroll hijack",
+        "loop automático",
+        "foto de cliente não fornecida"
+      ],
+      "signatureMoments": {
+        "interaction": "Hover tátil mínimo nos compromissos e foco preservado no formulário em duas etapas",
+        "section": "Compromissos revelados como capítulos de uma mesma rotina, sem fotografia de pessoa inventada",
+        "hero": "Promessa editorial abre por máscara curta e cartão de diária assenta com a marca em rotação lenta"
+      },
+      "whyThisMotion": "A experiência percorre uma manhã tranquila: a oferta entra como cartão de rotina, a faixa de compromissos assenta em sequência curta e o formulário surge sem interromper a leitura.",
+      "motionIntent": "CUIDADO EM UM DIA MAIS LEVE",
+      "performanceNote": "Apenas transform, opacity e clip-path; IntersectionObserver desconecta após revelar; sem imagem ou dependência nova.",
+      "accessibilityNotes": "Markup e conteúdo aparecem no SSR; IntersectionObserver só adiciona classe; reduced motion cancela animações; sem scroll hijack.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "BALANCED",
+      "originalityNotes": "Assinatura de ritmo doméstico e cartão de diária com monograma; sem repetir dolly de café, wipe de obra ou corte de barbearia."
+    },
+    "fonte-construcoes-pintura": {
+      "effectsAvoided": [
+        "cenas falsas de obra real",
+        "scroll hijack",
+        "loop automático"
+      ],
+      "signatureMoments": {
+        "interaction": "Etapas de preparação respondem com elevação curta",
+        "section": "Wipe de antes/depois sincronizado ao scroll e ao controle manual, com linha de medição iluminada",
+        "hero": "Fachada revelada por máscara horizontal com aproximação que repousa"
+      },
+      "whyThisMotion": "A casa é revelada como uma superfície sendo restaurada: a câmera aproxima, a régua percorre as versões conceituais e a luz acompanha o avanço da comparação.",
+      "motionIntent": "CAMADAS DE OBRA E MUDANÇA DE LUZ",
+      "performanceNote": "Scroll passivo usa requestAnimationFrame existente; apenas transform, clip-path e opacity.",
+      "accessibilityNotes": "Controle range continua manual e anunciado; comparação conceitual continua rotulada; reduced motion mantém controle estático e conteúdo legível.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Wipe de superfície e régua de acabamento não se repetem em nenhuma outra página do lote."
+    },
+    "amadu-cafe": {
+      "effectsAvoided": [
+        "o mesmo rotateY nos três planos",
+        "scroll hijack",
+        "som automático"
+      ],
+      "signatureMoments": {
+        "interaction": "Xícara fecha o percurso em aproximação curta e dourada; capítulos podem ser escolhidos pela navegação",
+        "section": "Travessia do balcão com recuo, rotação quase plana e temperatura mais neutra",
+        "hero": "Plano amplo com aproximação lateral lenta e luz de fim de tarde"
+      },
+      "whyThisMotion": "A narrativa atravessa a luz quente da rua, entra no balcão e termina na escala íntima da xícara, mudando distância focal, direção e temperatura de cor em cada plano.",
+      "motionIntent": "DOLLY DA RUA À XÍCARA",
+      "performanceNote": "requestAnimationFrame atual limitado ao scroll; transform e opacity; imagens existentes.",
+      "accessibilityNotes": "Navegação por capítulos permanece operável; reduced motion mantém cenas selecionáveis sem transformação; sem áudio automático.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Movimento de dolly em três escalas e tratamento de cor por ambiente; assinatura exclusiva do café."
+    },
+    "barbearia-do-guizao": {
+      "effectsAvoided": [
+        "wipe de antes/depois da construção",
+        "rotação repetida dos planos do café",
+        "som automático"
+      ],
+      "signatureMoments": {
+        "interaction": "Lista de serviços responde como encaixe de pente, com foco e CTA claros",
+        "section": "Lâmina de luz varre o quadro como transição de corte, sem exigir áudio",
+        "hero": "Aproximação firme da cadeira com deslocamento de câmera em diagonal"
+      },
+      "whyThisMotion": "O filme usa a cadeira como plano de abertura e uma lâmina gráfica diagonal para separar a chegada do cliente do detalhe do acabamento.",
+      "motionIntent": "CORTE E ACABAMENTO",
+      "performanceNote": "Variáveis de transform existentes e máscara CSS; sem nova dependência.",
+      "accessibilityNotes": "Conteúdo no DOM desde SSR; redução de movimento remove profundidade e clipe; áudio ativado apenas por ação explícita.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "EXPRESSIVE",
+      "originalityNotes": "Corte diagonal âmbar e ritmo de barbearia, independente da composição das outras três páginas."
+    }
   }
 }

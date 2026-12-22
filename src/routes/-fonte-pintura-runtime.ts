@@ -26,8 +26,11 @@ export function mountFonte(root: HTMLElement, getVisitorLocation: () => { city: 
       range.value = String(Math.round(86 - 72 * p));
       frame.style.setProperty("--scale", String(1.015 + 0.045 * p));
       frame.style.setProperty("--drift", String(-p * 7) + "px");
+      frame.style.setProperty("--reveal-progress", String(p));
     }
     frame.style.setProperty("--cut", range.value + "%");
+    frame.style.setProperty("--cut-progress", String(Number(range.value) / 100));
+    if (manual || reduced.matches) frame.style.setProperty("--reveal-progress", String(1 - Number(range.value) / 100));
     range.setAttribute("aria-valuetext", (100 - Number(range.value)) + " por cento da fachada renovada");
   }
 

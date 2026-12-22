@@ -111,9 +111,49 @@ function BookingForm() {
   );
 }
 
+const cinematicMotion = `
+.mikaela-film .mikaela-opening-copy,.mikaela-film .mikaela-offer,.mikaela-film [data-mikaela-scene]>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .mikaela-film .mikaela-opening-copy{animation:mikaela-arrive .95s cubic-bezier(.2,.72,.22,1) both}
+ .mikaela-film .mikaela-offer{animation:mikaela-offer 1.15s cubic-bezier(.2,.72,.22,1) .1s both}
+ .mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-care>div,.mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-booking>div{opacity:.01;transform:translateY(24px)}
+ .mikaela-film .mikaela-scene-seen>.mikaela-care>div,.mikaela-film .mikaela-scene-seen>.mikaela-booking>div{animation:mikaela-care 850ms cubic-bezier(.2,.72,.22,1) both}
+ .mikaela-film .mikaela-scene-seen>.mikaela-care>div:nth-child(2),.mikaela-film .mikaela-scene-seen>.mikaela-booking>div:nth-child(2){animation-delay:110ms}
+ .mikaela-film .mikaela-offer img{animation:mikaela-seal 1.3s cubic-bezier(.16,1,.3,1) .45s both}
+ .mikaela-film .mikaela-offer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e8e8bd;transform:scaleX(0);transform-origin:left;animation:mikaela-rule 1s cubic-bezier(.2,.72,.22,1) .65s both}
+ .mikaela-film article.rounded-2xl{transition:transform 350ms cubic-bezier(.2,.72,.22,1),box-shadow 350ms ease}
+ .mikaela-film article.rounded-2xl:hover{transform:translateY(-5px);box-shadow:0 18px 35px #234f4318}
+}
+@keyframes mikaela-arrive{from{opacity:0;transform:translateY(22px);clip-path:inset(0 0 18%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes mikaela-offer{from{opacity:0;transform:translate3d(0,18px,0) scale(.97);clip-path:inset(12% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes mikaela-seal{from{transform:rotate(-18deg) scale(.72);opacity:.35}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes mikaela-rule{to{transform:scaleX(1)}}
+@keyframes mikaela-care{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.mikaela-film .mikaela-opening{gap:2.5rem}.mikaela-film .mikaela-offer{border-radius:1.5rem}}
+@media(prefers-reduced-motion:reduce){.mikaela-film *, .mikaela-film *::before,.mikaela-film *::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.mikaela-film [data-mikaela-scene]>*{opacity:1!important;transform:none!important}}
+`;
+
 export function MikaelaDiaristaPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const targets = page.querySelectorAll<HTMLElement>("[data-mikaela-scene]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("mikaela-scene-seen");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.14, rootMargin: "0px 0px -7% 0px" });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div lang="pt-BR" data-portfolio-client="mikaela-diarista" className="overflow-x-clip bg-[#f9f7ee] text-[#203e34]">
+    <>
+    <style>{cinematicMotion}</style>
+    <div ref={pageRef} lang="pt-BR" data-portfolio-client="mikaela-diarista" className="mikaela-film overflow-x-clip bg-[#f9f7ee] text-[#203e34]">
       <header className="border-b border-[#c6d6c7] px-5 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center gap-3 font-serif text-xl font-bold"><img src="/images/mikaela-diarista/logo.svg" alt="" width="46" height="46" /> Mikaela <span className="text-sm font-sans font-medium">Diárias de limpeza</span></a>
@@ -122,14 +162,14 @@ export function MikaelaDiaristaPage() {
         </div>
       </header>
       <main id="inicio">
-        <section className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
-          <div className="self-center">
+        <section data-mikaela-scene className="mikaela-opening mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
+          <div className="mikaela-opening-copy self-center">
             <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide"><MapPin size={18} aria-hidden="true" /> São José dos Pinhais e região</p>
             <h1 className="mt-6 max-w-xl font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">Sua casa limpa.<br /><span className="text-[#527163]">Seu dia mais tranquilo.</span></h1>
             <p className="mt-6 max-w-lg text-lg leading-8">Diárias de limpeza com compromisso, responsabilidade e dedicação para deixar sua casa limpa e organizada.</p>
             <a className={button + " mt-8"} href="#agenda">Consultar minha diária <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
-          <aside id="diaria" className="relative overflow-hidden rounded-[2rem] bg-[#234f43] p-8 text-white sm:p-10">
+          <aside id="diaria" className="mikaela-offer relative overflow-hidden rounded-[2rem] bg-[#234f43] p-8 text-white sm:p-10">
             <img src="/images/mikaela-diarista/logo.svg" alt="" width="120" height="120" className="mb-8 rounded-full" />
             <p className="text-sm font-bold uppercase tracking-widest text-[#e8e8bd]">Valor promocional</p>
             <p className="mt-3 font-serif text-6xl">R$ 175<span className="text-3xl">,00</span></p>
@@ -137,13 +177,13 @@ export function MikaelaDiaristaPage() {
             <p className="mt-5 max-w-xs leading-relaxed text-[#e4eee7]">Disponibilidade, deslocamento e detalhes do serviço são combinados antes da visita.</p>
           </aside>
         </section>
-        <section id="sobre" className="border-y border-[#c6d6c7] bg-[#eef4ec] px-5 py-14">
+        <section data-mikaela-scene id="sobre" className="mikaela-care border-y border-[#c6d6c7] bg-[#eef4ec] px-5 py-14">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div><p className="text-sm font-bold uppercase tracking-widest">Sobre a Mikaela</p><h2 className="mt-4 font-serif text-4xl">Trabalho com dedicação e vontade de crescer.</h2><p className="mt-5 leading-8">Estou construindo meu próprio negócio e buscando conquistar minha independência por meio do meu trabalho. Quero oferecer um serviço cuidadoso e responsável.</p></div>
             <div className="grid gap-4 sm:grid-cols-3">{commitments.map(({ title, text, Icon }) => <article key={title} className="rounded-2xl border border-[#c6d6c7] bg-white p-5"><Icon size={26} aria-hidden="true" /><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-6">{text}</p></article>)}</div>
           </div>
         </section>
-        <section aria-labelledby="preparacao" className="mx-auto max-w-6xl px-5 pt-14">
+        <section data-mikaela-scene aria-labelledby="preparacao" className="mx-auto max-w-6xl px-5 pt-14">
           <div className="grid gap-6 rounded-[2rem] border border-[#c6d6c7] p-6 sm:p-9 lg:grid-cols-[.8fr_1.2fr]">
             <div><p className="text-sm font-bold uppercase tracking-widest text-[#527163]">Planeje a visita</p><h2 id="preparacao" className="mt-3 font-serif text-3xl sm:text-4xl">Uma diária bem combinada.</h2></div>
             <div className="space-y-3">
@@ -151,7 +191,7 @@ export function MikaelaDiaristaPage() {
             </div>
           </div>
         </section>
-        <section id="agenda" className="scroll-mt-8 mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[.7fr_1.3fr]">
+        <section data-mikaela-scene id="agenda" className="mikaela-booking scroll-mt-8 mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[.7fr_1.3fr]">
           <div><CalendarDays size={35} aria-hidden="true" /><h2 className="mt-4 font-serif text-4xl">Vamos combinar sua diária?</h2><p className="mt-5 leading-8">Informe o ambiente, as prioridades, a região e o dia desejado. Revise a solicitação e siga para o atendimento. O agendamento depende de confirmação.</p></div>
           <BookingForm />
         </section>
@@ -167,5 +207,6 @@ export function MikaelaDiaristaPage() {
       </main>
       <a href="#agenda" aria-label="Consultar diária de limpeza" className={button + " mx-auto mb-8 flex! w-fit shadow-lg lg:fixed lg:bottom-5 lg:right-5 lg:z-30 lg:mb-0"}><CalendarDays size={20} aria-hidden="true" /> Agendar</a>
     </div>
+    </>
   );
 }
