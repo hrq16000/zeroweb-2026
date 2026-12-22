@@ -4,3 +4,17 @@
 @media(prefers-reduced-motion:reduce){.fonte-page{scroll-behavior:auto}.fonte-page .reveal{height:auto}.fonte-page .sticky{position:relative;height:auto;padding-block:2rem}.fonte-page .planes{transform:none!important}.fonte-page #resume{display:none}}.fonte-page .hero .lead-state{font-size:.86rem;color:#594530}.fonte-page .scene-control input{min-height:30px}.fonte-page .to-wa{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:800;border-radius:3px}.fonte-page .to-wa:hover{box-shadow:inset 0 0 0 1px currentColor}
 
 .fonte-page .fonte-crumb{padding:.5rem clamp(1rem,6vw,6rem);font-size:.84rem;background:var(--ink);color:var(--paper)}
+
+.fonte-page .frame{--reveal-progress:0;--cut-progress:.45}
+.fonte-page .planes{transform:scale(calc(var(--scale,1.015) + var(--reveal-progress,0)*.012)) translate3d(0,var(--drift,0px),0);transform-origin:var(--cut,45%) 54%}
+.fonte-page .planes i{width:2px;box-shadow:0 0 calc(8px + var(--reveal-progress,0)*15px) #ffc34a;transform:scaleY(calc(.65 + var(--reveal-progress,0)*.35));transform-origin:center;z-index:2}
+.fonte-page .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 0 43%,#fff4d21c 48%,transparent 53% 100%);transform:translateX(calc((var(--reveal-progress,0) - .5)*-38%));mix-blend-mode:screen}
+.fonte-page .hero figure img{transform:scale(1.06);animation:fonte-uncover 1.65s cubic-bezier(.2,.72,.22,1) both}
+.fonte-page .herocopy{animation:fonte-copy .8s cubic-bezier(.2,.72,.22,1) both}
+.fonte-page .hero .offer{animation:fonte-settle .75s cubic-bezier(.2,.72,.22,1) .2s both}
+.fonte-page .steps article{transition:transform .35s cubic-bezier(.2,.72,.22,1),border-color .35s ease}
+.fonte-page .steps article:hover{transform:translateY(-6px);border-color:#d49943}
+@keyframes fonte-uncover{from{clip-path:inset(0 0 0 100%);transform:scale(1.12)}to{clip-path:inset(0);transform:scale(1.02)}}
+@keyframes fonte-copy{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fonte-settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fonte-page .hero figure img,.fonte-page .herocopy,.fonte-page .hero .offer{animation:none;clip-path:none;transform:none}.fonte-page .steps article{transition:none}}

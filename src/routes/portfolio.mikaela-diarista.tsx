@@ -14,7 +14,7 @@ const description = "Diárias de limpeza residencial de até 8 horas por R$ 175,
 const social = "https://0web.com.br/images/mikaela-diarista/social-og.jpg";
 const composition: PortfolioComposition = {
   slug,
-  motionIntensity: "SUBTLE",
+  motionIntensity: "BALANCED",
   renderCta: ({ children, placement }) => <a href="#agenda" data-cta-placement={placement}>{children}</a>,
   brief: {
     businessPersonality: "Cuidado residencial, responsabilidade e comunicação direta.",
@@ -27,8 +27,8 @@ const composition: PortfolioComposition = {
     mediaNarrative: "Marca gráfica original e cartão social tipográfico; retrato não publicado.",
     proofNarrative: "Compromissos declarados pela profissional, sem avaliações inventadas.",
     conversionNarrative: "Formulário de dois passos, checklist de prioridades, materiais, referência de diária, consentimento explícito e confirmação externa.",
-    motionNarrative: "Transições de cor discretas, sem animação automática.",
-    signatureMoments: ["Cartão de preço e duração", "Faixa botânica de compromissos", "Revisão da diária"],
+    motionNarrative: "Ritmo de manhã tranquila: promessa por máscara, cartão da diária que assenta e capítulos de cuidado em revelação curta; sem fotografia de pessoa inventada.",
+    signatureMoments: ["Abertura editorial por máscara curta", "Cartão de diária assentando com monograma", "Compromissos em capítulos e revisão sem interrupção"],
     compositionFingerprint: {
       heroGeometry: "editorial serif promise beside deep green rounded monogram and price panel",
       headerTreatment: "house monogram, compact wordmark and three text anchors",
@@ -40,7 +40,7 @@ const composition: PortfolioComposition = {
       proofPlacement: "compromissos em faixa após oferta",
       ctaDistribution: "hero and floating anchor to single inline form",
       navigationPattern: "three page anchors",
-      motionSignature: "short color transition only",
+      motionSignature: "editorial reveal, settling offer card, and gentle care chapters",
       closingStructure: "accessible native FAQ",
       roleGraph: ["clareza", "confiança", "solicitação", "confirmação"],
       mediaCadence: ["marca", "cartão de oferta", "ícones de compromisso"],
