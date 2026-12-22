@@ -1,5 +1,9 @@
 # AGENTS.md — router do 0WEB
 
+## Evolução Cinematic Motion 360° — 22/12/2026 (normativa do operador)
+
+Referência visual obrigatória para novos portfólios: https://eliasrocha.com/#catalogo (Digital Universe), complementar a Awwwards, Lando Norris, Igloo e Astro Themes. Usar como referência de qualidade, sem copiar layouts ou ativos sem licença. Conceber cada marca com direção artística própria, narrativa por cenas, textura, iluminação, tipografia expressiva, composição em camadas, profundidade e motion contextual; scroll cinematográfico e 3D quando pertinentes. Simples fades, entradas de cartões ou declaração em JSON não comprovam experiência cinematográfica. Preservar conteúdo, funis, GEO universal, camada institucional, SEO, acessibilidade e reduced motion. Validar movimento observável e legibilidade em 390/768/1440 px, com fallback visível sem JavaScript. Não declarar homologação sem evidência visual e funcional; respeitar política enxuta de publicação e não mascarar falhas de build. Evolução de portfólios existentes por lotes, sem reconstrução indiscriminada; escopo universal retroativo ainda depende de confirmação do operador.
+
 ## Mandato consolidado do operador — 11/12/2026 (precedência)
 
 Fonte: PR #619, checkpoints 7609397380, 7609636789 e 7609876129. As regras abaixo substituem instruções anteriores incompatíveis; evidências históricas não são normas vigentes.

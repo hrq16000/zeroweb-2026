@@ -116,9 +116,8 @@ const cinematicMotion = `
 @media(prefers-reduced-motion:no-preference){
  .mikaela-film .mikaela-opening-copy{animation:mikaela-arrive .95s cubic-bezier(.2,.72,.22,1) both}
  .mikaela-film .mikaela-offer{animation:mikaela-offer 1.15s cubic-bezier(.2,.72,.22,1) .1s both}
- .mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-care>div,.mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-booking>div{opacity:.01;transform:translateY(24px)}
- .mikaela-film .mikaela-scene-seen>.mikaela-care>div,.mikaela-film .mikaela-scene-seen>.mikaela-booking>div{animation:mikaela-care 850ms cubic-bezier(.2,.72,.22,1) both}
- .mikaela-film .mikaela-scene-seen>.mikaela-care>div:nth-child(2),.mikaela-film .mikaela-scene-seen>.mikaela-booking>div:nth-child(2){animation-delay:110ms}
+ .mikaela-film .mikaela-care.mikaela-scene-seen>div,.mikaela-film .mikaela-booking.mikaela-scene-seen>div{animation:mikaela-care 850ms cubic-bezier(.2,.72,.22,1) both}
+ .mikaela-film .mikaela-care.mikaela-scene-seen>div:nth-child(2),.mikaela-film .mikaela-booking.mikaela-scene-seen>div:nth-child(2){animation-delay:110ms}
  .mikaela-film .mikaela-offer img{animation:mikaela-seal 1.3s cubic-bezier(.16,1,.3,1) .45s both}
  .mikaela-film .mikaela-offer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e8e8bd;transform:scaleX(0);transform-origin:left;animation:mikaela-rule 1s cubic-bezier(.2,.72,.22,1) .65s both}
  .mikaela-film article.rounded-2xl{transition:transform 350ms cubic-bezier(.2,.72,.22,1),box-shadow 350ms ease}
