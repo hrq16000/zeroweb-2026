@@ -580,3 +580,106 @@ Exemplos consultados em 16/12/2026:
 Para cada projeto, comparar vários temas, separar técnicas de composição, selecionar somente princípios compatíveis com a entidade e criar uma linguagem nova. Não importar nem reproduzir a sequência, paleta, hero, grid, tipografia, navegação, assets ou assinatura de qualquer tema.
 
 O resultado deve continuar passando pelo No-Brand Test: removidos nome, logo, cores e fotografias, a estrutura e a jornada ainda precisam ser reconhecíveis como uma concepção independente. A biblioteca amplia o repertório; nunca reduz a diversidade.
+
+
+## 18. Repertório revolucionário comparativo — direção autoral e homologação visual
+
+Adendo de 23/12/2026 aos §§ 13.1, 15, 16 e 17. O repertório abaixo é um
+piso de **ambição e nível de execução**, não um estilo uniforme, uma licença
+de uso de obra alheia ou uma obrigação de adotar tecnologia de terceiros.
+O objeto é cada novo ou materialmente redesenhado projeto 0WEB, incluindo
+portfólios, páginas comerciais, home, serviços, campanhas e lojas, conforme §15.
+Não autoriza redesenhar páginas já aprovadas sem escopo próprio.
+
+### 18.1 Fontes de comparação (não masters)
+
+| Fonte oficial | Contribuição para o repertório | Limite |
+|---|---|---|
+| [Lando Norris](https://landonorris.com/) | Narrativa de identidade em capítulos, mídia humana e de produto em papéis distintos; estudar continuidade do percurso e um momento de assinatura. | Não reproduzir direção de corrida, identidade, textos, imagens, interação proprietária ou geometria do site. |
+| [Awwwards](https://www.awwwards.com/) | Comparar trabalhos independentes, categorias, composições e formas de interação; diversidade de soluções, inclusive editoriais e silenciosas. | Prêmio, indicação ou nota de terceiro não são critérios substitutivos nem prova de qualidade da página 0WEB. |
+| [Igloo Inc.](https://www.igloo.inc/) | Referência indicada para explorar narrativa imersiva, espaço, textura e transições. | A leitura textual de 23/12 não expôs conteúdo renderizado; movimento/3D permanece `NOT_VERIFIED` até inspeção visual. Não inferir técnica ou copiar cena/marca. |
+| [Astro Themes](https://astro.build/themes/) | Galeria de linguagens técnicas e expressivas, conforme §17; contrastar estratégias, não instalar temas. | Preservar stack própria e não herdar a silhueta dos exemplos. |
+| [ThemeForest](https://themeforest.net/) | Investigar diversidade por categoria, setor, hierarquia comercial e necessidades do visitante. | Anúncio de tema ou licença não é autorização de aquisição, reprodução, extração de arquivos nem migração de stack. |
+| [Webflow Templates](https://templates.webflow.com/) | Comparar navegação, arquitetura de informação, mídia editorial, estratégias de vitrine e conversão conforme o contexto. | Nenhum template, clone, componente, exportação ou layout importado por esta norma. |
+| [Framer Marketplace](https://www.framer.com/marketplace/templates/) | Comparar composição, sequência, exploração de mídia e motion contextual; por exemplo [Restos](https://www.framer.com/marketplace/templates/restos/) descreve uma narrativa de etapas fotográficas vinculada ao scroll. | A descrição do autor não prova execução observada; não usar cenas, código, ativos, identidade ou ordem do template. |
+| [Elias Rocha — catálogo](https://eliasrocha.com/#catalogo) | Referência indicada para investigar cenas cinematográficas durante scroll, produto como protagonista, textura, composição em camadas e ritmo. | Catálogo dependente de JavaScript: descrição acessível não comprova a performance nem a coreografia dos demos. Não importar, comprar, reproduzir ou usar marca como selo. |
+
+URLs consultadas via leitura textual em 23/12/2026: Lando Norris, Awwwards,
+Astro Themes, ThemeForest, Webflow, Framer (incluindo Restos) e Elias Rocha
+retornaram conteúdo; Igloo redirecionou ao domínio com www sem linhas
+legíveis. Essa consulta confirma a existência/descrição acessível das fontes,
+não o funcionamento de suas animações, controles, acessibilidade ou notas.
+Aplicar a distinção `interactionObserved` / `motionObserved` do §13.1;
+afirmações sobre movimento exigem observação de render/navegação real.
+Referência não é evidência de negócios, preços ou produtos de clientes.
+
+### 18.2 Procedimento de criação (reutiliza as matrizes dos §§4–5 e 13.1)
+
+1. Antes de layout: consolidar entidade, intenção de busca, público, estágio de
+   decisão, oferta, limites e evidências. Registrar de 2 a 4 referências
+   complementares quando úteis, escolhidas pelo problema da experiência, não
+   simplesmente pelo nicho. Usar `USE`, `ADAPT`, `REJECT` ou
+   `NOT_APPLICABLE` conforme a taxonomia existente.
+2. Extrair apenas a gramática: papel da cena, composição espacial, ritmo,
+   contraste, peso de mídia, navegação, gesto/interação, transição e intenção
+   comercial. Registrar fonte, modo de observação, princípio, tradução própria,
+   elementos proibidos de copiar, evidência e confiança na matriz existente.
+   Não copiar wireframe, ordem de seções, tipografia, marca, assets, texto,
+   código proprietário ou o comportamento distintivo de um produto externo.
+3. Criar uma tese visual independente e storyboard antes da composição final:
+   abertura, progressão de cenas, momento de assinatura ligado à atividade do
+   negócio, prova, resolução da dúvida e próximo passo. Definir imagem/câmera,
+   escala, luz, textura, tipografia, composição, ritmo e transições por cena;
+   não repetir estrutura entre nichos nem simplesmente trocar cor e fotografia.
+4. Aplicar Cinematic Motion 360° **com função perceptiva e comercial**:
+   profundidade, camadas, rolagem contextual, sticky, paralaxe, motion 3D,
+   câmera, microinterações ou outras técnicas quando pertinentes. Efeito deve
+   revelar/discriminar conteúdo, orientar, explicar ou enriquecer atmosfera,
+   sem encobrir texto, botão, prova ou endereço. Não exigir WebGL/3D pesado,
+   autoplay invasivo ou artifício sem função; respeitar recurso do dispositivo,
+   preferências de movimento reduzido, interação por teclado, consentimento
+   quando aplicável e controle de mídia. Entregar alternativa legível/funcional.
+5. Usar fotos próprias e comprovações reais quando disponíveis. Manter
+   origem, licença e crédito; distinguir registro factual de ambientação
+   editorial. Não simular estoque, fachada, logo oficial, equipe, depoimentos,
+   notas, disponibilidade ou funcionalidades. Dados de local e contato devem
+   ser atribuíveis ao negócio conforme matrizes de verdade e frescor.
+6. Preservar e enriquecer conteúdo útil, informações de endereço/comércio
+   quando verificadas, FAQs, intenção curta e longa de busca, links internos,
+   semântica, metadata, canonical, sitemap/indexabilidade segundo a política
+   existente. Não alterar política de indexação de preview privado. Preservar
+   URLs, identidade/ativos oficiais, ofertas, funis, clientKey, regras
+   comerciais, integração compartilhada, privacidade, segurança e arquitetura
+   de deploy; mudança de infraestrutura é outra frente e outro escopo.
+7. Homologar visualmente em **390, 768 e 1440 px** (largura renderizada).
+   Capturar abertura, cenas/mudança de estado, navegação, prova/endereço,
+   conversão e fechamento. Testar interação real, foco/teclado, reduced motion,
+   mídia, navegação e formulário sem disparo externo de teste. Comparar com
+   portfólios recentes pelo fingerprint e No-Brand Test (§15.2). Reprovar e
+   recompor silhueta repetida, texto genérico, ausência de personalidade ou
+   efeito que prejudica uso. Registrar o que não foi testado como pendente,
+   sem inferir QA mobile de um screenshot desktop.
+
+### 18.3 Qualidade visual versus gates técnicos
+
+A homologação visual é critério de aceitação, não nota inventada nem mera
+declaração de efeitos. Deve apresentar evidências suficientes, decisões
+`USE/ADAPT/REJECT`, storyboard, comparativo No-Brand, registros de mídia,
+capturas e comportamento; avaliação subjetiva precisa ser identificada
+como tal, sem equivaler a uma certificação externa. Sem evidência suficiente,
+o resultado continua em revisão/preview e sem alegação de homologação.
+
+Esta seção é aditiva e **documental**. Não cria novos testes automatizados,
+limiares, status de CI, exceções de branch ou bloqueios retroativos. Distinguir
+a reprovação de direção de arte da falha técnica. Os gates executáveis atuais,
+proteções de branch, testes, a11y, performance, privacidade, limites de
+similaridade e fluxo de merge/publicação continuam exatamente os vigentes.
+Não atenuar Lighthouse, snapshots ou testes para aprovar entrega visual;
+não apresentar CI verde como prova de autoria e não usar aprovação visual
+para substituir CI. Eventual integração em políticas/máquina em fase a parte
+deve seguir §§11–12, com rollout versionado, sem rebaixar proteções existentes.
+
+A norma canônica é este documento e seus vínculos do §9. Não criar norma
+paralela, esqueleto geral, kit visual obrigatório ou uma segunda fila para a
+mesma correção. Registrar status/evidências no mecanismo de governança já
+existente e coordenar cada mudança pelo PR de seu próprio escopo.
