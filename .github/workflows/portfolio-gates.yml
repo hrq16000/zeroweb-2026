@@ -469,6 +469,10 @@ jobs:
         if: github.event_name == 'pull_request' && contains(steps.visual-scope.outputs.only, 'lolipa-arte-em-festas')
         run: node scripts/ci-with-prod-preview.mjs -- node scripts/verify-lolipa-hero.mjs
 
+      - name: Evidência PX360 nativa (390, 768, 1440)
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/px360-')
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/verify-px360-native-visual.mjs
+
       - name: Relatório comparativo consolidado
         if: always()
         run: bun run audit:report

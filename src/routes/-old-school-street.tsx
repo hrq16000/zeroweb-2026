@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 const chapters = [
   { title: "A rua.", code: "01 / ASFALTO", imageNote: "Arquivo de 2009 · Lago do Parque Bacacheri", copy: "A Sílvio Colle passa em frente ao Parque Bacacheri. É aqui que começa o trajeto." },
   { title: "A esquina.", code: "02 / BAIRRO", imageNote: "Arquivo de 2012 · Portal do Parque Bacacheri", copy: "O verde do parque fica de um lado. Do outro, o endereço da próxima parada: número 92." },
-  { title: "A garagem.", code: "03 / DESTINO", imageNote: "Ambientação editorial · não é foto da loja", copy: "No Old School, a parada é pra café, pães e um recado de encomenda direto pro balcão." },
+  { title: "O balcão.", code: "03 / DESTINO", imageNote: "Foto editorial de café · não é cardápio da loja", copy: "No Old School, a parada é pra café, pães e um recado de encomenda direto pro balcão." },
 ] as const;
 
 export function OldSchoolStreet() {
@@ -69,8 +69,8 @@ export function OldSchoolStreet() {
           <div className="os-world-road"/><div className="os-world-curb"/>
         </div>
         <figure className="os-world-destination">
-          <img src="/images/old-school-bakecheri/garage.webp" width={1440} height={960} alt="" loading="lazy" decoding="async"/>
-          <figcaption>Nº 92 · quadro editorial</figcaption>
+          <img src="/images/old-school-bakecheri/cafe-1280.webp" width={1280} height={854} alt="" loading="lazy" decoding="async"/>
+          <figcaption>Destino nº 92 · café editorial</figcaption>
         </figure>
         <div className="os-world-poles"><i/><i/><i/><i/></div>
         <div className="os-world-grain"/>
@@ -90,9 +90,10 @@ export function OldSchoolStreet() {
       <button type="button" aria-label="Avançar um trecho" aria-disabled={active === chapters.length - 1} onClick={() => go(active + 1)}>→</button>
     </div>
     <div className="os-street-credit">
-      <p>Fotografias históricas do Parque Bacacheri em uma trajetória cenográfica, não uma reprodução atual da rua. O último quadro é editorial e não reproduz a fachada real.</p>
+      <p>Fotografias históricas do Parque Bacacheri em uma trajetória cenográfica, não uma reprodução atual da rua. O último quadro é fotografia editorial de café e não representa produtos, cardápio ou fachada da loja.</p>
       <p>Lago (2009): <a href="https://commons.wikimedia.org/wiki/File:Lago_do_parque_bacacheri_-_panoramio.jpg" target="_blank" rel="noreferrer">macoanj</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>.</p>
       <p>Portal (2012): <a href="https://commons.wikimedia.org/wiki/File:Portal_do_Parque_General_Iber%C3%AA_de_Matos.JPG" target="_blank" rel="noreferrer">Deyvid Setti e Eloy Olindo Setti</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Ambas convertidas e redimensionadas em WebP.</p>
+      <p>Café e bolinhos (2020): <a href="https://commons.wikimedia.org/wiki/File:Enjoying_a_fresh_cup_of_coffee_alongside_warm_chocolate_chip_muffins_on_a_wooden_table_in_a_cozy_kitchen_setting.jpg" target="_blank" rel="noreferrer">Nenad Stojković / Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>. Redimensionada e convertida em WebP; recorte na imagem social.</p>
     </div>
   </section>;
 }

@@ -23,3 +23,8 @@ Protocolo: `0WEB-BACACHERI-OLDSCHOOL-20261216-R2`.
 - parque-lake.webp: [macoanj / Lago do parque bacacheri](https://commons.wikimedia.org/wiki/File:Lago_do_parque_bacacheri_-_panoramio.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), redimensionada para 880×660 e convertida em WebP.
 - parque-portal.webp: [Deyvid Setti e Eloy Olindo Setti / Portal do Parque General Iberê de Matos](https://commons.wikimedia.org/wiki/File:Portal_do_Parque_General_Iber%C3%AA_de_Matos.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), redimensionada para 880×660 e convertida em WebP; derivada sob mesma licença.
 - Sem acrescentar fotografias genéricas de comida, fachada ou cardápio da empresa. Consultas, contato, dados, SEO, CTA e catálogo permanecem.
+
+
+## R3.1 · Fotografia real em toda a narrativa
+- Retirada de toda referência a `garage.webp` no hero, no percurso e na vitrine. Abertura e destino usam fotografia editorial de café e bolinhos, não a loja e nem itens confirmados: [Nenad Stojković / Shixart1985, 01/05/2020](https://commons.wikimedia.org/wiki/File:Enjoying_a_fresh_cup_of_coffee_alongside_warm_chocolate_chip_muffins_on_a_wooden_table_in_a_cozy_kitchen_setting.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). WebP 1280×854 e 640×427; imagem social JPEG recortada 1200×630. Mantidos os dois arquivos fotográficos do parque, sem fachada inventada ou confundir com a rua atual.
+- A etapa final é `O balcão` e não uma reconstrução fictícia da garagem. Preço, agenda, oferta, funil, SEO e registro não sofreram alteração comercial.

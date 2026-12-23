@@ -6,6 +6,13 @@ describe("PX360 R3 — três narrativas autorais", () => {
     const page = read("src/routes/-old-school-street.tsx");
     expect(page).toContain("parque-lake.webp");
     expect(page).toContain("parque-portal.webp");
+    expect(page).toContain("cafe-1280.webp");
+    expect(page).toContain("Nenad Stojković / Shixart1985");
+    expect(page).not.toContain("garage.webp");
+    const hero = read("src/routes/portfolio.old-school-bakecheri.tsx");
+    expect(hero).toContain("cafe-640.webp 640w");
+    expect(hero).not.toContain("garage.webp");
+    expect(existsSync("public/images/old-school-bakecheri/social-editorial.jpg")).toBe(true);
     expect(existsSync("public/images/old-school-bakecheri/parque-lake.webp")).toBe(true);
     expect(existsSync("public/images/old-school-bakecheri/parque-portal.webp")).toBe(true);
     expect(read("src/routes/old-school-bakecheri.css")).toContain("prefers-reduced-motion");

@@ -86,13 +86,13 @@
  .os-street-shot{background-position:center;background-size:cover}
  .os-street-shot:nth-child(1){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/parque-lake.webp")}
  .os-street-shot:nth-child(2){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/parque-portal.webp")}
- .os-street-shot:nth-child(3){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/garage.webp")}
+ .os-street-shot:nth-child(3){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/cafe-1280.webp")}
  .os-street-shot>*{opacity:1;transform:none}
 }
 @media(max-width:570px) and (prefers-reduced-motion:reduce){
  .os-street-shot:nth-child(1){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/parque-lake.webp")}
  .os-street-shot:nth-child(2){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/parque-portal.webp")}
- .os-street-shot:nth-child(3){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/garage.webp")}
+ .os-street-shot:nth-child(3){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/cafe-1280.webp")}
 }
 
 .os-shot-actions{display:flex;gap:6px 16px;flex-wrap:wrap;margin-block:8px}.os-shot-actions a:first-child{background:#ffbd69;color:#26150b;padding:8px 12px;text-decoration:none}.os-shot-actions a{margin-top:0}.os-shot-actions a:focus-visible{outline-color:#fff0d7}

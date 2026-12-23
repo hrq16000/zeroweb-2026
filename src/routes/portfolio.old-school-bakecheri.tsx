@@ -13,8 +13,8 @@ const name = "Old School Bakecheri";
 const url = "https://0web.com.br/portfolio/" + slug;
 const title = name + " | Café artesanal no Bacacheri, Curitiba";
 const description = "Conheça o Old School Bakecheri, em frente ao Parque Bacacheri. Veja a rota e prepare sua consulta de encomenda de bolos, doces ou salgados.";
-const hero = "/images/old-school-bakecheri/garage.webp";
-const social = "https://0web.com.br/images/old-school-bakecheri/social.jpg";
+const hero = "/images/old-school-bakecheri/cafe-1280.webp";
+const social = "https://0web.com.br/images/old-school-bakecheri/social-editorial.jpg";
 const instagram = "https://www.instagram.com/old_school_bakecheri/";
 const map = "https://www.google.com/maps/search/?api=1&query=Old+School+Bakecheri+Rua+Silvio+Colle+92+Curitiba";
 const crumbs = [{ name: "Início", path: "/" }, { name: "Portfólio", path: "/portfolio" }, { name, path: "/portfolio/" + slug }];
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/portfolio/old-school-bakecheri")({
       { title }, { name: "description", content: description }, { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { property: "og:url", content: url },
-      { property: "og:image:alt", content: "Cartaz editorial Old School Bakecheri, Bacacheri, Curitiba" }, { property: "og:image", content: social }, { property: "og:image:width", content: "1200" },
+      { property: "og:image:alt", content: "Fotografia editorial de café e bolinhos, sem representar o cardápio da loja" }, { property: "og:image", content: social }, { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" }, { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:image", content: social },
     ],
@@ -72,14 +72,14 @@ function OldSchoolPage() {
   return <main className="os-main" id="os-inicio">
     <nav aria-label="Onde você está" className="os-crumb"><Link to="/">0WEB</Link> / <Link to="/portfolio">Portfólio</Link> / <span>Bacacheri</span></nav>
     <header className="os-hero">
-      <img src={hero} alt="" width={1440} height={960} fetchPriority="high" decoding="async" />
+      <img src={hero} srcSet="/images/old-school-bakecheri/cafe-640.webp 640w, /images/old-school-bakecheri/cafe-1280.webp 1280w" sizes="100vw" alt="Fotografia editorial de café e bolinhos em mesa de madeira, não são produtos da loja" width={1280} height={854} fetchPriority="high" decoding="async" />
       <div className="os-hero-inner">
         <p className="os-label"><span>25° S</span> BACACHERI / CWB</p>
         <h1><span>Old School</span><br/>Bakecheri<span>.</span></h1>
         <p className="os-deck">Café passado. Massa artesanal.<br/>Uma parada em frente ao parque.</p>
         <div className="os-hero-actions"><a className="os-button" href="#os-rua">Percorrer a rua <span aria-hidden="true">→</span></a><a href="#os-encomenda">Consultar encomenda ↘</a><a href={map} target="_blank" rel="noreferrer">Como chegar ↗</a></div>
       </div>
-      <span className="os-frame" aria-hidden="true">ROLO 01 / 03 · AMBIENTAÇÃO EDITORIAL</span>
+      <span className="os-frame">ROLO 01 / 03 · FOTO EDITORIAL · NÃO É CARDÁPIO</span>
     </header>
     <OldSchoolStreet />
     <section className="os-garage" aria-labelledby="os-offer-title">
@@ -129,7 +129,7 @@ function OldSchoolPage() {
       <details><summary>Já fica reservado ao preencher?</summary><p>Não. O formulário prepara a sua consulta. A encomenda só é combinada após resposta da casa.</p></details>
       <details><summary>Onde vejo horários e eventos?</summary><p>Consulte o <a href={instagram}>Instagram do café</a> antes de sair.</p></details></div>
     </section>
-    <footer className="os-foot">Publicação independente da 0WEB. Imagem de ambientação, não retrato do estabelecimento. <a href="#os-inicio">Voltar ao início ↑</a></footer>
+    <footer className="os-foot">Publicação independente da 0WEB. Fotos editoriais e arquivo do bairro; não representam fachada ou produtos da loja. <a href="#os-inicio">Voltar ao início ↑</a></footer>
     <a href="#os-encomenda" className="os-sticky" aria-label="Abrir formulário de encomenda">Encomenda ↘</a>
   </main>;
 }
