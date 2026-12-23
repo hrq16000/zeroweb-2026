@@ -143,6 +143,69 @@ await mkdir(dirname(dyzLogoAlias), { recursive: true });
 await copyFile(resolve("public/images/dyzpromo/logo-dyz-promo.webp"), dyzLogoAlias);
 
 const responsiveTargets = [
+  // Mania de Limpeza: LHCI 158917928420 registrou .85/.88 e desperdício de PNGs.
+  // Gerar a mesma arte em tamanhos do slot real, sem substituir os originais.
+  {
+    source: "public/images/mania-de-limpeza/logo.png",
+    width: 288,
+    output: "public/images/_generated/mania-de-limpeza/logo.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/logo.png",
+    width: 96,
+    output: "public/images/_generated/mania-de-limpeza/logo-96.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/logo.png",
+    width: 144,
+    output: "public/images/_generated/mania-de-limpeza/logo-144.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/logo.png",
+    width: 216,
+    output: "public/images/_generated/mania-de-limpeza/logo-216.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/logo.png",
+    width: 288,
+    output: "public/images/_generated/mania-de-limpeza/logo-288.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 960,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 480,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero-480.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 768,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero-768.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 960,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero-960.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 1200,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero-1200.webp",
+  },
+  {
+    source: "public/images/mania-de-limpeza/hero.png",
+    width: 1672,
+    quality: 92,
+    output: "public/images/_generated/mania-de-limpeza/hero-1672.webp",
+  },
   // Denise e Microondas Santos: originais preservados, variantes dimensionadas
   // para o slot real. LHCI #46274231778 mostrou desperdício de PNGs e LCP.
   {
@@ -632,6 +695,32 @@ for (const target of responsiveTargets) {
   console.log(
     `[portfolio-perf-images] ${target.source} → ${target.output} (${before} → ${after} bytes, -${saved}%)`,
   );
+}
+
+// Mania: preservar a proporção dos originais e verificar logo pixel a pixel
+// no tamanho de saída (lossless); os downloads devem crescer com a resolução.
+for (const [name, widths] of [["hero", [480, 768, 960, 1200, 1672]], ["logo", [96, 144, 216, 288]]]) {
+  const source = resolve(`public/images/mania-de-limpeza/${name}.png`);
+  const dir = "public/images/_generated/mania-de-limpeza";
+  const original = await sharp(source).metadata();
+  let previous = 0;
+  for (const width of widths) {
+    const file = resolve(`${dir}/${name}-${width}.webp`);
+    const meta = await sharp(file).metadata();
+    const size = (await stat(file)).size;
+    if (!original.width || !original.height || meta.format !== "webp" || meta.width !== width ||
+        Math.abs(meta.height - Math.round(original.height * width / original.width)) > 1 || size <= previous) {
+      throw new Error(`[portfolio-perf-images] Mania: variante inválida ${file}`);
+    }
+    if (name === "logo") {
+      const background = { r: 248, g: 251, b: 252 };
+      const resizedPng = await sharp(source).resize({ width, withoutEnlargement: true }).png().toBuffer();
+      const originalPixels = await sharp(resizedPng).flatten({ background }).raw().toBuffer();
+      const outputPixels = await sharp(file).flatten({ background }).raw().toBuffer();
+      if (!originalPixels.equals(outputPixels)) throw new Error(`[portfolio-perf-images] Mania: logo mudou pixels ${file}`);
+    }
+    previous = size;
+  }
 }
 
 // Thays Camilla: downloads proporcionais, sem trocar a identidade ou os originais.
