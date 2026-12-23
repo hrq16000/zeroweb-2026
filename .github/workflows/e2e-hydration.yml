@@ -60,6 +60,18 @@ jobs:
       - name: Gate — E2E responsivo Presença Web Essencial (375/390/768/1440px)
         run: bun run test:e2e:pwe-mobile
 
+      - name: Gate — Site Express (oferta e carrinho unitário)
+        run: node scripts/playwright-site-express.mjs
+
+      - name: Evidências Site Express
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 2
+          name: site-express-visual-${{ github.run_id }}
+          path: artifacts/site-express-*.jpg
+          if-no-files-found: ignore
+
       - name: Gate — E2E de hidratação (sem console error, sem blank screen)
         run: bun run test:e2e:hydration
 
