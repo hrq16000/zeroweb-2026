@@ -1,7 +1,7 @@
 import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Clock3, MapPin } from "lucide-react";
 import { cleaningAreas, materialOptions, mikaelaDailyOffer, environments, isMikaelaRequestDate, mikaelaLocalDate, MIKAELA_FIRST_DATE, type CleaningArea, type MaterialOption, type MikaelaRequest } from "@/lib/mikaela-diarista";
 import { prepareMikaelaWhatsApp } from "@/lib/mikaela-diarista.functions";
 
@@ -9,9 +9,9 @@ const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-f
 const field = "mt-2 min-h-12 w-full rounded-xl border border-[#9baea2] bg-white px-4 py-3 text-[#203e34] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#234f43]";
 const initial: MikaelaRequest = { environment: "Casa", city: "São José dos Pinhais", neighborhood: "", preferredDate: "", notes: "", consent: false, areas: [], materials: "A combinar" };
 const commitments = [
-  { title: "Responsabilidade", text: "Combinar os detalhes antes da visita e respeitar o que foi acordado.", Icon: HeartHandshake },
-  { title: "Dedicação", text: "Cuidar do ambiente com atenção e compromisso.", Icon: Sparkles },
-  { title: "Clareza", text: "Confirmar o valor, o tempo e a disponibilidade antes do atendimento.", Icon: Check },
+  { title: "Responsabilidade", text: "Combinar os detalhes antes da visita e respeitar o que foi acordado." },
+  { title: "Dedicação", text: "Cuidar do ambiente com atenção e compromisso." },
+  { title: "Clareza", text: "Confirmar o valor, o tempo e a disponibilidade antes do atendimento." },
 ];
 
 function BookingForm() {
@@ -112,43 +112,83 @@ function BookingForm() {
 }
 
 const cinematicMotion = `
-.mikaela-film .mikaela-opening-copy,.mikaela-film .mikaela-offer,.mikaela-film [data-mikaela-scene]>*{opacity:1;transform:none}
-@media(prefers-reduced-motion:no-preference){
- .mikaela-film .mikaela-opening-copy{animation:mikaela-arrive .95s cubic-bezier(.2,.72,.22,1) both}
- .mikaela-film .mikaela-offer{animation:mikaela-offer 1.15s cubic-bezier(.2,.72,.22,1) .1s both}
- .mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-care>div,.mikaela-film [data-mikaela-scene]:not(.mikaela-scene-seen)>.mikaela-booking>div{opacity:.01;transform:translateY(24px)}
- .mikaela-film .mikaela-scene-seen>.mikaela-care>div,.mikaela-film .mikaela-scene-seen>.mikaela-booking>div{animation:mikaela-care 850ms cubic-bezier(.2,.72,.22,1) both}
- .mikaela-film .mikaela-scene-seen>.mikaela-care>div:nth-child(2),.mikaela-film .mikaela-scene-seen>.mikaela-booking>div:nth-child(2){animation-delay:110ms}
- .mikaela-film .mikaela-offer img{animation:mikaela-seal 1.3s cubic-bezier(.16,1,.3,1) .45s both}
- .mikaela-film .mikaela-offer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e8e8bd;transform:scaleX(0);transform-origin:left;animation:mikaela-rule 1s cubic-bezier(.2,.72,.22,1) .65s both}
- .mikaela-film article.rounded-2xl{transition:transform 350ms cubic-bezier(.2,.72,.22,1),box-shadow 350ms ease}
- .mikaela-film article.rounded-2xl:hover{transform:translateY(-5px);box-shadow:0 18px 35px #234f4318}
-}
-@keyframes mikaela-arrive{from{opacity:0;transform:translateY(22px);clip-path:inset(0 0 18%)}to{opacity:1;transform:none;clip-path:inset(0)}}
-@keyframes mikaela-offer{from{opacity:0;transform:translate3d(0,18px,0) scale(.97);clip-path:inset(12% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
-@keyframes mikaela-seal{from{transform:rotate(-18deg) scale(.72);opacity:.35}to{transform:rotate(0) scale(1);opacity:1}}
-@keyframes mikaela-rule{to{transform:scaleX(1)}}
-@keyframes mikaela-care{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.mikaela-film .mikaela-opening{gap:2.5rem}.mikaela-film .mikaela-offer{border-radius:1.5rem}}
-@media(prefers-reduced-motion:reduce){.mikaela-film *, .mikaela-film *::before,.mikaela-film *::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.mikaela-film [data-mikaela-scene]>*{opacity:1!important;transform:none!important}}
+.mikaela-film{--room-shift:0px;--room-z:0px;--room-angle:0deg;--window-travel:0px;--care-shift:0px;--care-z:0px}
+.mikaela-film .mikaela-opening{padding:clamp(1.9rem,5vw,4.3rem) clamp(1rem,6vw,5rem) 0;background:#f9f7ee}
+.mikaela-film .mikaela-opening-copy{text-align:center;max-width:65rem;margin:0 auto clamp(1.3rem,3vw,2.5rem)}
+.mikaela-film .mikaela-opening-copy h1{font:500 clamp(3rem,7.15vw,7.2rem)/.91 Georgia,serif;letter-spacing:-.065em;margin:.22em 0 .27em;text-wrap:balance}
+.mikaela-film .mikaela-opening-copy h1 span{color:#527163;display:block}
+.mikaela-film .mikaela-opening-copy p{margin-inline:auto}
+.mikaela-film .mikaela-opening-copy .mikaela-description{max-width:52ch;font-size:clamp(1rem,1.7vw,1.15rem);line-height:1.6;margin-top:.7rem}
+.mikaela-film .mikaela-scene{margin:0;position:relative}
+.mikaela-film .mikaela-room{height:clamp(280px,40vw,510px);position:relative;overflow:hidden;perspective:1100px;isolation:isolate;background:#ded8c8;border:1px solid #607669}
+.mikaela-film .mikaela-room img{position:absolute;inset:-5%;display:block;width:110%;height:110%;object-fit:cover;object-position:50% 49%;transform:translate3d(0,var(--room-shift),var(--room-z)) rotateY(var(--room-angle));transform-style:preserve-3d}
+.mikaela-film .mikaela-window{position:absolute;inset:0;pointer-events:none;transform:translate3d(var(--window-travel),0,40px);transform-style:preserve-3d;background:linear-gradient(90deg,#e5dac51c 0 31.6%,#ede9d6c2 31.7% 32.2%,transparent 32.3% 66.8%,#f6f3e4c9 66.9% 67.4%,transparent 67.5%),linear-gradient(0deg,#243c2f16,#f1edda08);box-shadow:inset 0 0 0 12px #d1d0b42d}
+.mikaela-film .mikaela-room-label{position:absolute;bottom:1rem;left:1rem;max-width:80%;background:#203e34ec;color:#fffdf3;padding:.75rem 1rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.77rem;transform:translate3d(calc(var(--window-travel)*-.35),0,70px);pointer-events:none}
+.mikaela-film .mikaela-photo-credit{color:#42574d;font-size:.76rem;line-height:1.45;margin:.55rem 0;overflow-wrap:anywhere}
+.mikaela-film .mikaela-photo-credit a{text-decoration:underline;text-underline-offset:.16em}
+.mikaela-film .mikaela-offer{display:grid;grid-template-columns:auto minmax(0,.9fr) minmax(0,1fr) auto;align-items:center;gap:clamp(.7rem,2.7vw,3rem);background:#234f43;color:#fffdf3;margin:0 0 1rem;padding:clamp(1rem,3vw,2.5rem);border-radius:0;position:relative}
+.mikaela-film .mikaela-offer p{margin:0}.mikaela-film .mikaela-offer .offer-price{font:500 clamp(2.7rem,5vw,5rem)/.9 Georgia,serif;letter-spacing:-.065em;white-space:nowrap}
+.mikaela-film .mikaela-offer .offer-price span{font-size:.5em;letter-spacing:0}
+.mikaela-film .mikaela-offer .offer-label{color:#ece6b7;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.mikaela-film .mikaela-offer .offer-hours{font-weight:750;font-size:1.05rem;display:flex;align-items:center;gap:.6rem}
+.mikaela-film .mikaela-offer .offer-detail{color:#f1f5ec;max-width:36ch;font-size:.94rem}
+.mikaela-film .mikaela-offer a{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;background:#f5e8bb;color:#203e34;font-weight:800;padding:12px 18px;min-height:48px;border:1px solid #f5e8bb;text-decoration:none;text-align:center}
+.mikaela-film .mikaela-offer a:hover{background:#fff4d2}
+.mikaela-film .mikaela-offer a:focus-visible{outline:3px solid #fffdf3;outline-offset:4px}
+.mikaela-film .mikaela-care{margin-top:clamp(2.5rem,6vw,5rem);background:#e7eee1;padding:clamp(2.5rem,6vw,5rem) clamp(1rem,6vw,5rem)}
+.mikaela-film .mikaela-care-inner{max-width:72rem;margin:auto}
+.mikaela-film .care-statement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;margin-bottom:2rem}
+.mikaela-film .care-statement h2{font:500 clamp(2.7rem,6.4vw,6rem)/.92 Georgia,serif;letter-spacing:-.065em;margin:.24em 0 .3em}
+.mikaela-film .care-statement p{max-width:47ch}
+.mikaela-film .care-image{position:relative;height:clamp(250px,34vw,420px);overflow:hidden;perspective:860px;background:#c0b7a3;isolation:isolate}
+.mikaela-film .care-image img{width:108%;height:108%;position:absolute;inset:-4%;object-fit:cover;object-position:54% 53%;transform:translate3d(0,var(--care-shift),var(--care-z));display:block}
+.mikaela-film .care-image:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 12px #f9f7ee40;transform:translate3d(0,calc(var(--care-shift)*-1),40px)}
+.mikaela-film .care-ledger{border-top:1px solid #789181;display:grid;grid-template-columns:minmax(0,1fr)}
+.mikaela-film .care-ledger article{display:grid;grid-template-columns:4rem minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:.85rem;padding:1rem 0;border-bottom:1px solid #789181}
+.mikaela-film .care-ledger .care-index{font:500 1.7rem/1 Georgia,serif;color:#527163}
+.mikaela-film .care-ledger h3{font:600 clamp(1.3rem,2.5vw,2.2rem)/1.05 Georgia,serif;margin:0}
+.mikaela-film .care-ledger p{font-size:1rem;line-height:1.5;margin:0}
+@media(max-width:850px){.mikaela-film .mikaela-offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mikaela-film .care-statement{grid-template-columns:minmax(0,1fr)}.mikaela-film .mikaela-room{height:clamp(240px,58vw,430px)}}
+@media(max-width:520px){.mikaela-film .mikaela-opening{padding-inline:1rem}.mikaela-film .mikaela-opening-copy h1{font-size:clamp(2.75rem,12vw,4.2rem)}.mikaela-film .mikaela-offer{grid-template-columns:minmax(0,1fr);gap:1rem}.mikaela-film .mikaela-offer a{width:100%}.mikaela-film .mikaela-room{height:280px}.mikaela-film .mikaela-room img{object-position:53% center}.mikaela-film .mikaela-room-label{font-size:.69rem;bottom:.6rem;left:.6rem;padding:.5rem .65rem}.mikaela-film .care-ledger article{grid-template-columns:2.7rem minmax(0,1fr)}.mikaela-film .care-ledger article p{grid-column:2}.mikaela-film .care-image{height:260px}.mikaela-film .mikaela-window{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.mikaela-film .mikaela-room img,.mikaela-film .mikaela-window,.mikaela-film .mikaela-room-label,.mikaela-film .care-image img,.mikaela-film .care-image:after{transform:none!important;animation:none!important;transition:none!important}}
 `;
 
 export function MikaelaDiaristaPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const page = pageRef.current;
-    if (!page || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const targets = page.querySelectorAll<HTMLElement>("[data-mikaela-scene]");
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("mikaela-scene-seen");
-          observer.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0.14, rootMargin: "0px 0px -7% 0px" });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    if (!page) return;
+    const room = page.querySelector<HTMLElement>("[data-mikaela-room]");
+    const care = page.querySelector<HTMLElement>("[data-mikaela-care]");
+    if (!room || !care) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const sceneProgress = (element: HTMLElement) => {
+      const rect = element.getBoundingClientRect();
+      return Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / (innerHeight / 2 + rect.height / 2)));
+    };
+    const paint = () => {
+      frame = 0;
+      const p = reduced.matches ? 0 : sceneProgress(room);
+      const c = reduced.matches ? 0 : sceneProgress(care);
+      page.style.setProperty("--room-shift", (p * -23).toFixed(2) + "px");
+      page.style.setProperty("--room-z", (p * 26).toFixed(2) + "px");
+      page.style.setProperty("--room-angle", (p * 3).toFixed(2) + "deg");
+      page.style.setProperty("--window-travel", (p * 32).toFixed(2) + "px");
+      page.style.setProperty("--care-shift", (c * -14).toFixed(2) + "px");
+      page.style.setProperty("--care-z", (c * 18).toFixed(2) + "px");
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    schedule();
+    return () => {
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
   return (
     <>
@@ -162,25 +202,34 @@ export function MikaelaDiaristaPage() {
         </div>
       </header>
       <main id="inicio">
-        <section data-mikaela-scene className="mikaela-opening mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
-          <div className="mikaela-opening-copy self-center">
-            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide"><MapPin size={18} aria-hidden="true" /> São José dos Pinhais e região</p>
-            <h1 className="mt-6 max-w-xl font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">Sua casa limpa.<br /><span className="text-[#527163]">Seu dia mais tranquilo.</span></h1>
-            <p className="mt-6 max-w-lg text-lg leading-8">Diárias de limpeza com compromisso, responsabilidade e dedicação para deixar sua casa limpa e organizada.</p>
-            <a className={button + " mt-8"} href="#agenda">Consultar minha diária <ArrowRight size={18} aria-hidden="true" /></a>
+        <section className="mikaela-opening" aria-labelledby="mikaela-title">
+          <div className="mikaela-opening-copy">
+            <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wide"><MapPin size={18} aria-hidden="true" /> São José dos Pinhais e região</p>
+            <h1 id="mikaela-title">Sua casa limpa.<span>Seu dia mais tranquilo.</span></h1>
+            <p className="mikaela-description">Diárias de limpeza com compromisso, responsabilidade e dedicação para deixar sua casa limpa e organizada.</p>
           </div>
-          <aside id="diaria" className="mikaela-offer relative overflow-hidden rounded-[2rem] bg-[#234f43] p-8 text-white sm:p-10">
-            <img src="/images/mikaela-diarista/logo.svg" alt="" width="120" height="120" className="mb-8 rounded-full" />
-            <p className="text-sm font-bold uppercase tracking-widest text-[#e8e8bd]">Valor promocional</p>
-            <p className="mt-3 font-serif text-6xl">R$ 175<span className="text-3xl">,00</span></p>
-            <p className="mt-5 flex items-center gap-2 text-lg"><Clock3 size={21} aria-hidden="true" /> Até 8 horas de limpeza</p>
-            <p className="mt-5 max-w-xs leading-relaxed text-[#e4eee7]">Disponibilidade, deslocamento e detalhes do serviço são combinados antes da visita.</p>
+          <aside id="diaria" className="mikaela-offer" aria-label="Valor promocional da diária">
+            <div><p className="offer-label">Valor promocional</p><p className="offer-price">R$ 175<span>,00</span></p></div>
+            <p className="offer-hours"><Clock3 size={21} aria-hidden="true" /> Até 8 horas de limpeza</p>
+            <p className="offer-detail">Disponibilidade, deslocamento e detalhes do serviço são combinados antes da visita.</p>
+            <a href="#agenda">Consultar minha diária <ArrowRight size={18} aria-hidden="true" /></a>
           </aside>
+          <figure className="mikaela-scene">
+            <div className="mikaela-room" data-mikaela-room>
+              <img src="/images/mikaela-diarista/foto-sala.webp" srcSet="/images/mikaela-diarista/foto-sala-640.webp 640w, /images/mikaela-diarista/foto-sala.webp 960w" sizes="(max-width:640px) 92vw, 88vw" width="960" height="639" fetchPriority="high" alt="Sala de estar com sofá e luz natural, em fotografia editorial de referência" />
+              <div className="mikaela-window" aria-hidden="true" />
+              <div className="mikaela-room-label" aria-hidden="true">O conforto começa nos detalhes</div>
+            </div>
+            <figcaption className="mikaela-photo-credit">Foto de referência, não imóvel atendido por Mikaela. <a href="https://commons.wikimedia.org/wiki/File:Cozy_living_room_with_a_gray_sofa.jpg" target="_blank" rel="noopener noreferrer">Nenad Stojković / Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · redimensionada.</figcaption>
+          </figure>
         </section>
-        <section data-mikaela-scene id="sobre" className="mikaela-care border-y border-[#c6d6c7] bg-[#eef4ec] px-5 py-14">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.8fr_1.2fr]">
-            <div><p className="text-sm font-bold uppercase tracking-widest">Sobre a Mikaela</p><h2 className="mt-4 font-serif text-4xl">Trabalho com dedicação e vontade de crescer.</h2><p className="mt-5 leading-8">Estou construindo meu próprio negócio e buscando conquistar minha independência por meio do meu trabalho. Quero oferecer um serviço cuidadoso e responsável.</p></div>
-            <div className="grid gap-4 sm:grid-cols-3">{commitments.map(({ title, text, Icon }) => <article key={title} className="rounded-2xl border border-[#c6d6c7] bg-white p-5"><Icon size={26} aria-hidden="true" /><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-6">{text}</p></article>)}</div>
+        <section id="sobre" className="mikaela-care" aria-labelledby="mikaela-sobre">
+          <div className="mikaela-care-inner">
+            <div className="care-statement">
+              <div><p className="text-sm font-bold uppercase tracking-widest">Sobre a Mikaela</p><h2 id="mikaela-sobre">Trabalho com dedicação e vontade de crescer.</h2><p className="leading-8">Estou construindo meu próprio negócio e buscando conquistar minha independência por meio do meu trabalho. Quero oferecer um serviço cuidadoso e responsável.</p></div>
+              <figure className="mikaela-scene"><div className="care-image" data-mikaela-care><img src="/images/mikaela-diarista/foto-cuidado.webp" width="960" height="640" loading="lazy" decoding="async" alt="Mãos com luvas limpando uma bancada de madeira, em fotografia editorial de referência" /></div><figcaption className="mikaela-photo-credit">Foto de referência de limpeza, não retrato nem trabalho de Mikaela. <a href="https://commons.wikimedia.org/wiki/File:Person_cleaning_a_wooden_countertop_in_a_bright_room_using_orange_cleaning_spray_and_wearing_rubber_gloves.jpg" target="_blank" rel="noopener noreferrer">Nenad Stojković / Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · redimensionada.</figcaption></figure>
+            </div>
+            <div className="care-ledger">{commitments.map(({ title, text }, index) => <article key={title}><span className="care-index" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
           </div>
         </section>
         <section data-mikaela-scene aria-labelledby="preparacao" className="mx-auto max-w-6xl px-5 pt-14">

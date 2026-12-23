@@ -114,7 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     });
     const isPortfolioGallery = matches.some(({ routeId }) => String(routeId) === "/portfolio/");
     const usePortfolioFirstFrame = isPortfolioPerfRoute || isPortfolioGallery;
-    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame;
+    // APTOS retains its full route CSS, but its remote font sheet need not block paint.
+    const isAptosPortfolio = matches.some(({ routeId, params }) => String(routeId) === "/portfolio/$slug" &&
+      String((params as { slug?: string }).slug ?? "") === "autoescola-aptos");
+    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio;
     return ({
     meta: [
       { charSet: "utf-8" },

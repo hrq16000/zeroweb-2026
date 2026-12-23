@@ -1070,7 +1070,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
         { rel: "alternate", hrefLang: "x-default", href: eff.canonicalUrl },
         { rel: "icon", href: effIcon.replace(/^https:\/\/0web\.com\.br(?=\/)/i, "") },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-        ...(isAutoescolaAptos ? [{ rel: "preload", as: "image", href: "/images/autoescola-aptos/carro-aptos.webp", fetchPriority: "high" as const }] : []),
+        ...(isAutoescolaAptos ? [{ rel: "preload", as: "image", href: "/images/autoescola-aptos/carro-aptos.webp", imageSrcSet: "/images/autoescola-aptos/carro-aptos-640w.webp 640w, /images/autoescola-aptos/carro-aptos-960w.webp 960w, /images/autoescola-aptos/carro-aptos.webp 1600w", imageSizes: "(min-width: 1280px) 650px, (min-width: 768px) 52vw, calc(100vw - 40px)", fetchPriority: "high" as const }] : []),
         ...(isArildoMadeiras
           ? [
               { rel: "preconnect", href: "https://arildomadeiras.guiapinhais.com.br" },

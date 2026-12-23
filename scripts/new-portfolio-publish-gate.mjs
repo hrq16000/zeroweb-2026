@@ -10,6 +10,9 @@ import { existsSync, readFileSync, appendFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { nativePublicCandidates, validateNewNativeComposition } from "./portfolio-native-composition-coverage.mjs";
+
+const STANDALONE = "src/config/portfolio-catalog-standalone.json";
 const CATALOG = "src/config/portfolio-catalog.json";
 const CLIENTS = "src/config/portfolio-clients.json";
 const MANIFESTS = "src/config/portfolio-project-manifests.json";
@@ -140,19 +143,26 @@ function main() {
     gitJson(base, CATALOG), catalog, gitJson(base, CLIENTS), clients,
   );
 
+  const native = currentJson(STANDALONE);
+  const nativeSlugs = nativePublicCandidates(gitJson(base, STANDALONE), native);
   const violations = [];
+  for (const slug of nativeSlugs) {
+    for (const error of validateNewNativeComposition(slug, native, manifests))
+      violations.push(slug + ": " + error);
+  }
   for (const slug of slugs) {
     for (const error of [...validatePublication(slug, catalog, clients, manifests), ...readiness(slug)])
       violations.push(slug + ": " + error);
   }
 
-  if (output) appendFileSync(output, "slugs=" + slugs.join(",") + "\n");
+  const allSlugs = [...new Set([...slugs, ...nativeSlugs])].sort();
+  if (output) appendFileSync(output, "slugs=" + allSlugs.join(",") + "\n");
   if (violations.length) {
     console.error("[new-portfolio-publish] BLOQUEADO — " + violations.length + " violação(ões):");
     for (const v of violations) console.error("- " + v);
     process.exitCode = 1;
-  } else if (slugs.length) {
-    console.log("[new-portfolio-publish] READY — exigir Lighthouse + funis + 3 viewports: " + slugs.join(", "));
+  } else if (allSlugs.length) {
+    console.log("[new-portfolio-publish] READY — exigir Lighthouse + funis + 3 viewports: " + allSlugs.join(", "));
   } else {
     console.log("[new-portfolio-publish] Nenhuma nova publicação; gates existentes permanecem ativos.");
   }

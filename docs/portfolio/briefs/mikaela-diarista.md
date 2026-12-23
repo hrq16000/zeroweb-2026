@@ -13,3 +13,9 @@ Rota canônica dedicada, composição autoral, shell institucional (popup 0WEB),
 
 ## Checkpoint de continuidade R3 (09/12/2026)
 Retomar a partir da HEAD da branch `feat/mikaela-diarista-r1`, preservando o checkpoint R2 `4913f5e94b14ea5b2eacc70447de22d93a1fdeb2`. Ordem de execução, condições de liberação, critérios de QA e evidências exigidas: [runbook R3](../MIKAELA_DIARISTA_R3_RELEASE.md). Nenhuma ativação antes da data autorizada; CI e homologação permanecem pendentes.
+
+## Evolução visual R4 · Janela de descanso (patch isolado, não publicado)
+- Título centrado em tipografia editorial, oferta de R$175/até 8h em faixa integral acima da fotografia panorâmica de sala como janela com camadas 3D que se deslocam na rolagem, e segunda tomada do cuidado com parallax independente e três compromissos em registro contínuo. Mobile com imagem 640px e oferta empilhada; prefers-reduced-motion mantém tudo visível e estático. Sem máscara de texto, sem carrossel, sem falsa foto de Mikaela.
+- [Cozy living room with a gray sofa](https://commons.wikimedia.org/wiki/File:Cozy_living_room_with_a_gray_sofa.jpg), Nenad Stojković / Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); WebP 960×639 e 640×426.
+- [Person cleaning a wooden countertop...](https://commons.wikimedia.org/wiki/File:Person_cleaning_a_wooden_countertop_in_a_bright_room_using_orange_cleaning_spray_and_wearing_rubber_gloves.jpg), Nenad Stojković / Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); WebP 960×640. As fotos são referências editoriais claramente rotuladas, não imóveis, retrato, equipamentos ou trabalhos de Mikaela.
+- Mantidos preço, duração, área, marca, disponibilidade, funil de consentimento e mediação, FAQ, SEO, shell, canal e guardas server-only. Nenhuma alteração no destinatário, sem endereço inferido, sem envio. Atualizada somente a declaração de composição da rota para refletir a direção visual.

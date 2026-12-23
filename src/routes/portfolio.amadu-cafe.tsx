@@ -12,7 +12,7 @@ const name = "Amadú Café";
 const url = "https://0web.com.br/portfolio/" + slug;
 const title = name + " | Brunch em Santa Felicidade, Curitiba";
 const description = "Uma pausa com alma latina na Avenida Manoel Ribas. Veja a experiência do Amadú Café e consulte a disponibilidade do brunch.";
-const social = "https://0web.com.br/images/amadu-cafe/social.jpg";
+const social = "https://0web.com.br/images/amadu-cafe/social-editorial.jpg";
 export const Route = createFileRoute("/portfolio/amadu-cafe")({
   server: { handlers: { POST: async ({ request }) => {
     const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/portfolio/amadu-cafe")({
       { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { property: "og:url", content: url },
-      { property: "og:image", content: social }, { property: "og:image:alt", content: "Xícara de espresso em cerâmica, cena conceitual" },
+      { property: "og:image", content: social }, { property: "og:image:alt", content: "Fotografia editorial licenciada de xícara de espresso, Deerpeter; não representa produto do Amadú" },
       { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:image", content: social },
     ],

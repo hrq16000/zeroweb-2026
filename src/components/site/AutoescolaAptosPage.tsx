@@ -114,7 +114,7 @@ export function AutoescolaAptosPage() {
               </div>
             </div>
             <MotionImageReveal direction="left" className="aptos-photo-frame aspect-[4/3] md:aspect-[5/6] lg:aspect-[4/3]">
-              <img src="/images/autoescola-aptos/carro-aptos.webp" alt="Carro oficial da Autoescola APTOS em São José dos Pinhais" className="h-full w-full object-cover" width="1600" height="900" loading="eager" decoding="async" fetchPriority="high" />
+              <img src="/images/autoescola-aptos/carro-aptos.webp" srcSet="/images/autoescola-aptos/carro-aptos-640w.webp 640w, /images/autoescola-aptos/carro-aptos-960w.webp 960w, /images/autoescola-aptos/carro-aptos.webp 1600w" sizes="(min-width: 1280px) 650px, (min-width: 768px) 52vw, calc(100vw - 40px)" alt="Carro oficial da Autoescola APTOS em São José dos Pinhais" className="h-full w-full object-cover" width="1600" height="900" loading="eager" decoding="async" fetchPriority="high" />
             </MotionImageReveal>
           </div>
         </section></MotionFirstPaint>
@@ -143,7 +143,7 @@ export function AutoescolaAptosPage() {
         <section className="aptos-red-band">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:py-20">
             <MotionImageReveal className="aspect-[16/10] overflow-hidden rounded-md">
-              <img src="/images/autoescola-aptos/fachada.webp" alt="Fachada oficial da Autoescola APTOS" className="h-full w-full object-cover" width="1600" height="900" loading="lazy" decoding="async" />
+              <img src="/images/autoescola-aptos/fachada.webp" srcSet="/images/autoescola-aptos/fachada-640w.webp 640w, /images/autoescola-aptos/fachada-960w.webp 960w, /images/autoescola-aptos/fachada.webp 1600w" sizes="(min-width: 1280px) 650px, (min-width: 768px) 52vw, calc(100vw - 40px)" alt="Fachada oficial da Autoescola APTOS" className="h-full w-full object-cover" width="1600" height="900" loading="lazy" decoding="async" />
             </MotionImageReveal>
             <MotionReveal variant="right" className="flex flex-col justify-center">
               <p className="text-sm font-bold uppercase">Dados divulgados pela APTOS</p>
