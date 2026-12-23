@@ -1577,7 +1577,7 @@ function PortfolioPrototypePage() {
       <PortfolioRuntimeProvider value={effective}>
         <>
           {slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : null}
-          <PortfolioStandardShell slug={slug} includePlatformFooter={false} shareButtonInClientContent={slug === "tapera-velha"} {...((slug === "pousada-azul-atlantica" || slug === "acai-cremoso") ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
+          <PortfolioStandardShell slug={slug} includePlatformFooter={false} shareButtonInClientContent={slug === "tapera-velha"} {...((slug === "pousada-azul-atlantica" || slug === "acai-cremoso") ? { contactFloatingEnabled: false } : {})} {...(slug === "acai-cremoso" ? {siteNameOverride:"Açaí Cremoso",conversionNarrativeEnabled:false,seoNetworkEnabled:false} : slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
             <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash loading /> : <div className="min-h-dvh" aria-busy="true" />}>
               <BlueprintPage />
             </Suspense>
