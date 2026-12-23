@@ -660,6 +660,20 @@ const responsiveTargets = [
     quality: 96,
     output: "public/images/_generated/your-brutus-burguer/flyer-concept-960.webp",
   },
+  // R_Beauty: foto de resultado em JPEG 1200x800 exibida num slot de 896px.
+  // Variantes WebP no tamanho real do slot; o JPEG original permanece como fallback.
+  {
+    source: "public/images/volume-egipcio-fios-w.jpg",
+    width: 480,
+    quality: 92,
+    output: "public/images/_generated/r-beauty/volume-egipcio-fios-w-480.webp",
+  },
+  {
+    source: "public/images/volume-egipcio-fios-w.jpg",
+    width: 896,
+    quality: 92,
+    output: "public/images/_generated/r-beauty/volume-egipcio-fios-w-896.webp",
+  },
 ];
 
 for (const target of responsiveTargets) {
