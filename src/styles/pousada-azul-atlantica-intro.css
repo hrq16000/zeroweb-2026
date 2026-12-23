@@ -1,3 +1,7 @@
+/* Exact Google Latin WOFF2 binaries already licensed and versioned in the repository.
+ * Aliases keep Pousada's font declarations isolated from other portfolios. */
+@font-face{font-family:"PAA Text";font-style:normal;font-weight:400 800;font-display:swap;src:url("/fonts/tapera-velha/dm-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"PAA Editorial";font-style:normal;font-weight:500 700;font-display:swap;src:url("/fonts/tapera-velha/playfair-latin-500-700.woff2") format("woff2")}
 /* Critical route fallback: loaded with the route, not with the lazy portfolio page. */
 .paa-intro-splash {
   position: fixed;
@@ -80,7 +84,7 @@
 }
 .paa-intro-splash__brand span {
   color: #e6f2f3;
-  font: 700 9px/1.4 "DM Sans", system-ui, sans-serif;
+  font: 700 9px/1.4 "PAA Text", system-ui, sans-serif;
   letter-spacing: .28em;
   text-align: center;
 }

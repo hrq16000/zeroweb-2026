@@ -1,6 +1,7 @@
 import { listGeoIntelligenceMunicipalitiesByUf } from "@/lib/geo-intelligence-location.functions";
 import { GEO_INTELLIGENCE_UFS, type GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -31,7 +32,14 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
+  // Gallery slots, not the full-size lightbox: select by layout and device DPR.
+  // Mobile portrait crops need ~320 CSS pixels to retain the complete 180px-high image.
+  const responsive = photo === "fachada" || photo === "casal" || photo === "entrada";
+  const metadata = GALLERY.find(item => item.photo === photo);
+  const sizes = photo === "fachada"
+    ? "(max-width: 760px) 320px, (min-width: 1248px) 800px, max(640px, calc(57.5vw - 37px))"
+    : "(max-width: 760px) 320px, (min-width: 1248px) 504px, calc(42.5vw - 27px)";
+  const image = <PortfolioImage src={PHOTOS+photo+".webp"} width={metadata?.width ?? 1024} height={metadata?.height ?? 768} widths={responsive ? [320,520,640,800,1000] : undefined} sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
     ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
     : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;
