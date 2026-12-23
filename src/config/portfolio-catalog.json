@@ -1,49 +1,5 @@
 [
   {
-    "slug": "acai-cremoso",
-    "clientKey": "acai-cremoso",
-    "title": "Açaí Cremoso",
-    "segment": "restaurantes",
-    "subsegments": [
-      "açaí",
-      "sobremesas"
-    ],
-    "projectType": "catalog",
-    "status": "published",
-    "live": true,
-    "city": "",
-    "state": "",
-    "tags": [
-      "açaí",
-      "cardápio digital",
-      "açaí na garrafa"
-    ],
-    "services": [
-      "Açaí no copo",
-      "Açaí na garrafa"
-    ],
-    "technologies": [
-      "Cardápio digital"
-    ],
-    "subtitle": "Açaí no copo e na garrafa",
-    "location": "",
-    "badge": "Cardápio digital",
-    "image": "/images/acai-cremoso/copos.webp",
-    "fallbackImage": "/images/acai-cremoso/garrafas.webp",
-    "metrics": "2 tamanhos de copo",
-    "summary": "Monte seu copo de açaí ou escolha uma garrafa de creme de frutas.",
-    "seoTitle": "Açaí Cremoso | Cardápio de açaí no copo e na garrafa",
-    "seoDescription": "Escolha um copo de 300 ou 500 ml, combine os adicionais e confira o subtotal. Veja também as opções de açaí na garrafa.",
-    "seoKeywords": [
-      "Açaí Cremoso",
-      "açaí no copo",
-      "açaí na garrafa"
-    ],
-    "indexable": true,
-    "featured": false,
-    "publishedAt": "2026-12-22"
-  },
-  {
     "slug": "bruna-oliveira-studio-de-beleza",
     "clientKey": "bruna-oliveira-studio-de-beleza",
     "title": "Bruna Oliveira Studio de Beleza",
