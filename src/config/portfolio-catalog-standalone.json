@@ -1,5 +1,30 @@
 [
   {
+    "slug": "gosto-de-verao",
+    "clientKey": "gosto-de-verao",
+    "title": "Gosto de Verão",
+    "segment": "restaurantes",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "indexable": true,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "sorveteria",
+      "sorvete",
+      "Águas Belas",
+      "São José dos Pinhais"
+    ],
+    "subtitle": "Sorveteria na Rua José Pedro Andriguetto",
+    "location": "Rua José Pedro Andriguetto, 137 · São José dos Pinhais — PR",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/gosto-de-verao/hero.webp",
+    "fallbackImage": "/og-default.jpg",
+    "metrics": "Consulta pelo WhatsApp",
+    "summary": "Portfólio 0WEB com experiências de sorvete e consulta de sabores e atendimento no canal informado."
+  },
+  {
     "slug": "mikaela-diarista",
     "clientKey": "mikaela-diarista",
     "title": "Mikaela Diarista",

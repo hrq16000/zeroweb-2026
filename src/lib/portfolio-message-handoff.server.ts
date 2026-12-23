@@ -1,7 +1,7 @@
 import { resolveVersionedPortfolioWhatsApp } from "@/lib/portfolio-whatsapp-registry.server";
 
 const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Type": "text/plain; charset=utf-8" };
-const supported = new Set(["amadu-cafe", "barbearia-do-guizao", "fonte-construcoes-pintura"]);
+const supported = new Set(["amadu-cafe", "barbearia-do-guizao", "fonte-construcoes-pintura", "gosto-de-verao"]);
 const maxBodyBytes = 18000;
 
 // Explicit final form action. Message stays out of URLs on our origin and is never persisted.

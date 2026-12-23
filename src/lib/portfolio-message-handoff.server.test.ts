@@ -14,6 +14,11 @@ describe("handoff da vitrine sem persistência", () => {
     expect(target.pathname).toMatch(/^\/55\d{11}$/);
     expect(target.searchParams.get("text")).toBe("Consulta revisada ✨ & café");
   });
+  it("encaminha Gosto de Verão somente ao número informado", async () => {
+    const response = await handlePortfolioMessageHandoff(post(new URLSearchParams({ message: "Consulta de sabores" })), "gosto-de-verao");
+    expect(response.status).toBe(303);
+    expect(new URL(response.headers.get("location")!).pathname).toBe("/5541920002931");
+  });
   it("não aceita destino de outro site ou cliente desconhecido", async () => {
     const data = new URLSearchParams({ message: "Consulta" });
     expect((await handlePortfolioMessageHandoff(post(data, "https://example.com"), "amadu-cafe")).status).toBe(403);

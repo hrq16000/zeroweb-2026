@@ -53,7 +53,7 @@ export function normalizePortfolioSitemapOverride(
 /** Projetos autorais indexáveis da 0WEB que NÃO se passam por clientes oficiais.
  * Separados do catálogo comercial para preservar governança de clientes.
  */
-const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center", "vidracaria-california", "old-school-bakecheri", "barbearia-do-guizao", "amadu-cafe", "fonte-construcoes-pintura", "mikaela-diarista"] as const;
+const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center", "vidracaria-california", "old-school-bakecheri", "barbearia-do-guizao", "amadu-cafe", "fonte-construcoes-pintura", "mikaela-diarista", "gosto-de-verao"] as const;
 
 /** Constrói a lista sem I/O; usada pela rota, pelos hooks e pelos testes. */
 export function buildApprovedPortfolioEntries(
