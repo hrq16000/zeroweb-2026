@@ -27,11 +27,18 @@ import { Link } from "@tanstack/react-router";
 import { BeautyBookingQuiz as PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import { PortfolioUpsellPopup } from "@/components/site/PortfolioUpsellPopup";
 import { PortfolioSocialProofPopup } from "@/components/portfolio/PortfolioSocialProofPopup";
+import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { InstagramFeedSection } from "@/components/site/InstagramFeedSection";
 
 const INSTAGRAM_URL = "https://www.instagram.com/renatabeautystudiio/";
 const ADDRESS = "Rua Rondônia, 300 - Boneca do Iguaçu";
+// Same Unsplash photo IDs and quality; choose only the required width for the actual gallery slot.
+const gallerySrcSet = (photoId: string) => [320, 400, 480, 600].map(width =>
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=80 ${width}w`,
+).join(", ");
+const gallerySlot = "(min-width: 1200px) 268px, (min-width: 1024px) calc(25vw - 28px), calc(50vw - 24px)";
+const galleryLandscapeSlot = (minWidth: number) => `(min-width: 1200px) ${minWidth}px, (min-width: 1024px) max(${minWidth}px, calc(25vw - 28px)), max(${minWidth}px, calc(50vw - 24px))`;
 const MAPS_URL = "https://maps.google.com/?q=Rua+Rond%C3%B4nia,+300+-+Boneca+do+Igua%C3%A7u";
 
 function BeautyBookingQuiz(props: Omit<ComponentProps<typeof PortfolioCTAQuiz>, "clientKey" | "recipientName">) {
@@ -304,7 +311,7 @@ export function RenataBeautyView() {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
                 <img 
                   src="/images/renata-beauty/hero.webp"
-                  srcSet="/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w"
+                  srcSet="/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-400.webp 400w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w"
                   sizes="(min-width: 640px) 394px, min(354px, calc(100vw - 56px))"
                   alt="Espaço Renata Beauty Studio Inauguração" 
                   loading="eager"
@@ -432,11 +439,14 @@ export function RenataBeautyView() {
 
               {/* Verified Lash & Beauty Close-up Image */}
               <div className="md:col-span-6 rounded-2xl overflow-hidden border border-pink-500/30 h-72 sm:h-80 relative group shadow-2xl bg-black">
-                <img 
-                  src={currentServiceObj.image} 
-                  alt={currentServiceObj.name} 
+                {currentServiceObj.id === "egipcio" ? <PortfolioImage
+                  src="/images/renata-beauty/volume-egipcio.webp" widths={[360,480,640,960,1200]}
+                  sizes="(min-width: 768px) 480px, max(432px, calc(100vw - 82px))"
+                  alt={currentServiceObj.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  width={1200} height={800} loading="lazy" decoding="async" /> : <img
+                  src={currentServiceObj.image} alt={currentServiceObj.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
- loading="lazy" decoding="async" width={1200} height={800} />
+                  loading="lazy" decoding="async" width={1200} height={800} />}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A0C16] via-transparent to-transparent opacity-50" />
                 <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-full text-xs text-pink-200 border border-pink-500/30 flex items-center gap-1.5">
                   <Crown className="w-3.5 h-3.5 text-yellow-300" /> {currentServiceObj.badgeHighlight}
@@ -513,14 +523,16 @@ export function RenataBeautyView() {
             <div className="space-y-4">
               <div className="rounded-2xl overflow-hidden border border-pink-500/20 shadow-xl h-52">
                 <img 
-                  src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" 
+                  src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80"
+                  srcSet={gallerySrcSet("photo-1522337360788-8b13dee7a37e")} sizes={galleryLandscapeSlot(320)}
                   alt="Resultado de Extensão de Cílios" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
  loading="lazy" decoding="async" width={1200} height={800} />
               </div>
               <div className="rounded-2xl overflow-hidden border border-pink-500/20 shadow-xl h-60">
                 <img 
-                  src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80" 
+                  src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80"
+                  srcSet={gallerySrcSet("photo-1512496015851-a90fb38ba796")} sizes={gallerySlot}
                   alt="Harmonia de Olhar e Sobrancelha" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
  loading="lazy" decoding="async" width={1200} height={800} />
@@ -530,7 +542,8 @@ export function RenataBeautyView() {
             <div className="space-y-4 pt-6">
               <div className="rounded-2xl overflow-hidden border border-pink-500/20 shadow-xl h-60">
                 <img 
-                  src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80" 
+                  src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80"
+                  srcSet={gallerySrcSet("photo-1632345031435-8727f6897d53")} sizes={galleryLandscapeSlot(360)}
                   alt="Alongamento de Unhas Studio" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
  loading="lazy" decoding="async" width={1200} height={800} />
