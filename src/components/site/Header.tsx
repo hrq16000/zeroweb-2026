@@ -127,8 +127,10 @@ export function Header() {
           <img
             src={logoAsset.url}
             alt="0WEB — do zero ao digital"
-            width={920}
-            height={250}
+            width={logoAsset.url === "/0web-logo.webp" ? 900 : 920}
+            height={logoAsset.url === "/0web-logo.webp" ? 277 : 250}
+            srcSet={logoAsset.url === "/0web-logo.webp" ? "/0web-logo-360w.webp 360w, /0web-logo-640w.webp 640w, /0web-logo.webp 900w" : undefined}
+            sizes={logoAsset.url === "/0web-logo.webp" ? "(min-width: 1024px) 260px, 156px" : undefined}
             className={`w-auto transition-all duration-300 ${
               scrolled ? "h-8 lg:h-10" : "h-12 lg:h-20"
             }`}
