@@ -21,11 +21,34 @@ try {
     });
     try {
       const page = await context.newPage();
+      page.on("pageerror", error=>console.error(`Site Express ${width} pageerror: ${error.message}`));
       const response = await page.goto(base + path, { waitUntil:"domcontentloaded" });
       assert.equal(response?.status(),200,"HTTP SSR");
+      // Check server markup independently: the render-mode marker is assigned before
+      // hydrateRoot/createRoot, so server DOM may disappear during the transition.
+      const html = await response.text();
+      assert.equal((html.match(/<h1\b/gi) || []).length,1,"H1 no HTML inicial");
+      assert.match(html,/<h1\b[^>]*\bid=["']sx-title["']/i,"H1 principal no SSR");
       await page.waitForFunction(() => Boolean(window.__0WEB_RENDER_MODE__));
+      await page.waitForLoadState("load");
+      // Require one stable, visible H1 throughout browser paint frames before measuring.
+      await page.waitForFunction(() => {
+        const heading = document.getElementById("sx-title");
+        const valid = heading?.tagName === "H1" && document.querySelectorAll("h1").length === 1 && heading.getBoundingClientRect().height > 0;
+        if (!valid) {
+          delete window.__siteExpressQaHeading;
+          return false;
+        }
+        const previous = window.__siteExpressQaHeading;
+        if (!previous || previous.element !== heading) {
+          window.__siteExpressQaHeading = {element:heading,since:performance.now()};
+          return false;
+        }
+        return performance.now() - previous.since >= 250;
+      },undefined,{timeout:15000});
+      await page.evaluate(()=>delete window.__siteExpressQaHeading);
       await page.locator("#sx-title").waitFor({state:"visible"});
-      assert.equal(await page.locator("h1").count(),1);
+      assert.equal(await page.locator("h1").count(),1,"H1 único após hidratação");
       assert.match(await page.locator("#sx-title").innerText(), /Seu negócio/);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://0web.com.br"+path);
       assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),"https://0web.com.br/images/servicos/site-express-r1-social.jpg");
