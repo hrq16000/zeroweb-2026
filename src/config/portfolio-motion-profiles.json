@@ -1726,6 +1726,58 @@
       "sectionReveal": "mask",
       "depthBehavior": "crossing",
       "imageReveal": "clip"
+    },
+    "rota-888-pastelaria": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "sorveteria-do-parque-ii": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "bem-me-cotton": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
+    },
+    "brecho-do-vidro": {
+      "hoverBehavior": "depth",
+      "scrollBehavior": "progressive",
+      "preset": "CINEMATIC",
+      "textReveal": "line",
+      "iconMotion": "draw",
+      "heroMotion": "layered",
+      "intensity": "IMMERSIVE",
+      "staggerPattern": "diagonal",
+      "sectionReveal": "mask",
+      "depthBehavior": "crossing",
+      "imageReveal": "clip"
     }
   },
   "decisions": {
@@ -2350,6 +2402,78 @@
       "wave": "ONDA_CINEMATICA_2026",
       "motionIntensity": "EXPRESSIVE",
       "originalityNotes": "Corte diagonal âmbar e ritmo de barbearia, independente da composição das outras três páginas."
+    },
+    "rota-888-pastelaria": {
+      "effectsAvoided": [
+        "scroll hijack",
+        "cardápio inventado"
+      ],
+      "signatureMoments": {
+        "interaction": "Preparar e revisar consulta por parada de interesse",
+        "section": "Sequência de parada com ticket e mapa em planos separados",
+        "hero": "Pastel editorial aproxima-se com perspectiva e rotação de câmera ligada ao scroll"
+      },
+      "whyThisMotion": "A estrada funciona como percurso visual; cada cena tem objeto, plano de profundidade e movimento próprios.",
+      "motionIntent": "ESTRADA E PARADAS",
+      "performanceNote": "Scroll passivo com requestAnimationFrame; transform nos planos; imagens WebP.",
+      "accessibilityNotes": "Conteúdo estático legível, prefers-reduced-motion, controles visíveis e teclado. Som controlável, sem depender dele para navegar.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Cartaz de estrada, ticket de almoço e pin de mapa compõem percurso singular."
+    },
+    "sorveteria-do-parque-ii": {
+      "effectsAvoided": [
+        "scroll hijack",
+        "cardápio inventado"
+      ],
+      "signatureMoments": {
+        "interaction": "Preparar e revisar consulta por momento de interesse",
+        "section": "Travessia horizontal do jardim, em três composições e cromatismos",
+        "hero": "Cone editorial aproxima-se entre planos de luz natural e folhas durante a rolagem"
+      },
+      "whyThisMotion": "O jardim funciona como percurso visual contínuo; três cenas com cores e planos de profundidade próprios.",
+      "motionIntent": "JARDIM E PAUSA",
+      "performanceNote": "Scroll passivo com requestAnimationFrame; transform nos planos; imagens WebP.",
+      "accessibilityNotes": "Conteúdo estático legível, prefers-reduced-motion, controles visíveis e teclado. Som controlável, sem depender dele para navegar.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Travessia horizontal ligada ao scroll, sem capturar rolagem, e composição orgânica em verde, creme e pêssego."
+    },
+    "bem-me-cotton": {
+      "effectsAvoided": [
+        "scroll hijack",
+        "cardápio inventado"
+      ],
+      "signatureMoments": {
+        "interaction": "Preparar e revisar consulta de preferência de vestuário",
+        "section": "Editorial de moda em páginas, com camadas de arara, proporção e tecido",
+        "hero": "Arara real de roupas em quadro suspenso; camadas de tecido avançam e recuam com scroll"
+      },
+      "whyThisMotion": "O editorial usa molduras táteis em ritmo de revista, fotografia real licenciada e aproximação macro da textura.",
+      "motionIntent": "REVISTA TÁTIL",
+      "performanceNote": "Scroll passivo com requestAnimationFrame; transform nos planos; imagens WebP.",
+      "accessibilityNotes": "Conteúdo estático legível, prefers-reduced-motion, controles visíveis e teclado. Som controlável, sem depender dele para navegar.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Composição assimétrica de revista, fotografias reais de acervo licenciado e molduras em perspectiva."
+    },
+    "brecho-do-vidro": {
+      "effectsAvoided": [
+        "scroll hijack",
+        "cardápio inventado"
+      ],
+      "signatureMoments": {
+        "interaction": "Preparar e revisar ficha de interesse por tipo de peça e medidas",
+        "section": "Planos de vidro em movimento e desenho de medida em perspectiva",
+        "hero": "Placas de vidro reais e planos translúcidos com rotação de câmera ligada ao scroll"
+      },
+      "whyThisMotion": "O material orienta o percurso: reflexos, superfícies e diagrama de dimensões em três planos translúcidos.",
+      "motionIntent": "REFLEXO E CAMADAS",
+      "performanceNote": "Scroll passivo com requestAnimationFrame; transform nos planos; imagens WebP.",
+      "accessibilityNotes": "Conteúdo estático legível, prefers-reduced-motion, controles visíveis e teclado. Som controlável, sem depender dele para navegar.",
+      "wave": "ONDA_CINEMATICA_2026",
+      "motionIntensity": "IMMERSIVE",
+      "originalityNotes": "Fotografias reais de acervo licenciado, prismas semitransparentes e desenho de medidas em perspectiva própria."
     }
   }
 }

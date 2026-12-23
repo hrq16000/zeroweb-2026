@@ -1,0 +1,3 @@
+# Rota 888 — Registro de contato público
+
+Consulta realizada em 22/12/2026: a [ficha pública no Google Maps](https://www.google.com/maps/place/Rota+888+Pastelaria+e+Restaurante/@-25.4033941,-49.2439362,17z/data=!3m1!4b1!4m6!3m5!1s0x94dce57e004a0f8d:0xb988dac57b0c3895!8m2!3d-25.4033941!4d-49.2439362!16s%2Fg%2F11z1_x4088) lista o telefone fixo (41) 3527-0017. Não há confirmação de WhatsApp nem autorização de encaminhamento deste número. O portfólio mantém o endereço, o link da ficha e o formulário que apenas prepara/copía uma consulta no navegador. O número completo fica restrito a este registro editorial, sem literal no bundle do cliente e sem exceção de privacidade.
