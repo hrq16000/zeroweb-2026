@@ -550,6 +550,12 @@ export const Route = createFileRoute("/portfolio/$slug")({
     ]);
     const catalogItem = portfolioCatalog.find((entry) => entry.slug === loaderData?.slug);
     const editorialIndexable = Boolean(catalogItem && isPublicPortfolioDemo(catalogItem));
+    if (loaderData?.slug === "acai-cremoso") {
+      const canonical = "https://0web.com.br/portfolio/acai-cremoso";
+      const title = "Açaí Cremoso | Cardápio de açaí no copo e na garrafa";
+      const description = "Escolha um copo de 300 ou 500 ml, combine os adicionais e confira o subtotal. Veja também as opções de açaí na garrafa.";
+      return {meta:[{title},{name:"description",content:description},{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:url",content:canonical},{property:"og:image",content:"https://0web.com.br/images/acai-cremoso/copos.webp"}],links:[{rel:"canonical",href:canonical}],scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"Menu",name:"Açaí Cremoso",url:canonical,description})}]};
+    }
     if (loaderData?.slug === "tapera-velha") {
       const canonical = "https://0web.com.br/portfolio/tapera-velha";
       const title = "Tapera Velha Restaurante & Pizzaria em Fazenda Rio Grande | Pizza, Marmitex e Buffet";
@@ -1571,7 +1577,7 @@ function PortfolioPrototypePage() {
       <PortfolioRuntimeProvider value={effective}>
         <>
           {slug === "pousada-azul-atlantica" ? <PousadaIntroSplash /> : null}
-          <PortfolioStandardShell slug={slug} includePlatformFooter={false} shareButtonInClientContent={slug === "tapera-velha"} {...(slug === "pousada-azul-atlantica" ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
+          <PortfolioStandardShell slug={slug} includePlatformFooter={false} shareButtonInClientContent={slug === "tapera-velha"} {...((slug === "pousada-azul-atlantica" || slug === "acai-cremoso") ? { contactFloatingEnabled: false } : {})} {...(slug === "infinito-spa" ? { siteNameOverride: "Infinito Spa", contactModeOverride: "booking", contactLabelOverride: "Consultar disponibilidad", localeOverride: "es-CL" as const, seoNetworkEnabled: false } : {})}>
             <Suspense fallback={slug === "pousada-azul-atlantica" ? <PousadaIntroSplash loading /> : <div className="min-h-dvh" aria-busy="true" />}>
               <BlueprintPage />
             </Suspense>
