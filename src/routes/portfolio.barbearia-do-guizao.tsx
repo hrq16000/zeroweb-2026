@@ -11,7 +11,7 @@ const name = "Barbearia do Guizão";
 const url = "https://0web.com.br/portfolio/" + slug;
 const title = name + " | Ouro Fino, São José dos Pinhais";
 const description = "Degradê, fio navalha, design personalizado e corte infantil no Ouro Fino. Escolha o serviço e agende na Barbearia do Guizão pelo WhatsApp.";
-const img = "https://0web.com.br/images/barbearia-do-guizao/social.jpg";
+const img = "https://0web.com.br/images/barbearia-do-guizao/social-editorial.jpg";
 export const Route = createFileRoute("/portfolio/barbearia-do-guizao")({
   server: { handlers: { POST: async ({ request }) => {
     const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/portfolio/barbearia-do-guizao")({
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:url", content: url }, { property: "og:type", content: "website" },
       { property: "og:image", content: img }, { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Cadeira de barbearia em cena conceitual" },
+      { property: "og:image:alt", content: "Fotografia editorial licenciada de cadeiras de barbearia, Barney Goodman; não representa a barbearia" },
       { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:image", content: img },
     ],
     links: [{ rel: "canonical", href: url }, { rel: "icon", type: "image/svg+xml", href: "/images/barbearia-do-guizao/icon.svg" }],

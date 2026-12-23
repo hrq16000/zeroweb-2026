@@ -79,7 +79,7 @@ function OldSchoolPage() {
         <p className="os-deck">Café passado. Massa artesanal.<br/>Uma parada em frente ao parque.</p>
         <div className="os-hero-actions"><a className="os-button" href="#os-rua">Percorrer a rua <span aria-hidden="true">→</span></a><a href="#os-encomenda">Consultar encomenda ↘</a><a href={map} target="_blank" rel="noreferrer">Como chegar ↗</a></div>
       </div>
-      <span className="os-frame" aria-hidden="true">ROLO 01 / 03</span>
+      <span className="os-frame" aria-hidden="true">ROLO 01 / 03 · AMBIENTAÇÃO EDITORIAL</span>
     </header>
     <OldSchoolStreet />
     <section className="os-garage" aria-labelledby="os-offer-title">

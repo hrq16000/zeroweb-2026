@@ -17,3 +17,9 @@ Protocolo: `0WEB-BACACHERI-OLDSCHOOL-20261216-R2`.
 - Arraste no celular; setas visíveis, teclado e barra horizontal no desktop. Movimento reduzido mantém a cenografia estática e o percurso navegável. O visitante pode ir direto à encomenda.
 - Critério do padrão autoral: gesto, transição e efeito devem ser observáveis em viewport móvel e desktop; uma página estática com perspectiva decorativa não comprova motion.
 - Preserva funil, endereço, identidade visual, SEO, catálogo e camada institucional. Sem biblioteca de motion adicional.
+
+## R3 · Rolo 92 / Arquivo do bairro (proposta local)
+- Sem fachada CSS inventada: o roteiro horizontal preserva asfalto em perspectiva, postes em velocidades diferentes e os controles/setas/teclado. O fundo transforma-se em três planos de filme: lago do Parque Bacacheri em 2009, portal do Parque em 2012 e último quadro editorial já existente. Fotos reais do parque não representam a rua atual nem a loja; a última ambientação não representa fachada, equipe ou produto. Créditos e anos sempre visíveis na seção; em movimento reduzido, cada trecho mantém uma foto estática distinta.
+- parque-lake.webp: [macoanj / Lago do parque bacacheri](https://commons.wikimedia.org/wiki/File:Lago_do_parque_bacacheri_-_panoramio.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), redimensionada para 880×660 e convertida em WebP.
+- parque-portal.webp: [Deyvid Setti e Eloy Olindo Setti / Portal do Parque General Iberê de Matos](https://commons.wikimedia.org/wiki/File:Portal_do_Parque_General_Iber%C3%AA_de_Matos.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), redimensionada para 880×660 e convertida em WebP; derivada sob mesma licença.
+- Sem acrescentar fotografias genéricas de comida, fachada ou cardápio da empresa. Consultas, contato, dados, SEO, CTA e catálogo permanecem.

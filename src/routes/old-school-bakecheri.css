@@ -20,29 +20,12 @@
 .os-street{--street-edge:clamp(20px,6vw,86px);padding:clamp(34px,6vw,90px) var(--street-edge);background:#191b19;border-top:5px solid #a43625;scroll-margin-top:18px}
 .os-street-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}.os-street-head h2{font:950 clamp(2.6rem,7vw,6rem)/.9 system-ui;letter-spacing:-.08em;margin-top:8px}.os-street-head>p{color:#f4d7aa;font-weight:720}.os-street-head>p span{font-size:1.35em;color:#ffbd69}
 .os-street-screen{position:relative;overflow:hidden;isolation:isolate;border:1px solid #9f7851;background:#291c19}
-.os-world{--travel:0;--corner:0;--facade:0;position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:800px}
+.os-world{--travel:0;--corner:0;--destination:0;position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:800px}
 .os-world-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 73% 36%,#ffc483 0%,#c06e50 14%,#663a38 39%,#14262a 81%);transform:translateX(calc(var(--travel)*-3%)) scale(1.14)}
-.os-world-hills{position:absolute;inset:29% -25% 13% -10%;transform:translateX(calc(var(--travel)*-11%));background:linear-gradient(160deg,#283335,#172a24 64%,#070f10);clip-path:polygon(0 41%,8% 24%,16% 28%,25% 7%,31% 15%,42% 39%,48% 16%,54% 20%,59% 11%,65% 34%,71% 24%,77% 31%,85% 12%,92% 24%,100% 9%,100% 100%,0 100%)}
 .os-world-floor{position:absolute;inset:59% -125% -50%;transform-origin:50% 0;transform:rotateX(48deg) translateX(calc(var(--travel)*-6%));background:repeating-linear-gradient(28deg,#3d342c 0 2px,transparent 3px 8px),linear-gradient(#655443,#292927 25%,#130f10);box-shadow:0 -22px 46px #ee7a401c}
 .os-world-road{position:absolute;inset:32% 0 0;border-top:3px solid #ce9e68;background:repeating-linear-gradient(0deg,#f1ddba0b 0 1px,transparent 1px 4px),linear-gradient(#292b28,#16181a)}
 .os-world-road:after{content:"";position:absolute;top:38%;height:5px;left:0;right:0;background:repeating-linear-gradient(90deg,#ffcf81 0 55px,transparent 58px 102px);background-position-x:calc(var(--travel)*-147px);opacity:.82}
 .os-world-curb{position:absolute;inset:23% 0 auto;height:10%;border-top:4px solid #af8762;box-shadow:0 6px 12px #100d09;background:repeating-linear-gradient(90deg,#8d6f5a 0 31px,#423a34 32px 34px)}
-.os-world-parks{position:absolute;inset:19% -48% 36% 29%;display:flex;align-items:end;justify-content:space-around;transform:translateX(calc(var(--travel)*-37%))}
-.os-world-parks i{position:relative;width:20%;height:96%;background:radial-gradient(ellipse at 58% 37%,#566954 0%,#263e34 38%,#142b24 67%,transparent 70%);filter:drop-shadow(6px 4px 1px #433529);isolation:isolate}
-.os-world-parks i:after{content:"";position:absolute;width:5%;height:37%;left:54%;bottom:0;z-index:-1;background:#423227;transform:skew(-6deg)}
-.os-world-parks i:nth-child(2n){height:69%;transform:translateY(8%)}
-.os-world-corner{position:absolute;inset:auto auto 28% 65%;width:150px;height:106px;transform:translateX(calc(var(--travel)*-170px)) translateY(calc((1 - var(--corner))*32px)) rotateY(-26deg);transform-origin:bottom;opacity:var(--corner);z-index:1}
-.os-world-corner i{position:absolute;inset:27px auto 0 42%;width:7px;background:linear-gradient(90deg,#160c08,#d6a481,#554c3a)}
-.os-world-corner b{position:absolute;top:0;left:0;background:#244c37;color:#fff0d7;padding:7px 10px;border:2px solid #dbbd8e;font:900 .68rem/1.1 ui-monospace,monospace;letter-spacing:.09em;box-shadow:4px 6px 0 #111b15}
-.os-world-building{position:absolute;width:clamp(184px,43%,455px);height:clamp(135px,41%,310px);bottom:23%;right:1%;transform-style:preserve-3d;transform:translate3d(calc((2 - var(--travel))*43%),0,0) rotateY(calc(-13deg - (1 - var(--facade))*27deg));opacity:var(--facade);z-index:2}
-.os-world-wall,.os-world-side,.os-world-roof,.os-world-awning{position:absolute;transform-origin:bottom left}
-.os-world-wall{inset:0;transform:translateY(calc((1 - var(--facade))*34px));background:repeating-linear-gradient(0deg,#30241d40 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,transparent 0 21px,#2d170c20 21px 24px),linear-gradient(115deg,#b36341,#6f311f 66%,#4e2b22);border:1px solid #d48f63;box-shadow:inset 0 0 50px #391e13,14px 21px 19px #160d0b9e}
-.os-world-wall span{position:absolute;top:8%;left:11%;right:10%;padding:5px;text-align:center;background:#211912;color:#ffdb9d;border:1px solid #e99559;font:950 clamp(.65rem,2vw,1.55rem)/1.1 system-ui;letter-spacing:.11em;transform:translateY(calc((1 - var(--facade))*-43px));box-shadow:0 0 15px #ffa65461}
-.os-world-wall b{position:absolute;right:7%;bottom:5%;font:900 .9rem ui-monospace,monospace;color:#ffe0a8}
-.os-world-bay{position:absolute;inset:36% 17% 2% 12%;border:3px solid #42281b;background:linear-gradient(125deg,#ffb5433d,transparent),url("/images/old-school-bakecheri/garage.webp") 64% 59%/cover;box-shadow:inset 0 0 21px #291307}
-.os-world-side{inset:0 100% 0 auto;width:28%;background:repeating-linear-gradient(0deg,#d9a26818 0 1px,transparent 1px 7px),linear-gradient(90deg,#1b1716,#603b2d);transform-origin:right center;transform:rotateY(calc(56deg + (1 - var(--facade))*60deg))}
-.os-world-roof{inset:auto -1% 100% -1%;height:17%;background:repeating-linear-gradient(90deg,#35201b 0 6px,#5a382b 7px 12px);border-bottom:2px solid #db9267;transform:rotateX(calc(39deg + (1 - var(--facade))*47deg)) translateY(calc((1 - var(--facade))*-52px))}
-.os-world-awning{inset:34% 13% auto 10%;height:11%;background:repeating-linear-gradient(90deg,#c58749 0 10%,#852e22 10% 20%);transform:translateZ(calc(var(--facade)*24px)) rotateX(-31deg);box-shadow:0 7px 13px #20170d9e}
 .os-world-poles{position:absolute;inset:4% -95% 4% 49%;display:flex;justify-content:space-around;z-index:3;transform:translateX(calc(var(--travel)*-58%))}
 .os-world-poles i{width:clamp(5px,1vw,12px);height:94%;background:linear-gradient(90deg,#16140f,#725846 48%,#130e0b);box-shadow:7px 10px 14px #1b0f09c0;transform:skew(-5deg);position:relative}
 .os-world-poles i:before{content:"";position:absolute;right:0;top:8%;width:28px;height:3px;background:#37281e;box-shadow:-15px 2px 9px 2px #f6b46c}
@@ -53,9 +36,63 @@
 .os-street-shot{flex:0 0 100%;min-width:0;scroll-snap-align:start;min-height:clamp(395px,58vw,590px);padding:clamp(29px,8vw,120px) clamp(18px,5vw,75px);color:#fff0d7}
 .os-street-shot h3{font:950 clamp(3.1rem,8vw,7rem)/.95 system-ui;letter-spacing:-.085em;margin:9px 0 15px}.os-street-shot>p:not(.os-label){max-width:28ch;text-wrap:pretty}.os-street-shot a{display:inline-block;margin-top:14px;font-weight:820;color:#ffdb9d}
 .os-street-controls{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:12px}.os-street-controls div{display:flex;gap:8px}.os-street-controls button{min-height:44px;min-width:44px;background:#2c2822;border:1px solid #8f6b49;color:#fff0d7;font:820 1rem ui-monospace,monospace}.os-street-controls button[aria-current="step"]{background:#ffbd69;color:#241309;border-color:#ffbd69}.os-street-controls button[aria-disabled=true]{color:#d1baa2;border-color:#665642}.os-street-credit{font-size:.78rem;color:#dcc7ab;margin-top:10px!important}
-@media(max-width:570px){.os-street-head{display:grid;gap:8px}.os-street-head>p{font-size:.85rem}.os-street-shot{min-height:470px}.os-world-grain{background:linear-gradient(180deg,#090b0ae8,#17110fe0 35%,transparent 58%,#0807077d)}.os-world-building{bottom:17%;right:6%}.os-world-corner{bottom:16%;left:80%}.os-world-parks{inset:40% -45% 24% 12%}.os-world-floor{top:73%}}
-@media(prefers-reduced-motion:reduce){.os-world{--travel:2!important;--corner:1!important;--facade:1!important}}
+@media(max-width:570px){.os-street-head{display:grid;gap:8px}.os-street-head>p{font-size:.85rem}.os-street-shot{min-height:470px}.os-world-grain{background:linear-gradient(180deg,#090b0ae8,#17110fe0 35%,transparent 58%,#0807077d)}.os-world-floor{top:73%}}
+
 
 .os-program{font-weight:780;grid-column:1/-1}
 
 @media(prefers-reduced-motion:no-preference){.os-street-shot>*{opacity:calc(.7 + var(--ink-reveal,1)*.3);transform:translateY(calc((1 - var(--ink-reveal,1))*16px))}}
+
+/* R3: a documentary roadside panorama. Real archival park photos remain editorially labelled.
+   The projected destination is a film frame, never an invented storefront. */
+.os-street-screen{background:#111d16}
+.os-world{--travel:0;--corner:0;--destination:0;perspective:1000px}
+.os-world-archive{position:absolute;inset:0;overflow:hidden;transform-style:preserve-3d}
+.os-world-archive figure{position:absolute;inset:-3% -9% -5% 16%;margin:0;overflow:hidden;background:#26382d;transform-style:preserve-3d}
+.os-world-archive img{display:block;width:100%;height:100%;object-fit:cover}
+.os-world-lake{transform:translate3d(calc(var(--travel)*-8%),0,-50px) scale(1.14);opacity:calc(1 - var(--corner))}
+.os-world-lake img{object-position:center 56%}
+.os-world-portal{transform:translate3d(calc((1 - var(--travel))*10%),0,18px) rotateY(calc((1 - var(--travel))*-7deg)) scale(1.11);opacity:calc(var(--corner)*(1 - var(--destination)))}
+.os-world-portal img{object-position:56% center}
+.os-world-destination{position:absolute;right:5%;top:10%;bottom:13%;width:60%;transform:translate3d(calc((2 - var(--travel))*45%),0,calc(var(--destination)*55px)) rotateY(calc(-6deg - (1 - var(--destination))*18deg));opacity:var(--destination);background:#231a12;z-index:1;border:8px solid #090b08;box-shadow:0 18px 40px #100906;margin:0}
+.os-world-destination img{width:100%;height:100%;object-fit:cover;display:block;object-position:64% center}
+.os-world-destination:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#130c07a0,transparent 45%);pointer-events:none}
+.os-world-destination figcaption{position:absolute;z-index:1;right:12px;bottom:10px;color:#fff0d7;background:#24160ee8;padding:6px 9px;font:750 .68rem/1.35 ui-monospace,monospace;letter-spacing:.07em;text-align:right}
+.os-world-floor{inset:75% -125% -50%;z-index:2;background:repeating-linear-gradient(28deg,#3d342c 0 2px,transparent 3px 8px),linear-gradient(#655443,#292927 25%,#130f10)}
+.os-world-poles{inset:0 -95% 4% 72%;opacity:.78;z-index:3}
+.os-world-grain{background:linear-gradient(90deg,#0a0c0bf5 0%,#0b0b0bda 25%,#0b0b0b8a 43%,transparent 70%),linear-gradient(0deg,#0a0909b0,transparent 30%);box-shadow:inset 0 0 40px #10070780}
+.os-world-grain:after{opacity:.1}
+.os-street-shot{position:relative;isolation:isolate;padding-top:clamp(32px,7vw,96px);display:flex;flex-direction:column;align-items:flex-start}
+.os-street-shot h3{text-shadow:0 2px 6px #070a07}
+.os-street-shot>p:not(.os-label){text-shadow:0 1px 5px #0b0c0b}
+.os-street-shot .os-shot-date{margin-top:auto;padding:6px 9px;background:#171e18e8;color:#fff0d7;font:750 .72rem/1.35 ui-monospace,monospace;letter-spacing:.07em;text-shadow:none;max-width:100%}
+.os-street-shot .os-label{color:#ffdb9d}
+.os-street-shot a{min-height:44px;display:inline-flex;align-items:center}
+.os-street-credit{display:grid;gap:5px}
+.os-street-credit a{font-weight:700;color:#ffdb9d;text-decoration-thickness:1px}
+.os-frame{max-width:calc(100% - 40px);font-size:.7rem}
+@media(max-width:570px){
+ .os-world-archive figure{inset:29% -15% 0 -8%}
+ .os-world-lake{transform:translate3d(calc(var(--travel)*-7%),0,-50px) scale(1.1)}
+ .os-world-portal{transform:translate3d(calc((1 - var(--travel))*8%),0,18px) rotateY(calc((1 - var(--travel))*-7deg)) scale(1.08)}
+ .os-world-destination{width:82%;right:8%;top:35%;bottom:12%;border-width:5px}
+ .os-world-destination figcaption{font-size:.56rem}
+ .os-world-floor{top:82%}.os-world-poles{inset:26% -95% 4% 72%}
+ .os-world-grain{background:linear-gradient(180deg,#090b0aef,#17110fdc 33%,transparent 65%,#08070765)}
+ .os-street-shot{min-height:520px;padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .os-world{display:none}
+ .os-street-shot{background-position:center;background-size:cover}
+ .os-street-shot:nth-child(1){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/parque-lake.webp")}
+ .os-street-shot:nth-child(2){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/parque-portal.webp")}
+ .os-street-shot:nth-child(3){background-image:linear-gradient(90deg,#10160ee8,#10160e8c 55%,transparent),url("/images/old-school-bakecheri/garage.webp")}
+ .os-street-shot>*{opacity:1;transform:none}
+}
+@media(max-width:570px) and (prefers-reduced-motion:reduce){
+ .os-street-shot:nth-child(1){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/parque-lake.webp")}
+ .os-street-shot:nth-child(2){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/parque-portal.webp")}
+ .os-street-shot:nth-child(3){background-image:linear-gradient(180deg,#10160ef5,#10160eb2 38%,transparent 68%,#10160e66),url("/images/old-school-bakecheri/garage.webp")}
+}
+
+.os-shot-actions{display:flex;gap:6px 16px;flex-wrap:wrap;margin-block:8px}.os-shot-actions a:first-child{background:#ffbd69;color:#26150b;padding:8px 12px;text-decoration:none}.os-shot-actions a{margin-top:0}.os-shot-actions a:focus-visible{outline-color:#fff0d7}
