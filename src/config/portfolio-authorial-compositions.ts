@@ -28,6 +28,7 @@ export const PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS = [
   "espaco-marli-nails-guaratuba",
   "bpl-locacoes-de-brinquedos",
   "toop-assados",
+  "acai-cremoso",
   "tapera-velha",
   "delicias-da-cami",
 ] as const;
