@@ -125,7 +125,20 @@ const accentStyles = {
   },
 } as const;
 
-function ProductVisual({ product, compact = false }: { product: CentroMegaDemoProduct; compact?: boolean }) {
+// CSS slot sizes match the catalog, hero cards, detail dialog and cart.
+const PRODUCT_CARD_SIZES = "(min-width: 1536px) 478px, (min-width: 1280px) calc((100vw - 104px) / 3), (min-width: 1024px) calc((100vw - 84px) / 2), (min-width: 768px) calc((100vw - 52px) / 2), calc(100vw - 32px)";
+const PRODUCT_HERO_SIZES = "(min-width: 1024px) 260px, (min-width: 640px) 280px, calc(100vw - 100px)";
+const PRODUCT_DETAIL_SIZES = "(min-width: 768px) 326px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)";
+
+function ProductVisual({
+  product,
+  compact = false,
+  sizes = compact ? PRODUCT_HERO_SIZES : PRODUCT_CARD_SIZES,
+}: {
+  product: CentroMegaDemoProduct;
+  compact?: boolean;
+  sizes?: string;
+}) {
   const style = accentStyles[product.accent];
   const iconClass = compact ? "h-9 w-9" : "h-20 w-20 sm:h-24 sm:w-24";
   const heightClass = compact ? "h-24" : "h-56 sm:h-64";
@@ -134,7 +147,12 @@ function ProductVisual({ product, compact = false }: { product: CentroMegaDemoPr
     return (
       <div className={"relative overflow-hidden bg-white " + heightClass}>
         <PortfolioImage
-          src={product.imageUrl}
+          src={product.imageUrl.replace(
+            /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
+            "$1c_limit,w_640/q_auto:eco/",
+          )}
+          cloudinaryWidths={[160, 320, 480, 640, 960]}
+          sizes={sizes}
           alt={product.imageAlt ?? product.name}
           width={720}
           height={720}
@@ -876,7 +894,7 @@ export function CentroMegaPage() {
 
               <div className="grid md:grid-cols-[.85fr_1.15fr]">
                 <div className="border-b border-white/10 bg-white/[.025] md:border-b-0 md:border-r">
-                  <ProductVisual product={activeProduct} />
+                  <ProductVisual product={activeProduct} sizes={PRODUCT_DETAIL_SIZES} />
                   {activeProduct.gallery && activeProduct.gallery.length > 1 && (
                     <div className="grid grid-cols-3 gap-2 p-3">
                       {activeProduct.gallery.slice(0, 3).map((image) => (
@@ -972,7 +990,7 @@ export function CentroMegaPage() {
                     {selectedProducts.map((product) => (
                       <div key={product.id} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 rounded-2xl border border-white/10 bg-white/[.035] p-3">
                         <div className="rounded-xl bg-black/20">
-                          <ProductVisual product={product} compact />
+                          <ProductVisual product={product} compact sizes="72px" />
                         </div>
                         <div className="min-w-0">
                           <p className="truncate font-black">{product.name}</p>

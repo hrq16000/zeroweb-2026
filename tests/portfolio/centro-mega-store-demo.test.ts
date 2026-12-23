@@ -144,6 +144,18 @@ describe("Centro Mega — Store Concept", () => {
     expect(scoreItem("Xiaomi Mi Box S", item)).toBeGreaterThan(0);
   });
 
+  test("fotos dos produtos usam variantes responsivas sem perder a origem versionada", () => {
+    expect(page).toContain('src={product.imageUrl.replace(');
+    expect(page).toContain('"$1c_limit,w_640/q_auto:eco/"');
+    expect(page).toContain("cloudinaryWidths={[160, 320, 480, 640, 960]}");
+    expect(page).toContain("sizes={sizes}");
+    expect(page).toContain("PRODUCT_CARD_SIZES");
+    expect(page).toContain("PRODUCT_HERO_SIZES");
+    expect(page).toContain("sizes={PRODUCT_DETAIL_SIZES}");
+    expect(page).toContain('compact sizes="72px"');
+    expect(products).toContain("v1790062368/centro-mega-dunk-low-pro-reference.png");
+  });
+
   test("hero mantém largura intrínseca e não colapsa os cards de produto", () => {
     expect(page).toContain("mega-hero-drift relative mx-auto w-full min-w-0 max-w-2xl");
     expect(page).toContain("relative grid min-w-0 gap-4 sm:grid-cols-2");
