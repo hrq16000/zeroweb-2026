@@ -4,3 +4,4 @@
 - texture.webp: [Blue Cotton Fabric Texture Free Creative Commons](https://commons.wikimedia.org/wiki/File:Blue_Cotton_Fabric_Texture_Free_Creative_Commons_(6962342861).jpg), D. Sharon Pruitt (Pink Sherbet Photography), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), redimensionamento e compressão.
 - filme.webp: [Clothes on the rack](https://commons.wikimedia.org/wiki/File:Clothes_on_the_rack_(27547145535).jpg), Matthew Paul Argall, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), redimensionamento e compressão.
 - atelier.ogg: som ambiente original criado para a página.
+- atelier-editorial.webp: [Hanging shirts and jackets (Unsplash)](https://commons.wikimedia.org/wiki/File:Hanging_shirts_and_jackets_(Unsplash).jpg), Crew, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), fotografia editorial real de 2016, redimensionamento para 860×1374 e compressão WebP; não representa a loja.
