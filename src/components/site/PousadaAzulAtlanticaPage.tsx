@@ -32,14 +32,17 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  // Gallery slots, not the full-size lightbox: select by layout and device DPR.
-  // Mobile portrait crops need ~320 CSS pixels to retain the complete 180px-high image.
-  const responsive = photo === "fachada" || photo === "casal" || photo === "entrada";
-  const metadata = GALLERY.find(item => item.photo === photo);
-  const sizes = photo === "fachada"
-    ? "(max-width: 760px) 320px, (min-width: 1248px) 800px, max(640px, calc(57.5vw - 37px))"
-    : "(max-width: 760px) 320px, (min-width: 1248px) 504px, calc(42.5vw - 27px)";
-  const image = <PortfolioImage src={PHOTOS+photo+".webp"} width={metadata?.width ?? 1024} height={metadata?.height ?? 768} widths={responsive ? [320,520,640,800,1000] : undefined} sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
+  // Literal sources and widths let the portfolio-v4 gate verify every variant.
+  // Lightbox still reads the full originals from GALLERY.
+  const largeSizes = "(max-width: 760px) 320px, (min-width: 1248px) 800px, max(640px, calc(57.5vw - 37px))";
+  const standardSizes = "(max-width: 760px) 320px, (min-width: 1248px) 504px, calc(42.5vw - 27px)";
+  const image = photo === "fachada"
+    ? <PortfolioImage src="/images/pousada-azul-atlantica/fachada.webp" width={1000} height={616} widths={[320,520,640,800,1000]} sizes={largeSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+    : photo === "casal"
+      ? <PortfolioImage src="/images/pousada-azul-atlantica/casal.webp" width={1000} height={703} widths={[320,520,640,800,1000]} sizes={standardSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+      : photo === "entrada"
+        ? <PortfolioImage src="/images/pousada-azul-atlantica/entrada.webp" width={1000} height={662} widths={[320,520,640,800,1000]} sizes={standardSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+        : <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
     ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
     : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;

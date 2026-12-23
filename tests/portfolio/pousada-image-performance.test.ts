@@ -12,9 +12,13 @@ const digest = (path: string) => createHash("sha256").update(readFileSync(path))
 
 describe("Pousada Azul Atlântica — media and first paint", () => {
   it("selects actual, smaller gallery variants with the original available for high DPR", async () => {
-    expect(page).toContain('widths={responsive ? [320,520,640,800,1000] : undefined}');
-    expect(page).toContain('sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async"');
+    const tags = [...page.matchAll(/<PortfolioImage\b[^>]*\/>/gs)].map(([tag]) => tag);
+    expect(tags).toHaveLength(3);
     for (const name of ["fachada", "casal", "entrada"]) {
+      const tag = tags.find(t => t.includes(`src="/images/pousada-azul-atlantica/${name}.webp"`));
+      expect(tag).toBeDefined();
+      expect(tag).toContain("widths={[320,520,640,800,1000]}");
+      expect(tag).toContain('loading="lazy" decoding="async"');
       const original = `${dir}/${name}.webp`;
       const source = await sharp(original).metadata();
       expect(source.width).toBe(1000);
