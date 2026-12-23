@@ -2,6 +2,10 @@
   "source": "git-author-date",
   "note": "Gerado por scripts/build-portfolio-project-dates.mjs; não editar à mão.",
   "projects": {
+    "gosto-de-verao": {
+      "createdAt": "2026-12-23T02:26:25.000Z",
+      "updatedAt": "2026-12-23T02:26:39.000Z"
+    },
     "amadu-cafe": {
       "createdAt": "2026-12-18T02:05:39.000Z",
       "updatedAt": "2026-12-18T02:05:39.000Z"

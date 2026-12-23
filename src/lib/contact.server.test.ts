@@ -26,6 +26,7 @@ describe("portfolio WhatsApp data", () => {
       "amadu-cafe": "5541988915268",
       "barbearia-do-guizao": "5541996873334",
       "fonte-construcoes-pintura": "5548998458006",
+      "gosto-de-verao": "5541920002931",
     };
     expect(keys).toHaveLength(77 + Object.keys(added).length);
     for (const [key, phone] of Object.entries(added)) {
