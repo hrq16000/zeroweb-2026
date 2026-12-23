@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentProps } from "react";
 import { ServiceImageFallback } from "@/components/site/ServiceImageFallback";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
+import automacaoOriginal from "@/assets/blog-automacao-leads.jpg";
 
 type Props = Omit<ComponentProps<"img">, "src" | "alt" | "onError"> & {
   src?: string | null;
@@ -35,9 +36,12 @@ export function ServiceCoverImage({ src, alt, slug, name, category, className, o
     return <ServiceImageFallback slug={slug} name={name} category={category ?? undefined} className={className} />;
   }
 
+  // Opt-in by the gallery only: keep custom covers, fallback and full-size links intact.
+  const responsiveAutomacao = slug === "automacao-com-ia" && current === automacaoOriginal && Boolean(imgProps.sizes) && !imgProps.srcSet;
   return (
     <img
       {...imgProps}
+      {...(responsiveAutomacao ? { srcSet: `/images/services/automacao-leads-320w.webp 320w, /images/services/automacao-leads-640w.webp 640w, ${current} 1280w` } : {})}
       src={current}
       alt={alt || `Ilustração do serviço ${name}`}
       className={className}
