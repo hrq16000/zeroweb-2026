@@ -1,0 +1,3 @@
+# Proveniência da identidade Gosto de Verão
+- `logo-restaurada-360.webp` e `logo-restaurada-720.webp`: restauração transparente da marca impressa em cartão fotografado pelo responsável em 23/12/2026, expressamente aprovada por Henrique para uso no portfólio. Variantes com mesma proporção, WebP lossless após redimensionamento; não alegar correspondência pixel a pixel. Não contém telefone, endereço ou dados do cartão.
+- Fotografias editoriais existentes são licenciadas e creditadas no HTML e no brief `docs/portfolio/briefs/gosto-de-verao.md`; não representam necessariamente produtos ou fotos do estabelecimento.

@@ -103,8 +103,33 @@ function RotaPortfolio() {
       <header className="r88-nav"><a href="#r88-inicio" className="r88-logo" aria-label="Rota 888"><b>888</b><span>ROTA<br/><small>PASTELARIA & RESTAURANTE</small></span></a><nav aria-label="Seções"><a href="#r88-scenes">Experiência</a><a href="#r88-address">Localização</a></nav></header>
       <main id="r88-inicio">
       <section className="r88-hero r88-scene" aria-labelledby="r88-title">
-        <div className="r88-copy"><div className="r88-kicker">PARADA 1075 / BACACHERI</div><h1 id="r88-title">O sabor<br/>da <em>rota.</em></h1><p>Conheça a Rota 888 Pastelaria e Restaurante, no bairro Bacacheri.</p><button className="r88-btn" type="button" onClick={e=>open(e)}>Montar consulta ↗</button><a className="r88-address-inline" href="#r88-address">Rua Estados Unidos, 1075 · loja 03</a></div>
-        <div className="r88-stage"><div className="r88-road" aria-hidden="true"></div><b aria-hidden="true" className="r88-num">888</b><img src={image} alt="Fotografia editorial licenciada de um pastel dourado, de Avelludo" width="1461" height="1100" fetchPriority="high"/><span className="r88-caption">Foto editorial licenciada · não é produto da loja</span></div>
+        <div className="r88-titleboard">
+          <div className="r88-kicker">PARADA 1075 / BACACHERI</div>
+          <h1 id="r88-title">O sabor da <em>rota.</em></h1>
+          <div className="r88-route-line" aria-hidden="true"><span>01</span><b/><span>02</span><b/><span>03</span><b/><span>888</span></div>
+        </div>
+        <div className="r88-stage">
+          <div className="r88-road" aria-hidden="true"></div>
+          <b aria-hidden="true" className="r88-num">888</b>
+          <figure className="r88-stop r88-stop-lunch">
+            <img src="/images/rota-888-pastelaria/almoco.webp" width="980" height="730" loading="lazy" alt="Fotografia editorial licenciada de refeição"/>
+            <figcaption>02 · PAUSA PARA REFEIÇÃO</figcaption>
+          </figure>
+          <figure className="r88-stop r88-stop-main">
+            <img src={image} alt="Fotografia editorial licenciada de um pastel dourado, de Avelludo" width="1461" height="1100" fetchPriority="high"/>
+            <figcaption>01 · PASTÉIS</figcaption>
+          </figure>
+          <figure className="r88-stop r88-stop-salgado">
+            <img src="/images/rota-888-pastelaria/salgados.webp" width="1100" height="1467" loading="lazy" alt="Fotografia editorial licenciada de coxinhas"/>
+            <figcaption>03 · SALGADOS</figcaption>
+          </figure>
+          <span className="r88-caption">Fotografias editoriais licenciadas · não são produtos da loja</span>
+          <span className="r88-stage-stripe" aria-hidden="true">RUA ESTADOS UNIDOS / 1075</span>
+        </div>
+        <div className="r88-copy r88-receipt">
+          <div><p>Conheça a Rota 888 Pastelaria e Restaurante, no bairro Bacacheri.</p><a className="r88-address-inline" href="#r88-address">Rua Estados Unidos, 1075 · loja 03</a></div>
+          <button className="r88-btn" type="button" onClick={e=>open(e)}>Montar consulta ↗</button>
+        </div>
       </section>
       <div className="r88-ticker" aria-hidden="true"><span>PARADA 888 ✦ BACACHERI ✦ RUA ESTADOS UNIDOS ✦ CURITIBA ✦ </span><span>PARADA 888 ✦ BACACHERI ✦ RUA ESTADOS UNIDOS ✦ CURITIBA ✦ </span></div>
       <section className="r88-chapters" id="r88-scenes" aria-labelledby="r88-explore"><div className="r88-chapters-head"><span className="r88-kicker">01 / 02 / 03</span><h2 id="r88-explore">Escolha sua parada.</h2><p>Prepare uma consulta. Os produtos, valores e disponibilidade precisam ser confirmados pela loja.</p></div>

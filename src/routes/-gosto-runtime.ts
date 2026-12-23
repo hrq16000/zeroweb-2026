@@ -27,10 +27,10 @@ export function mountGosto(root: HTMLElement, getVisitorLocation: () => { city: 
   let raf=0;
   function render(){raf=0; if(reduced.matches){root.style.setProperty("--depth","0"); scenes.forEach(s=>s.style.setProperty("--scene-depth","0")); return}
     const bounds=hero.getBoundingClientRect(), h=innerHeight; root.style.setProperty("--depth",String(Math.max(0,Math.min(1,-bounds.top/Math.max(1,bounds.height)))));
-    scenes.forEach((s,i)=>{const rect=s.getBoundingClientRect();const vertical=Math.max(-1,Math.min(1,(h*.5-(rect.top+rect.height*.5))/h)); const horizontal=Math.max(-1,Math.min(1,(innerWidth*.5-(rect.left+rect.width*.5))/innerWidth));s.style.setProperty("--scene-depth",String(Math.max(-1,Math.min(1,vertical+horizontal*.6+i*.05))))});
+    scenes.forEach(s=>{const rect=s.getBoundingClientRect();const vertical=Math.max(-1,Math.min(1,(h*.5-(rect.top+rect.height*.5))/h)); s.style.setProperty("--scene-depth",String(vertical))});
   }
   const request=()=>{if(!raf)raf=requestAnimationFrame(render)};
-  window.addEventListener("scroll",request,{passive:true,signal}); window.addEventListener("resize",request,{signal}); track.addEventListener("scroll",request,{passive:true,signal}); reduced.addEventListener("change",request,{signal}); request();
+  window.addEventListener("scroll",request,{passive:true,signal}); window.addEventListener("resize",request,{signal}); reduced.addEventListener("change",request,{signal}); request();
   const audioBtn=get<HTMLButtonElement>("audio"); let audio: AudioContext | undefined; let gain: GainNode | undefined; let loop:number|undefined; let playing=false, phraseCount=0;
   const pause=()=>{playing=false; if(loop!==undefined)clearInterval(loop); loop=undefined;if(gain&&audio)gain.gain.setTargetAtTime(0,audio.currentTime,.1);audioBtn.textContent="♫ Ativar ambiente";audioBtn.setAttribute("aria-pressed","false")};
   const start=async()=>{try{if(playing||reduced.matches)return; audio??=new AudioContext(); if(!gain){gain=audio.createGain();gain.connect(audio.destination)} await audio.resume(); gain.gain.setTargetAtTime(.035,audio.currentTime,.12);playing=true;
