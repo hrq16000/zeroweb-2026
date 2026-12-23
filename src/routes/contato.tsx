@@ -9,8 +9,8 @@ import { FunnelRunner } from "@/components/funnel/FunnelRunner";
 import { getPublicFunnel, type FunnelDefinition } from "@/lib/dynamic-funnel.functions";
 import { parseContactIntent, resolveFunnelFromIntent } from "@/lib/contact-intent";
 
-const TITLE = "Contato 0WEB · Diagnóstico pelo funil";
-const DESC = "Inicie um diagnóstico com a 0WEB por formulário seguro. Sem exposição pública de e-mail, telefone ou canais diretos.";
+const TITLE = "Contato 0WEB | Criação de sites e presença digital";
+const DESC = "Solicite um orçamento de criação de sites, lojas virtuais ou marketing digital com a 0WEB. Conte o que sua empresa precisa pelo formulário de atendimento.";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -89,11 +89,11 @@ function ContatoPage() {
       <main className="pt-32 pb-24">
         <section className="mx-auto max-w-4xl px-5 lg:px-8">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-xs uppercase tracking-wider text-primary font-semibold">
-            Diagnóstico seguro
+            Atendimento comercial 0WEB
           </motion.p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-bold font-display">Conte seu cenário pelo funil da 0WEB</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-bold font-display">Vamos conversar sobre a presença digital da sua empresa</h1>
           <p className="mt-4 text-muted-foreground max-w-2xl">
-            Este é o fallback técnico dos CTAs. Em páginas públicas, o clique normal abre o mesmo funil em modal.
+            Precisa de um site, uma loja virtual, uma landing page ou de melhorar a presença da sua empresa na internet? Conte seu objetivo e o que já existe. O formulário ajuda a direcionar seu pedido para a solução adequada da 0WEB.
           </p>
 
           <div className="mt-10 rounded-2xl border border-border bg-card overflow-hidden">
