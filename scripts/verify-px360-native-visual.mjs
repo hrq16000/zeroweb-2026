@@ -12,7 +12,7 @@ const routes = [
   ["old-school-bakecheri",".os-hero img","cafe-1280.webp","#os-rua"],
   ["sorveteria-do-parque-ii",".spii-hero > img","hero.webp",'img[src*="amanhecer-bacacheri.webp"]'],
   ["brecho-do-vidro",".bdv-photo img","hero.webp",".bdv-material"],
-  ["barbearia-do-guizao",".gz-page .depth img.set","cadeira-editorial.webp",'img[src*="oficio-razor.webp"]'],
+  ["barbearia-do-guizao",".gz-page .depth img.set","cadeira-editorial.webp",'.bench-inline img[src*="oficio-razor.webp"]'],
   ["amadu-cafe",".ad-page .film-shot img","foto-rua.webp",".ad-page [data-scene]"],
   ["mikaela-diarista",'img[src*="foto-sala.webp"]',"foto-sala.webp",".mikaela-care"]
 ];
@@ -55,6 +55,14 @@ try {
         await page.screenshot({path:root+"/"+slug+"/"+width+"-hero.jpg",type:"jpeg",quality:79,animations:"disabled",timeout:20000});
         const target=page.locator(chapter).first();
         await target.scrollIntoViewIfNeeded({timeout:10000});
+        // Guizão oferece uma imagem inline estática no modo reduzido; o quadro
+        // sticky decorativo é ocultado intencionalmente. Valide a foto visível.
+        if (slug === "barbearia-do-guizao") {
+          await target.evaluate(img => img.decode());
+          const visible = await target.evaluate(img => img.naturalWidth > 0 && img.getBoundingClientRect().width > 0);
+          if (!visible) throw new Error("Foto de referência do ofício indisponível no modo reduzido");
+          await page.screenshot({path:root+"/"+slug+"/"+width+"-reduced-chapter.jpg",type:"jpeg",quality:79,timeout:20000});
+        }
         await page.emulateMedia({reducedMotion:"no-preference"});
         await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
         await page.screenshot({path:root+"/"+slug+"/"+width+"-chapter.jpg",type:"jpeg",quality:79,timeout:20000});
