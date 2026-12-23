@@ -2,9 +2,9 @@
   "source": "git-author-date",
   "note": "Gerado por scripts/build-portfolio-project-dates.mjs; não editar à mão.",
   "projects": {
-    "amadu-cafe": {
-      "createdAt": "2026-12-18T02:05:39.000Z",
-      "updatedAt": "2026-12-18T02:05:39.000Z"
+    "acai-cremoso": {
+      "createdAt": "2026-12-23T02:56:53.000Z",
+      "updatedAt": "2026-12-23T03:05:08.000Z"
     },
     "acai-total-araucaria": {
       "createdAt": "2026-08-28T09:14:01.000Z",
@@ -29,6 +29,10 @@
     "almeida-torres": {
       "createdAt": "2026-09-01T17:08:22.000Z",
       "updatedAt": "2026-10-02T14:16:55.000Z"
+    },
+    "amadu-cafe": {
+      "createdAt": "2026-12-18T02:05:39.000Z",
+      "updatedAt": "2026-12-18T02:05:39.000Z"
     },
     "angel-mix-brecho": {
       "createdAt": "2026-09-01T05:46:41.000Z",
@@ -58,6 +62,10 @@
       "createdAt": "2026-12-18T01:54:46.000Z",
       "updatedAt": "2026-12-18T02:00:48.000Z"
     },
+    "bem-me-cotton": {
+      "createdAt": "2026-12-23T03:10:06.000Z",
+      "updatedAt": "2026-12-23T03:10:06.000Z"
+    },
     "beto-pasteis": {
       "createdAt": "2026-09-01T05:27:47.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
@@ -69,6 +77,10 @@
     "bpl-locacoes-de-brinquedos": {
       "createdAt": "2026-11-23T06:48:14.000Z",
       "updatedAt": "2026-12-03T06:03:40.000Z"
+    },
+    "brecho-do-vidro": {
+      "createdAt": "2026-12-23T03:10:06.000Z",
+      "updatedAt": "2026-12-23T03:10:06.000Z"
     },
     "brecho-sao-francisco": {
       "createdAt": "2026-09-01T05:46:41.000Z",
@@ -210,6 +222,10 @@
       "createdAt": "2026-11-27T00:41:11.000Z",
       "updatedAt": "2026-11-27T00:41:11.000Z"
     },
+    "gosto-de-verao": {
+      "createdAt": "2026-12-23T02:26:25.000Z",
+      "updatedAt": "2026-12-23T03:07:03.000Z"
+    },
     "guaratuba-atelie-presentes": {
       "createdAt": "2026-09-01T17:08:22.000Z",
       "updatedAt": "2026-10-06T20:00:00.000Z"
@@ -305,6 +321,10 @@
     "maximos-cabeleireiros": {
       "createdAt": "2026-09-06T09:23:03.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
+    },
+    "mikaela-diarista": {
+      "createdAt": "2026-12-21T02:15:05.673Z",
+      "updatedAt": "2026-12-21T02:15:05.673Z"
     },
     "mimo-salgados-doces": {
       "createdAt": "2026-09-06T06:49:35.000Z",
@@ -410,6 +430,10 @@
       "createdAt": "2026-08-27T07:37:35.000Z",
       "updatedAt": "2026-09-12T02:56:07.000Z"
     },
+    "rota-888-pastelaria": {
+      "createdAt": "2026-12-23T03:10:06.000Z",
+      "updatedAt": "2026-12-23T03:10:06.000Z"
+    },
     "salao-da-marcia": {
       "createdAt": "2026-08-28T07:47:43.000Z",
       "updatedAt": "2026-10-05T15:01:50.000Z"
@@ -429,6 +453,10 @@
     "simone-lacerda-vaz": {
       "createdAt": "2026-09-06T09:53:45.000Z",
       "updatedAt": "2026-10-03T04:26:46.000Z"
+    },
+    "sorveteria-do-parque-ii": {
+      "createdAt": "2026-12-23T03:10:06.000Z",
+      "updatedAt": "2026-12-23T03:10:06.000Z"
     },
     "sos-presentes-cosmeticos": {
       "createdAt": "2026-09-01T04:41:36.000Z",
@@ -481,18 +509,6 @@
     "your-brutus-burguer": {
       "createdAt": "2026-09-08T04:01:39.000Z",
       "updatedAt": "2026-11-26T19:25:36.000Z"
-    },
-    "mikaela-diarista": {
-      "createdAt": "2026-12-21T02:15:05.673Z",
-      "updatedAt": "2026-12-21T02:15:05.673Z"
-    },
-    "gosto-de-verao": {
-      "createdAt": "2026-12-23T02:26:25.000Z",
-      "updatedAt": "2026-12-23T02:26:39.000Z"
-    },
-    "acai-cremoso": {
-      "createdAt": "2026-12-23T02:56:53.000Z",
-      "updatedAt": "2026-12-23T03:05:08.000Z"
     }
   }
 }
