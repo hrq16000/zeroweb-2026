@@ -27,8 +27,15 @@ try {
       // Check server markup independently: the render-mode marker is assigned before
       // hydrateRoot/createRoot, so server DOM may disappear during the transition.
       const html = await response.text();
-      assert.equal((html.match(/<h1\b/gi) || []).length,1,"H1 no HTML inicial");
-      assert.match(html,/<h1\b[^>]*\bid=["']sx-title["']/i,"H1 principal no SSR");
+      // DOMParser ignores literal <h1> text embedded in the global recovery script.
+      // This counts actual server-rendered headings, not JavaScript string templates.
+      const ssrHeadings = await page.evaluate(markup => {
+        const doc = new DOMParser().parseFromString(markup,"text/html");
+        return [...doc.querySelectorAll("h1")].map(el=>({id:el.id,text:el.textContent}));
+      }, html);
+      assert.equal(ssrHeadings.length,1,`H1 no HTML inicial: ${JSON.stringify(ssrHeadings)}`);
+      assert.equal(ssrHeadings[0].id,"sx-title","H1 principal no SSR");
+      assert.match(ssrHeadings[0].text,/Seu negócio/);
       await page.waitForFunction(() => Boolean(window.__0WEB_RENDER_MODE__));
       await page.waitForLoadState("load");
       // Require one stable, visible H1 throughout browser paint frames before measuring.
