@@ -1,0 +1,4 @@
+# Fotografias editoriais reais licenciadas (não pertencem ao Brechó do Vidro)
+- hero.webp e social.jpg: [Glass pieces stacked in a workshop with sunlight and shadows highlighting their shapes and colors](https://commons.wikimedia.org/wiki/File:Glass_pieces_stacked_in_a_workshop_with_sunlight_and_shadows_highlighting_their_shapes_and_colors.jpg), Nenad Stojković (Shixart1985), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), redimensionamento e compressão, recorte no OG.
+- painel.webp: [Came glasswork with clear beveled glass panels](https://commons.wikimedia.org/wiki/File:Came_glasswork_with_clear_beveled_glass_panels.jpg), James Postema, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), redimensionamento e compressão.
+- reflexo.ogg: som ambiente original criado para a página.

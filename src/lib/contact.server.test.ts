@@ -26,6 +26,7 @@ describe("portfolio WhatsApp data", () => {
       "amadu-cafe": "5541988915268",
       "barbearia-do-guizao": "5541996873334",
       "fonte-construcoes-pintura": "5548998458006",
+      "brecho-do-vidro": "5541984781959",
       "gosto-de-verao": "5541920002931",
       "acai-cremoso": "5541984940772",
     };
@@ -91,5 +92,18 @@ describe("portfolio WhatsApp data", () => {
     const configured = new Set(getVersionedPortfolioWhatsAppClientKeys());
     const overlap = getWhatsAppNotApplicableClientKeys().filter((key) => configured.has(key));
     expect(overlap).toEqual([]);
+  });
+});
+
+
+describe("lote #708 — destinos comerciais ainda não confirmados", () => {
+  it("registra cada portfólio sem destino nem fallback intercliente", () => {
+    const keys = getPortfolioContactClientKeys();
+    const configured = getVersionedPortfolioWhatsAppClientKeys();
+    for (const key of ["rota-888-pastelaria", "sorveteria-do-parque-ii", "bem-me-cotton"]) {
+      expect(keys).toContain(key);
+      expect(configured).not.toContain(key);
+      expect(resolveVersionedPortfolioWhatsApp(key)).toBeNull();
+    }
   });
 });

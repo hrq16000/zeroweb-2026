@@ -32,3 +32,27 @@ describe("handoff da vitrine sem persistência", () => {
     }
   });
 });
+
+
+describe("Brechó do Vidro", () => {
+  it("encaminha Brechó somente ao número confirmado após consentimento explícito", async () => {
+    const body = new URLSearchParams({ message: "Consulta revisada: vidro 80 × 80 cm & espessura 8 mm", consent: "yes", phone: "5541920002931" });
+    const response = await handlePortfolioMessageHandoff(post(body), "brecho-do-vidro");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const target = new URL(response.headers.get("location")!);
+    expect(target.origin).toBe("https://wa.me");
+    expect(target.pathname).toBe("/5541984781959");
+    expect(target.searchParams.get("text")).toBe(body.get("message"));
+    for (const invalid of [new URLSearchParams({ message: "Consulta sem consentimento" }), new URLSearchParams("message=Consulta&consent=yes&consent=no")]) {
+      const denied = await handlePortfolioMessageHandoff(post(invalid), "brecho-do-vidro");
+      expect(denied.status).toBe(400);
+      expect(denied.headers.has("location")).toBe(false);
+    }
+    for (const key of ["rota-888-pastelaria", "sorveteria-do-parque-ii", "bem-me-cotton"]) {
+      const denied = await handlePortfolioMessageHandoff(post(body), key);
+      expect(denied.status).toBe(404);
+      expect(denied.headers.has("location")).toBe(false);
+    }
+  });
+});

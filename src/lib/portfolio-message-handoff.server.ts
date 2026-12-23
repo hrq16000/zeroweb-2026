@@ -1,7 +1,7 @@
 import { resolveVersionedPortfolioWhatsApp } from "@/lib/portfolio-whatsapp-registry.server";
 
 const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Type": "text/plain; charset=utf-8" };
-const supported = new Set(["amadu-cafe", "barbearia-do-guizao", "fonte-construcoes-pintura", "gosto-de-verao"]);
+const supported = new Set(["amadu-cafe", "barbearia-do-guizao", "fonte-construcoes-pintura", "gosto-de-verao", "brecho-do-vidro"]);
 const maxBodyBytes = 18000;
 
 // Explicit final form action. Message stays out of URLs on our origin and is never persisted.
@@ -36,6 +36,9 @@ export async function handlePortfolioMessageHandoff(request: Request, clientKey:
     return new Response("Revise sua mensagem no portfólio.", { status: 400, headers });
   }
   const fields = new URLSearchParams(body);
+  if (clientKey === "brecho-do-vidro" && (fields.getAll("consent").length !== 1 || fields.get("consent") !== "yes")) {
+    return new Response("Revise a mensagem e confirme a abertura do WhatsApp.", { status: 400, headers });
+  }
   const messages = fields.getAll("message");
   const message = messages[0]?.trim();
   if (messages.length !== 1 || !message || message.length > 1800) {
