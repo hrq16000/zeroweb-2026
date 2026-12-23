@@ -59,6 +59,7 @@ export function ProductGallery({ images, productName, slug, category }: Props) {
         alt={current.alt || productName}
         loading="eager"
         fetchPriority="high"
+        sizes={slug === "automacao-com-ia" ? "(min-width: 1152px) 530px, (min-width: 1024px) calc(100vw - 620px), calc(100vw - 128px)" : undefined}
         decoding="async"
         onImageError={handleImageFailure}
         className="w-full h-full object-contain transition-transform duration-200 ease-out"
@@ -94,6 +95,7 @@ export function ProductGallery({ images, productName, slug, category }: Props) {
                 category={category}
                 alt={img.alt || `${productName} — miniatura ${i + 1}`}
                 loading="lazy"
+                sizes={slug === "automacao-com-ia" ? "72px" : undefined}
                 onImageError={handleImageFailure}
                 className="w-full h-full object-cover"
               />
