@@ -6,3 +6,17 @@
 @media(prefers-reduced-motion:reduce){.bdv *{animation:none!important;transition:none!important}.bdv-photo img,.bdv-material-art img,.bdv-trace{transform:none!important}.bdv-prism i:nth-child(1){transform:rotateY(-25deg) rotateZ(-8deg)!important}.bdv-prism i:nth-child(2){transform:translateZ(25px) rotateY(-30deg) rotateZ(3deg)!important}.bdv-prism i:nth-child(3){transform:translateZ(50px) rotateY(-25deg) rotateZ(9deg)!important}.bdv-plate{transform:rotateY(-25deg) rotateX(14deg)!important}}
 
 .bdv-form .bdv-consent{display:flex;align-items:start;gap:.65rem;line-height:1.45}.bdv-consent input[type=checkbox]{width:1.15rem;height:1.15rem;flex:none;accent-color:#f6d94e;margin-top:.1rem}.bdv-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* R3 — refração e geometria de vidro, sem esconder a fotografia inicial.
+   Camadas óticas são abstratas: não representam disponibilidade ou estoque. */
+.bdv-photo {background:radial-gradient(ellipse at 78% 28%,#466c59,transparent 54%),linear-gradient(128deg,#0d2620,#1a4534);}
+.bdv-photo img {display:block;}
+.bdv-prism i {background:linear-gradient(118deg,#c7efd815,#b5e5cc32 24%,transparent 34%,#5aa27b12 71%,#e6ffe62c);}
+.bdv-material {grid-template-columns:minmax(0,55fr) minmax(0,45fr);}
+.bdv-material-copy {min-width:0}
+.bdv-optical-stack {position:absolute;inset:12% 12% 12% 48%;z-index:2;perspective:1000px;transform-style:preserve-3d;pointer-events:none;}
+.bdv-optical-stack i {position:absolute;inset:0;border:1px solid #e5ffb8c9;background:linear-gradient(125deg,transparent 30%,#efffe538 45%,#eaffe91a 54%,transparent 75%);box-shadow:4px 8px 28px #152f2645;transform:translate3d(calc(var(--glass-scroll)*-26px),calc(var(--glass-scroll)*20px),36px) rotateY(calc(18deg + var(--glass-scroll)*17deg));}
+.bdv-optical-stack i:nth-child(2){inset:7% -9% 6% 10%;transform:translate3d(calc(var(--glass-scroll)*26px),calc(var(--glass-scroll)*-32px),68px) rotateY(calc(-16deg + var(--glass-scroll)*-18deg));border-color:#efffda9e;}
+.bdv-optical-stack i:nth-child(3){inset:14% -19% 14% 21%;transform:translate3d(calc(var(--glass-scroll)*42px),calc(var(--glass-scroll)*18px),100px) rotateY(calc(8deg + var(--glass-scroll)*22deg));border-color:#f6d94e9e;}
+@media(max-width:760px){.bdv-material{grid-template-columns:1fr}.bdv-optical-stack{inset:12% 10% 8% 52%}}
+@media(prefers-reduced-motion:reduce){.bdv-optical-stack i{transform:none!important;backdrop-filter:none}.bdv-prism i{backdrop-filter:none}}

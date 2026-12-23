@@ -15,12 +15,20 @@ import {
   evaluateProjectUniqueness,
 } from "./portfolio-project-uniqueness.mjs";
 
+import { compositionCoverage } from "./portfolio-native-composition-coverage.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifests = JSON.parse(
   readFileSync(path.join(root, "src/config/portfolio-project-manifests.json"), "utf8"),
 );
 
-const projects = Object.values(manifests.projects ?? {});
+const standard = JSON.parse(readFileSync(path.join(root, "src/config/portfolio-catalog.json"), "utf8"));
+const native = JSON.parse(readFileSync(path.join(root, "src/config/portfolio-catalog-standalone.json"), "utf8"));
+const coverage = compositionCoverage(standard, native, manifests);
+const governedNative = native.filter(item => Number(item.compositionContract ?? 0) >= COMPOSITION_CONTRACT_VERSION);
+const merged = new Map(Object.values(manifests.projects ?? {}).map(project => [project.slug, project]));
+for (const item of governedNative) if (!merged.get(item.slug)?.compositionFingerprint) merged.set(item.slug, item);
+const projects = [...merged.values()];
 const peers = projects
   .filter((project) => project.compositionFingerprint || project.structuralSignature)
   .map((project) => ({
@@ -76,6 +84,10 @@ for (const project of projects) {
 }
 
 console.log("[project-uniqueness] PROJECT_UNIQUENESS_GATE");
+const covered = coverage.filter(row => row.covered);
+const uncovered = coverage.filter(row => !row.covered);
+console.log("[project-uniqueness] coverage " + covered.length + "/" + coverage.length + " projects with governed fingerprints");
+for (const row of uncovered) console.log("  " + row.status + ": " + row.slug + " — no perceptual PASS inferred");
 console.log(lines.join("\n"));
 
 if (failures > 0) {
@@ -85,4 +97,4 @@ if (failures > 0) {
   );
   process.exit(1);
 }
-console.log("[project-uniqueness] OK — nenhum projeto sob o contrato de composição reprovado.");
+console.log("[project-uniqueness] OK — nenhum projeto sob o contrato de composição reprovado; cobertura incompleta não equivale a aprovação dos legados.");

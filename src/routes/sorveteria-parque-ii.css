@@ -6,3 +6,20 @@
 @media(max-width:759px){.spii-nav{gap:.5rem;padding:.75rem}.spii-brand{font-size:.87rem;gap:.4rem}.spii-mark{width:2.15rem;height:2.15rem;font-size:1.7rem}.spii-nav nav{gap:.6rem;font-size:.7rem}.spii-sound{font-size:.65rem;padding:.4rem .5rem}.spii-hero{align-items:flex-end;min-height:36rem;padding:1.3rem}.spii-hero>img{object-position:67% 45%}.spii-vignette{background:linear-gradient(0deg,rgba(12,43,24,.98) 0,rgba(12,43,24,.84) 25%,rgba(12,43,24,.16) 82%)}.spii-hero h1{font-size:clamp(3.7rem,15vw,6rem)}.spii-intro,.spii-location,.spii-consult,.spii-chapter{grid-template-columns:1fr;padding:1.5rem;gap:1rem}.spii-intro{padding-block:2.5rem}.spii-chapter{min-height:auto;padding:1.1rem}.spii-picture{min-height:20rem}.spii-ch-copy{padding:1rem .35rem 2rem}.spii-progress{display:none}.spii-film-head span:last-of-type{display:none}.spii-picture small{bottom:.5rem}.spii-float{right:.7rem;bottom:5.1rem;font-size:.82rem}.spii-ch-copy h3{font-size:clamp(2.75rem,12vw,4rem)}} 
 @media(prefers-reduced-motion:reduce){.spii *{animation:none!important;transition:none!important}.spii-hero>img,.spii-leaves span,.spii-picture,.spii-picture>img,.spii-number,.spii-sun{transform:none!important}}
 .spii-location p a{color:inherit;text-underline-offset:3px}.spii-credits{padding:clamp(1.5rem,5vw,4rem);background:var(--cream)}.spii-credits h2{font-size:clamp(2rem,4vw,3.2rem)}.spii-credits ul{padding-left:1.25rem;list-style:disc;font-size:.83rem;line-height:1.7}.spii-credits a{color:inherit;text-underline-offset:3px}
+
+/* R3 — um intervalo cinematográfico de paisagem real antes do percurso.
+   A foto histórica não representa fachada nem estabelecimento. */
+.spii-landscape {--landscape-p:0;position:relative;min-height:clamp(27rem,66vw,46rem);margin:0;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:clamp(1.2rem,6vw,5rem);color:#fff9ea;background:#34212e;perspective:900px;}
+.spii-landscape>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:-3;transform:translate3d(0,calc(var(--landscape-p)*-35px),calc(var(--landscape-p)*45px)) scale(1.09);}
+.spii-landscape::after {position:absolute;inset:0;content:"";z-index:-2;background:linear-gradient(0deg,#1c1523f5 0%,#211523b0 27%,transparent 72%);}
+.spii-landscape figcaption {max-width:38rem;transform:translate3d(0,calc(var(--landscape-p)*13px),10px);}
+.spii-landscape h2 {font-size:clamp(3.2rem,7vw,7rem);line-height:.94;color:#fff8e8;}
+.spii-landscape p{max-width:36rem;color:#fff8e8;}
+.spii-landscape small{font-size:.78rem;line-height:1.5;color:#fff8e8;}
+.spii-landscape small a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.spii-chapter {grid-template-columns:minmax(0,58fr) minmax(0,42fr);}
+.spii-picture small {max-width:calc(100% - 1.5rem);white-space:normal;text-align:center;}
+.spii-ch-copy{min-width:0;}
+@media(min-width:760px) and (prefers-reduced-motion:no-preference){.spii-motion .spii-chapter{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}}
+@media(max-width:759px){.spii-chapter{grid-template-columns:1fr}.spii-landscape{min-height:28rem;padding:1.4rem}.spii-landscape>img{object-position:45% 52%}.spii-landscape h2{font-size:clamp(3rem,14vw,5rem)}}
+@media(prefers-reduced-motion:reduce){.spii-landscape>img,.spii-landscape figcaption{transform:none!important}}

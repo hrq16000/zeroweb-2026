@@ -20,3 +20,34 @@
 .ad-page .plate:hover{transform:translateY(-7px);border-color:#bc5736}
 @keyframes amadu-copy{from{opacity:0;transform:translate3d(0,20px,0) scale(.98);clip-path:inset(0 0 24%)}to{opacity:1;transform:none;clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.ad-page .film-copy [data-copy]:not([hidden]){animation:none}.ad-page .plate{transition:none}}
+
+/* R3: three documentary frames; the film remains one continuous vertical camera move. */
+.ad-page .film{height:265svh}
+.ad-page .film-pin{min-height:100svh;padding:clamp(1.1rem,5vw,6.5rem);border-bottom:1px solid #a4aa7c}
+.ad-page .film-pin:after{content:"";position:absolute;inset:clamp(.7rem,2.4vw,2rem);border:1px solid #fff1d155;pointer-events:none;z-index:-1}
+.ad-page .film-shot:nth-child(1) img{object-position:58% 58%;filter:saturate(.78) contrast(1.04)}
+.ad-page .film-shot:nth-child(2) img{object-position:60% 50%;filter:saturate(.85) contrast(1.05)}
+.ad-page .film-shot:nth-child(3) img{object-position:56% 55%;filter:saturate(.82) contrast(1.04)}
+.ad-page .film-veil{background:linear-gradient(0deg,#08110ef4 0%,#08110ec9 18%,transparent 67%),linear-gradient(90deg,#08100dec 0%,#08100d91 35%,transparent 78%)}
+.ad-page .film-grain{opacity:.12}
+.ad-page .film-copy [data-copy]:not([hidden]){animation:none;opacity:1;transform:none;clip-path:none}
+.ad-page .film-copy .frame-code{display:table;font:750 .72rem/1.35 ui-monospace,monospace;letter-spacing:.14em;color:#f3e8d3;border-bottom:1px solid #b6c58a;padding-bottom:.35rem;margin-bottom:.65rem}
+.ad-page .film-copy .frame-source{font-size:.76rem;color:#fff2d6;background:#112015e8;padding:.45rem .6rem;max-width:45ch;line-height:1.45;margin:.85rem 0 0}
+.ad-page .film-copy .frame-source a{text-decoration:underline;text-underline-offset:.2em}
+.ad-page .film-meta{max-width:56ch}
+.ad-page .film-tools{backdrop-filter:none;background:#10221664;padding:.65rem .8rem;border:1px solid #c5d0aa68}
+.ad-page .rail{position:relative;background:#f4e4c9;color:#28271c;padding:clamp(2.4rem,7vw,7rem) clamp(1.15rem,7vw,8rem)}
+.ad-page .rail-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0 clamp(1.8rem,5vw,5rem);align-items:start;border-top:2px solid #6f361e}
+.ad-page .plate{display:block;padding:1.2rem 0;border-top:0;border-bottom:1px solid #917755;transform:none!important;transition:none!important}
+.ad-page .plate:first-child{grid-row:span 2;align-self:stretch;padding:clamp(1.5rem,4vw,3.5rem) 0;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+.ad-page .plate:first-child:before{content:"01";font:500 clamp(10rem,25vw,19rem)/.8 Georgia,serif;position:absolute;bottom:10%;right:6%;z-index:-1;color:#e8cda4}
+.ad-page .plate:first-child h3{font-size:clamp(2.7rem,5.2vw,5.4rem);letter-spacing:-.065em;max-width:12ch}
+.ad-page .plate h3{font-size:clamp(1.7rem,3.3vw,3rem);line-height:.98;letter-spacing:-.045em;margin:.35rem 0 .7rem}
+.ad-page .plate p{max-width:36ch}
+.ad-page .plate-number{font:800 .78rem/1.25 ui-monospace,monospace;letter-spacing:.1em;color:#6f361e}
+.ad-page .rail-credits{display:grid;gap:.3rem;max-width:75ch;font-size:.8rem;line-height:1.4;color:#5c4933;margin-top:1.4rem}
+.ad-page .rail-credits p{margin:.1rem 0}
+.ad-page .rail-credits a{font-weight:700;text-underline-offset:.2em}
+@media(max-width:720px){.ad-page .film{height:235svh}.ad-page .film-pin{padding:1rem 1.05rem 1.35rem}.ad-page .film-pin:after{inset:.6rem}.ad-page .film-veil{background:linear-gradient(0deg,#08110efa 0%,#08110ef5 30%,#08110e35 72%,transparent 100%),linear-gradient(90deg,#08110e85,transparent 85%)}.ad-page .film-copy .frame-source{font-size:.7rem;line-height:1.35}.ad-page .film-copy h1{font-size:clamp(3.7rem,19vw,5.8rem)}.ad-page .film-copy h2{font-size:clamp(3.15rem,14vw,5.4rem)}.ad-page .film-tools{padding:.55rem .5rem}.ad-page .film-meta{font-size:.7rem}.ad-page .rail-content{display:block}.ad-page .plate:first-child{display:block;padding:1.3rem 0}.ad-page .plate:first-child h3{font-size:clamp(2.4rem,10vw,3.7rem)}.ad-page .plate:first-child:before{font-size:7.5rem}.ad-page .plate h3{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.ad-page .film{height:auto}.ad-page .film-pin{position:relative;min-height:88svh}.ad-page .film-shot,.ad-page .film-shot img,.ad-page .film-plane{transform:none!important;will-change:auto}.ad-page .film-copy [data-copy]:not([hidden]){transform:none!important;animation:none!important}.ad-page .film-scroll{display:none}}
+.ad-page.no-film-js .film{height:auto}

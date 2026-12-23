@@ -213,8 +213,8 @@
     "subtitle": "Café e brunch na Avenida Manoel Ribas",
     "location": "Santa Felicidade · Curitiba — PR",
     "badge": "Projeto autoral 0WEB",
-    "image": "/images/amadu-cafe/espresso.webp",
-    "fallbackImage": "/images/amadu-cafe/social.jpg",
+    "image": "/images/amadu-cafe/foto-cup.webp",
+    "fallbackImage": "/images/amadu-cafe/social-editorial.jpg",
     "metrics": "Consulta pelo WhatsApp",
     "summary": "Portfólio independente 0WEB com narrativa cinematográfica e consulta de brunch pelo canal divulgado pelo Amadú Café."
   },
@@ -265,8 +265,8 @@
     "subtitle": "Barbearia e agendamento no Ouro Fino",
     "location": "Ouro Fino · São José dos Pinhais — PR",
     "badge": "Projeto autoral 0WEB",
-    "image": "/images/barbearia-do-guizao/cadeira.webp",
-    "fallbackImage": "/images/barbearia-do-guizao/social.jpg",
+    "image": "/images/barbearia-do-guizao/cadeira-editorial.webp",
+    "fallbackImage": "/images/barbearia-do-guizao/social-editorial.jpg",
     "metrics": "Agendamento via WhatsApp",
     "summary": "Portfólio autoral 0WEB com abertura cinematográfica, trilha e agendamento para a Barbearia do Guizão."
   },
@@ -291,8 +291,8 @@
     "subtitle": "Café e cozinha artesanal em frente ao Parque Bacacheri",
     "location": "Bacacheri · Curitiba — PR",
     "badge": "Projeto autoral 0WEB",
-    "image": "/images/old-school-bakecheri/garage.webp",
-    "fallbackImage": "/images/old-school-bakecheri/social.jpg",
+    "image": "/images/old-school-bakecheri/cafe-1280.webp",
+    "fallbackImage": "/images/old-school-bakecheri/social-editorial.jpg",
     "metrics": "Consulta via canal público",
     "summary": "Portfólio independente da 0WEB para o café da Rua Sílvio Colle, 92. Prepare e revise a consulta e abra o canal divulgado pela casa."
   },
