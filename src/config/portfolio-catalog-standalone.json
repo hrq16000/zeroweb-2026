@@ -25,6 +25,51 @@
     "summary": "Portfólio 0WEB com experiências de sorvete e consulta de sabores e atendimento no canal informado."
   },
   {
+    "slug": "acai-cremoso",
+    "clientKey": "acai-cremoso",
+    "title": "Açaí Cremoso",
+    "segment": "restaurantes",
+    "subsegments": [
+      "açaí",
+      "sobremesas"
+    ],
+    "projectType": "catalog",
+    "status": "published",
+    "live": true,
+    "city": "",
+    "state": "",
+    "tags": [
+      "açaí",
+      "cardápio digital",
+      "açaí na garrafa"
+    ],
+    "services": [
+      "Açaí no copo",
+      "Açaí na garrafa"
+    ],
+    "technologies": [
+      "Cardápio digital"
+    ],
+    "subtitle": "Açaí no copo e na garrafa",
+    "location": "Atendimento a confirmar com a loja",
+    "badge": "Cardápio digital",
+    "image": "/images/acai-cremoso/copos.webp",
+    "fallbackImage": "/images/acai-cremoso/garrafas.webp",
+    "metrics": "2 tamanhos de copo",
+    "summary": "Monte seu copo de açaí ou escolha uma garrafa de creme de frutas.",
+    "seoTitle": "Açaí Cremoso | Cardápio de açaí no copo e na garrafa",
+    "seoDescription": "Escolha um copo de 300 ou 500 ml, combine os adicionais e confira o subtotal. Veja também as opções de açaí na garrafa.",
+    "seoKeywords": [
+      "Açaí Cremoso",
+      "açaí no copo",
+      "açaí na garrafa"
+    ],
+    "indexable": true,
+    "featured": false,
+    "publishedAt": "2026-12-22",
+    "shareCopy": "🍇 Açaí Cremoso • Escolha o tamanho do copo, combine frutas, cremes e crocantes ou confira as garrafas. Veja o subtotal durante a montagem.\n\nhttps://0web.com.br/portfolio/acai-cremoso\n\n#AcaiCremoso #AcaiNoCopo #AcaiNaGarrafa"
+  },
+  {
     "slug": "mikaela-diarista",
     "clientKey": "mikaela-diarista",
     "title": "Mikaela Diarista",

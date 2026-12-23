@@ -9,6 +9,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { PORTFOLIO_AUTHORIAL_COMPOSITION_SLUGS } from "@/config/portfolio-authorial-compositions";
 
 export const compositionPages: Record<string, LazyExoticComponent<ComponentType>> = {
+  "acai-cremoso": lazy(() => import("@/components/site/AcaiCremosoPage")),
   "poda-arvores-curitiba": lazy(() => import("@/components/site/PodaArvoresCuritibaPage").then((m) => ({ default: m.PodaArvoresCuritibaPage }))),
   "bruna-oliveira-studio-de-beleza": lazy(() => import("@/components/site/BrunaOliveiraStudioPage").then((m) => ({ default: m.BrunaOliveiraStudioPage }))),
   "relopar": lazy(() => import("@/components/site/ReloparPage").then((m) => ({ default: m.ReloparPage }))),

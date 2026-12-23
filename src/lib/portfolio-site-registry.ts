@@ -640,6 +640,7 @@ export const PORTFOLIO_PROTOTYPES: readonly PortfolioPrototype[] = [
   { slug: "espaco-marli-nails-guaratuba", vertical: "beleza", siteName: "Espaço Marli Nails Designer · Guaratuba (demonstração)", kind: "prototype", indexable: true },
   { slug: "bpl-locacoes-de-brinquedos", vertical: "comercios", siteName: "BPL Locações de Brinquedos · São José dos Pinhais — PR", kind: "prototype", indexable: true },
   { slug: "toop-assados", vertical: "restaurantes", siteName: "Toop Assados · Xaxim, Curitiba (demonstração)", kind: "prototype", indexable: true },
+  { slug: "acai-cremoso", vertical: "restaurantes", siteName: "Açaí Cremoso", kind: "prototype", indexable: true },
   { slug: "tapera-velha", vertical: "restaurantes", siteName: "Tapera Velha Restaurante & Pizzaria · Veneza, Fazenda Rio Grande — PR", kind: "prototype", indexable: true },
 ];
 
