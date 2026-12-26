@@ -9,6 +9,7 @@ export function mountFonte(root: HTMLElement, getVisitorLocation: () => { city: 
   const pin = wrap.querySelector<HTMLElement>(".sticky")!;
   const frame = id("frame");
   const range = id<HTMLInputElement>("compare");
+  const stages = Array.from(root.querySelectorAll<HTMLElement>("[data-fonte-stage]"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const dialog = id<HTMLDialogElement>("quote");
   const form = id<HTMLFormElement>("form");
@@ -31,6 +32,15 @@ export function mountFonte(root: HTMLElement, getVisitorLocation: () => { city: 
     frame.style.setProperty("--cut", range.value + "%");
     frame.style.setProperty("--cut-progress", String(Number(range.value) / 100));
     if (manual || reduced.matches) frame.style.setProperty("--reveal-progress", String(1 - Number(range.value) / 100));
+    // One existing RAF drives the independent depth layers; no new listeners.
+    for (const stage of stages) {
+      const rect = stage.getBoundingClientRect();
+      const p = reduced.matches ? 0 : Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / (innerHeight / 2 + rect.height / 2)));
+      stage.style.setProperty("--travel", (p * -12).toFixed(2) + "px");
+      stage.style.setProperty("--angle", (p * 5).toFixed(2) + "deg");
+      stage.style.setProperty("--index-drift", (p * 18).toFixed(2) + "px");
+      stage.style.setProperty("--matte-drift", (p * -16).toFixed(2) + "px");
+    }
     range.setAttribute("aria-valuetext", (100 - Number(range.value)) + " por cento da fachada renovada");
   }
 
