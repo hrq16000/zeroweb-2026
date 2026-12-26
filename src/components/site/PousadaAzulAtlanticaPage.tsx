@@ -1,6 +1,7 @@
 import { listGeoIntelligenceMunicipalitiesByUf } from "@/lib/geo-intelligence-location.functions";
 import { GEO_INTELLIGENCE_UFS, type GeoIntelligenceMunicipality } from "@/lib/geo-intelligence-location";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import { PortfolioHostCredit } from "@/components/portfolio/PortfolioHostCredit";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -31,7 +32,17 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
+  // Literal sources and widths let the portfolio-v4 gate verify every variant.
+  // Lightbox still reads the full originals from GALLERY.
+  const largeSizes = "(max-width: 760px) 320px, (min-width: 1248px) 800px, max(640px, calc(57.5vw - 37px))";
+  const standardSizes = "(max-width: 760px) 320px, (min-width: 1248px) 504px, calc(42.5vw - 27px)";
+  const image = photo === "fachada"
+    ? <PortfolioImage src="/images/pousada-azul-atlantica/fachada.webp" width={1000} height={616} widths={[320,520,640,800,1000]} sizes={largeSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+    : photo === "casal"
+      ? <PortfolioImage src="/images/pousada-azul-atlantica/casal.webp" width={1000} height={703} widths={[320,520,640,800,1000]} sizes={standardSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+      : photo === "entrada"
+        ? <PortfolioImage src="/images/pousada-azul-atlantica/entrada.webp" width={1000} height={662} widths={[320,520,640,800,1000]} sizes={standardSizes} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+        : <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
     ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
     : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;
