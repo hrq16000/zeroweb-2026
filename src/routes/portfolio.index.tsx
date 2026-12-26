@@ -1,3 +1,4 @@
+import { VIDRACARIA_SLUG, vidracariaIsOperational } from "@/lib/vidracaria-launch";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -528,8 +529,13 @@ function PortfolioPage() {
   const { managed, referenceVisibility } = Route.useLoaderData();
   const catalogItems = useMemo<PortfolioItem[]>(
     () => [
-      ...getVisiblePortfolioItems(referenceVisibility),
-      ...managed.filter((project) => referenceVisibility[project.slug] !== false).map((project) => ({
+      ...getVisiblePortfolioItems(referenceVisibility).filter((item) =>
+        item.slug !== `/portfolio/${VIDRACARIA_SLUG}` || !managed.some(vidracariaIsOperational),
+      ),
+      ...managed.filter((project) =>
+        referenceVisibility[project.slug] !== false &&
+        (project.slug !== VIDRACARIA_SLUG || vidracariaIsOperational(project)),
+      ).map((project) => ({
         slug: `/portfolio/${project.slug}`,
         clientKey: project.clientKey,
         title: project.displayName,
