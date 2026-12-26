@@ -1,0 +1,33 @@
+name: Gosto de Verão — visual motion evidence
+on:
+  pull_request:
+    paths:
+      - 'src/routes/*gosto*'
+      - 'public/images/gosto-de-verao/**'
+      - 'scripts/playwright-gosto-r5-visual.mjs'
+      - '.github/workflows/gosto-r5-visual.yml'
+permissions:
+  contents: read
+jobs:
+  browser-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bun test tests/portfolio/gosto-verao-experience-r4.test.ts
+      - run: bun run build
+        env:
+          VERCEL: '1'
+          VITE_E2E_GEO_FIXTURE: '1'
+      - run: node scripts/ci-with-prod-preview.mjs -- node scripts/playwright-gosto-r5-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gosto-r5-visual-evidence
+          path: artifacts/gosto-r5/
+          if-no-files-found: warn
