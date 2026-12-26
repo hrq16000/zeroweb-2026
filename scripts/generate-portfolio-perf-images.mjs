@@ -660,6 +660,64 @@ const responsiveTargets = [
     quality: 96,
     output: "public/images/_generated/your-brutus-burguer/flyer-concept-960.webp",
   },
+  // Careca's Infotec: originais intactos, variantes locais do mesmo asset.
+  {
+    source: "public/images/carecas-infotec/logo.png",
+    width: 144,
+    output: "public/images/_generated/carecas-infotec/logo-144.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/logo.png",
+    width: 288,
+    output: "public/images/_generated/carecas-infotec/logo-288.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/logo.png",
+    width: 432,
+    output: "public/images/_generated/carecas-infotec/logo-432.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/gen-hero-editorial.jpg",
+    width: 1440,
+    quality: 88,
+    output: "public/images/_generated/carecas-infotec/gen-hero-editorial-1440.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/gen-hero-editorial.jpg",
+    width: 1920,
+    quality: 88,
+    output: "public/images/_generated/carecas-infotec/gen-hero-editorial-1920.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/gen-desktop-avaliacao.jpg",
+    width: 800,
+    quality: 88,
+    output: "public/images/_generated/carecas-infotec/gen-desktop-avaliacao-800.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/gen-desktop-avaliacao.jpg",
+    width: 1200,
+    quality: 88,
+    output: "public/images/_generated/carecas-infotec/gen-desktop-avaliacao-1200.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/gen-desktop-avaliacao.jpg",
+    width: 1600,
+    quality: 88,
+    output: "public/images/_generated/carecas-infotec/gen-desktop-avaliacao-1600.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/google-notebook-manutencao.jpg",
+    width: 480,
+    quality: 92,
+    output: "public/images/_generated/carecas-infotec/google-notebook-manutencao-480.webp",
+  },
+  {
+    source: "public/images/carecas-infotec/google-notebook-manutencao.jpg",
+    width: 960,
+    quality: 92,
+    output: "public/images/_generated/carecas-infotec/google-notebook-manutencao-960.webp",
+  },
 ];
 
 for (const target of responsiveTargets) {

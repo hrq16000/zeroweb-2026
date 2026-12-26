@@ -73,6 +73,9 @@ export type BlueprintImage = {
   width: number;
   height: number;
   priority?: boolean;
+  responsiveBase?: string;
+  widths?: number[];
+  sizes?: string;
   managedField?: "logoUrl" | "heroImageUrl" | "socialImage";
 };
 
