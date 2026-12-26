@@ -29,7 +29,7 @@ export const Route = createFileRoute("/portfolio/renata-beauty")({
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: SOCIAL_IMAGE },
     ],
-    links: [{ rel: "canonical", href: URL }, { rel: "preload", as: "image", href: "/images/renata-beauty/hero-640.webp", imageSrcSet: "/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w", imageSizes: "(min-width: 640px) 394px, min(354px, calc(100vw - 56px))", fetchPriority: "high" }, { rel: "icon", type: "image/webp", href: ICON }],
+    links: [{ rel: "canonical", href: URL }, { rel: "preload", as: "image", href: "/images/renata-beauty/hero-400.webp", imageSrcSet: "/images/renata-beauty/hero-384.webp 384w, /images/renata-beauty/hero-400.webp 400w, /images/renata-beauty/hero-640.webp 640w, /images/renata-beauty/hero.webp 1024w", imageSizes: "(min-width: 640px) 394px, min(354px, calc(100vw - 56px))", fetchPriority: "high" }, { rel: "icon", type: "image/webp", href: ICON }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": URL, url: URL, name: TITLE, description: DESC, image: SOCIAL_IMAGE, inLanguage: "pt-BR", about: { "@type": "BeautySalon", name: "Renata Beauty Studio" } }),
