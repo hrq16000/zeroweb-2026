@@ -40,3 +40,7 @@
 
 /* Actual Chromium capture review: mobile word spacing, share-control safe area and readable editorial lockup. */
 @media(max-width:650px){.gv-page .hero-stage{padding-top:65px}.gv-page .hero h1{letter-spacing:-.045em;font-size:clamp(43px,12.6vw,76px)}.gv-page .hero-copy{margin:-9px 0 18px}.gv-page .hero-copy p br,.gv-page .scene h3 br,.gv-page .scene p br{display:initial}.gv-page .scene h3{line-height:.88;letter-spacing:-.048em;font-size:clamp(60px,16vw,100px)}.gv-page .s2 .scene-copy h3{font-size:clamp(70px,17vw,96px);letter-spacing:-.047em}.gv-page .s3 h3{font-size:clamp(62px,16vw,98px)}}
+/* Keep the tilde and ascenders inside the animated line mask after entry. */
+.gv-page .hero-line{line-height:.95;padding-block:.13em;margin-bottom:-.23em}
+@media(min-width:1001px){.gv-page .hero-bottom{padding-right:clamp(270px,23vw,340px)}}
+@media(max-width:650px){.gv-page .hero-bottom>span{display:none}.gv-page .hero-line{line-height:.95;padding-block:.12em;margin-bottom:-.16em}}

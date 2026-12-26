@@ -36,3 +36,5 @@ Homologação da candidata: inspeção renderizada de 390/768/1440, screenshots 
 ### Evidência intermediária de navegador — R5
 
 Run 51901549361 / artefato 17894201856 (SHA 1887c17): Chromium, 390/768/1440, 3 cenas por viewport, alteração real de matriz do produto hero, transformação no scroll, revisão do funil sem envio, reduced motion e sem overflow horizontal: PASS técnico. Capturas abertas e revisadas pelo agente: problemas de quebra de linha no mobile, localização sob controles de compartilhamento e pequenas bordas das imagens recortadas. Correções aplicadas para segunda validação, ainda sem atestar release. Os registros não são um substituto para a reinspeção das capturas do novo SHA.
+
+Preview Vercel inicial READY, navegação real verificada: home, âncora de identidade, foto autêntica do rótulo após lazy-load, pop-up institucional. Novo ajuste de máscara da linha do H1 para preservar o til da palavra VERÃO e espaço do endereço em relação ao CTA flutuante. A validação da candidata mais recente deve confirmar as correções.
