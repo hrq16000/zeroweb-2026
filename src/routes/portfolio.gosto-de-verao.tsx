@@ -12,7 +12,7 @@ const name = "Gosto de Verão";
 const url = "https://0web.com.br/portfolio/" + slug;
 const title = name + " | Sorveteria em São José dos Pinhais";
 const description = "Sorveteria Gosto de Verão na Rua José Pedro Andriguetto, 137, Águas Belas, São José dos Pinhais/PR. Consulte sabores e atendimento.";
-const social = "https://0web.com.br/images/gosto-de-verao/hero.webp";
+const social = "https://0web.com.br/images/gosto-de-verao/social-r4.jpg";
 export const Route = createFileRoute("/portfolio/gosto-de-verao")({
   server: { handlers: { POST: async ({ request }) => {
     const { handlePortfolioMessageHandoff } = await import("@/lib/portfolio-message-handoff.server");
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/portfolio/gosto-de-verao")({
       { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { property: "og:url", content: url },
-      { property: "og:image", content: social }, { property: "og:image:alt", content: "Sorvete em casquinha, fotografia editorial licenciada" },
-      { property: "og:image:width", content: "1349" }, { property: "og:image:height", content: "1400" },
+      { property: "og:image", content: social }, { property: "og:image:alt", content: "Marca Gosto de Verão e sorvete em casquinha, fotografia editorial licenciada" },
+      { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:image", content: social },
     ],
     links: [{ rel: "canonical", href: url }, { rel: "icon", type: "image/svg+xml", href: "/images/gosto-de-verao/icon.svg" }],
@@ -54,3 +54,4 @@ function GostoPortfolio() {
     {visitor.field}
   </PortfolioStandardShell>;
 }
+
