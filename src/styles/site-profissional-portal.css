@@ -630,3 +630,27 @@
     }
   }
 }
+@media (max-width: 639px) {
+  .spm-segment .spm-hero h1 {
+    font-size: clamp(1.8rem, 7.6vw, 2.6rem);
+    line-height: 1.07;
+    margin: 12px 0;
+  }
+  .spm-segment .spm-hero h2 {
+    font-size: 1.15rem;
+    margin: 8px 0;
+  }
+  .spm-segment .spm-hero-copy > p {
+    margin: 8px 0;
+  }
+  .spm-segment .spm-price {
+    font-size: 1.9rem;
+    margin-top: 12px;
+  }
+  .spm-segment .spm-ticks {
+    margin: 10px 0 14px;
+  }
+  .spm-segment .spm-breadcrumb {
+    padding: 12px 0;
+  }
+}
