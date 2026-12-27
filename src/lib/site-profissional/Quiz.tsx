@@ -198,15 +198,18 @@ export function SiteQuiz({ action }: { action: string }) {
       return;
     }
     const gps = deviceCity();
-    const catalog = await load();
+    const catalogue = load();
     const detected = await gps;
     if (version.current !== ticket) return;
     let next: Selection | null = detected ? { ...detected, source: "gps" } : null;
     if (!next) {
-      const candidate = availableSharedMunicipality(shared.current, catalog?.byId);
+      const candidate = shared.current
+        ? availableSharedMunicipality(shared.current, (await catalogue)?.byId)
+        : null;
+      if (version.current !== ticket) return;
       if (candidate) next = candidate;
       else {
-        const ip = await networkCity(catalog?.cities ?? starterCities);
+        const ip = await networkCity(catalogue.then((value) => value?.cities ?? starterCities));
         if (ip) next = { ...ip, source: "ip" };
       }
     }
