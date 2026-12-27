@@ -60,12 +60,6 @@ export const Route = createFileRoute("/site-profissional")({
 
 const work = [
   ["Gosto de Verão", "gosto-de-verao", "social-r5.jpg", "Sorveteria"],
-  [
-    "JK Delícias Gourmet",
-    "jk-delicias-gourmet",
-    "social-og.jpg",
-    "Panificação",
-  ],
 ];
 const faq = [
   ["Posso cancelar?", "O plano mensal não tem período mínimo. Combine a entrega dos arquivos e a transferência do domínio antes da contratação."],
@@ -337,13 +331,9 @@ function Campaign() {
               />
             </div>
             <div className="sp-device">
-              <b>
-                JK Delícias
-                <br />
-                Gourmet
-              </b>
+              <b>Gosto de Verão</b>
               <img
-                src="/images/jk-delicias-gourmet/pao-rosca.webp"
+                src="/images/gosto-de-verao/cone.webp"
                 width="320"
                 height="320"
                 alt=""
