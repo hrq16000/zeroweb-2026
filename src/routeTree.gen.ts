@@ -144,6 +144,7 @@ import { Route as PortfolioPreviewLeticiaReicheRouteImport } from './routes/port
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
 import { Route as PortfolioAgropetFiltRouteImport } from './routes/portfolio.agropet-filt'
+import { Route as PortfolioAlarmamRouteImport } from './routes/portfolio.alarmam'
 import { Route as PortfolioAmaduCafeRouteImport } from './routes/portfolio.amadu-cafe'
 import { Route as PortfolioBarbeariaDoGuizaoRouteImport } from './routes/portfolio.barbearia-do-guizao'
 import { Route as PortfolioBemMeCottonRouteImport } from './routes/portfolio.bem-me-cotton'
@@ -997,6 +998,11 @@ const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
 const PortfolioAgropetFiltRoute = PortfolioAgropetFiltRouteImport.update({
   id: '/portfolio/agropet-filt',
   path: '/portfolio/agropet-filt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioAlarmamRoute = PortfolioAlarmamRouteImport.update({
+  id: '/portfolio/alarmam',
+  path: '/portfolio/alarmam',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioAmaduCafeRoute = PortfolioAmaduCafeRouteImport.update({
@@ -2049,6 +2055,7 @@ export interface FileRoutesByFullPath {
   '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
+  '/portfolio/alarmam': typeof PortfolioAlarmamRoute
   '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/barbearia-do-guizao': typeof PortfolioBarbeariaDoGuizaoRoute
   '/portfolio/bem-me-cotton': typeof PortfolioBemMeCottonRoute
@@ -2345,6 +2352,7 @@ export interface FileRoutesByTo {
   '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
+  '/portfolio/alarmam': typeof PortfolioAlarmamRoute
   '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/barbearia-do-guizao': typeof PortfolioBarbeariaDoGuizaoRoute
   '/portfolio/bem-me-cotton': typeof PortfolioBemMeCottonRoute
@@ -2645,6 +2653,7 @@ export interface FileRoutesById {
   '/portfolio-preview/leticia-reiche': typeof PortfolioPreviewLeticiaReicheRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/portfolio/agropet-filt': typeof PortfolioAgropetFiltRoute
+  '/portfolio/alarmam': typeof PortfolioAlarmamRoute
   '/portfolio/amadu-cafe': typeof PortfolioAmaduCafeRoute
   '/portfolio/barbearia-do-guizao': typeof PortfolioBarbeariaDoGuizaoRoute
   '/portfolio/bem-me-cotton': typeof PortfolioBemMeCottonRoute
@@ -2946,6 +2955,7 @@ export interface FileRouteTypes {
     | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
+    | '/portfolio/alarmam'
     | '/portfolio/amadu-cafe'
     | '/portfolio/barbearia-do-guizao'
     | '/portfolio/bem-me-cotton'
@@ -3242,6 +3252,7 @@ export interface FileRouteTypes {
     | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
+    | '/portfolio/alarmam'
     | '/portfolio/amadu-cafe'
     | '/portfolio/barbearia-do-guizao'
     | '/portfolio/bem-me-cotton'
@@ -3541,6 +3552,7 @@ export interface FileRouteTypes {
     | '/portfolio-preview/leticia-reiche'
     | '/portfolio/$slug'
     | '/portfolio/agropet-filt'
+    | '/portfolio/alarmam'
     | '/portfolio/amadu-cafe'
     | '/portfolio/barbearia-do-guizao'
     | '/portfolio/bem-me-cotton'
@@ -3837,6 +3849,7 @@ export interface RootRouteChildren {
   PortfolioPreviewLeticiaReicheRoute: typeof PortfolioPreviewLeticiaReicheRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   PortfolioAgropetFiltRoute: typeof PortfolioAgropetFiltRoute
+  PortfolioAlarmamRoute: typeof PortfolioAlarmamRoute
   PortfolioAmaduCafeRoute: typeof PortfolioAmaduCafeRoute
   PortfolioBarbeariaDoGuizaoRoute: typeof PortfolioBarbeariaDoGuizaoRoute
   PortfolioBemMeCottonRoute: typeof PortfolioBemMeCottonRoute
@@ -4854,6 +4867,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/agropet-filt'
       fullPath: '/portfolio/agropet-filt'
       preLoaderRoute: typeof PortfolioAgropetFiltRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/alarmam': {
+      id: '/portfolio/alarmam'
+      path: '/portfolio/alarmam'
+      fullPath: '/portfolio/alarmam'
+      preLoaderRoute: typeof PortfolioAlarmamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/amadu-cafe': {
@@ -6486,6 +6506,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioPreviewLeticiaReicheRoute: PortfolioPreviewLeticiaReicheRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   PortfolioAgropetFiltRoute: PortfolioAgropetFiltRoute,
+  PortfolioAlarmamRoute: PortfolioAlarmamRoute,
   PortfolioAmaduCafeRoute: PortfolioAmaduCafeRoute,
   PortfolioBarbeariaDoGuizaoRoute: PortfolioBarbeariaDoGuizaoRoute,
   PortfolioBemMeCottonRoute: PortfolioBemMeCottonRoute,
