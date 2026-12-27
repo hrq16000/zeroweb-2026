@@ -65,10 +65,26 @@ if (htmlFiles.length === 0) {
 const errors = [];
 const warnings = [];
 const imageCache = new Map();
+let skippedNoindex = 0;
 
 function pick(html, regex) {
   const m = html.match(regex);
   return m ? m[1].trim() : null;
+}
+
+// HTML permits unquoted attributes and arbitrary attribute order (including
+// the embedded menu's <meta name=robots content=noindex>).
+function metaContent(html, name) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    const attrs = new Map();
+    const re = /([^\s=<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+    let match;
+    while ((match = re.exec(tag))) {
+      attrs.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4]);
+    }
+    if (attrs.get("name")?.toLowerCase() === name) return attrs.get("content") ?? null;
+  }
+  return null;
 }
 
 async function resolveLocal(urlOrPath) {
@@ -76,8 +92,11 @@ async function resolveLocal(urlOrPath) {
   try {
     const u = new URL(urlOrPath, "https://x.local");
     const rel = u.pathname.replace(/^\//, "");
-    const candidate = path.join(DIST, rel);
-    if (await exists(candidate)) return candidate;
+    // Nitro serves dist/client, while classic Vite serves dist directly.
+    for (const root of [path.join(DIST, "client"), DIST]) {
+      const candidate = path.join(root, rel);
+      if (await exists(candidate)) return candidate;
+    }
   } catch {}
   return null;
 }
@@ -161,6 +180,11 @@ function collect(node, urls) {
 for (const file of htmlFiles) {
   const rel = path.relative(DIST, file);
   const html = await fs.readFile(file, "utf8");
+  const robots = metaContent(html, "robots");
+  if (robots && /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(robots)) {
+    skippedNoindex++;
+    continue;
+  }
 
   const title = pick(html, /<title[^>]*>([^<]*)<\/title>/i);
   const desc = pick(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
@@ -168,7 +192,6 @@ for (const file of htmlFiles) {
   const ogImage = pick(html, /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
   const twImage = pick(html, /<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
   const ogVideo = pick(html, /<meta[^>]+property=["']og:video(?::url)?["'][^>]+content=["']([^"']+)["']/i);
-  const robots = pick(html, /<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i);
 
   if (!title) errors.push(`${rel}: missing <title>`);
   if (!desc) errors.push(`${rel}: missing meta description`);
@@ -191,6 +214,8 @@ for (const file of htmlFiles) {
 const report = {
   generatedAt: new Date().toISOString(),
   pages: htmlFiles.length,
+  validatedPages: htmlFiles.length - skippedNoindex,
+  skippedNoindex,
   thresholds: { min_width: MIN_W, min_height: MIN_H, allowed_formats: ALLOWED, allowed_video: ALLOWED_VIDEO },
   errors, warnings,
 };
@@ -209,5 +234,5 @@ if (errors.length) {
 }
 
 console.log(
-  `[seo-images] OK — ${htmlFiles.length} page(s) validated (min ${MIN_W}x${MIN_H}, formats: ${ALLOWED.join(",")})`,
+  `[seo-images] OK — ${htmlFiles.length - skippedNoindex} page(s) validated, ${skippedNoindex} noindex excluded (min ${MIN_W}x${MIN_H}, formats: ${ALLOWED.join(",")})`,
 );

@@ -1,3 +1,9 @@
+## 27/12/2026 — Publicação: postbuild SEO
+
+- Feito: corrigida exigência indevida de metadados Discover no HTML explicitamente noindex do cardápio incorporado Açaí Cremoso. Parser aceita atributos sem aspas e em ordem variável; páginas indexáveis mantêm exigências. Imagens locais Nitro resolvidas em dist/client, além de dist.
+- Caminhos conferidos por leitura: componente incorporador, HTML do cardápio, build/build:dev/postbuild/seo:images, workflows de build e validadores de canonical/privacidade. Todos os comandos SEO usam o mesmo script; privacidade continua inspecionando HTML independentemente de noindex. Nenhuma configuração, permissão, mídia, contato ou dado alterado.
+- Validado: cinco testes de regressão PASS, inclusive HTML real e reprovação de imagem local pequena; suíte completa 1695 PASS/0 FAIL; build-errors.log com build OK após a correção. Sem bypass. Publicação em produção não executada.
+
 ## 27/12/2026 — Project monitoring: cidade nos funis
 
 - Achado 47f869cf-4d61-5907-adc3-41e34f783040 confirmado no código atual e reproduzido sem persistência: perguntas legadas sem UF eram rejeitadas antes do INSERT. Exemplos drywall/eletro não estão no banco atual, mas cinco outros funis publicados possuem pergunta de cidade sem UF.

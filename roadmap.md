@@ -1,5 +1,9 @@
 # Roadmap
 
+## 27/12/2026 — Publicação: validador de imagens SEO
+- [x] Validador respeita noindex explícito do cardápio incorporado; páginas indexáveis continuam exigindo metadados e imagens. Resolução local cobre dist/client e dist.
+- [x] Cinco testes de regressão PASS (incluindo HTML real e imagem pequena rejeitada); suíte completa 1695 PASS/0 FAIL; compilação automática OK. Sem bypass ou publicação nesta rodada.
+
 ## 27/12/2026 — Project monitoring: cidade nos funis
 - [x] Exigência de UF limitada a perguntas combinadas ou com campo de estado correspondente; respostas legadas preservadas sem atribuir município verificado.
 - [x] 52 testes focais PASS, handler real isolado com cinco respostas legadas, preview /f/funnel-common com edição/retorno/avanço sem envio real; compilação automática OK. Correção preparada para Git, publicação não executada.

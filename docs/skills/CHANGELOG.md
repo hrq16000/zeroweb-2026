@@ -1,3 +1,9 @@
+## 2026-12-27 — Correção do postbuild SEO
+
+- Escopo: bugfix do validador, sem mudança de página, imagem ou configuração de indexação. Stack: 0web-skill-router, stack-tanstack-start e descoberta local 0web-skill-discovery; mídia/design/marketplaces externos rejeitados por não serem necessários.
+- Regra: exigências Discover aplicam-se a HTML indexável, não a documentos explicitamente noindex. Cardápio Açaí Cremoso incorporado conferido; build, build:dev, seo:images e workflows compartilham o mesmo validador. Canonical e controles de privacidade mantidos separados e inalterados.
+- Evidência: diagnóstico de produção e HTML real lidos; cinco regressões PASS; suíte 1695 PASS/0 FAIL; compilação automática OK. Imagens em dist/client agora verificadas localmente; nenhuma variável de bypass usada. Publicação não executada.
+
 ## 2026-12-27 — Correção de cidade nos funis
 
 - Escopo: bugfix de validação compartilhada, sem UI/redesign. Skills aplicadas: 0web-skill-router, stack-tanstack-start, stack-tanstack-start-cloud, lead-capture-forms, cloud-database-access e browser-testing. Design/discovery externo e alteração de notificações rejeitados por não pertencerem à correção.
