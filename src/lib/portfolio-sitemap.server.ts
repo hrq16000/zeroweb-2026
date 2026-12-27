@@ -1,3 +1,4 @@
+import { alarmamSitemap } from "@/components/alarmam/project.server";
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import { PORTFOLIO_PROTOTYPES } from "@/lib/portfolio-site-registry";
 import type { SitemapEntry } from "@/lib/sitemap-utils";
@@ -87,6 +88,7 @@ export function buildApprovedPortfolioEntries(
 
   return [
     { path: "/portfolio", changefreq: "daily", priority: "1.0" },
+    ...alarmamSitemap(),
     { path: "/portfolio-em", changefreq: "weekly", priority: "0.8" },
     // Conceito editorial existente com canonical próprio e sem rota comercial duplicada.
     { path: "/portfolio-preview/leticia-reiche", changefreq: "monthly", priority: "0.5" },
