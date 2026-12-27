@@ -6,9 +6,9 @@ const field = (max: number) => z.string().trim().min(2).max(max);
 const tag = z.string().trim().max(255).nullish();
 const submission = z.object({
   name: field(100),
-  company: field(140),
-  city: field(100),
-  segment: field(100),
+  company: z.string().trim().max(140).default(""),
+  city: z.string().trim().max(100).default(""),
+  segment: z.string().trim().max(100).default(""),
   services: field(600),
   message: z.string().trim().max(1200),
   email: z.union([z.literal(""), z.string().email().max(254)]),
@@ -84,20 +84,17 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           ? new Response(null, { status: 303, headers: { Location: "/site-profissional/obrigado", "Cache-Control": "no-store" } })
           : Response.json(body, { status });
         try {
-          const {
-            resolveGeoIntelligenceMunicipality,
-            searchGeoIntelligenceMunicipalityOptions,
-          } = await import("@/lib/geo-intelligence-location.server");
-          const { findUnambiguousGeoIntelligenceSelection } =
-            await import("@/lib/geo-intelligence-location");
-          const place = parseGeoIntelligenceLocationQuery(city);
-          const geo = place.state
-            ? await resolveGeoIntelligenceMunicipality(place.city, place.state)
-            : findUnambiguousGeoIntelligenceSelection(
-                city,
-                await searchGeoIntelligenceMunicipalityOptions(city),
-              );
-          if (!geo) return fail(422, "city");
+          let geo: { city: string; state: string; id: number } | null = null;
+          if (city) {
+            const { resolveGeoIntelligenceMunicipality, searchGeoIntelligenceMunicipalityOptions } =
+              await import("@/lib/geo-intelligence-location.server");
+            const { findUnambiguousGeoIntelligenceSelection } = await import("@/lib/geo-intelligence-location");
+            const place = parseGeoIntelligenceLocationQuery(city);
+            geo = place.state
+              ? await resolveGeoIntelligenceMunicipality(place.city, place.state)
+              : findUnambiguousGeoIntelligenceSelection(city, await searchGeoIntelligenceMunicipalityOptions(city));
+            if (!geo) return fail(422, "city");
+          }
           const { supabaseAdmin } =
             await import("@/integrations/supabase/client.server");
           const { data, error } = await supabaseAdmin
@@ -107,7 +104,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               landing_page: "/site-profissional",
               status: "novo",
               name,
-              company,
+              company: company || null,
               phone,
               email: email || null,
               utm_source,
@@ -115,7 +112,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               utm_campaign,
               gclid,
               fbclid,
-              notes: [geo.city + "/" + geo.state, segment, services, message]
+              notes: [geo ? geo.city + "/" + geo.state : "", segment, services, message]
                 .filter(Boolean)
                 .join("\n"),
               payload_json: {
@@ -128,9 +125,9 @@ export const Route = createFileRoute("/api/public/site-profissional")({
                 utm_campaign,
                 gclid,
                 fbclid,
-                city: geo.city,
-                state: geo.state,
-                ibge: geo.id,
+                city: geo?.city ?? null,
+                state: geo?.state ?? null,
+                ibge: geo?.id ?? null,
                 segment,
                 services,
                 message,
