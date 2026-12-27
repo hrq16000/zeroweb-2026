@@ -34,7 +34,9 @@ describe("Site Profissional / campanha — estúdio de projetos", () => {
     expect(route).toContain('name: "twitter:image"');
     expect(route).toContain('"@type": "FAQPage"');
     expect(route).toContain("faq.map(");
-    const og = await sharp("public/images/site-profissional/0web-site-profissional.jpg").metadata();
+    const og = await sharp(
+      "public/images/site-profissional/0web-site-profissional-brasil.jpg",
+    ).metadata();
     expect(og.width).toBe(1200);
     expect(og.height).toBe(630);
   });
@@ -56,10 +58,9 @@ describe("Site Profissional / campanha — estúdio de projetos", () => {
   });
 });
 
-
 test("a página de aquisição entra no Lighthouse global sem flexibilizar os budgets", () => {
   const config = readFileSync(".lighthouserc.cjs", "utf8");
-  expect(config).toContain('`${TARGET_URL}/site-profissional`');
+  expect(config).toContain("`${TARGET_URL}/site-profissional`");
   expect(config).toContain('"categories:performance": ["error", { minScore: 0.9 }]');
   expect(config).toContain('"largest-contentful-paint": ["error", { maxNumericValue: 2500 }]');
   expect(config).toContain('"total-blocking-time": ["error", { maxNumericValue: 200 }]');

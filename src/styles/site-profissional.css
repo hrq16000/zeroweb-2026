@@ -910,7 +910,7 @@ body:has(.sp99) {
   align-items: center;
   gap: 12px;
 }
-.sp-quick :is(.sp-whats, .sp-top) {
+.sp-quick :is(.sp-diagnostic, .sp-top) {
   color: white;
   width: 54px;
   height: 54px;
@@ -924,22 +924,16 @@ body:has(.sp99) {
 .sp-quick .sp-top {
   background: #122346;
 }
-.sp-quick .sp-whats {
-  background: linear-gradient(150deg, #14c965, #00854d);
+.sp-quick .sp-diagnostic {
+  background: linear-gradient(150deg, #234caa, #10316f);
 }
-.sp-whats span {
+.sp-diagnostic span {
   display: grid;
   place-items: center;
-  border: 2px solid;
-  border-radius: 50% 50% 50% 2px;
-  transform: rotate(-9deg);
   width: 29px;
   height: 29px;
 }
-.sp-whats svg {
-  transform: rotate(9deg);
-}
-.sp-quick :is(.sp-whats, .sp-top):hover {
+.sp-quick :is(.sp-diagnostic, .sp-top):hover {
   transform: translateY(-3px);
 }
 .sp99:has(dialog[open]) .sp-quick,
@@ -1128,7 +1122,7 @@ body:has([role="dialog"][data-state="open"]) .sp-quick {
     left: 12px;
     justify-content: center;
   }
-  .sp-quick :is(.sp-whats, .sp-top) {
+  .sp-quick :is(.sp-diagnostic, .sp-top) {
     width: 49px;
     height: 49px;
     flex: none;
@@ -1998,5 +1992,76 @@ body:has(.sp-dialog[open]) {
   }
   .sp-stage-orbit:after {
     display: none;
+  }
+}
+
+/* National campaign: readable editorial SEO, with no generic city doorway pages. */
+.sp99 .sp-national {
+  display: grid;
+  gap: clamp(30px, 4vw, 55px);
+}
+.sp-national-intro,
+.sp-national-search {
+  display: grid;
+  gap: 24px;
+}
+.sp-national-intro h2 {
+  max-width: 15ch;
+}
+.sp-national-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.sp99 .sp-national-grid article {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 32px);
+  background: #0b1428;
+}
+.sp-national-grid article > span {
+  color: var(--sky);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.sp99 .sp-national :is(h3) {
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.sp-national p {
+  color: var(--soft);
+  max-width: 68ch;
+}
+.sp-national-grid article > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: auto;
+}
+.sp-national-search {
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 100% 20%, #122d7055, transparent 60%), #0b1428;
+}
+.sp-national-search .sp-action {
+  margin-top: 16px;
+}
+@media (min-width: 800px) {
+  .sp-national-intro {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+  }
+  .sp-national-search {
+    grid-template-columns: 1.4fr 1fr;
   }
 }

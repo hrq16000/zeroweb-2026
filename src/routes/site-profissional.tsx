@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, lazy, Suspense, type MouseEvent } from "re
 import {
   ArrowDown,
   ArrowUp,
-  Phone,
+  ClipboardList,
   ArrowUpRight,
   Check,
   Plus,
@@ -27,9 +27,9 @@ const SiteQuiz = lazy(() =>
   })),
 );
 const url = absUrl("/site-profissional");
-const title = "Criação de sites em Curitiba e SJP | R$ 99,99/mês | 0WEB";
+const title = "Criação de Sites no Brasil | R$ 99,99/mês | 0WEB";
 const description =
-  "Criação de sites em Curitiba e São José dos Pinhais (SJP) por R$ 99,99/mês. Hospedagem, suporte e SEO local incluídos. Peça seu diagnóstico gratuito.";
+  "Criação de site profissional a partir de R$ 99,99/mês, com atendimento online em todo o Brasil. Hospedagem, suporte e SEO para sua cidade. Prévia gratuita.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -45,18 +45,21 @@ export const Route = createFileRoute("/site-profissional")({
       { property: "og:url", content: url },
       {
         property: "og:image",
-        content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
+        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
       },
       { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Site Profissional 0WEB, a partir de R$ 99,99 por mês" },
+      {
+        property: "og:image:alt",
+        content: "Site Profissional 0WEB para todo o Brasil, a partir de R$ 99,99 por mês",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       {
         name: "twitter:image",
-        content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
+        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
       },
     ],
     scripts: [
@@ -65,10 +68,12 @@ export const Route = createFileRoute("/site-profissional")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "Site Profissional",
+          name: "Criação de sites profissionais",
+          serviceType: "Criação de sites institucionais responsivos com SEO",
+          description,
           url,
           provider: { "@type": "Organization", name: "0WEB", url: absUrl("/") },
-          areaServed: ["Curitiba", "São José dos Pinhais"],
+          areaServed: { "@type": "Country", name: "Brasil" },
           offers: {
             "@type": "Offer",
             url,
@@ -99,6 +104,26 @@ export const Route = createFileRoute("/site-profissional")({
 });
 
 const faq = [
+  [
+    "A 0WEB cria sites para empresas de qualquer cidade do Brasil?",
+    "Sim. Nossa base é Curitiba e São José dos Pinhais, no Paraná, mas todo o atendimento é online. Você pode solicitar seu site profissional de qualquer município brasileiro, sem precisar de uma visita presencial.",
+  ],
+  [
+    "Quanto custa criar um site profissional para uma pequena empresa?",
+    "O plano mensal começa em R$ 99,99/mês, sem taxa de instalação. Inclui site institucional responsivo, hospedagem, suporte, SEO nos títulos e textos e uma alteração por semana, sem acúmulo. Recursos adicionais são avaliados à parte.",
+  ],
+  [
+    "Como funciona o SEO do site para aparecer na minha cidade?",
+    "No diagnóstico, identificamos seu município, seus serviços e sua área de atuação. Os títulos e textos combinam pesquisas de orçamento, nomes dos serviços e termos que seus clientes realmente procuram na sua cidade. A indexação e a posição são decididas pelos buscadores.",
+  ],
+  [
+    "Já tenho Instagram ou Facebook. Preciso de um site para minha empresa?",
+    "Um site próprio concentra serviços, informações, fotos e formas de solicitar orçamento em um endereço que pode ser divulgado nas redes sociais ou encontrado em buscas. Ele complementa suas redes; não é necessário abandoná-las.",
+  ],
+  [
+    "Posso usar o site como página de destino de anúncios no Google ou Facebook?",
+    "Sim, a página pode receber o visitante de uma campanha e apresentar sua oferta. Gestão de anúncios e recursos adicionais não fazem parte do plano mensal de site; avaliamos essas necessidades no diagnóstico.",
+  ],
   [
     "E se eu não gostar do layout?",
     "Você vê uma prévia gratuita antes de contratar. Se não gostar, pode desistir sem pagar pela prévia.",
@@ -294,14 +319,14 @@ function Campaign() {
           <section className="sp-hero">
             <div className="sp-copy">
               <small>
-                <MapPin size={15} /> Curitiba e São José dos Pinhais
+                <MapPin size={15} /> Atendimento online em todo o Brasil
               </small>
               <h1>
-                Mais clientes. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
+                Seu site profissional. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Seu site profissional com hospedagem, suporte e SEO local — a partir de{" "}
+                  Criação de sites com hospedagem, suporte e SEO para sua cidade, a partir de{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
@@ -350,7 +375,7 @@ function Campaign() {
                   [
                     Search,
                     "Mostre onde você atende",
-                    "Títulos e descrições combinam seus serviços com as cidades atendidas. É a base do SEO local.",
+                    "Títulos, descrições e conteúdo combinam seus serviços com a cidade do cliente e as regiões que sua empresa realmente atende.",
                   ],
                   [
                     Smartphone,
@@ -381,7 +406,7 @@ function Campaign() {
               {[
                 [
                   "Diagnóstico",
-                  "Escolha seu tipo de negócio, objetivo e prioridade em cinco passos guiados.",
+                  "Escolha seu tipo de negócio, objetivo e prioridade. Confirme a cidade sugerida ou selecione outro município brasileiro.",
                 ],
                 ["Prévia", "Veja a proposta visual. Se não gostar, não paga pela prévia."],
                 ["Aprovação", "Revise o conteúdo, combine o prazo e pague por Pix ou cartão."],
@@ -421,7 +446,7 @@ function Campaign() {
                     "Site institucional responsivo",
                     "Hospedagem e suporte",
                     "Backup e entrega dos arquivos ao cancelar",
-                    "SEO local nos títulos e textos",
+                    "SEO para sua cidade nos títulos e textos",
                     "Uma alteração por semana, sem acúmulo",
                   ].map((x) => (
                     <li key={x}>
@@ -438,6 +463,104 @@ function Campaign() {
                   <strong>Fora do plano</strong> <br />
                   Painel administrativo, gestão de anúncios e recursos adicionais.
                 </p>
+              </div>
+            </div>
+          </section>
+          <section
+            className="sp-national"
+            id="criacao-sites-brasil"
+            aria-labelledby="sp-national-title"
+          >
+            <div className="sp-national-intro">
+              <div>
+                <small>Do Paraná para o Brasil</small>
+                <h2 id="sp-national-title">
+                  Criação de sites para empresas <em>na sua cidade.</em>
+                </h2>
+              </div>
+              <div>
+                <p>
+                  Somos a 0WEB, com base em Curitiba e São José dos Pinhais (PR). Criamos sites
+                  profissionais com atendimento 100% online em todos os 26 estados e no Distrito
+                  Federal. Da capital ao interior, o diagnóstico identifica a cidade do seu negócio
+                  e adapta o conteúdo à sua realidade.
+                </p>
+                <p>
+                  Se você procura uma agência de criação de sites para pequenas empresas, um site
+                  institucional com hospedagem e suporte mensal ou quer renovar uma página que não
+                  apresenta bem o seu trabalho, comece pelo diagnóstico gratuito.
+                </p>
+              </div>
+            </div>
+            <div className="sp-national-grid">
+              <article>
+                <span>01 / COMÉRCIO</span>
+                <h3>Site para lojas e negócios locais</h3>
+                <p>
+                  Apresente produtos, categorias, localização e horários. Uma vitrine digital
+                  própria facilita a descoberta da loja por quem pesquisa na região.
+                </p>
+                <a href="/sites/comercios">
+                  Sites para comércios <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>02 / SERVIÇOS</span>
+                <h3>Site para profissionais e prestadores de serviços</h3>
+                <p>
+                  Mostre especialidades, áreas de atendimento e trabalhos realizados para quem
+                  procura um profissional e quer solicitar um orçamento.
+                </p>
+                <a href="/sites/prestadores-de-servicos">
+                  Sites para prestadores <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>03 / ALIMENTAÇÃO</span>
+                <h3>Site para restaurantes e estabelecimentos de alimentação</h3>
+                <p>
+                  Organize a apresentação do cardápio, ambiente e endereço. Quem visita pelo celular
+                  encontra informações para decidir onde comer.
+                </p>
+                <a href="/sites/restaurantes">
+                  Sites para restaurantes <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>04 / PRESENÇA DIGITAL</span>
+                <h3>Site institucional para empresas</h3>
+                <p>
+                  Concentre a história, serviços, diferenciais e contato em um endereço próprio.
+                  Ideal para empresas que precisam de uma apresentação profissional para clientes.
+                </p>
+                <a href="/portfolio">
+                  Conheça projetos reais <ArrowUpRight size={16} />
+                </a>
+              </article>
+            </div>
+            <div className="sp-national-search">
+              <div>
+                <h3>SEO para sua cidade: seja encontrado por quem procura o que você oferece.</h3>
+                <p>
+                  Uma busca curta como “site para empresa” é diferente de uma busca específica como
+                  “criação de site profissional mensal com hospedagem para pequena empresa”. Na
+                  construção do seu site, aplicamos essa mesma lógica aos seus serviços: termos
+                  curtos, perguntas detalhadas e a localização real de atendimento.
+                </p>
+                <p>
+                  Se você atende presencialmente, o conteúdo pode destacar seu município e regiões
+                  próximas. Se atende online, pode descrever a cobertura regional ou nacional sem
+                  fingir endereços em outras cidades. A 0WEB prepara títulos e conteúdo para busca;
+                  a posição e a indexação dependem do buscador.
+                </p>
+              </div>
+              <div>
+                <h3>Quero criar um site profissional sem taxa de instalação.</h3>
+                <p>
+                  Conheça o plano a partir de R$ 99,99/mês, veja a prévia antes de contratar e
+                  solicite um diagnóstico com a localização do seu negócio.
+                </p>
+                {action}
               </div>
             </div>
           </section>
@@ -506,14 +629,14 @@ function Campaign() {
           )}
           <a
             href={nativeAction}
-            className="sp-whats"
+            className="sp-diagnostic"
             aria-haspopup="dialog"
-            aria-label="WhatsApp — abrir diagnóstico"
+            aria-label="Iniciar diagnóstico gratuito"
             title="Iniciar diagnóstico gratuito"
             onClick={openRequest}
           >
             <span aria-hidden="true">
-              <Phone size={16} fill="currentColor" />
+              <ClipboardList size={24} />
             </span>
           </a>
         </nav>
