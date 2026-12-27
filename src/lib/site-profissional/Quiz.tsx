@@ -1,4 +1,9 @@
 import { siteProfessionalAttribution } from "./attribution";
+import {
+  rememberSiteProfessionalConfirmation,
+  rememberWhatsAppHandoff,
+  safeWhatsAppHandoff,
+} from "./whatsapp-handoff";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -11,7 +16,7 @@ import {
 } from "lucide-react";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { getAttributionPayload } from "@/lib/site-config";
-import { trackConversion } from "@/lib/analytics";
+import { getConsent, trackConversion } from "@/lib/analytics";
 import {
   GEO_INTELLIGENCE_UFS,
   suggestGeoIntelligenceMunicipalities,
@@ -143,7 +148,7 @@ function mask(value: string) {
   return "(" + n.slice(0, 2) + ") " + n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2");
 }
 
-export function SiteQuiz({ action }: { action: string }) {
+export function SiteQuiz({ action, initialName = "" }: { action: string; initialName?: string }) {
   const [step, setStep] = useState(1);
   const [need, setNeed] = useState("");
   const [segment, setSegment] = useState("");
@@ -154,13 +159,16 @@ export function SiteQuiz({ action }: { action: string }) {
   const [locating, setLocating] = useState(false);
   const [cities, setCities] = useState<Place[]>(starterCities);
   const [offline, setOffline] = useState(false);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const title = useRef<HTMLHeadingElement>(null);
   const version = useRef(0);
   const attempted = useRef(false);
+  useEffect(() => {
+    if (initialName) setName(initialName);
+  }, [initialName]);
   const geo = useGeoLocation();
   const shared = useRef(geo.location);
   shared.current = geo.location;
@@ -267,6 +275,20 @@ export function SiteQuiz({ action }: { action: string }) {
     }
     setBusy(true);
     setError("");
+    // Reserve the WhatsApp tab during the actual submit gesture. After awaiting
+    // the server, a new popup would be blocked by many mobile browsers.
+    let whatsappTab: Window | null = null;
+    try {
+      whatsappTab = window.open("about:blank", "_blank");
+      if (whatsappTab) {
+        whatsappTab.opener = null;
+        whatsappTab.document.title = "0WEB · Preparando seu WhatsApp";
+        whatsappTab.document.body.textContent = "Aguarde a confirmação do seu pedido…";
+      }
+    } catch {
+      whatsappTab?.close();
+      whatsappTab = null;
+    }
     try {
       const attribution = siteProfessionalAttribution(getAttributionPayload());
       const response = await fetch("/api/public/site-profissional", {
@@ -280,6 +302,7 @@ export function SiteQuiz({ action }: { action: string }) {
       });
       const result = response.ok ? await response.json() : null;
       if (!result?.ok) {
+        whatsappTab?.close();
         if (response.status === 422) {
           move(3);
           change();
@@ -295,13 +318,57 @@ export function SiteQuiz({ action }: { action: string }) {
         return;
       }
       try {
-        if (result.created === true)
-          trackConversion("generate_lead", { source: "site-profissional" });
+        if (result.created === true) {
+          trackConversion("generate_lead", {
+            source: "site-profissional",
+            meta_event_name: "Lead",
+          });
+          const consent = getConsent();
+          const pixel = window as unknown as {
+            fbq?: (...args: unknown[]) => void;
+            google_tag_manager?: unknown;
+          };
+          // GTM receives generate_lead; do not emit a second browser pixel when GTM owns tags.
+          if (
+            consent.ad_storage === "granted" &&
+            !pixel.google_tag_manager &&
+            typeof pixel.fbq === "function"
+          ) {
+            pixel.fbq("track", "Lead", { source: "site-profissional" });
+          }
+        }
       } catch {
         /* optional */
       }
+      try {
+        rememberSiteProfessionalConfirmation(window.sessionStorage);
+      } catch {
+        /* optional */
+      }
+      const whatsappUrl = safeWhatsAppHandoff(result.whatsappPath);
+      if (whatsappUrl) {
+        try {
+          rememberWhatsAppHandoff(window.sessionStorage, whatsappUrl);
+        } catch {
+          /* optional */
+        }
+        if (whatsappTab && !whatsappTab.closed) {
+          try {
+            whatsappTab.location.replace(new URL(whatsappUrl, window.location.origin).href);
+            window.location.assign("/site-profissional/obrigado");
+            return;
+          } catch {
+            whatsappTab.close();
+          }
+        }
+        // Popup blocked or closed: direct same-tab navigation, never another questionnaire.
+        window.location.assign(whatsappUrl);
+        return;
+      }
+      whatsappTab?.close();
       window.location.assign("/site-profissional/obrigado");
     } catch {
+      whatsappTab?.close();
       setError("Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.");
       setBusy(false);
     }
@@ -310,8 +377,14 @@ export function SiteQuiz({ action }: { action: string }) {
     <form className="sp-quiz" method="post" action={action} onSubmit={submit} aria-busy={busy}>
       <small>Diagnóstico gratuito</small>
       <div className="sp-steps">
-        <progress value={step} max={5} aria-label="Progresso do diagnóstico" />
-        <span aria-live="polite">Passo {step} de 5</span>
+        <progress
+          value={initialName ? step + 1 : step}
+          max={initialName ? 6 : 5}
+          aria-label="Progresso do diagnóstico"
+        />
+        <span aria-live="polite">
+          Passo {initialName ? step + 1 : step} de {initialName ? 6 : 5}
+        </span>
       </div>
       <h2 id="sp-dialog-title" ref={title} tabIndex={-1}>
         {other && step === 2 ? "Qual destas áreas combina com seu negócio?" : questions[step - 1]}
@@ -464,11 +537,12 @@ export function SiteQuiz({ action }: { action: string }) {
             />
           </label>
           <p>
-            A 0WEB usará estes dados para responder ao seu pedido.{" "}
+            A 0WEB usará estes dados para responder ao seu pedido. Após registrar, abriremos o
+            WhatsApp com o resumo para você confirmar o envio.{" "}
             <a href="/politica-privacidade">Política de privacidade</a>
           </p>
           <button className="sp-action" type="submit" disabled={busy}>
-            {busy ? "Enviando…" : "Receber diagnóstico"}
+            {busy ? "Enviando…" : "Enviar e abrir WhatsApp"}
             {busy ? <LoaderCircle className="animate-spin" /> : <ArrowRight size={18} />}
           </button>
         </>

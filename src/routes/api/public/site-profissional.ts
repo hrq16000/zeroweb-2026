@@ -30,8 +30,7 @@ function limited(request: Request) {
   if (!ip) return false;
   const now = Date.now();
   if (attempts.size > 5000)
-    for (const [key, value] of attempts)
-      if (value.until <= now) attempts.delete(key);
+    for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
   const entry = attempts.get(ip);
   if (!entry || entry.until <= now) {
     if (attempts.size >= 5000) return true;
@@ -44,15 +43,18 @@ function limited(request: Request) {
 export const Route = createFileRoute("/api/public/site-profissional")({
   server: {
     handlers: {
-      GET: async ({ request }) =>
-        (await import("@/lib/site-profissional/native.server")).nativeStep(
-          request,
-        ),
+      GET: async ({ request }) => {
+        const handoff = new URL(request.url).searchParams.get("handoff");
+        if (handoff !== null)
+          return (
+            await import("@/lib/site-profissional/whatsapp-handoff.server")
+          ).redeemSiteProfessionalWhatsApp(handoff);
+        return (await import("@/lib/site-profissional/native.server")).nativeStep(request);
+      },
       POST: async ({ request }) => {
         const native =
-          request.headers
-            .get("content-type")
-            ?.startsWith("application/x-www-form-urlencoded") ?? false;
+          request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") ??
+          false;
         const fail = (status: number, error: string) =>
           native
             ? new Response(
@@ -79,22 +81,19 @@ export const Route = createFileRoute("/api/public/site-profissional")({
         if (
           !sameOrigin ||
           request.headers.get("sec-fetch-site") === "cross-site" ||
-          (!native &&
-            !request.headers
-              .get("content-type")
-              ?.startsWith("application/json"))
+          (!native && !request.headers.get("content-type")?.startsWith("application/json"))
         )
           return fail(403, "origin");
-        if (Number(request.headers.get("content-length")) > 16384)
-          return fail(413, "size");
+        if (Number(request.headers.get("content-length")) > 16384) return fail(413, "size");
         const form = native ? await request.formData().catch(() => null) : null;
         if (form?.has("_wizard")) {
           const fields = Object.fromEntries(
             Array.from(form, ([key, value]) => [key, String(value)]),
           );
-          return (
-            await import("@/lib/site-profissional/native.server")
-          ).nativeStep(request, fields);
+          return (await import("@/lib/site-profissional/native.server")).nativeStep(
+            request,
+            fields,
+          );
         }
         if (limited(request)) return fail(429, "rate");
         const raw = form
@@ -103,9 +102,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               phone: String(form.get("phone") ?? "")
                 .replace(/\D/g, "")
                 .replace(/^55(?=\d{10,11}$)/, ""),
-              ...siteProfessionalAttribution(
-                Object.fromEntries(new URL(request.url).searchParams),
-              ),
+              ...siteProfessionalAttribution(Object.fromEntries(new URL(request.url).searchParams)),
             }
           : await request.json().catch(() => null);
         const parsed = submission.safeParse(raw);
@@ -126,19 +123,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           gclid,
           fbclid,
         } = parsed.data;
-        const success = (body: object, status = 200) =>
-          native
-            ? new Response(null, {
-                status: 303,
-                headers: {
-                  Location: "/site-profissional/obrigado",
-                  "Cache-Control": "no-store",
-                },
-              })
-            : Response.json(body, { status });
         try {
-          if (!qualified(services, segment, priority))
-            return fail(422, "choices");
+          if (!qualified(services, segment, priority)) return fail(422, "choices");
           const { byId } = await import("@/lib/site-profissional/catalogue");
           const selected = byId.get(ibge);
           if (!selected || pair(selected) !== city) return fail(422, "city");
@@ -150,8 +136,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           ).catch(() => null);
           if (live && live.id !== ibge) return fail(422, "city");
           const geo = live ?? selected;
-          const { supabaseAdmin } =
-            await import("@/integrations/supabase/client.server");
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data, error } = await supabaseAdmin
             .from("lead_submissions")
             .insert({
@@ -192,17 +177,32 @@ export const Route = createFileRoute("/api/public/site-profissional")({
                 priority,
               },
             })
-            .select("id,created_at,utm_source,utm_medium,utm_campaign,utm_term,utm_content,gclid,fbclid")
+            .select(
+              "id,created_at,utm_source,utm_medium,utm_campaign,utm_term,utm_content,gclid,fbclid",
+            )
             .maybeSingle();
           if (error) {
             console.error("site-profissional: insert", error?.code);
             return fail(503, "storage");
           }
+          // The same validated, recorded request may continue to WhatsApp whether
+          // inserted or deduplicated. Do not create an additional lead or message.
+          const { siteProfessionalSuccess, siteProfessionalWhatsApp } =
+            await import("@/lib/site-profissional/whatsapp-handoff.server");
+          const whatsappPath = siteProfessionalWhatsApp({
+            city: pair(geo),
+            segment,
+            services,
+            priority,
+          });
+          const success = (
+            body: { ok: true; created: boolean; attributed?: boolean },
+            status = 200,
+          ) => siteProfessionalSuccess(native, body, whatsappPath, status);
           // leads_dedup_same_day records the payload on the original lead and returns no new row.
           if (!data) return success({ ok: true, created: false });
           try {
-            const { notifyLead } =
-              await import("@/lib/site-profissional/alert.server");
+            const { notifyLead } = await import("@/lib/site-profissional/alert.server");
             await notifyLead({
               id: data.id,
               created_at: data.created_at,

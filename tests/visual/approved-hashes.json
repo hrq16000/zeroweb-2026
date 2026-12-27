@@ -546,8 +546,8 @@
     }
   },
   "geo-funnel": {
-    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Desktop e tablet possuem duas saídas raster exatas revisadas, com diferenças limitadas à rasterização de textos/bordas; o gate aceita somente esses hashes exatos, sem aumentar tolerância. Em 17/12, revisão das três capturas do funil: logo e contraste preservados, resumo comercial em coluna no desktop e empilhamento em tablet/mobile, sem sobreposição ou corte horizontal. Registrados somente os pixels do artefato revisado; limiar global inalterado.",
-    "reviewedAt": "2026-12-17",
+    "reason": "Capturas GEO revisadas em 1440x900, 768x1024 e 390x844. O resumo comercial permanece visível ao lado do formulário em desktop; tablet/mobile empilham corretamente; logo institucional original preservada em superfície clara de contraste. Desktop e tablet possuem duas saídas raster exatas revisadas, com diferenças limitadas à rasterização de textos/bordas; o gate aceita somente esses hashes exatos, sem aumentar tolerância. Em 17/12, revisão das três capturas do funil: logo e contraste preservados, resumo comercial em coluna no desktop e empilhamento em tablet/mobile, sem sobreposição ou corte horizontal. Registrados somente os pixels do artefato revisado; limiar global inalterado. Em 27/12, captura tablet 768x1024 revisada no artefato da main: logo legível, contraste e hierarquia preservados; navegação e formulário em coluna sem sobreposição ou corte lateral. Adicionada somente a saída exata revisada, sem mudança de limiar.",
+    "reviewedAt": "2026-12-27",
     "evidence": {
       "reviewedRuns": [
         {
@@ -573,6 +573,13 @@
           "artifactId": 17188357905,
           "artifactDigest": "sha256:38b2cf7ec38e372b3f2f9fb5ec64b8609d465e71a91927e72e03df8b6fb8085f",
           "headSha": "d416ac4fac4507472b8f82dd93f9e37c14d24c0d"
+        },
+        {
+          "runId": 52171513347,
+          "artifactId": 18002570058,
+          "artifactDigest": "sha256:c6d562d6f346da47faef95c5e228d64fbd13dff23d3f53d7eab7a574cdfccca0",
+          "headSha": "ae099cac8775dc6d4bbf8d5e2b1f542861b2f1b9",
+          "viewport": "tablet"
         }
       ]
     },
@@ -592,7 +599,8 @@
         "pixelSha256": "8e139cf99df51a6c3e2492327a367742074103866b8e3a826018d684b5d4ccb4",
         "pixelSha256Alternates": [
           "21939e12074de535e24f80fa0fd2060e4d82568a52e70938b8ed792d648e9b62",
-          "9f72a3b00efb0214b3c27ee52d9cc649e4f0402095db87f93ce28dddba467d7b"
+          "9f72a3b00efb0214b3c27ee52d9cc649e4f0402095db87f93ce28dddba467d7b",
+          "d66b87abe8fe0a8dcd874d2f6eb27c6ea960fe6759817b60197a06db069e5df9"
         ]
       },
       "mobile": {
