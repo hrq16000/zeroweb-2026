@@ -117,6 +117,7 @@ const commonUrls =
           `${TARGET_URL}/blog/3-palavras-chatgpt-respostas-inteligentes`,
           `${TARGET_URL}/servicos`,
           `${TARGET_URL}/servicos/criacao-de-sites`,
+          `${TARGET_URL}/site-profissional`,
           `${TARGET_URL}/portfolio`,
         ]
       : [];
