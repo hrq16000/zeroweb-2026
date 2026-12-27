@@ -44,6 +44,9 @@ import { Route as MarketingJuridicoRouteImport } from './routes/marketing-juridi
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as SiteProfissionalRouteImport } from './routes/site-profissional'
+import { Route as SiteProfissionalObrigadoRouteImport } from './routes/site-profissional_.obrigado'
+import { Route as ApiPublicSiteProfissionalRouteImport } from './routes/api/public/site-profissional'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PainelAuditoriasRouteImport } from './routes/painel-auditorias'
 import { Route as PainelCrmRouteImport } from './routes/painel-crm'
@@ -478,6 +481,21 @@ const McpRoute = McpRouteImport.update({
 const ObrigadoRoute = ObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteProfissionalRoute = SiteProfissionalRouteImport.update({
+  id: '/site-profissional',
+  path: '/site-profissional',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteProfissionalObrigadoRoute = SiteProfissionalObrigadoRouteImport.update({
+  id: '/site-profissional_/obrigado',
+  path: '/site-profissional/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSiteProfissionalRoute = ApiPublicSiteProfissionalRouteImport.update({
+  id: '/api/public/site-profissional',
+  path: '/api/public/site-profissional',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelRoute = PainelRouteImport.update({
@@ -1939,6 +1957,9 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
+  '/site-profissional': typeof SiteProfissionalRoute
+  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -2234,6 +2255,9 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
+  '/site-profissional': typeof SiteProfissionalRoute
+  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -2529,6 +2553,9 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
+  '/site-profissional': typeof SiteProfissionalRoute
+  '/site-profissional_/obrigado': typeof SiteProfissionalObrigadoRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -2827,6 +2854,9 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
+    | '/site-profissional'
+    | '/site-profissional/obrigado'
+    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -3122,6 +3152,9 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
+    | '/site-profissional'
+    | '/site-profissional/obrigado'
+    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -3416,6 +3449,9 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
+    | '/site-profissional'
+    | '/site-profissional_/obrigado'
+    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -3714,6 +3750,9 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRoute
   McpRoute: typeof McpRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  SiteProfissionalRoute: typeof SiteProfissionalRoute
+  SiteProfissionalObrigadoRoute: typeof SiteProfissionalObrigadoRoute
+  ApiPublicSiteProfissionalRoute: typeof ApiPublicSiteProfissionalRoute
   PainelRoute: typeof PainelRoute
   PainelAuditoriasRoute: typeof PainelAuditoriasRoute
   PainelCrmRoute: typeof PainelCrmRoute
@@ -4115,6 +4154,27 @@ declare module '@tanstack/react-router' {
       path: '/obrigado'
       fullPath: '/obrigado'
       preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-profissional': {
+      id: '/site-profissional'
+      path: '/site-profissional'
+      fullPath: '/site-profissional'
+      preLoaderRoute: typeof SiteProfissionalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-profissional_/obrigado': {
+      id: '/site-profissional_/obrigado'
+      path: '/site-profissional/obrigado'
+      fullPath: '/site-profissional/obrigado'
+      preLoaderRoute: typeof SiteProfissionalObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/site-profissional': {
+      id: '/api/public/site-profissional'
+      path: '/api/public/site-profissional'
+      fullPath: '/api/public/site-profissional'
+      preLoaderRoute: typeof ApiPublicSiteProfissionalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/painel': {
@@ -6336,6 +6396,9 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRoute,
   McpRoute: McpRoute,
   ObrigadoRoute: ObrigadoRoute,
+  SiteProfissionalRoute: SiteProfissionalRoute,
+  SiteProfissionalObrigadoRoute: SiteProfissionalObrigadoRoute,
+  ApiPublicSiteProfissionalRoute: ApiPublicSiteProfissionalRoute,
   PainelRoute: PainelRoute,
   PainelAuditoriasRoute: PainelAuditoriasRoute,
   PainelCrmRoute: PainelCrmRoute,
