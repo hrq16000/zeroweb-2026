@@ -4,8 +4,8 @@
 // scripts are injected client-side by <AnalyticsBootstrap/>.
 
 export const SITE = {
-  GA4_ID: "G-XXXXXXXXXX",
-  GTM_ID: "GTM-XXXXXXX",
+  GA4_ID: import.meta.env.VITE_GA4_ID || "G-XXXXXXXXXX",
+  GTM_ID: import.meta.env.VITE_GTM_ID || "GTM-XXXXXXX",
   domain: "0web.com.br",
   origin: "https://0web.com.br",
 };
