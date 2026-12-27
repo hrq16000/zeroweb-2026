@@ -21,24 +21,49 @@ const submission = z.object({
   fbclid: tag,
 });
 
+// Best-effort per-instance throttle. A shared edge limiter is needed across replicas.
+const attempts = new Map<string, { count: number; until: number }>();
+function limited(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!ip) return false;
+  const now = Date.now();
+  if (attempts.size > 5000) for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+  const entry = attempts.get(ip);
+  if (!entry || entry.until <= now) {
+    if (attempts.size >= 5000) return true;
+    attempts.set(ip, { count: 1, until: now + 60000 });
+    return false;
+  }
+  return ++entry.count > 12;
+}
+
 export const Route = createFileRoute("/api/public/site-profissional")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const fail = (status: number, error: string) =>
-          Response.json({ error }, { status });
-        if (
-          !request.headers
-            .get("content-type")
-            ?.startsWith("application/json") ||
-          request.headers.get("sec-fetch-site") === "cross-site"
-        )
+        const native = request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") ?? false;
+        const fail = (status: number, error: string) => native
+          ? new Response("Não foi possível enviar o pedido. Volte à página e confira os dados antes de tentar novamente.", { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } })
+          : Response.json({ error }, { status });
+        if (limited(request)) return fail(429, "rate");
+        const origin = request.headers.get("origin");
+        let sameOrigin = true;
+        if (origin) {
+          try { sameOrigin = new URL(origin).host === new URL(request.url).host; }
+          catch { sameOrigin = false; }
+        }
+        if (!sameOrigin || request.headers.get("sec-fetch-site") === "cross-site" ||
+            (!native && !request.headers.get("content-type")?.startsWith("application/json")))
           return fail(403, "origin");
-        if (Number(request.headers.get("content-length")) > 16384)
-          return fail(413, "size");
-        const parsed = submission.safeParse(
-          await request.json().catch(() => null),
-        );
+        if (Number(request.headers.get("content-length")) > 16384) return fail(413, "size");
+        const raw = native
+          ? await request.formData().then(form => ({
+              ...Object.fromEntries(form),
+              phone: String(form.get("phone") ?? "").replace(/\D/g, ""),
+              ...Object.fromEntries(["utm_source","utm_medium","utm_campaign","gclid","fbclid"].map(key => [key, new URL(request.url).searchParams.get(key)])),
+            })).catch(() => null)
+          : await request.json().catch(() => null);
+        const parsed = submission.safeParse(raw);
         if (!parsed.success) return fail(400, "fields");
         const {
           name,
@@ -55,6 +80,9 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           gclid,
           fbclid,
         } = parsed.data;
+        const success = (body: object, status = 200) => native
+          ? new Response(null, { status: 303, headers: { Location: "/site-profissional/obrigado", "Cache-Control": "no-store" } })
+          : Response.json(body, { status });
         try {
           const {
             resolveGeoIntelligenceMunicipality,
@@ -115,15 +143,12 @@ export const Route = createFileRoute("/api/public/site-profissional")({
             return fail(503, "storage");
           }
           // leads_dedup_same_day records the payload on the original lead and returns no new row.
-          if (!data) return Response.json({ ok: true, created: false });
+          if (!data) return success({ ok: true, created: false });
           const attributed =
             data.utm_source === (utm_source ?? null) &&
             data.utm_medium === (utm_medium ?? null) &&
             data.utm_campaign === (utm_campaign ?? null);
-          return Response.json(
-            { ok: true, created: true, attributed },
-            { status: 201 },
-          );
+          return success({ ok: true, created: true, attributed }, 201);
         } catch {
           console.error("site-profissional: serviço indisponível");
           return fail(503, "unavailable");

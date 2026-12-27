@@ -6,6 +6,8 @@ import { getAttributionPayload } from "@/lib/site-config";
 import { trackConversion } from "@/lib/analytics";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
+import { parseCampaignSearch } from "@/lib/site-config";
 import css from "@/styles/site-profissional.css?url";
 
 const url = absUrl("/site-profissional");
@@ -13,6 +15,7 @@ const title = "Seu Site Profissional por R$ 99,99/mês em Curitiba e SJP | 0WEB"
 const description =
   "Site responsivo com hospedagem, suporte e SEO local para Curitiba e São José dos Pinhais. Conheça projetos da 0WEB e solicite seu site por R$ 99,99/mês.";
 export const Route = createFileRoute("/site-profissional")({
+  validateSearch: parseCampaignSearch,
   head: () => ({
     links: [
       { rel: "canonical", href: url },
@@ -142,6 +145,9 @@ function mask(value: string) {
   );
 }
 function LeadForm() {
+  const campaignSearch = Route.useSearch();
+  const nativeQuery = new URLSearchParams();
+  for (const [key, value] of Object.entries(campaignSearch)) if (value != null) nativeQuery.set(key, String(value));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -200,7 +206,7 @@ function LeadForm() {
   return (
     <form
       method="post"
-      action="/api/public/site-profissional"
+      action={"/api/public/site-profissional" + (nativeQuery.size ? "?" + nativeQuery.toString() : "")}
       onSubmit={submit}
       aria-busy={busy}
     >
@@ -293,6 +299,7 @@ function LeadForm() {
 function Campaign() {
   return (
     <div className="sp99">
+      <ConsentBanner />
       <header>
         <img src="/0web-logo.webp" width="142" height="44" alt="0WEB" />
         <a href="#projetos">
