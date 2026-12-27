@@ -1,3 +1,4 @@
+import { siteProfessionalLandingAction } from "./attribution";
 import {
   GEO_INTELLIGENCE_UFS,
   parseVercelGeoIntelligenceHint,
@@ -133,6 +134,9 @@ export function nativeStep(
         ) +
         "</form>"
       : "";
+  const landingHref = siteProfessionalLandingAction(
+    Object.fromEntries(new URL(request.url).searchParams),
+  ).replaceAll("&", "&amp;");
   const title = more
     ? "Qual destas áreas combina com seu negócio?"
     : questions[step - 1];
@@ -140,7 +144,7 @@ export function nativeStep(
     `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 0WEB</title>
  <style>*{box-sizing:border-box}body{font:17px/1.45 system-ui;color:#f8fbff;background:#081024;margin:0 auto;max-width:520px;padding:6vh 20px}form,label{display:grid;gap:12px;min-width:0}h1{font-size:30px;line-height:1.1}button,input,select{font:inherit;color:inherit;text-align:left;border:1px solid #6183b7;border-radius:14px;padding:14px;background:#132449;max-width:100%;min-width:0}button{cursor:pointer}button:hover,button:focus{background:#234688}form+form{margin:16px 0}a,small{color:#73deff}progress{display:block;width:100%;margin-top:10px;accent-color:#70e9ff}</style>
  <body><main><small>0WEB · Diagnóstico gratuito · Passo ${step} de 5</small><progress max="5" value="${step}" aria-label="Progresso"></progress><h1>${title}</h1>
- <form method="post">${body}</form>${previous}<a href="/site-profissional">Voltar à página</a></main></body></html>`,
+ <form method="post">${body}</form>${previous}<a href="${landingHref}">Voltar à página</a></main></body></html>`,
     {
       headers: {
         "Content-Type": "text/html; charset=utf-8",

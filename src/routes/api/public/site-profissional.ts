@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { pair, qualified } from "@/lib/site-profissional/choices";
+import { siteProfessionalAttribution } from "@/lib/site-profissional/attribution";
 
 const field = (max: number) => z.string().trim().min(2).max(max);
 const tag = z.string().trim().max(255).nullish();
@@ -16,6 +17,8 @@ const submission = z.object({
   utm_source: tag,
   utm_medium: tag,
   utm_campaign: tag,
+  utm_term: tag,
+  utm_content: tag,
   gclid: tag,
   fbclid: tag,
 });
@@ -100,17 +103,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               phone: String(form.get("phone") ?? "")
                 .replace(/\D/g, "")
                 .replace(/^55(?=\d{10,11}$)/, ""),
-              ...Object.fromEntries(
-                [
-                  "utm_source",
-                  "utm_medium",
-                  "utm_campaign",
-                  "gclid",
-                  "fbclid",
-                ].map((key) => [
-                  key,
-                  new URL(request.url).searchParams.get(key),
-                ]),
+              ...siteProfessionalAttribution(
+                Object.fromEntries(new URL(request.url).searchParams),
               ),
             }
           : await request.json().catch(() => null);
@@ -127,6 +121,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           utm_source,
           utm_medium,
           utm_campaign,
+          utm_term,
+          utm_content,
           gclid,
           fbclid,
         } = parsed.data;
@@ -167,6 +163,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               utm_source,
               utm_medium,
               utm_campaign,
+              utm_term,
+              utm_content,
               gclid,
               fbclid,
               notes: [
@@ -181,6 +179,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
                 utm_source,
                 utm_medium,
                 utm_campaign,
+                utm_term,
+                utm_content,
                 gclid,
                 fbclid,
                 city: geo.city,
@@ -192,7 +192,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
                 priority,
               },
             })
-            .select("id,created_at,utm_source,utm_medium,utm_campaign")
+            .select("id,created_at,utm_source,utm_medium,utm_campaign,utm_term,utm_content,gclid,fbclid")
             .maybeSingle();
           if (error) {
             console.error("site-profissional: insert", error?.code);
@@ -222,7 +222,11 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           const attributed =
             data.utm_source === (utm_source ?? null) &&
             data.utm_medium === (utm_medium ?? null) &&
-            data.utm_campaign === (utm_campaign ?? null);
+            data.utm_campaign === (utm_campaign ?? null) &&
+            data.utm_term === (utm_term ?? null) &&
+            data.utm_content === (utm_content ?? null) &&
+            data.gclid === (gclid ?? null) &&
+            data.fbclid === (fbclid ?? null);
           return success({ ok: true, created: true, attributed }, 201);
         } catch {
           console.error("site-profissional: serviço indisponível");

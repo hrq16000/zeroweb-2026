@@ -24,6 +24,7 @@ import {
 import { absUrl } from "@/lib/seo";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
+import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
 
 import css from "@/styles/site-profissional.css?url";
 
@@ -214,21 +215,7 @@ function CampaignPortrait() {
 function Campaign() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [started, setStarted] = useState(false);
-  const query = new URLSearchParams();
-  const search = Route.useSearch();
-  for (const key of [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "gclid",
-    "fbclid",
-  ] as const) {
-    const value = search[key];
-    if (value) query.set(key, String(value));
-  }
-  const nativeAction =
-    "/api/public/site-profissional" +
-    (query.size ? "?" + query.toString() : "");
+  const nativeAction = siteProfessionalNativeAction(Route.useSearch());
   const [sticky, setSticky] = useState(false);
   useEffect(() => {
     const anchor = document.getElementById("sp-start");

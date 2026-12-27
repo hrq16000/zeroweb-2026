@@ -1,3 +1,4 @@
+import { siteProfessionalAttribution } from "./attribution";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -19,6 +20,11 @@ import {
 } from "@/lib/geo-intelligence-location";
 import { needs, primary, extra, priorities, questions, pair } from "./choices";
 import { deviceCity, networkCity } from "./detect";
+import {
+  availableSharedMunicipality,
+  confirmedSharedMunicipality,
+  type CampaignMunicipalitySelection as Selection,
+} from "./selection";
 
 const nearby: Place[] = [
   { id: 4106902, city: "Curitiba", state: "PR" },
@@ -28,7 +34,6 @@ const nearby: Place[] = [
   { id: 4101804, city: "Araucária", state: "PR" },
   { id: 4100400, city: "Almirante Tamandaré", state: "PR" },
 ];
-type Selection = Place & { source: "manual" | "gps" | "ip" };
 function Picker({
   cities,
   onSelect,
@@ -208,21 +213,27 @@ export function SiteQuiz({ action }: { action: string }) {
     const ticket = ++version.current;
     setLocating(true);
     setAdjust(false);
-    const preset = shared.current;
-    const usePreset = !force && preset && preset.source !== "ip";
-    const gps = usePreset ? null : deviceCity();
+    const preset = confirmedSharedMunicipality(shared.current, force);
+    if (preset) {
+      // The visitor already chose or confirmed a canonical municipality.
+      // Populate it immediately; a failed optional catalogue must not erase it.
+      setPlace(preset);
+      setLocating(false);
+      void load();
+      return;
+    }
+    const gps = deviceCity();
     const catalog = await load();
-    const saved = preset && catalog?.byId.get(preset.id);
-    const detected = usePreset && saved ? saved : await gps;
+    const detected = await gps;
     if (version.current !== ticket) return;
-    let next: Selection | null = detected
-      ? { ...detected, source: usePreset && preset ? preset.source : "gps" }
-      : null;
+    let next: Selection | null = detected ? { ...detected, source: "gps" } : null;
     if (!next) {
-      const hint = shared.current;
-      const candidate = hint && catalog?.byId.get(hint.id);
-      const ip = candidate ?? (await networkCity(catalog?.cities ?? nearby));
-      if (ip) next = { ...ip, source: candidate && hint ? hint.source : "ip" };
+      const candidate = availableSharedMunicipality(shared.current, catalog?.byId);
+      if (candidate) next = candidate;
+      else {
+        const ip = await networkCity(catalog?.cities ?? nearby);
+        if (ip) next = { ...ip, source: "ip" };
+      }
     }
     if (ticket !== version.current) return;
     setPlace(next);
@@ -282,19 +293,14 @@ export function SiteQuiz({ action }: { action: string }) {
     setBusy(true);
     setError("");
     try {
-      const { utm_source, utm_medium, utm_campaign, gclid, fbclid } =
-        getAttributionPayload();
+      const attribution = siteProfessionalAttribution(getAttributionPayload());
       const response = await fetch("/api/public/site-profissional", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...Object.fromEntries(new FormData(event.currentTarget)),
           phone: digits,
-          utm_source,
-          utm_medium,
-          utm_campaign,
-          gclid,
-          fbclid,
+          ...attribution,
         }),
       });
       const result = response.ok ? await response.json() : null;
