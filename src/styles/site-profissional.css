@@ -42,7 +42,7 @@
   clip-path: inset(0 -100vmax);
   border: 0;
 }
-.sp99 :is(h1, h2, h3, .sp-price) {
+.sp99 :where(h1, h2, h3, .sp-price) {
   font: 700 clamp(34px, 4vw, 56px)/1.04 var(--font-display);
   letter-spacing: -0.055em;
   text-wrap: balance;
