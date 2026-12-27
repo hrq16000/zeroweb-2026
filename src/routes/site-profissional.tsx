@@ -1,6 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Plus,
+  Monitor,
+  Smartphone,
+  LoaderCircle,
+  X,
+  MapPin,
+  Search,
+  PencilLine,
+} from "lucide-react";
 import { absUrl } from "@/lib/seo";
 import { getAttributionPayload } from "@/lib/site-config";
 import { trackConversion } from "@/lib/analytics";
@@ -9,6 +27,7 @@ import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-loca
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
 import { useWaFunnel } from "@/components/site/WaFunnelModal";
+import { motion, useReducedMotion } from "motion/react";
 import css from "@/styles/site-profissional.css?url";
 
 const url = absUrl("/site-profissional");
@@ -58,17 +77,39 @@ export const Route = createFileRoute("/site-profissional")({
   component: Campaign,
 });
 
-const work = [
-  ["Gosto de Verão", "gosto-de-verao", "social-r5.jpg", "Sorveteria"],
-];
 const faq = [
-  ["Posso cancelar?", "O plano mensal não tem período mínimo. Combine a entrega dos arquivos e a transferência do domínio antes da contratação."],
-  ["O domínio está incluído?", "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. Confirme titularidade e renovação na contratação."],
-  ["Quantas alterações posso solicitar?", "Uma alteração por semana, sem acumular. Solicite pelo atendimento da 0WEB."],
-  ["Meu site aparece no Google?", "Preparamos títulos, descrições e conteúdo com seus serviços e cidades atendidas. A indexação e a posição dependem do Google."],
-  ["Quanto tempo leva e como pago?", "Com o material em mãos, combinamos o prazo. Você pode pagar por Pix ou cartão com o produtor."],
-  ["Posso ver uma prévia?", "Solicite uma prévia gratuita. Se gostar, siga com a contratação. Se desistir antes de contratar, não paga pela prévia."],
-  ["O que acontece se eu parar de pagar?", "Entre em contato com a 0WEB para verificar a situação da hospedagem e do domínio. As condições de suspensão serão informadas antes da contratação."],
+  [
+    "Posso cancelar?",
+    "O plano mensal não tem período mínimo. Combine a entrega dos arquivos e a transferência do domínio antes da contratação.",
+  ],
+  [
+    "Já tenho domínio. Posso usá-lo?",
+    "Informe o endereço no diagnóstico para verificarmos a configuração com seu provedor.",
+  ],
+  [
+    "O domínio está incluído?",
+    "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. Confirme titularidade e renovação na contratação.",
+  ],
+  [
+    "Quantas alterações posso solicitar?",
+    "Uma alteração por semana, sem acumular. Solicite pelo atendimento da 0WEB.",
+  ],
+  [
+    "Quanto tempo leva para aparecer no Google?",
+    "Não há prazo garantido. Preparamos títulos, descrições e conteúdo com seus serviços e cidades atendidas. A indexação e a posição dependem do Google.",
+  ],
+  [
+    "Quanto tempo leva e como pago?",
+    "Com o material em mãos, combinamos o prazo. Você pode pagar por Pix ou cartão com o produtor.",
+  ],
+  [
+    "Posso ver uma prévia?",
+    "Solicite uma prévia gratuita. Se gostar, siga com a contratação. Se desistir antes de contratar, não paga pela prévia.",
+  ],
+  [
+    "O que acontece se eu parar de pagar?",
+    "Entre em contato com a 0WEB para verificar a situação da hospedagem e do domínio. As condições de suspensão serão informadas antes da contratação.",
+  ],
 ];
 function Locality() {
   const { location } = useGeoLocation();
@@ -128,7 +169,8 @@ function mask(value: string) {
 function LeadForm() {
   const campaignSearch = Route.useSearch();
   const nativeQuery = new URLSearchParams();
-  for (const [key, value] of Object.entries(campaignSearch)) if (value != null) nativeQuery.set(key, String(value));
+  for (const [key, value] of Object.entries(campaignSearch))
+    if (value != null) nativeQuery.set(key, String(value));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -171,7 +213,7 @@ function LeadForm() {
         return;
       }
       try {
-        if (result.created)
+        if (result.created === true)
           trackConversion("generate_lead", { source: "site-profissional" });
       } catch {
         /* optional */
@@ -187,12 +229,15 @@ function LeadForm() {
   return (
     <form
       method="post"
-      action={"/api/public/site-profissional" + (nativeQuery.size ? "?" + nativeQuery.toString() : "")}
+      action={
+        "/api/public/site-profissional" +
+        (nativeQuery.size ? "?" + nativeQuery.toString() : "")
+      }
       onSubmit={submit}
       aria-busy={busy}
     >
       <label>
-        Nome
+        Nome *
         <input
           name="name"
           required
@@ -221,7 +266,7 @@ function LeadForm() {
         />
       </label>
       <label className="wide">
-        Serviços oferecidos
+        O que sua empresa faz? *
         <textarea
           name="services"
           required
@@ -231,7 +276,7 @@ function LeadForm() {
         />
       </label>
       <label>
-        Telefone/WhatsApp
+        Telefone/WhatsApp *
         <input
           name="phone"
           type="tel"
@@ -270,178 +315,324 @@ function LeadForm() {
       )}
       <button disabled={busy} className="sp-action wide">
         {busy ? "Enviando…" : "Enviar pedido"}
-        <ArrowUpRight />
+        {busy ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}
       </button>
     </form>
   );
 }
+
+const screens = [
+  { file: "desktop", title: "Computador", Icon: Monitor },
+  { file: "mobile", title: "Celular", Icon: Smartphone },
+] as const;
+
+function Showcase() {
+  const [mobile, setMobile] = useState(false);
+  return (
+    <figure id="projetos" className="sp-exhibit" data-mobile={mobile}>
+      <div className="sp-orbit" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="sp-screens">
+        {screens.map(({ file, title }) => (
+          <div key={file} className={"sp-" + file}>
+            <img
+              src={"/images/site-profissional/" + file + ".webp"}
+              alt={"Gosto de Verão em versão para " + title.toLowerCase()}
+              width={file === "desktop" ? 1060 : 390}
+              height={file === "desktop" ? 679 : 844}
+              fetchPriority="high"
+            />
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        <a
+          href="/portfolio/gosto-de-verao"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <strong>
+            Gosto de Verão <ArrowUpRight size={15} />
+          </strong>
+          <span>Projeto autoral 0WEB</span>
+        </a>
+        <div role="group" aria-label="Destacar versão do site">
+          {screens.map(({ file, title, Icon }) => (
+            <button
+              key={file}
+              type="button"
+              aria-label={title}
+              title={title}
+              aria-pressed={mobile === (file === "mobile")}
+              onClick={() => setMobile(file === "mobile")}
+            >
+              <Icon size={19} />
+            </button>
+          ))}
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Campaign() {
   const dialog = useRef<HTMLDialogElement>(null);
   const { open: openWhatsAppFunnel } = useWaFunnel();
+  const reduce = useReducedMotion();
+  const [sticky, setSticky] = useState(false);
+  useEffect(() => {
+    const anchor = document.getElementById("sp-start");
+    if (!anchor || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setSticky(entry.boundingClientRect.bottom < 0),
+    );
+    observer.observe(anchor);
+    return () => observer.disconnect();
+  }, []);
   function openRequest(event: MouseEvent<HTMLAnchorElement>) {
     if (!dialog.current?.showModal) return;
     event.preventDefault();
     dialog.current.showModal();
   }
+  const action = (
+    <a
+      className="sp-action"
+      href="#pedido"
+      aria-haspopup="dialog"
+      onClick={openRequest}
+    >
+      Quero meu site <ArrowUpRight size={21} />
+    </a>
+  );
+  const reveal = {
+    initial: false as const,
+    whileInView: reduce ? {} : { y: [30, 0], opacity: [0.5, 1] },
+    viewport: { once: true, amount: 0.08 },
+    transition: { duration: 0.55 },
+  };
   return (
-    <div className="sp99">
-      <ConsentBanner />
-      <header>
-        <img src="/0web-logo.webp" width="142" height="44" alt="0WEB" />
-        <a href="#projetos">
-          Ver portfólio <ArrowDownRight size={18} />
-        </a>
-      </header>
-      <main>
-        <section className="sp-hero">
-          <div>
-            <small>0WEB / Curitiba e São José dos Pinhais</small>
-            <h1>
-              Seu Site
-              <br />
-              <em>Profissional</em>
-            </h1>
-            <p>
-              Sua empresa em Curitiba e São José dos Pinhais com um site para apresentar serviços e receber pedidos de orçamento pelo celular ou computador.
-            </p>
-            <div className="sp-price">
-              R$ 99,99<span>/mês</span>
+    <>
+      <div className="sp-consent">
+        <ConsentBanner />
+      </div>
+      <div className="sp99">
+        <header>
+          <a className="sp-logo" href="/" aria-label="0WEB, página inicial">
+            <span>0</span>WEB
+          </a>
+          <a href="#beneficios">
+            O plano <ArrowDown size={15} />
+          </a>
+          <a href="#duvidas">Dúvidas</a>
+        </header>
+        <main>
+          <section className="sp-hero">
+            <div className="sp-copy">
+              <small>
+                <MapPin size={15} /> Curitiba e São José dos Pinhais
+              </small>
+              <h1>
+                Quem procura
+                <br />
+                seu serviço
+                <br />
+                <em>encontra você?</em>
+              </h1>
+              <p>
+                Seu site profissional reúne serviços, fotos e contato para o
+                cliente pedir um orçamento pelo celular.
+              </p>
+              <div className="sp-price">
+                R$ 99,99<span>/mês</span>
+              </div>
+              <div className="sp-actions" id="sp-start">
+                {action}
+                <a href="#projetos">
+                  Ver projeto <ArrowDown size={15} />
+                </a>
+              </div>
+              <div className="sp-note">
+                Prévia gratuita · Sem período mínimo no mensal
+              </div>
             </div>
-            <ul>
-              {["Responsivo", "SEO local", "Hospedagem", "Suporte"].map((x) => (
-                <li key={x}>
-                  <Check size={17} />
-                  {x}
+            <Showcase />
+          </section>
+          <motion.section {...reveal} id="beneficios" className="sp-split">
+            <div>
+              <small>Site profissional</small>
+              <h2>
+                Da busca ao
+                <br />
+                <em>orçamento.</em>
+              </h2>
+              <p>
+                Quem pesquisa um serviço quer saber se você atende a região,
+                como trabalha e por onde começar.
+              </p>
+            </div>
+            <div className="sp-rows">
+              {(
+                [
+                  [
+                    Search,
+                    "Mostre onde você atende",
+                    "Títulos e descrições combinam seus serviços com as cidades atendidas. É a base do SEO local.",
+                  ],
+                  [
+                    Smartphone,
+                    "Apresente seu trabalho",
+                    "O cliente vê suas fotos, entende a oferta e encontra o contato em telas pequenas e grandes.",
+                  ],
+                  [
+                    PencilLine,
+                    "Mantenha o site em dia",
+                    "Precisa trocar uma foto ou atualizar o texto? Peça uma alteração por semana ao suporte. As alterações não acumulam.",
+                  ],
+                ] as const
+              ).map(([Icon, label, body], i) => (
+                <motion.article
+                  key={label}
+                  {...reveal}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                >
+                  <Icon size={24} />
+                  <div>
+                    <h3>{label}</h3>
+                    <p>{body}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </motion.section>
+          <motion.section {...reveal} className="sp-process">
+            <small>Como funciona</small>
+            <h2>Veja antes de contratar.</h2>
+            <ol>
+              {[
+                [
+                  "Diagnóstico",
+                  "Conte o que sua empresa faz e escolha referências para o site.",
+                ],
+                [
+                  "Prévia",
+                  "Veja a proposta visual. Se não gostar, não paga pela prévia.",
+                ],
+                [
+                  "Aprovação",
+                  "Revise o conteúdo, combine o prazo e pague por Pix ou cartão.",
+                ],
+                [
+                  "Publicação",
+                  "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte.",
+                ],
+              ].map(([label, body], i) => (
+                <li key={label}>
+                  <b>0{i + 1}</b>
+                  <h3>{label}</h3>
+                  <p>{body}</p>
                 </li>
               ))}
-            </ul>
-            <a className="sp-action" href="#pedido" onClick={openRequest}>
-              Quero meu site <ArrowDownRight />
-            </a>
-          </div>
-          <div className="sp-stage" aria-hidden="true">
-            <div className="sp-window">
-              <div>● ● ●　　Gosto de Verão</div>
-              <img
-                src="/images/gosto-de-verao/social-r5.jpg"
-                width="1200"
-                height="630"
-                fetchPriority="high"
-                alt=""
-              />
+            </ol>
+          </motion.section>
+          <motion.section {...reveal} id="pedido">
+            <div className="sp-offer sp-split">
+              <div>
+                <small>Plano mensal</small>
+                <h2>Site Profissional</h2>
+                <div className="sp-price">
+                  R$ 99,99<span>/mês</span>
+                </div>
+                <p>Sem período mínimo no mensal.</p>
+                {action}
+                <button
+                  type="button"
+                  className="sp-secondary"
+                  onClick={() => openWhatsAppFunnel("site-profissional")}
+                >
+                  Falar pelo WhatsApp <ArrowUpRight size={16} />
+                </button>
+              </div>
+              <div>
+                <h3>O que está incluído</h3>
+                <ul>
+                  {[
+                    "Site institucional responsivo",
+                    "Hospedagem e suporte",
+                    "SEO local nos títulos e textos",
+                    "Uma alteração por semana, sem acúmulo",
+                  ].map((x) => (
+                    <li key={x}>
+                      <Check size={18} />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  <strong>Domínio</strong> incluído no anual pago à vista. No
+                  mensal, você pode comprá-lo desde o início ou ter direito a
+                  ele após o quarto mês.
+                </p>
+                <p>
+                  <strong>Fora do plano</strong> <br />
+                  Painel administrativo, gestão de anúncios e recursos
+                  adicionais.
+                </p>
+              </div>
             </div>
-            <div className="sp-device">
-              <b>Gosto de Verão</b>
-              <img
-                src="/images/gosto-de-verao/cone.webp"
-                width="320"
-                height="320"
-                alt=""
-              />
+            <noscript>
+              <LeadForm />
+            </noscript>
+          </motion.section>
+          <motion.section {...reveal} id="duvidas" className="sp-split">
+            <div>
+              <small>Perguntas frequentes</small>
+              <h2>
+                Antes de
+                <br />
+                começar.
+              </h2>
             </div>
-          </div>
-        </section>
-        <section className="sp-split">
-          <div>
-            <small>Busca local</small>
-            <h2>Seu cliente procura no Google. O que ele encontra?</h2>
-          </div>
-          <div>
-            <p>
-              Se ele não descobre se você atende o bairro dele ou precisa
-              procurar fotos e serviços em várias redes, pode pedir orçamento ao
-              concorrente.
-            </p>
-            <h3>O que está incluído</h3>
-            <p>
-              Um site institucional ou uma landing page com apresentação da
-              empresa, serviços, portfólio e contato. A criação começa pela tela
-              do celular.
-            </p>
-            <p>
-              Organizamos títulos e textos com os serviços e as cidades
-              atendidas, como Curitiba e São José dos Pinhais (SJP). Hospedagem
-              e suporte fazem parte da mensalidade.
-            </p>
-          </div>
-        </section>
-        <section id="projetos">
-          <small>Portfólio 0WEB</small>
-          <h2>Conheça os projetos</h2>
-          <div className="sp-work">
-            {work.map(([name, slug, file, category]) => (
-              <a href={"/portfolio/" + slug} key={slug}>
-                <img
-                  loading="lazy"
-                  src={"/images/" + slug + "/" + file}
-                  width="1200"
-                  height="630"
-                  alt=""
-                />
-                {slug === "gosto-de-verao" && <small>Projeto autoral 0WEB</small>}
-                <h3>
-                  {name} <ArrowUpRight />
-                </h3>
-                {category}
-              </a>
-            ))}
-          </div>
-        </section>
-        <section>
-          <h2>Como funciona</h2>
-          <ol>
-            {[
-              ["Conversa", "Você conta o que oferece e quem quer alcançar."],
-              ["Criação", "A 0WEB organiza o conteúdo e desenha o site."],
-              ["Revisão", "Você confere os textos, as imagens e os contatos."],
-              ["No ar", "Com sua aprovação, publicamos o site."],
-            ].map(([step, copy], i) => (
-              <li key={step}>
-                <small>0{i + 1}</small>
-                <h3>{step}</h3>
-                <p>{copy}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="sp-split">
-          <h2>Perguntas frequentes</h2>
-          <div>
-            {faq.map(([q, a]) => (
-              <details key={q}>
-                <summary>
-                  {q}
-                  <Plus size={20} />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        <section className="sp-split" id="pedido">
-          <div>
-            <small>Investimento transparente</small>
-            <h2>R$ 99,99 por mês</h2>
-            <p>Sem período mínimo no plano mensal. Uma alteração por semana, sem acúmulo.</p>
-            <a className="sp-action" href="#pedido" onClick={openRequest}>Quero meu site <ArrowDownRight /></a>
-            <button type="button" className="sp-secondary" onClick={() => openWhatsAppFunnel("site-profissional")}>Falar pelo WhatsApp</button>
-          </div>
-          <div>
-            <h3>Incluído</h3>
-            <ul className="sp-list">{["Site institucional com apresentação e serviços", "Layout responsivo e hospedagem", "Títulos e descrições para SEO local", "Suporte e alteração semanal"].map(item => <li key={item}><Check size={16}/>{item}</li>)}</ul>
-            <h3>Fora deste plano</h3>
-            <ul className="sp-list"><li>Painel administrativo</li><li>Gestão de anúncios e recursos adicionais</li></ul>
-            <p>Domínio incluído no anual pago à vista. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês.</p>
-          </div>
-          <noscript><LeadForm /></noscript>
-        </section>
-      </main>
-      <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-        <button type="button" className="sp-close" onClick={() => dialog.current?.close()} aria-label="Fechar formulário">×</button>
-        <h2 id="sp-dialog-title">Conte sobre sua empresa</h2>
-        <LeadForm />
-      </dialog>
-      <footer>0WEB · CNPJ 41.723.708/0001-58 · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></footer>
-    </div>
+            <div>
+              {faq.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <Plus size={19} />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </motion.section>
+        </main>
+        <dialog
+          ref={dialog}
+          className="sp-dialog"
+          aria-labelledby="sp-dialog-title"
+        >
+          <button
+            type="button"
+            className="sp-close"
+            onClick={() => dialog.current?.close()}
+            aria-label="Fechar formulário"
+          >
+            <X />
+          </button>
+          <small>Diagnóstico gratuito</small>
+          <h2 id="sp-dialog-title">Vamos falar do seu site?</h2>
+          <p>Preencha os três campos com *. Os demais são opcionais.</p>
+          <LeadForm />
+        </dialog>
+        {sticky && <div className="sp-sticky">{action}</div>}
+        <footer>
+          <b>0WEB · CNPJ 41.723.708/0001-58</b>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/termos">Termos</a>
+        </footer>
+      </div>
+    </>
   );
 }
