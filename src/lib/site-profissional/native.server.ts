@@ -96,7 +96,7 @@ export function nativeStep(request: Request, fields: Record<string, string> = {}
       "</p>" +
       '<input name="website" hidden autocomplete="off" tabindex="-1"><label>Nome<input name="name" minlength="2" maxlength="100" autocomplete="name" required></label>' +
       '<label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="20" required></label>' +
-      '<p>A 0WEB usará estes dados para responder ao seu pedido. <a href="/politica-privacidade">Política de privacidade</a></p><button>Receber diagnóstico</button>';
+      '<p>A 0WEB usará estes dados para responder ao seu pedido. Após registrar, abriremos o WhatsApp com o resumo para você confirmar o envio. <a href="/politica-privacidade">Política de privacidade</a></p><button>Enviar e abrir WhatsApp</button>';
   }
   const previous =
     step > 1

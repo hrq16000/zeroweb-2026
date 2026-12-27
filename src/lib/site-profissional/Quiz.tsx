@@ -1,4 +1,9 @@
 import { siteProfessionalAttribution } from "./attribution";
+import {
+  rememberSiteProfessionalConfirmation,
+  rememberWhatsAppHandoff,
+  safeWhatsAppHandoff,
+} from "./whatsapp-handoff";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -267,6 +272,20 @@ export function SiteQuiz({ action }: { action: string }) {
     }
     setBusy(true);
     setError("");
+    // Reserve the WhatsApp tab during the actual submit gesture. After awaiting
+    // the server, a new popup would be blocked by many mobile browsers.
+    let whatsappTab: Window | null = null;
+    try {
+      whatsappTab = window.open("about:blank", "_blank");
+      if (whatsappTab) {
+        whatsappTab.opener = null;
+        whatsappTab.document.title = "0WEB · Preparando seu WhatsApp";
+        whatsappTab.document.body.textContent = "Aguarde a confirmação do seu pedido…";
+      }
+    } catch {
+      whatsappTab?.close();
+      whatsappTab = null;
+    }
     try {
       const attribution = siteProfessionalAttribution(getAttributionPayload());
       const response = await fetch("/api/public/site-profissional", {
@@ -280,6 +299,7 @@ export function SiteQuiz({ action }: { action: string }) {
       });
       const result = response.ok ? await response.json() : null;
       if (!result?.ok) {
+        whatsappTab?.close();
         if (response.status === 422) {
           move(3);
           change();
@@ -300,8 +320,35 @@ export function SiteQuiz({ action }: { action: string }) {
       } catch {
         /* optional */
       }
+      try {
+        rememberSiteProfessionalConfirmation(window.sessionStorage);
+      } catch {
+        /* optional */
+      }
+      const whatsappUrl = safeWhatsAppHandoff(result.whatsappPath);
+      if (whatsappUrl) {
+        try {
+          rememberWhatsAppHandoff(window.sessionStorage, whatsappUrl);
+        } catch {
+          /* optional */
+        }
+        if (whatsappTab && !whatsappTab.closed) {
+          try {
+            whatsappTab.location.replace(new URL(whatsappUrl, window.location.origin).href);
+            window.location.assign("/site-profissional/obrigado");
+            return;
+          } catch {
+            whatsappTab.close();
+          }
+        }
+        // Popup blocked or closed: direct same-tab navigation, never another questionnaire.
+        window.location.assign(whatsappUrl);
+        return;
+      }
+      whatsappTab?.close();
       window.location.assign("/site-profissional/obrigado");
     } catch {
+      whatsappTab?.close();
       setError("Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.");
       setBusy(false);
     }
@@ -464,11 +511,12 @@ export function SiteQuiz({ action }: { action: string }) {
             />
           </label>
           <p>
-            A 0WEB usará estes dados para responder ao seu pedido.{" "}
+            A 0WEB usará estes dados para responder ao seu pedido. Após registrar, abriremos o
+            WhatsApp com o resumo para você confirmar o envio.{" "}
             <a href="/politica-privacidade">Política de privacidade</a>
           </p>
           <button className="sp-action" type="submit" disabled={busy}>
-            {busy ? "Enviando…" : "Receber diagnóstico"}
+            {busy ? "Enviando…" : "Enviar e abrir WhatsApp"}
             {busy ? <LoaderCircle className="animate-spin" /> : <ArrowRight size={18} />}
           </button>
         </>
