@@ -11,7 +11,7 @@ const projects = [
     niche: "Hospedagem",
     city: "Guarapari · ES",
     group: "Turismo",
-    image: editorial + "pousada-azul-atlantica-640.webp",
+    image: gallery + "pousada-poster.webp",
   },
   {
     slug: "jkl-decor",
