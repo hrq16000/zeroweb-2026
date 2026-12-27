@@ -654,3 +654,20 @@
     padding: 12px 0;
   }
 }
+@media (min-width: 851px) {
+  .spm-segment .spm-hero {
+    padding-top: 32px;
+    padding-bottom: 58px;
+  }
+  .spm-segment .spm-hero h1 {
+    font-size: clamp(2.5rem, 4.65vw, 4.5rem);
+    line-height: 1.03;
+    margin: 14px 0;
+  }
+  .spm-tech .spm-hero h1 {
+    font-size: clamp(2.35rem, 4.25vw, 4rem);
+  }
+  .spm-segment .spm-hero h2 {
+    font-size: clamp(1.5rem, 2.25vw, 2.1rem);
+  }
+}
