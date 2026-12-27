@@ -1,3 +1,20 @@
+/* The portal is self-contained before the shared utility stylesheet activates. */
+body:has(.spm) {
+  margin: 0;
+  background: #0d1624;
+}
+.spm :where(img, svg) {
+  display: block;
+  vertical-align: middle;
+}
+.spm :where(input, button) {
+  font: inherit;
+}
+.spm :where(ol, ul, figure) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .spm {
   --bg: #0d1624;
   --ink: #f7f8fc;
@@ -8,7 +25,7 @@
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   line-height: 1.55;
   overflow: clip;
 }
