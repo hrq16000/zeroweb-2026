@@ -1,12 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  useEffect,
-  useRef,
-  useState,
-  lazy,
-  Suspense,
-  type MouseEvent,
-} from "react";
+import { useEffect, useRef, useState, lazy, Suspense, type MouseEvent } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -61,7 +54,10 @@ export const Route = createFileRoute("/site-profissional")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: absUrl("/images/site-profissional/0web-site-profissional.jpg") },
+      {
+        name: "twitter:image",
+        content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
+      },
     ],
     scripts: [
       {
@@ -132,26 +128,117 @@ const faq = [
     "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
   ],
 ];
-function CampaignPortrait() {
+function CampaignHeroStage() {
   return (
-    <div className="sp-frame" aria-hidden="true">
-      <div className="sp-traces">
-        <i />
-        <i />
-        <i />
+    <figure className="sp-hero-stage" aria-label="Projeto real JKL Decor em duas telas">
+      <div className="sp-stage-orbit" aria-hidden="true" />
+      <div className="sp-stage-ruler" aria-hidden="true">
+        <span>0WEB / EXPERIÊNCIA DIGITAL</span>
+        <span>01—04</span>
       </div>
-      <img
-        src="/images/site-profissional/loja-460.webp"
-        srcSet="/images/site-profissional/loja-290.webp 290w, /images/site-profissional/loja-460.webp 460w, /images/site-profissional/loja-650.webp 650w"
-        sizes="(min-width: 1400px) 418px, (min-width: 740px) 31vw, min(39vw, 205px)"
-        alt=""
-        width={460}
-        height={596}
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-      />
-    </div>
+      <div className="sp-stage-desktop">
+        <div className="sp-stage-chrome" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span>0web.com.br/portfolio/jkl-decor</span>
+        </div>
+        <img
+          src="/images/site-profissional/editorial/jkl-decor-640.webp"
+          srcSet="/images/site-profissional/editorial/jkl-decor-640.webp 640w, /images/site-profissional/editorial/jkl-decor-1060.webp 1060w"
+          sizes="(min-width: 1200px) 530px, (min-width: 740px) 39vw, 1px"
+          width={1060}
+          height={679}
+          alt="Site público JKL Decor em tela de computador"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      </div>
+      <div className="sp-stage-phone">
+        <div className="sp-stage-notch" aria-hidden="true" />
+        <img
+          src="/images/site-profissional/editorial/jkl-decor-260.webp"
+          srcSet="/images/site-profissional/editorial/jkl-decor-260.webp 260w, /images/site-profissional/editorial/jkl-decor-390.webp 390w"
+          sizes="(min-width: 1200px) 175px, (min-width: 740px) 12vw, 28vw"
+          width={390}
+          height={844}
+          alt="Site público JKL Decor em um celular"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
+      </div>
+      <figcaption className="sp-stage-caption">
+        <span className="sp-stage-live" aria-hidden="true" />
+        <span>
+          <b>JKL Decor</b>
+          <small>PROJETO REAL · NO AR</small>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function CampaignPresenceComparison() {
+  return (
+    <section className="sp-presence" aria-labelledby="sp-presence-title">
+      <div className="sp-presence-copy">
+        <small>A diferença está na experiência</small>
+        <h2 id="sp-presence-title">
+          Ser encontrado é só <em>o começo.</em>
+        </h2>
+        <p>
+          Quem encontra sua empresa precisa entender o que você faz, onde atende e por que vale a
+          pena conversar com você. Compare uma presença básica com um site criado para apresentar um
+          negócio.
+        </p>
+      </div>
+      <fieldset className="sp-presence-console">
+        <legend className="sp-presence-legend">Comparar experiências digitais</legend>
+        <input type="radio" name="sp-presence-view" id="sp-presence-basic" defaultChecked />
+        <input type="radio" name="sp-presence-view" id="sp-presence-site" />
+        <div className="sp-presence-switch">
+          <label htmlFor="sp-presence-basic">Presença básica</label>
+          <label htmlFor="sp-presence-site">Site profissional</label>
+        </div>
+        <div className="sp-presence-panel sp-presence-basic">
+          <div className="sp-presence-tag">EXEMPLO ILUSTRATIVO · INFORMAÇÕES DISPERSAS</div>
+          <div className="sp-presence-profile">
+            <div className="sp-presence-avatar" aria-hidden="true">
+              <Search size={26} />
+            </div>
+            <div>
+              <b>Seu negócio</b>
+              <span>Nome, telefone e localização</span>
+            </div>
+          </div>
+          <div className="sp-presence-placeholder">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="sp-presence-caption">
+            O visitante precisa buscar mais informações para tomar uma decisão.
+          </div>
+        </div>
+        <div className="sp-presence-panel sp-presence-site">
+          <div className="sp-presence-tag">PROJETO REAL · OLD SCHOOL BAKECHERI</div>
+          <img
+            src="/images/site-profissional/editorial/old-school-bakecheri-640.webp"
+            width={640}
+            height={410}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            alt="Captura pública do projeto Old School Bakecheri"
+          />
+          <div className="sp-presence-caption">
+            Identidade, história, localização e próximo passo numa experiência própria.
+          </div>
+        </div>
+      </fieldset>
+    </section>
   );
 }
 
@@ -176,12 +263,7 @@ function Campaign() {
     dialog.current.showModal();
   }
   const action = (
-    <a
-      className="sp-action"
-      href={nativeAction}
-      aria-haspopup="dialog"
-      onClick={openRequest}
-    >
+    <a className="sp-action" href={nativeAction} aria-haspopup="dialog" onClick={openRequest}>
       QUERO MEU SITE <ArrowUpRight size={21} />
     </a>
   );
@@ -194,7 +276,9 @@ function Campaign() {
         <header id="inicio" tabIndex={-1}>
           <a className="sp-logo" href="/" aria-label="0WEB, página inicial">
             <img
-              src="/images/site-profissional/0web-marca.webp"
+              src="/images/site-profissional/0web-marca-240.webp"
+              srcSet="/images/site-profissional/0web-marca-240.webp 240w, /images/site-profissional/0web-marca.webp 450w"
+              sizes="(min-width: 740px) 210px, 125px"
               alt="0WEB · Do zero ao digital"
               width={450}
               height={109}
@@ -213,25 +297,23 @@ function Campaign() {
                 <MapPin size={15} /> Curitiba e São José dos Pinhais
               </small>
               <h1>
-                Mais clientes. <span>Mais credibilidade.</span>{" "}
-                <em>Mais vendas.</em>
+                Mais clientes. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Seu site profissional com hospedagem, suporte e SEO local — a
-                  partir de{" "}
+                  Seu site profissional com hospedagem, suporte e SEO local — a partir de{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
                   <span className="sp-comma">, </span>
                   <b>sem taxa de instalação.</b>
                 </p>
-                <CampaignPortrait />
+                <CampaignHeroStage />
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
                 <a href="#projetos" className="sp-work-link">
-                  Ver exemplo <ArrowDown size={17} />
+                  Ver projetos <ArrowDown size={17} />
                 </a>
               </div>
               <div className="sp-note">
@@ -247,10 +329,8 @@ function Campaign() {
               </div>
             </div>
           </section>
-          <CampaignPortfolioStudio
-            requestHref={nativeAction}
-            onOpenRequest={openRequest}
-          />
+          <CampaignPortfolioStudio requestHref={nativeAction} onOpenRequest={openRequest} />
+          <CampaignPresenceComparison />
           <section id="beneficios" className="sp-split">
             <div>
               <small>Site profissional</small>
@@ -260,8 +340,8 @@ function Campaign() {
                 <em>orçamento.</em>
               </h2>
               <p>
-                Quem pesquisa um serviço quer saber se você atende a região,
-                como trabalha e por onde começar.
+                Quem pesquisa um serviço quer saber se você atende a região, como trabalha e por
+                onde começar.
               </p>
             </div>
             <div className="sp-rows">
@@ -303,18 +383,9 @@ function Campaign() {
                   "Diagnóstico",
                   "Escolha seu tipo de negócio, objetivo e prioridade em cinco passos guiados.",
                 ],
-                [
-                  "Prévia",
-                  "Veja a proposta visual. Se não gostar, não paga pela prévia.",
-                ],
-                [
-                  "Aprovação",
-                  "Revise o conteúdo, combine o prazo e pague por Pix ou cartão.",
-                ],
-                [
-                  "Publicação",
-                  "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte.",
-                ],
+                ["Prévia", "Veja a proposta visual. Se não gostar, não paga pela prévia."],
+                ["Aprovação", "Revise o conteúdo, combine o prazo e pague por Pix ou cartão."],
+                ["Publicação", "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte."],
               ].map(([label, body], i) => (
                 <li key={label}>
                   <b>0{i + 1}</b>
@@ -340,7 +411,7 @@ function Campaign() {
                   aria-haspopup="dialog"
                   onClick={openRequest}
                 >
-                  Falar pelo WhatsApp <ArrowUpRight size={16} />
+                  Pedir diagnóstico gratuito <ArrowUpRight size={16} />
                 </a>
               </div>
               <div>
@@ -360,14 +431,12 @@ function Campaign() {
                   ))}
                 </ul>
                 <p id="sp-domain">
-                  <strong>Domínio</strong> incluído no anual pago à vista. No
-                  mensal, você pode comprá-lo desde o início ou ter direito a
-                  ele após o quarto mês.
+                  <strong>Domínio</strong> incluído no anual pago à vista. No mensal, você pode
+                  comprá-lo desde o início ou ter direito a ele após o quarto mês.
                 </p>
                 <p>
                   <strong>Fora do plano</strong> <br />
-                  Painel administrativo, gestão de anúncios e recursos
-                  adicionais.
+                  Painel administrativo, gestão de anúncios e recursos adicionais.
                 </p>
               </div>
             </div>
@@ -400,11 +469,7 @@ function Campaign() {
             {action}
           </section>
         </main>
-        <dialog
-          ref={dialog}
-          className="sp-dialog"
-          aria-labelledby="sp-dialog-title"
-        >
+        <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title">
           <button
             type="button"
             className="sp-close"
@@ -444,7 +509,7 @@ function Campaign() {
             className="sp-whats"
             aria-haspopup="dialog"
             aria-label="WhatsApp — abrir diagnóstico"
-            title="Falar pelo WhatsApp"
+            title="Iniciar diagnóstico gratuito"
             onClick={openRequest}
           >
             <span aria-hidden="true">
@@ -453,11 +518,7 @@ function Campaign() {
           </a>
         </nav>
         <footer>
-          <a
-            href="/"
-            className="sp-footbrand"
-            aria-label="0WEB, página inicial"
-          >
+          <a href="/" className="sp-footbrand" aria-label="0WEB, página inicial">
             <img
               alt="0WEB · Do zero ao digital"
               src="/images/site-profissional/0web-completa.webp"
@@ -475,4 +536,3 @@ function Campaign() {
     </>
   );
 }
-
