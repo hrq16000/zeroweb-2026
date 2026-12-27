@@ -27,7 +27,6 @@ import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-loca
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
 import { useWaFunnel } from "@/components/site/WaFunnelModal";
-import { motion, useReducedMotion } from "motion/react";
 import css from "@/styles/site-profissional.css?url";
 
 const url = absUrl("/site-profissional");
@@ -88,7 +87,7 @@ const faq = [
   ],
   [
     "O domínio está incluído?",
-    "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. Confirme titularidade e renovação na contratação.",
+    "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. O registro fica em seu nome. Confirme as condições de renovação na contratação.",
   ],
   [
     "Quantas alterações posso solicitar?",
@@ -321,6 +320,23 @@ function LeadForm() {
   );
 }
 
+// React SSR emits the matching responsive preload for the eager, high-priority image.
+const captures = {
+  desktop: {
+    src: "/images/site-profissional/desktop-640.webp",
+    srcSet:
+      "/images/site-profissional/desktop-360.webp 360w, /images/site-profissional/desktop-640.webp 640w, /images/site-profissional/desktop-880.webp 880w",
+    sizes:
+      "(min-width: 1400px) 555px, (min-width: 740px) 40vw, min(81vw, 510px)",
+  },
+  mobile: {
+    src: "/images/site-profissional/mobile-256.webp",
+    srcSet:
+      "/images/site-profissional/mobile-144.webp 144w, /images/site-profissional/mobile-256.webp 256w",
+    sizes:
+      "(min-width: 1400px) 171px, (min-width: 740px) 13vw, min(25vw, 158px)",
+  },
+} as const;
 const screens = [
   { file: "desktop", title: "Computador", Icon: Monitor },
   { file: "mobile", title: "Celular", Icon: Smartphone },
@@ -339,11 +355,13 @@ function Showcase() {
         {screens.map(({ file, title }) => (
           <div key={file} className={"sp-" + file}>
             <img
-              src={"/images/site-profissional/" + file + ".webp"}
+              {...captures[file]}
               alt={"Gosto de Verão em versão para " + title.toLowerCase()}
               width={file === "desktop" ? 1060 : 390}
               height={file === "desktop" ? 679 : 844}
-              fetchPriority="high"
+              fetchPriority={file === "desktop" ? "high" : "low"}
+              loading={file === "desktop" ? "eager" : "lazy"}
+              decoding="async"
             />
           </div>
         ))}
@@ -381,7 +399,6 @@ function Showcase() {
 function Campaign() {
   const dialog = useRef<HTMLDialogElement>(null);
   const { open: openWhatsAppFunnel } = useWaFunnel();
-  const reduce = useReducedMotion();
   const [sticky, setSticky] = useState(false);
   useEffect(() => {
     const anchor = document.getElementById("sp-start");
@@ -404,15 +421,9 @@ function Campaign() {
       aria-haspopup="dialog"
       onClick={openRequest}
     >
-      Quero meu site <ArrowUpRight size={21} />
+      QUERO MEU SITE <ArrowUpRight size={21} />
     </a>
   );
-  const reveal = {
-    initial: false as const,
-    whileInView: reduce ? {} : { y: [30, 0], opacity: [0.5, 1] },
-    viewport: { once: true, amount: 0.08 },
-    transition: { duration: 0.55 },
-  };
   return (
     <>
       <div className="sp-consent">
@@ -435,18 +446,16 @@ function Campaign() {
                 <MapPin size={15} /> Curitiba e São José dos Pinhais
               </small>
               <h1>
-                Quem procura
+                Mais clientes.
                 <br />
-                seu serviço
+                Mais credibilidade.
                 <br />
-                <em>encontra você?</em>
+                <em>Mais vendas.</em>
               </h1>
-              <p>
-                Seu site profissional reúne serviços, fotos e contato para o
-                cliente pedir um orçamento pelo celular.
-              </p>
+              <p>Seu site profissional com hospedagem, suporte e SEO local.</p>
               <div className="sp-price">
                 R$ 99,99<span>/mês</span>
+                <strong>Sem taxa de instalação</strong>
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
@@ -455,12 +464,20 @@ function Campaign() {
                 </a>
               </div>
               <div className="sp-note">
-                Prévia gratuita · Sem período mínimo no mensal
+                <span>
+                  <Check size={15} /> Sem fidelidade
+                </span>
+                <a href="#sp-domain">
+                  <Check size={15} /> Domínio em seu nome
+                </a>
+                <a href="#beneficios">
+                  <Check size={15} /> Apareça no Google
+                </a>
               </div>
             </div>
             <Showcase />
           </section>
-          <motion.section {...reveal} id="beneficios" className="sp-split">
+          <section id="beneficios" className="sp-split">
             <div>
               <small>Site profissional</small>
               <h2>
@@ -492,22 +509,18 @@ function Campaign() {
                     "Precisa trocar uma foto ou atualizar o texto? Peça uma alteração por semana ao suporte. As alterações não acumulam.",
                   ],
                 ] as const
-              ).map(([Icon, label, body], i) => (
-                <motion.article
-                  key={label}
-                  {...reveal}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                >
+              ).map(([Icon, label, body]) => (
+                <article key={label}>
                   <Icon size={24} />
                   <div>
                     <h3>{label}</h3>
                     <p>{body}</p>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
-          </motion.section>
-          <motion.section {...reveal} className="sp-process">
+          </section>
+          <section className="sp-process">
             <small>Como funciona</small>
             <h2>Veja antes de contratar.</h2>
             <ol>
@@ -536,8 +549,8 @@ function Campaign() {
                 </li>
               ))}
             </ol>
-          </motion.section>
-          <motion.section {...reveal} id="pedido">
+          </section>
+          <section id="pedido">
             <div className="sp-offer sp-split">
               <div>
                 <small>Plano mensal</small>
@@ -570,7 +583,7 @@ function Campaign() {
                     </li>
                   ))}
                 </ul>
-                <p>
+                <p id="sp-domain">
                   <strong>Domínio</strong> incluído no anual pago à vista. No
                   mensal, você pode comprá-lo desde o início ou ter direito a
                   ele após o quarto mês.
@@ -585,8 +598,8 @@ function Campaign() {
             <noscript>
               <LeadForm />
             </noscript>
-          </motion.section>
-          <motion.section {...reveal} id="duvidas" className="sp-split">
+          </section>
+          <section id="duvidas" className="sp-split">
             <div>
               <small>Perguntas frequentes</small>
               <h2>
@@ -606,7 +619,7 @@ function Campaign() {
                 </details>
               ))}
             </div>
-          </motion.section>
+          </section>
         </main>
         <dialog
           ref={dialog}
