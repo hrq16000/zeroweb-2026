@@ -171,7 +171,8 @@ function LeadForm() {
           fbclid,
         }),
       });
-      if (!response.ok || !(await response.json()).ok) {
+      const result = response.ok ? await response.json() : null;
+      if (!result?.ok) {
         setError(
           response.status === 422
             ? "Informe uma cidade válida com UF, como Curitiba/PR."
@@ -183,7 +184,8 @@ function LeadForm() {
         return;
       }
       try {
-        trackConversion("generate_lead", { source: "site-profissional" });
+        if (result.created)
+          trackConversion("generate_lead", { source: "site-profissional" });
       } catch {
         /* optional */
       }
