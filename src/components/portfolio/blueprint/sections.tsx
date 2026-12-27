@@ -94,6 +94,9 @@ function Img({ image, className }: { image: BlueprintImage; className?: string }
       width={image.width}
       height={image.height}
       priority={image.priority}
+      responsiveBase={image.responsiveBase}
+      widths={image.widths}
+      sizes={image.sizes}
       managedField={image.managedField}
       className={className}
     />

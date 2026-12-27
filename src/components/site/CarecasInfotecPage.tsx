@@ -116,6 +116,10 @@ export const blueprint: PortfolioBlueprint = {
     name: "Careca's Infotec",
     logo: {
       src: "/images/carecas-infotec/logo.png",
+      responsiveBase: "/images/_generated/carecas-infotec/logo.webp",
+      widths: [144, 288, 432],
+      sizes: "129px",
+      priority: false,
       alt: "Careca's Infotec — assistência especializada",
       width: 1016,
       height: 347,
@@ -195,6 +199,9 @@ export const blueprint: PortfolioBlueprint = {
         subheadlineField: "heroSubheadline",
         image: {
           src: "/images/carecas-infotec/gen-hero-editorial.jpg",
+          responsiveBase: "/images/_generated/carecas-infotec/gen-hero-editorial.webp",
+          widths: [1440, 1920],
+          sizes: "(min-width: 1024px) 1920px, 1440px",
           alt: "Ilustração técnica: notebook aberto com a tampa removida, celular desmontado, placa e ferramentas de precisão em bancada escura sob luz âmbar",
           width: 1920,
           height: 1088,
@@ -259,6 +266,9 @@ export const blueprint: PortfolioBlueprint = {
             meta: "Desktop",
             image: {
               src: "/images/carecas-infotec/gen-desktop-avaliacao.jpg",
+              responsiveBase: "/images/_generated/carecas-infotec/gen-desktop-avaliacao.webp",
+              widths: [800, 1200, 1600],
+              sizes: "(min-width: 1024px) 1200px, 100vw",
               alt: "Ilustração técnica: gabinete de computador aberto mostrando placa-mãe, memórias, placa de vídeo e ferramentas sobre bancada escura",
               width: 1600,
               height: 1200,
@@ -347,6 +357,9 @@ export const blueprint: PortfolioBlueprint = {
         ],
         aside: {
           src: "/images/carecas-infotec/google-notebook-manutencao.jpg",
+          responsiveBase: "/images/_generated/carecas-infotec/google-notebook-manutencao.webp",
+          widths: [480, 960],
+          sizes: "(min-width: 1024px) 480px, calc(100vw - 48px)",
           alt: "Interior de notebook em manutenção em imagem pública da Careca's Infotec no Google",
           width: 1800,
           height: 810,

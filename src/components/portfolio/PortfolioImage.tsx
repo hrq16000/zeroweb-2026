@@ -13,6 +13,8 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
    * caso contrário deixe vazio e o navegador usa o arquivo único.
    */
   widths?: number[];
+  /** Base path for generated variants of the original src; preserves src and managed overrides. */
+  responsiveBase?: string;
   /** Responsive Cloudinary widths; each candidate is generated from the same versioned asset. */
   cloudinaryWidths?: number[];
   sizes?: string;
@@ -40,6 +42,7 @@ export function PortfolioImage({
   alt,
   priority = false,
   widths,
+  responsiveBase,
   cloudinaryWidths,
   sizes = "(min-width: 1024px) 960px, 100vw",
   managedField,
@@ -56,7 +59,7 @@ export function PortfolioImage({
     : undefined;
   const srcSet = !isManaged
     ? cloudinarySrcSet ?? (widths && widths.length > 0
-      ? widths.map((w) => `${variantSrc(managedSrc, w)} ${w}w`).join(", ")
+      ? widths.map((w) => `${variantSrc(responsiveBase ?? managedSrc, w)} ${w}w`).join(", ")
       : undefined)
     : undefined;
 

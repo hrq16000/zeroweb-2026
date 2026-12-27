@@ -152,7 +152,7 @@ export function RBeautyEditorialView() {
               <div className="overflow-hidden relative bg-black">
                 <img 
                   src="/images/r-beauty/flyer-520.webp"
-                  srcSet="/images/r-beauty/flyer-360.webp 360w, /images/r-beauty/flyer-520.webp 520w, /images/r-beauty/flyer-682.webp 682w"
+                  srcSet="/images/r-beauty/flyer-360.webp 360w, /images/r-beauty/flyer-440.webp 440w, /images/r-beauty/flyer-520.webp 520w, /images/r-beauty/flyer-682.webp 682w"
                   sizes="(min-width: 1280px) 440px, (min-width: 1024px) 37vw, calc(100vw - 64px)" 
                   alt="Convite de inauguração do R_Beauty Studio, com oferta de cílios e endereço"
                   loading="eager"
@@ -206,10 +206,19 @@ export function RBeautyEditorialView() {
           {/* Resultado em destaque */}
           <div className="mx-auto max-w-4xl overflow-hidden border-y border-[#D4AF37]/30">
             <img
-              src="/images/volume-egipcio-fios-w.jpg"
+              src="/images/_generated/r-beauty/volume-egipcio-fios-w-896.webp"
+              srcSet="/images/_generated/r-beauty/volume-egipcio-fios-w-480.webp 480w, /images/_generated/r-beauty/volume-egipcio-fios-w-896.webp 896w"
+              sizes="(min-width: 1024px) 896px, calc(100vw - 32px)"
               alt="Resultado de extensão de cílios Volume Egípcio"
               className="block aspect-[3/2] w-full object-cover"
- loading="lazy" decoding="async" width={1200} height={800} />
+              loading="lazy" decoding="async" width={1200} height={800}
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.getAttribute("src") === "/images/volume-egipcio-fios-w.jpg") return;
+                img.removeAttribute("srcset");
+                img.src = "/images/volume-egipcio-fios-w.jpg";
+              }}
+            />
             <div className="grid gap-3 py-6 sm:grid-cols-[.65fr_1.35fr] sm:items-start">
               <span className="w-fit border-b border-[#D4AF37]/60 pb-2 text-xs font-bold tracking-widest text-[#D4AF37]">RESULTADO EM DESTAQUE</span>
               <div><h3 className="text-2xl font-serif text-white">Volume Egípcio com leveza e definição</h3>

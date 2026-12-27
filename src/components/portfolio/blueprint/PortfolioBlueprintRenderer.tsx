@@ -67,7 +67,11 @@ export function PortfolioBlueprintRenderer({ blueprint }: { blueprint: Portfolio
             <a href="#inicio" aria-label={`${identity.name} — início`} className="shrink-0">
               {identity.logo ? (
                 <PortfolioImage
-                  priority
+                  priority={identity.logo.priority ?? true}
+                  {...(identity.logo.priority === false ? { loading: "eager" as const, fetchPriority: "low" as const } : {})}
+                  responsiveBase={identity.logo.responsiveBase}
+                  widths={identity.logo.widths}
+                  sizes={identity.logo.sizes}
                   src={identity.logo.src}
                   alt={identity.logo.alt}
                   width={identity.logo.width}
