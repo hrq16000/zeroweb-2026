@@ -76,8 +76,12 @@ async function resolveLocal(urlOrPath) {
   try {
     const u = new URL(urlOrPath, "https://x.local");
     const rel = u.pathname.replace(/^\//, "");
-    const candidate = path.join(DIST, rel);
-    if (await exists(candidate)) return candidate;
+    // Lovable's Cloudflare build emits the public document and assets in
+    // dist/client; legacy static builds emit them directly in dist.
+    for (const publicDir of [path.join(DIST, "client"), DIST]) {
+      const candidate = path.join(publicDir, rel);
+      if (await exists(candidate)) return candidate;
+    }
   } catch {}
   return null;
 }
