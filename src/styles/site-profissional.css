@@ -2191,3 +2191,13 @@ body:has(.sp-dialog[open]) {
     margin-top: 10px;
   }
 }
+
+/* Portal extension: preserve compact campaign navigation on phones. */
+@media (max-width: 480px) {
+  .sp99 header a[href="#duvidas"] {
+    display: none;
+  }
+  .sp99 .sp-portal-nav {
+    white-space: nowrap;
+  }
+}

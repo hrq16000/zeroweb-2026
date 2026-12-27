@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { resolveBaseUrl, renderSitemap } from "@/lib/sitemap-utils";
 import { SATELLITES } from "@/lib/sites-robustos";
+import { portalSegmentPaths } from "@/lib/site-profissional/segment-portal";
 import { SERVICE_CATEGORY_HUBS } from "@/lib/service-categories";
 
 export const Route = createFileRoute("/sitemap-pages.xml")({
@@ -10,6 +11,11 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
         return renderSitemap(resolveBaseUrl(request), [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/site-profissional", changefreq: "weekly", priority: "0.95" },
+          ...portalSegmentPaths.map((path) => ({
+            path,
+            changefreq: "weekly" as const,
+            priority: "0.8",
+          })),
           { path: "/servicos", changefreq: "weekly", priority: "0.95" },
           { path: "/sobre", changefreq: "monthly", priority: "0.7" },
           { path: "/contato", changefreq: "monthly", priority: "0.8" },
