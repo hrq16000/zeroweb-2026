@@ -8,6 +8,8 @@ import {
 } from "react";
 import {
   ArrowDown,
+  ArrowUp,
+  Phone,
   ArrowUpRight,
   Check,
   Plus,
@@ -46,7 +48,10 @@ export const Route = createFileRoute("/site-profissional")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:image", content: absUrl("/og-default.jpg") },
+      {
+        property: "og:image",
+        content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
@@ -78,36 +83,32 @@ export const Route = createFileRoute("/site-profissional")({
 
 const faq = [
   [
-    "Posso cancelar?",
-    "O plano mensal não tem período mínimo. Combine a entrega dos arquivos e a transferência do domínio antes da contratação.",
+    "E se eu não gostar do layout?",
+    "Você vê uma prévia gratuita antes de contratar. Se não gostar, pode desistir sem pagar pela prévia.",
+  ],
+  [
+    "Meu site vai aparecer no Google?",
+    "Preparamos o site para que o Google encontre seus serviços e as cidades onde você atende. O Google decide quando indexar a página e em que posição exibi-la.",
+  ],
+  [
+    "Posso cancelar quando quiser?",
+    "Sim. O plano mensal não tem fidelidade. Ao cancelar, a 0WEB garante o backup e a entrega dos arquivos do seu site.",
+  ],
+  [
+    "O domínio é meu?",
+    "Sim. O registro fica em seu nome. No plano anual pago à vista, o domínio está incluído. No mensal, você pode comprá-lo desde o início ou ter direito a ele após o quarto mês.",
   ],
   [
     "Já tenho domínio. Posso usá-lo?",
     "Informe o endereço no diagnóstico para verificarmos a configuração com seu provedor.",
   ],
   [
-    "O domínio está incluído?",
-    "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. O registro fica em seu nome. Confirme as condições de renovação na contratação.",
+    "Como peço uma alteração?",
+    "Fale com o suporte da 0WEB. Você pode pedir uma alteração por semana. Os pedidos não usados não acumulam.",
   ],
   [
-    "Quantas alterações posso solicitar?",
-    "Uma alteração por semana, sem acumular. Solicite pelo atendimento da 0WEB.",
-  ],
-  [
-    "Quanto tempo leva para aparecer no Google?",
-    "Não há prazo garantido. Preparamos títulos, descrições e conteúdo com seus serviços e cidades atendidas. A indexação e a posição dependem do Google.",
-  ],
-  [
-    "Quanto tempo leva e como pago?",
-    "Com o material em mãos, combinamos o prazo. Você pode pagar por Pix ou cartão com o produtor.",
-  ],
-  [
-    "Posso ver uma prévia?",
-    "Solicite uma prévia gratuita. Se gostar, siga com a contratação. Se desistir antes de contratar, não paga pela prévia.",
-  ],
-  [
-    "O que acontece se eu parar de pagar?",
-    "Entre em contato com a 0WEB para verificar a situação da hospedagem e do domínio. As condições de suspensão serão informadas antes da contratação.",
+    "Quando meu site fica pronto e como pago?",
+    "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
   ],
 ];
 function Locality() {
@@ -320,7 +321,7 @@ function LeadForm() {
   );
 }
 
-// React SSR emits the matching responsive preload for the eager, high-priority image.
+// Keep the interactive portfolio below the fold, out of the hero preload.
 const captures = {
   desktop: {
     src: "/images/site-profissional/desktop-640.webp",
@@ -345,7 +346,7 @@ const screens = [
 function Showcase() {
   const [mobile, setMobile] = useState(false);
   return (
-    <figure id="projetos" className="sp-exhibit" data-mobile={mobile}>
+    <figure className="sp-exhibit" data-mobile={mobile}>
       <div className="sp-orbit" aria-hidden="true">
         <i />
         <i />
@@ -359,8 +360,8 @@ function Showcase() {
               alt={"Gosto de Verão em versão para " + title.toLowerCase()}
               width={file === "desktop" ? 1060 : 390}
               height={file === "desktop" ? 679 : 844}
-              fetchPriority={file === "desktop" ? "high" : "low"}
-              loading={file === "desktop" ? "eager" : "lazy"}
+              fetchPriority="low"
+              loading="lazy"
               decoding="async"
             />
           </div>
@@ -393,6 +394,29 @@ function Showcase() {
         </div>
       </figcaption>
     </figure>
+  );
+}
+
+function CampaignPortrait() {
+  return (
+    <div className="sp-frame" aria-hidden="true">
+      <div className="sp-traces">
+        <i />
+        <i />
+        <i />
+      </div>
+      <img
+        src="/images/site-profissional/loja-460.webp"
+        srcSet="/images/site-profissional/loja-290.webp 290w, /images/site-profissional/loja-460.webp 460w, /images/site-profissional/loja-650.webp 650w"
+        sizes="(min-width: 1400px) 418px, (min-width: 740px) 31vw, min(39vw, 205px)"
+        alt=""
+        width={460}
+        height={596}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+      />
+    </div>
   );
 }
 
@@ -430,14 +454,20 @@ function Campaign() {
         <ConsentBanner />
       </div>
       <div className="sp99">
-        <header>
+        <header id="inicio" tabIndex={-1}>
           <a className="sp-logo" href="/" aria-label="0WEB, página inicial">
-            <span>0</span>WEB
+            <img
+              src="/images/site-profissional/0web-marca.webp"
+              alt="0WEB · Do zero ao digital"
+              width={450}
+              height={109}
+            />
           </a>
-          <a href="#beneficios">
-            O plano <ArrowDown size={15} />
-          </a>
+          <a href="#beneficios">O plano</a>
           <a href="#duvidas">Dúvidas</a>
+          <a className="sp-nav-work" href="/portfolio">
+            Portfólio <ArrowUpRight size={16} />
+          </a>
         </header>
         <main>
           <section className="sp-hero">
@@ -446,34 +476,54 @@ function Campaign() {
                 <MapPin size={15} /> Curitiba e São José dos Pinhais
               </small>
               <h1>
-                Mais clientes.
-                <br />
-                Mais credibilidade.
-                <br />
+                Mais clientes. <span>Mais credibilidade.</span>{" "}
                 <em>Mais vendas.</em>
               </h1>
-              <p>Seu site profissional com hospedagem, suporte e SEO local.</p>
-              <div className="sp-price">
-                R$ 99,99<span>/mês</span>
-                <strong>Sem taxa de instalação</strong>
+              <div className="sp-pitch">
+                <p>
+                  Seu site profissional com hospedagem, suporte e SEO local — a
+                  partir de{" "}
+                  <strong>
+                    R$ 99,99<span>/mês</span>
+                  </strong>
+                  <span className="sp-comma">, </span>
+                  <b>sem taxa de instalação.</b>
+                </p>
+                <CampaignPortrait />
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
-                <a href="#projetos">
-                  Ver projeto <ArrowDown size={15} />
+                <a href="#projetos" className="sp-work-link">
+                  Ver exemplo <ArrowDown size={17} />
                 </a>
               </div>
               <div className="sp-note">
                 <span>
-                  <Check size={15} /> Sem fidelidade
+                  <Check size={15} /> <span>Sem fidelidade</span>
                 </span>
                 <a href="#sp-domain">
-                  <Check size={15} /> Domínio em seu nome
+                  <Check size={15} /> <span>Domínio em seu nome</span>
                 </a>
                 <a href="#beneficios">
-                  <Check size={15} /> Apareça no Google
+                  <Check size={15} /> <span>Apareça no Google</span>
                 </a>
               </div>
+            </div>
+          </section>
+          <section className="sp-work sp-split" id="projetos">
+            <div>
+              <small>Portfólio 0WEB</small>
+              <h2>
+                Um site. <br />
+                <em>Duas telas.</em>
+              </h2>
+              <p>
+                Veja como a Gosto de Verão apresenta seus sabores no computador
+                e no celular. Alterne as telas para comparar.
+              </p>
+              <a href="/portfolio" className="sp-work-link">
+                Ver todos os projetos <ArrowUpRight size={18} />
+              </a>
             </div>
             <Showcase />
           </section>
@@ -574,6 +624,7 @@ function Campaign() {
                   {[
                     "Site institucional responsivo",
                     "Hospedagem e suporte",
+                    "Backup e entrega dos arquivos ao cancelar",
                     "SEO local nos títulos e textos",
                     "Uma alteração por semana, sem acúmulo",
                   ].map((x) => (
@@ -620,6 +671,12 @@ function Campaign() {
               ))}
             </div>
           </section>
+          <section className="sp-final">
+            <h2>
+              Pare de perder vendas para quem <em>aparece antes de você.</em>
+            </h2>
+            {action}
+          </section>
         </main>
         <dialog
           ref={dialog}
@@ -639,8 +696,48 @@ function Campaign() {
           <p>Preencha os três campos com *. Os demais são opcionais.</p>
           <LeadForm />
         </dialog>
-        {sticky && <div className="sp-sticky">{action}</div>}
+        <nav className="sp-quick" aria-label="Acesso rápido">
+          {sticky && (
+            <>
+              <a
+                className="sp-top"
+                href="#inicio"
+                aria-label="Voltar ao topo"
+                title="Voltar ao topo"
+              >
+                <ArrowUp size={22} />
+              </a>
+              <div className="sp-sticky">{action}</div>
+            </>
+          )}
+          <button
+            className="sp-whats"
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="WhatsApp — abrir diagnóstico"
+            title="Falar pelo WhatsApp"
+            onClick={() => openWhatsAppFunnel("site-profissional-floating")}
+          >
+            <span aria-hidden="true">
+              <Phone size={16} fill="currentColor" />
+            </span>
+          </button>
+        </nav>
         <footer>
+          <a
+            href="/"
+            className="sp-footbrand"
+            aria-label="0WEB, página inicial"
+          >
+            <img
+              alt="0WEB · Do zero ao digital"
+              src="/images/site-profissional/0web-completa.webp"
+              width={480}
+              height={148}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
           <b>0WEB · CNPJ 41.723.708/0001-58</b>
           <a href="/privacidade">Privacidade</a>
           <a href="/termos">Termos</a>
