@@ -49,6 +49,28 @@ const projects = [
     desktop: "barbearia-do-guizao",
     phone: "barbearia-do-guizao",
   },
+  {
+    name: "Pousada Azul Atlântica",
+    niche: "Hospedagem e turismo",
+    place: "Guarapari · ES",
+    href: "/portfolio/pousada-azul-atlantica",
+    direction: "Hospitalidade editorial",
+    detail: "Apresentação da localização à beira-mar, acomodações e consulta de disponibilidade.",
+    color: "#e1c176",
+    desktop: "pousada-azul-atlantica",
+    phone: "pousada-azul-atlantica",
+  },
+  {
+    name: "Renata Beauty Studio",
+    niche: "Estética e beleza",
+    place: "São José dos Pinhais · PR",
+    href: "/portfolio/renata-beauty",
+    direction: "Identidade de beleza",
+    detail: "Apresentação de procedimentos, oferta comercial e caminho para agendar.",
+    color: "#f984ba",
+    desktop: "renata-beauty",
+    phone: "renata-beauty",
+  },
 ] as const;
 
 type Props = { requestHref: string; onOpenRequest: (event: MouseEvent<HTMLAnchorElement>) => void };

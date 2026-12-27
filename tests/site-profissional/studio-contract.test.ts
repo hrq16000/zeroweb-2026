@@ -5,7 +5,13 @@ import sharp from "sharp";
 const route = readFileSync("src/routes/site-profissional.tsx", "utf8");
 const studio = readFileSync("src/components/site-profissional/CampaignPortfolioStudio.tsx", "utf8");
 const stylesheet = readFileSync("src/styles/site-profissional-studio.css", "utf8");
-const slugs = ["jkl-decor", "old-school-bakecheri", "barbearia-do-guizao"];
+const slugs = [
+  "jkl-decor",
+  "old-school-bakecheri",
+  "barbearia-do-guizao",
+  "pousada-azul-atlantica",
+  "renata-beauty",
+];
 describe("Site Profissional / campanha — estúdio de projetos", () => {
   test("mantém o mesmo diagnóstico e o acesso nativo com atribuição", () => {
     expect(route).toMatch(/requestHref=\{nativeAction\}/);
@@ -14,7 +20,7 @@ describe("Site Profissional / campanha — estúdio de projetos", () => {
     expect(studio).toContain("onClick={onOpenRequest}");
     expect(studio).not.toMatch(/https?:\/\/wa\.me|fetch\(|<form\b|<iframe\b/);
   });
-  test("links públicos dos quatro projetos estão no HTML pelo mapa de links nativos", () => {
+  test("links públicos dos seis projetos estão no HTML pelo mapa de links nativos", () => {
     for (const slug of [...slugs, "gosto-de-verao"]) expect(studio).toContain("/portfolio/" + slug);
     expect(studio).toContain('aria-label="Acesse os projetos apresentados"');
     expect(studio).toContain("href={item.href}");
