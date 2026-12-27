@@ -26,14 +26,7 @@ import {
   type CampaignMunicipalitySelection as Selection,
 } from "./selection";
 
-const nearby: Place[] = [
-  { id: 4106902, city: "Curitiba", state: "PR" },
-  { id: 4125506, city: "São José dos Pinhais", state: "PR" },
-  { id: 4119152, city: "Pinhais", state: "PR" },
-  { id: 4105805, city: "Colombo", state: "PR" },
-  { id: 4101804, city: "Araucária", state: "PR" },
-  { id: 4100400, city: "Almirante Tamandaré", state: "PR" },
-];
+import { nearby } from "./local-areas";
 function Picker({
   cities,
   onSelect,
@@ -223,15 +216,18 @@ export function SiteQuiz({ action }: { action: string }) {
       return;
     }
     const gps = deviceCity();
-    const catalog = await load();
+    const catalogue = load();
     const detected = await gps;
     if (version.current !== ticket) return;
     let next: Selection | null = detected ? { ...detected, source: "gps" } : null;
     if (!next) {
-      const candidate = availableSharedMunicipality(shared.current, catalog?.byId);
+      const candidate = shared.current
+        ? availableSharedMunicipality(shared.current, (await catalogue)?.byId)
+        : null;
+      if (version.current !== ticket) return;
       if (candidate) next = candidate;
       else {
-        const ip = await networkCity(catalog?.cities ?? nearby);
+        const ip = await networkCity(catalogue.then((value) => value?.cities ?? nearby));
         if (ip) next = { ...ip, source: "ip" };
       }
     }

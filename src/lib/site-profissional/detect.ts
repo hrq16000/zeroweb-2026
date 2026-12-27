@@ -1,3 +1,4 @@
+import { localAreas, nearby } from "./local-areas";
 import {
   findExactGeoIntelligenceMunicipality,
   normalizeGeoIntelligenceUF,
@@ -50,6 +51,9 @@ async function getMap(
   return (await response.json()).features;
 }
 export async function reverse(point: Point, signal: AbortSignal) {
+  const localId = areaAt(point, localAreas);
+  if (localId)
+    return nearby.find((place) => place.id === Number(localId)) ?? null;
   const uf = areaAt(point, await getMap("paises/BR", "UF", signal));
   if (!uf || !/^\d{2}$/.test(uf)) return null;
   const id = areaAt(point, await getMap("estados/" + uf, "municipio", signal));
@@ -65,7 +69,7 @@ export function deviceCity(): Promise<Place | null> {
       clearTimeout(timer);
       resolve(place);
     };
-    const timer = setTimeout(() => done(null), 9000);
+    const timer = setTimeout(() => done(null), 16000);
     try {
       navigator.geolocation.getCurrentPosition(
         ({ coords }) => {
@@ -73,7 +77,7 @@ export function deviceCity(): Promise<Place | null> {
           if (coords.accuracy > 15000) return done(null);
           void reverse(
             [coords.longitude, coords.latitude],
-            AbortSignal.timeout(4800),
+            AbortSignal.timeout(11000),
           ).then(done, () => done(null));
         },
         () => done(null),
@@ -84,13 +88,15 @@ export function deviceCity(): Promise<Place | null> {
     }
   });
 }
-export async function networkCity(cities: Place[]): Promise<Place | null> {
+export async function networkCity(
+  cities: Place[] | Promise<Place[]>,
+): Promise<Place | null> {
   try {
     // No IP parameter, cookies or referrer. Request only locality fields.
     const response = await fetch(
       "https://ipwho.is/?fields=success,country_code,city,region_code",
       {
-        signal: AbortSignal.timeout(3200),
+        signal: AbortSignal.timeout(9500),
         referrerPolicy: "no-referrer",
         credentials: "omit",
         cache: "no-store",
@@ -106,7 +112,10 @@ export async function networkCity(cities: Place[]): Promise<Place | null> {
       typeof data.city !== "string"
     )
       return null;
-    return findExactGeoIntelligenceMunicipality(data.city, uf, cities);
+    return (
+      findExactGeoIntelligenceMunicipality(data.city, uf, nearby) ??
+      findExactGeoIntelligenceMunicipality(data.city, uf, await cities)
+    );
   } catch {
     return null;
   }
