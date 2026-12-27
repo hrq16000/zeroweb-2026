@@ -3,7 +3,8 @@ import {
   useEffect,
   useRef,
   useState,
-  type FormEvent,
+  lazy,
+  Suspense,
   type MouseEvent,
 } from "react";
 import {
@@ -15,26 +16,27 @@ import {
   Plus,
   Monitor,
   Smartphone,
-  LoaderCircle,
   X,
   MapPin,
   Search,
   PencilLine,
 } from "lucide-react";
 import { absUrl } from "@/lib/seo";
-import { getAttributionPayload } from "@/lib/site-config";
-import { trackConversion } from "@/lib/analytics";
-import { useGeoLocation } from "@/components/site/GeoLocationProvider";
-import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
-import { useWaFunnel } from "@/components/site/WaFunnelModal";
+import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
+
 import css from "@/styles/site-profissional.css?url";
 
+const SiteQuiz = lazy(() =>
+  import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({
+    default: SiteQuiz,
+  })),
+);
 const url = absUrl("/site-profissional");
-const title = "Seu Site Profissional por R$ 99,99/mês em Curitiba e SJP | 0WEB";
+const title = "Criação de sites em Curitiba e SJP | R$ 99,99/mês | 0WEB";
 const description =
-  "Site responsivo com hospedagem, suporte e SEO local para Curitiba e São José dos Pinhais. Conheça projetos da 0WEB e solicite seu site por R$ 99,99/mês.";
+  "Criação de sites em Curitiba e São José dos Pinhais (SJP) por R$ 99,99/mês. Hospedagem, suporte e SEO local incluídos. Peça seu diagnóstico gratuito.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -100,7 +102,7 @@ const faq = [
   ],
   [
     "Já tenho domínio. Posso usá-lo?",
-    "Informe o endereço no diagnóstico para verificarmos a configuração com seu provedor.",
+    "Sim. Depois do diagnóstico, informe o domínio para verificarmos a configuração com seu provedor.",
   ],
   [
     "Como peço uma alteração?",
@@ -111,216 +113,6 @@ const faq = [
     "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
   ],
 ];
-function Locality() {
-  const { location } = useGeoLocation();
-  const [typed, setTyped] = useState<string>();
-  const [cities, setCities] = useState<string[]>([]);
-  useEffect(() => {
-    if (!typed || typed.trim().length < 2) return;
-    let active = true;
-    const timer = setTimeout(() => {
-      searchGeoIntelligenceMunicipalities({ data: { query: typed } })
-        .then((rows) => {
-          if (active) setCities(rows.map((m) => m.city + "/" + m.state));
-        })
-        .catch(() => {});
-    }, 300);
-    return () => {
-      active = false;
-      clearTimeout(timer);
-    };
-  }, [typed]);
-  return (
-    <label>
-      Cidade/UF
-      <input
-        name="city"
-        autoComplete="address-level2"
-        maxLength={100}
-        list="municipios"
-        placeholder="Digite sua cidade"
-        value={typed ?? (location ? location.city + "/" + location.state : "")}
-        onChange={(e) => {
-          setTyped(e.target.value);
-          setCities([]);
-        }}
-      />
-      <datalist id="municipios">
-        {cities.map((city) => (
-          <option key={city} value={city} />
-        ))}
-      </datalist>
-    </label>
-  );
-}
-function mask(value: string) {
-  const n = value
-    .replace(/\D/g, "")
-    .replace(/^55(?=\d{10,11}$)/, "")
-    .slice(0, 11);
-  if (n.length <= 2) return n;
-  return (
-    "(" +
-    n.slice(0, 2) +
-    ") " +
-    n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2")
-  );
-}
-function LeadForm() {
-  const campaignSearch = Route.useSearch();
-  const nativeQuery = new URLSearchParams();
-  for (const [key, value] of Object.entries(campaignSearch))
-    if (value != null) nativeQuery.set(key, String(value));
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    const values = Object.fromEntries(new FormData(event.currentTarget));
-    const phone = String(values.phone).replace(/\D/g, "");
-    if (!/^[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/.test(phone)) {
-      setError("Confira o DDD e o número de telefone.");
-      return;
-    }
-    setBusy(true);
-    setError("");
-    try {
-      const { utm_source, utm_medium, utm_campaign, gclid, fbclid } =
-        getAttributionPayload();
-      const response = await fetch("/api/public/site-profissional", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          phone,
-          utm_source,
-          utm_medium,
-          utm_campaign,
-          gclid,
-          fbclid,
-        }),
-      });
-      const result = response.ok ? await response.json() : null;
-      if (!result?.ok) {
-        setError(
-          response.status === 422
-            ? "Informe uma cidade válida com UF, como Curitiba/PR."
-            : response.status === 400
-              ? "Revise os campos. Preencha cada texto obrigatório com pelo menos duas letras."
-              : "Não conseguimos confirmar seu pedido. Tente novamente em instantes.",
-        );
-        setBusy(false);
-        return;
-      }
-      try {
-        if (result.created === true)
-          trackConversion("generate_lead", { source: "site-profissional" });
-      } catch {
-        /* optional */
-      }
-      window.location.assign("/site-profissional/obrigado");
-    } catch {
-      setError(
-        "Não foi possível confirmar o envio. Confira sua conexão e tente de novo.",
-      );
-      setBusy(false);
-    }
-  }
-  return (
-    <form
-      method="post"
-      action={
-        "/api/public/site-profissional" +
-        (nativeQuery.size ? "?" + nativeQuery.toString() : "")
-      }
-      onSubmit={submit}
-      aria-busy={busy}
-    >
-      <label>
-        Nome *
-        <input
-          name="name"
-          required
-          minLength={2}
-          maxLength={100}
-          autoComplete="name"
-        />
-      </label>
-      <label>
-        Empresa
-        <input
-          name="company"
-          minLength={2}
-          maxLength={140}
-          autoComplete="organization"
-        />
-      </label>
-      <Locality />
-      <label>
-        Segmento
-        <input
-          name="segment"
-          minLength={2}
-          maxLength={100}
-          placeholder="Ex. arquitetura"
-        />
-      </label>
-      <label className="wide">
-        O que sua empresa faz? *
-        <textarea
-          name="services"
-          required
-          minLength={2}
-          maxLength={600}
-          rows={2}
-        />
-      </label>
-      <label>
-        Telefone/WhatsApp *
-        <input
-          name="phone"
-          type="tel"
-          autoComplete="tel-national"
-          required
-          onChange={(e) => {
-            e.target.value = mask(e.target.value);
-          }}
-        />
-      </label>
-      <label>
-        E-mail (opcional)
-        <input name="email" type="email" autoComplete="email" maxLength={254} />
-      </label>
-      <label className="wide">
-        Mensagem (opcional)
-        <textarea name="message" rows={3} maxLength={1200} />
-      </label>
-      <input
-        hidden
-        name="website"
-        autoComplete="off"
-        tabIndex={-1}
-        aria-label="Deixe em branco"
-      />
-      <p className="wide">
-        A 0WEB usará seus dados para responder ao pedido.{" "}
-        <a href="/politica-privacidade" className="underline">
-          Política de privacidade
-        </a>
-      </p>
-      {error && (
-        <strong className="wide text-red-800" role="alert">
-          {error}
-        </strong>
-      )}
-      <button disabled={busy} className="sp-action wide">
-        {busy ? "Enviando…" : "Enviar pedido"}
-        {busy ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}
-      </button>
-    </form>
-  );
-}
-
 // Keep the interactive portfolio below the fold, out of the hero preload.
 const captures = {
   desktop: {
@@ -422,7 +214,8 @@ function CampaignPortrait() {
 
 function Campaign() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const { open: openWhatsAppFunnel } = useWaFunnel();
+  const [started, setStarted] = useState(false);
+  const nativeAction = siteProfessionalNativeAction(Route.useSearch());
   const [sticky, setSticky] = useState(false);
   useEffect(() => {
     const anchor = document.getElementById("sp-start");
@@ -436,12 +229,13 @@ function Campaign() {
   function openRequest(event: MouseEvent<HTMLAnchorElement>) {
     if (!dialog.current?.showModal) return;
     event.preventDefault();
+    setStarted(true);
     dialog.current.showModal();
   }
   const action = (
     <a
       className="sp-action"
-      href="#pedido"
+      href={nativeAction}
       aria-haspopup="dialog"
       onClick={openRequest}
     >
@@ -610,13 +404,14 @@ function Campaign() {
                 </div>
                 <p>Sem período mínimo no mensal.</p>
                 {action}
-                <button
-                  type="button"
+                <a
+                  href={nativeAction}
                   className="sp-secondary"
-                  onClick={() => openWhatsAppFunnel("site-profissional")}
+                  aria-haspopup="dialog"
+                  onClick={openRequest}
                 >
                   Falar pelo WhatsApp <ArrowUpRight size={16} />
-                </button>
+                </a>
               </div>
               <div>
                 <h3>O que está incluído</h3>
@@ -646,9 +441,6 @@ function Campaign() {
                 </p>
               </div>
             </div>
-            <noscript>
-              <LeadForm />
-            </noscript>
           </section>
           <section id="duvidas" className="sp-split">
             <div>
@@ -691,10 +483,17 @@ function Campaign() {
           >
             <X />
           </button>
-          <small>Diagnóstico gratuito</small>
-          <h2 id="sp-dialog-title">Vamos falar do seu site?</h2>
-          <p>Preencha os três campos com *. Os demais são opcionais.</p>
-          <LeadForm />
+          {started && (
+            <Suspense
+              fallback={
+                <h2 id="sp-dialog-title" role="status">
+                  Abrindo diagnóstico…
+                </h2>
+              }
+            >
+              <SiteQuiz action={nativeAction} />
+            </Suspense>
+          )}
         </dialog>
         <nav className="sp-quick" aria-label="Acesso rápido">
           {sticky && (
@@ -710,18 +509,18 @@ function Campaign() {
               <div className="sp-sticky">{action}</div>
             </>
           )}
-          <button
+          <a
+            href={nativeAction}
             className="sp-whats"
-            type="button"
             aria-haspopup="dialog"
             aria-label="WhatsApp — abrir diagnóstico"
             title="Falar pelo WhatsApp"
-            onClick={() => openWhatsAppFunnel("site-profissional-floating")}
+            onClick={openRequest}
           >
             <span aria-hidden="true">
               <Phone size={16} fill="currentColor" />
             </span>
-          </button>
+          </a>
         </nav>
         <footer>
           <a
