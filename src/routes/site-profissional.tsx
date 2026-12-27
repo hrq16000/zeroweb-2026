@@ -29,7 +29,7 @@ const SiteQuiz = lazy(() =>
 const url = absUrl("/site-profissional");
 const title = "Criação de Sites no Brasil | R$ 99,99/mês | 0WEB";
 const description =
-  "Criação de site profissional a partir de R$ 99,99/mês, com atendimento online em todo o Brasil. Hospedagem, suporte e SEO para sua cidade. Prévia gratuita.";
+  "Site profissional a partir de R$ 99,99/mês. Veja a prévia gratuita, pague só se aprovar. Hospedagem, suporte e SEO para sua cidade em todo o Brasil.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -126,7 +126,7 @@ const faq = [
   ],
   [
     "E se eu não gostar do layout?",
-    "Você vê uma prévia gratuita antes de contratar. Se não gostar, pode desistir sem pagar pela prévia.",
+    "Você vê a prévia gratuita antes de pagar. Se não gostar, não contrata e não paga nada pela prévia. A primeira mensalidade só é paga após sua aprovação.",
   ],
   [
     "Meu site vai aparecer no Google?",
@@ -134,11 +134,15 @@ const faq = [
   ],
   [
     "Posso cancelar quando quiser?",
-    "Sim. O plano mensal não tem fidelidade. Ao cancelar, a 0WEB garante o backup e a entrega dos arquivos do seu site.",
+    "Sim. O plano mensal não exige permanência mínima nem multa de cancelamento. Você pode optar por não renovar; o site permanece no ar até o fim do ciclo pago, com backup e entrega dos arquivos ao cancelar, ressalvados os direitos legais aplicáveis.",
   ],
   [
     "O domínio é meu?",
-    "Sim. O registro fica em seu nome. No plano anual pago à vista, o domínio está incluído. No mensal, você pode comprá-lo desde o início ou ter direito a ele após o quarto mês.",
+    "Se você já possui ou registra o domínio em seu CPF/CNPJ, ele continua sendo seu. O registro do domínio é separado do mensal. Após o quarto mês de assinatura ativa, a 0WEB oferece o benefício de domínio custeado por ela, sujeito à disponibilidade e às condições abaixo.",
+  ],
+  [
+    "E se eu cancelar antes de completar 12 meses?",
+    "Você não tem multa por cancelar o plano mensal. Se o domínio foi registrado e custeado pela 0WEB como benefício, a transferência gratuita só fica disponível após 12 meses de assinatura ativa. Antes disso, o benefício termina com o cancelamento e não há transferência automática. Domínios próprios do cliente não são afetados. Direitos legais aplicáveis são preservados.",
   ],
   [
     "Já tenho domínio. Posso usá-lo?",
@@ -150,7 +154,7 @@ const faq = [
   ],
   [
     "Quando meu site fica pronto e como pago?",
-    "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
+    "Com o material em mãos, combinamos o prazo conforme a complexidade. Você não paga antecipadamente: a primeira mensalidade só é paga depois de aprovar a prévia, por Pix ou cartão. O plano não oferece garantia comercial adicional de reembolso; os direitos legais permanecem preservados.",
   ],
 ];
 function CampaignHeroStage() {
@@ -326,7 +330,7 @@ function Campaign() {
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Criação de sites com hospedagem, suporte e SEO para sua cidade, a partir de{" "}
+                  Veja uma prévia do seu site, sem pagar nada. Gostou? A partir de{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
@@ -334,6 +338,14 @@ function Campaign() {
                   <b>sem taxa de instalação.</b>
                 </p>
                 <CampaignHeroStage />
+              </div>
+              <div className="sp-approval" aria-label="Vantagens antes de contratar">
+                <span>
+                  <Check size={16} aria-hidden="true" /> Prévia gratuita
+                </span>
+                <span>
+                  <Check size={16} aria-hidden="true" /> Só paga se aprovar
+                </span>
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
@@ -346,15 +358,114 @@ function Campaign() {
                   <Check size={15} /> <span>Sem fidelidade</span>
                 </span>
                 <a href="#sp-domain">
-                  <Check size={15} /> <span>Domínio em seu nome</span>
+                  <Check size={15} /> <span>Domínio: veja as condições</span>
                 </a>
                 <a href="#beneficios">
-                  <Check size={15} /> <span>Apareça no Google</span>
+                  <Check size={15} /> <span>SEO para sua cidade</span>
                 </a>
               </div>
             </div>
           </section>
+          <section className="sp-competitive" aria-labelledby="sp-competitive-title">
+            <div className="sp-competitive-intro">
+              <div>
+                <small>ESCOLHA COM CLAREZA</small>
+                <h2 id="sp-competitive-title">
+                  Por que escolher <em>a 0WEB?</em>
+                </h2>
+              </div>
+              <p>
+                Três caminhos para colocar sua empresa na internet. Compare a rotina, o investimento
+                e a responsabilidade de cada modelo.
+              </p>
+            </div>
+            <div className="sp-competitive-grid">
+              <article>
+                <span className="sp-compare-number">01 / POR CONTA PRÓPRIA</span>
+                <h3>Construtores de sites</h3>
+                <p>
+                  Plataformas como Wix ou Canva dão ferramentas para você montar e editar a página.
+                </p>
+                <p>
+                  <strong>Consideração:</strong> em geral, você dedica tempo à configuração,
+                  conteúdo, manutenção e aprendizado.
+                </p>
+              </article>
+              <article>
+                <span className="sp-compare-number">02 / POR PROJETO</span>
+                <h3>Agência tradicional</h3>
+                <p>
+                  Projetos sob medida podem atender escopos complexos, com orçamento e cronograma
+                  próprios.
+                </p>
+                <p>
+                  <strong>Consideração:</strong> confirme o custo inicial, hospedagem, revisões e
+                  manutenção na proposta.
+                </p>
+              </article>
+              <article className="sp-competitive-feature">
+                <span className="sp-compare-number">03 / PLANO 0WEB</span>
+                <h3>Pronto para seu negócio.</h3>
+                <p>
+                  Você vê a prévia, aprova e só então paga a mensalidade a partir de R$ 99,99. Nós
+                  cuidamos da hospedagem, suporte e SEO previsto no plano.
+                </p>
+                <p>
+                  <strong>Sem taxa de instalação, sem fidelidade no mensal.</strong> Domínio e
+                  recursos extras: condições explícitas.
+                </p>
+              </article>
+            </div>
+            <p className="sp-compare-footnote">
+              Compare o escopo completo, não apenas a mensalidade. Condições de outras empresas
+              variam por plano.
+            </p>
+          </section>
           <CampaignPortfolioStudio requestHref={nativeAction} onOpenRequest={openRequest} />
+          <section className="sp-proof" aria-labelledby="sp-proof-title">
+            <div className="sp-competitive-intro">
+              <div>
+                <small>PROVA DO TRABALHO</small>
+                <h2 id="sp-proof-title">
+                  Não precisa acreditar <em>só na nossa palavra.</em>
+                </h2>
+              </div>
+              <p>
+                Veja o que uma página pode apresentar na prática. São projetos públicos que você
+                pode abrir e explorar agora.
+              </p>
+            </div>
+            <div className="sp-proof-grid">
+              <article>
+                <span>01 / IDENTIDADE</span>
+                <h3>Ambientes e materiais</h3>
+                <p>JKL Decor apresenta trabalhos de móveis planejados e encaminha a consulta.</p>
+                <a href="/portfolio/jkl-decor">
+                  Abrir exemplo real <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>02 / DESCOBERTA</span>
+                <h3>Sabores e localização</h3>
+                <p>Gosto de Verão organiza a experiência da sorveteria em uma página própria.</p>
+                <a href="/portfolio/gosto-de-verao">
+                  Abrir exemplo real <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>03 / APRESENTAÇÃO</span>
+                <h3>Estilo e serviços</h3>
+                <p>Barbearia do Guizão mostra identidade e serviços de maneira visual.</p>
+                <a href="/portfolio/barbearia-do-guizao">
+                  Abrir exemplo real <ArrowUpRight size={16} />
+                </a>
+              </article>
+            </div>
+            <p className="sp-compare-footnote">
+              Exemplos de entregas visuais, não depoimentos, métricas comerciais ou promessas de
+              resultados.
+            </p>
+          </section>
           <CampaignPresenceComparison />
           <section id="beneficios" className="sp-split">
             <div>
@@ -408,8 +519,14 @@ function Campaign() {
                   "Diagnóstico",
                   "Escolha seu tipo de negócio, objetivo e prioridade. Confirme a cidade sugerida ou selecione outro município brasileiro.",
                 ],
-                ["Prévia", "Veja a proposta visual. Se não gostar, não paga pela prévia."],
-                ["Aprovação", "Revise o conteúdo, combine o prazo e pague por Pix ou cartão."],
+                [
+                  "Prévia",
+                  "Veja a proposta visual gratuita. Se não gostar, não contrata e não paga.",
+                ],
+                [
+                  "Aprovação",
+                  "Só se gostar: aprove a prévia e pague a primeira mensalidade por Pix ou cartão.",
+                ],
                 ["Publicação", "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte."],
               ].map(([label, body], i) => (
                 <li key={label}>
@@ -428,7 +545,7 @@ function Campaign() {
                 <div className="sp-price">
                   R$ 99,99<span>/mês</span>
                 </div>
-                <p>Sem período mínimo no mensal.</p>
+                <p>Não pague nada antes de aprovar. Sem período mínimo no mensal.</p>
                 {action}
                 <a
                   href={nativeAction}
@@ -455,10 +572,28 @@ function Campaign() {
                     </li>
                   ))}
                 </ul>
-                <p id="sp-domain">
-                  <strong>Domínio</strong> incluído no anual pago à vista. No mensal, você pode
-                  comprá-lo desde o início ou ter direito a ele após o quarto mês.
-                </p>
+                <div className="sp-domain-policy" id="sp-domain">
+                  <h3>Domínio: regras claras</h3>
+                  <p>
+                    <strong>Seu domínio:</strong> você pode contratar ou trazer seu endereço próprio
+                    desde o início. Se registrado no seu CPF/CNPJ, ele continua sendo seu.
+                  </p>
+                  <p>
+                    <strong>Benefício após o quarto mês:</strong> com assinatura ativa, a 0WEB
+                    custeia o domínio que oferece, sujeito à disponibilidade.
+                  </p>
+                  <p>
+                    <strong>Transferência após 12 meses:</strong> para o domínio custeado pela 0WEB,
+                    a transferência ao cliente é gratuita depois de 12 meses de assinatura ativa. Se
+                    cancelar antes, o benefício termina e não há transferência automática. O
+                    endereço poderá expirar conforme as regras do registrador.
+                  </p>
+                  <p>
+                    O plano mensal continua sem fidelidade; a condição de 12 meses se refere somente
+                    ao benefício do domínio. Domínio incluído no anual pago à vista mantém as
+                    condições específicas da proposta. Direitos legais aplicáveis preservados.
+                  </p>
+                </div>
                 <p>
                   <strong>Fora do plano</strong> <br />
                   Painel administrativo, gestão de anúncios e recursos adicionais.
@@ -589,7 +724,21 @@ function Campaign() {
             <h2>
               Pare de perder vendas para quem <em>aparece antes de você.</em>
             </h2>
-            {action}
+            <p>
+              Veja primeiro. A partir de R$ 99,99/mês, sem taxa de instalação. Você só paga depois
+              de aprovar a prévia.
+            </p>
+            <a
+              className="sp-action"
+              href={nativeAction}
+              aria-haspopup="dialog"
+              onClick={openRequest}
+            >
+              QUERO MEU SITE AGORA <ArrowUpRight size={21} />
+            </a>
+            <p className="sp-final-note">
+              Diagnóstico gratuito · atendimento online em todo o Brasil
+            </p>
           </section>
         </main>
         <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title">
