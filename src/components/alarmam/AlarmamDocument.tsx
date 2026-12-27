@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { SITE, isValidGa4, isValidGtm } from "@/lib/site-config";
-import { projeto as dados, publication } from "./project.server";
+import { projeto as dados, publication, contatoAlarmam, contatoProposta } from "./project.server";
 import { Store } from "./Store";
 
 const momentos = [
@@ -100,12 +100,8 @@ function Contato({
   destaque?: boolean;
 }) {
   const tel = tipo === "tel";
-  const numero = tel ? dados.fixo : dados.celular;
-  if (!numero.confirmado) return null;
-  const destino = "55" + numero.valor.replace(/\D/g, "");
-  const href = tel
-    ? "tel:+" + destino
-    : "https://wa.me/" + destino + "?text=" + encodeURIComponent(dados.mensagens[assunto]);
+  const href = contatoAlarmam(tipo, assunto);
+  if (!href) return null;
   const Icon = tel ? Phone : MessageCircle;
   return (
     <a className={destaque ? "cta" : "contact"} href={href} data-posicao={pos}>
@@ -200,11 +196,6 @@ export function AlarmamDocument({
     telephone: dados.fixo.valor,
     areaServed: dados.regioes.valor,
   };
-  const contatoHost =
-    "https://wa.me/" +
-    host +
-    "?text=" +
-    encodeURIComponent("Olá, 0web! Quero conversar sobre a proposta da ALARMAM.");
   const faq = [
     ["Pedir orçamento me obriga a contratar?", "Não. O orçamento é sem compromisso."],
     [
@@ -271,7 +262,7 @@ export function AlarmamDocument({
                 Proposta de modernização criada pela <strong>0web</strong>. Este não é o site
                 oficial da ALARMAM.
               </p>
-              <a href={contatoHost}>
+              <a href={contatoProposta(host)}>
                 Falar com a 0web <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </div>

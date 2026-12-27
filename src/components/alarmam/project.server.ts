@@ -85,3 +85,23 @@ export function alarmamSitemap(p = projeto.publicacao) {
     ? [{ path: "/portfolio/alarmam", changefreq: "monthly" as const, priority: "0.7" }]
     : [];
 }
+
+// Os destinos são montados no servidor. O atendimento comercial nunca
+// recebe o telefone da plataforma, mesmo se o cadastro ficar incompleto.
+export function contatoAlarmam(tipo: "wa" | "tel", assunto: keyof typeof projeto.mensagens) {
+  const numero = tipo === "tel" ? projeto.fixo : projeto.celular;
+  if (!numero.confirmado) return null;
+  const destino = "55" + numero.valor.replace(/\D/g, "");
+  return tipo === "tel"
+    ? "tel:+" + destino
+    : "https://wa.me/" + destino + "?text=" + encodeURIComponent(projeto.mensagens[assunto]);
+}
+
+export function contatoProposta(host: string) {
+  return (
+    "https://wa.me/" +
+    host +
+    "?text=" +
+    encodeURIComponent("Olá, 0web! Quero conversar sobre a proposta da ALARMAM.")
+  );
+}
