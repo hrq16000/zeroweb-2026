@@ -29,6 +29,10 @@ import { siteProfessionalNativeAction } from "@/lib/site-profissional/attributio
 
 import css from "@/styles/site-profissional.css?url";
 import { CampaignPortfolioStudio } from "@/components/site-profissional/CampaignPortfolioStudio";
+import {
+  CampaignGallery,
+  CampaignCreationScene,
+} from "@/components/site-profissional/CampaignGallery";
 
 const SiteQuiz = lazy(() =>
   import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({
@@ -491,6 +495,7 @@ function Campaign() {
             </p>
           </section>
           <CampaignPortfolioStudio requestHref={nativeAction} onOpenRequest={openRequest} />
+          <CampaignGallery />
           <section className="sp-proof" aria-labelledby="sp-proof-title">
             <div className="sp-competitive-intro">
               <div>
@@ -629,11 +634,16 @@ function Campaign() {
               ].map(([label, body], i) => (
                 <li key={label}>
                   <b>0{i + 1}</b>
+                  <CampaignCreationScene step={i} />
                   <h3>{label}</h3>
                   <p>{body}</p>
                 </li>
               ))}
             </ol>
+            <p className="sp-compare-footnote">
+              Representação visual das etapas. *Prazo contado após o briefing completo; publicação
+              após sua aprovação.
+            </p>
           </section>
           <section id="pedido">
             <div className="sp-offer sp-split">
