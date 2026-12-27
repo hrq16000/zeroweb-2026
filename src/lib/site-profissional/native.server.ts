@@ -5,22 +5,14 @@ import {
   findExactGeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
 import { cities, byId } from "./catalogue";
-import {
-  needs,
-  primary,
-  extra,
-  segments,
-  priorities,
-  questions,
-  pair,
-} from "./choices";
+import { starterCities } from "./starter-cities";
+import { needs, primary, extra, segments, priorities, questions, pair } from "./choices";
 
 const hidden = (key: string, value: string | number) =>
   '<input type="hidden" name="' + key + '" value="' + value + '">';
 const button = (key: string, value: string, label = value) =>
   '<button name="' + key + '" value="' + value + '">' + label + "</button>";
-const options = (key: string, values: string[]) =>
-  values.map((v) => button(key, v)).join("");
+const options = (key: string, values: string[]) => values.map((v) => button(key, v)).join("");
 
 function ipHint(headers: Headers) {
   const hint =
@@ -34,17 +26,12 @@ function ipHint(headers: Headers) {
       city: headers.get("cf-ipcity"),
       region: headers.get("cf-region-code") ?? headers.get("cf-region"),
     });
-  return (
-    hint && findExactGeoIntelligenceMunicipality(hint.city, hint.state, cities)
-  );
+  return hint && findExactGeoIntelligenceMunicipality(hint.city, hint.state, cities);
 }
 
 // Only catalogue labels, allowlisted answers and canonical IDs can enter this HTML.
 // Neither the contact nor the visitor's search terms travel in a URL.
-export function nativeStep(
-  request: Request,
-  fields: Record<string, string> = {},
-) {
+export function nativeStep(request: Request, fields: Record<string, string> = {}) {
   const { services, segment, priority, uf } = fields;
   const city = byId.get(Number(fields.ibge));
   const back = Number(fields._back);
@@ -62,11 +49,9 @@ export function nativeStep(
   let body = step < 5 ? hidden("_wizard", step) : "";
   if (step > 1) body += hidden("services", services);
   if (step > 2) body += hidden("segment", segment);
-  if (step > 3 && city)
-    body += hidden("ibge", city.id) + hidden("city", pair(city));
+  if (step > 3 && city) body += hidden("ibge", city.id) + hidden("city", pair(city));
   if (step === 1) body += options("services", needs);
-  if (step === 2)
-    body += options("segment", more ? extra : [...primary, "Outro"]);
+  if (step === 2) body += options("segment", more ? extra : [...primary, "Outro"]);
   if (step === 3) {
     const detected = city ?? ipHint(request.headers);
     if (detected && !GEO_INTELLIGENCE_UFS.has(uf))
@@ -84,10 +69,9 @@ export function nativeStep(
           .join("") +
         "</select></label><button>Continuar</button>";
     } else {
-      for (const id of [4106902, 4125506, 4119152, 4105805, 4101804, 4100400]) {
+      for (const { id } of starterCities.slice(0, 8)) {
         const place = byId.get(id);
-        if (place && place.id !== detected?.id)
-          body += button("ibge", String(id), pair(place));
+        if (place && place.id !== detected?.id) body += button("ibge", String(id), pair(place));
       }
       body +=
         '<label>Outros municípios<select name="uf"><option value="">Selecione o estado</option>' +
@@ -123,13 +107,7 @@ export function nativeStep(
         (step > 3 && city ? hidden("ibge", city.id) : "") +
         button(
           "_back",
-          String(
-            more
-              ? 2
-              : step === 3 && GEO_INTELLIGENCE_UFS.has(uf)
-                ? 3
-                : step - 1,
-          ),
+          String(more ? 2 : step === 3 && GEO_INTELLIGENCE_UFS.has(uf) ? 3 : step - 1),
           "← Voltar",
         ) +
         "</form>"
@@ -137,9 +115,7 @@ export function nativeStep(
   const landingHref = siteProfessionalLandingAction(
     Object.fromEntries(new URL(request.url).searchParams),
   ).replaceAll("&", "&amp;");
-  const title = more
-    ? "Qual destas áreas combina com seu negócio?"
-    : questions[step - 1];
+  const title = more ? "Qual destas áreas combina com seu negócio?" : questions[step - 1];
   return new Response(
     `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 0WEB</title>
  <style>*{box-sizing:border-box}body{font:17px/1.45 system-ui;color:#f8fbff;background:#081024;margin:0 auto;max-width:520px;padding:6vh 20px}form,label{display:grid;gap:12px;min-width:0}h1{font-size:30px;line-height:1.1}button,input,select{font:inherit;color:inherit;text-align:left;border:1px solid #6183b7;border-radius:14px;padding:14px;background:#132449;max-width:100%;min-width:0}button{cursor:pointer}button:hover,button:focus{background:#234688}form+form{margin:16px 0}a,small{color:#73deff}progress{display:block;width:100%;margin-top:10px;accent-color:#70e9ff}</style>

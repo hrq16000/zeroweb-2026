@@ -1,16 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  useEffect,
-  useRef,
-  useState,
-  lazy,
-  Suspense,
-  type MouseEvent,
-} from "react";
+import { useEffect, useRef, useState, lazy, Suspense, type MouseEvent } from "react";
 import {
   ArrowDown,
   ArrowUp,
-  Phone,
+  ClipboardList,
   ArrowUpRight,
   Check,
   Plus,
@@ -34,9 +27,9 @@ const SiteQuiz = lazy(() =>
   })),
 );
 const url = absUrl("/site-profissional");
-const title = "Criação de sites em Curitiba e SJP | R$ 99,99/mês | 0WEB";
+const title = "Criação de Sites no Brasil | R$ 99,99/mês | 0WEB";
 const description =
-  "Criação de sites em Curitiba e São José dos Pinhais (SJP) por R$ 99,99/mês. Hospedagem, suporte e SEO local incluídos. Peça seu diagnóstico gratuito.";
+  "Criação de site profissional a partir de R$ 99,99/mês, com atendimento online em todo o Brasil. Hospedagem, suporte e SEO para sua cidade. Prévia gratuita.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -52,16 +45,22 @@ export const Route = createFileRoute("/site-profissional")({
       { property: "og:url", content: url },
       {
         property: "og:image",
-        content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
+        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
       },
       { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Site Profissional 0WEB, a partir de R$ 99,99 por mês" },
+      {
+        property: "og:image:alt",
+        content: "Site Profissional 0WEB para todo o Brasil, a partir de R$ 99,99 por mês",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: absUrl("/images/site-profissional/0web-site-profissional.jpg") },
+      {
+        name: "twitter:image",
+        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
+      },
     ],
     scripts: [
       {
@@ -69,10 +68,12 @@ export const Route = createFileRoute("/site-profissional")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "Site Profissional",
+          name: "Criação de sites profissionais",
+          serviceType: "Criação de sites institucionais responsivos com SEO",
+          description,
           url,
           provider: { "@type": "Organization", name: "0WEB", url: absUrl("/") },
-          areaServed: ["Curitiba", "São José dos Pinhais"],
+          areaServed: { "@type": "Country", name: "Brasil" },
           offers: {
             "@type": "Offer",
             url,
@@ -104,6 +105,26 @@ export const Route = createFileRoute("/site-profissional")({
 
 const faq = [
   [
+    "A 0WEB cria sites para empresas de qualquer cidade do Brasil?",
+    "Sim. Nossa base é Curitiba e São José dos Pinhais, no Paraná, mas todo o atendimento é online. Você pode solicitar seu site profissional de qualquer município brasileiro, sem precisar de uma visita presencial.",
+  ],
+  [
+    "Quanto custa criar um site profissional para uma pequena empresa?",
+    "O plano mensal começa em R$ 99,99/mês, sem taxa de instalação. Inclui site institucional responsivo, hospedagem, suporte, SEO nos títulos e textos e uma alteração por semana, sem acúmulo. Recursos adicionais são avaliados à parte.",
+  ],
+  [
+    "Como funciona o SEO do site para aparecer na minha cidade?",
+    "No diagnóstico, identificamos seu município, seus serviços e sua área de atuação. Os títulos e textos combinam pesquisas de orçamento, nomes dos serviços e termos que seus clientes realmente procuram na sua cidade. A indexação e a posição são decididas pelos buscadores.",
+  ],
+  [
+    "Já tenho Instagram ou Facebook. Preciso de um site para minha empresa?",
+    "Um site próprio concentra serviços, informações, fotos e formas de solicitar orçamento em um endereço que pode ser divulgado nas redes sociais ou encontrado em buscas. Ele complementa suas redes; não é necessário abandoná-las.",
+  ],
+  [
+    "Posso usar o site como página de destino de anúncios no Google ou Facebook?",
+    "Sim, a página pode receber o visitante de uma campanha e apresentar sua oferta. Gestão de anúncios e recursos adicionais não fazem parte do plano mensal de site; avaliamos essas necessidades no diagnóstico.",
+  ],
+  [
     "E se eu não gostar do layout?",
     "Você vê uma prévia gratuita antes de contratar. Se não gostar, pode desistir sem pagar pela prévia.",
   ],
@@ -132,26 +153,117 @@ const faq = [
     "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
   ],
 ];
-function CampaignPortrait() {
+function CampaignHeroStage() {
   return (
-    <div className="sp-frame" aria-hidden="true">
-      <div className="sp-traces">
-        <i />
-        <i />
-        <i />
+    <figure className="sp-hero-stage" aria-label="Projeto real JKL Decor em duas telas">
+      <div className="sp-stage-orbit" aria-hidden="true" />
+      <div className="sp-stage-ruler" aria-hidden="true">
+        <span>0WEB / EXPERIÊNCIA DIGITAL</span>
+        <span>01—04</span>
       </div>
-      <img
-        src="/images/site-profissional/loja-460.webp"
-        srcSet="/images/site-profissional/loja-290.webp 290w, /images/site-profissional/loja-460.webp 460w, /images/site-profissional/loja-650.webp 650w"
-        sizes="(min-width: 1400px) 418px, (min-width: 740px) 31vw, min(39vw, 205px)"
-        alt=""
-        width={460}
-        height={596}
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-      />
-    </div>
+      <div className="sp-stage-desktop">
+        <div className="sp-stage-chrome" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span>0web.com.br/portfolio/jkl-decor</span>
+        </div>
+        <img
+          src="/images/site-profissional/editorial/jkl-decor-640.webp"
+          srcSet="/images/site-profissional/editorial/jkl-decor-640.webp 640w, /images/site-profissional/editorial/jkl-decor-1060.webp 1060w"
+          sizes="(min-width: 1200px) 530px, (min-width: 740px) 39vw, 1px"
+          width={1060}
+          height={679}
+          alt="Site público JKL Decor em tela de computador"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      </div>
+      <div className="sp-stage-phone">
+        <div className="sp-stage-notch" aria-hidden="true" />
+        <img
+          src="/images/site-profissional/editorial/jkl-decor-260.webp"
+          srcSet="/images/site-profissional/editorial/jkl-decor-260.webp 260w, /images/site-profissional/editorial/jkl-decor-390.webp 390w"
+          sizes="(min-width: 1200px) 175px, (min-width: 740px) 12vw, 28vw"
+          width={390}
+          height={844}
+          alt="Site público JKL Decor em um celular"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
+      </div>
+      <figcaption className="sp-stage-caption">
+        <span className="sp-stage-live" aria-hidden="true" />
+        <span>
+          <b>JKL Decor</b>
+          <small>PROJETO REAL · NO AR</small>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function CampaignPresenceComparison() {
+  return (
+    <section className="sp-presence" aria-labelledby="sp-presence-title">
+      <div className="sp-presence-copy">
+        <small>A diferença está na experiência</small>
+        <h2 id="sp-presence-title">
+          Ser encontrado é só <em>o começo.</em>
+        </h2>
+        <p>
+          Quem encontra sua empresa precisa entender o que você faz, onde atende e por que vale a
+          pena conversar com você. Compare uma presença básica com um site criado para apresentar um
+          negócio.
+        </p>
+      </div>
+      <fieldset className="sp-presence-console">
+        <legend className="sp-presence-legend">Comparar experiências digitais</legend>
+        <input type="radio" name="sp-presence-view" id="sp-presence-basic" defaultChecked />
+        <input type="radio" name="sp-presence-view" id="sp-presence-site" />
+        <div className="sp-presence-switch">
+          <label htmlFor="sp-presence-basic">Presença básica</label>
+          <label htmlFor="sp-presence-site">Site profissional</label>
+        </div>
+        <div className="sp-presence-panel sp-presence-basic">
+          <div className="sp-presence-tag">EXEMPLO ILUSTRATIVO · INFORMAÇÕES DISPERSAS</div>
+          <div className="sp-presence-profile">
+            <div className="sp-presence-avatar" aria-hidden="true">
+              <Search size={26} />
+            </div>
+            <div>
+              <b>Seu negócio</b>
+              <span>Nome, telefone e localização</span>
+            </div>
+          </div>
+          <div className="sp-presence-placeholder">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="sp-presence-caption">
+            O visitante precisa buscar mais informações para tomar uma decisão.
+          </div>
+        </div>
+        <div className="sp-presence-panel sp-presence-site">
+          <div className="sp-presence-tag">PROJETO REAL · OLD SCHOOL BAKECHERI</div>
+          <img
+            src="/images/site-profissional/editorial/old-school-bakecheri-640.webp"
+            width={640}
+            height={410}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            alt="Captura pública do projeto Old School Bakecheri"
+          />
+          <div className="sp-presence-caption">
+            Identidade, história, localização e próximo passo numa experiência própria.
+          </div>
+        </div>
+      </fieldset>
+    </section>
   );
 }
 
@@ -176,12 +288,7 @@ function Campaign() {
     dialog.current.showModal();
   }
   const action = (
-    <a
-      className="sp-action"
-      href={nativeAction}
-      aria-haspopup="dialog"
-      onClick={openRequest}
-    >
+    <a className="sp-action" href={nativeAction} aria-haspopup="dialog" onClick={openRequest}>
       QUERO MEU SITE <ArrowUpRight size={21} />
     </a>
   );
@@ -194,7 +301,9 @@ function Campaign() {
         <header id="inicio" tabIndex={-1}>
           <a className="sp-logo" href="/" aria-label="0WEB, página inicial">
             <img
-              src="/images/site-profissional/0web-marca.webp"
+              src="/images/site-profissional/0web-marca-240.webp"
+              srcSet="/images/site-profissional/0web-marca-240.webp 240w, /images/site-profissional/0web-marca.webp 450w"
+              sizes="(min-width: 740px) 210px, 125px"
               alt="0WEB · Do zero ao digital"
               width={450}
               height={109}
@@ -210,28 +319,26 @@ function Campaign() {
           <section className="sp-hero">
             <div className="sp-copy">
               <small>
-                <MapPin size={15} /> Curitiba e São José dos Pinhais
+                <MapPin size={15} /> Atendimento online em todo o Brasil
               </small>
               <h1>
-                Mais clientes. <span>Mais credibilidade.</span>{" "}
-                <em>Mais vendas.</em>
+                Seu site profissional. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Seu site profissional com hospedagem, suporte e SEO local — a
-                  partir de{" "}
+                  Criação de sites com hospedagem, suporte e SEO para sua cidade, a partir de{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
                   <span className="sp-comma">, </span>
                   <b>sem taxa de instalação.</b>
                 </p>
-                <CampaignPortrait />
+                <CampaignHeroStage />
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
                 <a href="#projetos" className="sp-work-link">
-                  Ver exemplo <ArrowDown size={17} />
+                  Ver projetos <ArrowDown size={17} />
                 </a>
               </div>
               <div className="sp-note">
@@ -247,10 +354,8 @@ function Campaign() {
               </div>
             </div>
           </section>
-          <CampaignPortfolioStudio
-            requestHref={nativeAction}
-            onOpenRequest={openRequest}
-          />
+          <CampaignPortfolioStudio requestHref={nativeAction} onOpenRequest={openRequest} />
+          <CampaignPresenceComparison />
           <section id="beneficios" className="sp-split">
             <div>
               <small>Site profissional</small>
@@ -260,8 +365,8 @@ function Campaign() {
                 <em>orçamento.</em>
               </h2>
               <p>
-                Quem pesquisa um serviço quer saber se você atende a região,
-                como trabalha e por onde começar.
+                Quem pesquisa um serviço quer saber se você atende a região, como trabalha e por
+                onde começar.
               </p>
             </div>
             <div className="sp-rows">
@@ -270,7 +375,7 @@ function Campaign() {
                   [
                     Search,
                     "Mostre onde você atende",
-                    "Títulos e descrições combinam seus serviços com as cidades atendidas. É a base do SEO local.",
+                    "Títulos, descrições e conteúdo combinam seus serviços com a cidade do cliente e as regiões que sua empresa realmente atende.",
                   ],
                   [
                     Smartphone,
@@ -301,20 +406,11 @@ function Campaign() {
               {[
                 [
                   "Diagnóstico",
-                  "Escolha seu tipo de negócio, objetivo e prioridade em cinco passos guiados.",
+                  "Escolha seu tipo de negócio, objetivo e prioridade. Confirme a cidade sugerida ou selecione outro município brasileiro.",
                 ],
-                [
-                  "Prévia",
-                  "Veja a proposta visual. Se não gostar, não paga pela prévia.",
-                ],
-                [
-                  "Aprovação",
-                  "Revise o conteúdo, combine o prazo e pague por Pix ou cartão.",
-                ],
-                [
-                  "Publicação",
-                  "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte.",
-                ],
+                ["Prévia", "Veja a proposta visual. Se não gostar, não paga pela prévia."],
+                ["Aprovação", "Revise o conteúdo, combine o prazo e pague por Pix ou cartão."],
+                ["Publicação", "A 0WEB coloca o site no ar e cuida da hospedagem e do suporte."],
               ].map(([label, body], i) => (
                 <li key={label}>
                   <b>0{i + 1}</b>
@@ -340,7 +436,7 @@ function Campaign() {
                   aria-haspopup="dialog"
                   onClick={openRequest}
                 >
-                  Falar pelo WhatsApp <ArrowUpRight size={16} />
+                  Pedir diagnóstico gratuito <ArrowUpRight size={16} />
                 </a>
               </div>
               <div>
@@ -350,7 +446,7 @@ function Campaign() {
                     "Site institucional responsivo",
                     "Hospedagem e suporte",
                     "Backup e entrega dos arquivos ao cancelar",
-                    "SEO local nos títulos e textos",
+                    "SEO para sua cidade nos títulos e textos",
                     "Uma alteração por semana, sem acúmulo",
                   ].map((x) => (
                     <li key={x}>
@@ -360,15 +456,111 @@ function Campaign() {
                   ))}
                 </ul>
                 <p id="sp-domain">
-                  <strong>Domínio</strong> incluído no anual pago à vista. No
-                  mensal, você pode comprá-lo desde o início ou ter direito a
-                  ele após o quarto mês.
+                  <strong>Domínio</strong> incluído no anual pago à vista. No mensal, você pode
+                  comprá-lo desde o início ou ter direito a ele após o quarto mês.
                 </p>
                 <p>
                   <strong>Fora do plano</strong> <br />
-                  Painel administrativo, gestão de anúncios e recursos
-                  adicionais.
+                  Painel administrativo, gestão de anúncios e recursos adicionais.
                 </p>
+              </div>
+            </div>
+          </section>
+          <section
+            className="sp-national"
+            id="criacao-sites-brasil"
+            aria-labelledby="sp-national-title"
+          >
+            <div className="sp-national-intro">
+              <div>
+                <small>Do Paraná para o Brasil</small>
+                <h2 id="sp-national-title">
+                  Criação de sites para empresas <em>na sua cidade.</em>
+                </h2>
+              </div>
+              <div>
+                <p>
+                  Somos a 0WEB, com base em Curitiba e São José dos Pinhais (PR). Criamos sites
+                  profissionais com atendimento 100% online em todos os 26 estados e no Distrito
+                  Federal. Da capital ao interior, o diagnóstico identifica a cidade do seu negócio
+                  e adapta o conteúdo à sua realidade.
+                </p>
+                <p>
+                  Se você procura uma agência de criação de sites para pequenas empresas, um site
+                  institucional com hospedagem e suporte mensal ou quer renovar uma página que não
+                  apresenta bem o seu trabalho, comece pelo diagnóstico gratuito.
+                </p>
+              </div>
+            </div>
+            <div className="sp-national-grid">
+              <article>
+                <span>01 / COMÉRCIO</span>
+                <h3>Site para lojas e negócios locais</h3>
+                <p>
+                  Apresente produtos, categorias, localização e horários. Uma vitrine digital
+                  própria facilita a descoberta da loja por quem pesquisa na região.
+                </p>
+                <a href="/sites/comercios">
+                  Sites para comércios <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>02 / SERVIÇOS</span>
+                <h3>Site para profissionais e prestadores de serviços</h3>
+                <p>
+                  Mostre especialidades, áreas de atendimento e trabalhos realizados para quem
+                  procura um profissional e quer solicitar um orçamento.
+                </p>
+                <a href="/sites/prestadores-de-servicos">
+                  Sites para prestadores <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>03 / ALIMENTAÇÃO</span>
+                <h3>Site para restaurantes e estabelecimentos de alimentação</h3>
+                <p>
+                  Organize a apresentação do cardápio, ambiente e endereço. Quem visita pelo celular
+                  encontra informações para decidir onde comer.
+                </p>
+                <a href="/sites/restaurantes">
+                  Sites para restaurantes <ArrowUpRight size={16} />
+                </a>
+              </article>
+              <article>
+                <span>04 / PRESENÇA DIGITAL</span>
+                <h3>Site institucional para empresas</h3>
+                <p>
+                  Concentre a história, serviços, diferenciais e contato em um endereço próprio.
+                  Ideal para empresas que precisam de uma apresentação profissional para clientes.
+                </p>
+                <a href="/portfolio">
+                  Conheça projetos reais <ArrowUpRight size={16} />
+                </a>
+              </article>
+            </div>
+            <div className="sp-national-search">
+              <div>
+                <h3>SEO para sua cidade: seja encontrado por quem procura o que você oferece.</h3>
+                <p>
+                  Uma busca curta como “site para empresa” é diferente de uma busca específica como
+                  “criação de site profissional mensal com hospedagem para pequena empresa”. Na
+                  construção do seu site, aplicamos essa mesma lógica aos seus serviços: termos
+                  curtos, perguntas detalhadas e a localização real de atendimento.
+                </p>
+                <p>
+                  Se você atende presencialmente, o conteúdo pode destacar seu município e regiões
+                  próximas. Se atende online, pode descrever a cobertura regional ou nacional sem
+                  fingir endereços em outras cidades. A 0WEB prepara títulos e conteúdo para busca;
+                  a posição e a indexação dependem do buscador.
+                </p>
+              </div>
+              <div>
+                <h3>Quero criar um site profissional sem taxa de instalação.</h3>
+                <p>
+                  Conheça o plano a partir de R$ 99,99/mês, veja a prévia antes de contratar e
+                  solicite um diagnóstico com a localização do seu negócio.
+                </p>
+                {action}
               </div>
             </div>
           </section>
@@ -400,11 +592,7 @@ function Campaign() {
             {action}
           </section>
         </main>
-        <dialog
-          ref={dialog}
-          className="sp-dialog"
-          aria-labelledby="sp-dialog-title"
-        >
+        <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title">
           <button
             type="button"
             className="sp-close"
@@ -441,23 +629,19 @@ function Campaign() {
           )}
           <a
             href={nativeAction}
-            className="sp-whats"
+            className="sp-diagnostic"
             aria-haspopup="dialog"
-            aria-label="WhatsApp — abrir diagnóstico"
-            title="Falar pelo WhatsApp"
+            aria-label="Iniciar diagnóstico gratuito"
+            title="Iniciar diagnóstico gratuito"
             onClick={openRequest}
           >
             <span aria-hidden="true">
-              <Phone size={16} fill="currentColor" />
+              <ClipboardList size={24} />
             </span>
           </a>
         </nav>
         <footer>
-          <a
-            href="/"
-            className="sp-footbrand"
-            aria-label="0WEB, página inicial"
-          >
+          <a href="/" className="sp-footbrand" aria-label="0WEB, página inicial">
             <img
               alt="0WEB · Do zero ao digital"
               src="/images/site-profissional/0web-completa.webp"
@@ -475,4 +659,3 @@ function Campaign() {
     </>
   );
 }
-

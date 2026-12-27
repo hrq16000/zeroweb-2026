@@ -26,14 +26,9 @@ import {
   type CampaignMunicipalitySelection as Selection,
 } from "./selection";
 
-import { nearby } from "./local-areas";
-function Picker({
-  cities,
-  onSelect,
-}: {
-  cities: Place[];
-  onSelect: (place: Place) => void;
-}) {
+import { starterCities } from "./starter-cities";
+
+function Picker({ cities, onSelect }: { cities: Place[]; onSelect: (place: Place) => void }) {
   const [filter, setFilter] = useState("");
   const [term, setTerm] = useState("");
   const [uf, setUf] = useState("");
@@ -44,11 +39,9 @@ function Picker({
   const pending = filter.trim() !== term;
   const options =
     term.length < 2
-      ? nearby
+      ? starterCities.slice(0, 8)
       : suggestGeoIntelligenceMunicipalities(
-          normalizeGeoIntelligenceText(term) === "sjp"
-            ? "São José dos Pinhais/PR"
-            : term,
+          normalizeGeoIntelligenceText(term) === "sjp" ? "São José dos Pinhais/PR" : term,
           cities,
         );
   return (
@@ -74,11 +67,7 @@ function Picker({
         ) : options.length ? (
           <div className="sp-city-list">
             {options.map((place) => (
-              <button
-                type="button"
-                key={place.id}
-                onClick={() => onSelect(place)}
-              >
+              <button type="button" key={place.id} onClick={() => onSelect(place)}>
                 {pair(place)}
               </button>
             ))}
@@ -102,9 +91,7 @@ function Picker({
           <select
             value=""
             onChange={(e) => {
-              const place = cities.find(
-                (x) => x.id === Number(e.target.value) && x.state === uf,
-              );
+              const place = cities.find((x) => x.id === Number(e.target.value) && x.state === uf);
               if (place) onSelect(place);
             }}
           >
@@ -153,12 +140,7 @@ function mask(value: string) {
     .replace(/^55(?=\d{10,11}$)/, "")
     .slice(0, 11);
   if (n.length <= 2) return n;
-  return (
-    "(" +
-    n.slice(0, 2) +
-    ") " +
-    n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2")
-  );
+  return "(" + n.slice(0, 2) + ") " + n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2");
 }
 
 export function SiteQuiz({ action }: { action: string }) {
@@ -170,7 +152,7 @@ export function SiteQuiz({ action }: { action: string }) {
   const [place, setPlace] = useState<Selection | null>(null);
   const [adjust, setAdjust] = useState(false);
   const [locating, setLocating] = useState(false);
-  const [cities, setCities] = useState<Place[]>(nearby);
+  const [cities, setCities] = useState<Place[]>(starterCities);
   const [offline, setOffline] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -227,7 +209,7 @@ export function SiteQuiz({ action }: { action: string }) {
       if (version.current !== ticket) return;
       if (candidate) next = candidate;
       else {
-        const ip = await networkCity(catalogue.then((value) => value?.cities ?? nearby));
+        const ip = await networkCity(catalogue.then((value) => value?.cities ?? starterCities));
         if (ip) next = { ...ip, source: "ip" };
       }
     }
@@ -279,10 +261,7 @@ export function SiteQuiz({ action }: { action: string }) {
     event.preventDefault();
     if (busy || step !== 5 || !place) return;
     const digits = phone.replace(/\D/g, "");
-    if (
-      name.trim().length < 2 ||
-      !/^[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/.test(digits)
-    ) {
+    if (name.trim().length < 2 || !/^[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/.test(digits)) {
       setError("Confira o nome e o WhatsApp com DDD.");
       return;
     }
@@ -323,29 +302,19 @@ export function SiteQuiz({ action }: { action: string }) {
       }
       window.location.assign("/site-profissional/obrigado");
     } catch {
-      setError(
-        "Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.",
-      );
+      setError("Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.");
       setBusy(false);
     }
   }
   return (
-    <form
-      className="sp-quiz"
-      method="post"
-      action={action}
-      onSubmit={submit}
-      aria-busy={busy}
-    >
+    <form className="sp-quiz" method="post" action={action} onSubmit={submit} aria-busy={busy}>
       <small>Diagnóstico gratuito</small>
       <div className="sp-steps">
         <progress value={step} max={5} aria-label="Progresso do diagnóstico" />
         <span aria-live="polite">Passo {step} de 5</span>
       </div>
       <h2 id="sp-dialog-title" ref={title} tabIndex={-1}>
-        {other && step === 2
-          ? "Qual destas áreas combina com seu negócio?"
-          : questions[step - 1]}
+        {other && step === 2 ? "Qual destas áreas combina com seu negócio?" : questions[step - 1]}
       </h2>
       {step === 1 && (
         <Choices
@@ -363,8 +332,8 @@ export function SiteQuiz({ action }: { action: string }) {
       {step === 2 && (
         <>
           <p>
-            Ao escolher, você pode permitir a localização para sugerirmos seu
-            município. Se preferir, negue e use a região da rede ou a lista.
+            Ao escolher, você pode permitir a localização para sugerirmos seu município. Se
+            preferir, negue e use a região da rede ou a lista.
           </p>
           <Choices
             items={other ? extra : [...primary, "Outro"]}
@@ -420,29 +389,17 @@ export function SiteQuiz({ action }: { action: string }) {
           )}
           {adjust && (
             <>
-              <button
-                type="button"
-                className="sp-link"
-                onClick={() => void locate(true)}
-              >
+              <button type="button" className="sp-link" onClick={() => void locate(true)}>
                 <LocateFixed size={17} /> Usar a localização do aparelho
               </button>
               {offline && (
-                <button
-                  type="button"
-                  className="sp-link"
-                  onClick={() => void load()}
-                >
+                <button type="button" className="sp-link" onClick={() => void load()}>
                   Recarregar a lista nacional
                 </button>
               )}
               <Picker cities={cities} onSelect={chooseCity} />
               {place && (
-                <button
-                  type="button"
-                  className="sp-link"
-                  onClick={() => setAdjust(false)}
-                >
+                <button type="button" className="sp-link" onClick={() => setAdjust(false)}>
                   Manter {pair(place)}
                 </button>
               )}
@@ -512,22 +469,13 @@ export function SiteQuiz({ action }: { action: string }) {
           </p>
           <button className="sp-action" type="submit" disabled={busy}>
             {busy ? "Enviando…" : "Receber diagnóstico"}
-            {busy ? (
-              <LoaderCircle className="animate-spin" />
-            ) : (
-              <ArrowRight size={18} />
-            )}
+            {busy ? <LoaderCircle className="animate-spin" /> : <ArrowRight size={18} />}
           </button>
         </>
       )}
       {error && <strong role="alert">{error}</strong>}
       {step > 1 && (
-        <button
-          className="sp-back"
-          type="button"
-          onClick={back}
-          disabled={busy}
-        >
+        <button className="sp-back" type="button" onClick={back} disabled={busy}>
           <ArrowLeft size={16} />
           Voltar
         </button>
