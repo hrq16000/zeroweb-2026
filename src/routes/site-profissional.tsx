@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { absUrl } from "@/lib/seo";
 import { getAttributionPayload } from "@/lib/site-config";
@@ -8,6 +8,7 @@ import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { searchGeoIntelligenceMunicipalities } from "@/lib/geo-intelligence-location.functions";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
+import { useWaFunnel } from "@/components/site/WaFunnelModal";
 import css from "@/styles/site-profissional.css?url";
 
 const url = absUrl("/site-profissional");
@@ -67,26 +68,13 @@ const work = [
   ],
 ];
 const faq = [
-  [
-    "Quando meu site fica pronto?",
-    "Com a lista de páginas, fotos e textos em mãos, combinamos um cronograma com você antes de iniciar a criação.",
-  ],
-  [
-    "A hospedagem está incluída?",
-    "Sim. A mensalidade inclui a hospedagem e o suporte da 0WEB.",
-  ],
-  [
-    "Posso usar meu próprio domínio?",
-    "Se já tem um endereço, informe na conversa. Avaliamos a configuração ou, se precisar de um novo domínio, confirmamos disponibilidade e custos de registro e renovação.",
-  ],
-  [
-    "Como peço alterações?",
-    "Você revisa a página antes da publicação. Depois, solicite ajustes ao suporte. A equipe confirma o que está incluído antes de executar cada pedido.",
-  ],
-  [
-    "Como funciona o pagamento?",
-    "A mensalidade é de R$ 99,99. A equipe confirma as formas de pagamento e a data de vencimento com você antes da contratação.",
-  ],
+  ["Posso cancelar?", "O plano mensal não tem período mínimo. Combine a entrega dos arquivos e a transferência do domínio antes da contratação."],
+  ["O domínio está incluído?", "No anual pago à vista, o domínio está incluído. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês. Confirme titularidade e renovação na contratação."],
+  ["Quantas alterações posso solicitar?", "Uma alteração por semana, sem acumular. Solicite pelo atendimento da 0WEB."],
+  ["Meu site aparece no Google?", "Preparamos títulos, descrições e conteúdo com seus serviços e cidades atendidas. A indexação e a posição dependem do Google."],
+  ["Quanto tempo leva e como pago?", "Com o material em mãos, combinamos o prazo. Você pode pagar por Pix ou cartão com o produtor."],
+  ["Posso ver uma prévia?", "Solicite uma prévia gratuita. Se gostar, siga com a contratação. Se desistir antes de contratar, não paga pela prévia."],
+  ["O que acontece se eu parar de pagar?", "Entre em contato com a 0WEB para verificar a situação da hospedagem e do domínio. As condições de suspensão serão informadas antes da contratação."],
 ];
 function Locality() {
   const { location } = useGeoLocation();
@@ -111,7 +99,6 @@ function Locality() {
     <label>
       Cidade/UF
       <input
-        required
         name="city"
         autoComplete="address-level2"
         maxLength={100}
@@ -224,7 +211,6 @@ function LeadForm() {
         Empresa
         <input
           name="company"
-          required
           minLength={2}
           maxLength={140}
           autoComplete="organization"
@@ -235,7 +221,6 @@ function LeadForm() {
         Segmento
         <input
           name="segment"
-          required
           minLength={2}
           maxLength={100}
           placeholder="Ex. arquitetura"
@@ -297,6 +282,13 @@ function LeadForm() {
   );
 }
 function Campaign() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { open: openWhatsAppFunnel } = useWaFunnel();
+  function openRequest(event: MouseEvent<HTMLAnchorElement>) {
+    if (!dialog.current?.showModal) return;
+    event.preventDefault();
+    dialog.current.showModal();
+  }
   return (
     <div className="sp99">
       <ConsentBanner />
@@ -316,8 +308,7 @@ function Campaign() {
               <em>Profissional</em>
             </h1>
             <p>
-              Mostre o que sua empresa faz e facilite o pedido de orçamento, do
-              celular ao computador.
+              Sua empresa em Curitiba e São José dos Pinhais com um site para apresentar serviços e receber pedidos de orçamento pelo celular ou computador.
             </p>
             <div className="sp-price">
               R$ 99,99<span>/mês</span>
@@ -330,7 +321,7 @@ function Campaign() {
                 </li>
               ))}
             </ul>
-            <a className="sp-action" href="#pedido">
+            <a className="sp-action" href="#pedido" onClick={openRequest}>
               Quero meu site <ArrowDownRight />
             </a>
           </div>
@@ -397,6 +388,7 @@ function Campaign() {
                   height="630"
                   alt=""
                 />
+                {slug === "gosto-de-verao" && <small>Projeto autoral 0WEB</small>}
                 <h3>
                   {name} <ArrowUpRight />
                 </h3>
@@ -438,17 +430,28 @@ function Campaign() {
         </section>
         <section className="sp-split" id="pedido">
           <div>
-            <small>Site Profissional · R$ 99,99/mês</small>
-            <h2>Vamos falar sobre sua empresa?</h2>
-            <p>
-              Conte o que seus clientes precisam encontrar no site. A equipe da
-              0WEB vai entrar em contato para combinar os próximos passos.
-            </p>
+            <small>Investimento transparente</small>
+            <h2>R$ 99,99 por mês</h2>
+            <p>Sem período mínimo no plano mensal. Uma alteração por semana, sem acúmulo.</p>
+            <a className="sp-action" href="#pedido" onClick={openRequest}>Quero meu site <ArrowDownRight /></a>
+            <button type="button" className="sp-secondary" onClick={() => openWhatsAppFunnel("site-profissional")}>Falar pelo WhatsApp</button>
           </div>
-          <LeadForm />
+          <div>
+            <h3>Incluído</h3>
+            <ul className="sp-list">{["Site institucional com apresentação e serviços", "Layout responsivo e hospedagem", "Títulos e descrições para SEO local", "Suporte e alteração semanal"].map(item => <li key={item}><Check size={16}/>{item}</li>)}</ul>
+            <h3>Fora deste plano</h3>
+            <ul className="sp-list"><li>Painel administrativo</li><li>Gestão de anúncios e recursos adicionais</li></ul>
+            <p>Domínio incluído no anual pago à vista. No mensal, você pode comprar o domínio ou ter direito a ele após o quarto mês.</p>
+          </div>
+          <noscript><LeadForm /></noscript>
         </section>
       </main>
-      <footer>0WEB · Curitiba e São José dos Pinhais, PR</footer>
+      <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        <button type="button" className="sp-close" onClick={() => dialog.current?.close()} aria-label="Fechar formulário">×</button>
+        <h2 id="sp-dialog-title">Conte sobre sua empresa</h2>
+        <LeadForm />
+      </dialog>
+      <footer>0WEB · CNPJ 41.723.708/0001-58 · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></footer>
     </div>
   );
 }

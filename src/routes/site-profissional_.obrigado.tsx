@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
+import { useWaFunnel } from "@/components/site/WaFunnelModal";
 import { absUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/site-profissional_/obrigado")({
@@ -10,7 +11,12 @@ export const Route = createFileRoute("/site-profissional_/obrigado")({
     ],
     links: [{ rel: "canonical", href: absUrl("/site-profissional/obrigado") }],
   }),
-  component: () => (
+  component: ThankYou,
+});
+
+function ThankYou() {
+  const { open } = useWaFunnel();
+  return (
     <main className="grid min-h-screen place-items-center bg-blue-50 px-6 text-slate-950">
       <div className="max-w-lg">
         <CheckCircle2 className="mb-6 text-blue-700" size={56} aria-hidden />
@@ -25,6 +31,7 @@ export const Route = createFileRoute("/site-profissional_/obrigado")({
           Se já tiver logotipo, fotos e exemplos dos seus serviços, separe esse
           material para a conversa.
         </p>
+        <button type="button" className="mt-6 block font-bold text-blue-700 underline" onClick={() => open("site-profissional-obrigado")}>Falar pelo WhatsApp</button>
         <a
           className="mt-8 inline-block font-bold text-blue-700 underline"
           href="/site-profissional"
@@ -33,5 +40,5 @@ export const Route = createFileRoute("/site-profissional_/obrigado")({
         </a>
       </div>
     </main>
-  ),
-});
+  );
+}
