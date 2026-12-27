@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useGeoLocation } from "@/components/site/GeoLocationProvider";
 import { getAttributionPayload } from "@/lib/site-config";
-import { trackConversion } from "@/lib/analytics";
+import { getConsent, trackConversion } from "@/lib/analytics";
 import {
   GEO_INTELLIGENCE_UFS,
   suggestGeoIntelligenceMunicipalities,
@@ -148,7 +148,7 @@ function mask(value: string) {
   return "(" + n.slice(0, 2) + ") " + n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2");
 }
 
-export function SiteQuiz({ action }: { action: string }) {
+export function SiteQuiz({ action, initialName = "" }: { action: string; initialName?: string }) {
   const [step, setStep] = useState(1);
   const [need, setNeed] = useState("");
   const [segment, setSegment] = useState("");
@@ -159,13 +159,16 @@ export function SiteQuiz({ action }: { action: string }) {
   const [locating, setLocating] = useState(false);
   const [cities, setCities] = useState<Place[]>(starterCities);
   const [offline, setOffline] = useState(false);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const title = useRef<HTMLHeadingElement>(null);
   const version = useRef(0);
   const attempted = useRef(false);
+  useEffect(() => {
+    if (initialName) setName(initialName);
+  }, [initialName]);
   const geo = useGeoLocation();
   const shared = useRef(geo.location);
   shared.current = geo.location;
@@ -315,8 +318,25 @@ export function SiteQuiz({ action }: { action: string }) {
         return;
       }
       try {
-        if (result.created === true)
-          trackConversion("generate_lead", { source: "site-profissional" });
+        if (result.created === true) {
+          trackConversion("generate_lead", {
+            source: "site-profissional",
+            meta_event_name: "Lead",
+          });
+          const consent = getConsent();
+          const pixel = window as unknown as {
+            fbq?: (...args: unknown[]) => void;
+            google_tag_manager?: unknown;
+          };
+          // GTM receives generate_lead; do not emit a second browser pixel when GTM owns tags.
+          if (
+            consent.ad_storage === "granted" &&
+            !pixel.google_tag_manager &&
+            typeof pixel.fbq === "function"
+          ) {
+            pixel.fbq("track", "Lead", { source: "site-profissional" });
+          }
+        }
       } catch {
         /* optional */
       }
@@ -357,8 +377,14 @@ export function SiteQuiz({ action }: { action: string }) {
     <form className="sp-quiz" method="post" action={action} onSubmit={submit} aria-busy={busy}>
       <small>Diagnóstico gratuito</small>
       <div className="sp-steps">
-        <progress value={step} max={5} aria-label="Progresso do diagnóstico" />
-        <span aria-live="polite">Passo {step} de 5</span>
+        <progress
+          value={initialName ? step + 1 : step}
+          max={initialName ? 6 : 5}
+          aria-label="Progresso do diagnóstico"
+        />
+        <span aria-live="polite">
+          Passo {initialName ? step + 1 : step} de {initialName ? 6 : 5}
+        </span>
       </div>
       <h2 id="sp-dialog-title" ref={title} tabIndex={-1}>
         {other && step === 2 ? "Qual destas áreas combina com seu negócio?" : questions[step - 1]}

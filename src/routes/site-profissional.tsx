@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, lazy, Suspense, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+  type MouseEvent,
+  type FormEvent,
+} from "react";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   ClipboardList,
   ArrowUpRight,
@@ -27,9 +36,9 @@ const SiteQuiz = lazy(() =>
   })),
 );
 const url = absUrl("/site-profissional");
-const title = "Criação de Sites no Brasil | R$ 99,99/mês | 0WEB";
+const title = "Criação de Sites no Brasil em 2 Dias | R$ 99,99/mês | 0WEB";
 const description =
-  "Site profissional a partir de R$ 99,99/mês. Veja a prévia gratuita, pague só se aprovar. Hospedagem, suporte e SEO para sua cidade em todo o Brasil.";
+  "Site profissional em 2 dias corridos após o briefing completo, R$ 99,99/mês, sem instalação ou fidelidade. Prévia gratuita e atendimento online em todo o Brasil.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -52,7 +61,7 @@ export const Route = createFileRoute("/site-profissional")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Site Profissional 0WEB para todo o Brasil, a partir de R$ 99,99 por mês",
+        content: "Site Profissional 0WEB para todo o Brasil, R$ 99,99 por mês",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -110,7 +119,7 @@ const faq = [
   ],
   [
     "Quanto custa criar um site profissional para uma pequena empresa?",
-    "O plano mensal começa em R$ 99,99/mês, sem taxa de instalação. Inclui site institucional responsivo, hospedagem, suporte, SEO nos títulos e textos e uma alteração por semana, sem acúmulo. Recursos adicionais são avaliados à parte.",
+    "O plano mensal de site profissional custa R$ 99,99/mês, sem taxa de instalação ou fidelidade. Inclui site institucional responsivo, hospedagem, suporte, SEO nos títulos e textos e uma alteração por semana, sem acúmulo. Recursos adicionais são avaliados à parte.",
   ],
   [
     "Como funciona o SEO do site para aparecer na minha cidade?",
@@ -154,7 +163,7 @@ const faq = [
   ],
   [
     "Quando meu site fica pronto e como pago?",
-    "Com o material em mãos, combinamos o prazo conforme a complexidade. Você não paga antecipadamente: a primeira mensalidade só é paga depois de aprovar a prévia, por Pix ou cartão. O plano não oferece garantia comercial adicional de reembolso; os direitos legais permanecem preservados.",
+    "Entregamos o site profissional do plano em até 2 dias corridos após recebermos o briefing completo (informações e materiais necessários). Você não paga antecipadamente: a primeira mensalidade só é paga depois de aprovar a prévia, por Pix ou cartão. A publicação depende da sua aprovação e da configuração do domínio. O plano não oferece garantia comercial adicional de reembolso; os direitos legais permanecem preservados.",
   ],
 ];
 function CampaignHeroStage() {
@@ -274,6 +283,8 @@ function CampaignPresenceComparison() {
 function Campaign() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [started, setStarted] = useState(false);
+  const [introName, setIntroName] = useState("");
+  const [quizName, setQuizName] = useState("");
   const nativeAction = siteProfessionalNativeAction(Route.useSearch());
   const [sticky, setSticky] = useState(false);
   useEffect(() => {
@@ -288,6 +299,20 @@ function Campaign() {
   function openRequest(event: MouseEvent<HTMLAnchorElement>) {
     if (!dialog.current?.showModal) return;
     event.preventDefault();
+    setStarted(true);
+    dialog.current.showModal();
+  }
+  function startWithName(event: FormEvent<HTMLFormElement>) {
+    if (!dialog.current?.showModal) return;
+    event.preventDefault();
+    const name = introName.trim();
+    if (name.length < 2) {
+      const field = event.currentTarget.querySelector<HTMLInputElement>('input[name="name"]');
+      field?.setCustomValidity("Informe seu nome.");
+      field?.reportValidity();
+      return;
+    }
+    setQuizName(name);
     setStarted(true);
     dialog.current.showModal();
   }
@@ -326,16 +351,16 @@ function Campaign() {
                 <MapPin size={15} /> Atendimento online em todo o Brasil
               </small>
               <h1>
-                Seu site profissional. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
+                Seu negócio ainda não tem site? <em>Resolva em 2 dias.</em>
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Veja uma prévia do seu site, sem pagar nada. Gostou? A partir de{" "}
+                  Crie seu site profissional em até 2 dias corridos após o briefing completo.{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
                   <span className="sp-comma">, </span>
-                  <b>sem taxa de instalação.</b>
+                  <b>Sem instalação. Sem fidelidade.</b>
                 </p>
                 <CampaignHeroStage />
               </div>
@@ -346,6 +371,50 @@ function Campaign() {
                 <span>
                   <Check size={16} aria-hidden="true" /> Só paga se aprovar
                 </span>
+              </div>
+              <div className="sp-entry" aria-labelledby="sp-entry-title">
+                <div className="sp-entry-head">
+                  <div>
+                    <span>COMECE AGORA · SEM PAGAR</span>
+                    <h2 id="sp-entry-title">Peça sua prévia grátis</h2>
+                  </div>
+                  <span className="sp-entry-step">01 / 06</span>
+                </div>
+                <ol className="sp-entry-flow" aria-label="Etapas do diagnóstico">
+                  <li aria-current="step">Nome</li>
+                  <li>Objetivo</li>
+                  <li>Negócio</li>
+                  <li>Cidade</li>
+                  <li>Prioridade</li>
+                  <li>Contato</li>
+                </ol>
+                <form method="post" action={nativeAction} onSubmit={startWithName}>
+                  <input type="hidden" name="_wizard" value="1" />
+                  <label htmlFor="sp-intro-name">Como podemos chamar você?</label>
+                  <div className="sp-entry-fields">
+                    <input
+                      id="sp-intro-name"
+                      type="text"
+                      name="name"
+                      required
+                      minLength={2}
+                      maxLength={100}
+                      autoComplete="name"
+                      placeholder="Seu nome"
+                      value={introName}
+                      onChange={(e) => {
+                        e.target.setCustomValidity("");
+                        setIntroName(e.target.value);
+                      }}
+                    />
+                    <button className="sp-entry-button" type="submit" aria-haspopup="dialog">
+                      Continuar <ArrowRight size={18} />
+                    </button>
+                  </div>
+                </form>
+                <p>
+                  Sem compromisso. Você escolhe sua cidade e o objetivo do site nas próximas etapas.
+                </p>
               </div>
               <div className="sp-actions" id="sp-start">
                 {action}
@@ -407,8 +476,8 @@ function Campaign() {
                 <span className="sp-compare-number">03 / PLANO 0WEB</span>
                 <h3>Pronto para seu negócio.</h3>
                 <p>
-                  Você vê a prévia, aprova e só então paga a mensalidade a partir de R$ 99,99. Nós
-                  cuidamos da hospedagem, suporte e SEO previsto no plano.
+                  Você vê a prévia, aprova e só então paga a mensalidade R$ 99,99. Nós cuidamos da
+                  hospedagem, suporte e SEO previsto no plano.
                 </p>
                 <p>
                   <strong>Sem taxa de instalação, sem fidelidade no mensal.</strong> Domínio e
@@ -436,30 +505,59 @@ function Campaign() {
               </p>
             </div>
             <div className="sp-proof-grid">
-              <article>
-                <span>01 / IDENTIDADE</span>
-                <h3>Ambientes e materiais</h3>
-                <p>JKL Decor apresenta trabalhos de móveis planejados e encaminha a consulta.</p>
-                <a href="/portfolio/jkl-decor">
-                  Abrir exemplo real <ArrowUpRight size={16} />
-                </a>
-              </article>
-              <article>
-                <span>02 / DESCOBERTA</span>
-                <h3>Sabores e localização</h3>
-                <p>Gosto de Verão organiza a experiência da sorveteria em uma página própria.</p>
-                <a href="/portfolio/gosto-de-verao">
-                  Abrir exemplo real <ArrowUpRight size={16} />
-                </a>
-              </article>
-              <article>
-                <span>03 / APRESENTAÇÃO</span>
-                <h3>Estilo e serviços</h3>
-                <p>Barbearia do Guizão mostra identidade e serviços de maneira visual.</p>
-                <a href="/portfolio/barbearia-do-guizao">
-                  Abrir exemplo real <ArrowUpRight size={16} />
-                </a>
-              </article>
+              {[
+                [
+                  "01 / IDENTIDADE",
+                  "JKL Decor",
+                  "Móveis planejados · PR",
+                  "Ambientes, materiais e pedido de orçamento.",
+                  "/portfolio/jkl-decor",
+                  "/images/site-profissional/editorial/jkl-decor-640.webp",
+                ],
+                [
+                  "02 / DESCOBERTA",
+                  "Gosto de Verão",
+                  "Sorveteria · PR",
+                  "Experiência de sabores e localização.",
+                  "/portfolio/gosto-de-verao",
+                  "/images/site-profissional/desktop-640.webp",
+                ],
+                [
+                  "03 / APRESENTAÇÃO",
+                  "Barbearia do Guizão",
+                  "Serviços e beleza · PR",
+                  "Identidade, estilo e apresentação dos serviços.",
+                  "/portfolio/barbearia-do-guizao",
+                  "/images/site-profissional/editorial/barbearia-do-guizao-640.webp",
+                ],
+                [
+                  "04 / HOSPITALIDADE",
+                  "Pousada Azul Atlântica",
+                  "Hospedagem · ES",
+                  "Acomodações e consulta de disponibilidade.",
+                  "/portfolio/pousada-azul-atlantica",
+                  "/images/site-profissional/editorial/pousada-azul-atlantica-640.webp",
+                ],
+              ].map(([type, name, niche, detail, href, src]) => (
+                <article key={name}>
+                  <img
+                    src={src}
+                    alt={"Captura de tela do projeto " + name}
+                    width={640}
+                    height={410}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                  />
+                  <span>{type}</span>
+                  <h3>{name}</h3>
+                  <b>{niche}</b>
+                  <p>{detail}</p>
+                  <a href={href}>
+                    Abrir exemplo real <ArrowUpRight size={16} />
+                  </a>
+                </article>
+              ))}
             </div>
             <p className="sp-compare-footnote">
               Exemplos de entregas visuais, não depoimentos, métricas comerciais ou promessas de
@@ -521,7 +619,7 @@ function Campaign() {
                 ],
                 [
                   "Prévia",
-                  "Veja a proposta visual gratuita. Se não gostar, não contrata e não paga.",
+                  "Receba seu site pronto para aprovação em até 2 dias corridos após o briefing completo. Se não gostar, não contrata e não paga.",
                 ],
                 [
                   "Aprovação",
@@ -545,7 +643,10 @@ function Campaign() {
                 <div className="sp-price">
                   R$ 99,99<span>/mês</span>
                 </div>
-                <p>Não pague nada antes de aprovar. Sem período mínimo no mensal.</p>
+                <p>
+                  Pronto para aprovação em até 2 dias corridos após briefing completo. Não pague
+                  nada antes de aprovar. Sem período mínimo no mensal.
+                </p>
                 {action}
                 <a
                   href={nativeAction}
@@ -692,8 +793,8 @@ function Campaign() {
               <div>
                 <h3>Quero criar um site profissional sem taxa de instalação.</h3>
                 <p>
-                  Conheça o plano a partir de R$ 99,99/mês, veja a prévia antes de contratar e
-                  solicite um diagnóstico com a localização do seu negócio.
+                  Conheça o plano R$ 99,99/mês, veja a prévia antes de contratar e solicite um
+                  diagnóstico com a localização do seu negócio.
                 </p>
                 {action}
               </div>
@@ -710,7 +811,7 @@ function Campaign() {
             </div>
             <div>
               {faq.map(([q, a]) => (
-                <details key={q}>
+                <details key={q} open>
                   <summary>
                     {q}
                     <Plus size={19} />
@@ -725,8 +826,8 @@ function Campaign() {
               Pare de perder vendas para quem <em>aparece antes de você.</em>
             </h2>
             <p>
-              Veja primeiro. A partir de R$ 99,99/mês, sem taxa de instalação. Você só paga depois
-              de aprovar a prévia.
+              Seu site em até 2 dias corridos após o briefing. R$ 99,99/mês, sem instalação ou
+              fidelidade. Você só paga depois de aprovar a prévia.
             </p>
             <a
               className="sp-action"
@@ -758,7 +859,7 @@ function Campaign() {
                 </h2>
               }
             >
-              <SiteQuiz action={nativeAction} />
+              <SiteQuiz action={nativeAction} initialName={quizName} />
             </Suspense>
           )}
         </dialog>
@@ -773,9 +874,9 @@ function Campaign() {
               >
                 <ArrowUp size={22} />
               </a>
-              <div className="sp-sticky">{action}</div>
             </>
           )}
+          <div className={sticky ? "sp-sticky" : "sp-mobile-sticky"}>{action}</div>
           <a
             href={nativeAction}
             className="sp-diagnostic"

@@ -121,7 +121,7 @@ function ThankYou() {
             </h1>
             <p className="sp-confirm-intro">
               {confirmed
-                ? "Seu diagnóstico já está registrado. Continue a conversa no WhatsApp para alinharmos a prévia, os conteúdos e o prazo do seu site."
+                ? "Seu diagnóstico já está registrado. Continue a conversa no WhatsApp para alinharmos o briefing completo do seu site."
                 : "Aqui você pode conhecer o processo de criação, ver projetos reais e iniciar seu diagnóstico gratuito. Sem pagamento antecipado."}
             </p>
             {whatsappUrl ? (
@@ -175,7 +175,8 @@ function ThankYou() {
                 <div>
                   <strong>Conversa e prévia</strong>
                   <p>
-                    Alinhamos o estilo, a necessidade e os detalhes. Você avalia antes de pagar.
+                    Após o briefing completo, entregamos em até 2 dias corridos para você avaliar
+                    antes de pagar.
                   </p>
                 </div>
               </li>
