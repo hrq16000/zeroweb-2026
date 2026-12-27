@@ -91,6 +91,15 @@ export const Route = createFileRoute("/api/public/site-profissional")({
                 .filter(Boolean)
                 .join("\n"),
               payload_json: {
+                source: "site-profissional",
+                name,
+                company,
+                email: email || null,
+                utm_source,
+                utm_medium,
+                utm_campaign,
+                gclid,
+                fbclid,
                 city: geo.city,
                 state: geo.state,
                 ibge: geo.id,
@@ -100,16 +109,21 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               },
             })
             .select("id,utm_source,utm_medium,utm_campaign")
-            .single();
-          if (error || !data?.id) {
+            .maybeSingle();
+          if (error) {
             console.error("site-profissional: insert", error?.code);
             return fail(503, "storage");
           }
+          // leads_dedup_same_day records the payload on the original lead and returns no new row.
+          if (!data) return Response.json({ ok: true, created: false });
           const attributed =
             data.utm_source === (utm_source ?? null) &&
             data.utm_medium === (utm_medium ?? null) &&
             data.utm_campaign === (utm_campaign ?? null);
-          return Response.json({ ok: true, attributed }, { status: 201 });
+          return Response.json(
+            { ok: true, created: true, attributed },
+            { status: 201 },
+          );
         } catch {
           console.error("site-profissional: serviço indisponível");
           return fail(503, "unavailable");
