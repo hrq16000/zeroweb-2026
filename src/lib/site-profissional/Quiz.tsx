@@ -1,0 +1,535 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  LoaderCircle,
+  MapPin,
+  LocateFixed,
+} from "lucide-react";
+import { useGeoLocation } from "@/components/site/GeoLocationProvider";
+import { getAttributionPayload } from "@/lib/site-config";
+import { trackConversion } from "@/lib/analytics";
+import {
+  GEO_INTELLIGENCE_UFS,
+  suggestGeoIntelligenceMunicipalities,
+  normalizeGeoIntelligenceText,
+  type GeoIntelligenceMunicipality as Place,
+} from "@/lib/geo-intelligence-location";
+import { needs, primary, extra, priorities, questions, pair } from "./choices";
+import { deviceCity, networkCity } from "./detect";
+
+const nearby: Place[] = [
+  { id: 4106902, city: "Curitiba", state: "PR" },
+  { id: 4125506, city: "São José dos Pinhais", state: "PR" },
+  { id: 4119152, city: "Pinhais", state: "PR" },
+  { id: 4105805, city: "Colombo", state: "PR" },
+  { id: 4101804, city: "Araucária", state: "PR" },
+  { id: 4100400, city: "Almirante Tamandaré", state: "PR" },
+];
+type Selection = Place & { source: "manual" | "gps" | "ip" };
+function Picker({
+  cities,
+  onSelect,
+}: {
+  cities: Place[];
+  onSelect: (place: Place) => void;
+}) {
+  const [filter, setFilter] = useState("");
+  const [term, setTerm] = useState("");
+  const [uf, setUf] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setTerm(filter.trim()), 180);
+    return () => clearTimeout(id);
+  }, [filter]);
+  const pending = filter.trim() !== term;
+  const options =
+    term.length < 2
+      ? nearby
+      : suggestGeoIntelligenceMunicipalities(
+          normalizeGeoIntelligenceText(term) === "sjp"
+            ? "São José dos Pinhais/PR"
+            : term,
+          cities,
+        );
+  return (
+    <div className="sp-pick">
+      <label>
+        Filtrar a lista de municípios
+        <input
+          type="search"
+          value={filter}
+          maxLength={95}
+          placeholder="Nome ou parte do nome"
+          autoComplete="off"
+          aria-controls="sp-results"
+          onChange={(e) => {
+            setFilter(e.target.value);
+            setUf("");
+          }}
+        />
+      </label>
+      <div id="sp-results" aria-live="polite">
+        {pending ? (
+          <p>Filtrando…</p>
+        ) : options.length ? (
+          <div className="sp-city-list">
+            {options.map((place) => (
+              <button
+                type="button"
+                key={place.id}
+                onClick={() => onSelect(place)}
+              >
+                {pair(place)}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p>Nenhum município encontrado. Selecione pela UF abaixo.</p>
+        )}
+      </div>
+      <label>
+        Ou escolha pelo estado
+        <select value={uf} onChange={(e) => setUf(e.target.value)}>
+          <option value="">Selecionar UF</option>
+          {Array.from(GEO_INTELLIGENCE_UFS).map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </label>
+      {uf && (
+        <label>
+          Município de atendimento
+          <select
+            value=""
+            onChange={(e) => {
+              const place = cities.find(
+                (x) => x.id === Number(e.target.value) && x.state === uf,
+              );
+              if (place) onSelect(place);
+            }}
+          >
+            <option value="">Selecionar município</option>
+            {cities
+              .filter((x) => x.state === uf)
+              .map((x) => (
+                <option key={x.id} value={x.id}>
+                  {pair(x)}
+                </option>
+              ))}
+          </select>
+        </label>
+      )}
+    </div>
+  );
+}
+function Choices({
+  items,
+  answer,
+  choose,
+}: {
+  items: string[];
+  answer: string;
+  choose: (item: string) => void;
+}) {
+  return (
+    <div className="sp-choices">
+      {items.map((label) => (
+        <button
+          key={label}
+          type="button"
+          aria-pressed={answer === label}
+          onClick={() => choose(label)}
+        >
+          {label}
+          {answer === label ? <Check size={20} /> : <ChevronRight size={20} />}
+        </button>
+      ))}
+    </div>
+  );
+}
+function mask(value: string) {
+  const n = value
+    .replace(/\D/g, "")
+    .replace(/^55(?=\d{10,11}$)/, "")
+    .slice(0, 11);
+  if (n.length <= 2) return n;
+  return (
+    "(" +
+    n.slice(0, 2) +
+    ") " +
+    n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2")
+  );
+}
+
+export function SiteQuiz({ action }: { action: string }) {
+  const [step, setStep] = useState(1);
+  const [need, setNeed] = useState("");
+  const [segment, setSegment] = useState("");
+  const [other, setOther] = useState(false);
+  const [priority, setPriority] = useState("");
+  const [place, setPlace] = useState<Selection | null>(null);
+  const [adjust, setAdjust] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [cities, setCities] = useState<Place[]>(nearby);
+  const [offline, setOffline] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const title = useRef<HTMLHeadingElement>(null);
+  const version = useRef(0);
+  const attempted = useRef(false);
+  const geo = useGeoLocation();
+  const shared = useRef(geo.location);
+  shared.current = geo.location;
+  useEffect(() => {
+    return () => {
+      version.current++;
+    };
+  }, []);
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+    title.current?.closest("dialog")?.scrollTo(0, 0);
+  }, [step, other, adjust]);
+  async function load() {
+    try {
+      const catalogue = await import("./catalogue");
+      setOffline(false);
+      setCities(catalogue.cities);
+      return catalogue;
+    } catch {
+      setOffline(true);
+      return null;
+    }
+  }
+  async function locate(force = false) {
+    const ticket = ++version.current;
+    setLocating(true);
+    setAdjust(false);
+    const preset = shared.current;
+    const usePreset = !force && preset && preset.source !== "ip";
+    const gps = usePreset ? null : deviceCity();
+    const catalog = await load();
+    const saved = preset && catalog?.byId.get(preset.id);
+    const detected = usePreset && saved ? saved : await gps;
+    if (version.current !== ticket) return;
+    let next: Selection | null = detected
+      ? { ...detected, source: usePreset && preset ? preset.source : "gps" }
+      : null;
+    if (!next) {
+      const hint = shared.current;
+      const candidate = hint && catalog?.byId.get(hint.id);
+      const ip = candidate ?? (await networkCity(catalog?.cities ?? nearby));
+      if (ip) next = { ...ip, source: candidate && hint ? hint.source : "ip" };
+    }
+    if (ticket !== version.current) return;
+    setPlace(next);
+    setLocating(false);
+    setAdjust(!next);
+  }
+  function change() {
+    version.current++;
+    setAdjust(true);
+    setLocating(false);
+  }
+  function chooseCity(city: Place) {
+    version.current++;
+    setPlace({ ...city, source: "manual" });
+    setAdjust(false);
+    setLocating(false);
+  }
+  function move(next: number) {
+    setError("");
+    setStep(next);
+  }
+  function back() {
+    if (step === 2 && other) {
+      setOther(false);
+      return;
+    }
+    if (step === 3) {
+      version.current++;
+      setLocating(false);
+      setAdjust(!place);
+    }
+    move(step - 1);
+  }
+  function pickSegment(option: string) {
+    if (option === "Outro") {
+      setOther(true);
+      return;
+    }
+    setSegment(option);
+    move(3);
+    if (!place && !attempted.current) {
+      attempted.current = true;
+      void locate();
+    }
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || step !== 5 || !place) return;
+    const digits = phone.replace(/\D/g, "");
+    if (
+      name.trim().length < 2 ||
+      !/^[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/.test(digits)
+    ) {
+      setError("Confira o nome e o WhatsApp com DDD.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const { utm_source, utm_medium, utm_campaign, gclid, fbclid } =
+        getAttributionPayload();
+      const response = await fetch("/api/public/site-profissional", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(new FormData(event.currentTarget)),
+          phone: digits,
+          utm_source,
+          utm_medium,
+          utm_campaign,
+          gclid,
+          fbclid,
+        }),
+      });
+      const result = response.ok ? await response.json() : null;
+      if (!result?.ok) {
+        if (response.status === 422) {
+          move(3);
+          change();
+        }
+        setError(
+          response.status === 422
+            ? "Confirme o município na lista."
+            : response.status === 400
+              ? "Confira suas escolhas e o telefone."
+              : "Não conseguimos confirmar o envio. Tente novamente.",
+        );
+        setBusy(false);
+        return;
+      }
+      try {
+        if (result.created === true)
+          trackConversion("generate_lead", { source: "site-profissional" });
+      } catch {
+        /* optional */
+      }
+      window.location.assign("/site-profissional/obrigado");
+    } catch {
+      setError(
+        "Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.",
+      );
+      setBusy(false);
+    }
+  }
+  return (
+    <form
+      className="sp-quiz"
+      method="post"
+      action={action}
+      onSubmit={submit}
+      aria-busy={busy}
+    >
+      <small>Diagnóstico gratuito</small>
+      <div className="sp-steps">
+        <progress value={step} max={5} aria-label="Progresso do diagnóstico" />
+        <span aria-live="polite">Passo {step} de 5</span>
+      </div>
+      <h2 id="sp-dialog-title" ref={title} tabIndex={-1}>
+        {other && step === 2
+          ? "Qual destas áreas combina com seu negócio?"
+          : questions[step - 1]}
+      </h2>
+      {step === 1 && (
+        <Choices
+          items={needs}
+          answer={need}
+          choose={(value) => {
+            if (value !== need) setPriority("");
+            setNeed(value);
+            setOther(false);
+            move(2);
+            void load();
+          }}
+        />
+      )}
+      {step === 2 && (
+        <>
+          <p>
+            Ao escolher, você pode permitir a localização para sugerirmos seu
+            município. Se preferir, negue e use a região da rede ou a lista.
+          </p>
+          <Choices
+            items={other ? extra : [...primary, "Outro"]}
+            answer={segment}
+            choose={pickSegment}
+          />
+        </>
+      )}
+      {step === 3 && (
+        <>
+          {locating && (
+            <>
+              <p role="status">Buscando seu município…</p>
+              <button type="button" className="sp-link" onClick={change}>
+                Escolher na lista
+              </button>
+            </>
+          )}
+          {place && !adjust && !locating && (
+            <>
+              <div className="sp-detected">
+                <MapPin aria-hidden="true" />
+                <div>
+                  <strong>{pair(place)}</strong>
+                  <span>
+                    {place.source === "gps"
+                      ? "Detectado pelo GPS"
+                      : place.source === "ip"
+                        ? "Detectado pela rede · aproximado"
+                        : "Selecionado"}
+                  </span>
+                </div>
+                <button type="button" onClick={change}>
+                  Ajustar
+                </button>
+              </div>
+              <p>Essa é a cidade onde sua empresa atende?</p>
+              <button
+                type="button"
+                className="sp-action"
+                onClick={() => {
+                  geo.setManualLocation({
+                    id: place.id,
+                    city: place.city,
+                    state: place.state,
+                  });
+                  move(4);
+                }}
+              >
+                Sim, continuar <ArrowRight size={18} />
+              </button>
+            </>
+          )}
+          {adjust && (
+            <>
+              <button
+                type="button"
+                className="sp-link"
+                onClick={() => void locate(true)}
+              >
+                <LocateFixed size={17} /> Usar a localização do aparelho
+              </button>
+              {offline && (
+                <button
+                  type="button"
+                  className="sp-link"
+                  onClick={() => void load()}
+                >
+                  Recarregar a lista nacional
+                </button>
+              )}
+              <Picker cities={cities} onSelect={chooseCity} />
+              {place && (
+                <button
+                  type="button"
+                  className="sp-link"
+                  onClick={() => setAdjust(false)}
+                >
+                  Manter {pair(place)}
+                </button>
+              )}
+            </>
+          )}
+        </>
+      )}
+      {step === 4 && (
+        <Choices
+          items={priorities(need)}
+          answer={priority}
+          choose={(item) => {
+            setPriority(item);
+            move(5);
+          }}
+        />
+      )}
+      {step === 5 && place && (
+        <>
+          <div className="sp-summary">
+            <strong>
+              {segment} · {pair(place)}
+            </strong>
+            <span>{need}</span>
+            <span>Prioridade · {priority}</span>
+          </div>
+          <input type="hidden" name="services" value={need} />
+          <input type="hidden" name="segment" value={segment} />
+          <input type="hidden" name="priority" value={priority} />
+          <input type="hidden" name="city" value={pair(place)} />
+          <input type="hidden" name="ibge" value={place.id} />
+          <input
+            name="website"
+            hidden
+            autoComplete="off"
+            tabIndex={-1}
+            aria-label="Deixe em branco"
+          />
+          <label>
+            Nome
+            <input
+              required
+              name="name"
+              autoComplete="name"
+              minLength={2}
+              maxLength={100}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          <label>
+            WhatsApp com DDD
+            <input
+              type="tel"
+              name="phone"
+              required
+              autoComplete="tel-national"
+              inputMode="tel"
+              value={phone}
+              placeholder="(00) 00000-0000"
+              onChange={(e) => setPhone(mask(e.target.value))}
+            />
+          </label>
+          <p>
+            A 0WEB usará estes dados para responder ao seu pedido.{" "}
+            <a href="/politica-privacidade">Política de privacidade</a>
+          </p>
+          <button className="sp-action" type="submit" disabled={busy}>
+            {busy ? "Enviando…" : "Receber diagnóstico"}
+            {busy ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              <ArrowRight size={18} />
+            )}
+          </button>
+        </>
+      )}
+      {error && <strong role="alert">{error}</strong>}
+      {step > 1 && (
+        <button
+          className="sp-back"
+          type="button"
+          onClick={back}
+          disabled={busy}
+        >
+          <ArrowLeft size={16} />
+          Voltar
+        </button>
+      )}
+    </form>
+  );
+}
