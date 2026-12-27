@@ -14,7 +14,6 @@ import {
   ArrowUpRight,
   Check,
   Plus,
-  Monitor,
   Smartphone,
   X,
   MapPin,
@@ -27,6 +26,7 @@ import { parseCampaignSearch } from "@/lib/site-config";
 import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
 
 import css from "@/styles/site-profissional.css?url";
+import { CampaignPortfolioStudio } from "@/components/site-profissional/CampaignPortfolioStudio";
 
 const SiteQuiz = lazy(() =>
   import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({
@@ -54,7 +54,14 @@ export const Route = createFileRoute("/site-profissional")({
         property: "og:image",
         content: absUrl("/images/site-profissional/0web-site-profissional.jpg"),
       },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Site Profissional 0WEB, a partir de R$ 99,99 por mês" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: absUrl("/images/site-profissional/0web-site-profissional.jpg") },
     ],
     scripts: [
       {
@@ -76,6 +83,18 @@ export const Route = createFileRoute("/site-profissional")({
               unitText: "mês",
             },
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
         }),
       },
     ],
@@ -113,82 +132,6 @@ const faq = [
     "Com o material em mãos, combinamos o prazo de publicação. Depois de aprovar a prévia, você pode pagar por Pix ou cartão.",
   ],
 ];
-// Keep the interactive portfolio below the fold, out of the hero preload.
-const captures = {
-  desktop: {
-    src: "/images/site-profissional/desktop-640.webp",
-    srcSet:
-      "/images/site-profissional/desktop-360.webp 360w, /images/site-profissional/desktop-640.webp 640w, /images/site-profissional/desktop-880.webp 880w",
-    sizes:
-      "(min-width: 1400px) 555px, (min-width: 740px) 40vw, min(81vw, 510px)",
-  },
-  mobile: {
-    src: "/images/site-profissional/mobile-256.webp",
-    srcSet:
-      "/images/site-profissional/mobile-144.webp 144w, /images/site-profissional/mobile-256.webp 256w",
-    sizes:
-      "(min-width: 1400px) 171px, (min-width: 740px) 13vw, min(25vw, 158px)",
-  },
-} as const;
-const screens = [
-  { file: "desktop", title: "Computador", Icon: Monitor },
-  { file: "mobile", title: "Celular", Icon: Smartphone },
-] as const;
-
-function Showcase() {
-  const [mobile, setMobile] = useState(false);
-  return (
-    <figure className="sp-exhibit" data-mobile={mobile}>
-      <div className="sp-orbit" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="sp-screens">
-        {screens.map(({ file, title }) => (
-          <div key={file} className={"sp-" + file}>
-            <img
-              {...captures[file]}
-              alt={"Gosto de Verão em versão para " + title.toLowerCase()}
-              width={file === "desktop" ? 1060 : 390}
-              height={file === "desktop" ? 679 : 844}
-              fetchPriority="low"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        ))}
-      </div>
-      <figcaption>
-        <a
-          href="/portfolio/gosto-de-verao"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>
-            Gosto de Verão <ArrowUpRight size={15} />
-          </strong>
-          <span>Projeto autoral 0WEB</span>
-        </a>
-        <div role="group" aria-label="Destacar versão do site">
-          {screens.map(({ file, title, Icon }) => (
-            <button
-              key={file}
-              type="button"
-              aria-label={title}
-              title={title}
-              aria-pressed={mobile === (file === "mobile")}
-              onClick={() => setMobile(file === "mobile")}
-            >
-              <Icon size={19} />
-            </button>
-          ))}
-        </div>
-      </figcaption>
-    </figure>
-  );
-}
-
 function CampaignPortrait() {
   return (
     <div className="sp-frame" aria-hidden="true">
@@ -304,23 +247,10 @@ function Campaign() {
               </div>
             </div>
           </section>
-          <section className="sp-work sp-split" id="projetos">
-            <div>
-              <small>Portfólio 0WEB</small>
-              <h2>
-                Um site. <br />
-                <em>Duas telas.</em>
-              </h2>
-              <p>
-                Veja como a Gosto de Verão apresenta seus sabores no computador
-                e no celular. Alterne as telas para comparar.
-              </p>
-              <a href="/portfolio" className="sp-work-link">
-                Ver todos os projetos <ArrowUpRight size={18} />
-              </a>
-            </div>
-            <Showcase />
-          </section>
+          <CampaignPortfolioStudio
+            requestHref={nativeAction}
+            onOpenRequest={openRequest}
+          />
           <section id="beneficios" className="sp-split">
             <div>
               <small>Site profissional</small>
@@ -371,7 +301,7 @@ function Campaign() {
               {[
                 [
                   "Diagnóstico",
-                  "Conte o que sua empresa faz e escolha referências para o site.",
+                  "Escolha seu tipo de negócio, objetivo e prioridade em cinco passos guiados.",
                 ],
                 [
                   "Prévia",
@@ -545,3 +475,4 @@ function Campaign() {
     </>
   );
 }
+

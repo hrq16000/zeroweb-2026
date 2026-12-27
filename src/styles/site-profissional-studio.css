@@ -1,0 +1,556 @@
+/* 0WEB Site Profissional | Studio de projetos.
+ * Local scope only: no shared tokens, funnel, root or existing campaign styles. */
+.sp99 .sp-project-studio,
+.sp-project-studio {
+  --sp-project-accent: #b3c8a5;
+  --sp-project-line: rgba(141, 186, 233, 0.22);
+  position: relative;
+  isolation: isolate;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5.6rem);
+  color: #f6faff;
+  background: #080e19;
+  overflow: clip;
+  box-sizing: border-box;
+}
+.sp-project-studio::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 75% 35%, #12385b80, transparent 56%),
+    repeating-linear-gradient(90deg, transparent 0 79px, #b8def50a 79px 80px);
+  pointer-events: none;
+}
+.sp-project-studio .sp-project-intro {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+.sp-project-studio .sp-project-kicker {
+  margin: 0 0 0.8rem;
+  font:
+    700 0.69rem/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #87e5f9;
+}
+.sp-project-kicker > span {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  vertical-align: middle;
+  background: currentColor;
+  margin-right: 0.4rem;
+}
+.sp-project-studio h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2.15rem, 5vw, 4.8rem);
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  line-height: 0.99;
+  color: #f8fbff;
+}
+.sp-project-studio h2 em {
+  display: block;
+  font-style: normal;
+  color: #83e4f7;
+}
+.sp-project-studio p {
+  color: #cfdded;
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+.sp-project-studio .sp-project-lead p {
+  margin: 0 0 0.7rem;
+  max-width: 43ch;
+}
+.sp-project-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  color: #8ce8fa;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sp-project-deck {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.28fr) minmax(0, 1fr);
+  align-items: stretch;
+  border: 1px solid var(--sp-project-line);
+  border-radius: 5px;
+  background: #0a111e;
+}
+.sp-project-rail {
+  display: grid;
+  align-content: start;
+  border-right: 1px solid var(--sp-project-line);
+}
+.sp-project-choice {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr 10px;
+  gap: 0.65rem;
+  align-items: center;
+  width: 100%;
+  min-height: 82px;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  background: transparent;
+  color: #c5d2e3;
+  border: 0;
+  border-bottom: 1px solid var(--sp-project-line);
+  cursor: pointer;
+}
+.sp-project-choice strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #ecf5ff;
+  line-height: 1.3;
+}
+.sp-project-index {
+  color: #93a8bb;
+  font:
+    600 0.65rem/1 ui-monospace,
+    monospace;
+}
+.sp-project-niche {
+  display: block;
+  font-size: 0.72rem;
+  color: #aab9ce;
+  margin-top: 0.25rem;
+  line-height: 1.3;
+}
+.sp-project-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #405267;
+}
+.sp-project-choice[aria-pressed="true"] {
+  background: #112b40;
+  box-shadow: inset 3px 0 0 var(--sp-project-accent);
+}
+.sp-project-choice[aria-pressed="true"] .sp-project-indicator {
+  background: var(--sp-project-accent);
+  box-shadow: 0 0 12px var(--sp-project-accent);
+}
+.sp-project-choice:focus-visible,
+.sp-project-controls button:focus-visible,
+.sp-project-studio a:focus-visible {
+  outline: 3px solid #83e4f7;
+  outline-offset: -3px;
+}
+.sp-project-choice:hover {
+  background: #172a3d;
+}
+.sp-project-board {
+  min-width: 0;
+}
+.sp-project-metadata {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--sp-project-line);
+  color: #adbfce;
+  font:
+    600 0.64rem/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.sp-project-status {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+.sp-project-status i {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #8bf0c1;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #8bf0c177;
+}
+.sp-project-pagination {
+  white-space: nowrap;
+}
+.sp-project-scene {
+  position: relative;
+  min-height: clamp(250px, 37vw, 540px);
+  perspective: 1000px;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  isolation: isolate;
+  background: #091323;
+  transition: background 0.3s;
+}
+.sp-project-spectrum {
+  position: absolute;
+  z-index: -1;
+  inset: -5%;
+  opacity: 0.46;
+  background:
+    radial-gradient(ellipse at 48% 40%, var(--sp-project-accent), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, #1c3e61, transparent 57%);
+}
+.sp-project-scene::before {
+  content: "";
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  height: 60%;
+  bottom: -20%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 55px, #bce4ff23 55px 56px),
+    repeating-linear-gradient(0deg, transparent 0 39px, #bce4ff23 39px 40px);
+  transform: rotateX(57deg);
+  transform-origin: top;
+  opacity: 0.7;
+  z-index: -1;
+}
+.sp-project-device {
+  box-sizing: border-box;
+  position: absolute;
+  border: 1px solid #708397;
+  background: #101827;
+  box-shadow:
+    0 18px 32px #0008,
+    0 2px 6px #0009;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s;
+}
+.sp-project-device img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+.sp-project-desktop {
+  width: 72%;
+  left: 7%;
+  top: 14%;
+  border-radius: 9px;
+  padding: 7px 7px 10px;
+  transform: rotateY(-9deg) rotateX(4deg);
+  transform-origin: center;
+}
+.sp-project-desktop img {
+  border-radius: 2px;
+}
+.sp-project-browser {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: #a6b8c7;
+  min-width: 0;
+  height: 19px;
+  border-bottom: 1px solid #293849;
+  background: #101827;
+  font:
+    400 0.52rem/1 ui-monospace,
+    monospace;
+}
+.sp-project-browser i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8295a4;
+  flex: 0 0 auto;
+}
+.sp-project-browser span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-left: 0.4rem;
+}
+.sp-project-stand {
+  position: absolute;
+  height: 8px;
+  top: 100%;
+  width: 112%;
+  left: -6%;
+  border-radius: 1px 1px 10px 10px;
+  background: linear-gradient(180deg, #c0d2de, #43596e 55%, #102034);
+  box-shadow: 0 4px 4px #0005;
+}
+.sp-project-phone {
+  width: 23%;
+  right: 7%;
+  bottom: 8%;
+  padding: 5px;
+  border-radius: 16px;
+  border-color: #a4b6c9;
+  transform: rotateY(-5deg) rotateZ(3deg);
+  overflow: hidden;
+}
+.sp-project-phone img {
+  border-radius: 11px;
+}
+.sp-project-notch {
+  position: absolute;
+  width: 27%;
+  height: 6px;
+  z-index: 2;
+  background: #101827;
+  border-radius: 0 0 5px 5px;
+  left: 36.5%;
+  top: 4px;
+}
+.sp-project-scene[data-device="mobile"] .sp-project-phone {
+  transform: translate(-40%, -3%) rotateZ(0) scale(1.18);
+  z-index: 2;
+}
+.sp-project-scene[data-device="mobile"] .sp-project-desktop {
+  transform: translateX(-8%) scale(0.85) rotateY(-14deg);
+  opacity: 0.72;
+}
+.sp-project-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--sp-project-line);
+}
+.sp-project-device-switch,
+.sp-project-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.sp-project-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #3b546c;
+  background: transparent;
+  border-radius: 4px;
+  color: #dceaf5;
+  font-size: 0.76rem;
+  cursor: pointer;
+  padding: 0.4rem 0.55rem;
+}
+.sp-project-controls button[aria-pressed="true"] {
+  background: #81e0f4;
+  color: #091523;
+  border-color: #81e0f4;
+  font-weight: 800;
+}
+.sp-project-controls button:hover:not([aria-pressed="true"]) {
+  background: #20394f;
+}
+.sp-project-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--sp-project-line);
+}
+.sp-project-caption .sp-project-kicker {
+  margin-bottom: 0.4rem;
+  color: var(--sp-project-accent);
+}
+.sp-project-caption h3 {
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  margin: 0 0 0.35rem;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.sp-project-caption p {
+  margin: 0 0 0.45rem;
+}
+.sp-project-disclaimer {
+  font-size: 0.72rem;
+  color: #a8bbd0;
+}
+.sp-project-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #658ca7;
+  border-radius: 4px;
+  color: #dcf1ff;
+  white-space: nowrap;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-sizing: border-box;
+}
+.sp-project-visit:hover {
+  border-color: #8ce8fa;
+  background: #142c43;
+}
+.sp-project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0 0;
+}
+.sp-project-footer p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+@media (max-width: 860px) {
+  .sp-project-studio .sp-project-intro {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .sp-project-deck {
+    grid-template-columns: 1fr;
+  }
+  .sp-project-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+  }
+  .sp-project-choice {
+    min-height: 64px;
+    padding: 0.6rem 0.5rem;
+    grid-template-columns: 1.25rem 1fr 6px;
+    gap: 0.3rem;
+  }
+  .sp-project-choice:nth-child(odd) {
+    border-right: 1px solid var(--sp-project-line);
+  }
+  .sp-project-choice strong {
+    font-size: 0.76rem;
+  }
+  .sp-project-niche {
+    font-size: 0.64rem;
+  }
+  .sp-project-scene {
+    min-height: clamp(240px, 70vw, 410px);
+  }
+  .sp-project-desktop {
+    width: 74%;
+    left: 5%;
+    top: 15%;
+    padding: 5px 5px 7px;
+  }
+  .sp-project-phone {
+    width: 28%;
+    right: 5%;
+    bottom: 9%;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .sp-project-phone img {
+    border-radius: 8px;
+  }
+  .sp-project-caption {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .sp-project-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sp-project-footer .sp-action {
+    justify-content: center;
+  }
+}
+@media (max-width: 370px) {
+  .sp99 .sp-project-studio,
+  .sp-project-studio {
+    padding-inline: 0.9rem;
+  }
+  .sp-project-scene {
+    min-height: 210px;
+  }
+  .sp-project-controls {
+    padding: 0.45rem;
+  }
+  .sp-project-controls button {
+    font-size: 0.66rem;
+    padding: 0.3rem;
+  }
+  .sp-project-device-switch {
+    gap: 0.2rem;
+  }
+}
+@keyframes sp-project-reveal {
+  from {
+    opacity: 0.7;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sp-project-scroll-depth {
+  from {
+    transform: translateY(12px) rotateY(-11deg) rotateX(5deg);
+  }
+  to {
+    transform: translateY(-4px) rotateY(-5deg) rotateX(2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sp-project-scene {
+    animation: sp-project-reveal 0.36s ease-out both;
+  }
+  @supports (animation-timeline: view()) and (view-timeline-name: --sp-project-scroll) {
+    .sp-project-scene {
+      view-timeline-name: --sp-project-scroll;
+      view-timeline-axis: block;
+    }
+    .sp-project-scene[data-device="desktop"] .sp-project-desktop {
+      animation: sp-project-scroll-depth linear both;
+      animation-timeline: --sp-project-scroll;
+      animation-range: entry 0% cover 70%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-project-studio *,
+  .sp-project-studio *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Native project links are available to keyboard users, crawlers and without JS. */
+.sp-project-studio .sp-project-index-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 1.2rem;
+  color: #aab9ce;
+  font-size: 0.78rem;
+}
+.sp-project-index-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sp-project-index-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b7e9f6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
