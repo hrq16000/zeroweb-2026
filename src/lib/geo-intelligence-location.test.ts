@@ -6,6 +6,7 @@ import {
   normalizeGeoIntelligenceUF,
   buildGeoIntelligenceLocationPrefill,
   collectGeoIntelligenceLocationAnswerPairs,
+  validateGeoIntelligenceLocationAnswerCompleteness,
   parseGeoIntelligenceLocationQuery,
   parseVercelGeoIntelligenceHint,
   suggestGeoIntelligenceMunicipalities,
@@ -199,6 +200,49 @@ describe("universal locality context for dynamic forms", () => {
     expect(collectGeoIntelligenceLocationAnswerPairs([
       { key: "cidade", label: "Cidade" },
     ], { cidade: "Curitiba" })).toEqual([]);
+  });
+
+  it.each([
+    ["Em qual bairro e cidade será o serviço?", "Centro, Curitiba"],
+    ["Cidade", "Curitiba"],
+    ["Em qual cidade ou região você atua?", "Curitiba e região"],
+  ])("accepts legacy text question %s without inventing UF", (label, value) => {
+    const questions = [{ key: "local", label, type: "short_text" }];
+    const answers = { local: value };
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, answers, "BR")).not.toThrow();
+    expect(collectGeoIntelligenceLocationAnswerPairs(questions, answers)).toEqual([]);
+    expect(answers.local).toBe(value);
+  });
+
+  it.each(["pinhais", "curitiba", "confirmar"])("accepts legacy radio choice %s without inventing UF", (value) => {
+    const questions = [{ key: "local", label: "Qual a cidade?", type: "radio", options: [
+      { value: "pinhais", label: "Pinhais" },
+      { value: "curitiba", label: "Curitiba e região" },
+      { value: "confirmar", label: "Vou confirmar o endereço" },
+    ] }];
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, { local: value }, "BR")).not.toThrow();
+    expect(collectGeoIntelligenceLocationAnswerPairs(questions, { local: value })).toEqual([]);
+  });
+
+  it("still requires UF when the form explicitly asks for a combined pair", () => {
+    const questions = [{ key: "cidade_uf", label: "Cidade/UF" }];
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, { cidade_uf: "Curitiba" }, "BR")).toThrow("Informe município e UF juntos");
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, { cidade_uf: "Palmas/TO" }, "BR")).not.toThrow();
+  });
+
+  it("still requires UF when the form has a separate state question", () => {
+    const questions = [{ key: "cidade", label: "Cidade" }, { key: "uf", label: "UF" }];
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, { cidade: "Curitiba" }, "BR")).toThrow("Informe município e UF juntos");
+    expect(() => validateGeoIntelligenceLocationAnswerCompleteness(questions, { cidade: "Curitiba", uf: "PR" }, "BR")).not.toThrow();
+  });
+
+  it("retains explicit city-only UF suffixes for server validation of mismatches", () => {
+    const questions = [{ key: "cidade", label: "Cidade" }];
+    const answers = { cidade: "Curitiba/SP" };
+    validateGeoIntelligenceLocationAnswerCompleteness(questions, answers, "BR");
+    const [pair] = collectGeoIntelligenceLocationAnswerPairs(questions, answers);
+    expect(pair).toMatchObject({ city: "Curitiba", state: "SP" });
+    expect(findExactGeoIntelligenceMunicipality(pair!.city, pair!.state, municipalities)).toBeNull();
   });
 
   it("pairs separate city and UF answers without losing a mismatched UF", () => {

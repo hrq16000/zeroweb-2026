@@ -1,3 +1,10 @@
+## 27/12/2026 — Project monitoring: cidade nos funis
+
+- Achado 47f869cf-4d61-5907-adc3-41e34f783040 confirmado no código atual e reproduzido sem persistência: perguntas legadas sem UF eram rejeitadas antes do INSERT. Exemplos drywall/eletro não estão no banco atual, mas cinco outros funis publicados possuem pergunta de cidade sem UF.
+- Correção mínima no envio compartilhado: exigir completude somente quando o formulário pede UF; preservar texto/opção legado sem inventar estado nem marcar como localização verificada. Pares explícitos continuam validados pelo catálogo oficial. Nenhuma mudança visual, destino, agente, dado real ou permissão.
+- Evidência: 52 testes focais PASS; handler real em processo isolado alcança intake em cinco casos, interrompido antes de qualquer gravação; preview /f/funnel-common preserva edição de cidade e avança/retorna sem envio. Suíte inicial 1690 PASS; compilação automática OK. Ajuste de tipagem do override público mantém fallback e comportamento existentes.
+- Publicação e confirmação de persistência real não executadas; não confundir teste isolado com entrega de lead.
+
 ## 12/12/2026 — `0WEB-CHAT-20261212-GEO-FUNNEL-UNBLOCK-R1` — publicação visual; CRM pendente
 
 - **Feito:** PR #633 (funil legível) integrada em `e430a32b`; PR #635 (acabamento da landing) integrada em `569a94cf`. #626/#629 fechadas como substituídas. Lovable recebeu ambos os merges, informou “Seu site foi atualizado” após “Publicar alterações”, e o domínio exibiu título novo, resumo único e cartões redundantes removidos. Landing pública respondeu com três CTAs ao funil e UTMs preservadas; navegação sem envio avançou pelas quatro etapas.

@@ -80,7 +80,8 @@ export const getPortfolioReferenceVisibilityOverrides = createServerFn({ method:
       const { data, error } = await supabaseAdmin
         .from("portfolio_client_settings")
         .select("slug,reference_visible")
-        .limit(1000);
+        .limit(1000)
+        .overrideTypes<Array<{ slug: string; reference_visible: boolean | null }>, { merge: false }>();
       if (error) throw new Error(error.message);
       const { default: catalog } = await import("@/config/portfolio-catalog.json");
       const known = new Set<string>(catalog.map((item) => item.slug));

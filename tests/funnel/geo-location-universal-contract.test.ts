@@ -103,6 +103,11 @@ describe("0WEB universal municipality and UF contract", () => {
     expect(geoLead).toContain("resolveRequestGeoLocation");
   });
 
+  test("dynamic intake uses the compatibility gate before persistence", () => {
+    expect(dynamicFunnels).toContain("validateGeoIntelligenceLocationAnswerCompleteness(questions, submittedAnswers, requestCountry)");
+    expect(dynamicFunnels).not.toContain("[...locationFields.cityKeys, ...locationFields.combinedKeys]");
+  });
+
   test("manual municipality selections update visitor context only for visitor-scoped fields", () => {
     expect(geoField).toContain('locationScope === "visitor"');
     expect(geoField).toContain("setManualLocation(municipality)");

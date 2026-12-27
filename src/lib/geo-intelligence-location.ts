@@ -323,6 +323,32 @@ function locationQuestionGroup(key: string): string {
     .replace(/^_+|_+$/g, "");
 }
 
+/** Only forms that actually ask for UF may require a complete pair.
+ * Legacy city/region answers remain verbatim, not verified municipality data.
+ */
+export function validateGeoIntelligenceLocationAnswerCompleteness(
+  questions: GeoIntelligenceLocationQuestion[],
+  answers: Record<string, unknown>,
+  country: string,
+): void {
+  if (country.trim().toUpperCase() !== "BR") return;
+  const fields = findGeoIntelligenceLocationFields(questions);
+  const pairs = collectGeoIntelligenceLocationAnswerPairs(questions, answers);
+  const requiredKeys = [
+    ...fields.combinedKeys,
+    ...fields.cityKeys.filter((cityKey) => fields.stateKeys.some((stateKey) =>
+      locationQuestionGroup(stateKey) === locationQuestionGroup(cityKey),
+    ) || fields.stateKeys.length === 1),
+  ];
+  for (const key of requiredKeys) {
+    const value = answers[key];
+    if (typeof value === "string" && value.trim() &&
+      !pairs.some((pair) => pair.cityKey === key || pair.combinedKey === key)) {
+      throw new Error("Informe município e UF juntos para validar a localização.");
+    }
+  }
+}
+
 export function collectGeoIntelligenceLocationAnswerPairs(
   questions: GeoIntelligenceLocationQuestion[],
   answers: Record<string, unknown>,

@@ -1,3 +1,8 @@
+## 2026-12-27 — Correção de cidade nos funis
+
+- Escopo: bugfix de validação compartilhada, sem UI/redesign. Skills aplicadas: 0web-skill-router, stack-tanstack-start, stack-tanstack-start-cloud, lead-capture-forms, cloud-database-access e browser-testing. Design/discovery externo e alteração de notificações rejeitados por não pertencerem à correção.
+- Evidência: configurações publicadas lidas; rejeição reproduzida; 52 testes focais PASS (incluindo handler real isolado); edição/retorno/avanço de cidade no preview sem envio; compilação automática OK. Respostas legadas preservadas e pares explícitos continuam validados. Nenhum contato real ou publicação.
+
 ## 2026-12-01 — Presença Web Essencial R4: continuidade Git-first
 
 - Stack local: 0web-skill-router, 0web-experience-design-max, 0web-ui-quality-gates; padrões Motion/A11y e Landing Motion Evidence. Direção visual, fatos, layout e marca existentes preservados; discovery externo, novos pacotes e redesign rejeitados por redundância/escopo.

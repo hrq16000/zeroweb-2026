@@ -9,7 +9,7 @@ import { DONA_GARIMPEIRA_CLIENT_KEY } from "@/lib/dona-garimpeira-funnel-guard";
 import { scoreLead } from "./lead-scoring";
 import {
   collectGeoIntelligenceLocationAnswerPairs,
-  findGeoIntelligenceLocationFields,
+  validateGeoIntelligenceLocationAnswerCompleteness,
   normalizeGeoIntelligenceUF,
   type GeoIntelligenceMunicipality,
 } from "@/lib/geo-intelligence-location";
@@ -324,18 +324,9 @@ export const submitFunnel = createServerFn({ method: "POST" })
     }));
 
     // Validate recognizable Brazilian municipality/UF answers against IBGE before persistence.
-    const locationFields = findGeoIntelligenceLocationFields(questions);
     const locationPairs = collectGeoIntelligenceLocationAnswerPairs(questions, submittedAnswers);
     const requestCountry = (getRequestHeader("x-vercel-ip-country") ?? "").trim().toUpperCase();
-    if (requestCountry === "BR") {
-      for (const key of [...locationFields.cityKeys, ...locationFields.combinedKeys]) {
-        const value = submittedAnswers[key];
-        if (typeof value === "string" && value.trim() &&
-          !locationPairs.some((pair) => pair.cityKey === key || pair.combinedKey === key)) {
-          throw new Error("Informe município e UF juntos para validar a localização.");
-        }
-      }
-    }
+    validateGeoIntelligenceLocationAnswerCompleteness(questions, submittedAnswers, requestCountry);
     let answerMunicipality: GeoIntelligenceMunicipality | null = null;
     for (const pair of locationPairs) {
       const state = normalizeGeoIntelligenceUF(pair.state);

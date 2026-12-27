@@ -1,5 +1,9 @@
 # Roadmap
 
+## 27/12/2026 — Project monitoring: cidade nos funis
+- [x] Exigência de UF limitada a perguntas combinadas ou com campo de estado correspondente; respostas legadas preservadas sem atribuir município verificado.
+- [x] 52 testes focais PASS, handler real isolado com cinco respostas legadas, preview /f/funnel-common com edição/retorno/avanço sem envio real; compilação automática OK. Correção preparada para Git, publicação não executada.
+
 ## CONTINUAR — transferência, Lighthouse, agentes e central de leads — 27/11/2026
 - [x] Painel Lighthouse: colunas por categoria, projeto/domínio, origem e cinco status com filtro e busca no servidor; conferido com 11.534 medições reais (11.509 automáticas do GitHub). "Em execução"/"Pendente" ficam vazios porque o workflow só envia medições concluídas.
 - [x] Central de leads da Dona Garimpeira em /painel-dona-garimpeira-leads: cadastro manual, filtros, ficha, histórico, status, responsável, resposta preparada + WhatsApp. Fluxo real testado com conta admin; cadastro de verificação apagado.
