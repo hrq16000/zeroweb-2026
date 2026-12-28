@@ -688,3 +688,18 @@ body:has(.spm) {
     font-size: clamp(1.5rem, 2.25vw, 2.1rem);
   }
 }
+
+/* Retain the primary action in the first viewport with the R9 delivery promise. */
+.spm .spm-hero-copy .spm-deadline {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+.spm-segment .spm-hero .spm-ticks {
+  margin-bottom: 10px;
+}
+@media (min-width: 851px) {
+  .spm-segment .spm-hero {
+    padding-top: 20px;
+  }
+}

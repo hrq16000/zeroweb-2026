@@ -214,7 +214,7 @@ export const segmentEditorials: SegmentEditorial[] = [
     faq: [
       {
         q: "Quanto custa um site profissional para pizzaria?",
-        a: "O plano de site profissional começa em R$ 99,99 por mês, sem taxa de instalação. A prévia é gratuita; você paga só depois de aprovar.",
+        a: "O plano de site profissional custa R$ 99,99 por mês, sem taxa de instalação ou fidelidade. A prévia é gratuita; você paga só depois de aprovar.",
       },
       {
         q: "Posso colocar meu cardápio e os preços das pizzas?",
@@ -230,7 +230,7 @@ export const segmentEditorials: SegmentEditorial[] = [
       },
       {
         q: "Quanto tempo leva para ficar pronto?",
-        a: "O prazo depende do material e da complexidade. Combinamos a entrega antes de publicar; você pode ver a prévia sem cobrança.",
+        a: "Seu site fica pronto para aprovação em até 2 dias corridos após o briefing completo. Veja a prévia sem cobrança; publicamos após sua aprovação e as condições de domínio.",
       },
       {
         q: "Posso cancelar o plano mensal?",
@@ -331,7 +331,11 @@ export const segmentEditorials: SegmentEditorial[] = [
     faq: [
       {
         q: "Quanto custa criar um site para assistência técnica de celular e notebook?",
-        a: "O plano começa em R$ 99,99 por mês, sem taxa de instalação. A prévia não custa nada; a primeira mensalidade só é paga após sua aprovação.",
+        a: "O plano custa R$ 99,99 por mês, sem taxa de instalação ou fidelidade. A prévia não custa nada; a primeira mensalidade só é paga após sua aprovação.",
+      },
+      {
+        q: "Em quanto tempo meu site fica pronto?",
+        a: "Seu site fica pronto para aprovação em até 2 dias corridos após o briefing completo. Você vê a prévia grátis; a publicação ocorre após sua aprovação.",
       },
       {
         q: "Posso listar reparos de celular, notebook e PC gamer?",

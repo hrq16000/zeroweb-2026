@@ -10,11 +10,11 @@ const quiz = readFileSync("src/lib/site-profissional/Quiz.tsx", "utf8");
 
 describe("Campanha Site Profissional — atendimento nacional", () => {
   test("anuncia atendimento nacional, preserva origem e oferta, e não expõe WhatsApp", () => {
-    expect(route).toContain("Criação de Sites no Brasil | R$ 99,99/mês | 0WEB");
+    expect(route).toContain("Criação de Sites no Brasil em 2 Dias | R$ 99,99/mês | 0WEB");
     expect(route).toContain("Atendimento online em todo o Brasil");
     expect(route).toContain('areaServed: { "@type": "Country", name: "Brasil" }');
     expect(route).toContain("Curitiba e São José dos Pinhais");
-    expect(route).toContain("sem taxa de instalação.");
+    expect(route).toContain("sem taxa de instalação ou fidelidade.");
     expect(route).toContain('price: "99.99"');
     expect(route).toContain('name: "robots", content: "index,follow,max-image-preview:large"');
     expect(route).not.toMatch(/wa\.me|api\.whatsapp\.com|WhatsApp —|sp-whats/i);

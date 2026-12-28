@@ -69,7 +69,8 @@ export function SegmentDirectory({ search }: { search: CampaignSearch }) {
             </h1>
             <p>
               Explore os ramos atendidos e peça uma prévia sem pagar antecipadamente. Atendimento
-              online em todo o Brasil; escolha e identidade são suas.
+              online em todo o Brasil; site pronto para aprovação em até 2 dias corridos após o
+              briefing completo.
             </p>
             <a className="spm-action" href={segmentDiagnostic("geral", search)}>
               Pedir minha prévia <ArrowRight size={18} />
@@ -146,7 +147,7 @@ export function SegmentDirectory({ search }: { search: CampaignSearch }) {
         )}
         <section className="spm-final">
           <h2>Seu negócio tem uma identidade. Seu site também.</h2>
-          <p>Prévia gratuita, sem taxa de instalação e sem fidelidade no mensal.</p>
+          <p>R$ 99,99/mês, prévia gratuita, sem taxa de instalação e sem fidelidade.</p>
           <a className="spm-action" href={segmentDiagnostic("geral", search)}>
             Começar sem pagar <ArrowUpRight size={18} />
           </a>
@@ -205,7 +206,7 @@ export function SegmentAcquisition({
             <h2>{s.heading}</h2>
             <p>{s.intro}</p>
             <div className="spm-price">
-              R$ 99,99 <small>/mês, a partir de</small>
+              R$ 99,99 <small>/mês</small>
             </div>
             <ul className="spm-ticks">
               <li>
@@ -218,6 +219,9 @@ export function SegmentAcquisition({
                 <Check /> Sem fidelidade
               </li>
             </ul>
+            <p className="spm-deadline">
+              Pronto para aprovação em até 2 dias corridos após o briefing completo.
+            </p>
             <a className="spm-action" href={href}>
               Pedir prévia gratuita <ArrowUpRight size={19} />
             </a>
@@ -373,7 +377,7 @@ export function SegmentAcquisition({
                   ],
                   [
                     "Investimento",
-                    "A partir de R$ 99,99/mês",
+                    "R$ 99,99/mês",
                     "Orçamento por escopo",
                     "Depende da plataforma e recursos",
                   ],
@@ -465,7 +469,10 @@ export function SegmentAcquisition({
         </section>
         <section className="spm-final">
           <h2>Pronto para criar o site do seu negócio?</h2>
-          <p>Veja uma prévia antes de pagar. A partir de R$ 99,99/mês, sem taxa de instalação.</p>
+          <p>
+            Veja uma prévia gratuita. R$ 99,99/mês, sem instalação nem fidelidade; site pronto para
+            aprovação em até 2 dias corridos após o briefing completo.
+          </p>
           <a className="spm-action" href={href}>
             Pedir prévia gratuita <ArrowUpRight size={19} />
           </a>

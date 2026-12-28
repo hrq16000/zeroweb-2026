@@ -8,7 +8,7 @@ export function segmentPortalHead(segment: SegmentEditorial, city?: CityEditoria
   const description = city
     ? "Criação de site profissional para " +
       name.toLowerCase() +
-      ". Prévia gratuita, a partir de R$ 99,99/mês. Atendimento online, conteúdo e SEO adequados à cidade."
+      ". R$ 99,99/mês, prévia grátis e site pronto para aprovação em até 2 dias após briefing completo. SEO para sua cidade."
     : segment.intro;
   const image = absUrl("/images/site-profissional/segmentos/" + segment.case.image);
   const provider = { "@type": "Organization", name: "0WEB", url: absUrl("/") };

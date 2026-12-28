@@ -32,3 +32,16 @@ Protocolo: 0WEB-SITE-PROFISSIONAL-PORTAL-MACHINE-20261227-R1
 - R9 em andamento; manter MAIN e publicação estáveis. R10 branch separada, base R9, não merge antes da R9.
 - Cada página: HTTP 200, 1 H1, title/description/canonical únicos e úteis, index/follow, sitemap, FAQ/schema visível, imagem própria, sem contato público da 0WEB, sete UTMs, funil único, sem lead real. Rotas inexistentes 404 sem sitemap. No piloto 2 nichos × 2 cidades + diretório = 7 novas URLs elegíveis apenas após confirmação e publicação.
 - QA 320/390/768/1440, CTA visível na primeira dobra mobile, sem overflow/erro, keyboard/foco, contraste, reduced motion, comparação/demo funcional sem chamadas externas. Lighthouse sem afrouxar gates (LCP alvo <=2,5 s), CI e pós-main, Lovable sync e URL pública verificada. Os 90+ ramos no diretório são opções de aquisição, não total de páginas dedicadas publicadas. Expor somente o que está funcional.
+
+## Reconciliação com R9 e R11 publicadas
+- Main de referência a081f8c78b5d062999de62cae4da3abe4090ca3a; R9 oferta Brasil e R11 Galeria Viva preservadas.
+- Plano R$ 99,99/mês, sem instalação/fidelidade; prévia gratuita, site pronto para aprovação até 2 dias corridos após briefing completo; publicação após aprovação. Páginas de ramo/cidade e FAQ refletem a mesma oferta.
+- Navegação adicional Ramos no header e link de descoberta ao portal, preservando UTM e fluxo principal.
+- Nenhuma mudança no registro de leads, consentimento, dados, campanhas ou contato.
+
+### Homologação local da reconciliação (27/12, 23h50 BRT)
+
+- 48 testes / 392 asserções aprovados, build + postbuild (687 arquivos), auditoria de bundle público sem segredos/contatos operacionais.
+- 16 combinações de rota/largura aprovadas, 7 URLs em sitemap, 2 inválidas HTTP 404, 91 ramos pesquisáveis. SEO, canonicals, 7/8 FAQs, sete identificadores de campanha, CTA acima da dobra, sem overflow ou violações axe graves/críticas.
+- Regressão da Galeria Viva: 4 larguras, 11 projetos, filtros, trilhos e vídeo somente após play. Landing e obrigado em 390/1440, navegação Ramos → Pizzaria com campanha preservada, funil sintético até CTA final sem POST de lead.
+- Aguardar CI no SHA reconciliado, performance móvel, merge, CI pós-main, sincronização Lovable e comprovação no domínio oficial. Até lá, as sete rotas não são declaradas publicadas.

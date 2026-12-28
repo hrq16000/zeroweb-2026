@@ -32,6 +32,15 @@ describe("Portal Site Profissional por ramo/cidade", () => {
       }
     }
   });
+  test("oferta nacional igual à campanha publicada", () => {
+    for (const segment of segmentEditorials) {
+      const answers = segment.faq.map((item) => item.a).join(" ");
+      expect(answers).toContain("R$ 99,99 por mês");
+      expect(answers).toContain("2 dias corridos após o briefing completo");
+      expect(answers).toContain("aprovação");
+      expect(answers).not.toContain("O prazo depende");
+    }
+  });
   test("todos sete parâmetros de campanha preservados sem enviar dados pessoais", () => {
     const search = {
       utm_source: "meta",

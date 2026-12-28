@@ -5,7 +5,7 @@ import { absUrl } from "@/lib/seo";
 import { parseCampaignSearch } from "@/lib/site-config";
 const title = "Criação de sites por segmento | Site Profissional 0WEB";
 const description =
-  "Encontre um site profissional para o seu ramo: comércio, serviços, alimentação, beleza, tecnologia e mais. Atendimento online no Brasil, prévia gratuita e plano mensal.";
+  "Encontre um site profissional para o seu ramo: comércio, serviços, alimentação, beleza, tecnologia e mais. Atendimento online no Brasil, prévia grátis, R$ 99,99/mês e até 2 dias após briefing completo.";
 export const Route = createFileRoute("/site-profissional_/segmentos/")({
   validateSearch: parseCampaignSearch,
   head: () => ({
