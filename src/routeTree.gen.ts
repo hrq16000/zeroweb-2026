@@ -44,9 +44,6 @@ import { Route as MarketingJuridicoRouteImport } from './routes/marketing-juridi
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
-import { Route as SiteProfissionalRouteImport } from './routes/site-profissional'
-import { Route as SiteProfissionalObrigadoRouteImport } from './routes/site-profissional_.obrigado'
-import { Route as ApiPublicSiteProfissionalRouteImport } from './routes/api/public/site-profissional'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PainelAuditoriasRouteImport } from './routes/painel-auditorias'
 import { Route as PainelCrmRouteImport } from './routes/painel-crm'
@@ -74,6 +71,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SeoRouteImport } from './routes/seo'
 import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as SiteProfissionalRouteImport } from './routes/site-profissional'
 import { Route as SitemapBhNeighborhoodsDotxmlRouteImport } from './routes/sitemap-bh-neighborhoods[.]xml'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as SitemapCasesDotxmlRouteImport } from './routes/sitemap-cases[.]xml'
@@ -187,6 +185,7 @@ import { Route as ServicosSiteExpressRouteImport } from './routes/servicos.site-
 import { Route as ServicosSiteProRouteImport } from './routes/servicos.site-pro'
 import { Route as ServicosTrafegoPagoRouteImport } from './routes/servicos.trafego-pago'
 import { Route as ServicosTrafegoPagoLocalRouteImport } from './routes/servicos.trafego-pago-local'
+import { Route as SiteProfissionalObrigadoRouteImport } from './routes/site-profissional_.obrigado'
 import { Route as SitesRobustosIndexRouteImport } from './routes/sites-robustos.index'
 import { Route as SitesRobustosSlugRouteImport } from './routes/sites-robustos.$slug'
 import { Route as SitesIndexRouteImport } from './routes/sites.index'
@@ -254,10 +253,13 @@ import { Route as ApiPublicHydrationReportRouteImport } from './routes/api/publi
 import { Route as ApiPublicLeadWebhookRouteImport } from './routes/api/public/lead-webhook'
 import { Route as ApiPublicPortfolioVitalsRouteImport } from './routes/api/public/portfolio-vitals'
 import { Route as ApiPublicSeoSyncRouteImport } from './routes/api/public/seo-sync'
+import { Route as ApiPublicSiteProfissionalRouteImport } from './routes/api/public/site-profissional'
 import { Route as BlogClusterClusterRouteImport } from './routes/blog.cluster.$cluster'
 import { Route as PortfolioSegmentoBairroRouteImport } from './routes/portfolio.$segmento.$bairro'
 import { Route as RWhatsappTokenRouteImport } from './routes/r.whatsapp.$token'
 import { Route as ServicosCategoriaSlugRouteImport } from './routes/servicos.categoria.$slug'
+import { Route as SiteProfissionalSegmentosIndexRouteImport } from './routes/site-profissional_.segmentos.index'
+import { Route as SiteProfissionalSegmentosRamoRouteImport } from './routes/site-profissional_.segmentos.$ramo'
 import { Route as AuthenticatedAppAuditoriaAcessosRouteImport } from './routes/_authenticated/app.auditoria.acessos'
 import { Route as AuthenticatedAppAuditoriaIdentidadeRouteImport } from './routes/_authenticated/app.auditoria.identidade'
 import { Route as AuthenticatedAppAuditoriaVitaisRouteImport } from './routes/_authenticated/app.auditoria.vitais'
@@ -305,6 +307,7 @@ import { Route as ApiPublicHooksVisitorsCleanupRouteImport } from './routes/api/
 import { Route as ApiPublicPortfolioAssetSplatRouteImport } from './routes/api/public/portfolio-asset.$'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as RWhatsappReissueTokenRouteImport } from './routes/r.whatsapp.reissue.$token'
+import { Route as SiteProfissionalSegmentosRamoCidadeRouteImport } from './routes/site-profissional_.segmentos.$ramo_.$cidade'
 import { Route as AuthenticatedAppFunisIdHistoryRouteImport } from './routes/_authenticated/app.funis.$id_.history'
 import { Route as AuthenticatedAppFunisPipelineRegrasRouteImport } from './routes/_authenticated/app.funis.pipeline.regras'
 import { Route as ApiPublicLandingImagePageFileRouteImport } from './routes/api/public/landing-image.$page.$file'
@@ -484,21 +487,6 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
   path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SiteProfissionalRoute = SiteProfissionalRouteImport.update({
-  id: '/site-profissional',
-  path: '/site-profissional',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiteProfissionalObrigadoRoute = SiteProfissionalObrigadoRouteImport.update({
-  id: '/site-profissional_/obrigado',
-  path: '/site-profissional/obrigado',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicSiteProfissionalRoute = ApiPublicSiteProfissionalRouteImport.update({
-  id: '/api/public/site-profissional',
-  path: '/api/public/site-profissional',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PainelRoute = PainelRouteImport.update({
   id: '/painel',
   path: '/painel',
@@ -632,6 +620,11 @@ const SeoRoute = SeoRouteImport.update({
 const ServicosRoute = ServicosRouteImport.update({
   id: '/servicos',
   path: '/servicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteProfissionalRoute = SiteProfissionalRouteImport.update({
+  id: '/site-profissional',
+  path: '/site-profissional',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapBhNeighborhoodsDotxmlRoute =
@@ -1234,6 +1227,12 @@ const ServicosTrafegoPagoLocalRoute =
     path: '/trafego-pago-local',
     getParentRoute: () => ServicosRoute,
   } as any)
+const SiteProfissionalObrigadoRoute =
+  SiteProfissionalObrigadoRouteImport.update({
+    id: '/site-profissional_/obrigado',
+    path: '/site-profissional/obrigado',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SitesRobustosIndexRoute = SitesRobustosIndexRouteImport.update({
   id: '/sites-robustos/',
   path: '/sites-robustos/',
@@ -1611,6 +1610,12 @@ const ApiPublicSeoSyncRoute = ApiPublicSeoSyncRouteImport.update({
   path: '/api/public/seo-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSiteProfissionalRoute =
+  ApiPublicSiteProfissionalRouteImport.update({
+    id: '/api/public/site-profissional',
+    path: '/api/public/site-profissional',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogClusterClusterRoute = BlogClusterClusterRouteImport.update({
   id: '/blog/cluster/$cluster',
   path: '/blog/cluster/$cluster',
@@ -1631,6 +1636,18 @@ const ServicosCategoriaSlugRoute = ServicosCategoriaSlugRouteImport.update({
   path: '/categoria/$slug',
   getParentRoute: () => ServicosRoute,
 } as any)
+const SiteProfissionalSegmentosIndexRoute =
+  SiteProfissionalSegmentosIndexRouteImport.update({
+    id: '/site-profissional_/segmentos/',
+    path: '/site-profissional/segmentos/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SiteProfissionalSegmentosRamoRoute =
+  SiteProfissionalSegmentosRamoRouteImport.update({
+    id: '/site-profissional_/segmentos/$ramo',
+    path: '/site-profissional/segmentos/$ramo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAppAuditoriaAcessosRoute =
   AuthenticatedAppAuditoriaAcessosRouteImport.update({
     id: '/auditoria/acessos',
@@ -1909,6 +1926,12 @@ const RWhatsappReissueTokenRoute = RWhatsappReissueTokenRouteImport.update({
   path: '/r/whatsapp/reissue/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteProfissionalSegmentosRamoCidadeRoute =
+  SiteProfissionalSegmentosRamoCidadeRouteImport.update({
+    id: '/site-profissional_/segmentos/$ramo_/$cidade',
+    path: '/site-profissional/segmentos/$ramo/$cidade',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAppFunisIdHistoryRoute =
   AuthenticatedAppFunisIdHistoryRouteImport.update({
     id: '/funis/$id_/history',
@@ -1963,9 +1986,6 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
-  '/site-profissional': typeof SiteProfissionalRoute
-  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
-  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -1993,6 +2013,7 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
   '/servicos': typeof ServicosRouteWithChildren
+  '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-cases.xml': typeof SitemapCasesDotxmlRoute
@@ -2097,6 +2118,7 @@ export interface FileRoutesByFullPath {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
   '/suporte-pedido/$token': typeof SuportePedidoTokenRoute
@@ -2172,11 +2194,14 @@ export interface FileRoutesByFullPath {
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
   '/portfolio/$segmento/$bairro': typeof PortfolioSegmentoBairroRoute
   '/r/whatsapp/$token': typeof RWhatsappTokenRoute
   '/servicos/categoria/$slug': typeof ServicosCategoriaSlugRoute
+  '/site-profissional/segmentos/$ramo': typeof SiteProfissionalSegmentosRamoRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/site-profissional/segmentos/': typeof SiteProfissionalSegmentosIndexRoute
   '/app/auditoria/acessos': typeof AuthenticatedAppAuditoriaAcessosRoute
   '/app/auditoria/identidade': typeof AuthenticatedAppAuditoriaIdentidadeRoute
   '/app/auditoria/vitais': typeof AuthenticatedAppAuditoriaVitaisRoute
@@ -2221,6 +2246,7 @@ export interface FileRoutesByFullPath {
   '/api/public/portfolio-asset/$': typeof ApiPublicPortfolioAssetSplatRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/r/whatsapp/reissue/$token': typeof RWhatsappReissueTokenRoute
+  '/site-profissional/segmentos/$ramo/$cidade': typeof SiteProfissionalSegmentosRamoCidadeRoute
   '/app/funis/': typeof AuthenticatedAppFunisIndexRoute
   '/app/leads/': typeof AuthenticatedAppLeadsIndexRoute
   '/app/portfolio/': typeof AuthenticatedAppPortfolioIndexRoute
@@ -2262,9 +2288,6 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
-  '/site-profissional': typeof SiteProfissionalRoute
-  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
-  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -2291,6 +2314,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
+  '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-cases.xml': typeof SitemapCasesDotxmlRoute
@@ -2394,6 +2418,7 @@ export interface FileRoutesByTo {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
   '/suporte-pedido/$token': typeof SuportePedidoTokenRoute
@@ -2468,11 +2493,14 @@ export interface FileRoutesByTo {
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
   '/portfolio/$segmento/$bairro': typeof PortfolioSegmentoBairroRoute
   '/r/whatsapp/$token': typeof RWhatsappTokenRoute
   '/servicos/categoria/$slug': typeof ServicosCategoriaSlugRoute
+  '/site-profissional/segmentos/$ramo': typeof SiteProfissionalSegmentosRamoRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/site-profissional/segmentos': typeof SiteProfissionalSegmentosIndexRoute
   '/app/auditoria/acessos': typeof AuthenticatedAppAuditoriaAcessosRoute
   '/app/auditoria/identidade': typeof AuthenticatedAppAuditoriaIdentidadeRoute
   '/app/auditoria/vitais': typeof AuthenticatedAppAuditoriaVitaisRoute
@@ -2517,6 +2545,7 @@ export interface FileRoutesByTo {
   '/api/public/portfolio-asset/$': typeof ApiPublicPortfolioAssetSplatRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/r/whatsapp/reissue/$token': typeof RWhatsappReissueTokenRoute
+  '/site-profissional/segmentos/$ramo/$cidade': typeof SiteProfissionalSegmentosRamoCidadeRoute
   '/app/funis': typeof AuthenticatedAppFunisIndexRoute
   '/app/leads': typeof AuthenticatedAppLeadsIndexRoute
   '/app/portfolio': typeof AuthenticatedAppPortfolioIndexRoute
@@ -2561,9 +2590,6 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/obrigado': typeof ObrigadoRoute
-  '/site-profissional': typeof SiteProfissionalRoute
-  '/site-profissional_/obrigado': typeof SiteProfissionalObrigadoRoute
-  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/painel': typeof PainelRoute
   '/painel-auditorias': typeof PainelAuditoriasRoute
   '/painel-crm': typeof PainelCrmRoute
@@ -2591,6 +2617,7 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
   '/servicos': typeof ServicosRouteWithChildren
+  '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-cases.xml': typeof SitemapCasesDotxmlRoute
@@ -2695,6 +2722,7 @@ export interface FileRoutesById {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/site-profissional_/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
   '/suporte-pedido/$token': typeof SuportePedidoTokenRoute
@@ -2770,11 +2798,14 @@ export interface FileRoutesById {
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
+  '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
   '/portfolio/$segmento/$bairro': typeof PortfolioSegmentoBairroRoute
   '/r/whatsapp/$token': typeof RWhatsappTokenRoute
   '/servicos/categoria/$slug': typeof ServicosCategoriaSlugRoute
+  '/site-profissional_/segmentos/$ramo': typeof SiteProfissionalSegmentosRamoRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/site-profissional_/segmentos/': typeof SiteProfissionalSegmentosIndexRoute
   '/_authenticated/app/auditoria/acessos': typeof AuthenticatedAppAuditoriaAcessosRoute
   '/_authenticated/app/auditoria/identidade': typeof AuthenticatedAppAuditoriaIdentidadeRoute
   '/_authenticated/app/auditoria/vitais': typeof AuthenticatedAppAuditoriaVitaisRoute
@@ -2819,6 +2850,7 @@ export interface FileRoutesById {
   '/api/public/portfolio-asset/$': typeof ApiPublicPortfolioAssetSplatRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/r/whatsapp/reissue/$token': typeof RWhatsappReissueTokenRoute
+  '/site-profissional_/segmentos/$ramo_/$cidade': typeof SiteProfissionalSegmentosRamoCidadeRoute
   '/_authenticated/app/funis/': typeof AuthenticatedAppFunisIndexRoute
   '/_authenticated/app/leads/': typeof AuthenticatedAppLeadsIndexRoute
   '/_authenticated/app/portfolio/': typeof AuthenticatedAppPortfolioIndexRoute
@@ -2863,9 +2895,6 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
-    | '/site-profissional'
-    | '/site-profissional/obrigado'
-    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -2893,6 +2922,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/seo'
     | '/servicos'
+    | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
     | '/sitemap-cases.xml'
@@ -2997,6 +3027,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/site-profissional/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
     | '/suporte-pedido/$token'
@@ -3072,11 +3103,14 @@ export interface FileRouteTypes {
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
     | '/api/public/seo-sync'
+    | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
     | '/portfolio/$segmento/$bairro'
     | '/r/whatsapp/$token'
     | '/servicos/categoria/$slug'
+    | '/site-profissional/segmentos/$ramo'
     | '/app/'
+    | '/site-profissional/segmentos/'
     | '/app/auditoria/acessos'
     | '/app/auditoria/identidade'
     | '/app/auditoria/vitais'
@@ -3121,6 +3155,7 @@ export interface FileRouteTypes {
     | '/api/public/portfolio-asset/$'
     | '/lovable/email/transactional/preview'
     | '/r/whatsapp/reissue/$token'
+    | '/site-profissional/segmentos/$ramo/$cidade'
     | '/app/funis/'
     | '/app/leads/'
     | '/app/portfolio/'
@@ -3162,9 +3197,6 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
-    | '/site-profissional'
-    | '/site-profissional/obrigado'
-    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -3191,6 +3223,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/rss.xml'
     | '/seo'
+    | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
     | '/sitemap-cases.xml'
@@ -3294,6 +3327,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/site-profissional/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
     | '/suporte-pedido/$token'
@@ -3368,11 +3402,14 @@ export interface FileRouteTypes {
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
     | '/api/public/seo-sync'
+    | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
     | '/portfolio/$segmento/$bairro'
     | '/r/whatsapp/$token'
     | '/servicos/categoria/$slug'
+    | '/site-profissional/segmentos/$ramo'
     | '/app'
+    | '/site-profissional/segmentos'
     | '/app/auditoria/acessos'
     | '/app/auditoria/identidade'
     | '/app/auditoria/vitais'
@@ -3417,6 +3454,7 @@ export interface FileRouteTypes {
     | '/api/public/portfolio-asset/$'
     | '/lovable/email/transactional/preview'
     | '/r/whatsapp/reissue/$token'
+    | '/site-profissional/segmentos/$ramo/$cidade'
     | '/app/funis'
     | '/app/leads'
     | '/app/portfolio'
@@ -3460,9 +3498,6 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/obrigado'
-    | '/site-profissional'
-    | '/site-profissional_/obrigado'
-    | '/api/public/site-profissional'
     | '/painel'
     | '/painel-auditorias'
     | '/painel-crm'
@@ -3490,6 +3525,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/seo'
     | '/servicos'
+    | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
     | '/sitemap-cases.xml'
@@ -3594,6 +3630,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/site-profissional_/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
     | '/suporte-pedido/$token'
@@ -3669,11 +3706,14 @@ export interface FileRouteTypes {
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
     | '/api/public/seo-sync'
+    | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
     | '/portfolio/$segmento/$bairro'
     | '/r/whatsapp/$token'
     | '/servicos/categoria/$slug'
+    | '/site-profissional_/segmentos/$ramo'
     | '/_authenticated/app/'
+    | '/site-profissional_/segmentos/'
     | '/_authenticated/app/auditoria/acessos'
     | '/_authenticated/app/auditoria/identidade'
     | '/_authenticated/app/auditoria/vitais'
@@ -3718,6 +3758,7 @@ export interface FileRouteTypes {
     | '/api/public/portfolio-asset/$'
     | '/lovable/email/transactional/preview'
     | '/r/whatsapp/reissue/$token'
+    | '/site-profissional_/segmentos/$ramo_/$cidade'
     | '/_authenticated/app/funis/'
     | '/_authenticated/app/leads/'
     | '/_authenticated/app/portfolio/'
@@ -3762,9 +3803,6 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRoute
   McpRoute: typeof McpRoute
   ObrigadoRoute: typeof ObrigadoRoute
-  SiteProfissionalRoute: typeof SiteProfissionalRoute
-  SiteProfissionalObrigadoRoute: typeof SiteProfissionalObrigadoRoute
-  ApiPublicSiteProfissionalRoute: typeof ApiPublicSiteProfissionalRoute
   PainelRoute: typeof PainelRoute
   PainelAuditoriasRoute: typeof PainelAuditoriasRoute
   PainelCrmRoute: typeof PainelCrmRoute
@@ -3792,6 +3830,7 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SeoRoute: typeof SeoRoute
   ServicosRoute: typeof ServicosRouteWithChildren
+  SiteProfissionalRoute: typeof SiteProfissionalRoute
   SitemapBhNeighborhoodsDotxmlRoute: typeof SitemapBhNeighborhoodsDotxmlRoute
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
   SitemapCasesDotxmlRoute: typeof SitemapCasesDotxmlRoute
@@ -3880,6 +3919,7 @@ export interface RootRouteChildren {
   ProfissionalSlugRoute: typeof ProfissionalSlugRoute
   RCodeRoute: typeof RCodeRoute
   RPresencaWebEssencialRoute: typeof RPresencaWebEssencialRoute
+  SiteProfissionalObrigadoRoute: typeof SiteProfissionalObrigadoRoute
   SitesRobustosSlugRoute: typeof SitesRobustosSlugRoute
   SitesVerticalRoute: typeof SitesVerticalRoute
   SuportePedidoTokenRoute: typeof SuportePedidoTokenRoute
@@ -3899,9 +3939,12 @@ export interface RootRouteChildren {
   ApiPublicLeadWebhookRoute: typeof ApiPublicLeadWebhookRoute
   ApiPublicPortfolioVitalsRoute: typeof ApiPublicPortfolioVitalsRoute
   ApiPublicSeoSyncRoute: typeof ApiPublicSeoSyncRoute
+  ApiPublicSiteProfissionalRoute: typeof ApiPublicSiteProfissionalRoute
   BlogClusterClusterRoute: typeof BlogClusterClusterRoute
   PortfolioSegmentoBairroRoute: typeof PortfolioSegmentoBairroRoute
   RWhatsappTokenRoute: typeof RWhatsappTokenRoute
+  SiteProfissionalSegmentosRamoRoute: typeof SiteProfissionalSegmentosRamoRoute
+  SiteProfissionalSegmentosIndexRoute: typeof SiteProfissionalSegmentosIndexRoute
   ApiPublicCatalogImageFileRoute: typeof ApiPublicCatalogImageFileRoute
   ApiPublicHooksAnomalyScanRoute: typeof ApiPublicHooksAnomalyScanRoute
   ApiPublicHooksDiscardsScanRoute: typeof ApiPublicHooksDiscardsScanRoute
@@ -3919,6 +3962,7 @@ export interface RootRouteChildren {
   ApiPublicPortfolioAssetSplatRoute: typeof ApiPublicPortfolioAssetSplatRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   RWhatsappReissueTokenRoute: typeof RWhatsappReissueTokenRoute
+  SiteProfissionalSegmentosRamoCidadeRoute: typeof SiteProfissionalSegmentosRamoCidadeRoute
   ApiPublicLandingImagePageFileRoute: typeof ApiPublicLandingImagePageFileRoute
 }
 
@@ -4169,27 +4213,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/site-profissional': {
-      id: '/site-profissional'
-      path: '/site-profissional'
-      fullPath: '/site-profissional'
-      preLoaderRoute: typeof SiteProfissionalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site-profissional_/obrigado': {
-      id: '/site-profissional_/obrigado'
-      path: '/site-profissional/obrigado'
-      fullPath: '/site-profissional/obrigado'
-      preLoaderRoute: typeof SiteProfissionalObrigadoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/site-profissional': {
-      id: '/api/public/site-profissional'
-      path: '/api/public/site-profissional'
-      fullPath: '/api/public/site-profissional'
-      preLoaderRoute: typeof ApiPublicSiteProfissionalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/painel': {
       id: '/painel'
       path: '/painel'
@@ -4377,6 +4400,13 @@ declare module '@tanstack/react-router' {
       path: '/servicos'
       fullPath: '/servicos'
       preLoaderRoute: typeof ServicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-profissional': {
+      id: '/site-profissional'
+      path: '/site-profissional'
+      fullPath: '/site-profissional'
+      preLoaderRoute: typeof SiteProfissionalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-bh-neighborhoods.xml': {
@@ -5170,6 +5200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosTrafegoPagoLocalRouteImport
       parentRoute: typeof ServicosRoute
     }
+    '/site-profissional_/obrigado': {
+      id: '/site-profissional_/obrigado'
+      path: '/site-profissional/obrigado'
+      fullPath: '/site-profissional/obrigado'
+      preLoaderRoute: typeof SiteProfissionalObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sites-robustos/': {
       id: '/sites-robustos/'
       path: '/sites-robustos'
@@ -5639,6 +5676,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSeoSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/site-profissional': {
+      id: '/api/public/site-profissional'
+      path: '/api/public/site-profissional'
+      fullPath: '/api/public/site-profissional'
+      preLoaderRoute: typeof ApiPublicSiteProfissionalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/cluster/$cluster': {
       id: '/blog/cluster/$cluster'
       path: '/blog/cluster/$cluster'
@@ -5666,6 +5710,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/servicos/categoria/$slug'
       preLoaderRoute: typeof ServicosCategoriaSlugRouteImport
       parentRoute: typeof ServicosRoute
+    }
+    '/site-profissional_/segmentos/': {
+      id: '/site-profissional_/segmentos/'
+      path: '/site-profissional/segmentos'
+      fullPath: '/site-profissional/segmentos/'
+      preLoaderRoute: typeof SiteProfissionalSegmentosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-profissional_/segmentos/$ramo': {
+      id: '/site-profissional_/segmentos/$ramo'
+      path: '/site-profissional/segmentos/$ramo'
+      fullPath: '/site-profissional/segmentos/$ramo'
+      preLoaderRoute: typeof SiteProfissionalSegmentosRamoRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/app/auditoria/acessos': {
       id: '/_authenticated/app/auditoria/acessos'
@@ -5994,6 +6052,13 @@ declare module '@tanstack/react-router' {
       path: '/r/whatsapp/reissue/$token'
       fullPath: '/r/whatsapp/reissue/$token'
       preLoaderRoute: typeof RWhatsappReissueTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-profissional_/segmentos/$ramo_/$cidade': {
+      id: '/site-profissional_/segmentos/$ramo_/$cidade'
+      path: '/site-profissional/segmentos/$ramo/$cidade'
+      fullPath: '/site-profissional/segmentos/$ramo/$cidade'
+      preLoaderRoute: typeof SiteProfissionalSegmentosRamoCidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/app/funis/$id_/history': {
@@ -6416,9 +6481,6 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRoute,
   McpRoute: McpRoute,
   ObrigadoRoute: ObrigadoRoute,
-  SiteProfissionalRoute: SiteProfissionalRoute,
-  SiteProfissionalObrigadoRoute: SiteProfissionalObrigadoRoute,
-  ApiPublicSiteProfissionalRoute: ApiPublicSiteProfissionalRoute,
   PainelRoute: PainelRoute,
   PainelAuditoriasRoute: PainelAuditoriasRoute,
   PainelCrmRoute: PainelCrmRoute,
@@ -6446,6 +6508,7 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SeoRoute: SeoRoute,
   ServicosRoute: ServicosRouteWithChildren,
+  SiteProfissionalRoute: SiteProfissionalRoute,
   SitemapBhNeighborhoodsDotxmlRoute: SitemapBhNeighborhoodsDotxmlRoute,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
   SitemapCasesDotxmlRoute: SitemapCasesDotxmlRoute,
@@ -6540,6 +6603,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfissionalSlugRoute: ProfissionalSlugRoute,
   RCodeRoute: RCodeRoute,
   RPresencaWebEssencialRoute: RPresencaWebEssencialRoute,
+  SiteProfissionalObrigadoRoute: SiteProfissionalObrigadoRoute,
   SitesRobustosSlugRoute: SitesRobustosSlugRoute,
   SitesVerticalRoute: SitesVerticalRoute,
   SuportePedidoTokenRoute: SuportePedidoTokenRoute,
@@ -6559,9 +6623,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLeadWebhookRoute: ApiPublicLeadWebhookRoute,
   ApiPublicPortfolioVitalsRoute: ApiPublicPortfolioVitalsRoute,
   ApiPublicSeoSyncRoute: ApiPublicSeoSyncRoute,
+  ApiPublicSiteProfissionalRoute: ApiPublicSiteProfissionalRoute,
   BlogClusterClusterRoute: BlogClusterClusterRoute,
   PortfolioSegmentoBairroRoute: PortfolioSegmentoBairroRoute,
   RWhatsappTokenRoute: RWhatsappTokenRoute,
+  SiteProfissionalSegmentosRamoRoute: SiteProfissionalSegmentosRamoRoute,
+  SiteProfissionalSegmentosIndexRoute: SiteProfissionalSegmentosIndexRoute,
   ApiPublicCatalogImageFileRoute: ApiPublicCatalogImageFileRoute,
   ApiPublicHooksAnomalyScanRoute: ApiPublicHooksAnomalyScanRoute,
   ApiPublicHooksDiscardsScanRoute: ApiPublicHooksDiscardsScanRoute,
@@ -6583,6 +6650,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPortfolioAssetSplatRoute: ApiPublicPortfolioAssetSplatRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   RWhatsappReissueTokenRoute: RWhatsappReissueTokenRoute,
+  SiteProfissionalSegmentosRamoCidadeRoute:
+    SiteProfissionalSegmentosRamoCidadeRoute,
   ApiPublicLandingImagePageFileRoute: ApiPublicLandingImagePageFileRoute,
 }
 export const routeTree = rootRouteImport

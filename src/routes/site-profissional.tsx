@@ -28,6 +28,7 @@ import { parseCampaignSearch } from "@/lib/site-config";
 import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
 
 import css from "@/styles/site-profissional.css?url";
+import { SEGMENT_HUB, carryCampaign } from "@/lib/site-profissional/segment-portal";
 import { CampaignPortfolioStudio } from "@/components/site-profissional/CampaignPortfolioStudio";
 import {
   CampaignGallery,
@@ -289,6 +290,7 @@ function Campaign() {
   const [started, setStarted] = useState(false);
   const [introName, setIntroName] = useState("");
   const [quizName, setQuizName] = useState("");
+  const campaignSearch = Route.useSearch();
   const nativeAction = siteProfessionalNativeAction(Route.useSearch());
   const [sticky, setSticky] = useState(false);
   useEffect(() => {
@@ -343,6 +345,9 @@ function Campaign() {
             />
           </a>
           <a href="#beneficios">O plano</a>
+          <a className="sp-portal-nav" href={carryCampaign(SEGMENT_HUB, campaignSearch)}>
+            Ramos
+          </a>
           <a href="#duvidas">Dúvidas</a>
           <a className="sp-nav-work" href="/portfolio">
             Portfólio <ArrowUpRight size={16} />
@@ -802,6 +807,9 @@ function Campaign() {
               </div>
               <div>
                 <h3>Quero criar um site profissional sem taxa de instalação.</h3>
+                <a className="sp-secondary" href={carryCampaign(SEGMENT_HUB, campaignSearch)}>
+                  Explore todos os ramos no portal <ArrowUpRight size={16} />
+                </a>
                 <p>
                   Conheça o plano R$ 99,99/mês, veja a prévia antes de contratar e solicite um
                   diagnóstico com a localização do seu negócio.

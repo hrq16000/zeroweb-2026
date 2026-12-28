@@ -1,0 +1,47 @@
+# 0WEB Site Profissional — Máquina Digital 360 (R1)
+
+Protocolo: 0WEB-SITE-PROFISSIONAL-PORTAL-MACHINE-20261227-R1
+
+## Decisões do proprietário, 27/12/2026
+
+- /site-profissional deve ser uma unidade de negócio autônoma dentro da 0WEB, massivamente focada em aquisição, criação, manutenção e conversão de sites próprios; não só uma landing.
+- Benchmark funcional: [Site94](https://site94.com/), [diretório](https://site94.com/criar-site-para), [pizzaria](https://site94.com/criar-site-para/pizzaria), [assistência técnica](https://site94.com/criar-site-para/assistencia-tecnica-de-celular-notebook), [briefing](https://site94.com/criar). Diretório observado 66 nichos, páginas nacionais por nicho ligadas a cidades, casos de uso, comparação, FAQ e CTA. Briefing em seis passos com prévia lateral. O usuário quer cobertura maior e experiência bem parecida funcionalmente, sem copiar conteúdo, layout, identidade, marcas, assets ou código.
+- Strivium é inspiração de direção artística coerente para home 0WEB, não copiar rua/portas. Cada nicho precisa de personalidade, movimento contextual, textura, imagens reais/autorizadas e acessibilidade. A página de anúncio tem prioridade de velocidade; complexidade pesada por opção/aba, nunca bloquear o CTA.
+- Expandir SEO com muitas páginas úteis interligadas, termos de cabeça e cauda longa, sitemap e index on somente onde o conteúdo foi homologado; não limitar a pizzaria/assistência. A autoridade depende de relevância e rastreabilidade, não apenas contagem.
+- Separação constitucional: A = portfólios e criação assistida pela 0WEB; B = site próprio criado pelo cliente sem IA obrigatória (motor determinístico, visual, personalizável e 100% funcional). Ver R4 20261225. C = ecommerce/delivery e outros módulos compartilhados, não confundir nem prometer inclusão no plano.
+- Política comercial da R9: plano de site profissional a partir de R$ 99,99/mês, prévia gratuita, primeira mensalidade só após aprovar, sem taxa de instalação/fidelidade/multa no mensal. Domínio próprio do cliente preservado; benefício custeado após quarto mês, transferência gratuita após 12 meses de assinatura ativa, sem transferência automática antes. Direitos legais preservados. Módulos, prazo, registro e condições conforme oferta; não publicar geração em minutos, atualizações ilimitadas, garantia de vendas ou posicionamento enquanto não comprovados.
+
+## Auditoria do estado inicial (main R8 6bd74f0 + R9 em curso)
+
+- /sites tem nove categorias amplas (restaurantes, advocacia, imobiliárias, clínicas, oficinas, lojas, comércios, beleza, prestadores). Algumas rotas mostram protótipos com nomes comerciais exemplificativos em vez de página de captação; aparecem promessas de posição Google/prazo que precisam ser revistas. Não apagar nem redirecionar sem validar canonical e intenção existentes.
+- /criacao-de-site-institucional/$cidade tem malha de capitais e diagnóstico; não duplicar intenção. Corrigir futuramente schema que sugere endereço físico em uma cidade sem comprovação.
+- /site-profissional tem funil nativo e modal, UTM (cinco UTMs + GCLID + FBCLID), GEO e oferta. R8/R9 já em PR #745/#747; não alterar essa frente até QA concluir; evolução R10 empilhada sobre R9, merge somente depois da R9, sem prejudicar publicação.
+- Self-service possui documentação R1–R4, não evidência de motor funcional completo no repositório examinado. Não confundir exemplo visual com editor, publicação ou transação implementados.
+
+## Mapa de produto e execução
+
+1. **R10 — Portal de aquisição.** Subárvore /site-profissional/segmentos, /site-profissional/segmentos/$ramo, /site-profissional/segmentos/$ramo/$cidade. Navegação própria com retorno à oferta, diretório pesquisável de 90+ ramos, três níveis de conteúdo. Conservar links da oferta e os sete parâmetros de campanha. Oferta e formulário nativo existentes, sem nova base ou envio de leads durante teste. Os ramos sem página dedicada são chamados para diagnóstico, sem URL vazia/404 em links do catálogo. O piloto valida dois ramos (pizzaria e assistência de celular/notebook) e dois municípios específicos por ramo, com casos reais Tapera Velha e OTI, conteúdo/FAQ exclusivos, demo interativa explicitamente não publicada, tabela honesta e caminhos relacionados. Sitemap gerado somente do registro aprovado.
+2. **R11 — Catálogo editorial nacional.** Expandir por ondas: alimentação (padaria, sorveteria, hamburgueria, cafeteria, marmitaria, açaí), beleza (barbearia, cílios, manicure etc.), serviços (vidraçaria, manutenção, pintura, elétrica, construção), varejo, educação, turismo, saúde e profissões. Não criar páginas apenas com substituição de palavra; cada ramo terá serviços, casos de uso, contexto, perguntas, design e links. Conteúdo regulado (saúde, advocacia, etc.) revisado. Aumentar cobertura acima dos 66 segmentos da referência. Publicar individualmente/quando gates verdes.
+3. **R12 — Malha cidade × ramo.** Catálogo oficial IBGE, IDs estáveis, slugs estado/cidade sem ambiguidade, localização automática compartilhada pelo Core/corrigível. Separar intenção cidade geral × ramo nacional × ramo local. Curadoria de demanda, evidências locais e conteúdo próprio. Adicionar conjuntos em lotes segundo Search Console, sem fake endereço, sem doorways, sem product claims falsos. Canonical próprio, breadcrumbs, Service/areaServed, FAQ visível/schema, OG, sitemap e bidirectional links. Páginas não homologadas permanecem ausentes/404 (sem sitemap), não meras páginas de busca.
+4. **R13 — Prévia determinística.** Formulário por etapas, segmento escolhido antes do briefing, nome e mídia do cliente quando pertinente, GEO automática, campos condicionais, seleção de identidade/layout e módulos. Preview responsivo interativo com dados autorizados, isolado (não indexável até publish), teste dos CTAs em sandbox. Não prometer geração na hora até homologação ponta a ponta. Sem IA obrigatória; não consumir créditos do usuário. Não criar outro motor paralelo se há infraestrutura compartilhada.
+5. **R14 — Editor e ativação.** Modelo versionado de configuração/tema/componentes, edição visual, histórico, autosave, persistência/backup/rollback, publicação em endereço hospedado HTTPS com domínio opcional, domínio próprio separado do benefício, ciclo mensal só após aprovação, cancelamento sem multa, acesso a arquivos conforme oferta. Multi-tenant por identificador, RLS/access control, reserva de slugs, DNS/SSL e migração seguros, uploads autenticados, não publicar contatos sem aprovação. Integração pagamento somente em ambiente isolado e após validação comercial; nunca efetuar cobrança real em QA. Admin Master com recursos e políticas canônicas; EncontreUm Core para recursos compartilhados. Pagamentos, DNS e banco exigem governança.
+6. **R15 — Máquina de crescimento.** Medição evento→qualificação→prévia aprovada→ativação real (não pageviews como venda), origem/UTM e consentimento; painel por nicho/cidade, conteúdos/SEO, Search Console, tarefas por fluxo, base de dados sem duplicidade, suporte e satisfação. Páginas novas via catálogo governado, deploy seguro em lotes. Campanhas somente quando alinhadas às regras das plataformas.
+
+## Homologação e prioridades
+
+- R9 em andamento; manter MAIN e publicação estáveis. R10 branch separada, base R9, não merge antes da R9.
+- Cada página: HTTP 200, 1 H1, title/description/canonical únicos e úteis, index/follow, sitemap, FAQ/schema visível, imagem própria, sem contato público da 0WEB, sete UTMs, funil único, sem lead real. Rotas inexistentes 404 sem sitemap. No piloto 2 nichos × 2 cidades + diretório = 7 novas URLs elegíveis apenas após confirmação e publicação.
+- QA 320/390/768/1440, CTA visível na primeira dobra mobile, sem overflow/erro, keyboard/foco, contraste, reduced motion, comparação/demo funcional sem chamadas externas. Lighthouse sem afrouxar gates (LCP alvo <=2,5 s), CI e pós-main, Lovable sync e URL pública verificada. Os 90+ ramos no diretório são opções de aquisição, não total de páginas dedicadas publicadas. Expor somente o que está funcional.
+
+## Reconciliação com R9 e R11 publicadas
+- Main de referência a081f8c78b5d062999de62cae4da3abe4090ca3a; R9 oferta Brasil e R11 Galeria Viva preservadas.
+- Plano R$ 99,99/mês, sem instalação/fidelidade; prévia gratuita, site pronto para aprovação até 2 dias corridos após briefing completo; publicação após aprovação. Páginas de ramo/cidade e FAQ refletem a mesma oferta.
+- Navegação adicional Ramos no header e link de descoberta ao portal, preservando UTM e fluxo principal.
+- Nenhuma mudança no registro de leads, consentimento, dados, campanhas ou contato.
+
+### Homologação local da reconciliação (27/12, 23h50 BRT)
+
+- 48 testes / 392 asserções aprovados, build + postbuild (687 arquivos), auditoria de bundle público sem segredos/contatos operacionais.
+- 16 combinações de rota/largura aprovadas, 7 URLs em sitemap, 2 inválidas HTTP 404, 91 ramos pesquisáveis. SEO, canonicals, 7/8 FAQs, sete identificadores de campanha, CTA acima da dobra, sem overflow ou violações axe graves/críticas.
+- Regressão da Galeria Viva: 4 larguras, 11 projetos, filtros, trilhos e vídeo somente após play. Landing e obrigado em 390/1440, navegação Ramos → Pizzaria com campanha preservada, funil sintético até CTA final sem POST de lead.
+- Aguardar CI no SHA reconciliado, performance móvel, merge, CI pós-main, sincronização Lovable e comprovação no domínio oficial. Até lá, as sete rotas não são declaradas publicadas.

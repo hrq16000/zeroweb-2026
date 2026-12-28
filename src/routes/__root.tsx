@@ -95,6 +95,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       return status === "notFound" || status === "error";
     });
     const isSiteCampaign = matches.some(({ routeId }) => String(routeId) === "/site-profissional");
+    const isSegmentPortal = !hasErrorMatch && matches.some(({ routeId }) =>
+      String(routeId).startsWith("/site-profissional_/segmentos/"),
+    );
+    const useSiteFirstFrame = isSiteCampaign || isSegmentPortal;
     const isPwe = matches.some((match) => String(match.routeId) === "/presenca-web-essencial");
     const serviceSlugMatch = matches.find((match) => String(match.routeId) === "/servicos/$slug");
     const serviceSlug = String((serviceSlugMatch?.params as { slug?: string } | undefined)?.slug ?? "");
@@ -139,7 +143,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss,
-        ...(usePortfolioFirstFrame || isSiteCampaign ? { media: "print", id: portfolioFastPaintStylesheetId, fetchPriority: "low" as const } : {}),
+        ...(usePortfolioFirstFrame || useSiteFirstFrame ? { media: "print", id: portfolioFastPaintStylesheetId, fetchPriority: "low" as const } : {}),
       },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       ...(isPwe ? [] : [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]),
@@ -147,7 +151,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       // The campaign uses a local system stack, including its first paint.
-      ...(isSiteCampaign ? [] : [
+      ...(useSiteFirstFrame ? [] : [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
         ...(!usePortfolioFirstFrame ? [{ rel: "preload", href: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const }] : []),
@@ -239,7 +243,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function PortfolioStylesheetUpgrade({ pathname }: { pathname: string }) {
   useEffect(() => {
     const path = pathname.replace(/\/$/, "");
-    if (path !== "/site-profissional" && path !== "/portfolio" && !portfolioSlugsWithFastPaint.some((slug) => path === "/portfolio/" + slug)) return;
+    const useSiteFirstFrame = path === "/site-profissional" || path === "/site-profissional/segmentos" || path.startsWith("/site-profissional/segmentos/");
+    if (!useSiteFirstFrame && path !== "/portfolio" && !portfolioSlugsWithFastPaint.some((slug) => path === "/portfolio/" + slug)) return;
 
     let afterPaint = 0;
     let apply = 0;
@@ -251,7 +256,7 @@ function PortfolioStylesheetUpgrade({ pathname }: { pathname: string }) {
       // Do not block the initial render on the app-wide utility bundle.
       afterPaint = requestAnimationFrame(() => { apply = requestAnimationFrame(useFullStyles); });
     };
-    if (path === "/site-profissional" || document.readyState === "complete") schedule();
+    if (useSiteFirstFrame || document.readyState === "complete") schedule();
     else window.addEventListener("load", schedule, { once: true });
     return () => {
       window.removeEventListener("load", schedule);
