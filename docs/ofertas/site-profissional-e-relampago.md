@@ -31,13 +31,20 @@
   **perde o domínio**: ele está em nome da 0WEB e é um brinde condicionado à
   permanência e ao pagamento em dia, não um bem já transferido.
 
-## 2. Campanha relâmpago — R$ 99/ano (proposta de Rike)
+## 2. Campanha relâmpago — R$ 90/ano (única campanha da 0WEB)
 
-- **Condição:** proposta de Rike registrada em 28/12/2026, motivada pela
+- **Condição:** definida por Rike em 28/12/2026, motivada pela
   necessidade de dinheiro urgente/imediato.
+- **Única campanha:** a relâmpago de R$ 90/ano é a **única campanha ativa
+  planejada** da 0WEB. A campanha recorrente do site profissional de
+  R$ 99,99/mês (seção 1) fica **PAUSADA**.
+- **Página da oferta:** `/site-90-por-ano` (clone focado da landing
+  recorrente, mesmo Quiz/funil/API; leads gravados com
+  `source="site-90-por-ano"` e `landing_page="/site-90-por-ano"`). A página
+  recorrente `/site-profissional` não muda.
 - **Limite real:** somente os **primeiros 5** que fecharem.
 - **Prazo para fechar:** até **30/12/2026**.
-- **Preço:** **R$ 99/ano**.
+- **Preço:** **R$ 90/ano** (correção de Rike em 28/12/2026: é 90, não 99).
 - **Pagamento:** só após o site aprovado; **nada antecipado**.
 - **Onde o site fica:** dentro do **portfólio da 0WEB**.
 - **Hospedagem:** inclusa, como parte do portfólio da 0WEB.
@@ -57,11 +64,14 @@
 ## 4. Anúncios e medição (registro de 28/12/2026)
 
 - A **campanha de tráfego foi pausada em 28/12/2026** até o cadastro estar
-  medido: objetivo de tráfego compra clique, não cadastro.
+  medido: objetivo de tráfego compra clique, não cadastro. A campanha
+  recorrente (R$ 99,99/mês) fica **pausada**; a única campanha ativa
+  planejada é a relâmpago de **R$ 90/ano** para `/site-90-por-ano`.
 - Ao religar, o objetivo deve ser **Leads no site** (cadastro concluído no
   funil), **nunca mensagem**/WhatsApp como destino do anúncio.
 - O evento de conversão é o cadastro salvo no funil: o Quiz de
-  `/site-profissional` dispara `generate_lead` (dataLayer/GTM) e o `Lead` do
+  `/site-profissional` e o de `/site-90-por-ano` (mesmo componente, com
+  `source` próprio da oferta) disparam `generate_lead` (dataLayer/GTM) e o `Lead` do
   pixel Meta somente depois que a API confirma o cadastro criado
   (`created === true`).
 - O pixel Meta é carregado de forma parametrizada pela variável de ambiente

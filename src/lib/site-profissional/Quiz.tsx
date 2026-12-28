@@ -1,4 +1,7 @@
-import { siteProfessionalAttribution } from "./attribution";
+import {
+  siteProfessionalAttribution,
+  type SiteProfessionalOffer,
+} from "./attribution";
 import {
   rememberSiteProfessionalConfirmation,
   rememberWhatsAppHandoff,
@@ -148,7 +151,16 @@ function mask(value: string) {
   return "(" + n.slice(0, 2) + ") " + n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2");
 }
 
-export function SiteQuiz({ action, initialName = "" }: { action: string; initialName?: string }) {
+export function SiteQuiz({
+  action,
+  initialName = "",
+  offer = "site-profissional",
+}: {
+  action: string;
+  initialName?: string;
+  /** Allowlisted offer id; the API derives source/landing_page from it. */
+  offer?: SiteProfessionalOffer;
+}) {
   const [step, setStep] = useState(1);
   const [need, setNeed] = useState("");
   const [segment, setSegment] = useState("");
@@ -296,6 +308,7 @@ export function SiteQuiz({ action, initialName = "" }: { action: string; initial
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...Object.fromEntries(new FormData(event.currentTarget)),
+          offer,
           phone: digits,
           ...attribution,
         }),
@@ -320,7 +333,7 @@ export function SiteQuiz({ action, initialName = "" }: { action: string; initial
       try {
         if (result.created === true) {
           trackConversion("generate_lead", {
-            source: "site-profissional",
+            source: offer,
             meta_event_name: "Lead",
           });
           const consent = getConsent();
@@ -339,7 +352,7 @@ export function SiteQuiz({ action, initialName = "" }: { action: string; initial
             !!pixel.__0web_meta_pixel_id &&
             typeof pixel.fbq === "function"
           ) {
-            pixel.fbq("track", "Lead", { source: "site-profissional" });
+            pixel.fbq("track", "Lead", { source: offer });
           }
         }
       } catch {
@@ -504,6 +517,7 @@ export function SiteQuiz({ action, initialName = "" }: { action: string; initial
             <span>{need}</span>
             <span>Prioridade · {priority}</span>
           </div>
+          <input type="hidden" name="offer" value={offer} />
           <input type="hidden" name="services" value={need} />
           <input type="hidden" name="segment" value={segment} />
           <input type="hidden" name="priority" value={priority} />

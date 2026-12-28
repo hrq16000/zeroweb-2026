@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { pair, qualified } from "@/lib/site-profissional/choices";
-import { siteProfessionalAttribution } from "@/lib/site-profissional/attribution";
+import {
+  siteProfessionalAttribution,
+  resolveSiteProfessionalOffer,
+  SITE_PROFESSIONAL_OFFERS,
+} from "@/lib/site-profissional/attribution";
 
 const field = (max: number) => z.string().trim().min(2).max(max);
 const tag = z.string().trim().max(255).nullish();
@@ -14,6 +18,9 @@ const submission = z.object({
   priority: field(99),
   phone: z.string().regex(/^[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/),
   website: z.literal(""),
+  // Allowlisted offer id (see attribution.ts); absent = recurring offer.
+  // Any other value is rejected instead of inventing a lead source.
+  offer: z.enum(["site-profissional", "site-90-por-ano"]).optional(),
   utm_source: tag,
   utm_medium: tag,
   utm_campaign: tag,
@@ -107,6 +114,7 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           : await request.json().catch(() => null);
         const parsed = submission.safeParse(raw);
         if (!parsed.success) return fail(400, "fields");
+        const offer = resolveSiteProfessionalOffer(parsed.data.offer);
         const {
           name,
           phone,
@@ -140,8 +148,8 @@ export const Route = createFileRoute("/api/public/site-profissional")({
           const { data, error } = await supabaseAdmin
             .from("lead_submissions")
             .insert({
-              source: "site-profissional",
-              landing_page: "/site-profissional",
+              source: offer,
+              landing_page: SITE_PROFESSIONAL_OFFERS[offer],
               status: "novo",
               name,
               phone,
@@ -153,13 +161,17 @@ export const Route = createFileRoute("/api/public/site-profissional")({
               gclid,
               fbclid,
               notes: [
+                ...(offer === "site-90-por-ano"
+                  ? ["Oferta relâmpago: site R$ 90/ano (primeiros 5 até 30/12/2026)"]
+                  : []),
                 pair(geo),
                 "Segmento: " + segment,
                 "Necessidade: " + services,
                 "Prioridade: " + priority,
               ].join("\n"),
               payload_json: {
-                source: "site-profissional",
+                source: offer,
+                offer,
                 name,
                 utm_source,
                 utm_medium,

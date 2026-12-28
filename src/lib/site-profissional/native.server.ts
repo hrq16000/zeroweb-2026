@@ -1,4 +1,4 @@
-import { siteProfessionalLandingAction } from "./attribution";
+import { siteProfessionalLandingAction, resolveSiteProfessionalOffer } from "./attribution";
 import {
   GEO_INTELLIGENCE_UFS,
   parseVercelGeoIntelligenceHint,
@@ -42,6 +42,7 @@ function ipHint(headers: Headers) {
 // Neither the contact nor the visitor's search terms travel in a URL.
 export function nativeStep(request: Request, fields: Record<string, string> = {}) {
   const { services, segment, priority, uf } = fields;
+  const offer = resolveSiteProfessionalOffer(fields.offer);
   const name = escapedName(fields.name ?? "");
   const city = byId.get(Number(fields.ibge));
   const back = Number(fields._back);
@@ -56,7 +57,9 @@ export function nativeStep(request: Request, fields: Record<string, string> = {}
             ? 4
             : 5;
   const more = step === 2 && segment === "Outro";
-  let body = step < 5 ? hidden("_wizard", step) + (name ? hidden("name", name) : "") : "";
+  let body =
+    (step < 5 ? hidden("_wizard", step) + (name ? hidden("name", name) : "") : "") +
+    hidden("offer", offer);
   if (step > 1) body += hidden("services", services);
   if (step > 2) body += hidden("segment", segment);
   if (step > 3 && city) body += hidden("ibge", city.id) + hidden("city", pair(city));
@@ -114,6 +117,7 @@ export function nativeStep(request: Request, fields: Record<string, string> = {}
     step > 1
       ? '<form method="post">' +
         hidden("_wizard", "back") +
+        hidden("offer", offer) +
         (name ? hidden("name", name) : "") +
         hidden("services", services) +
         (step > 2 ? hidden("segment", segment) : "") +
@@ -127,6 +131,7 @@ export function nativeStep(request: Request, fields: Record<string, string> = {}
       : "";
   const landingHref = siteProfessionalLandingAction(
     Object.fromEntries(new URL(request.url).searchParams),
+    offer,
   ).replaceAll("&", "&amp;");
   const displayStep = name ? step + 1 : step;
   const displayTotal = name ? 6 : 5;
