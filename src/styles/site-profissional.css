@@ -614,7 +614,7 @@ body:has(.sp99) {
   text-underline-offset: 3px;
 }
 .sp99 #sp-domain {
-  scroll-margin-top: 22vh;
+  scroll-margin-top: clamp(24px, 9vh, 88px);
 }
 .sp99 main > section:not(.sp-hero) {
   content-visibility: auto;
@@ -2676,4 +2676,10 @@ body:has(.sp-dialog[open]) {
       translate: 0 -3%;
     }
   }
+}
+
+/* Measure sections preceding the domain terms when following their deep link. */
+.sp99 main:has(#sp-domain:target) > section:has(~ section #sp-domain),
+.sp99 main > section:has(#sp-domain:target) {
+  content-visibility: visible;
 }
