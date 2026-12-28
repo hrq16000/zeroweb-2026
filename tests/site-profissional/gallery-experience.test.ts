@@ -15,7 +15,14 @@ describe("Galeria viva de projetos 0WEB", () => {
   });
   test("mídia própria, vídeo condicionado a clique, sem reprodução no carregamento", () => {
     expect(gallery).toContain("{playing ? (");
-    expect(gallery).toContain("onClick={() => setPlaying(true)}");
+    expect(gallery).toContain("onClick={() => startAt(0)}");
+    expect(gallery).toContain("flushSync(() => setPlaying(true))");
+    expect(gallery).toContain("media.play().catch");
+    expect(gallery).toContain("sp-film-retry");
+    expect(gallery).toContain("Abrir vídeo MP4 em outra aba");
+    expect(gallery).toContain("onLoadedMetadata");
+    expect(gallery).toContain("onTimeUpdate");
+    expect(gallery).not.toContain("autoPlay");
     expect(gallery).toContain('loading="lazy"');
     expect(gallery).toContain("playsInline");
     expect(gallery).toContain('preload="metadata"');
@@ -26,6 +33,16 @@ describe("Galeria viva de projetos 0WEB", () => {
     expect(
       statSync("public/images/site-profissional/galeria/pousada-poster.webp").size,
     ).toBeLessThan(60_000);
+  });
+  test("capítulos reais e mídia leve, sem dependência nova", () => {
+    for (const n of [0, 3, 6]) {
+      expect(gallery).toContain(`pousada-scene-${n}.webp`);
+      expect(
+        statSync(`public/images/site-profissional/galeria/pousada-scene-${n}.webp`).size,
+      ).toBeLessThan(20_000);
+    }
+    expect(gallery).toContain("Capítulos da demonstração");
+    expect(css).toContain(".sp-film-scenes");
   });
   test("filtros, navegação acessível por teclado, movimento reduzido e scroll local", () => {
     expect(gallery).toContain("aria-pressed={g === group}");
