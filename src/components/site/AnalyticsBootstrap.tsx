@@ -133,8 +133,8 @@ export function AnalyticsBootstrap() {
             s.dataset.zeroweb = "meta-pixel";
             document.head.appendChild(s);
           }
-          win.fbq("init", metaPixelId);
-          win.fbq("track", "PageView");
+          win.fbq?.("init", metaPixelId);
+          win.fbq?.("track", "PageView");
           window.__0web_meta_pixel_id = metaPixelId;
           loaded.metaPixel = metaPixelId;
         }
