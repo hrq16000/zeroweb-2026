@@ -2469,3 +2469,211 @@ body:has(.sp-dialog[open]) {
     white-space: nowrap;
   }
 }
+
+/* R12 | Movimento editorial em camadas, sem bibliotecas ou delay no funil.
+   A imagem e o conteúdo já estão visíveis no primeiro quadro. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp99 .sp-stage-orbit::before {
+    animation: sp-r12-orbit 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .sp99 .sp-stage-phone::after,
+  .sp99 .sp-stage-desktop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 32%,
+      #ddfaff22 47%,
+      #ddfaff38 50%,
+      transparent 64%
+    );
+    animation: sp-r12-glass 2.1s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sp99 .sp-stage-live {
+    animation: sp-r12-live 0.9s 0.35s ease-out 2;
+  }
+  .sp99 :is(.sp-entry-button, .sp-action, .sp-gallery-direct, .sp-project-visit) {
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  .sp99 :is(.sp-entry-button, .sp-action, .sp-gallery-direct, .sp-project-visit) svg {
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sp99 :is(.sp-entry-button, .sp-action, .sp-gallery-direct, .sp-project-visit):focus-visible svg {
+    transform: translate(3px, -2px);
+  }
+  .sp99 :is(.sp-entry-button, .sp-action):active {
+    transform: scale(0.985);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sp99 :is(.sp-entry-button, .sp-action):hover {
+      box-shadow: 0 7px 24px #70f1ce35;
+    }
+    .sp99 :is(.sp-entry-button, .sp-action, .sp-gallery-direct, .sp-project-visit):hover svg {
+      transform: translate(4px, -2px);
+    }
+    .sp99 .sp-gallery-card:hover .sp-gallery-visit {
+      transform: translateY(-4px);
+    }
+    .sp99 .sp-gallery-visit {
+      transition: transform 0.25s ease;
+    }
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    /* Explicit root: the mockups contain clipped layers, not their own page scroll. */
+    .sp99 .sp-stage-desktop {
+      animation: sp-r12-desktop-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 560px;
+    }
+    .sp99 .sp-stage-phone {
+      animation: sp-r12-phone-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 480px;
+    }
+    .sp99 .sp-stage-orbit {
+      animation: sp-r12-depth-light linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 560px;
+    }
+    .sp99::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #68cdfa, #a5f6d7);
+      z-index: 20;
+      pointer-events: none;
+      transform-origin: left;
+      animation: sp-r12-reading-line linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .sp99 .sp-build-window {
+      animation: sp-r12-build-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 92%;
+    }
+    .sp99 .sp-gallery-screen {
+      animation: sp-r12-film-arrival linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 75%;
+    }
+  }
+  @supports (animation-timeline: view()) and (view-timeline-name: --sp-project-scroll) {
+    .sp99 .sp-project-scene .sp-project-spectrum {
+      animation: sp-r12-spectrum linear both;
+      animation-timeline: --sp-project-scroll;
+      animation-range: entry 0% cover 70%;
+    }
+    .sp99 .sp-project-scene[data-device="desktop"] .sp-project-phone {
+      animation: sp-r12-studio-phone linear both;
+      animation-timeline: --sp-project-scroll;
+      animation-range: entry 0% cover 65%;
+    }
+  }
+  @keyframes sp-r12-orbit {
+    from {
+      transform: rotate(-58deg) scale(0.82);
+      opacity: 0.4;
+    }
+    to {
+      transform: rotate(-24deg) scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes sp-r12-glass {
+    0% {
+      transform: translateX(-105%);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 0.65;
+    }
+    100% {
+      transform: translateX(105%);
+      opacity: 0;
+    }
+  }
+  @keyframes sp-r12-live {
+    50% {
+      transform: scale(1.55);
+      opacity: 0.7;
+    }
+  }
+  @keyframes sp-r12-desktop-scroll {
+    from {
+      transform: rotateY(-10deg) rotateX(4deg);
+    }
+    to {
+      transform: translate3d(-3%, -11%, 0) rotateY(6deg) rotateX(-2deg) scale(0.97);
+    }
+  }
+  @keyframes sp-r12-phone-scroll {
+    to {
+      transform: translate3d(9%, -17%, 0) rotateY(7deg) rotate(-7deg) scale(1.025);
+    }
+  }
+  @keyframes sp-r12-depth-light {
+    to {
+      transform: translate3d(5%, -11%, 0) scale(1.12);
+      opacity: 0.55;
+    }
+  }
+  @keyframes sp-r12-reading-line {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes sp-r12-build-reveal {
+    from {
+      transform: translateY(30%) rotateY(-19deg) rotateX(12deg);
+    }
+    to {
+      transform: translateY(0) rotateY(-5deg) rotateX(5deg);
+    }
+  }
+  @keyframes sp-r12-film-arrival {
+    from {
+      translate: 0 22px;
+      scale: 0.975;
+    }
+    to {
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+  @keyframes sp-r12-spectrum {
+    from {
+      transform: translate3d(-8%, 8%, 0) scale(0.93);
+      opacity: 0.3;
+    }
+    to {
+      transform: translate3d(5%, -4%, 0) scale(1.12);
+      opacity: 0.56;
+    }
+  }
+  @keyframes sp-r12-studio-phone {
+    from {
+      translate: 8% 13%;
+    }
+    to {
+      translate: 0 -3%;
+    }
+  }
+}
