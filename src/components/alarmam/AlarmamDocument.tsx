@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Phone,
   MapPin,
   Sunrise,
   Sun,
@@ -10,8 +9,10 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import { SITE, isValidGa4, isValidGtm } from "@/lib/site-config";
-import { projeto as dados, publication, contatoAlarmam, contatoProposta } from "./project.server";
+import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
+import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
+import { resolvePortfolioStandards } from "@/lib/portfolio-global-config";
+import { projeto as dados } from "./project";
 import { Store } from "./Store";
 
 const momentos = [
@@ -85,30 +86,33 @@ function Regua() {
   );
 }
 
-type Assunto = keyof typeof dados.mensagens;
+const { contactFloating: contato } = resolvePortfolioStandards("alarmam");
+
 function Contato({
-  pos,
   texto,
-  assunto = "geral",
-  tipo = "wa",
+  servico,
   destaque = false,
 }: {
-  pos: string;
   texto: string;
-  assunto?: Assunto;
-  tipo?: "wa" | "tel";
+  servico?: string;
   destaque?: boolean;
 }) {
-  const tel = tipo === "tel";
-  const href = contatoAlarmam(tipo, assunto);
-  if (!href) return null;
-  const Icon = tel ? Phone : MessageCircle;
   return (
-    <a className={destaque ? "cta" : "contact"} href={href} data-posicao={pos}>
-      <Icon aria-hidden="true" size={20} />
+    <PortfolioCTAQuiz
+      clientKey="alarmam"
+      studioName={contato.studioName}
+      recipientName={contato.recipientName}
+      theme={contato.theme}
+      mode={contato.mode}
+      quizConfig={contato.quizConfig}
+      service={servico}
+      skipPrefilledSteps={!!servico}
+      className={destaque ? "cta" : "contact"}
+    >
+      <MessageCircle aria-hidden="true" size={20} />
       {texto}
       {destaque && <ArrowUpRight aria-hidden="true" size={20} />}
-    </a>
+    </PortfolioCTAQuiz>
   );
 }
 
@@ -164,38 +168,14 @@ function Lens() {
   );
 }
 
-export function AlarmamDocument({
-  config,
-  host,
-  css,
-  events,
-}: {
-  config: typeof dados.publicacao;
-  host: string;
-  css: string;
-  events: string;
-}) {
-  const { oficial, origem, fisica } = publication(config);
+export function AlarmamDocument() {
   const nome = dados.marca.valor;
   const [inicio, destaque] = dados.titulo.valor;
-  const title = oficial
-    ? "ALARMAM | Monitoramento e câmeras para lojas em Curitiba"
-    : "Proposta 0web: site para a ALARMAM";
-  const description =
-    "Monitoramento, câmeras e controle de acesso para comércios em Curitiba, Região Metropolitana e litoral do Paraná.";
-  const url = origem + "/portfolio/alarmam";
-  const robots = oficial ? "index, follow" : "noindex, nofollow";
+  const description = dados.descricao.valor;
+  const fisica = dados.seguranca_fisica;
   const services = [...dados.servicos, ...(fisica ? dados.fisicos : [])].filter(
     (item) => item.confirmado,
   );
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: nome,
-    url,
-    telephone: dados.fixo.valor,
-    areaServed: dados.regioes.valor,
-  };
   const faq = [
     ["Pedir orçamento me obriga a contratar?", "Não. O orçamento é sem compromisso."],
     [
@@ -208,185 +188,115 @@ export function AlarmamDocument({
     ],
   ];
   return (
-    <html lang="pt-BR">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta name="robots" content={robots} />
-        <meta name="theme-color" content="#17191c" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="pt_BR" />
-        <meta property="og:url" content={url} />
-        <meta
-          property="og:image"
-          content={origem + (oficial ? "/alarmam/oficial.jpg" : "/alarmam/social.jpg")}
+    <div className="alarmam">
+      <header className="wrap">
+        <div className="brand">
+          {nome}
+          <span>Monitoramento 24h</span>
+        </div>
+        <PortfolioShareButton
+          placement="inline"
+          variant="dark"
+          label="Copiar"
+          slug="alarmam"
+          siteName={contato.studioName}
         />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="ALARMAM — planta de uma loja com câmera, caixa e entrada."
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        {oficial && (
-          <>
-            <link rel="canonical" href={url} />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-            />
-          </>
-        )}
-        <link rel="icon" href="data:," />
-        {["barlow", "source"].map((f) => (
-          <link
-            key={f}
-            rel="preload"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-            href={`/alarmam/${f}.woff2`}
-          />
-        ))}
-        <style dangerouslySetInnerHTML={{ __html: css }} />
-      </head>
-      <body>
-        {!oficial && (
-          <aside className="proposal">
-            <div className="wrap">
-              <p>
-                Proposta de modernização criada pela <strong>0web</strong>. Este não é o site
-                oficial da ALARMAM.
-              </p>
-              <a href={contatoProposta(host)}>
-                Falar com a 0web <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+        <Contato texto="Orçamento" />
+      </header>
+      <main>
+        <section className="hero wrap">
+          <div className="copy">
+            <div className="tag">
+              <MapPin aria-hidden="true" size={17} />
+              Curitiba · RMC · Litoral do PR
             </div>
-          </aside>
-        )}
-        <header className="wrap">
-          <div className="brand">
-            {nome}
-            <span>Monitoramento 24h</span>
+            <h1>
+              {inicio} <em>{destaque}</em>
+            </h1>
+            <p>{description}</p>
+            <div className="actions" data-portfolio-hide-floating>
+              <div>
+                <Contato destaque texto="Pedir orçamento" />
+                <small>{dados.orcamento.valor}</small>
+              </div>
+            </div>
           </div>
-          <Contato tipo="tel" pos="topo" texto="Ligar" />
-        </header>
-        <main>
-          <section className="hero wrap">
-            <div className="copy">
-              <div className="tag">
-                <MapPin aria-hidden="true" size={17} />
-                Curitiba · RMC · Litoral do PR
-              </div>
-              <h1>
-                {inicio} <em>{destaque}</em>
-              </h1>
-              <p>{description}</p>
-              <div className="actions">
-                <div>
-                  <Contato pos="hero" destaque texto="Pedir orçamento no WhatsApp" />
-                  <small>{dados.orcamento.valor}</small>
+          <figure>
+            <Store />
+          </figure>
+        </section>
+        <Regua />
+        <section className="feature wrap">
+          <div className="lens">
+            <Lens />
+          </div>
+          <div>
+            <div className="tag">Câmera em destaque</div>
+            <h2>{dados.camera.valor}</h2>
+            <p>
+              {dados.imagem.valor} Com giro de {dados.giro.valor}, você pode mudar o enquadramento.
+            </p>
+            <Contato servico={dados.camera.valor} texto="Perguntar sobre a câmera" destaque />
+          </div>
+        </section>
+        <section className="light">
+          <div className="split wrap">
+            <div>
+              <div className="tag">Serviços</div>
+              <h2>
+                Como a ALARMAM
+                <br /> cuida da sua loja
+              </h2>
+              <Contato servico={dados.servicos[1].valor[0]} texto="Pedir revisão de câmeras" />
+            </div>
+            <dl>
+              {services.map(({ valor: [servico, frase] }) => (
+                <div key={servico}>
+                  <dt>{servico}</dt>
+                  <dd>{frase}</dd>
                 </div>
-                <Contato tipo="tel" pos="hero" texto={"Ligar " + dados.fixo.valor} />
-              </div>
-            </div>
-            <figure>
-              <Store />
-            </figure>
-          </section>
-          <Regua />
-          <section className="feature wrap">
-            <div className="lens">
-              <Lens />
-            </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        <section className="split wrap steps">
+          <div>
+            <h2>Como pedir orçamento</h2>
+            <ol>
+              <li>Escolha o serviço que você procura.</li>
+              <li>Responda às perguntas sobre o seu comércio.</li>
+              <li>Revise o pedido e envie pelo WhatsApp.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>Onde atende</h2>
+            <p>
+              <MapPin aria-hidden="true" />
+              {dados.regioes.valor.join(" · ")}
+            </p>
+          </div>
+        </section>
+        <section className="light">
+          <div className="split wrap">
+            <h2>Perguntas frequentes</h2>
             <div>
-              <div className="tag">Câmera em destaque</div>
-              <h2>{dados.camera.valor}</h2>
-              <p>
-                {dados.imagem.valor} Com giro de {dados.giro.valor}, você pode mudar o
-                enquadramento.
-              </p>
-              <Contato pos="camera" assunto="camera" texto="Perguntar sobre a câmera" destaque />
+              {faq.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <Plus size={20} aria-hidden="true" />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
-          </section>
-          <section className="light">
-            <div className="split wrap">
-              <div>
-                <div className="tag">Serviços</div>
-                <h2>
-                  Como a ALARMAM
-                  <br /> cuida da sua loja
-                </h2>
-                <Contato pos="servicos" assunto="manutencao" texto="Pedir revisão de câmeras" />
-              </div>
-              <dl>
-                {services.map(({ valor: [servico, frase] }) => (
-                  <div key={servico}>
-                    <dt>{servico}</dt>
-                    <dd>{frase}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
-          <section className="split wrap steps">
-            <div>
-              <h2>Como pedir orçamento</h2>
-              <ol>
-                <li>Chame a ALARMAM no WhatsApp.</li>
-                <li>Informe o tipo de comércio e o bairro.</li>
-                <li>A equipe retorna pelo WhatsApp.</li>
-              </ol>
-            </div>
-            <div>
-              <h2>Onde atende</h2>
-              <p>
-                <MapPin aria-hidden="true" />
-                {dados.regioes.valor.join(" · ")}
-              </p>
-            </div>
-          </section>
-          <section className="light">
-            <div className="split wrap">
-              <h2>Perguntas frequentes</h2>
-              <div>
-                {faq.map(([q, a]) => (
-                  <details key={q}>
-                    <summary>
-                      {q}
-                      <Plus size={20} aria-hidden="true" />
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-          <section className="close wrap">
-            <h2>Vamos falar sobre a sua loja?</h2>
-            <Contato pos="fechamento" texto="Pedir orçamento no WhatsApp" destaque />
-          </section>
-        </main>
-        <footer className="wrap">
-          <strong>{nome}</strong>
-          <Contato pos="rodape" texto={dados.celular.valor} />
-          <Contato tipo="tel" pos="rodape" texto={dados.fixo.valor} />
-          {!oficial && <small>Proposta desenvolvida pela 0web</small>}
-        </footer>
-        <nav className="mobile" aria-label="Contato rápido">
-          <Contato pos="barra" texto="WhatsApp" destaque />
-          <Contato pos="barra" tipo="tel" texto="Ligar" />
-        </nav>
-        <script
-          data-ga={isValidGa4(SITE.GA4_ID) ? SITE.GA4_ID : undefined}
-          data-gtm={isValidGtm(SITE.GTM_ID) ? SITE.GTM_ID : undefined}
-          dangerouslySetInnerHTML={{ __html: events }}
-        />
-      </body>
-    </html>
+          </div>
+        </section>
+        <section className="close wrap" data-portfolio-hide-floating>
+          <h2>Vamos falar sobre a sua loja?</h2>
+          <Contato texto="Pedir orçamento" destaque />
+        </section>
+      </main>
+    </div>
   );
 }

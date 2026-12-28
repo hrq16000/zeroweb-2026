@@ -1,4 +1,12 @@
 {
+  "alarmam": {
+    "intent": "orcamento",
+    "nextStepTitle": "O que você quer acompanhar na sua loja?",
+    "nextStepBody": "Escolha o serviço, conte como funciona seu comércio e revise o pedido antes de enviar.",
+    "primaryCtaLabel": "Pedir orçamento",
+    "theme": "gold",
+    "whatsappSubject": "segurança para meu comércio"
+  },
   "acai-total-araucaria": {
     "intent": "pedido",
     "nextStepTitle": "Seu açaí, do jeito que o dia pede.",

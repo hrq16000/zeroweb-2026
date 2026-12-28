@@ -36,6 +36,62 @@
     }
   },
   "overrides": {
+    "alarmam": {
+      "contactFloating": {
+        "theme": "gold",
+        "recipientName": "ALARMAM",
+        "studioName": "ALARMAM Monitoramento",
+        "label": "Pedir orçamento",
+        "mode": "proposal",
+        "quizConfig": {
+          "proposalKind": "service",
+          "requireContactDetails": true,
+          "services": [
+            "Monitoramento 24h",
+            "Câmera Wi-Fi 3MP",
+            "Revisão e manutenção de CFTV",
+            "Controle de acesso",
+            "Portaria remota",
+            "Portaria presencial",
+            "Rondas e vigilância",
+            "Preciso de orientação"
+          ],
+          "periodOptions": [
+            "Loja de rua",
+            "Loja em shopping ou galeria",
+            "Mercado ou farmácia",
+            "Bar ou restaurante",
+            "Outro comércio"
+          ],
+          "experienceOptions": [
+            "Ainda não tenho equipamentos",
+            "Já tenho câmeras",
+            "Já tenho controle de acesso",
+            "Tenho câmeras e controle de acesso",
+            "Não sei informar"
+          ],
+          "timingOptions": [
+            "Assim que possível",
+            "Nas próximas semanas",
+            "Ainda estou pesquisando"
+          ],
+          "stepTitles": {
+            "service": "Qual serviço você procura?",
+            "experience": "O que já existe no local?",
+            "period": "Como é o seu comércio?",
+            "timing": "Quando você pretende começar?",
+            "note": "Como podemos falar com você?"
+          },
+          "stepSubtitles": {
+            "service": "Escolha o principal motivo do seu contato.",
+            "experience": "Escolha a opção que melhor descreve a estrutura atual.",
+            "period": "Selecione a opção mais próxima da sua rotina.",
+            "timing": "Selecione uma previsão para o seu projeto.",
+            "note": "Informe seus dados de retorno e revise o pedido antes de enviar."
+          }
+        }
+      }
+    },
     "dyzpromo": {
       "contactFloating": {
         "theme": "navy",

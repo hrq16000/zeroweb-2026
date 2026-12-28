@@ -1,5 +1,98 @@
 [
   {
+    "slug": "alarmam",
+    "clientKey": "alarmam",
+    "title": "ALARMAM Monitoramento",
+    "segment": "comercios",
+    "projectType": "landing",
+    "status": "draft",
+    "live": true,
+    "indexable": true,
+    "city": "Curitiba",
+    "state": "PR",
+    "tags": [
+      "CFTV",
+      "Monitoramento",
+      "Câmeras",
+      "Controle de acesso",
+      "Curitiba"
+    ],
+    "subtitle": "Monitoramento e câmeras para lojas",
+    "location": "Curitiba · RMC · Litoral do Paraná",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/alarmam/social.jpg",
+    "fallbackImage": "/alarmam/social.jpg",
+    "metrics": "Monitoramento 24h",
+    "summary": "Explore a planta de uma loja da abertura à madrugada e solicite orçamento de monitoramento, câmeras ou controle de acesso para seu comércio.",
+    "compositionContract": 2,
+    "compositionFingerprint": {
+      "heroGeometry": "planta comercial em perspectiva à direita da chamada condensada",
+      "headerTreatment": "marca tipográfica com divisão vertical e orçamento contornado",
+      "sectionGraph": "loja monitorada → régua solar → lente → lista técnica → pedido e alcance → dúvidas",
+      "contentOrder": [
+        "loja",
+        "turnos",
+        "giro",
+        "serviços",
+        "pedido",
+        "região",
+        "dúvidas"
+      ],
+      "gridTopology": "desenho da loja em dois planos, eixo de quatro horários, lente em espelho e lista de definições",
+      "mediaDistribution": "cone de visão parcial sobre caixa e porta, lente vetorial em detalhe",
+      "backgroundRhythm": "grafite, concreto ou madrugada conforme a hora, alternância técnica",
+      "proofPlacement": "demonstração do enquadramento em quatro momentos após a planta",
+      "ctaDistribution": "orçamento no topo e encerramento, serviço antecipado na lente e revisão",
+      "navigationPattern": "seleção temporal e leitura contínua",
+      "motionSignature": "varredura do feixe e giro da câmera coordenados pelo momento do comércio",
+      "closingStructure": "perguntas expansíveis e convite sobre a loja",
+      "roleGraph": [
+        "reconhecer comércio",
+        "experimentar enquadramento",
+        "escolher serviço",
+        "revisar pedido"
+      ],
+      "mediaCadence": [
+        "planta animada",
+        "sinais solares",
+        "íris em detalhe"
+      ],
+      "interactionLoci": [
+        "horários da loja",
+        "atalho da câmera",
+        "revisão de CFTV",
+        "perguntas"
+      ],
+      "decisionAidPlacement": [
+        "região no topo",
+        "exemplo por horário",
+        "passos para solicitar"
+      ],
+      "densityRhythm": [
+        "panorâmica",
+        "quatro marcas",
+        "lente isolada",
+        "lista compacta"
+      ],
+      "mobileCompositionStrategy": "marca e contato na mesma linha, planta após chamada, quatro turnos tocáveis sem arrastar"
+    },
+    "contentFacts": {
+      "ownSourcedContent": true
+    },
+    "perceptualReview": {
+      "screenshots": {
+        "390": "docs/portfolio/qa/alarmam/390.png",
+        "768": "docs/portfolio/qa/alarmam/768.png",
+        "1440": "docs/portfolio/qa/alarmam/1440.png"
+      },
+      "comparedWith": [
+        "brecho-do-vidro",
+        "bem-me-cotton"
+      ],
+      "noBrandTest": "PASS"
+    }
+  },
+  {
     "slug": "brecho-do-vidro",
     "clientKey": "brecho-do-vidro",
     "title": "Brechó do Vidro",

@@ -1,4 +1,3 @@
-import { alarmamSitemap } from "@/components/alarmam/project.server";
 import portfolioCatalog from "@/config/portfolio-catalog.json";
 import { PORTFOLIO_PROTOTYPES } from "@/lib/portfolio-site-registry";
 import type { SitemapEntry } from "@/lib/sitemap-utils";
@@ -54,7 +53,7 @@ export function normalizePortfolioSitemapOverride(
 /** Projetos autorais indexáveis da 0WEB que NÃO se passam por clientes oficiais.
  * Separados do catálogo comercial para preservar governança de clientes.
  */
-const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center", "vidracaria-california", "old-school-bakecheri", "barbearia-do-guizao", "amadu-cafe", "fonte-construcoes-pintura", "mikaela-diarista", "gosto-de-verao", "rota-888-pastelaria", "sorveteria-do-parque-ii", "bem-me-cotton", "brecho-do-vidro"] as const;
+const INDEXABLE_0WEB_DEMOS = ["sao-francisco-pet-center", "vidracaria-california", "old-school-bakecheri", "barbearia-do-guizao", "amadu-cafe", "fonte-construcoes-pintura", "mikaela-diarista", "gosto-de-verao", "rota-888-pastelaria", "sorveteria-do-parque-ii", "bem-me-cotton", "brecho-do-vidro", "alarmam"] as const;
 
 /** Constrói a lista sem I/O; usada pela rota, pelos hooks e pelos testes. */
 export function buildApprovedPortfolioEntries(
@@ -88,7 +87,6 @@ export function buildApprovedPortfolioEntries(
 
   return [
     { path: "/portfolio", changefreq: "daily", priority: "1.0" },
-    ...alarmamSitemap(),
     { path: "/portfolio-em", changefreq: "weekly", priority: "0.8" },
     // Conceito editorial existente com canonical próprio e sem rota comercial duplicada.
     { path: "/portfolio-preview/leticia-reiche", changefreq: "monthly", priority: "0.5" },

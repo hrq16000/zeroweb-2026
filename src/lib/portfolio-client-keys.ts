@@ -113,6 +113,7 @@ export const PORTFOLIO_CLIENT_KEYS = [
   "toop-assados",
 
   "tapera-velha",
+  "alarmam",
 ] as const;
 export type PortfolioClientKey = (typeof PORTFOLIO_CLIENT_KEYS)[number];
 
