@@ -7,6 +7,7 @@ import { persistWaFunnelConversion, persistWaFunnelOpen, persistWaFunnelStep } f
 import { getSessionId, getVisitorId } from "@/lib/visitor";
 import { getPortfolioFunnelDelivery, submitPortfolioQuiz } from "@/lib/dynamic-funnel.functions";
 import { portfolioConversionOrigin } from "@/lib/portfolio-conversion-origin";
+import { maskPhone } from "@/components/chatbot/chatbot-utils";
 import { normalizeRecoveryPhone } from "@/lib/lead-recoverability";
 
 import { mergePortfolioFunnelConfig } from "@/lib/portfolio-funnel-config";
@@ -222,6 +223,7 @@ export function BeautyBookingQuiz({
   );
   const spanish = quizConfig?.locale === "es-CL";
   const requireContactDetails = quizConfig?.requireContactDetails === true;
+  const contactOnly = requireContactDetails && !spanish;
   const isProposal = mode === "proposal";
   const isServiceProposal = isProposal && quizConfig?.proposalKind !== "campaign";
   // Coerência semântica: o contrato do projeto define a intenção comercial e,
@@ -298,12 +300,20 @@ export function BeautyBookingQuiz({
   const showMessage = () => {
     if (requireContactDetails) {
       if (!contactName.trim()) {
-        setContactNameError("Escribe tu nombre para que Roze pueda responderte.");
+        setContactNameError(
+          spanish
+            ? "Escribe tu nombre para que Roze pueda responderte."
+            : "Informe seu nome para continuar.",
+        );
         return;
       }
       setContactNameError(null);
       if (!normalizeRecoveryPhone(recoveryContact, quizConfig?.locale)) {
-        setRecoveryError("Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678.");
+        setRecoveryError(
+          spanish
+            ? "Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678."
+            : "Informe um WhatsApp válido com DDD.",
+        );
         return;
       }
       setRecoveryError(null);
@@ -327,7 +337,11 @@ export function BeautyBookingQuiz({
       return;
     }
     if (requireContactDetails && !contactName.trim()) {
-      setContactNameError("Escribe tu nombre para que Roze pueda responderte.");
+      setContactNameError(
+        spanish
+          ? "Escribe tu nombre para que Roze pueda responderte."
+          : "Informe seu nome para continuar.",
+      );
       setStep(4);
       return;
     }
@@ -429,7 +443,19 @@ export function BeautyBookingQuiz({
               </button>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-8">
+                <div
+                  key={contactOnly ? step : undefined}
+                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-8"
+                >
+              {contactOnly && step > 0 && step <= 4 && (
+                    <button
+                      type="button"
+                      onClick={() => setStep(step - 1)}
+                      className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-200"
+                    >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar
+                </button>
+              )}
               {step < 4 && question ? (
                 <div className="space-y-5">
                   <div className="space-y-2">
@@ -452,18 +478,65 @@ export function BeautyBookingQuiz({
                     <h2 id="portfolio-cta-quiz-title" className={"text-2xl font-bold " + titleClass}>{quizConfig?.stepTitles?.note ?? semanticCopy.titles.note}</h2>
                     <p className="text-sm leading-relaxed text-gray-400">{quizConfig?.stepSubtitles?.note ?? semanticCopy.subtitles.note}</p>
                   </div>
-                  <textarea value={answers.note} onChange={(event) => setAnswers((current) => ({ ...current, note: event.target.value.slice(0, 280) }))} maxLength={280} rows={4} placeholder={quizConfig?.notePlaceholder ?? semanticCopy.notePlaceholder} className="w-full resize-none rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/40" />
+                      {!contactOnly && (
+                        <textarea
+                          value={answers.note}
+                          onChange={(event) =>
+                            setAnswers((current) => ({
+                              ...current,
+                              note: event.target.value.slice(0, 280),
+                            }))
+                          }
+                          maxLength={280}
+                          rows={4}
+                          placeholder={quizConfig?.notePlaceholder ?? semanticCopy.notePlaceholder}
+                          className="w-full resize-none rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/40"
+                        />
+                      )}
                   {requireContactDetails && (
                     <div className="space-y-3 rounded-2xl border border-white/15 bg-white/5 p-4">
                       <div className="space-y-2">
-                        <label htmlFor="portfolio-quiz-contact-name" className="block text-sm font-semibold text-white">Tu nombre</label>
+                            <label
+                              htmlFor="portfolio-quiz-contact-name"
+                              className="block text-sm font-semibold text-white"
+                            >
+                              {spanish ? "Tu nombre" : "Seu nome"}
+                            </label>
                         <input id="portfolio-quiz-contact-name" type="text" autoComplete="name" maxLength={120} required value={contactName} onChange={(event) => { setContactName(event.target.value); setContactNameError(null); }} aria-invalid={Boolean(contactNameError)} className="w-full rounded-xl border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/40" />
                         {contactNameError && <p className="text-xs text-red-300" role="alert">{contactNameError}</p>}
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="portfolio-quiz-recovery" className="block text-sm font-semibold text-white">Tu WhatsApp de contacto</label>
-                        <input id="portfolio-quiz-recovery" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} required value={recoveryContact} onChange={(event) => { setRecoveryContact(event.target.value); setRecoveryError(null); }} placeholder="+56 9 1234 5678" aria-invalid={Boolean(recoveryError)} className="w-full rounded-xl border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/40" />
-                        <p className="text-xs leading-relaxed text-gray-400">Usaremos estos datos únicamente para responder a esta consulta.</p>
+                            <label
+                              htmlFor="portfolio-quiz-recovery"
+                              className="block text-sm font-semibold text-white"
+                            >
+                              {spanish ? "Tu WhatsApp de contacto" : "Seu WhatsApp com DDD"}
+                            </label>
+                            <input
+                              id="portfolio-quiz-recovery"
+                              type="tel"
+                              inputMode="tel"
+                              autoComplete="tel"
+                              maxLength={40}
+                              required
+                              value={recoveryContact}
+                              onChange={(event) => {
+                                setRecoveryContact(
+                                  spanish
+                                    ? event.target.value
+                                    : maskPhone(event.target.value.replace(/^\+55\s*/, "")),
+                                );
+                                setRecoveryError(null);
+                              }}
+                              placeholder={spanish ? "+56 9 1234 5678" : "(41) 90000-0000"}
+                              aria-invalid={Boolean(recoveryError)}
+                              className="w-full rounded-xl border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/40"
+                            />
+                            <p className="text-xs leading-relaxed text-gray-400">
+                              {spanish
+                                ? "Usaremos estos datos únicamente para responder a esta consulta."
+                                : "Usamos esses dados apenas para responder ao seu pedido."}
+                            </p>
                         {recoveryError && <p className="text-xs text-red-300" role="alert">{recoveryError}</p>}
                       </div>
                     </div>
@@ -543,7 +616,11 @@ export function BeautyBookingQuiz({
                   {submitError && <p className="text-center text-xs text-red-300" role="alert">{submitError}</p>}
                   <button type="button" onClick={() => setStep(4)} className="inline-flex w-full items-center justify-center gap-2 rounded-xl py-2 text-sm font-semibold text-gray-400 transition hover:text-white">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    {spanish ? "Editar observación" : "Ajustar observação"}
+                        {spanish
+                          ? "Editar observación"
+                          : contactOnly
+                            ? "Editar contato"
+                            : "Ajustar observação"}
                   </button>
                 </div>
               )}

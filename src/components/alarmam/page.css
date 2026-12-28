@@ -1,19 +1,19 @@
 @font-face {
-  font-family: Barlow;
+  font-family: AlarmamBarlow;
   src: url(/alarmam/barlow.woff2) format("woff2");
   font-weight: 800;
   font-display: swap;
 }
 @font-face {
-  font-family: Source;
+  font-family: AlarmamSource;
   src: url(/alarmam/source.woff2) format("woff2");
   font-weight: 200 900;
   font-display: swap;
 }
-* {
+.alarmam * {
   box-sizing: border-box;
 }
-:root {
+.alarmam {
   --ink: #17191c;
   --yellow: #ffd100;
   --paper: #eceeea;
@@ -21,58 +21,57 @@
   --light: #eceeea;
   --text: #17191c;
 }
-body {
+.alarmam {
   margin: 0;
   color: white;
   background: var(--ink);
   font:
-    18px/1.45 Source,
+    18px/1.45 AlarmamSource,
     Arial,
     sans-serif;
   overflow-wrap: break-word;
 }
-body:has(#m1:checked) {
+.alarmam:has(#m1:checked) {
   --sky: #203337;
   --light: #fff9e2;
 }
-body:has(#m2:checked) {
+.alarmam:has(#m2:checked) {
   --sky: #302532;
   --light: #382f3d;
   --text: #fff;
 }
-body:has(#m3:checked) {
+.alarmam:has(#m3:checked) {
   --sky: #101e31;
   --light: #14233a;
   --text: #fff;
 }
-.wrap {
+.alarmam .wrap {
   width: min(1200px, 89%);
   margin: auto;
 }
-h1,
-h2,
-h3,
-.brand,
-footer strong {
+.alarmam h1,
+.alarmam h2,
+.alarmam h3,
+.alarmam .brand {
   font:
-    800 clamp(36px, 4vw, 58px)/1 Barlow,
+    800 clamp(36px, 4vw, 58px)/1 AlarmamBarlow,
     Impact,
     sans-serif;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-p,
-h1,
-h2,
-h3,
-figure,
-dl,
-dd,
-ol {
+.alarmam p,
+.alarmam h1,
+.alarmam h2,
+.alarmam h3,
+.alarmam figure,
+.alarmam dl,
+.alarmam dd,
+.alarmam ol {
   margin: 0;
 }
-a,
-summary {
+.alarmam button,
+.alarmam summary {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -85,133 +84,117 @@ summary {
     background 0.2s,
     color 0.2s;
 }
-svg {
+.alarmam svg {
   display: block;
   flex: none;
 }
-a:focus-visible,
-summary:focus-visible,
-label:has(:focus-visible) {
+.alarmam button:focus-visible,
+.alarmam summary:focus-visible,
+.alarmam label:has(:focus-visible) {
   outline: 3px solid currentColor;
   outline-offset: 4px;
   box-shadow:
     0 0 0 4px white,
     0 0 0 8px #172536;
 }
-.sr {
+.alarmam .sr {
   position: absolute;
   clip-path: inset(50%);
   width: 1px;
   height: 1px;
   overflow: hidden;
 }
-.proposal {
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 15px;
-}
-.proposal div,
-header,
-.section-title,
-.close,
-footer,
-.actions,
-.mobile,
-.brand,
-.tag {
+.alarmam header,
+.alarmam .section-title,
+.alarmam .close,
+.alarmam .actions,
+.alarmam .brand,
+.alarmam .tag {
   display: flex;
   align-items: center;
   gap: 20px;
 }
-.proposal div,
-header,
-.section-title,
-.close {
+.alarmam header,
+.alarmam .section-title,
+.alarmam .close {
   justify-content: space-between;
 }
-.proposal a {
-  flex: none;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  gap: 4px;
-}
-header {
+.alarmam header {
   min-height: 86px;
   border-bottom: 1px solid #ffffff35;
 }
-.brand,
-footer strong {
+.alarmam .brand {
   font-size: 36px;
   letter-spacing: -0.035em;
 }
-.brand span,
-.tag {
+.alarmam .brand span,
+.alarmam .tag {
   font:
-    750 14px/1.15 Source,
+    750 14px/1.15 AlarmamSource,
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.11em;
 }
-.brand span {
+.alarmam .brand span {
   border-left: 1px solid #fff6;
   padding: 4px 0 4px 18px;
 }
-header a {
+.alarmam header .contact {
   border: 1px solid #fff6;
   border-radius: 6px;
   padding: 0 21px;
 }
-header a:hover {
+.alarmam header .contact:hover {
   background: #fff;
   color: var(--ink);
 }
-main {
+.alarmam main {
   background: linear-gradient(var(--sky), var(--sky)) no-repeat 0 0/100% 700px;
 }
-.hero,
-.feature,
-.split {
+.alarmam .hero,
+.alarmam .feature,
+.alarmam .split {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr 1fr;
 }
-.hero {
+.alarmam .hero {
   position: relative;
   padding: clamp(40px, 5vw, 77px) 0;
 }
-.hero .tag,
-.feature .tag,
-.steps svg {
+.alarmam .hero .tag,
+.alarmam .feature .tag,
+.alarmam .steps svg {
   color: var(--yellow);
   gap: 7px;
 }
-h1 {
+.alarmam h1 {
   font-size: clamp(60px, 6.6vw, 94px);
   line-height: 0.97;
   margin: 22px 0;
   max-width: 12ch;
   text-wrap: initial;
 }
-em {
+.alarmam em {
   display: block;
   color: var(--yellow);
   font-style: normal;
 }
-.hero p,
-.feature p,
-.steps p {
+.alarmam .hero p,
+.alarmam .feature p,
+.alarmam .steps p {
   color: #d3d8d9;
   font-size: clamp(18px, 1.55vw, 22px);
   max-width: 46ch;
   line-height: 1.38;
 }
-.actions {
+.alarmam .actions {
   margin-top: 28px;
   align-items: flex-start;
   gap: 24px;
   flex-wrap: wrap;
 }
-.cta {
+.alarmam .cta {
   background: var(--yellow);
   color: var(--ink);
   min-height: 56px;
@@ -222,39 +205,36 @@ em {
   white-space: nowrap;
   gap: 10px;
 }
-.cta:hover {
+.alarmam .cta:hover {
   background: #ffe572;
 }
-.cta svg:last-child {
+.alarmam .cta svg:last-child {
   margin-left: 6px;
   transition: transform 0.25s;
 }
-.cta:hover svg:last-child {
+.alarmam .cta:hover svg:last-child {
   transform: translate(2px, -2px);
 }
-.actions .contact {
-  min-height: 56px;
-}
-.contact:hover,
-.light .contact {
+.alarmam .contact:hover,
+.alarmam .light .contact {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-small {
+.alarmam small {
   display: block;
   font-size: 15px;
   color: #c4cbcf;
 }
-.actions small {
+.alarmam .actions small {
   margin-top: 9px;
 }
-figure {
+.alarmam figure {
   position: relative;
   isolation: isolate;
   width: 109%;
   margin-left: -4%;
 }
-figure:before {
+.alarmam figure:before {
   content: "";
   position: absolute;
   inset: -8% -1%;
@@ -265,35 +245,35 @@ figure:before {
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse, #000 28%, transparent 71%);
 }
-.plan,
-.lens svg {
+.alarmam .plan,
+.alarmam .lens svg {
   width: 100%;
   height: auto;
 }
-.plan {
+.alarmam .plan {
   filter: drop-shadow(0 20px 18px #0003);
 }
-.beam,
-.scan {
+.alarmam .beam,
+.alarmam .scan {
   transform-origin: 332px 99px;
   transition: transform 0.8s ease;
 }
-body:has(#m1:checked) .beam {
+.alarmam:has(#m1:checked) .beam {
   transform: rotate(-14deg);
 }
-body:has(#m2:checked) .beam {
+.alarmam:has(#m2:checked) .beam {
   transform: rotate(12deg);
 }
-body:has(#m3:checked) .beam {
+.alarmam:has(#m3:checked) .beam {
   transform: rotate(6deg);
 }
-body:has(#m3:checked) .floor {
+.alarmam:has(#m3:checked) .floor {
   fill: #8292a9;
 }
-.scan {
-  animation: sweep 4s ease-in-out both;
+.alarmam .scan {
+  animation: alarmam-sweep 4s ease-in-out both;
 }
-@keyframes sweep {
+@keyframes alarmam-sweep {
   from {
     transform: rotate(-17deg);
   }
@@ -301,7 +281,7 @@ body:has(#m3:checked) .floor {
     transform: rotate(27deg);
   }
 }
-.routine {
+.alarmam .routine {
   background: var(--light);
   color: var(--text);
   transition:
@@ -309,11 +289,11 @@ body:has(#m3:checked) .floor {
     color 0.5s;
   padding: 44px 0 52px;
 }
-.section-title .tag {
+.alarmam .section-title .tag {
   border-left: 4px solid #be8900;
   padding-left: 10px;
 }
-fieldset {
+.alarmam fieldset {
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -321,7 +301,7 @@ fieldset {
   margin: 28px 0 20px;
   border: 0;
 }
-label {
+.alarmam label {
   display: grid;
   grid-template-rows: auto 33px auto;
   position: relative;
@@ -330,7 +310,7 @@ label {
   gap: 5px;
   min-width: 0;
 }
-label span {
+.alarmam label span {
   grid-row: 1;
   display: flex;
   align-items: center;
@@ -338,12 +318,12 @@ label span {
   font-size: 21px;
   font-weight: 700;
 }
-label b {
+.alarmam label b {
   grid-row: 3;
   font-size: 18px;
   font-variant-numeric: tabular-nums;
 }
-label:before {
+.alarmam label:before {
   content: "";
   position: absolute;
   top: 50%;
@@ -353,7 +333,7 @@ label:before {
   width: 100%;
   opacity: 0.38;
 }
-label:after {
+.alarmam label:after {
   content: "";
   position: absolute;
   top: 50%;
@@ -362,7 +342,7 @@ label:after {
   width: 100%;
   opacity: 0.65;
 }
-label input {
+.alarmam label input {
   grid-row: 2;
   z-index: 1;
   appearance: none;
@@ -377,18 +357,18 @@ label input {
   background: var(--light);
   transition: box-shadow 0.2s;
 }
-label input:checked {
+.alarmam label input:checked {
   background: var(--yellow);
   border: 4px solid var(--ink);
   box-shadow: 0 0 0 4px var(--yellow);
 }
-label:hover input {
+.alarmam label:hover input {
   box-shadow: 0 0 0 5px #e9bd00;
 }
-label:has(:checked) span {
+.alarmam label:has(:checked) span {
   font-weight: 850;
 }
-.panels article {
+.alarmam .panels article {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr 2fr;
@@ -396,209 +376,173 @@ label:has(:checked) span {
   padding: 24px 0 0;
   border-top: 1px solid color-mix(in srgb, currentColor 33%, transparent);
 }
-.panels p {
+.alarmam .panels p {
   max-width: 64ch;
   font-size: 20px;
 }
-h3 {
+.alarmam h3 {
   font-size: 32px;
 }
 @supports selector(:has(*)) {
-  .routine:has(#m0:checked) article:not(#p0),
-  .routine:has(#m1:checked) article:not(#p1),
-  .routine:has(#m2:checked) article:not(#p2),
-  .routine:has(#m3:checked) article:not(#p3) {
+  .alarmam .routine:has(#m0:checked) article:not(#p0),
+  .alarmam .routine:has(#m1:checked) article:not(#p1),
+  .alarmam .routine:has(#m2:checked) article:not(#p2),
+  .alarmam .routine:has(#m3:checked) article:not(#p3) {
     display: none;
   }
 }
-.feature,
-.split,
-.close {
+.alarmam .feature,
+.alarmam .split,
+.alarmam .close {
   padding-block: clamp(54px, 6vw, 96px);
   gap: 7%;
 }
-.feature {
+.alarmam .feature {
   background: var(--ink);
   grid-template-columns: 42% 1fr;
 }
-.lens {
+.alarmam .lens {
   max-width: 430px;
   width: 100%;
   margin: auto;
 }
-.feature h2,
-.light h2:not(:first-child) {
+.alarmam .feature h2,
+.alarmam .light h2:not(:first-child) {
   margin-top: 17px;
 }
-.feature p {
+.alarmam .feature p {
   margin: 18px 0 26px;
   max-width: 36ch;
 }
-.light {
+.alarmam .light {
   background: var(--paper);
   color: var(--ink);
 }
-.split {
+.alarmam .split {
   align-items: start;
   grid-template-columns: 42% 1fr;
 }
-.light .contact {
+.alarmam .light .contact {
   margin-top: 20px;
 }
-dl > div,
-details {
+.alarmam dl > div,
+.alarmam details {
   padding: 17px 0;
   border-top: 1px solid #b7bdb8;
 }
-dl > div:last-child,
-details:last-child {
+.alarmam dl > div:last-child,
+.alarmam details:last-child {
   border-bottom: 1px solid #b7bdb8;
 }
-dt,
-summary {
+.alarmam dt,
+.alarmam summary {
   font-size: 21px;
   font-weight: 750;
 }
-dd,
-details p {
+.alarmam dd,
+.alarmam details p {
   color: #464c50;
 }
-.steps > div + div {
+.alarmam .steps > div + div {
   border-left: 1px solid #fff5;
   padding-left: 10%;
 }
-.steps p {
+.alarmam .steps p {
   display: flex;
   gap: 12px;
   align-items: flex-start;
   max-width: 32ch;
 }
-.steps p,
-ol {
+.alarmam .steps p,
+.alarmam ol {
   margin-top: 26px;
 }
-ol {
+.alarmam ol {
   padding-left: 22px;
 }
-li {
+.alarmam li {
   padding: 4px 0 4px 6px;
 }
-li::marker {
+.alarmam li::marker {
   color: var(--yellow);
   font-weight: 800;
 }
-summary {
+.alarmam summary {
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   list-style: none;
 }
-summary::-webkit-details-marker {
+.alarmam summary::-webkit-details-marker {
   display: none;
 }
-details[open] svg {
+.alarmam details[open] svg {
   transform: rotate(45deg);
 }
-details p {
+.alarmam details p {
   padding-top: 8px;
 }
-footer {
-  border-top: 1px solid #fff4;
-  flex-wrap: wrap;
-  padding: 30px 0;
-  gap: 12px 28px;
-}
-footer small {
-  margin-left: auto;
-}
-.mobile {
-  display: none;
-}
 @media (max-width: 1160px) {
-  .actions {
+  .alarmam .actions {
     gap: 5px 18px;
   }
-  .actions .contact {
-    min-height: 44px;
-  }
-  .cta {
+  .alarmam .cta {
     font-size: 17px;
     padding-inline: 15px;
   }
-  .actions .contact {
-    font-size: 16px;
-  }
 }
 @media (max-width: 980px) {
-  .wrap {
+  .alarmam .wrap {
     width: 91%;
   }
-  .hero {
+  .alarmam .hero {
     grid-template-columns: 49% 51%;
   }
-  h1 {
+  .alarmam h1 {
     font-size: clamp(54px, 7vw, 65px);
   }
-  figure {
+  .alarmam figure {
     width: 106%;
     margin-left: -1%;
   }
-  .brand {
+  .alarmam .brand {
     font-size: 31px;
   }
-  .brand span,
-  .tag {
+  .alarmam .brand span,
+  .alarmam .tag {
     font-size: 12px;
   }
-  label span {
+  .alarmam label span {
     font-size: 18px;
   }
-  .feature,
-  .split {
+  .alarmam .feature,
+  .alarmam .split {
     gap: 5%;
   }
-  .close h2 {
+  .alarmam .close h2 {
     max-width: 14ch;
-  }
-  footer small {
-    margin-left: 0;
   }
 }
 @media (max-width: 720px) {
-  body {
+  .alarmam {
     font-size: 17px;
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
-  .wrap {
-    width: 90%;
+  .alarmam .wrap {
+    width: min(90%, 100% - 58px);
   }
-  .proposal {
-    font-size: 13px;
-    line-height: 1.23;
-  }
-  .proposal div {
-    gap: 8px;
-    padding-block: 6px;
-  }
-  .proposal a {
-    max-width: 113px;
-    flex: 0 0 113px;
-    gap: 0;
-    text-underline-offset: 2px;
-  }
-  header {
+  .alarmam header {
     min-height: 66px;
   }
-  header a {
+  .alarmam header .contact {
     padding-inline: 12px;
     font-size: 16px;
     gap: 6px;
   }
-  .brand {
+  .alarmam .brand {
     display: block;
     font-size: 29px;
   }
-  .brand span {
+  .alarmam .brand span {
     border: 0;
     padding: 0;
     margin-top: 3px;
@@ -606,44 +550,41 @@ footer small {
     display: block;
     letter-spacing: 0.08em;
   }
-  .hero,
-  .feature,
-  .split,
-  .close {
+  .alarmam .hero,
+  .alarmam .feature,
+  .alarmam .split,
+  .alarmam .close {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 28px;
   }
-  .hero {
+  .alarmam .hero {
     padding: 26px 0 10px;
     gap: 12px;
   }
-  h1 {
+  .alarmam h1 {
     font-size: clamp(42px, 10.9vw, 62px);
     margin: 13px 0 14px;
     max-width: 12ch;
     text-wrap: initial;
   }
-  .hero .tag {
+  .alarmam .hero .tag {
     font-size: 11px;
   }
-  .hero p {
+  .alarmam .hero p {
     font-size: 17px;
     line-height: 1.32;
   }
-  .actions {
+  .alarmam .actions {
     margin-top: 18px;
     display: block;
   }
-  .actions small {
+  .alarmam .actions small {
     margin: 6px 0 0;
     font-size: 14px;
   }
-  .actions .contact {
-    display: none;
-  }
-  .cta {
+  .alarmam .cta {
     width: 100%;
     font-size: 17px;
     padding: 0 12px;
@@ -652,130 +593,128 @@ footer small {
     white-space: normal;
     line-height: 1.15;
   }
-  .cta svg:last-child {
+  .alarmam .cta svg:last-child {
     margin-left: auto;
   }
-  figure {
+  .alarmam figure {
     width: min(100%, 410px);
     margin: 0 auto;
   }
-  .routine {
+  .alarmam .routine {
     padding: 28px 0 34px;
   }
-  .section-title {
+  .alarmam .section-title {
     display: flex;
     align-items: start;
     flex-direction: column-reverse;
     gap: 10px;
   }
-  .section-title .tag {
+  .alarmam .section-title .tag {
     font-size: 11px;
   }
-  fieldset {
+  .alarmam fieldset {
     margin: 21px 0 15px;
     grid-template-columns: 23% 27% 27% 23%;
   }
-  label span {
+  .alarmam label span {
     flex-direction: column;
     align-items: start;
     font-size: clamp(13px, 3.7vw, 17px);
     letter-spacing: -0.04em;
     gap: 6px;
   }
-  label span svg {
+  .alarmam label span svg {
     width: 21px;
   }
-  label b {
+  .alarmam label b {
     font-size: 16px;
   }
-  label:before,
-  label:after {
+  .alarmam label:before,
+  .alarmam label:after {
     top: 60%;
   }
-  label:before {
+  .alarmam label:before {
     background-size: 200% 100%;
   }
-  .panels article {
+  .alarmam .panels article {
     display: block;
     padding: 18px 0 0;
     min-height: 146px;
   }
-  h3 {
+  .alarmam h3 {
     font-size: 28px;
     margin-bottom: 10px;
   }
-  .panels p {
+  .alarmam .panels p {
     font-size: 17px;
   }
-  .lens {
+  .alarmam .lens {
     max-width: 280px;
   }
-  .feature,
-  .split,
-  .close {
+  .alarmam .feature,
+  .alarmam .split,
+  .alarmam .close {
     padding-block: 44px;
   }
-  .feature {
+  .alarmam .feature {
     flex-direction: column-reverse;
   }
-  .feature p {
+  .alarmam .feature p {
     margin: 14px 0 18px;
   }
-  .steps > div + div {
+  .alarmam .steps > div + div {
     border-left: 0;
     padding: 24px 0 0;
     border-top: 1px solid #fff4;
   }
-  .steps p,
-  ol {
+  .alarmam .steps p,
+  .alarmam ol {
     margin-top: 16px;
   }
-  dt,
-  summary {
+  .alarmam dt,
+  .alarmam summary {
     font-size: 19px;
-  }
-  footer {
-    display: grid;
-    justify-items: start;
-    gap: 4px;
-    padding: 22px 0 32px;
-  }
-  footer small {
-    margin-top: 10px;
-  }
-  .mobile {
-    display: flex;
-    position: fixed;
-    z-index: 3;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 10px max(5%, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom))
-      max(5%, env(safe-area-inset-left));
-    background: var(--ink);
-    border-top: 1px solid #fff3;
-    gap: 15px;
-  }
-  .mobile .cta {
-    width: auto;
-    flex: 1;
-    min-height: 48px;
-  }
-  .mobile .cta svg:last-child {
-    margin-left: 3px;
-  }
-  .mobile .contact {
-    padding: 0 10px;
-  }
-  html {
-    scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *:after,
-  *:before {
+  .alarmam *,
+  .alarmam *:after,
+  .alarmam *:before {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.alarmam button {
+  cursor: pointer;
+}
+.alarmam ol {
+  list-style: decimal;
+}
+
+.alarmam header [data-portfolio-share-controls] {
+  margin-left: auto;
+  margin-right: 16px;
+  justify-content: flex-end;
+}
+.alarmam header [data-portfolio-share-controls] > button {
+  font-size: 14px;
+  padding-inline: 10px;
+}
+@media (max-width: 820px) {
+  .alarmam header .contact {
+    display: none;
+  }
+  .alarmam header [data-portfolio-share-controls] {
+    margin-right: 0;
+  }
+}
+@media (max-width: 560px) {
+  .alarmam .wrap {
+    width: calc(100% - 48px);
+    margin-left: 29px;
+  }
+  .alarmam .brand {
+    flex: none;
   }
 }
