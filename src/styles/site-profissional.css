@@ -2358,22 +2358,8 @@ body:has(.sp-dialog[open]) {
   .sp99 .sp-actions {
     margin: 12px 0 13px;
   }
-  .sp99 .sp-quick:has(.sp-mobile-sticky) {
-    left: 12px;
-    justify-content: center;
-  }
-  .sp99 .sp-mobile-sticky {
-    display: block;
-    flex: 1;
-    max-width: 340px;
-  }
-  .sp99 .sp-mobile-sticky a {
-    width: 100%;
-    padding: 14px 8px;
-    gap: 5px;
-    font-size: 13px;
-    box-shadow: 0 5px 16px #0008;
-  }
+  /* Show the fixed actions only after the in-page buttons have scrolled past. */
+  .sp99 .sp-quick:has(.sp-mobile-sticky),
   .sp99:has(.sp-entry input:focus) .sp-quick {
     display: none;
   }
@@ -2457,6 +2443,30 @@ body:has(.sp-dialog[open]) {
   }
   .sp99 .sp-entry-flow li {
     padding: 3px 4px;
+  }
+}
+
+/* Leave room for the first form controls above consent on short phones. */
+@media (max-width: 739px) and (max-height: 810px) {
+  .sp99 .sp-entry-flow,
+  .sp99 .sp-entry > p,
+  .sp99 .sp-entry-head > div > span {
+    display: none;
+  }
+  .sp99 .sp-entry form {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 739px) and (max-height: 730px) {
+  .sp99 .sp-hero {
+    padding-top: 8px;
+  }
+  .sp99 .sp-entry {
+    padding-block: 8px;
+  }
+  .sp99 .sp-copy h1 {
+    margin-block: 6px;
   }
 }
 
