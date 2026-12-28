@@ -144,3 +144,23 @@ Ler em conjunto com:
 - `PORTFOLIO_RESOURCE_UTILIZATION_STANDARD.md`.
 
 A regra é objetiva: **cliente com Instagram ativo → seis publicações recentes reais, com links reais, mídia real e origem verificável.**
+
+<a id="verificacao"></a>
+
+## Verificação antes do layout e na revisão
+
+1. Buscar nome, variantes, cidade, site, Maps e redes. Comparar os canais comerciais e sinais de identidade antes de associar fontes. Procurar marca nas publicações da própria empresa quando o site estiver indisponível. Registrar a origem do recorte, sem redesenhar ou fabricar marca. Verificar a permissão de uso da mídia.
+2. Usar o formato de `src/config/portfolio-evidence/alarmam.json`. Guardar somente evidência pública. Conferir perfil, ordem cronológica, fixados, links individuais, autoria, tipo, resumo e mídia local de cada publicação. Para Reels usar a capa real e o link do vídeo. Conferir o Maps manualmente ou com API autorizada, com data, total, nota, autoria e link da ficha. Não raspar o Google. Indicar se são trechos selecionados.
+3. Perfil ou ficha ausente exige `NOT_FOUND`, justificativa em `reason` e duas fontes consultadas em `attempts`. Marca ausente exige motivo. Uma rede bloqueada continua pendente. Não usar ausência para perfil conhecido. Com menos de seis posts comprovar o total com `countSource` e a exceção prevista. Se não houver comentários reproduzíveis, justificar a ausência e apontar para a ficha.
+4. Aplicar o [padrão de buscas](PORTFOLIO_INDIVIDUAL_SITE_SEO_STANDARD.md) e revisar a pertinência das respostas. Conferir as imagens, os links, os trechos e a conversão em celular e desktop.
+
+Na revisão, o limite de idade da coleta social é de sete dias. Para pesquisa geral e Google, o limite é de 30 dias. Esses prazos tratam da conferência da fonte, independentemente da data de publicação do post. Revalidar mesmo dentro do prazo se houver novidade conhecida. A página usa um retrato datado. Os testes não atualizam o feed sozinhos nem comprovam a licença.
+
+```sh
+curl -fsSL --compressed https://www.instagram.com/alarmam24horas/embed/ | node scripts/check-portfolio-instagram.mjs alarmam
+node scripts/new-portfolio-publish-gate.mjs --base=origin/main
+bun test tests/portfolio/portfolio-evidence.test.mjs
+node scripts/ci-with-prod-preview.mjs -- node scripts/qa-portfolio-evidence.mjs alarmam
+```
+
+Substituir o perfil e o slug pelo cliente em revisão. Usar o último comando após o build de produção. Se o embed público mudar ou estiver inacessível, conferir a origem manualmente e registrar as limitações. A comparação do embed não usa login e não substitui a revisão de fixados. A checagem local das evidências cobre publicações, rotas, componentes conhecidos, mídia e dados editoriais alterados. Para outros caminhos, executar a validação explícita do slug. O teste de navegador sem JavaScript lê o HTML, abre as perguntas e decodifica as imagens. Nenhum teste envia leads.

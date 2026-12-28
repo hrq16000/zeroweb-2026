@@ -1,0 +1,118 @@
+{
+  "slug": "alarmam",
+  "checkedAt": "2026-12-28",
+  "brand": {
+    "asset": "/alarmam/escudo.webp",
+    "source": "https://www.instagram.com/p/DgvUEn-ll92/"
+  },
+  "instagram": {
+    "status": "VERIFIED",
+    "platform": "INSTAGRAM",
+    "officialProfileUrl": "https://www.instagram.com/alarmam24horas/",
+    "accountPosts": 361,
+    "collectedAt": "2026-12-28T18:58:02Z",
+    "posts": [
+      {
+        "shortcode": "DhWVTGYnW3d",
+        "permalink": "https://www.instagram.com/p/DhWVTGYnW3d/",
+        "mediaType": "POST",
+        "publishedAt": "2026-12-24T23:00:07.000Z",
+        "mediaUrl": "/alarmam/instagram/DhWVTGYnW3d.webp",
+        "width": 640,
+        "height": 640,
+        "captionSummary": "Uma noite de Natal em família",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      },
+      {
+        "shortcode": "Dg7g0Bvlpr6",
+        "permalink": "https://www.instagram.com/p/Dg7g0Bvlpr6/",
+        "mediaType": "POST",
+        "publishedAt": "2026-12-14T13:01:17.000Z",
+        "mediaUrl": "/alarmam/instagram/Dg7g0Bvlpr6.webp",
+        "width": 640,
+        "height": 640,
+        "captionSummary": "Cuidados com a casa antes de viajar",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      },
+      {
+        "shortcode": "Dgzqy3qnN5y",
+        "permalink": "https://www.instagram.com/reel/Dgzqy3qnN5y/",
+        "mediaType": "REEL",
+        "publishedAt": "2026-12-11T11:54:51.000Z",
+        "mediaUrl": "/alarmam/instagram/Dgzqy3qnN5y.webp",
+        "width": 640,
+        "height": 1138,
+        "captionSummary": "Segurança em casa e no trabalho",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      },
+      {
+        "shortcode": "DgvUEn-ll92",
+        "permalink": "https://www.instagram.com/p/DgvUEn-ll92/",
+        "mediaType": "POST",
+        "publishedAt": "2026-12-09T19:19:04.000Z",
+        "mediaUrl": "/alarmam/instagram/DgvUEn-ll92.webp",
+        "width": 640,
+        "height": 640,
+        "captionSummary": "Como preparar a loja para o recesso",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      },
+      {
+        "shortcode": "DgXdr9mlsRZ",
+        "permalink": "https://www.instagram.com/p/DgXdr9mlsRZ/",
+        "mediaType": "POST",
+        "publishedAt": "2026-11-30T13:01:18.000Z",
+        "mediaUrl": "/alarmam/instagram/DgXdr9mlsRZ.webp",
+        "width": 640,
+        "height": 640,
+        "captionSummary": "Como funciona o alarme sem fio",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      },
+      {
+        "shortcode": "DgP2GbtkmdI",
+        "permalink": "https://www.instagram.com/reel/DgP2GbtkmdI/",
+        "mediaType": "REEL",
+        "publishedAt": "2026-11-27T14:01:10.000Z",
+        "mediaUrl": "/alarmam/instagram/DgP2GbtkmdI.webp",
+        "width": 640,
+        "height": 1138,
+        "captionSummary": "Portões, câmeras e acessos da casa",
+        "provenance": "https://www.instagram.com/alarmam24horas/embed/"
+      }
+    ]
+  },
+  "google": {
+    "status": "VERIFIED",
+    "name": "Alarmes Alarmam",
+    "placeId": "ChIJM2GBTQjl3JQRJRaB_pW5bJA",
+    "mapsUrl": "https://www.google.com/maps/place/Alarmes+Alarmam/@-25.4384026,-49.2310348,17z/data=!4m8!3m7!1s0x94dce5084d816133:0x906cb995fe811625!8m2!3d-25.4384026!4d-49.2310348!9m1!1b1!16s%2Fg%2F1tmcncx3",
+    "lastVerifiedAt": "2026-12-28",
+    "rating": 4.3,
+    "reviewCount": 14,
+    "reviews": [
+      {
+        "author": "luiz vagner Orlando",
+        "rating": 5,
+        "text": "Um excelente trabalho. Muita eficiência."
+      },
+      {
+        "author": "Jorlei da Rocha Marcondes",
+        "rating": 5,
+        "text": "Empresa séria com profissionais e produtos de qualidade."
+      },
+      {
+        "author": "Uzias Cordeiro Mallo",
+        "rating": 4,
+        "text": "Bom atendimento."
+      }
+    ]
+  },
+  "search": {
+    "short": ["Monitoramento 24h", "Manutenção de CFTV", "Controle de acesso", "Portaria remota"],
+    "long": [
+      "Monitoramento 24h para lojas em Curitiba",
+      "Como pedir manutenção de câmeras de segurança na Região Metropolitana de Curitiba?",
+      "Qual a diferença entre uma câmera Wi-Fi 360° e o monitoramento 24h?",
+      "A ALARMAM atende comércios no litoral do Paraná?"
+    ]
+  }
+}

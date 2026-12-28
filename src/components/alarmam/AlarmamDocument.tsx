@@ -12,7 +12,9 @@ import {
 import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { PortfolioCTAQuiz } from "@/components/site/BeautyBookingQuiz";
 import { resolvePortfolioStandards } from "@/lib/portfolio-global-config";
-import { projeto as dados } from "./project";
+import { Posts, Reviews } from "./References";
+import evidence from "@/config/portfolio-evidence/alarmam.json";
+import { projeto as dados, perguntas } from "./project";
 import { Store } from "./Store";
 
 const momentos = [
@@ -176,23 +178,15 @@ export function AlarmamDocument() {
   const services = [...dados.servicos, ...(fisica ? dados.fisicos : [])].filter(
     (item) => item.confirmado,
   );
-  const faq = [
-    ["Pedir orçamento me obriga a contratar?", "Não. O orçamento é sem compromisso."],
-    [
-      "Já tenho câmeras. Vocês fazem manutenção?",
-      "Sim. A ALARMAM faz revisão e manutenção de CFTV.",
-    ],
-    [
-      "Quais regiões vocês atendem?",
-      "Curitiba, Região Metropolitana de Curitiba e litoral do Paraná.",
-    ],
-  ];
   return (
     <div className="alarmam">
       <header className="wrap">
         <div className="brand">
-          {nome}
-          <span>Monitoramento 24h</span>
+          <img src={evidence.brand.asset} alt="" width={60} height={58} />
+          <div>
+            {nome}
+            <span>Monitoramento 24h</span>
+          </div>
         </div>
         <PortfolioShareButton
           placement="inline"
@@ -234,7 +228,8 @@ export function AlarmamDocument() {
             <div className="tag">Câmera em destaque</div>
             <h2>{dados.camera.valor}</h2>
             <p>
-              {dados.imagem.valor} Com giro de {dados.giro.valor}, você pode mudar o enquadramento.
+              {dados.imagem.valor} O giro de {dados.giro.valor} permite alternar entre a entrada e o
+              caixa. A câmera mostra um enquadramento por vez.
             </p>
             <Contato servico={dados.camera.valor} texto="Perguntar sobre a câmera" destaque />
           </div>
@@ -243,10 +238,7 @@ export function AlarmamDocument() {
           <div className="split wrap">
             <div>
               <div className="tag">Serviços</div>
-              <h2>
-                Como a ALARMAM
-                <br /> cuida da sua loja
-              </h2>
+              <h2>Monitoramento 24h para lojas em Curitiba</h2>
               <Contato servico={dados.servicos[1].valor[0]} texto="Pedir revisão de câmeras" />
             </div>
             <dl>
@@ -259,6 +251,8 @@ export function AlarmamDocument() {
             </dl>
           </div>
         </section>
+        <Posts />
+        <Reviews />
         <section className="split wrap steps">
           <div>
             <h2>Como pedir orçamento</h2>
@@ -269,7 +263,7 @@ export function AlarmamDocument() {
             </ol>
           </div>
           <div>
-            <h2>Onde atende</h2>
+            <h2>Onde a ALARMAM atende</h2>
             <p>
               <MapPin aria-hidden="true" />
               {dados.regioes.valor.join(" · ")}
@@ -278,9 +272,9 @@ export function AlarmamDocument() {
         </section>
         <section className="light">
           <div className="split wrap">
-            <h2>Perguntas frequentes</h2>
+            <h2 id="perguntas">Dúvidas sobre segurança para lojas</h2>
             <div>
-              {faq.map(([q, a]) => (
+              {perguntas.map(([q, a]) => (
                 <details key={q}>
                   <summary>
                     {q}

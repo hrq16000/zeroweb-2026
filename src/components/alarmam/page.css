@@ -718,3 +718,258 @@
     flex: none;
   }
 }
+
+.alarmam header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.alarmam .brand img {
+  mix-blend-mode: screen;
+  flex: none;
+}
+.alarmam .brand > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.alarmam .brand span {
+  white-space: nowrap;
+}
+.alarmam a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.alarmam .posts,
+.alarmam .reviews {
+  padding-block: clamp(48px, 5.5vw, 84px);
+}
+.alarmam .posts-top,
+.alarmam .reviews-top,
+.alarmam .reviews-bottom,
+.alarmam .shot-caption > span,
+.alarmam .rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.alarmam .posts-top .tag,
+.alarmam .reviews-bottom a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  color: var(--yellow);
+}
+.alarmam .rail-controls {
+  display: flex;
+  gap: 10px;
+}
+.alarmam .rail-controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+}
+.alarmam .rail-controls button:hover {
+  color: var(--ink);
+  background: var(--yellow);
+}
+.alarmam .posts ol {
+  --space: 20px;
+  --size: clamp(270px, 26vw, 348px);
+  display: flex;
+  list-style: none;
+  gap: var(--space);
+  padding: 5px 5px 20px;
+  margin: 30px -5px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--yellow) #ffffff29;
+}
+.alarmam .posts li {
+  padding: 0;
+  flex: 0 0 var(--size);
+  scroll-snap-align: start;
+}
+.alarmam .posts li.reel {
+  flex-basis: calc(var(--size) * 0.61);
+}
+.alarmam .posts li a {
+  display: block;
+  line-height: 1.25;
+}
+.alarmam .posts li a:focus-visible {
+  outline-offset: 2px;
+  outline-color: var(--yellow);
+}
+.alarmam .shot {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #080808;
+  height: var(--size);
+}
+.alarmam .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.alarmam .shot-caption {
+  padding-top: 16px;
+}
+.alarmam .shot-caption > span {
+  color: #c4c7ca;
+  font-size: 14px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.alarmam .video-label {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--yellow);
+}
+.alarmam .shot-caption strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 19px;
+  font-weight: 650;
+}
+.alarmam .shot-caption strong svg {
+  display: inline;
+  color: var(--yellow);
+  vertical-align: middle;
+}
+.alarmam .posts a:hover strong,
+.alarmam .posts a:hover,
+.alarmam .reviews a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .alarmam .posts a:hover img {
+    transform: scale(1.025);
+  }
+}
+.alarmam .reviews {
+  background: #101e31;
+}
+.alarmam .reviews-top .tag {
+  margin-bottom: 12px;
+  color: #d4dce4;
+}
+.alarmam .rating {
+  justify-content: flex-start;
+}
+.alarmam .rating svg,
+.alarmam .rating strong {
+  color: var(--yellow);
+}
+.alarmam .rating strong {
+  font:
+    800 54px/1 AlarmamBarlow,
+    sans-serif;
+}
+.alarmam .quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  border-block: 1px solid #ffffff40;
+  padding: 32px 0;
+  margin: 34px 0 18px;
+}
+.alarmam blockquote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+.alarmam blockquote p {
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.26;
+}
+.alarmam cite {
+  font-size: 16px;
+  font-weight: 600;
+  font-style: normal;
+}
+.alarmam cite span,
+.alarmam .reviews-bottom small {
+  color: #c8d0d8;
+}
+.alarmam .reviews-bottom a {
+  font-weight: 650;
+}
+@media (max-width: 920px) {
+  .alarmam .brand > div {
+    display: block;
+  }
+  .alarmam .brand span {
+    display: block;
+    border: 0;
+    padding: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .alarmam .reviews-top,
+  .alarmam .reviews-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 720px) {
+  .alarmam .brand img {
+    width: 44px;
+    height: auto;
+  }
+  .alarmam header .brand {
+    gap: 6px;
+    font-size: 25px;
+  }
+  .alarmam header {
+    gap: 6px;
+    min-height: 74px;
+  }
+  .alarmam .brand span {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  .alarmam .quotes {
+    display: block;
+    margin-top: 18px;
+    padding-block: 0;
+  }
+  .alarmam blockquote {
+    gap: 10px;
+    padding-block: 21px;
+  }
+  .alarmam blockquote + blockquote {
+    border-top: 1px solid #ffffff2b;
+  }
+  .alarmam .posts-top {
+    align-items: flex-end;
+  }
+  .alarmam .posts ol {
+    --space: 14px;
+    --size: min(74vw, 330px);
+    margin-top: 20px;
+  }
+  .alarmam .posts-top .tag {
+    font-size: 11px;
+  }
+  .alarmam .rail-controls {
+    gap: 6px;
+  }
+  .alarmam .rail-controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .alarmam .reviews-bottom a {
+    font-size: 16px;
+  }
+}
