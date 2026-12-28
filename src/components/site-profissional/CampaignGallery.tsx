@@ -209,7 +209,7 @@ export function CampaignGallery() {
               className="sp-gallery-play"
               type="button"
               onClick={() => setPlaying(true)}
-              aria-label="Assistir à navegação da Pousada Azul Atlântica, 9 segundos"
+              aria-label="00:09 · Demonstração sem áudio. Assistir à navegação da Pousada Azul Atlântica"
             >
               <img
                 src={gallery + "pousada-poster.webp"}

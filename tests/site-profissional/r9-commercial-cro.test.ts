@@ -17,7 +17,14 @@ describe("R9 CRO — promessa e regras comerciais", () => {
     expect(route).toContain("Se registrado no seu CPF/CNPJ, ele continua sendo seu.");
     expect(route).toContain("Benefício após o quarto mês");
     expect(route).toContain("Transferência após 12 meses");
-    expect(route).toContain("não há transferência automática");
+    expect(route).toContain("perde o direito de usá-lo e a 0WEB não o transfere para você");
+    expect(route).toContain("Ao completar 12 meses de assinatura ativa do site");
+    expect(route).toContain("sem custo de transferência");
+    expect(route).toContain("Não oferecemos garantia comercial de reembolso do mês já pago");
+    expect(route).toContain("Você paga um mês por vez");
+    expect(route).not.toMatch(
+      /não há transferência automática|Domínio incluído no anual|Domínio em seu nome<|garantia de 7 dias/i,
+    );
     expect(route).toContain("Domínios próprios do cliente não são afetados");
     expect(route).not.toContain("Domínio em seu nome</span>");
   });
@@ -42,4 +49,15 @@ describe("R9 CRO — promessa e regras comerciais", () => {
     expect(route).toContain("faq.map(([question, answer])");
     expect(route).not.toMatch(/wa\.me|api\.whatsapp\.com/);
   });
+});
+test("R1–R4: o pedido da prévia continua no funil com município selecionado e opções fechadas", () => {
+  const quiz = readFileSync("src/lib/site-profissional/Quiz.tsx", "utf8");
+  expect(quiz).toContain("const gps = deviceCity()");
+  expect(quiz).toContain("await networkCity(");
+  expect(quiz).toContain("<Picker cities={cities} onSelect={chooseCity} />");
+  expect(quiz).toContain("items={needs}");
+  expect(quiz).toContain('items={other ? extra : [...primary, "Outro"]}');
+  expect(quiz).toContain("items={priorities(need)}");
+  expect(quiz).toContain("setPhone(mask(e.target.value))");
+  expect(route).toContain("Mais clientes. <span>Mais credibilidade.</span> <em>Mais vendas.</em>");
 });

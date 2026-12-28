@@ -43,7 +43,7 @@ const SiteQuiz = lazy(() =>
 const url = absUrl("/site-profissional");
 const title = "Criação de Sites no Brasil em 2 Dias | R$ 99,99/mês | 0WEB";
 const description =
-  "Site profissional em 2 dias corridos após o briefing completo, R$ 99,99/mês, sem instalação ou fidelidade. Prévia gratuita e atendimento online em todo o Brasil.";
+  "Site profissional em 2 dias corridos após o briefing completo, R$ 99,99/mês, sem taxa de instalação ou fidelidade. Prévia gratuita. Pague só se aprovar.";
 export const Route = createFileRoute("/site-profissional")({
   validateSearch: parseCampaignSearch,
   head: () => ({
@@ -140,7 +140,7 @@ const faq = [
   ],
   [
     "E se eu não gostar do layout?",
-    "Você vê a prévia gratuita antes de pagar. Se não gostar, não contrata e não paga nada pela prévia. A primeira mensalidade só é paga após sua aprovação.",
+    "Você não paga nada. Primeiro, a 0WEB mostra uma prévia gratuita do seu site. Só se você aprovar é que paga a primeira mensalidade de R$ 99,99.",
   ],
   [
     "Meu site vai aparecer no Google?",
@@ -148,27 +148,31 @@ const faq = [
   ],
   [
     "Posso cancelar quando quiser?",
-    "Sim. O plano mensal não exige permanência mínima nem multa de cancelamento. Você pode optar por não renovar; o site permanece no ar até o fim do ciclo pago, com backup e entrega dos arquivos ao cancelar, ressalvados os direitos legais aplicáveis.",
+    "Sim. Você paga um mês por vez e decide se quer renovar. Não há prazo mínimo nem multa. Se não renovar, o site fica no ar até o fim do mês já pago. A 0WEB garante o backup e a entrega dos arquivos do site.",
   ],
   [
     "O domínio é meu?",
-    "Se você já possui ou registra o domínio em seu CPF/CNPJ, ele continua sendo seu. O registro do domínio é separado do mensal. Após o quarto mês de assinatura ativa, a 0WEB oferece o benefício de domínio custeado por ela, sujeito à disponibilidade e às condições abaixo.",
+    "Se você já tem um domínio ou registra um em seu CPF ou CNPJ, ele é seu e os custos são seus. Se preferir usar o domínio oferecido pela 0WEB, nós cobrimos o registro após o quarto mês de assinatura ativa, conforme a disponibilidade do nome.",
   ],
   [
-    "E se eu cancelar antes de completar 12 meses?",
-    "Você não tem multa por cancelar o plano mensal. Se o domínio foi registrado e custeado pela 0WEB como benefício, a transferência gratuita só fica disponível após 12 meses de assinatura ativa. Antes disso, o benefício termina com o cancelamento e não há transferência automática. Domínios próprios do cliente não são afetados. Direitos legais aplicáveis são preservados.",
+    "Se eu cancelar depois do quarto mês, fico com o domínio da 0WEB?",
+    "Se o domínio foi registrado e pago pela 0WEB e você cancelar antes de completar 12 meses de assinatura, perde o direito de usá-lo e a 0WEB não o transfere para você. Isso vale mesmo se já tiver passado o quarto mês. Domínios próprios do cliente não são afetados.",
   ],
   [
-    "Já tenho domínio. Posso usá-lo?",
-    "Sim. Depois do diagnóstico, informe o domínio para verificarmos a configuração com seu provedor.",
+    "Quando posso receber o domínio sem custo de transferência?",
+    "Ao completar 12 meses de assinatura ativa do site, você tem direito à transferência do domínio registrado pela 0WEB para o seu CPF ou CNPJ, sem custo de transferência. Essa condição vale apenas para receber o domínio. Você pode cancelar o site a qualquer momento.",
   ],
   [
-    "Como peço uma alteração?",
-    "Fale com o suporte da 0WEB. Você pode pedir uma alteração por semana. Os pedidos não usados não acumulam.",
+    "Vocês fazem alterações depois que o site entra no ar?",
+    "Sim. Você pode pedir ao suporte uma alteração por semana. Os pedidos não usados não se acumulam.",
   ],
   [
-    "Quando meu site fica pronto e como pago?",
-    "Entregamos o site profissional do plano em até 2 dias corridos após recebermos o briefing completo (informações e materiais necessários). Você não paga antecipadamente: a primeira mensalidade só é paga depois de aprovar a prévia, por Pix ou cartão. A publicação depende da sua aprovação e da configuração do domínio. O plano não oferece garantia comercial adicional de reembolso; os direitos legais permanecem preservados.",
+    "Quanto tempo leva?",
+    "O site fica pronto para você avaliar em até 2 dias corridos após o briefing completo. Esse prazo começa quando recebemos as informações e os materiais necessários. A publicação depende da sua aprovação e da configuração do domínio.",
+  ],
+  [
+    "Preciso pagar antes? E se eu não quiser renovar?",
+    "Não há pagamento antecipado. Por Pix ou cartão, a primeira mensalidade só é paga depois de aprovar a prévia. Se você não renovar, não haverá novas cobranças. Não oferecemos garantia comercial de reembolso do mês já pago. Seus direitos legais permanecem preservados.",
   ],
 ];
 function CampaignHeroStage() {
@@ -360,16 +364,16 @@ function Campaign() {
                 <MapPin size={15} /> Atendimento online em todo o Brasil
               </small>
               <h1>
-                Seu negócio ainda não tem site? <em>Resolva em 2 dias.</em>
+                Mais clientes. <span>Mais credibilidade.</span> <em>Mais vendas.</em>
               </h1>
               <div className="sp-pitch">
                 <p>
-                  Crie seu site profissional em até 2 dias corridos após o briefing completo.{" "}
+                  Seu site profissional em até 2 dias corridos após o briefing completo, por{" "}
                   <strong>
                     R$ 99,99<span>/mês</span>
                   </strong>
                   <span className="sp-comma">, </span>
-                  <b>Sem instalação. Sem fidelidade.</b>
+                  <b>Sem taxa de instalação. Sem fidelidade.</b>
                 </p>
                 <CampaignHeroStage />
               </div>
@@ -422,7 +426,8 @@ function Campaign() {
                   </div>
                 </form>
                 <p>
-                  Sem compromisso. Você escolhe sua cidade e o objetivo do site nas próximas etapas.
+                  Sem compromisso. Escolha seu objetivo e confirme a cidade sugerida nas próximas
+                  etapas.
                 </p>
               </div>
               <div className="sp-actions" id="sp-start">
@@ -452,51 +457,48 @@ function Campaign() {
                   Por que escolher <em>a 0WEB?</em>
                 </h2>
               </div>
-              <p>
-                Três caminhos para colocar sua empresa na internet. Compare a rotina, o investimento
-                e a responsabilidade de cada modelo.
-              </p>
+              <p>Quem vai criar o site? Quando você começa a pagar? E quem faz as alterações?</p>
             </div>
             <div className="sp-competitive-grid">
               <article>
                 <span className="sp-compare-number">01 / POR CONTA PRÓPRIA</span>
                 <h3>Construtores de sites</h3>
                 <p>
-                  Plataformas como Wix ou Canva dão ferramentas para você montar e editar a página.
+                  Com Wix ou Canva, você pode escolher um modelo, montar o site e publicar as
+                  páginas.
                 </p>
                 <p>
-                  <strong>Consideração:</strong> em geral, você dedica tempo à configuração,
-                  conteúdo, manutenção e aprendizado.
+                  <strong>Na prática</strong>, você reserva tempo para organizar os textos, as fotos
+                  e as atualizações.
                 </p>
               </article>
               <article>
                 <span className="sp-compare-number">02 / POR PROJETO</span>
                 <h3>Agência tradicional</h3>
                 <p>
-                  Projetos sob medida podem atender escopos complexos, com orçamento e cronograma
-                  próprios.
+                  Você pode encomendar um projeto sob medida e combinar orçamento, etapas e prazo.
                 </p>
                 <p>
-                  <strong>Consideração:</strong> confirme o custo inicial, hospedagem, revisões e
-                  manutenção na proposta.
+                  <strong>Antes de fechar</strong>, confira se a proposta inclui hospedagem, suporte
+                  e alterações depois da publicação.
                 </p>
               </article>
               <article className="sp-competitive-feature">
                 <span className="sp-compare-number">03 / PLANO 0WEB</span>
-                <h3>Pronto para seu negócio.</h3>
+                <h3>Veja antes de pagar</h3>
                 <p>
-                  Você vê a prévia, aprova e só então paga a mensalidade R$ 99,99. Nós cuidamos da
-                  hospedagem, suporte e SEO previsto no plano.
+                  Criamos uma prévia gratuita. Se você aprovar, paga R$ 99,99 por mês, com
+                  hospedagem, suporte e SEO local.
                 </p>
                 <p>
-                  <strong>Sem taxa de instalação, sem fidelidade no mensal.</strong> Domínio e
-                  recursos extras: condições explícitas.
+                  <strong>Você decide a cada mês.</strong> Sem taxa de instalação ou fidelidade. Uma
+                  alteração por semana, sem acúmulo.
                 </p>
               </article>
             </div>
             <p className="sp-compare-footnote">
-              Compare o escopo completo, não apenas a mensalidade. Condições de outras empresas
-              variam por plano.
+              Já tem uma proposta? Confira também quem registra o domínio e o que acontece se você
+              cancelar.
             </p>
           </section>
           <CampaignPortfolioStudio requestHref={nativeAction} onOpenRequest={openRequest} />
@@ -620,7 +622,7 @@ function Campaign() {
           </section>
           <section className="sp-process">
             <small>Como funciona</small>
-            <h2>Veja antes de contratar.</h2>
+            <h2>Resolva em 2 dias.</h2>
             <ol>
               {[
                 [
@@ -659,8 +661,8 @@ function Campaign() {
                   R$ 99,99<span>/mês</span>
                 </div>
                 <p>
-                  Pronto para aprovação em até 2 dias corridos após briefing completo. Não pague
-                  nada antes de aprovar. Sem período mínimo no mensal.
+                  Nada de entrada. Você só paga se aprovar a prévia. Depois, decide a cada mês se
+                  quer continuar, sem multa ou fidelidade.
                 </p>
                 {action}
                 <a
@@ -689,25 +691,24 @@ function Campaign() {
                   ))}
                 </ul>
                 <div className="sp-domain-policy" id="sp-domain">
-                  <h3>Domínio: regras claras</h3>
+                  <h3>Quem fica com o domínio?</h3>
                   <p>
-                    <strong>Seu domínio:</strong> você pode contratar ou trazer seu endereço próprio
-                    desde o início. Se registrado no seu CPF/CNPJ, ele continua sendo seu.
+                    <strong>Domínio próprio.</strong> Você pode usar o que já tem ou registrar um
+                    por sua conta. Se registrado no seu CPF/CNPJ, ele continua sendo seu.
                   </p>
                   <p>
-                    <strong>Benefício após o quarto mês:</strong> com assinatura ativa, a 0WEB
-                    custeia o domínio que oferece, sujeito à disponibilidade.
+                    <strong>Benefício após o quarto mês.</strong> Com o plano ativo, a 0WEB registra
+                    e paga um domínio para o seu site, se o nome estiver disponível.
                   </p>
                   <p>
-                    <strong>Transferência após 12 meses:</strong> para o domínio custeado pela 0WEB,
-                    a transferência ao cliente é gratuita depois de 12 meses de assinatura ativa. Se
-                    cancelar antes, o benefício termina e não há transferência automática. O
-                    endereço poderá expirar conforme as regras do registrador.
+                    <strong>Se cancelar antes de 12 meses,</strong> você perde o direito de usar o
+                    domínio custeado pela 0WEB e ele não é transferido para você. Sem renovação, um
+                    domínio .br pode ser congelado e depois liberado pelo Registro.br.
                   </p>
                   <p>
-                    O plano mensal continua sem fidelidade; a condição de 12 meses se refere somente
-                    ao benefício do domínio. Domínio incluído no anual pago à vista mantém as
-                    condições específicas da proposta. Direitos legais aplicáveis preservados.
+                    <strong>Transferência após 12 meses.</strong> Com um ano de assinatura ativa do
+                    site, você tem direito à transferência desse domínio sem custo. Você pode
+                    cancelar o plano mensal a qualquer momento.
                   </p>
                 </div>
                 <p>
@@ -841,11 +842,11 @@ function Campaign() {
           </section>
           <section className="sp-final">
             <h2>
-              Pare de perder vendas para quem <em>aparece antes de você.</em>
+              Pare de perder vendas para quem <em>aparece antes de você no Google.</em>
             </h2>
             <p>
-              Seu site em até 2 dias corridos após o briefing. R$ 99,99/mês, sem instalação ou
-              fidelidade. Você só paga depois de aprovar a prévia.
+              Veja a prévia gratuita. Se gostar, comece por R$ 99,99/mês, sem taxa de instalação e
+              sem fidelidade.
             </p>
             <a
               className="sp-action"
