@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Monitor } from "lucide-react";
 import "@/styles/site-profissional-gallery.css";
 
@@ -166,41 +167,121 @@ function GalleryLane({
   );
 }
 
-export function CampaignGallery() {
-  const [group, setGroup] = useState<Group>("Todos");
+const filmScenes = [
+  { time: 0, name: "Entrada", detail: "Primeira impressão", image: "pousada-scene-0.webp" },
+  { time: 3, name: "Acomodações", detail: "Detalhes que aproximam", image: "pousada-scene-3.webp" },
+  { time: 6, name: "Galeria", detail: "Conheça o lugar", image: "pousada-scene-6.webp" },
+] as const;
+
+type FilmState = "idle" | "loading" | "playing" | "paused" | "blocked" | "error" | "ended";
+
+function CampaignFilmPlayer() {
+  const video = useRef<HTMLVideoElement>(null);
+  const pendingSeek = useRef<number | null>(null);
+  const playAttempt = useRef(0);
   const [playing, setPlaying] = useState(false);
-  const filtered = group === "Todos" ? projects : projects.filter((p) => p.group === group);
-  const split = group === "Todos" ? 6 : filtered.length;
+  const [filmState, setFilmState] = useState<FilmState>("idle");
+  const [activeScene, setActiveScene] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (filmState !== "loading") return;
+    const timeout = window.setTimeout(() => {
+      setFilmState((current) => (current === "loading" ? "blocked" : current));
+    }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [filmState]);
+
+  function playCurrent() {
+    const media = video.current;
+    if (!media) return;
+    const attempt = ++playAttempt.current;
+    media.muted = true;
+    setFilmState("loading");
+    // Call play() from the actual tap/keyboard gesture. Autoplay alone may be
+    // rejected by a browser, even when the media successfully loads.
+    void media.play().catch(() => {
+      if (playAttempt.current !== attempt || video.current !== media) return;
+      setFilmState(media.error ? "error" : "blocked");
+    });
+  }
+
+  function startAt(scene: number) {
+    const time = filmScenes[scene].time;
+    pendingSeek.current = time;
+    setActiveScene(scene);
+    setElapsed(time);
+    if (!playing) {
+      // Mount the source only on request, but synchronously within activation.
+      flushSync(() => setPlaying(true));
+    }
+    const media = video.current;
+    if (!media) return;
+    if (media.error) media.load();
+    if (media.readyState >= 1) {
+      media.currentTime = time;
+      pendingSeek.current = null;
+    }
+    playCurrent();
+  }
+
+  function retry() {
+    const media = video.current;
+    if (!media) return;
+    if (media.error || filmState === "error" || (filmState === "blocked" && media.readyState < 2)) {
+      pendingSeek.current = Math.min(elapsed, filmScenes[2].time);
+      media.load();
+    }
+    if (media.ended) {
+      media.currentTime = 0;
+      setActiveScene(0);
+      setElapsed(0);
+    }
+    playCurrent();
+  }
+
+  function syncTime(media: HTMLVideoElement) {
+    const seconds = Math.min(9, Math.floor(media.currentTime));
+    setElapsed(seconds);
+    setActiveScene(Math.min(2, Math.floor(seconds / 3)));
+  }
+
   return (
-    <section className="sp-gallery" id="galeria" aria-labelledby="sp-gallery-title">
-      <div className="sp-gallery-heading">
-        <div>
-          <span className="sp-gallery-kicker">
-            <Monitor size={17} /> PORTFÓLIO VIVO · 0WEB
-          </span>
-          <h2 id="sp-gallery-title">
-            Seu negócio merece <em>uma vitrine própria.</em>
-          </h2>
-        </div>
-        <p>
-          Explore páginas reais, com atmosferas diferentes para negócios diferentes. Toque em uma
-          imagem para abrir o projeto inteiro.
-        </p>
-      </div>
-      <div className="sp-gallery-film">
+    <>
+      <div className="sp-gallery-film" data-film-state={filmState} data-active-scene={activeScene}>
         <div className="sp-gallery-screen">
           {playing ? (
             <video
+              ref={video}
               controls
-              autoPlay
               muted
               playsInline
               preload="metadata"
               poster={gallery + "pousada-poster.webp"}
               aria-label="Navegação pela Pousada Azul Atlântica, vídeo demonstrativo sem áudio"
+              onLoadedMetadata={(event) => {
+                if (pendingSeek.current !== null) {
+                  event.currentTarget.currentTime = pendingSeek.current;
+                  pendingSeek.current = null;
+                }
+              }}
+              onTimeUpdate={(event) => syncTime(event.currentTarget)}
+              onPlaying={() => setFilmState("playing")}
+              onWaiting={() => setFilmState("loading")}
+              onPause={(event) => {
+                if (!event.currentTarget.ended && !event.currentTarget.error) {
+                  setFilmState("paused");
+                }
+              }}
+              onEnded={() => setFilmState("ended")}
+              onError={() => setFilmState("error")}
             >
               <source src={gallery + "pousada-navegacao.webm"} type="video/webm" />
-              <source src={gallery + "pousada-navegacao.mp4"} type="video/mp4" />
+              <source
+                src={gallery + "pousada-navegacao.mp4"}
+                type="video/mp4"
+                onError={() => setFilmState("error")}
+              />
               Seu navegador não suporta reprodução de vídeo.{" "}
               <a href="/portfolio/pousada-azul-atlantica">Abra o projeto.</a>
             </video>
@@ -208,7 +289,7 @@ export function CampaignGallery() {
             <button
               className="sp-gallery-play"
               type="button"
-              onClick={() => setPlaying(true)}
+              onClick={() => startAt(0)}
               aria-label="00:09 · Demonstração sem áudio. Assistir à navegação da Pousada Azul Atlântica"
             >
               <img
@@ -227,17 +308,86 @@ export function CampaignGallery() {
             </button>
           )}
         </div>
+        <div className="sp-film-story" aria-label="Escolher uma cena do vídeo">
+          <div className="sp-film-story-top">
+            <span>03 CENAS / UM SITE REAL</span>
+            <span aria-hidden="true">00:0{elapsed} / 00:09</span>
+          </div>
+          <div className="sp-film-progress" aria-hidden="true">
+            <span style={{ "--sp-film-progress": elapsed / 9 } as CSSProperties} />
+          </div>
+          <div className="sp-film-scenes" role="group" aria-label="Capítulos da demonstração">
+            {filmScenes.map((scene, index) => (
+              <button
+                className="sp-film-scene"
+                key={scene.time}
+                type="button"
+                aria-pressed={playing && activeScene === index}
+                aria-label={`Reproduzir cena ${index + 1}: ${scene.name}, aos ${scene.time} segundos`}
+                onClick={() => startAt(index)}
+              >
+                <span className="sp-film-scene-image">
+                  <img
+                    src={gallery + scene.image}
+                    alt=""
+                    width={320}
+                    height={200}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                  />
+                  <span>00:0{scene.time}</span>
+                  <Play size={17} fill="currentColor" aria-hidden="true" />
+                </span>
+                <span className="sp-film-scene-caption">
+                  <strong>{scene.name}</strong>
+                  <small>{scene.detail}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="sp-gallery-film-copy">
           <span>EDIÇÃO 01 / HOSPEDAGEM</span>
           <h3>
             Uma página que você <em>pode explorar.</em>
           </h3>
           <p>
-            O vídeo percorre a página real da Pousada Azul Atlântica: da entrada à apresentação das
-            experiências e instalações. Não é uma simulação de resultado comercial.
+            O vídeo percorre a página real da Pousada Azul Atlântica: da entrada às acomodações e à
+            galeria. Escolha uma cena ou assista ao filme inteiro.
           </p>
+          <div className="sp-film-status" role="status">
+            {filmState === "idle" && "Assista quando quiser. Sem áudio."}
+            {filmState === "loading" && "Carregando a demonstração…"}
+            {filmState === "playing" && "Em reprodução."}
+            {filmState === "paused" && "Demonstração pausada."}
+            {filmState === "blocked" && "Toque em reproduzir para continuar."}
+            {filmState === "error" && "Não foi possível tocar o vídeo neste navegador."}
+            {filmState === "ended" && "Fim da demonstração. Você pode rever qualquer cena."}
+          </div>
+          {(filmState === "blocked" ||
+            filmState === "paused" ||
+            filmState === "error" ||
+            filmState === "ended") && (
+            <button className="sp-film-retry" type="button" onClick={retry}>
+              <Play size={15} fill="currentColor" aria-hidden="true" />
+              {filmState === "ended"
+                ? "Rever filme"
+                : filmState === "error"
+                  ? "Tentar novamente"
+                  : "Reproduzir vídeo"}
+            </button>
+          )}
           <a className="sp-gallery-direct" href="/portfolio/pousada-azul-atlantica">
             Abrir o projeto completo <ArrowUpRight size={17} />
+          </a>
+          <a
+            className="sp-film-video-link"
+            href={gallery + "pousada-navegacao.mp4"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir vídeo MP4 em outra aba
           </a>
           <div className="sp-gallery-film-meta">
             <b>9s</b>
@@ -249,6 +399,31 @@ export function CampaignGallery() {
           </div>
         </div>
       </div>
+    </>
+  );
+}
+
+export function CampaignGallery() {
+  const [group, setGroup] = useState<Group>("Todos");
+  const filtered = group === "Todos" ? projects : projects.filter((p) => p.group === group);
+  const split = group === "Todos" ? 6 : filtered.length;
+  return (
+    <section className="sp-gallery" id="galeria" aria-labelledby="sp-gallery-title">
+      <div className="sp-gallery-heading">
+        <div>
+          <span className="sp-gallery-kicker">
+            <Monitor size={17} /> PORTFÓLIO VIVO · 0WEB
+          </span>
+          <h2 id="sp-gallery-title">
+            Seu negócio merece <em>uma vitrine própria.</em>
+          </h2>
+        </div>
+        <p>
+          Explore páginas reais, com atmosferas diferentes para negócios diferentes. Toque em uma
+          imagem para abrir o projeto inteiro.
+        </p>
+      </div>
+      <CampaignFilmPlayer />
       <div className="sp-gallery-filter" role="group" aria-label="Filtrar projetos por segmento">
         {groups.map((g) => (
           <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)}>
