@@ -25,24 +25,18 @@ jobs:
         with:
           bun-version: 1.4.0
 
-      - name: Obter base atual para comparação determinística
-        id: base
+      # O branch main pode avançar enquanto o runner aguarda. Use o par do evento.
+      - name: Obter a base exata da comparação
         env:
-          PUSH_BEFORE: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            git fetch --no-tags --depth=1 origin main
-            BASE_SHA="$(git rev-parse FETCH_HEAD)"
-          else
-            BASE_SHA="$PUSH_BEFORE"
-            git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          fi
-          echo "sha=$BASE_SHA" >> "$GITHUB_OUTPUT"
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
 
-      - name: Checar contrato de publicação e as 3 baselines humanas
+      - name: Conferir fontes e requisitos de publicação
         id: detect
         env:
-          BASE_SHA: ${{ steps.base.outputs.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node scripts/new-portfolio-publish-gate.mjs --base="$BASE_SHA" --output="$GITHUB_OUTPUT"
 
   new-portfolio-qa:
