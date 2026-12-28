@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fail-closed: somente novas publicações (novo slug ou promoção a published).
- * Projetos já publicados não são retestados aqui: continuam nos gates atuais.
+ * Publicações novas passam pelos contratos completos. Alterações materiais
+ * de projetos públicos também revalidam fontes, marca, redes e busca.
  *
  * Nunca cria baseline, nunca aprova hash e nunca afirma "indexado no Google".
  */
@@ -10,7 +10,12 @@ import { existsSync, readFileSync, appendFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { nativePublicCandidates, validateNewNativeComposition } from "./portfolio-native-composition-coverage.mjs";
+import {
+  nativePublicCandidates,
+  validateNewNativeComposition,
+} from "./portfolio-native-composition-coverage.mjs";
+
+import { affectedProjects, readEvidence, validateEvidence } from "./portfolio-evidence.mjs";
 
 const STANDALONE = "src/config/portfolio-catalog-standalone.json";
 const CATALOG = "src/config/portfolio-catalog.json";
@@ -44,15 +49,19 @@ export function publishedCandidates(baseCatalog, nextCatalog, baseClients = [], 
   const after = indexBySlug(nextCatalog, "catálogo candidato");
   const oldClients = indexBySlug(baseClients, "clientes base");
   const newClients = indexBySlug(nextClients, "clientes candidatos");
-  return [...after.values()].filter((p) => {
-    if (p.status !== "published") return false;
-    const old = before.get(p.slug);
-    return !old || old.status !== "published" ||
-      (!oldClients.has(p.slug) && newClients.has(p.slug));
-  }).map(({ slug }) => {
-    if (!PUBLIC_SLUG.test(slug)) throw new Error("novo slug publicado inválido: " + slug);
-    return slug;
-  }).sort();
+  return [...after.values()]
+    .filter((p) => {
+      if (p.status !== "published") return false;
+      const old = before.get(p.slug);
+      return (
+        !old || old.status !== "published" || (!oldClients.has(p.slug) && newClients.has(p.slug))
+      );
+    })
+    .map(({ slug }) => {
+      if (!PUBLIC_SLUG.test(slug)) throw new Error("novo slug publicado inválido: " + slug);
+      return slug;
+    })
+    .sort();
 }
 
 export function validatePublication(slug, catalog, clients, manifests, hasFile = existsSync) {
@@ -86,9 +95,11 @@ export function validatePublication(slug, catalog, clients, manifests, hasFile =
       errors.push("visualQa precisa ser PASS com revisão humana");
     const contract = manifest.individualSiteContract;
     for (const gate of SITE_CORE_GATES) {
-      if (contract?.gates?.[gate] !== "complete" ||
-          !Array.isArray(contract?.evidence?.[gate]) ||
-          contract.evidence[gate].length === 0)
+      if (
+        contract?.gates?.[gate] !== "complete" ||
+        !Array.isArray(contract?.evidence?.[gate]) ||
+        contract.evidence[gate].length === 0
+      )
         errors.push(gate + ": complete com evidência obrigatória");
     }
   }
@@ -112,9 +123,11 @@ function currentJson(file) {
 }
 
 function readiness(slug) {
-  const result = spawnSync("node",
+  const result = spawnSync(
+    "node",
     ["scripts/check-portfolio-project-readiness.mjs", "--slug=" + slug, "--json"],
-    { encoding: "utf8", env: { ...process.env, PORTFOLIO_READINESS_ENFORCE: "1" } });
+    { encoding: "utf8", env: { ...process.env, PORTFOLIO_READINESS_ENFORCE: "1" } },
+  );
   let report;
   try {
     report = JSON.parse(result.stdout);
@@ -140,18 +153,44 @@ function main() {
   const clients = currentJson(CLIENTS);
   const manifests = currentJson(MANIFESTS);
   const slugs = publishedCandidates(
-    gitJson(base, CATALOG), catalog, gitJson(base, CLIENTS), clients,
+    gitJson(base, CATALOG),
+    catalog,
+    gitJson(base, CLIENTS),
+    clients,
   );
 
   const native = currentJson(STANDALONE);
   const nativeSlugs = nativePublicCandidates(gitJson(base, STANDALONE), native);
   const violations = [];
+  const diff = spawnSync("git", ["diff", "--name-only", "--no-renames", base, "--"], {
+    encoding: "utf8",
+  });
+  if (diff.status !== 0) throw Error("Falha ao determinar o escopo da revisão.");
+  const scope = affectedProjects(
+    [...gitJson(base, CATALOG), ...gitJson(base, STANDALONE)],
+    [...catalog, ...native],
+    clients,
+    diff.stdout.trim().split("\n"),
+  );
+  for (const slug of scope) {
+    try {
+      for (const reason of validateEvidence(slug, readEvidence(slug)))
+        violations.push(slug + ": " + reason);
+    } catch (error) {
+      violations.push(slug + ": evidência ausente ou inválida. " + error.message);
+    }
+  }
+  if (output) appendFileSync(output, "evidence_slugs=" + scope.join(",") + "\n");
+  if (scope.length) console.log("[portfolio-evidence] " + scope.join(", "));
   for (const slug of nativeSlugs) {
     for (const error of validateNewNativeComposition(slug, native, manifests))
       violations.push(slug + ": " + error);
   }
   for (const slug of slugs) {
-    for (const error of [...validatePublication(slug, catalog, clients, manifests), ...readiness(slug)])
+    for (const error of [
+      ...validatePublication(slug, catalog, clients, manifests),
+      ...readiness(slug),
+    ])
       violations.push(slug + ": " + error);
   }
 
@@ -162,12 +201,27 @@ function main() {
     for (const v of violations) console.error("- " + v);
     process.exitCode = 1;
   } else if (allSlugs.length) {
-    console.log("[new-portfolio-publish] READY — exigir Lighthouse + funis + 3 viewports: " + allSlugs.join(", "));
+    console.log(
+      "[new-portfolio-publish] READY — exigir Lighthouse + funis + 3 viewports: " +
+        allSlugs.join(", "),
+    );
+  } else if (scope.length) {
+    console.log(
+      "[portfolio-evidence] Fontes e arquivos conferidos. Validar a renderização de " +
+        scope.join(", "),
+    );
   } else {
-    console.log("[new-portfolio-publish] Nenhuma nova publicação; gates existentes permanecem ativos.");
+    console.log(
+      "[new-portfolio-publish] Nenhuma nova publicação; gates existentes permanecem ativos.",
+    );
   }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  try { main(); } catch (err) { console.error("[new-portfolio-publish] " + err.message); process.exitCode = 1; }
+  try {
+    main();
+  } catch (err) {
+    console.error("[new-portfolio-publish] " + err.message);
+    process.exitCode = 1;
+  }
 }

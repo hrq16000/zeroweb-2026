@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       slugs: ${{ steps.detect.outputs.slugs }}
+      evidence_slugs: ${{ steps.detect.outputs.evidence_slugs }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -47,7 +48,7 @@ jobs:
   new-portfolio-qa:
     name: Lighthouse, funis e visual dos novos portfólios
     needs: detect
-    if: needs.detect.outputs.slugs != ''
+    if: needs.detect.outputs.slugs != '' || needs.detect.outputs.evidence_slugs != ''
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -63,7 +64,14 @@ jobs:
       - name: Build SSR do candidato
         run: bun run build
 
+      - name: Conferir conteúdo do cliente no HTML de produção
+        if: needs.detect.outputs.evidence_slugs != ''
+        env:
+          EVIDENCE_SLUGS: ${{ needs.detect.outputs.evidence_slugs }}
+        run: node scripts/ci-with-prod-preview.mjs -- node scripts/qa-portfolio-evidence.mjs "$EVIDENCE_SLUGS"
+
       - name: Lighthouse individual (sem reduzir thresholds)
+        if: needs.detect.outputs.slugs != ''
         env:
           LHCI_USE_LOCAL: "1"
           LHCI_IS_PULL_REQUEST: "1"
@@ -74,17 +82,20 @@ jobs:
         run: bunx lhci autorun --config=.lighthouserc.cjs
 
       - name: Popup de cada novo portfólio
+        if: needs.detect.outputs.slugs != ''
         env:
           POPUP_SLUGS: ${{ needs.detect.outputs.slugs }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-popup
 
       - name: Funil de cada novo portfólio (sem escrita externa)
+        if: needs.detect.outputs.slugs != ''
         env:
           E2E_ONLY_SLUGS: ${{ needs.detect.outputs.slugs }}
           E2E_DRY_RUN: "1"
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:e2e:portfolio-funnels
 
       - name: Visual obrigatório nas 3 viewports, sem update automático
+        if: needs.detect.outputs.slugs != ''
         env:
           VISUAL_ONLY: ${{ needs.detect.outputs.slugs }}
         run: node scripts/ci-with-prod-preview.mjs -- bun run test:visual
