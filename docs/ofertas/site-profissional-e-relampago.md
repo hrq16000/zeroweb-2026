@@ -1,0 +1,102 @@
+# Oferta 0WEB — Site profissional e campanha relâmpago
+
+- **Data do registro:** 28/12/2026
+- **Fonte:** Rike (Henrique da Cruz Rodrigues), briefing de 28/12/2026
+- **Escopo:** oferta comercial do site profissional da 0WEB para todo o Brasil
+  e condição relâmpago limitada. Este documento registra as condições
+  informadas por Rike; não cria preço, prazo ou promessa além do que está
+  escrito aqui.
+
+## 1. Site profissional — R$ 99,99/mês
+
+- **Preço:** R$ 99,99/mês.
+- **Abrangência:** Brasil inteiro.
+- **Entrega:** 2 dias corridos após o briefing.
+- **Amostra/prévia antes de tudo:** a 0WEB apresenta uma amostra/prévia do
+  site antes de qualquer cobrança.
+- **Ajustes antes de aprovar:** o cliente pode pedir mudanças na prévia como
+  quiser, antes da aprovação.
+- **Sem custo antes de aprovar:** sem custo, sem cobrança e sem compromisso
+  enquanto a prévia não for aprovada.
+- **Só paga se gostar:** o pagamento só acontece se o cliente gostar da
+  prévia e aprová-la.
+
+### Domínio no plano mensal
+
+- Pagando a mensalidade certinho, **após o 4º mês** o domínio fica por conta
+  da 0WEB.
+- Pagando certinho por **12 meses**, o domínio pode ser **transferido para o
+  cliente**.
+- Se atrasar ou parar de pagar **antes de completar 12 meses**, o cliente
+  **perde o domínio**: ele está em nome da 0WEB e é um brinde condicionado à
+  permanência e ao pagamento em dia, não um bem já transferido.
+
+## 2. Campanha relâmpago — R$ 99/ano (proposta de Rike)
+
+- **Condição:** proposta de Rike registrada em 28/12/2026, motivada pela
+  necessidade de dinheiro urgente/imediato.
+- **Limite real:** somente os **primeiros 5** que fecharem.
+- **Prazo para fechar:** até **30/12/2026**.
+- **Preço:** **R$ 99/ano**.
+- **Pagamento:** só após o site aprovado; **nada antecipado**.
+- **Onde o site fica:** dentro do **portfólio da 0WEB**.
+- **Hospedagem:** inclusa, como parte do portfólio da 0WEB.
+- **Atualizações:** **1 atualização/mês**.
+- **Domínio:** **sem domínio** nesta condição relâmpago (diferente do plano
+  mensal da seção 1).
+
+## 3. Fechamento e início da criação
+
+- O visitante passa pelo **funil do site**; a conversa de fechamento é **por
+  escrito/WhatsApp após o funil**, com o **briefing respondido**.
+- Com o briefing respondido, a criação **começa em poucos minutos** e o site
+  **entra no ar** (prévia para aprovação, conforme a condição contratada).
+- O site é **personalizado**: tema, layout, cores, tipografia e estilo
+  próprios para cada cliente.
+
+## 4. Anúncios e medição (registro de 28/12/2026)
+
+- A **campanha de tráfego foi pausada em 28/12/2026** até o cadastro estar
+  medido: objetivo de tráfego compra clique, não cadastro.
+- Ao religar, o objetivo deve ser **Leads no site** (cadastro concluído no
+  funil), **nunca mensagem**/WhatsApp como destino do anúncio.
+- O evento de conversão é o cadastro salvo no funil: o Quiz de
+  `/site-profissional` dispara `generate_lead` (dataLayer/GTM) e o `Lead` do
+  pixel Meta somente depois que a API confirma o cadastro criado
+  (`created === true`).
+- O pixel Meta é carregado de forma parametrizada pela variável de ambiente
+  `VITE_META_PIXEL_ID` (ver seção 5). **Nenhum ID de pixel/dataset foi
+  inventado neste registro**; sem o ID real configurado no ambiente, o pixel
+  fica desligado.
+
+## 5. Pixel Meta — escolha técnica (GTM × fbq direto)
+
+Decisão registrada neste PR para não duplicar nem suprimir o `Lead`:
+
+- **fbq direto é a fonte do evento Meta** quando `VITE_META_PIXEL_ID` está
+  configurado: `AnalyticsBootstrap` carrega `fbevents.js`, faz `init` uma
+  única vez, dispara `PageView` e marca `window.__0web_meta_pixel_id`.
+- O Quiz só dispara `fbq("track", "Lead", ...)` se essa marca existir (pixel
+  direto carregado), com consentimento de anúncios (`ad_storage`) concedido e
+  somente após a API confirmar `created === true`. A presença do GTM **não**
+  suprime mais esse disparo.
+- **GTM não deve conter tag do pixel Meta nem tag de `Lead` da Meta.** O GTM
+  continua recebendo `generate_lead` no dataLayer (GA4 e demais tags). Se uma
+  tag Meta for criada no GTM, o `Lead` será duplicado.
+- Sem `VITE_META_PIXEL_ID` válido, nenhum script da Meta é carregado e o Quiz
+  não dispara `fbq` — nesse caso, qualquer medição Meta dependeria de uma tag
+  externa (GTM), que não é a configuração recomendada aqui.
+- O pixel só carrega após consentimento de anúncios (`ad_storage` concedido),
+  inclusive quando o consentimento é dado durante a visita
+  (evento `0web:consent`).
+
+### Pendências para religar como Leads
+
+1. Criar/confirmar o **dataset/pixel próprio da 0WEB** no Gerenciador de
+   Eventos da Meta e obter o ID real (não usar dataset de outra marca).
+2. Configurar `VITE_META_PIXEL_ID=<id real>` no ambiente de produção e fazer
+   novo deploy (variável `VITE_*` é embutida no build).
+3. Testar em produção: `PageView` na visita (após consentimento) e um único
+   `Lead` por cadastro criado no funil — sem duplicar no GTM.
+4. Só então religar a campanha com objetivo **Leads no site**, nunca
+   mensagem.

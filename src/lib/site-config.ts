@@ -2,10 +2,13 @@
 // GA4/GTM IDs default to placeholders here and can be overridden at runtime
 // from the admin painel — values persist in localStorage and the analytics
 // scripts are injected client-side by <AnalyticsBootstrap/>.
+// The Meta Pixel ID comes only from the build-time env var below: empty or
+// invalid means the pixel stays off (no placeholder ID is ever loaded).
 
 export const SITE = {
   GA4_ID: import.meta.env.VITE_GA4_ID || "G-XXXXXXXXXX",
   GTM_ID: import.meta.env.VITE_GTM_ID || "GTM-XXXXXXX",
+  META_PIXEL_ID: import.meta.env.VITE_META_PIXEL_ID || "",
   domain: "0web.com.br",
   origin: "https://0web.com.br",
 };
@@ -20,6 +23,14 @@ export function isValidGa4(id: string | null | undefined) {
 export function isValidGtm(id: string | null | undefined) {
   if (!id || !/^GTM-[A-Z0-9]{5,}$/.test(id)) return false;
   return !/^GTM-X+$/i.test(id);
+}
+export function isValidMetaPixelId(id: string | null | undefined) {
+  // Meta dataset/pixel IDs are numeric. Anything else (empty, placeholder,
+  // pasted label) keeps the pixel off instead of loading a wrong dataset.
+  return !!id && /^\d{5,20}$/.test(id.trim());
+}
+export function getMetaPixelId(): string {
+  return isValidMetaPixelId(SITE.META_PIXEL_ID) ? SITE.META_PIXEL_ID.trim() : "";
 }
 
 export function getGa4Id(): string {

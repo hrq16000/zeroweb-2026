@@ -1,14 +1,39 @@
 import { useEffect } from "react";
-import { getGa4Id, getGtmId, isValidGa4, isValidGtm, captureAttribution } from "@/lib/site-config";
+import {
+  getGa4Id,
+  getGtmId,
+  getMetaPixelId,
+  isValidGa4,
+  isValidGtm,
+  captureAttribution,
+} from "@/lib/site-config";
 
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
-    __0web_analytics_loaded?: { ga4?: string; gtm?: string };
+    fbq?: (...args: unknown[]) => void;
+    /** Set only when the direct Meta Pixel (VITE_META_PIXEL_ID) was inited here. */
+    __0web_meta_pixel_id?: string;
+    __0web_analytics_loaded?: { ga4?: string; gtm?: string; metaPixel?: string };
   }
 }
 
-/** Client-only injector that loads GA4 + GTM scripts based on IDs in localStorage. */
+function adConsentGranted(): boolean {
+  try {
+    const c = JSON.parse(localStorage.getItem("0web_consent_v1") || "null");
+    return !!c && c.decided && c.ad_storage === "granted";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Client-only injector that loads GA4 + GTM scripts based on IDs in
+ * localStorage, plus the direct Meta Pixel when VITE_META_PIXEL_ID is set.
+ * The direct pixel is the single source of Meta events (PageView here, Lead
+ * in the site-profissional Quiz): GTM must not contain a Meta Pixel/Lead tag,
+ * otherwise Lead would duplicate. Without a valid env ID nothing Meta loads.
+ */
 export function AnalyticsBootstrap() {
   useEffect(() => {
     try { captureAttribution(); } catch { /* noop */ }
@@ -75,10 +100,53 @@ export function AnalyticsBootstrap() {
         window.gtag!("config", ga4, { send_page_view: true, anonymize_ip: true });
         loaded.ga4 = ga4;
       }
+
+      // Meta Pixel (direct fbq, env-parametrized, off without a valid ID).
+      // Loads only after ad consent; the "0web:consent" listener below
+      // re-runs load() when consent is granted during the visit, and the
+      // fbq stub queues init/PageView ahead of any later Lead from the Quiz.
+      const metaPixelId = getMetaPixelId();
+      if (metaPixelId) {
+        if (loaded.metaPixel === metaPixelId) {
+          window.fbq?.("consent", adConsentGranted() ? "grant" : "revoke");
+        } else if (adConsentGranted()) {
+          type Fbq = ((...args: unknown[]) => void) & {
+            queue?: unknown[][];
+            loaded?: boolean;
+            version?: string;
+            callMethod?: (...args: unknown[]) => void;
+          };
+          const win = window as unknown as { fbq?: Fbq; _fbq?: Fbq };
+          if (!win.fbq) {
+            const fbq = function fbq(...args: unknown[]) {
+              if (fbq.callMethod) fbq.callMethod(...args);
+              else (fbq.queue ??= []).push(args);
+            } as Fbq;
+            fbq.queue = [];
+            fbq.loaded = true;
+            fbq.version = "2.0";
+            win.fbq = fbq;
+            win._fbq ??= fbq;
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = "https://connect.facebook.net/en_US/fbevents.js";
+            s.dataset.zeroweb = "meta-pixel";
+            document.head.appendChild(s);
+          }
+          win.fbq("init", metaPixelId);
+          win.fbq("track", "PageView");
+          window.__0web_meta_pixel_id = metaPixelId;
+          loaded.metaPixel = metaPixelId;
+        }
+      }
     };
     load();
     window.addEventListener("0web:analytics-ids", load);
-    return () => window.removeEventListener("0web:analytics-ids", load);
+    window.addEventListener("0web:consent", load);
+    return () => {
+      window.removeEventListener("0web:analytics-ids", load);
+      window.removeEventListener("0web:consent", load);
+    };
   }, []);
   return null;
 }

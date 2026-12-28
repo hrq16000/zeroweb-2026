@@ -326,12 +326,17 @@ export function SiteQuiz({ action, initialName = "" }: { action: string; initial
           const consent = getConsent();
           const pixel = window as unknown as {
             fbq?: (...args: unknown[]) => void;
-            google_tag_manager?: unknown;
+            __0web_meta_pixel_id?: string;
           };
-          // GTM receives generate_lead; do not emit a second browser pixel when GTM owns tags.
+          // Direct fbq is the single source of the Meta Lead: AnalyticsBootstrap
+          // sets __0web_meta_pixel_id only when it inited the pixel from
+          // VITE_META_PIXEL_ID. GTM still receives generate_lead above, but
+          // must not contain a Meta Pixel/Lead tag or this would duplicate.
+          // Gating on our marker (not on GTM's presence) keeps Lead firing
+          // when GTM is loaded, and stays silent when no pixel ID is set.
           if (
             consent.ad_storage === "granted" &&
-            !pixel.google_tag_manager &&
+            !!pixel.__0web_meta_pixel_id &&
             typeof pixel.fbq === "function"
           ) {
             pixel.fbq("track", "Lead", { source: "site-profissional" });
