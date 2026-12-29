@@ -62,10 +62,24 @@ describe("Amostra de R$ 90 por ano", () => {
     expect(receipt).toContain("siteProfessionalLandingAction(tags, campaign)");
     expect(receipt).toContain("R$ 90 por ano");
     expect(receipt).toContain("R$ 99,99/mês");
+    expect(receipt).not.toContain("30/12/2026");
+    expect(receipt).toContain("cinco primeiros fechamentos");
   });
-  test("compartilhamento tem arte anual e validade próprias", () => {
-    expect(landing.match(/oferta-90-ano\.jpg/g)).toHaveLength(2);
-    expect(landing).toContain('priceValidUntil: "2026-12-30"');
+  test("a jornada editorial não altera a captação e liga soluções existentes", () => {
+    expect(landing).toContain("<CustomerJourney />");
+    expect(landing).toContain("<RelatedSolutions />");
+    for (const href of ["/site-profissional", "/site-profissional/segmentos", "/servicos"]) {
+      expect(landing).toContain(`href="${href}"`);
+    }
+    expect(landing).toContain('aria-label="Capítulos da jornada"');
+  });
+  test("compartilhamento tem arte anual e nenhuma data final", () => {
+    expect(landing.match(/oferta-90-ano-r2\.jpg/g)).toHaveLength(2);
+    for (const obsolete of ["priceValidUntil", "30/12/2026", "2026-12-30"])
+      expect(landing).not.toContain(obsolete);
+    expect(landing).toContain("5 primeiros fechamentos");
+    expect(landing).toContain("o cadastro não reserva uma vaga");
+    expect(landing).not.toContain("somente somente");
     expect(landing).toContain("noindex,follow");
     expect(landing).toContain('src="/0web-logo.webp"');
     expect(landing).not.toContain("99,99");

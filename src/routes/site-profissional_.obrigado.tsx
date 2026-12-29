@@ -195,7 +195,7 @@ function ThankYou() {
                   <strong>Aprovação e publicação</strong>
                   <p>
                     {annual
-                      ? "Só paga se aprovar. São R$ 90 por ano somente para os 5 primeiros."
+                      ? "Só paga se aprovar. São R$ 90 por ano para os cinco primeiros fechamentos; o cadastro não reserva a vaga."
                       : "Gostou da prévia? Comece seu plano por R$ 99,99/mês, sem fidelidade mensal."}
                   </p>
                 </div>
