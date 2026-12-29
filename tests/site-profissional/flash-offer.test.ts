@@ -1,0 +1,73 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { nativeStep } from "../../src/lib/site-profissional/native.server";
+import { siteProfessionalNativeAction } from "../../src/lib/site-profissional/attribution";
+
+const offer = "site-90-por-ano";
+const request = new Request(
+  "https://0web.com.br" +
+    siteProfessionalNativeAction({
+      utm_campaign: "amostra",
+      fbclid: "teste",
+    }),
+);
+const landing = readFileSync("src/routes/site-90-por-ano.tsx", "utf8");
+const fields = {
+  offer,
+  services: "Preciso de um site",
+  segment: "Tecnologia",
+  ibge: "1721000",
+  priority: "Orçamentos",
+};
+
+describe("Amostra de R$ 90 por ano", () => {
+  test("o CTA SSR usa a mesma oferta que a janela interativa", () => {
+    expect(landing).toContain('<form method="post" action={nativeAction}');
+    expect(landing).toContain('name="_wizard" value="1"');
+    expect(landing).toContain('name="offer" value="site-90-por-ano"');
+    expect(landing).toContain('<SiteQuiz action={nativeAction} offer="site-90-por-ano"');
+    expect(landing).not.toMatch(/wa\.me|fbq\(|generate_lead/);
+  });
+  test("avanço e retorno nativos preservam oferta e atribuição inclusive em Outro", async () => {
+    for (const step of [
+      { offer },
+      { offer, services: fields.services },
+      { offer, services: fields.services, segment: "Outro" },
+      { ...fields, ibge: "", uf: "TO" },
+      { ...fields, priority: "" },
+      fields,
+      { ...fields, _back: "3" },
+    ]) {
+      const html = await nativeStep(request, step).text();
+      expect(html).toContain('href="/site-90-por-ano?utm_campaign=amostra&amp;fbclid=teste"');
+      for (const form of html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/g)) {
+        expect(form[1]).toContain('name="offer" value="site-90-por-ano"');
+      }
+      expect(html).toContain('name="offer" value="site-90-por-ano"');
+      if (step === fields) {
+        expect(html).toContain("Palmas/TO");
+        expect(html).toContain('name="phone"');
+      } else expect(html).not.toContain('name="phone"');
+    }
+  });
+  test("uma oferta desconhecida não altera a página de retorno", async () => {
+    const html = await nativeStep(request, { offer: "outra" }).text();
+    expect(html).toContain('href="/site-profissional?utm_campaign=amostra&amp;fbclid=teste"');
+    expect(html).toContain('name="offer" value="site-profissional"');
+  });
+  test("a confirmação distingue o plano mensal e a oferta anual", () => {
+    const quiz = readFileSync("src/lib/site-profissional/Quiz.tsx", "utf8");
+    const receipt = readFileSync("src/routes/site-profissional_.obrigado.tsx", "utf8");
+    expect(quiz).toContain("/site-profissional/obrigado?offer=site-90-por-ano");
+    expect(receipt).toContain("siteProfessionalLandingAction(tags, campaign)");
+    expect(receipt).toContain("R$ 90 por ano");
+    expect(receipt).toContain("R$ 99,99/mês");
+  });
+  test("compartilhamento tem arte anual e validade próprias", () => {
+    expect(landing.match(/oferta-90-ano\.jpg/g)).toHaveLength(2);
+    expect(landing).toContain('priceValidUntil: "2026-12-30"');
+    expect(landing).toContain("noindex,follow");
+    expect(landing).toContain('src="/0web-logo.webp"');
+    expect(landing).not.toContain("99,99");
+  });
+});

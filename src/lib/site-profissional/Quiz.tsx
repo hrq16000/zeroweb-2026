@@ -1,7 +1,4 @@
-import {
-  siteProfessionalAttribution,
-  type SiteProfessionalOffer,
-} from "./attribution";
+import { siteProfessionalAttribution, type SiteProfessionalOffer } from "./attribution";
 import {
   rememberSiteProfessionalConfirmation,
   rememberWhatsAppHandoff,
@@ -277,6 +274,13 @@ export function SiteQuiz({
       void locate();
     }
   }
+  function showConfirmation() {
+    if (offer === "site-90-por-ano") {
+      window.location.assign("/site-profissional/obrigado?offer=site-90-por-ano");
+    } else {
+      window.location.assign("/site-profissional/obrigado");
+    }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || step !== 5 || !place) return;
@@ -373,7 +377,7 @@ export function SiteQuiz({
         if (whatsappTab && !whatsappTab.closed) {
           try {
             whatsappTab.location.replace(new URL(whatsappUrl, window.location.origin).href);
-            window.location.assign("/site-profissional/obrigado");
+            showConfirmation();
             return;
           } catch {
             whatsappTab.close();
@@ -384,7 +388,7 @@ export function SiteQuiz({
         return;
       }
       whatsappTab?.close();
-      window.location.assign("/site-profissional/obrigado");
+      showConfirmation();
     } catch {
       whatsappTab?.close();
       setError("Sem conexão. Suas escolhas estão salvas nesta janela. Tente novamente.");

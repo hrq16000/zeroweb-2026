@@ -13,12 +13,17 @@ import {
   readWhatsAppHandoff,
   siteProfessionalConfirmed,
 } from "@/lib/site-profissional/whatsapp-handoff";
-import { siteProfessionalLandingAction } from "@/lib/site-profissional/attribution";
+import {
+  resolveSiteProfessionalOffer,
+  siteProfessionalLandingAction,
+} from "@/lib/site-profissional/attribution";
 import { getAttributionPayload } from "@/lib/site-config";
 import { absUrl } from "@/lib/seo";
 import css from "@/styles/site-profissional-obrigado.css?url";
 
 export const Route = createFileRoute("/site-profissional_/obrigado")({
+  validateSearch: (search) =>
+    search.offer === "site-90-por-ano" ? { offer: "site-90-por-ano" as const } : {},
   head: () => ({
     meta: [
       { title: "Seu próximo passo · Site Profissional | 0WEB" },
@@ -64,7 +69,10 @@ function ThankYou() {
     confirmed: false,
     whatsappUrl: null,
   });
-  const [offer, setOffer] = useState("/site-profissional");
+  const campaign = resolveSiteProfessionalOffer(Route.useSearch().offer);
+  const annual = campaign === "site-90-por-ano";
+  const [tags, setTags] = useState<Record<string, string | null>>({});
+  const offer = siteProfessionalLandingAction(tags, campaign);
   useEffect(() => {
     try {
       const whatsappUrl = readWhatsAppHandoff(window.sessionStorage);
@@ -72,7 +80,7 @@ function ThankYou() {
         confirmed: Boolean(whatsappUrl) || siteProfessionalConfirmed(window.sessionStorage),
         whatsappUrl,
       });
-      setOffer(siteProfessionalLandingAction(getAttributionPayload()));
+      setTags(getAttributionPayload());
     } catch {
       /* The page remains navigable without session storage. */
     }
@@ -83,9 +91,9 @@ function ThankYou() {
       <header className="sp-confirm-nav sp-confirm-wrap">
         <a className="sp-confirm-brand" href="/" aria-label="0WEB, início">
           <img
-            src="/images/site-profissional/0web-marca-240.webp"
+            src={annual ? "/0web-logo.webp" : "/images/site-profissional/0web-marca-240.webp"}
             width="240"
-            height="58"
+            height={annual ? 74 : 58}
             alt="0WEB"
           />
           <span>Site Profissional</span>
@@ -175,8 +183,9 @@ function ThankYou() {
                 <div>
                   <strong>Conversa e prévia</strong>
                   <p>
-                    Após o briefing completo, entregamos em até 2 dias corridos para você avaliar
-                    antes de pagar.
+                    {annual
+                      ? "Vamos confirmar os detalhes por escrito e preparar sua amostra sem custo nem compromisso."
+                      : "Após o briefing completo, entregamos em até 2 dias corridos para você avaliar antes de pagar."}
                   </p>
                 </div>
               </li>
@@ -184,7 +193,11 @@ function ThankYou() {
                 <span>03</span>
                 <div>
                   <strong>Aprovação e publicação</strong>
-                  <p>Gostou da prévia? Comece seu plano por R$ 99,99/mês, sem fidelidade mensal.</p>
+                  <p>
+                    {annual
+                      ? "Só paga se aprovar. São R$ 90 por ano para os 5 primeiros que fecharem até 30/12/2026."
+                      : "Gostou da prévia? Comece seu plano por R$ 99,99/mês, sem fidelidade mensal."}
+                  </p>
                 </div>
               </li>
             </ol>
@@ -259,9 +272,9 @@ function ThankYou() {
       <footer className="sp-confirm-wrap sp-confirm-footer">
         <a href="/" className="sp-confirm-brand">
           <img
-            src="/images/site-profissional/0web-marca-240.webp"
+            src={annual ? "/0web-logo.webp" : "/images/site-profissional/0web-marca-240.webp"}
             width="240"
-            height="58"
+            height={annual ? 74 : 58}
             loading="lazy"
             alt="0WEB"
           />
