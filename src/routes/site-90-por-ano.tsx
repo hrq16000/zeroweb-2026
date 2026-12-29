@@ -3,6 +3,7 @@ import { useRef, useState, lazy, Suspense, useEffect, type FormEvent } from "rea
 import {
   ArrowRight,
   ArrowUpRight,
+  ArrowDownRight,
   ArrowLeft,
   Check,
   Plus,
@@ -27,14 +28,14 @@ const SiteQuiz = lazy(() =>
   })),
 );
 const url = absUrl("/site-90-por-ano");
-const title = "Site profissional por R$ 90 por ano | Só para os 5 primeiros | 0WEB";
+const title = "Site profissional por R$ 90 por ano | Só para os 5 primeiros fechamentos | 0WEB";
 const description =
-  "Oferta relâmpago 0WEB: site por R$ 90 por ano somente para os 5 primeiros. Amostra antes, sem custo nem compromisso; só paga após aprovado, nada antecipado. Hospedagem inclusa no portfólio 0WEB, 1 atualização por mês, sem domínio.";
+  "Oferta relâmpago 0WEB: site por R$ 90 por ano para os cinco primeiros fechamentos. Amostra antes, sem custo nem compromisso; só paga após aprovado, nada antecipado. Hospedagem inclusa no portfólio 0WEB, 1 atualização por mês, sem domínio.";
 
 const faq: Array<[string, string]> = [
   [
     "Quanto custa e para quem vale?",
-    "R$ 90 por ano, somente somente para os 5 primeiros. É uma condição relâmpago, com limite real de 5 vagas.",
+    "R$ 90 por ano, para os cinco primeiros fechamentos. Não há data final; o cadastro não reserva uma vaga. A 0WEB confirma a disponibilidade antes da contratação.",
   ],
   [
     "Preciso pagar alguma coisa antes?",
@@ -75,7 +76,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
       { property: "og:url", content: url },
       {
         property: "og:image",
-        content: absUrl("/images/site-profissional/oferta-90-ano.jpg"),
+        content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
       },
       // Landing de campanha com vagas limitadas: fora do índice, sem competir
       // com a página recorrente /site-profissional.
@@ -91,7 +92,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
       { name: "twitter:description", content: description },
       {
         name: "twitter:image",
-        content: absUrl("/images/site-profissional/oferta-90-ano.jpg"),
+        content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
       },
     ],
     scripts: [
@@ -109,7 +110,6 @@ export const Route = createFileRoute("/site-90-por-ano")({
           offers: {
             "@type": "Offer",
             url,
-            priceValidUntil: "2026-12-30",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
               price: "90",
@@ -294,6 +294,171 @@ function Showcase() {
   );
 }
 
+const journey = [
+  {
+    step: "01",
+    label: "Encontrar",
+    headline: "Seu cliente começa com uma busca.",
+    description:
+      "Quem precisa de um serviço quer encontrar informações confiáveis sobre a empresa. Ter uma página própria facilita a divulgação do endereço digital.",
+    visual: "Antes do contato",
+  },
+  {
+    step: "02",
+    label: "Conhecer",
+    headline: "A primeira impressão tem endereço.",
+    description:
+      "Fotos, identidade visual e informações sobre o negócio ajudam o visitante a entender o que você oferece, inclusive pelo celular.",
+    visual: "Exemplo real · Gosto de Verão",
+  },
+  {
+    step: "03",
+    label: "Conversar",
+    headline: "Do interesse ao próximo passo.",
+    description:
+      "Uma chamada clara orienta o visitante a solicitar informações. Cada site pode apresentar os canais apropriados ao seu negócio.",
+    visual: "Exemplo ilustrativo de jornada",
+  },
+] as const;
+
+function CustomerJourney() {
+  const [active, setActive] = useState(0);
+  const scene = journey[active];
+  return (
+    <section id="jornada" className="z90-story" aria-labelledby="z90-story-title">
+      <div className="z90-wrap">
+        <div className="z90-story-heading">
+          <p className="z90-eyebrow">
+            <span /> Da busca à conversa
+          </p>
+          <h2 id="z90-story-title">
+            A vida do seu negócio <em>do outro lado da tela.</em>
+          </h2>
+          <p>
+            Explore três momentos de uma experiência digital. Você não precisa imaginar o resultado
+            no escuro.
+          </p>
+        </div>
+        <div className="z90-story-film">
+          <div className="z90-story-scene" data-scene={active} key={scene.step}>
+            <span className="z90-story-index" aria-hidden="true">
+              {scene.step}
+            </span>
+            <div className="z90-story-glow" aria-hidden="true" />
+            <div className="z90-story-interface" aria-hidden="true">
+              {active === 0 ? (
+                <div className="z90-story-search">
+                  <span>Uma empresa perto de mim</span>
+                  <span className="z90-story-searchline">
+                    <span /> serviços · localização · contato
+                  </span>
+                  <div>
+                    <b>Seu negócio</b>
+                    <span>O que você faz. Onde atende. Como conversar.</span>
+                  </div>
+                  <small>Busca ilustrativa, sem promessa de posição.</small>
+                </div>
+              ) : active === 1 ? (
+                <div className="z90-story-device">
+                  <img
+                    src={media + "mobile-256.webp"}
+                    width="256"
+                    height="554"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div className="z90-story-conversation">
+                  <span>O que você gostaria de saber?</span>
+                  <span>
+                    Conhecer os serviços <ArrowUpRight size={16} />
+                  </span>
+                  <span>
+                    Solicitar informações <ArrowRight size={16} />
+                  </span>
+                  <small>Fluxo ilustrativo, não envia mensagens.</small>
+                </div>
+              )}
+            </div>
+            <span className="z90-story-caption">{scene.visual}</span>
+          </div>
+          <div className="z90-story-reading">
+            <div className="z90-story-tabs" role="group" aria-label="Capítulos da jornada">
+              {journey.map((chapter, index) => (
+                <button
+                  key={chapter.step}
+                  type="button"
+                  aria-pressed={active === index}
+                  onClick={() => setActive(index)}
+                >
+                  <span>{chapter.step}</span>
+                  {chapter.label}
+                </button>
+              ))}
+            </div>
+            <div key={scene.step} className="z90-story-text" aria-live="polite" aria-atomic="true">
+              <h3>{scene.headline}</h3>
+              <p>{scene.description}</p>
+            </div>
+            <a className="z90-story-next" href="#exemplos">
+              Ver sites de verdade <ArrowDownRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <noscript>
+          <p>
+            Depois de encontrar sua empresa, o visitante pode conhecer os serviços e escolher como
+            entrar em contato. Explore os exemplos abaixo.
+          </p>
+        </noscript>
+      </div>
+    </section>
+  );
+}
+
+function RelatedSolutions() {
+  return (
+    <section id="solucoes" className="z90-wrap z90-related" aria-labelledby="z90-related-title">
+      <div>
+        <p className="z90-eyebrow">
+          <span /> O ecossistema 0WEB
+        </p>
+        <h2 id="z90-related-title">
+          Mais caminhos para <em>crescer online.</em>
+        </h2>
+        <p>
+          Esta oferta anual é uma condição específica. Explore nossas outras soluções, cada uma com
+          suas próprias condições.
+        </p>
+      </div>
+      <div className="z90-related-links">
+        <a href="/site-profissional">
+          <span>
+            <b>Site profissional mensal</b>
+            <small>Compare as opções de criação de sites.</small>
+          </span>
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+        <a href="/site-profissional/segmentos">
+          <span>
+            <b>Sites por segmento</b>
+            <small>Encontre ideias para o seu ramo.</small>
+          </span>
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+        <a href="/servicos">
+          <span>
+            <b>Todos os serviços</b>
+            <small>Veja outras soluções digitais da 0WEB.</small>
+          </span>
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function FlashOffer() {
   const dialog = useRef<HTMLDialogElement>(null);
   const exit = useRef<HTMLDialogElement>(null);
@@ -351,6 +516,7 @@ function FlashOffer() {
             <nav aria-label="Navegação da oferta">
               <a href="#exemplos">Exemplos</a>
               <a href="#oferta">Como funciona</a>
+              <a href="#solucoes">Soluções</a>
               <a href="#duvidas">Dúvidas</a>
             </nav>
             {action("Pedir amostra")}
@@ -381,7 +547,7 @@ function FlashOffer() {
                 </p>
                 {action()}
                 <p className="z90-limit">
-                  Somente para os <strong>5 primeiros</strong>.
+                  Somente para os <strong>5 primeiros fechamentos</strong>.
                 </p>
               </div>
               <figure className="z90-visual">
@@ -427,6 +593,7 @@ function FlashOffer() {
               </figure>
             </div>
           </section>
+          <CustomerJourney />
           <Showcase />
           <section id="oferta" className="z90-process" aria-labelledby="z90-how">
             <div className="z90-wrap">
@@ -484,6 +651,7 @@ function FlashOffer() {
               </div>
             </div>
           </section>
+          <RelatedSolutions />
           <section id="duvidas" className="z90-wrap z90-faq" aria-labelledby="z90-questions">
             <div>
               <h2 id="z90-questions">
@@ -510,7 +678,7 @@ function FlashOffer() {
               <h2>
                 Quer ver como ficaria <em>o seu site?</em>
               </h2>
-              <p>R$ 90 por ano, somente para os 5 primeiros.</p>
+              <p>R$ 90 por ano, somente para os cinco primeiros fechamentos.</p>
               {action()}
               <p>Sem compromisso. Só paga se aprovar.</p>
             </div>

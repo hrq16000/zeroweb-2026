@@ -42,8 +42,12 @@
   recorrente, mesmo Quiz/funil/API; leads gravados com
   `source="site-90-por-ano"` e `landing_page="/site-90-por-ano"`). A página
   recorrente `/site-profissional` não muda.
-- **Limite real:** somente os **primeiros 5** que fecharem.
-- **Prazo para fechar:** sem data final (decisão de Rike em 29/12/2026: tirar a data final e manter somente para os 5 primeiros).
+- **Limite real:** somente os **primeiros 5 fechamentos comerciais efetivos**.
+  Cadastro no funil não representa fechamento nem reserva de vaga; a disponibilidade
+  é confirmada na conversa comercial antes da contratação.
+- **Prazo para fechar:** sem data final (decisão confirmada por Rike em 29/12/2026).
+  A mesma regra deve aparecer no hero, FAQ, dados estruturados, imagem de
+  compartilhamento e confirmação anual. Não inventar quantidade de vagas restantes.
 - **Preço:** **R$ 90/ano** (correção de Rike em 28/12/2026: é 90, não 99).
 - **Pagamento:** só após o site aprovado; **nada antecipado**.
 - **Onde o site fica:** dentro do **portfólio da 0WEB**, em `/portfolio/xxxx`.
