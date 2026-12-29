@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 
 const applications = [
   { id: "box", label: "Box de banheiro", description: "Planeje a abertura e as medidas do vão." },
@@ -29,6 +30,13 @@ export function VidracariaCaliforniaDemoPage() {
   }
 
   return (
+    <PortfolioStandardShell
+      slug="vidracaria-california"
+      siteNameOverride="Demonstração 0WEB · Vidraçaria Califórnia"
+      contactFloatingEnabled={false}
+      conversionNarrativeEnabled={false}
+      seoNetworkEnabled={false}
+    >
     <div className="min-h-dvh bg-[#101b16] text-[#e8f2e9]">
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9 sm:py-12">
         <p className="mb-6 border-b border-[#5c7666] pb-4 text-sm text-[#bdd3c1]">
@@ -116,8 +124,9 @@ export function VidracariaCaliforniaDemoPage() {
           <h2 id="vidra-location" className="mb-1 font-serif text-xl">Referência de localização</h2>
           <p className="text-[#cadacd]">Rua Alberico Flores Bueno, 691, loja 4 · Bairro Alto, Curitiba/PR.</p>
         </section>
-        <footer className="mt-6 text-sm text-[#cadacd]"><a href="/portfolio" className={`underline underline-offset-4 ${focusClass}`}>Voltar à vitrine da 0WEB</a></footer>
+        <div className="mt-6 text-sm text-[#cadacd]"><a href="/portfolio" className={`underline underline-offset-4 ${focusClass}`}>Voltar à vitrine da 0WEB</a></div>
       </main>
     </div>
+    </PortfolioStandardShell>
   );
 }
