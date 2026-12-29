@@ -27,8 +27,22 @@ export function siteProfessionalAttribution(
   ) as SiteProfessionalAttribution;
 }
 
+/**
+ * Which offer the lead came from. The API maps this allowlisted value to the
+ * lead_submissions source/landing_page pair; anything else falls back to the
+ * recurring /site-profissional offer, so a forged value cannot invent a source.
+ */
+export const SITE_PROFESSIONAL_OFFERS = {
+  "site-profissional": "/site-profissional",
+  "site-90-por-ano": "/site-90-por-ano",
+} as const;
+export type SiteProfessionalOffer = keyof typeof SITE_PROFESSIONAL_OFFERS;
+export function resolveSiteProfessionalOffer(value: unknown): SiteProfessionalOffer {
+  return value === "site-90-por-ano" ? "site-90-por-ano" : "site-profissional";
+}
+
 function campaignHref(
-  path: "/api/public/site-profissional" | "/site-profissional",
+  path: "/api/public/site-profissional" | "/site-profissional" | "/site-90-por-ano",
   input: Partial<Record<CampaignKey, unknown>>,
 ): string {
   const params = new URLSearchParams();
@@ -42,6 +56,9 @@ export function siteProfessionalNativeAction(input: Partial<Record<CampaignKey, 
   return campaignHref("/api/public/site-profissional", input);
 }
 
-export function siteProfessionalLandingAction(input: Partial<Record<CampaignKey, unknown>>) {
-  return campaignHref("/site-profissional", input);
+export function siteProfessionalLandingAction(
+  input: Partial<Record<CampaignKey, unknown>>,
+  offer: SiteProfessionalOffer = "site-profissional",
+) {
+  return campaignHref(SITE_PROFESSIONAL_OFFERS[offer], input);
 }

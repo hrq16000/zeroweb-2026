@@ -71,6 +71,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SeoRouteImport } from './routes/seo'
 import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as Site90PorAnoRouteImport } from './routes/site-90-por-ano'
 import { Route as SiteProfissionalRouteImport } from './routes/site-profissional'
 import { Route as SitemapBhNeighborhoodsDotxmlRouteImport } from './routes/sitemap-bh-neighborhoods[.]xml'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
@@ -620,6 +621,11 @@ const SeoRoute = SeoRouteImport.update({
 const ServicosRoute = ServicosRouteImport.update({
   id: '/servicos',
   path: '/servicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Site90PorAnoRoute = Site90PorAnoRouteImport.update({
+  id: '/site-90-por-ano',
+  path: '/site-90-por-ano',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SiteProfissionalRoute = SiteProfissionalRouteImport.update({
@@ -2013,6 +2019,7 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
   '/servicos': typeof ServicosRouteWithChildren
+  '/site-90-por-ano': typeof Site90PorAnoRoute
   '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -2314,6 +2321,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
+  '/site-90-por-ano': typeof Site90PorAnoRoute
   '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -2617,6 +2625,7 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/seo': typeof SeoRoute
   '/servicos': typeof ServicosRouteWithChildren
+  '/site-90-por-ano': typeof Site90PorAnoRoute
   '/site-profissional': typeof SiteProfissionalRoute
   '/sitemap-bh-neighborhoods.xml': typeof SitemapBhNeighborhoodsDotxmlRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -2922,6 +2931,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/seo'
     | '/servicos'
+    | '/site-90-por-ano'
     | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
@@ -3223,6 +3233,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/rss.xml'
     | '/seo'
+    | '/site-90-por-ano'
     | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
@@ -3525,6 +3536,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/seo'
     | '/servicos'
+    | '/site-90-por-ano'
     | '/site-profissional'
     | '/sitemap-bh-neighborhoods.xml'
     | '/sitemap-blog.xml'
@@ -3830,6 +3842,7 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SeoRoute: typeof SeoRoute
   ServicosRoute: typeof ServicosRouteWithChildren
+  Site90PorAnoRoute: typeof Site90PorAnoRoute
   SiteProfissionalRoute: typeof SiteProfissionalRoute
   SitemapBhNeighborhoodsDotxmlRoute: typeof SitemapBhNeighborhoodsDotxmlRoute
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
@@ -4400,6 +4413,13 @@ declare module '@tanstack/react-router' {
       path: '/servicos'
       fullPath: '/servicos'
       preLoaderRoute: typeof ServicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-90-por-ano': {
+      id: '/site-90-por-ano'
+      path: '/site-90-por-ano'
+      fullPath: '/site-90-por-ano'
+      preLoaderRoute: typeof Site90PorAnoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/site-profissional': {
@@ -6508,6 +6528,7 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SeoRoute: SeoRoute,
   ServicosRoute: ServicosRouteWithChildren,
+  Site90PorAnoRoute: Site90PorAnoRoute,
   SiteProfissionalRoute: SiteProfissionalRoute,
   SitemapBhNeighborhoodsDotxmlRoute: SitemapBhNeighborhoodsDotxmlRoute,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,

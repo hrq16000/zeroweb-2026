@@ -41,7 +41,7 @@ describe("Hero de conversão — entrega após briefing e primeira etapa real", 
     expect(quiz).toContain("if (result.created === true)");
     expect(quiz).toContain('meta_event_name: "Lead"');
     expect(quiz).toContain('consent.ad_storage === "granted"');
-    expect(quiz).toContain("!pixel.google_tag_manager");
-    expect(quiz).toContain('pixel.fbq("track", "Lead", { source: "site-profissional" })');
+    expect(quiz).toContain("!!pixel.__0web_meta_pixel_id");
+    expect(quiz).toContain('pixel.fbq("track", "Lead", { source: offer })');
   });
 });
