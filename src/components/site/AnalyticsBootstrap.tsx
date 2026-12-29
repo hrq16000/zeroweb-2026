@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { getConsent } from "@/lib/analytics";
 import {
   getGa4Id,
   getGtmId,
@@ -18,13 +19,10 @@ declare global {
   }
 }
 
+/** Default and malformed consent are denied; returning opt-ins load immediately. */
 function adConsentGranted(): boolean {
-  try {
-    const c = JSON.parse(localStorage.getItem("0web_consent_v1") || "null");
-    return !!c && c.decided && c.ad_storage === "granted";
-  } catch {
-    return false;
-  }
+  const c = getConsent();
+  return c.decided === true && c.ad_storage === "granted";
 }
 
 /**
@@ -101,10 +99,11 @@ export function AnalyticsBootstrap() {
         loaded.ga4 = ga4;
       }
 
-      // Meta Pixel (direct fbq, env-parametrized, off without a valid ID).
-      // Loads only after ad consent; the "0web:consent" listener below
-      // re-runs load() when consent is granted during the visit, and the
-      // fbq stub queues init/PageView ahead of any later Lead from the Quiz.
+      // Meta Pixel (direct fbq, env-parametrized with the real 0WEB dataset
+      // as fallback in site-config). Returning opt-ins fire immediately on
+      // entry; new visitors fire as soon as they grant ad consent. No Meta
+      // script is requested before consent. Rejection/revocation stops events.
+      // The fbq stub queues init/PageView ahead of any later Lead.
       const metaPixelId = getMetaPixelId();
       if (metaPixelId) {
         if (loaded.metaPixel === metaPixelId) {

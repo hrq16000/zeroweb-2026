@@ -122,58 +122,70 @@
     "collectedAt": "2026-12-28",
     "posts": [
       {
+        "id": "1213645034248795",
         "permalink": "https://www.facebook.com/photo/?fbid=1213645034248795",
         "mediaType": "POST",
         "publishedAt": "2026-03-02",
         "mediaUrl": "/alarmam/facebook/1213645034248795.webp",
         "width": 526,
         "height": 701,
-        "captionSummary": "Câmeras, cerca elétrica e portão eletrônico"
+        "captionSummary": "Câmeras, cerca elétrica e portão eletrônico",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       },
       {
+        "id": "1213641500915815",
         "permalink": "https://www.facebook.com/photo/?fbid=1213641500915815",
         "mediaType": "POST",
         "publishedAt": "2026-03-02",
         "mediaUrl": "/alarmam/facebook/1213641500915815.webp",
         "width": 526,
         "height": 701,
-        "captionSummary": "Portaria, fechadura digital e manutenção"
+        "captionSummary": "Portaria, fechadura digital e manutenção",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       },
       {
+        "id": "1207836004829698",
         "permalink": "https://www.facebook.com/photo/?fbid=1207836004829698",
         "mediaType": "POST",
         "publishedAt": "2026-02-23",
         "mediaUrl": "/alarmam/facebook/1207836004829698.webp",
         "width": 526,
         "height": 701,
-        "captionSummary": "Coberturas para estacionamentos"
+        "captionSummary": "Coberturas para estacionamentos",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       },
       {
+        "id": "1198849982394967",
         "permalink": "https://www.facebook.com/photo/?fbid=1198849982394967",
         "mediaType": "POST",
         "publishedAt": "2026-02-12",
         "mediaUrl": "/alarmam/facebook/1198849982394967.webp",
         "width": 526,
         "height": 701,
-        "captionSummary": "Cercas e proteção do perímetro"
+        "captionSummary": "Cercas e proteção do perímetro",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       },
       {
+        "id": "1196305752649390",
         "permalink": "https://www.facebook.com/photo/?fbid=1196305752649390",
         "mediaType": "POST",
         "publishedAt": "2026-02-09",
         "mediaUrl": "/alarmam/facebook/1196305752649390.webp",
         "width": 526,
         "height": 701,
-        "captionSummary": "Acesso às câmeras pelo celular"
+        "captionSummary": "Acesso às câmeras pelo celular",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       },
       {
+        "id": "1181783930768239",
         "permalink": "https://www.facebook.com/photo/?fbid=1181783930768239",
         "mediaType": "POST",
         "publishedAt": "2026-01-22",
         "mediaUrl": "/alarmam/facebook/1181783930768239.webp",
         "width": 640,
         "height": 853,
-        "captionSummary": "Toldos para comércios e residências"
+        "captionSummary": "Toldos para comércios e residências",
+        "provenance": "https://www.facebook.com/alarmam24horas/"
       }
     ]
   }

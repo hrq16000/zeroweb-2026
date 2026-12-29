@@ -45,3 +45,12 @@ test("as duas novas apresentações editoriais têm caminho e descoberta coerent
   assert.ok(page.includes("visibleItems.map"));
   assert.match(read("src/routes/portfolio-preview.leticia-reiche.tsx"), /index,follow/);
 });
+
+test("Vidraçaria usa a casca institucional sem ativar captação da loja", () => {
+  const page = read("src/components/site/VidracariaCaliforniaDemoPage.tsx");
+  assert.match(page, /<PortfolioStandardShell/);
+  assert.match(page, /contactFloatingEnabled=\{false\}/);
+  assert.match(page, /conversionNarrativeEnabled=\{false\}/);
+  assert.match(page, /seoNetworkEnabled=\{false\}/);
+  assert.doesNotMatch(page, /<PortfolioUpsellPopup/);
+});

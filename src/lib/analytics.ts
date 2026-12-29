@@ -161,7 +161,8 @@ export function trackWhatsAppClick(
   trackConversion("whatsapp_click", { location, ...extra });
   try {
     const w = window as unknown as { fbq?: (...args: unknown[]) => void };
-    if (typeof w.fbq === "function") {
+    const consent = getConsent();
+    if (consent.decided === true && consent.ad_storage === "granted" && typeof w.fbq === "function") {
       w.fbq("track", "Contact", { source: "whatsapp", location, ...extra });
     }
   } catch { /* noop */ }

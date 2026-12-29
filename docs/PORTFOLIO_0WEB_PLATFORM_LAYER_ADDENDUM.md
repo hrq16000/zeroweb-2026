@@ -57,7 +57,7 @@ crítica ou outro elemento fixo.
 - Popup abre automaticamente e permanece até fechamento manual; não fecha por timer, scroll ou rodapé. Cada entrada, recarga ou retorno pelo histórico inicia nova leitura e permite exatamente uma abertura automática. Fechar impede novas aberturas automáticas só nessa leitura. Mudar de aba, rolar ou atualizar a configuração não inicia outra leitura. A trava de sessão de outros canais não se aplica aos portfólios. Ao suspender por diálogo/funil, restaurar o estado anterior ao fechar.
 - Master e titular Ouro podem desativar widget/popup por configuração explícita, autorizada no servidor e isolada por cliente. Default ligado em todos os planos. Copiar, compartilhar e crédito continuam universais.
 - Preview privado pode ter controle específico; URL pública canônica não deve perder recursos por query arbitrária.
-- QA deve observar comportamento normal, não apenas gatilho acelerado; validar fechamento manual, reabertura, scroll e suspensão/restauração. Cota de sessão não pode impedir reabertura. Implementação atual ainda precisa ser ajustada.
+- QA deve observar comportamento normal, não apenas gatilho acelerado; validar fechamento manual, reabertura, scroll e suspensão/restauração. Cota de sessão não pode impedir reabertura. Implementação ajustada na PR #759 (protocolo `0WEB-ALARMAM-FACEBOOK-POPUP-UNIVERSAL-20261228-R4`, mergeada em 29/12/2026). Verificação em produção desktop (1438px, 29/12/2026): pop-up aparece após alguns segundos, fechar e recarregar reabre uma vez por leitura, não some no rodapé, widget lateral reabre e portfólio de controle também exibe. Verificação mobile (~360px) pendente; merge na `main` não é publicação — a publicação final é feita no Lovable e só depois dela a verificação final em produção vale.
 
 ## 7. Gate obrigatório — `PLATFORM_0WEB_LAYER`
 
@@ -89,6 +89,21 @@ Aplica-se a todos os `/portfolio/:slug`, inclusive existentes. O catálogo
 host credit não é exigido. Não se aplica a `/servicos`, páginas
 institucionais ou `/lab/*`. `/lab/motion-pilot` permanece fora do catálogo e
 não serve como evidência de presença do popup comercial.
+
+### Exceção editorial explícita (canonical fora de /portfolio/:slug)
+
+A apresentação Letícia Reiche mantém a URL já autorizada
+`/portfolio-preview/leticia-reiche`: ver
+`docs/portfolio/drafts/leticia-reiche-manifest.json`, publicação editorial
+indexável de 03/12 sem contato, formulário, coleta ou associação oficial.
+Seu gate verifica HTTP 200 e canonical, ausência de pop-up e canais de
+captação inclusive nas variantes de preview; não cria duplicata em
+`/portfolio/leticia-reiche`. Não é exceção geral para outros portfólios.
+
+Vidraçaria Califórnia é uma rota pública `/portfolio/vidracaria-california`;
+a camada padrão da 0WEB se aplica, mas o simulador segue local, sem
+contato comercial do cliente nem envio de dados à loja. A casca universal
+não ativa botão de contato, narrativa de conversão ou malha SEO da loja.
 
 ## 10. Migração
 

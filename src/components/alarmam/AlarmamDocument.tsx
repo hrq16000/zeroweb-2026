@@ -188,6 +188,12 @@ export function AlarmamDocument() {
             <span>Monitoramento 24h</span>
           </div>
         </div>
+        <nav aria-label="Seções da página">
+          <a href="#servicos">Serviços</a>
+          <a href="#instagram">Instagram</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="#perguntas">Dúvidas</a>
+        </nav>
         <PortfolioShareButton
           placement="inline"
           variant="dark"
@@ -234,7 +240,7 @@ export function AlarmamDocument() {
             <Contato servico={dados.camera.valor} texto="Perguntar sobre a câmera" destaque />
           </div>
         </section>
-        <section className="light">
+        <section className="light" id="servicos">
           <div className="split wrap">
             <div>
               <div className="tag">Serviços</div>

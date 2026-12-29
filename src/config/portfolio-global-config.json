@@ -37,6 +37,9 @@
   },
   "overrides": {
     "alarmam": {
+      "footer": {
+        "variant": "dark"
+      },
       "contactFloating": {
         "theme": "gold",
         "recipientName": "ALARMAM",
