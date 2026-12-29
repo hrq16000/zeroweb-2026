@@ -14,10 +14,7 @@ export function ConsentBanner() {
   useEffect(() => {
     const c = getConsent();
     setPrefs(c);
-    if (!c.decided) {
-      const t = setTimeout(() => setVisible(true), 800);
-      return () => clearTimeout(t);
-    }
+    if (!c.decided) setVisible(true);
   }, []);
 
   const logDecision = (state: Pick<ConsentState, "analytics_storage" | "ad_storage">, source: string) => {
@@ -88,8 +85,8 @@ export function ConsentBanner() {
               <div className="flex-1">
                 <h3 className="font-display font-semibold text-foreground">Sua privacidade importa</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Usamos cookies para medir desempenho e melhorar sua experiência. Você decide o que ativar
-                  (LGPD · GA4 Consent Mode).
+                  Usamos cookies opcionais para medir visitas, resultados de anúncios e melhorar sua experiência.
+                  Você escolhe quais ativar.
                 </p>
 
                 {showPrefs && (

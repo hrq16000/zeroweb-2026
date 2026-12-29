@@ -35,6 +35,17 @@ const projects = new Set([
   ...clients.map((c) => c.slug),
   ...native.filter((c) => c.live === true && c.indexable === true).map((c) => c.slug),
 ]);
+// Letícia is explicitly authorized as a public editorial preview, without
+// collection or contact (manifest publicationException, 03/12). Test its
+// real canonical path and enforce absence of capture, not /portfolio/ 404.
+const editorialWithoutCapture = new Map([
+  ["leticia-reiche", "/portfolio-preview/leticia-reiche"],
+]);
+for (const [slug, canonical] of editorialWithoutCapture) {
+  const entry = native.find((item) => item.slug === slug);
+  if (entry?.canonicalPath !== canonical || entry.live !== true || entry.indexable !== true)
+    throw Error("Canonical editorial divergente: " + slug);
+}
 const slugs = [...projects].filter((s) => only.length === 0 || only.includes(s));
 const missing = only.filter((slug) => !projects.has(slug));
 if (!slugs.length || missing.length)
@@ -121,7 +132,11 @@ async function countPopups(url, { expect = 1, waitMs = APPEAR_WAIT_MS } = {}) {
   const context = await active.newContext({ viewport: { width: 1280, height: 1200 } });
   const page = await context.newPage();
   await installTimerAcceleration(page);
-  await page.goto(url, { waitUntil: "domcontentloaded" });
+  const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+  if (!response || response.status() !== 200) {
+    await context.close();
+    throw Error(`${url}: HTTP ${response?.status() ?? "sem resposta"}`);
+  }
   if (expect > 0) {
     // Timer padrão do pop-up é 10s; espera orientada a evento com folga para
     // compilação a frio do dev server.
@@ -137,7 +152,42 @@ async function countPopups(url, { expect = 1, waitMs = APPEAR_WAIT_MS } = {}) {
   return { context, page, count };
 }
 
+async function checkEditorialWithoutCapture(canonical) {
+  const local = [];
+  for (const query of ["", "?preview=1", "?0web_preview=1"]) {
+    const { context, page, count } = await countPopups(baseUrl + canonical + query, {
+      expect: 0,
+      waitMs: SILENT_WAIT_MS,
+    });
+    try {
+      if (count !== 0) local.push(`${canonical}${query}: captação institucional não autorizada`);
+      if (await page.locator('form, a[href*="wa.me"], a[href*="api.whatsapp.com"]').count())
+        local.push(`${canonical}${query}: canal comercial não autorizado`);
+      if (!(await page.locator('[data-page-mode="preview-only"]').count()))
+        local.push(`${canonical}${query}: marcador editorial ausente`);
+      const options = page.locator('[data-page-mode="preview-only"] button[aria-pressed]');
+      if (await options.count() !== 2) local.push(`${canonical}${query}: opções editoriais ausentes`);
+      else {
+        await options.last().click();
+        if ((await options.last().getAttribute("aria-pressed")) !== "true")
+          local.push(`${canonical}${query}: interação editorial não hidratada`);
+        await page.waitForTimeout(SILENT_WAIT_MS);
+        if (await page.getByTestId("portfolio-upsell").count())
+          local.push(`${canonical}${query}: pop-up após hidratação editorial`);
+      }
+      const declared = await page.locator('link[rel="canonical"]').getAttribute("href");
+      if (!declared || new URL(declared).pathname !== canonical)
+        local.push(`${canonical}${query}: canonical editorial inválida`);
+    } finally {
+      await context.close();
+    }
+  }
+  return local;
+}
+
 async function checkSlug(slug) {
+  const editorial = editorialWithoutCapture.get(slug);
+  if (editorial) return checkEditorialWithoutCapture(editorial);
   const url = `${baseUrl}/portfolio/${slug}`;
   const local = [];
 
@@ -219,8 +269,9 @@ async function runSlug(slug) {
   }
   const local = result ?? [`/portfolio/${slug}: falha desconhecida`];
   failures.push(...local);
-  if (local.length === 0) console.log(`[popup] /portfolio/${slug} OK`);
-  else console.error(`[popup] /portfolio/${slug} FALHOU`);
+  const canonical = editorialWithoutCapture.get(slug) ?? `/portfolio/${slug}`;
+  if (local.length === 0) console.log(`[popup] ${canonical} OK${editorialWithoutCapture.has(slug) ? " — editorial sem captação" : ""}`);
+  else console.error(`[popup] ${canonical} FALHOU`);
 }
 
 // O catálogo continua sendo verificado por slug em contextos isolados e
@@ -241,4 +292,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`\n[popup] OK — ${slugs.length} site(s) com pop-up único e consistente`);
+console.log(`\n[popup] OK — ${slugs.length} site(s) auditado(s): pop-up único nas rotas de portfólio; exceção editorial sem captação`);
