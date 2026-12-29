@@ -170,6 +170,116 @@ const projects = [
   },
 ];
 
+// The first frame uses the existing optimized LCP images. Additional real
+// desktop/mobile captures are loaded only when the visitor chooses a scene.
+const heroScenes = [
+  { name: "Gosto de Verão", segment: "Sorveteria", slug: "gosto-de-verao" },
+  { name: "Pousada Azul Atlântica", segment: "Hospedagem", slug: "pousada-azul-atlantica" },
+  { name: "JKL Decor", segment: "Interiores", slug: "jkl-decor" },
+] as const;
+
+function HeroShowreel() {
+  const [selected, setSelected] = useState(0);
+  const scene = heroScenes[selected];
+  const editorial = media + "editorial/" + scene.slug;
+  const first = selected === 0;
+  return (
+    <figure className="z90-visual">
+      <div className="z90-film-floor" aria-hidden="true" />
+      <div className="z90-film-beam" aria-hidden="true" />
+      <a
+        key={scene.slug}
+        className="z90-devices"
+        data-frame={selected}
+        onPointerMove={(event) => {
+          if (
+            event.pointerType !== "mouse" ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          )
+            return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5;
+          const y = (event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5;
+          event.currentTarget.style.setProperty(
+            "--z90-yaw",
+            `${Math.max(-5, Math.min(5, x * 10))}deg`,
+          );
+          event.currentTarget.style.setProperty(
+            "--z90-pitch",
+            `${Math.max(-4, Math.min(4, -y * 8))}deg`,
+          );
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.removeProperty("--z90-yaw");
+          event.currentTarget.style.removeProperty("--z90-pitch");
+        }}
+        href={"/portfolio/" + scene.slug}
+        target="_blank"
+        rel="noopener"
+        aria-label={"Abrir o site " + scene.name + " em nova aba"}
+      >
+        <span className="z90-laptop">
+          <img
+            src={first ? media + "desktop-880.webp" : editorial + "-1060.webp"}
+            srcSet={
+              first
+                ? media +
+                  "desktop-360.webp 360w, " +
+                  media +
+                  "desktop-640.webp 640w, " +
+                  media +
+                  "desktop-880.webp 880w"
+                : editorial + "-640.webp 640w, " + editorial + "-1060.webp 1060w"
+            }
+            sizes="(max-width: 800px) 76vw, 47vw"
+            width={first ? 880 : 1060}
+            height={first ? 564 : 679}
+            fetchPriority={first ? "high" : "auto"}
+            alt={"Site de " + scene.name + " no computador"}
+          />
+          <span className="z90-screen-reflection" aria-hidden="true" />
+        </span>
+        <span className="z90-phone">
+          <img
+            src={first ? media + "mobile-256.webp" : editorial + "-390.webp"}
+            width={first ? 256 : 390}
+            height={first ? 554 : 844}
+            alt={"O site de " + scene.name + " no celular"}
+          />
+          <span className="z90-screen-reflection" aria-hidden="true" />
+        </span>
+        <span className="z90-open-frame" aria-hidden="true">
+          <ArrowUpRight size={17} /> Explorar site real
+        </span>
+      </a>
+      <div className="z90-film-console">
+        <div className="z90-film-title" aria-live="polite" aria-atomic="true">
+          <span className="z90-film-kicker">Portfólio real · {scene.segment}</span>
+          <strong>{scene.name}</strong>
+        </div>
+        <div className="z90-film-select" role="group" aria-label="Escolher cena de portfólio">
+          {heroScenes.map((item, index) => (
+            <button
+              key={item.slug}
+              type="button"
+              aria-label={"Ver " + item.name}
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+      </div>
+      <figcaption>
+        <a href="#exemplos">
+          Ver mais exemplos <ChevronDown size={17} aria-hidden="true" />
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Showcase() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -211,48 +321,56 @@ function Showcase() {
         <div role="group" aria-label="Exemplos por ramo" className="z90-tabs">
           {projects.map(({ branch }, i) => (
             <button type="button" key={branch} aria-pressed={i === index} onClick={() => choose(i)}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {branch}
             </button>
           ))}
         </div>
         <div className="z90-stage">
-          <div key={project.slug} className="z90-screen">
-            {index === 0 && !failed ? (
-              <video
-                muted
-                playsInline
-                ref={video}
-                preload="none"
-                poster={media + "galeria/pousada-poster.webp"}
-                aria-label="Navegação pelo site da Pousada Azul Atlântica, sem áudio"
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-                onEnded={() => setPlaying(false)}
-                onError={() => setFailed(true)}
-              >
-                <source src={media + "galeria/pousada-navegacao.webm"} type="video/webm" />
-                <source src={media + "galeria/pousada-navegacao.mp4"} type="video/mp4" />
-              </video>
-            ) : (
-              <img
-                alt={"Página de " + project.name}
-                width="1060"
-                height="680"
-                loading="lazy"
-                src={media + "editorial/" + project.slug + "-1060.webp"}
-                srcSet={
-                  media +
-                  "editorial/" +
-                  project.slug +
-                  "-640.webp 640w, " +
-                  media +
-                  "editorial/" +
-                  project.slug +
-                  "-1060.webp 1060w"
-                }
-                sizes="(max-width: 800px) 92vw, 60vw"
-              />
-            )}
+          <div className="z90-stage-frame">
+            <div className="z90-frame-bar" aria-hidden="true">
+              <span />
+              <span>0WEB · PORTFÓLIO REAL</span>
+              <span>{String(index + 1).padStart(2, "0")} / 05</span>
+            </div>
+            <div key={project.slug} className="z90-screen">
+              {index === 0 && !failed ? (
+                <video
+                  muted
+                  playsInline
+                  ref={video}
+                  preload="none"
+                  poster={media + "galeria/pousada-poster.webp"}
+                  aria-label="Navegação pelo site da Pousada Azul Atlântica, sem áudio"
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                  onEnded={() => setPlaying(false)}
+                  onError={() => setFailed(true)}
+                >
+                  <source src={media + "galeria/pousada-navegacao.webm"} type="video/webm" />
+                  <source src={media + "galeria/pousada-navegacao.mp4"} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  alt={"Página de " + project.name}
+                  width="1060"
+                  height="680"
+                  loading="lazy"
+                  src={media + "editorial/" + project.slug + "-1060.webp"}
+                  srcSet={
+                    media +
+                    "editorial/" +
+                    project.slug +
+                    "-640.webp 640w, " +
+                    media +
+                    "editorial/" +
+                    project.slug +
+                    "-1060.webp 1060w"
+                  }
+                  sizes="(max-width: 800px) 92vw, 60vw"
+                />
+              )}
+            </div>
           </div>
           <div className="z90-description">
             <div className="z90-arrows">
@@ -279,6 +397,11 @@ function Showcase() {
               <button className="z90-play" type="button" onClick={toggle}>
                 {playing ? <Pause size={17} /> : <Play size={17} fill="currentColor" />}
                 {playing ? "Pausar vídeo" : "Ver o site em movimento"}
+              </button>
+            )}
+            {index === 0 && failed && (
+              <button className="z90-play" type="button" onClick={() => setFailed(false)}>
+                <Play size={17} /> Tentar carregar vídeo novamente
               </button>
             )}
             <a href={"/portfolio/" + project.slug} target="_blank" rel="noopener">
@@ -550,52 +673,13 @@ function FlashOffer() {
                   Somente para os <strong>5 primeiros fechamentos</strong>.
                 </p>
               </div>
-              <figure className="z90-visual">
-                <a
-                  className="z90-devices"
-                  href="/portfolio/gosto-de-verao"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Abrir o site Gosto de Verão em nova aba"
-                >
-                  <span className="z90-laptop">
-                    <img
-                      src={media + "desktop-880.webp"}
-                      srcSet={
-                        media +
-                        "desktop-360.webp 360w, " +
-                        media +
-                        "desktop-640.webp 640w, " +
-                        media +
-                        "desktop-880.webp 880w"
-                      }
-                      sizes="(max-width: 800px) 76vw, 47vw"
-                      width="880"
-                      height="564"
-                      fetchPriority="high"
-                      alt="Site da sorveteria Gosto de Verão no computador"
-                    />
-                  </span>
-                  <span className="z90-phone">
-                    <img
-                      src={media + "mobile-256.webp"}
-                      width="256"
-                      height="554"
-                      alt="O mesmo site no celular"
-                    />
-                  </span>
-                </a>
-                <figcaption>
-                  <a href="#exemplos">
-                    Ver mais exemplos <ChevronDown size={17} aria-hidden="true" />
-                  </a>
-                </figcaption>
-              </figure>
+              <HeroShowreel />
             </div>
           </section>
           <CustomerJourney />
           <Showcase />
           <section id="oferta" className="z90-process" aria-labelledby="z90-how">
+            <div className="z90-process-light" aria-hidden="true" />
             <div className="z90-wrap">
               <div>
                 <h2 id="z90-how">

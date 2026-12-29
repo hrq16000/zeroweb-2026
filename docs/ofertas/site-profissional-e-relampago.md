@@ -120,3 +120,9 @@ Decisão registrada neste PR para não duplicar nem suprimir o `Lead`:
    `Lead` por cadastro criado no funil — sem duplicar no GTM.
 4. Só então religar a campanha com objetivo **Leads no site**, nunca
    mensagem.
+
+## 6. R3 — vitrine cinematográfica sem regressão (29/12/2026)
+
+Após a R2 (#763), a solicitação expressa de Henrique foi enriquecer a campanha, não simplificá-la. O hero passa a alternar três pares de capturas reais existentes (Gosto de Verão, Pousada Azul Atlântica e JKL Decor), preservando a imagem inicial otimizada, as proporções mobile/desktop, o link real de cada projeto e a oferta. Os demais quadros só carregam quando escolhidos. Reflexos, perspectiva de cursor, piso em profundidade, movimento de scroll e moldura cinematográfica da galeria são progressivos, com movimento reduzido respeitado. O vídeo mantém controle manual e recuperação de erro. Os três capítulos da jornada, cinco segmentos da vitrine e interlinks R2 continuam presentes. A R3 não muda a captação, o pixel, o consentimento, a oferta mensal ou os cinco fechamentos comerciais da anual.
+
+QA local em navegador Chromium, SSR/React da candidata R3 sobre arquivos R2: larguras 390/768/1440, três cenas, seis capturas decodificadas por largura, dois capítulos, seleção de galeria, sem overflow nem erros JS; movimento reduzido em 768; abertura passo 1 de 5 em 390, sem enviar cadastro. Nenhum pixel ou lead real disparado. A homologação integral do SHA remoto permanece obrigatória; não substituir a publicação da R2 por esta candidata antes dos gates.
