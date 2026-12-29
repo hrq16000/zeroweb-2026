@@ -43,12 +43,12 @@
   `source="site-90-por-ano"` e `landing_page="/site-90-por-ano"`). A página
   recorrente `/site-profissional` não muda.
 - **Limite real:** somente os **primeiros 5** que fecharem.
-- **Prazo para fechar:** até **30/12/2026**.
+- **Prazo para fechar:** sem data final (decisão de Rike em 29/12/2026: tirar a data final e manter somente para os 5 primeiros).
 - **Preço:** **R$ 90/ano** (correção de Rike em 28/12/2026: é 90, não 99).
 - **Pagamento:** só após o site aprovado; **nada antecipado**.
-- **Onde o site fica:** dentro do **portfólio da 0WEB**.
+- **Onde o site fica:** dentro do **portfólio da 0WEB**, em `/portfolio/xxxx`.
 - **Hospedagem:** inclusa, como parte do portfólio da 0WEB.
-- **Atualizações:** **1 atualização/mês**.
+- **Atualizações:** **1 atualização/mês**, qualquer alteração, não acumulativa.
 - **Domínio:** **sem domínio** nesta condição relâmpago (diferente do plano
   mensal da seção 1).
 
