@@ -73,6 +73,20 @@ describe("Amostra de R$ 90 por ano", () => {
     }
     expect(landing).toContain('aria-label="Capítulos da jornada"');
   });
+  test("showreel preserva prova real, primeira imagem e captação", () => {
+    expect(landing).toContain("<HeroShowreel />");
+    expect(landing).toContain('aria-label="Escolher cena de portfólio"');
+    expect(landing).toContain('fetchPriority={first ? "high" : "auto"}');
+    expect(landing).toContain("desktop-880.webp");
+    expect(landing).toContain("mobile-256.webp");
+    expect(landing).toContain('slug: "pousada-azul-atlantica"');
+    expect(landing).toContain('slug: "jkl-decor"');
+    expect(landing).toContain("Tentar carregar vídeo novamente");
+    const styles = readFileSync("src/styles/site-90-por-ano.css", "utf8");
+    expect(styles).toContain("prefers-reduced-motion: reduce");
+    expect(styles).toContain("z90-floor-scroll");
+    expect(styles).toContain("z90-frame-scroll");
+  });
   test("compartilhamento tem arte anual e nenhuma data final", () => {
     expect(landing.match(/oferta-90-ano-r2\.jpg/g)).toHaveLength(2);
     for (const obsolete of ["priceValidUntil", "30/12/2026", "2026-12-30"])

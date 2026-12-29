@@ -1352,3 +1352,289 @@ html:has(.z90-quiz dialog[open], .z90-exit[open]) {
     display: none;
   }
 }
+
+/* R3: a living showreel, with three real desktop/mobile pairs. No new
+   dependencies or above-fold requests until a scene is deliberately chosen. */
+.z90-hero {
+  background:
+    radial-gradient(ellipse at 83% 45%, #1859e2 0, #0c2d94 22%, transparent 57%),
+    radial-gradient(ellipse at 22% 85%, #233269 0, transparent 42%),
+    linear-gradient(116deg, #040919 12%, #101b37 60%, #05091a);
+}
+.z90-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background:
+    repeating-linear-gradient(115deg, #d7ebff0b 0 1px, transparent 1px 68px),
+    linear-gradient(180deg, transparent 68%, #020719bc);
+}
+.z90 .z90-visual {
+  isolation: isolate;
+}
+.z90-film-floor {
+  position: absolute;
+  inset: 45% -4% 10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49%, #63b3ff55 50%, transparent 51%) 0 0 / 78px 100%,
+    linear-gradient(0deg, transparent 49%, #63b3ff38 50%, transparent 51%) 0 0 / 100% 43px;
+  transform: perspective(680px) rotateX(62deg);
+  mask-image: radial-gradient(ellipse, #000 4%, transparent 70%);
+}
+.z90-film-beam {
+  position: absolute;
+  inset: 3% 1% 12%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #27c1ff5c, #3556e83d 28%, transparent 64%);
+  pointer-events: none;
+}
+.z90-screen-reflection {
+  position: absolute;
+  inset: 3% 2%;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 14%,
+    #ffffff0e 28%,
+    #f2faff36 36%,
+    transparent 52%
+  );
+  mask-image: linear-gradient(130deg, #000, transparent 70%);
+}
+.z90-open-frame {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  bottom: 4%;
+  left: 4%;
+  border-radius: 4px;
+  background: #050e25ec;
+  border: 1px solid #8fc6ff70;
+  padding: 7px 11px;
+  color: #f4f8ff;
+  font-size: 11px;
+  letter-spacing: 0.025em;
+  z-index: 2;
+}
+.z90-film-console {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  margin: 12px 4% 0;
+  border-top: 1px solid #9ec7ff52;
+}
+.z90-film-title {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.z90-film-kicker {
+  color: #9ec8ef;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.z90-film-title strong {
+  color: white;
+  font-size: clamp(14px, 2vw, 19px);
+  letter-spacing: -0.025em;
+}
+.z90-film-select {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.z90 .z90-film-select button {
+  border: 1px solid #adc6f478;
+  border-radius: 4px;
+  width: 44px;
+  height: 44px;
+  color: #e1eaff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: #0a1b3ee6;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.z90 .z90-film-select button[aria-pressed="true"] {
+  background: var(--cyan);
+  color: #04112a;
+  border-color: var(--cyan);
+}
+.z90 .z90-visual figcaption {
+  top: 0;
+  margin-top: 4px;
+}
+.z90-stage-frame {
+  min-width: 0;
+  padding: clamp(8px, 1.5vw, 16px);
+  background: linear-gradient(150deg, #202c45, #071124 68%);
+  border: 1px solid #9cb2d3;
+  border-radius: 19px;
+  box-shadow: 0 26px 60px -29px #00143f9c;
+}
+.z90-frame-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  color: #becbe0;
+  margin: 2px 4px 9px;
+  font:
+    10px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.z90-frame-bar span:first-child {
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #50e5ff;
+  box-shadow: 0 0 10px #50e5ff;
+}
+.z90-stage-frame .z90-screen {
+  border-width: 2px;
+  border-color: #3c5878;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.z90-examples {
+  background:
+    radial-gradient(ellipse at 90% 5%, #d8e9ff, transparent 42%),
+    linear-gradient(120deg, #f8fbff, #e9f0fc);
+}
+.z90 .z90-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.z90-tabs button span {
+  opacity: 0.8;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+}
+.z90-process {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.z90-process-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 90% 35%, #1743a556, transparent 55%),
+    repeating-linear-gradient(135deg, #9ab8ff0b 0 1px, transparent 1px 50px);
+}
+.z90-process ol {
+  position: relative;
+}
+.z90-process ol::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: 28px;
+  left: 13px;
+  width: 1px;
+  background: linear-gradient(var(--cyan), #5773bd40);
+}
+.z90-process ol li::before {
+  background: #081a3c;
+  z-index: 1;
+}
+@media (max-width: 800px) {
+  .z90-hero {
+    background: radial-gradient(ellipse at 74% 78%, #1d61ff, #10235e 33%, transparent 62%), #060d21;
+  }
+  .z90-film-title {
+    text-align: left;
+  }
+  .z90-film-console {
+    margin-inline: 0;
+  }
+  .z90 .z90-film-select button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .z90-open-frame {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .z90-screen-reflection {
+    animation: z90-light-pass 2.3s ease-out both;
+  }
+  .z90-film-beam {
+    animation: z90-light-breathe 3s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .z90-film-floor {
+      animation: z90-floor-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .z90-stage-frame {
+      animation: z90-frame-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes z90-light-pass {
+  from {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes z90-light-breathe {
+  from {
+    transform: scale(0.86);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes z90-floor-scroll {
+  to {
+    transform: perspective(680px) rotateX(72deg) translateY(18px);
+  }
+}
+@keyframes z90-frame-scroll {
+  from {
+    transform: perspective(1050px) rotateX(5deg) translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (scripting: none) {
+  .z90-film-select {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .z90 .z90-devices:hover {
+    transform: perspective(1250px) rotateY(var(--z90-yaw, -5deg)) rotateX(var(--z90-pitch, 4deg));
+  }
+}
