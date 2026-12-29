@@ -27,14 +27,14 @@ const SiteQuiz = lazy(() =>
   })),
 );
 const url = absUrl("/site-90-por-ano");
-const title = "Site profissional por R$ 90 por ano | Primeiros 5 até 30/12/2026 | 0WEB";
+const title = "Site profissional por R$ 90 por ano | Só para os 5 primeiros | 0WEB";
 const description =
-  "Oferta relâmpago 0WEB: site por R$ 90 por ano para os primeiros 5 que fecharem até 30/12/2026. Amostra antes, sem custo nem compromisso; só paga após aprovado, nada antecipado. Hospedagem inclusa no portfólio 0WEB, 1 atualização por mês, sem domínio.";
+  "Oferta relâmpago 0WEB: site por R$ 90 por ano somente para os 5 primeiros. Amostra antes, sem custo nem compromisso; só paga após aprovado, nada antecipado. Hospedagem inclusa no portfólio 0WEB, 1 atualização por mês, sem domínio.";
 
 const faq: Array<[string, string]> = [
   [
     "Quanto custa e para quem vale?",
-    "R$ 90 por ano, somente para os primeiros 5 que fecharem até 30/12/2026. É uma condição relâmpago, com limite real de 5 vagas.",
+    "R$ 90 por ano, somente somente para os 5 primeiros. É uma condição relâmpago, com limite real de 5 vagas.",
   ],
   [
     "Preciso pagar alguma coisa antes?",
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
         property: "og:image",
         content: absUrl("/images/site-profissional/oferta-90-ano.jpg"),
       },
-      // Landing de campanha com prazo curto: fora do índice, sem competir
+      // Landing de campanha com vagas limitadas: fora do índice, sem competir
       // com a página recorrente /site-profissional.
       { name: "robots", content: "noindex,follow" },
       { property: "og:image:width", content: "1200" },
@@ -381,7 +381,7 @@ function FlashOffer() {
                 </p>
                 {action()}
                 <p className="z90-limit">
-                  Para os <strong>5 primeiros</strong> que fecharem até <strong>30/12/2026.</strong>
+                  Somente para os <strong>5 primeiros</strong>.
                 </p>
               </div>
               <figure className="z90-visual">
@@ -510,7 +510,7 @@ function FlashOffer() {
               <h2>
                 Quer ver como ficaria <em>o seu site?</em>
               </h2>
-              <p>R$ 90 por ano para os 5 primeiros que fecharem até 30/12/2026.</p>
+              <p>R$ 90 por ano, somente para os 5 primeiros.</p>
               {action()}
               <p>Sem compromisso. Só paga se aprovar.</p>
             </div>
