@@ -351,10 +351,11 @@ export function SiteQuiz({
           // must not contain a Meta Pixel/Lead tag or this would duplicate.
           // Gating on our marker (not on GTM's presence) keeps Lead firing
           // when GTM is loaded, and stays silent when no pixel ID is set.
-          // Lead fires on the confirmed cadastro unless the visitor
-          // explicitly rejected ad storage in the consent banner.
+          // Lead fires only after a new server-confirmed cadastro and
+          // an explicit, current grant of ad storage.
           if (
-            !(consent.decided && consent.ad_storage === "denied") &&
+            consent.decided === true &&
+            consent.ad_storage === "granted" &&
             !!pixel.__0web_meta_pixel_id &&
             typeof pixel.fbq === "function"
           ) {

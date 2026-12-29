@@ -93,19 +93,25 @@ Decisão registrada neste PR para não duplicar nem suprimir o `Lead`:
 - **GTM não deve conter tag do pixel Meta nem tag de `Lead` da Meta.** O GTM
   continua recebendo `generate_lead` no dataLayer (GA4 e demais tags). Se uma
   tag Meta for criada no GTM, o `Lead` será duplicado.
-- Sem `VITE_META_PIXEL_ID` válido, nenhum script da Meta é carregado e o Quiz
-  não dispara `fbq` — nesse caso, qualquer medição Meta dependeria de uma tag
-  externa (GTM), que não é a configuração recomendada aqui.
-- O pixel só carrega após consentimento de anúncios (`ad_storage` concedido),
-  inclusive quando o consentimento é dado durante a visita
-  (evento `0web:consent`).
+- A PR #762 confirmou o ID público do dataset 0WEB e preserva um ID válido
+  de fallback no `site-config`, útil quando o build Lovable não injeta a variável.
+  Sem ID válido, nenhum script da Meta carrega.
+- O pixel envia `PageView` imediatamente na entrada quando o visitante já
+  concedeu consentimento de anúncios; na primeira visita, a decisão aparece
+  sem atraso artificial e o evento é enviado assim que concedida.
+  Consentimento ausente, inválido ou negado não carrega o script da Meta.
+  Revogar consentimento impede novos eventos. `Lead` continua restrito
+  a cadastro novo confirmado pela API, com autorização de anúncios.
+- A captação via formulário e a atribuição UTM não dependem do Pixel.
+  Não enviar eventos falsos nem substituir o consentimento pela API
+  de Conversões. Referência: [Guia de Cookies da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/anonimizado___guia_de_cookies.pdf).
 
 ### Pendências para religar como Leads
 
-1. Criar/confirmar o **dataset/pixel próprio da 0WEB** no Gerenciador de
-   Eventos da Meta e obter o ID real (não usar dataset de outra marca).
-2. Configurar `VITE_META_PIXEL_ID=<id real>` no ambiente de produção e fazer
-   novo deploy (variável `VITE_*` é embutida no build).
+1. Verificar o dataset confirmado no Gerenciador de Eventos da Meta; não
+   usar dataset de outra marca.
+2. Preservar o ID confirmado da #762, configurado no código como fallback
+   e substituído por `VITE_META_PIXEL_ID` quando informado no build.
 3. Testar em produção: `PageView` na visita (após consentimento) e um único
    `Lead` por cadastro criado no funil — sem duplicar no GTM.
 4. Só então religar a campanha com objetivo **Leads no site**, nunca
