@@ -118,10 +118,10 @@ export function AnalyticsBootstrap() {
           };
           const win = window as unknown as { fbq?: Fbq; _fbq?: Fbq };
           if (!win.fbq) {
-            const fbq = function fbq(...args: unknown[]) {
+            const fbq: Fbq = function (...args: unknown[]) {
               if (fbq.callMethod) fbq.callMethod(...args);
               else (fbq.queue ??= []).push(args);
-            } as Fbq;
+            };
             fbq.queue = [];
             fbq.loaded = true;
             fbq.version = "2.0";
