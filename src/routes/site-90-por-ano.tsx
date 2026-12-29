@@ -1,33 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef, useState, lazy, Suspense, useEffect, type FormEvent } from "react";
 import {
-  useRef,
-  useState,
-  lazy,
-  Suspense,
-  type MouseEvent,
-  type FormEvent,
-} from "react";
-import { ArrowRight, ArrowUpRight, Check, Plus, X } from "lucide-react";
+  ArrowRight,
+  ArrowUpRight,
+  ArrowLeft,
+  Check,
+  Plus,
+  X,
+  Zap,
+  Play,
+  Pause,
+  ChevronDown,
+} from "lucide-react";
 import { absUrl } from "@/lib/seo";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { parseCampaignSearch } from "@/lib/site-config";
 import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
 
+import campaign from "@/styles/site-90-por-ano.css?url";
 import css from "@/styles/site-profissional.css?url";
 
-// Clone focado da landing /site-profissional para a oferta relâmpago de
-// R$ 90/ano (28/12/2026, Rike): mesmos componentes, mesmo Quiz e mesmo
-// funil/API (POST /api/public/site-profissional -> lead_submissions), com
-// offer="site-90-por-ano" para source/landing_page próprios. A página
-// recorrente /site-profissional não muda. Sem WhatsApp público: o contato
-// é por escrito depois do funil.
+// Same quiz and persistence contract as /site-profissional, with explicit attribution even without JS.
 const SiteQuiz = lazy(() =>
   import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({
     default: SiteQuiz,
   })),
 );
 const url = absUrl("/site-90-por-ano");
-const title = "Site por R$ 90 por ano | Primeiros 5 até 30/12/2026 | 0WEB";
+const title = "Site profissional por R$ 90 por ano | Primeiros 5 até 30/12/2026 | 0WEB";
 const description =
   "Oferta relâmpago 0WEB: site por R$ 90 por ano para os primeiros 5 que fecharem até 30/12/2026. Amostra antes, sem custo nem compromisso; só paga após aprovado, nada antecipado. Hospedagem inclusa no portfólio 0WEB, 1 atualização por mês, sem domínio.";
 
@@ -46,19 +46,16 @@ const faq: Array<[string, string]> = [
   ],
   [
     "Onde o site fica hospedado?",
-    "Dentro do portfólio da 0WEB, com a hospedagem inclusa como parte do portfólio.",
+    "A hospedagem está incluída nos R$ 90 por ano. Seu site fica no portfólio da 0WEB, em um endereço como 0web.com.br/portfolio/xxxx.",
   ],
   [
     "Posso pedir alterações depois?",
-    "Sim: 1 atualização por mês está inclusa nesta oferta.",
+    "Sim. Você pode pedir qualquer alteração em uma atualização por mês. Se não usar, ela não acumula para o mês seguinte.",
   ],
-  [
-    "O domínio está incluso?",
-    "Não. Esta oferta relâmpago não inclui domínio.",
-  ],
+  ["O domínio está incluso?", "Não. Esta oferta relâmpago não inclui domínio."],
   [
     "Como eu começo?",
-    "Preencha o diagnóstico nesta página. Depois do cadastro, a 0WEB responde por escrito para confirmar o briefing e preparar sua amostra.",
+    "Clique em “Quero minha amostra grátis” e responda às perguntas sobre o negócio. Depois do cadastro, a 0WEB entra em contato por escrito para acertar os detalhes da amostra.",
   ],
 ];
 
@@ -68,6 +65,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
     links: [
       { rel: "canonical", href: url },
       { rel: "stylesheet", href: css },
+      { rel: "stylesheet", href: campaign },
     ],
     meta: [
       { title },
@@ -77,7 +75,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
       { property: "og:url", content: url },
       {
         property: "og:image",
-        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
+        content: absUrl("/images/site-profissional/oferta-90-ano.jpg"),
       },
       // Landing de campanha com prazo curto: fora do índice, sem competir
       // com a página recorrente /site-profissional.
@@ -93,7 +91,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
       { name: "twitter:description", content: description },
       {
         name: "twitter:image",
-        content: absUrl("/images/site-profissional/0web-site-profissional-brasil.jpg"),
+        content: absUrl("/images/site-profissional/oferta-90-ano.jpg"),
       },
     ],
     scripts: [
@@ -111,6 +109,7 @@ export const Route = createFileRoute("/site-90-por-ano")({
           offers: {
             "@type": "Offer",
             url,
+            priceValidUntil: "2026-12-30",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
               price: "90",
@@ -137,191 +136,407 @@ export const Route = createFileRoute("/site-90-por-ano")({
   component: FlashOffer,
 });
 
-function FlashOffer() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [started, setStarted] = useState(false);
-  const [introName, setIntroName] = useState("");
-  const [quizName, setQuizName] = useState("");
-  const nativeAction = siteProfessionalNativeAction(Route.useSearch());
-  function openRequest(event: MouseEvent<HTMLAnchorElement>) {
-    if (!dialog.current?.showModal) return;
-    event.preventDefault();
-    setStarted(true);
-    dialog.current.showModal();
+const media = "/images/site-profissional/";
+const projects = [
+  {
+    branch: "Hospedagem",
+    name: "Pousada Azul Atlântica",
+    slug: "pousada-azul-atlantica",
+    copy: "Quem vai viajar quer ver onde vai ficar. A página mostra a pousada, os quartos e o caminho até a praia.",
+  },
+  {
+    branch: "Gastronomia",
+    name: "Old School Bakecheri",
+    slug: "old-school-bakecheri",
+    copy: "O café e os produtos da casa dão o tom da página. O visitante encontra o cardápio e escolhe o que pedir.",
+  },
+  {
+    branch: "Serviços",
+    name: "Barbearia do Guizão",
+    slug: "barbearia-do-guizao",
+    copy: "Antes de marcar um horário, o cliente pode conhecer a barbearia, ver os serviços e escolher o corte.",
+  },
+  {
+    branch: "Interiores",
+    name: "JKL Decor",
+    slug: "jkl-decor",
+    copy: "Os ambientes planejados mostram acabamentos e soluções de espaço para quem está pensando em pedir um orçamento.",
+  },
+  {
+    branch: "Beleza",
+    name: "Renata Beauty Studio",
+    slug: "renata-beauty",
+    copy: "A página apresenta o estilo do estúdio e os serviços de beleza para quem está decidindo qual atendimento escolher.",
+  },
+];
+
+function Showcase() {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const project = projects[index];
+  function choose(i: number) {
+    if (i === index) return;
+    video.current?.pause();
+    setPlaying(false);
+    setIndex(i);
   }
-  function startWithName(event: FormEvent<HTMLFormElement>) {
-    if (!dialog.current?.showModal) return;
-    event.preventDefault();
-    const name = introName.trim();
-    if (name.length < 2) {
-      const field = event.currentTarget.querySelector<HTMLInputElement>('input[name="name"]');
-      field?.setCustomValidity("Informe seu nome.");
-      field?.reportValidity();
+  async function toggle() {
+    const player = video.current;
+    if (!player) return;
+    if (!player.paused) {
+      player.pause();
       return;
     }
-    setQuizName(name);
+    try {
+      await player.play();
+    } catch (error) {
+      if ((error as Error).name !== "AbortError") setFailed(true);
+    }
+  }
+  return (
+    <section id="exemplos" className="z90-examples" aria-labelledby="z90-show-title">
+      <div className="z90-wrap">
+        <div className="z90-intro">
+          <h2 id="z90-show-title">
+            Um site com a cara <br />
+            do <em>seu negócio.</em>
+          </h2>
+          <p>
+            Explore páginas do portfólio da 0WEB. Escolha um ramo para ver como cada negócio se
+            apresenta.
+          </p>
+        </div>
+        <div role="group" aria-label="Exemplos por ramo" className="z90-tabs">
+          {projects.map(({ branch }, i) => (
+            <button type="button" key={branch} aria-pressed={i === index} onClick={() => choose(i)}>
+              {branch}
+            </button>
+          ))}
+        </div>
+        <div className="z90-stage">
+          <div key={project.slug} className="z90-screen">
+            {index === 0 && !failed ? (
+              <video
+                muted
+                playsInline
+                ref={video}
+                preload="none"
+                poster={media + "galeria/pousada-poster.webp"}
+                aria-label="Navegação pelo site da Pousada Azul Atlântica, sem áudio"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onEnded={() => setPlaying(false)}
+                onError={() => setFailed(true)}
+              >
+                <source src={media + "galeria/pousada-navegacao.webm"} type="video/webm" />
+                <source src={media + "galeria/pousada-navegacao.mp4"} type="video/mp4" />
+              </video>
+            ) : (
+              <img
+                alt={"Página de " + project.name}
+                width="1060"
+                height="680"
+                loading="lazy"
+                src={media + "editorial/" + project.slug + "-1060.webp"}
+                srcSet={
+                  media +
+                  "editorial/" +
+                  project.slug +
+                  "-640.webp 640w, " +
+                  media +
+                  "editorial/" +
+                  project.slug +
+                  "-1060.webp 1060w"
+                }
+                sizes="(max-width: 800px) 92vw, 60vw"
+              />
+            )}
+          </div>
+          <div className="z90-description">
+            <div className="z90-arrows">
+              <button
+                type="button"
+                aria-label="Exemplo anterior"
+                onClick={() => choose((index + projects.length - 1) % projects.length)}
+              >
+                <ArrowLeft />
+              </button>
+              <button
+                type="button"
+                aria-label="Próximo exemplo"
+                onClick={() => choose((index + 1) % projects.length)}
+              >
+                <ArrowRight />
+              </button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3>{project.name}</h3>
+              <p>{project.copy}</p>
+            </div>
+            {index === 0 && !failed && (
+              <button className="z90-play" type="button" onClick={toggle}>
+                {playing ? <Pause size={17} /> : <Play size={17} fill="currentColor" />}
+                {playing ? "Pausar vídeo" : "Ver o site em movimento"}
+              </button>
+            )}
+            <a href={"/portfolio/" + project.slug} target="_blank" rel="noopener">
+              Abrir site em nova aba <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </div>
+        <noscript>
+          <a href="/portfolio">Ver todas as páginas do portfólio</a>
+        </noscript>
+      </div>
+    </section>
+  );
+}
+
+function FlashOffer() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const exit = useRef<HTMLDialogElement>(null);
+  const [started, setStarted] = useState(false);
+  const nativeAction = siteProfessionalNativeAction(Route.useSearch());
+  useEffect(() => {
+    if (started || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const began = performance.now();
+    function leave(event: MouseEvent) {
+      if (
+        event.clientY > 0 ||
+        event.relatedTarget ||
+        window.scrollY < 240 ||
+        performance.now() - began < 12000 ||
+        document.querySelector("dialog[open], .sp-consent > div") ||
+        !exit.current?.showModal
+      )
+        return;
+      document.removeEventListener("mouseleave", leave);
+      exit.current.showModal();
+    }
+    document.addEventListener("mouseleave", leave);
+    return () => document.removeEventListener("mouseleave", leave);
+  }, [started]);
+  function openRequest(event: FormEvent<HTMLFormElement>) {
+    if (!dialog.current?.showModal) return;
+    event.preventDefault();
+    exit.current?.close();
     setStarted(true);
     dialog.current.showModal();
   }
-  const action = (
-    <a className="sp-action" href={nativeAction} aria-haspopup="dialog" onClick={openRequest}>
-      QUERO UMA DAS 5 VAGAS <ArrowUpRight size={21} />
-    </a>
-  );
+  function action(label = "Quero minha amostra grátis") {
+    return (
+      <form method="post" action={nativeAction} onSubmit={openRequest} className="z90-request">
+        <input type="hidden" name="_wizard" value="1" />
+        <input type="hidden" name="offer" value="site-90-por-ano" />
+        <button type="submit" aria-haspopup="dialog">
+          {label}
+          <ArrowRight size={21} aria-hidden="true" />
+        </button>
+      </form>
+    );
+  }
   return (
     <>
       <div className="sp-consent">
         <ConsentBanner />
       </div>
-      <div className="sp99">
-        <header id="inicio" tabIndex={-1}>
-          <a className="sp-logo" href="/" aria-label="0WEB, página inicial">
-            <img
-              src="/images/site-profissional/0web-marca-240.webp"
-              srcSet="/images/site-profissional/0web-marca-240.webp 240w, /images/site-profissional/0web-marca.webp 450w"
-              sizes="(min-width: 740px) 210px, 125px"
-              alt="0WEB · Do zero ao digital"
-              width={450}
-              height={109}
-            />
-          </a>
-          <a href="#oferta">A oferta</a>
-          <a href="#duvidas">Dúvidas</a>
-          <a className="sp-nav-work" href="/portfolio">
-            Portfólio <ArrowUpRight size={16} />
-          </a>
+      <div className="z90" id="inicio">
+        <header className="z90-head">
+          <div className="z90-wrap">
+            <a href="/" aria-label="0WEB, página inicial">
+              <img src="/0web-logo.webp" width="900" height="277" alt="0WEB · Do zero ao digital" />
+            </a>
+            <nav aria-label="Navegação da oferta">
+              <a href="#exemplos">Exemplos</a>
+              <a href="#oferta">Como funciona</a>
+              <a href="#duvidas">Dúvidas</a>
+            </nav>
+            {action("Pedir amostra")}
+          </div>
         </header>
         <main>
-          <section className="sp-hero">
-            <div className="sp-copy">
-              <small>Oferta relâmpago · primeiros 5 até 30/12/2026</small>
-              <h1>
-                Seu site por <span>R$ 90 por ano.</span> <em>Só 5 vagas.</em>
-              </h1>
-              <div className="sp-pitch">
-                <p>
-                  Para os <strong>primeiros 5 que fecharem até 30/12/2026</strong>: site no
-                  portfólio da 0WEB por{" "}
-                  <strong>
-                    R$ 90<span>/ano</span>
-                  </strong>
-                  <span className="sp-comma">, </span>
-                  <b>só paga após aprovado. Nada antecipado.</b>
+          <section id="pedido" className="z90-hero" aria-labelledby="z90-title">
+            <div className="z90-orbit" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="z90-wrap">
+              <div className="z90-copy">
+                <p className="z90-flash">
+                  <Zap size={18} fill="currentColor" aria-hidden="true" />
+                  Oferta relâmpago
+                </p>
+                <h1 id="z90-title">
+                  Site profissional{" "}
+                  <span className="z90-price">
+                    <span>R$</span> 90<small>/ano</small>
+                  </span>
+                </h1>
+                <p className="z90-promise">Veja seu site antes de pagar.</p>
+                <p className="z90-explain">
+                  A amostra é grátis e sem compromisso. <strong>Você só paga se aprovar.</strong>
+                </p>
+                {action()}
+                <p className="z90-limit">
+                  Para os <strong>5 primeiros</strong> que fecharem até <strong>30/12/2026.</strong>
                 </p>
               </div>
-              <div className="sp-approval" aria-label="Condições da oferta">
-                <span>
-                  <Check size={16} aria-hidden="true" /> Amostra antes, sem custo
-                </span>
-                <span>
-                  <Check size={16} aria-hidden="true" /> Sem compromisso
-                </span>
-                <span>
-                  <Check size={16} aria-hidden="true" /> Só paga se aprovar
-                </span>
-              </div>
-              <div className="sp-entry" aria-labelledby="sp-entry-title">
-                <div className="sp-entry-head">
-                  <div>
-                    <span>COMECE AGORA · SEM PAGAR</span>
-                    <h2 id="sp-entry-title">Peça sua amostra grátis</h2>
-                  </div>
-                  <span className="sp-entry-step">01 / 06</span>
-                </div>
-                <ol className="sp-entry-flow" aria-label="Etapas do diagnóstico">
-                  <li aria-current="step">Nome</li>
-                  <li>Objetivo</li>
-                  <li>Negócio</li>
-                  <li>Cidade</li>
-                  <li>Prioridade</li>
-                  <li>Contato</li>
-                </ol>
-                <form method="post" action={nativeAction} onSubmit={startWithName}>
-                  <input type="hidden" name="_wizard" value="1" />
-                  <input type="hidden" name="offer" value="site-90-por-ano" />
-                  <label htmlFor="sp-intro-name">Como podemos chamar você?</label>
-                  <div className="sp-entry-fields">
-                    <input
-                      id="sp-intro-name"
-                      type="text"
-                      name="name"
-                      required
-                      minLength={2}
-                      maxLength={100}
-                      autoComplete="name"
-                      placeholder="Seu nome"
-                      value={introName}
-                      onChange={(e) => {
-                        e.target.setCustomValidity("");
-                        setIntroName(e.target.value);
-                      }}
+              <figure className="z90-visual">
+                <a
+                  className="z90-devices"
+                  href="/portfolio/gosto-de-verao"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Abrir o site Gosto de Verão em nova aba"
+                >
+                  <span className="z90-laptop">
+                    <img
+                      src={media + "desktop-880.webp"}
+                      srcSet={
+                        media +
+                        "desktop-360.webp 360w, " +
+                        media +
+                        "desktop-640.webp 640w, " +
+                        media +
+                        "desktop-880.webp 880w"
+                      }
+                      sizes="(max-width: 800px) 76vw, 47vw"
+                      width="880"
+                      height="564"
+                      fetchPriority="high"
+                      alt="Site da sorveteria Gosto de Verão no computador"
                     />
-                    <button className="sp-entry-button" type="submit" aria-haspopup="dialog">
-                      Continuar <ArrowRight size={18} />
-                    </button>
-                  </div>
-                </form>
-                <p>
-                  Sem compromisso. O contato é por escrito depois do diagnóstico — nenhum
-                  pagamento antes de você aprovar a amostra.
-                </p>
+                  </span>
+                  <span className="z90-phone">
+                    <img
+                      src={media + "mobile-256.webp"}
+                      width="256"
+                      height="554"
+                      alt="O mesmo site no celular"
+                    />
+                  </span>
+                </a>
+                <figcaption>
+                  <a href="#exemplos">
+                    Ver mais exemplos <ChevronDown size={17} aria-hidden="true" />
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <Showcase />
+          <section id="oferta" className="z90-process" aria-labelledby="z90-how">
+            <div className="z90-wrap">
+              <div>
+                <h2 id="z90-how">
+                  Primeiro, você vê.
+                  <br />
+                  <em>Depois, decide.</em>
+                </h2>
+                <ol>
+                  <li>
+                    <h3>Conte o que precisa</h3>
+                    <p>
+                      Escolha seu objetivo, ramo, cidade e prioridade. Deixe seu contato no final.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Veja a amostra grátis</h3>
+                    <p>
+                      A 0WEB confirma os detalhes por escrito e prepara uma prévia para você
+                      avaliar.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Aprove se gostar</h3>
+                    <p>Se aprovar, você paga R$ 90 pelo ano. Se não aprovar, não paga nada.</p>
+                  </li>
+                </ol>
+              </div>
+              <div className="z90-terms">
+                <h3>O que está incluído</h3>
+                <ul>
+                  <li>
+                    <Check />
+                    <span>
+                      <b>Site profissional no portfólio 0WEB</b>Com hospedagem inclusa, sem domínio
+                      próprio. O endereço segue este formato <code>0web.com.br/portfolio/xxxx</code>
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <b>Uma atualização por mês</b>Você pode pedir qualquer alteração. A
+                      atualização não acumula para o mês seguinte.
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <b>Amostra sem compromisso</b>Nenhum pagamento antecipado.
+                    </span>
+                  </li>
+                </ul>
+                {action()}
               </div>
             </div>
           </section>
-          <section className="sp-competitive" id="oferta" aria-labelledby="sp-offer-title">
-            <h2 id="sp-offer-title">O que está incluso nos R$ 90 por ano</h2>
-            <ul>
-              <li>
-                <Check size={18} aria-hidden="true" /> Site dentro do portfólio da 0WEB
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Hospedagem inclusa, como portfólio
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> 1 atualização por mês
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Amostra antes, sem custo nem compromisso
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Só paga após aprovado — nada antecipado
-              </li>
-            </ul>
-            <p>
-              Sem direito a domínio nesta oferta. Condição somente para os primeiros 5 que
-              fecharem até 30/12/2026.
-            </p>
-            {action}
-          </section>
-          <section id="duvidas" className="sp-split">
+          <section id="duvidas" className="z90-wrap z90-faq" aria-labelledby="z90-questions">
             <div>
-              <small>Perguntas frequentes</small>
-              <h2>Dúvidas sobre a oferta</h2>
+              <h2 id="z90-questions">
+                Dúvidas sobre <em>a oferta</em>
+              </h2>
+              <a href="/portfolio">
+                Conhecer o portfólio <ArrowUpRight size={19} />
+              </a>
             </div>
             <div>
               {faq.map(([q, a]) => (
-                <details key={q} open>
+                <details key={q}>
                   <summary>
                     {q}
-                    <Plus size={19} />
+                    <Plus aria-hidden="true" size={22} />
                   </summary>
                   <p>{a}</p>
                 </details>
               ))}
             </div>
           </section>
-          <section className="sp-final">
-            <h2>
-              Cinco vagas. <em>Até 30/12/2026.</em>
-            </h2>
-            <p>
-              Veja a amostra sem custo e sem compromisso. Se aprovar, são R$ 90 por ano — nada
-              antes disso.
-            </p>
-            {action}
-            <p className="sp-final-note">Diagnóstico gratuito · contato por escrito após o funil</p>
+          <section className="z90-end">
+            <div className="z90-wrap">
+              <h2>
+                Quer ver como ficaria <em>o seu site?</em>
+              </h2>
+              <p>R$ 90 por ano para os 5 primeiros que fecharem até 30/12/2026.</p>
+              {action()}
+              <p>Sem compromisso. Só paga se aprovar.</p>
+            </div>
           </section>
         </main>
+        <footer className="z90-wrap">
+          <a href="/">0web.com.br</a>
+          <a href="/politica-privacidade">Privacidade</a>
+          <a href="#inicio">Voltar ao topo ↑</a>
+        </footer>
+        <dialog className="z90-exit" ref={exit} aria-labelledby="z90-leaving">
+          <button type="button" onClick={() => exit.current?.close()} aria-label="Fechar convite">
+            <X />
+          </button>
+          <img src={media + "loja-460.webp"} width="460" height="596" alt="" loading="lazy" />
+          <div>
+            <h2 id="z90-leaving">Quer ver antes de decidir?</h2>
+            <p>Peça uma amostra grátis, sem compromisso. Só pague os R$ 90 pelo ano se aprovar.</p>
+            {action("Pedir amostra grátis")}
+            <button type="button" onClick={() => exit.current?.close()}>
+              Continuar na página
+            </button>
+          </div>
+        </dialog>
+      </div>
+      <div className="sp99 z90-quiz">
         <dialog ref={dialog} className="sp-dialog" aria-labelledby="sp-dialog-title">
           <button
             type="button"
@@ -339,7 +554,7 @@ function FlashOffer() {
                 </h2>
               }
             >
-              <SiteQuiz action={nativeAction} initialName={quizName} offer="site-90-por-ano" />
+              <SiteQuiz action={nativeAction} offer="site-90-por-ano" />
             </Suspense>
           )}
         </dialog>
