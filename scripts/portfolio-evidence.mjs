@@ -118,6 +118,37 @@ export function validateEvidence(slug, entry, now = Date.now(), hash = localHash
       last = at;
     }
   } else check(documentedAbsence(ig), "SOCIAL_LATEST_6_NOT_RESEARCHED");
+  if (entry.facebook?.status === "VERIFIED") {
+    const fb = entry.facebook;
+    check(
+      /^https:\/\/www\.facebook\.com\/[a-z0-9._-]+\/$/i.test(fb.officialProfileUrl),
+      "FACEBOOK_PROFILE_INVALID",
+    );
+    check(fresh(fb.collectedAt, 7), "FACEBOOK_FEED_STALE");
+    const posts = fb.posts ?? [];
+    check(
+      posts.length === 6 || (posts.length < 6 && explanation(fb.reason)),
+      "FACEBOOK_FEED_INCOMPLETE",
+    );
+    const links = new Set();
+    const images = new Set();
+    let last = Date.parse(fb.collectedAt);
+    for (const p of posts) {
+      const at = Date.parse(p.publishedAt);
+      check(at <= last, "FACEBOOK_ORDER_INVALID");
+      last = at;
+      check(
+        /^https:\/\/www\.facebook\.com\/(photo\/\?fbid=\d+|[a-z0-9._-]+\/posts\/[a-z0-9_-]+\/?|reel\/\d+\/?)$/i.test(
+          p.permalink,
+        ) && !links.has(p.permalink),
+        "FACEBOOK_PERMALINK_INVALID",
+      );
+      links.add(p.permalink);
+      const digest = hash(p.mediaUrl);
+      check(digest && !images.has(digest) && p.captionSummary?.trim(), "FACEBOOK_MEDIA_INVALID");
+      images.add(digest);
+    }
+  }
   if (google?.status === "VERIFIED") {
     check(
       google.placeId &&

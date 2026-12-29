@@ -54,7 +54,7 @@ crítica ou outro elemento fixo.
 ## 6. Frequência e QA determinístico — decisão de 11/12/2026
 
 - Widget institucional fixo, independente do atendimento do cliente, permite reabrir popup a qualquer momento.
-- Popup abre automaticamente e permanece até fechamento manual; não fecha por timer, scroll ou rodapé. Fechamento voluntário não obriga nova abertura automática. Ao suspender por diálogo/funil, restaurar o estado anterior ao fechar.
+- Popup abre automaticamente e permanece até fechamento manual; não fecha por timer, scroll ou rodapé. Cada entrada, recarga ou retorno pelo histórico inicia nova leitura e permite exatamente uma abertura automática. Fechar impede novas aberturas automáticas só nessa leitura. Mudar de aba, rolar ou atualizar a configuração não inicia outra leitura. A trava de sessão de outros canais não se aplica aos portfólios. Ao suspender por diálogo/funil, restaurar o estado anterior ao fechar.
 - Master e titular Ouro podem desativar widget/popup por configuração explícita, autorizada no servidor e isolada por cliente. Default ligado em todos os planos. Copiar, compartilhar e crédito continuam universais.
 - Preview privado pode ter controle específico; URL pública canônica não deve perder recursos por query arbitrária.
 - QA deve observar comportamento normal, não apenas gatilho acelerado; validar fechamento manual, reabertura, scroll e suspensão/restauração. Cota de sessão não pode impedir reabertura. Implementação atual ainda precisa ser ajustada.

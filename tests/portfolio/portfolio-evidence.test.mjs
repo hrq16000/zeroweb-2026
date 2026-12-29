@@ -56,3 +56,13 @@ test("ativa na estreia e revisão dos clientes públicos, sem reabrir os demais"
   ).toEqual(["um"]);
   expect(affectedProjects(live, live, [], ["src/shared.tsx"])).toEqual([]);
 });
+
+test("ALARMAM tem duas redes e seis fotos diferentes do Facebook com destino próprio", () => {
+  expect(sample.facebook.posts).toHaveLength(6);
+  const fixture = structuredClone(sample);
+  fixture.facebook.posts[2] = fixture.facebook.posts[0];
+  expect(validate(fixture)).toContain("FACEBOOK_PERMALINK_INVALID");
+  expect(validate(fixture)).toContain("FACEBOOK_MEDIA_INVALID");
+  fixture.facebook.posts.pop();
+  expect(validate(fixture)).toContain("FACEBOOK_FEED_INCOMPLETE");
+});

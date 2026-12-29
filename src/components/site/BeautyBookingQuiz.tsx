@@ -253,7 +253,11 @@ export function BeautyBookingQuiz({
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      // Todos os caminhos de saída devolvem a apresentação institucional à página.
+      window.dispatchEvent(new CustomEvent("0web:portfolio-funnel-close"));
+    };
   }, [open]);
 
   const funnelContext = { location: "portfolio_cta_quiz", studio_name: studioName, recipient_name: recipientName, page_type: "portfolio_client", client_key: clientKey };
