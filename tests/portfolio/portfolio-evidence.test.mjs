@@ -66,3 +66,15 @@ test("ALARMAM tem duas redes e seis fotos diferentes do Facebook com destino prÃ
   fixture.facebook.posts.pop();
   expect(validate(fixture)).toContain("FACEBOOK_FEED_INCOMPLETE");
 });
+
+test("Facebook exige id do permalink e provenance do perfil oficial", () => {
+  const semProvenance = structuredClone(sample);
+  delete semProvenance.facebook.posts[0].provenance;
+  expect(validate(semProvenance)).toContain("FACEBOOK_POST_ORIGIN_UNVERIFIED");
+  const idDivergente = structuredClone(sample);
+  idDivergente.facebook.posts[0].id = "0000000000000000";
+  expect(validate(idDivergente)).toContain("FACEBOOK_POST_ID_INVALID");
+  const semId = structuredClone(sample);
+  delete semId.facebook.posts[1].id;
+  expect(validate(semId)).toContain("FACEBOOK_POST_ID_INVALID");
+});

@@ -132,6 +132,7 @@ export function validateEvidence(slug, entry, now = Date.now(), hash = localHash
     );
     const links = new Set();
     const images = new Set();
+    const postIds = new Set();
     let last = Date.parse(fb.collectedAt);
     for (const p of posts) {
       const at = Date.parse(p.publishedAt);
@@ -144,6 +145,16 @@ export function validateEvidence(slug, entry, now = Date.now(), hash = localHash
         "FACEBOOK_PERMALINK_INVALID",
       );
       links.add(p.permalink);
+      const postId =
+        /photo\/\?fbid=(\d+)/.exec(p.permalink ?? "")?.[1] ??
+        /\/posts\/([a-z0-9_-]+)\/?$/i.exec(p.permalink ?? "")?.[1] ??
+        /\/reel\/(\d+)\/?$/.exec(p.permalink ?? "")?.[1];
+      check(
+        Boolean(postId) && p.id === postId && !postIds.has(p.id),
+        "FACEBOOK_POST_ID_INVALID",
+      );
+      postIds.add(p.id);
+      check(p.provenance === fb.officialProfileUrl, "FACEBOOK_POST_ORIGIN_UNVERIFIED");
       const digest = hash(p.mediaUrl);
       check(digest && !images.has(digest) && p.captionSummary?.trim(), "FACEBOOK_MEDIA_INVALID");
       images.add(digest);

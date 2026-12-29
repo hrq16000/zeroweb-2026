@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Facebook, Instagram, Play, Star } from "lucide-react";
 import evidence from "@/config/portfolio-evidence/alarmam.json";
 
 const { instagram, facebook, google } = evidence;
@@ -57,7 +57,12 @@ function SocialRail({ network }: { network: "Instagram" | "Facebook" }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {isFacebook ? "Facebook · @alarmam24horas" : "@alarmam24horas"}{" "}
+            {isFacebook ? (
+              <Facebook size={17} aria-hidden="true" />
+            ) : (
+              <Instagram size={17} aria-hidden="true" />
+            )}
+            {isFacebook ? "Facebook · @alarmam24horas" : "Instagram · @alarmam24horas"}{" "}
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <h2 id={titleId}>ALARMAM no {network}</h2>
@@ -96,7 +101,7 @@ function SocialRail({ network }: { network: "Instagram" | "Facebook" }) {
                   width={post.width}
                   height={post.height}
                   src={post.mediaUrl}
-                  alt=""
+                  alt={`Publicação da ALARMAM no ${network}: ${post.captionSummary}`}
                 />
               </div>
               <div className="shot-caption">
@@ -136,8 +141,27 @@ export function Reviews() {
             <h2 id="avaliacoes">Avaliações no Google</h2>
           </div>
           <div className="rating">
-            <Star fill="currentColor" size={32} aria-hidden="true" />
             <strong>{google.rating.toLocaleString("pt-BR")}</strong>
+            <span
+              className="rating-stars"
+              role="img"
+              aria-label={`Nota ${google.rating.toLocaleString("pt-BR")} de 5`}
+            >
+              <span className="rating-stars-base" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={22} />
+                ))}
+              </span>
+              <span
+                className="rating-stars-fill"
+                style={{ width: `${(google.rating / 5) * 100}%` }}
+                aria-hidden="true"
+              >
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={22} fill="currentColor" />
+                ))}
+              </span>
+            </span>
             <span>de 5 em {google.reviewCount} avaliações</span>
           </div>
         </div>

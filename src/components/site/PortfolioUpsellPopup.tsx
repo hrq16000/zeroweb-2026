@@ -363,14 +363,18 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
               setVisible(true);
               track("popup_view", { ...trackingBase, trigger: "widget" });
             }}
-            className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group fixed left-0 top-1/2 z-40 flex h-[96px] w-11 -translate-y-1/2 items-stretch text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span
-              className="text-[8px] font-black tracking-[.08em]"
-              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-            >
-              0WEB
+            {/* Alvo de toque de 44px; a aba visual fica estreita para não
+                cobrir o conteúdo no mobile (margem lateral de ~29px). */}
+            <span className="flex w-7 flex-col items-center justify-center gap-1.5 rounded-r-xl border border-l-0 border-primary/40 bg-background/95 py-2 shadow-xl backdrop-blur transition-[width] group-hover:w-9">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span
+                className="text-[10px] font-black tracking-[.12em]"
+                style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+              >
+                0WEB
+              </span>
             </span>
           </button>
         ) : null}
@@ -388,7 +392,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
           aria-modal="false"
           aria-labelledby="portfolio-upsell-title"
           aria-describedby="portfolio-upsell-desc"
-          className="pointer-events-auto relative mx-auto max-h-[calc(100dvh-17rem)] sm:max-h-[calc(100dvh-9rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card/95 backdrop-blur-md shadow-2xl p-4 sm:p-5 motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-300"
+          className="pointer-events-auto relative mx-auto max-h-[calc(100dvh-17rem)] sm:max-h-[calc(100dvh-9rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card/95 backdrop-blur-md shadow-2xl p-4 sm:p-5 motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-300"
         >
           <button
             type="button"
