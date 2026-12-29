@@ -18,10 +18,11 @@ declare global {
   }
 }
 
-function adConsentGranted(): boolean {
+/** True only when the visitor explicitly rejected ad storage in the banner. */
+function adConsentDenied(): boolean {
   try {
     const c = JSON.parse(localStorage.getItem("0web_consent_v1") || "null");
-    return !!c && c.decided && c.ad_storage === "granted";
+    return !!c && c.decided && c.ad_storage === "denied";
   } catch {
     return false;
   }
@@ -101,15 +102,17 @@ export function AnalyticsBootstrap() {
         loaded.ga4 = ga4;
       }
 
-      // Meta Pixel (direct fbq, env-parametrized, off without a valid ID).
-      // Loads only after ad consent; the "0web:consent" listener below
-      // re-runs load() when consent is granted during the visit, and the
-      // fbq stub queues init/PageView ahead of any later Lead from the Quiz.
+      // Meta Pixel (direct fbq, env-parametrized with the real 0WEB dataset
+      // as fallback in site-config). PageView fires on the visit so campaign
+      // delivery/remarketing can measure from the first landing; an explicit
+      // banner rejection revokes fbq consent and stops further events, and
+      // the "0web:consent" listener re-runs load() on any consent change.
+      // The fbq stub queues init/PageView ahead of any later Lead.
       const metaPixelId = getMetaPixelId();
       if (metaPixelId) {
         if (loaded.metaPixel === metaPixelId) {
-          window.fbq?.("consent", adConsentGranted() ? "grant" : "revoke");
-        } else if (adConsentGranted()) {
+          window.fbq?.("consent", adConsentDenied() ? "revoke" : "grant");
+        } else if (!adConsentDenied()) {
           type Fbq = ((...args: unknown[]) => void) & {
             queue?: unknown[][];
             loaded?: boolean;
