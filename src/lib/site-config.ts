@@ -2,13 +2,16 @@
 // GA4/GTM IDs default to placeholders here and can be overridden at runtime
 // from the admin painel — values persist in localStorage and the analytics
 // scripts are injected client-side by <AnalyticsBootstrap/>.
-// The Meta Pixel ID comes only from the build-time env var below: empty or
-// invalid means the pixel stays off (no placeholder ID is ever loaded).
+// The Meta Pixel ID comes from the build-time env var below, falling back to
+// the real 0WEB dataset ID (a public identifier, not a secret). The live
+// site is built by Lovable/Cloudflare, not Vercel, so an env var set only in
+// Vercel never reaches the production bundle — the fallback keeps PageView/
+// Lead firing there. Set VITE_META_PIXEL_ID to override.
 
 export const SITE = {
   GA4_ID: import.meta.env.VITE_GA4_ID || "G-XXXXXXXXXX",
   GTM_ID: import.meta.env.VITE_GTM_ID || "GTM-XXXXXXX",
-  META_PIXEL_ID: import.meta.env.VITE_META_PIXEL_ID || "",
+  META_PIXEL_ID: import.meta.env.VITE_META_PIXEL_ID || "1154892290642859",
   domain: "0web.com.br",
   origin: "https://0web.com.br",
 };
