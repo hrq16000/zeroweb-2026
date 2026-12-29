@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Star } from "lucide-react";
 import evidence from "@/config/portfolio-evidence/alarmam.json";
 
-const { instagram, google } = evidence;
+const { instagram, facebook, google } = evidence;
 const date = new Intl.DateTimeFormat("pt-BR", {
   day: "numeric",
   month: "short",
@@ -11,6 +11,19 @@ const date = new Intl.DateTimeFormat("pt-BR", {
 });
 
 export function Posts() {
+  return (
+    <>
+      <SocialRail network="Instagram" />
+      <SocialRail network="Facebook" />
+    </>
+  );
+}
+
+function SocialRail({ network }: { network: "Instagram" | "Facebook" }) {
+  const isFacebook = network === "Facebook";
+  const feed = isFacebook ? facebook : instagram;
+  const listId = isFacebook ? "facebook-posts" : "posts";
+  const titleId = isFacebook ? "facebook-titulo" : "publicacoes";
   const rail = useRef<HTMLOListElement>(null);
   function move(direction: number) {
     const list = rail.current;
@@ -35,41 +48,46 @@ export function Posts() {
     });
   }
   return (
-    <section className="wrap posts" aria-labelledby="publicacoes">
+    <section id={network.toLowerCase()} className="wrap posts" aria-labelledby={titleId}>
       <div className="posts-top">
         <div>
           <a
-            href={instagram.officialProfileUrl}
+            href={feed.officialProfileUrl}
             className="tag"
             target="_blank"
             rel="noopener noreferrer"
           >
-            @alarmam24horas <ArrowUpRight size={17} aria-hidden="true" />
+            {isFacebook ? "Facebook · @alarmam24horas" : "@alarmam24horas"}{" "}
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <h2 id="publicacoes">ALARMAM no Instagram</h2>
+          <h2 id={titleId}>ALARMAM no {network}</h2>
         </div>
         <div className="rail-controls">
           <button
             type="button"
-            aria-label="Publicação anterior"
-            aria-controls="posts"
+            aria-label={isFacebook ? "Anterior no Facebook" : "Publicação anterior"}
+            aria-controls={listId}
             onClick={() => move(-1)}
           >
             <ArrowLeft aria-hidden="true" />
           </button>
           <button
             type="button"
-            aria-label="Próxima publicação"
-            aria-controls="posts"
+            aria-label={isFacebook ? "Próxima no Facebook" : "Próxima publicação"}
+            aria-controls={listId}
             onClick={() => move(1)}
           >
             <ArrowRight aria-hidden="true" />
           </button>
         </div>
       </div>
-      <ol id="posts" ref={rail} aria-label="Publicações da ALARMAM em ordem de data">
-        {instagram.posts.map((post) => (
-          <li key={post.shortcode} className={post.mediaType === "REEL" ? "reel" : undefined}>
+      <ol
+        id={listId}
+        ref={rail}
+        aria-label={`Publicações da ALARMAM no ${network} em ordem de data`}
+      >
+        {feed.posts.map((post) => (
+          <li key={post.permalink} className={post.mediaType === "REEL" ? "reel" : undefined}>
             <a href={post.permalink} target="_blank" rel="noopener noreferrer">
               <div className="shot">
                 <img
@@ -83,7 +101,13 @@ export function Posts() {
               </div>
               <div className="shot-caption">
                 <span>
-                  <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
+                  <time dateTime={post.publishedAt}>
+                    {date.format(
+                      new Date(
+                        isFacebook ? post.publishedAt + "T12:00:00-03:00" : post.publishedAt,
+                      ),
+                    )}
+                  </time>
                   {post.mediaType === "REEL" && (
                     <span className="video-label">
                       <Play fill="currentColor" size={13} aria-hidden="true" /> Reel

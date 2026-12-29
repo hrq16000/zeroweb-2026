@@ -4,7 +4,7 @@
 
 Repositório hrq16000/zeroweb-2026. Base da inspeção `32d4593f3b55ec7c5715e4b48a98df9913c0296c`. Branch `fix/alarmam-facebook-e-popup-20261228`. Conferir a main atual antes de integrar. Página [ALARMAM](https://0web.com.br/portfolio/alarmam). As PRs #754, #756 e #757 já foram incorporadas. Preservar escudo, animações, régua, funil, GEO, widget, seis posts do Instagram, Google Maps, SEO, catálogo e sitemap. Nenhum número clicável ou envio de lead em teste.
 
-**Estado da R4 — pesquisa e reprodução concluídas. Implementação, testes da correção e publicação pendentes.** Este registro não muda a produção.
+**Registro da retomada.** A implementação e os resultados de validação são acompanhados no [PR #759](https://github.com/hrq16000/zeroweb-2026/pull/759).
 
 ## Decisão explícita do operador
 
@@ -35,4 +35,3 @@ Fotos originais preservadas na pasta deste protocolo em ordem de 1 a 6. Confirma
 2. Testar sem parâmetro de QA em primeira entrada, fechar, aguardar e rolar, recarregar, sair e voltar, alternar clientes, aba oculta e retorno, widget e suspensão pelo funil. Validar uma única instância e ausência no preview interno. Cobrir ALARMAM e outros portfólios nativos e dinâmicos.
 3. Verificar seis fotos e seis links do Facebook, seis do Instagram, avaliações e funil sem envio. Revisar 360, 390, 768 e 1440 px. Verificar typecheck, lint, testes, build, SSR, catálogo e sitemap. Registrar falhas com evidência.
 4. GitHub primeiro. Continuar na branch, atualizar o PR, merge normal após validação e verificar o domínio efetivo após publicação. Sem banco, SQL, force push, alteração de DNS, Lovable Max ou mensagens pagas. Registrar SHA, links, testes e pendências. Não declarar publicado por merge ou prévia.
-

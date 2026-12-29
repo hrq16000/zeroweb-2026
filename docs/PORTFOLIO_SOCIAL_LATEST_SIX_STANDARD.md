@@ -164,3 +164,7 @@ node scripts/ci-with-prod-preview.mjs -- node scripts/qa-portfolio-evidence.mjs 
 ```
 
 Substituir o perfil e o slug pelo cliente em revisão. Usar o último comando após o build de produção. Se o embed público mudar ou estiver inacessível, conferir a origem manualmente e registrar as limitações. A comparação do embed não usa login e não substitui a revisão de fixados. A checagem local das evidências cobre publicações, rotas, componentes conhecidos, mídia e dados editoriais alterados. Para outros caminhos, executar a validação explícita do slug. O teste de navegador sem JavaScript lê o HTML, abre as perguntas e decodifica as imagens. Nenhum teste envia leads.
+
+### Conferência do Facebook
+
+Quando houver página pública, conferir também a linha do tempo e as fotos do perfil. O componente incorporado pode mostrar menos itens que a página original. Registrar o perfil, a data de coleta e os seis links individuais com fotos, datas e resumos em `facebook` no arquivo de evidências. Se a fonte oferecer menos itens verificáveis, documentar a limitação em `reason`. Preservar os destinos de cada rede mesmo quando uma campanha aparece em ambas. Conferir o carrossel, as imagens e os links no HTML sem JavaScript.

@@ -61,7 +61,11 @@ export const Route = createFileRoute("/portfolio/alarmam")({
             "@id": business,
             name: "ALARMAM Monitoramento",
             logo: "https://0web.com.br" + evidence.brand.asset,
-            sameAs: [evidence.instagram.officialProfileUrl, evidence.google.mapsUrl],
+            sameAs: [
+              evidence.instagram.officialProfileUrl,
+              evidence.facebook.officialProfileUrl,
+              evidence.google.mapsUrl,
+            ],
             areaServed: projeto.regioes.valor,
           },
           ...projeto.servicos.map(({ valor: [name, description] }) => ({

@@ -7,7 +7,7 @@
  *  - aparece tanto em visita normal quanto em ambiente com `?preview=1`
  *    (parâmetro genérico não pode silenciar overlays da hospedagem);
  *  - continua silenciado no preview interno (`?0web_preview=1`);
- *  - dispara uma única vez por sessão;
+ *  - dispara uma vez por entrada ou recarga e respeita o fechamento durante a leitura;
  *  - captura screenshot do card para verificação visual.
  *
  * Uso: node scripts/playwright-portfolio-popup.mjs
@@ -20,13 +20,25 @@ const baseUrl = process.env.E2E_BASE_URL || "http://localhost:8080";
 const shotDir = resolve(process.cwd(), "seo-reports/popup-shots");
 mkdirSync(shotDir, { recursive: true });
 
-const clients = JSON.parse(readFileSync(resolve(process.cwd(), "src/config/portfolio-clients.json"), "utf8"));
+const clients = JSON.parse(
+  readFileSync(resolve(process.cwd(), "src/config/portfolio-clients.json"), "utf8"),
+);
 // `POPUP_SLUGS=a,b` limita a execução (auditoria pontual); vazio = todos.
 const only = (process.env.POPUP_SLUGS || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
-const slugs = clients.map((c) => c.slug).filter((s) => only.length === 0 || only.includes(s));
+const native = JSON.parse(
+  readFileSync(resolve(process.cwd(), "src/config/portfolio-catalog-standalone.json"), "utf8"),
+);
+const projects = new Set([
+  ...clients.map((c) => c.slug),
+  ...native.filter((c) => c.live === true && c.indexable === true).map((c) => c.slug),
+]);
+const slugs = [...projects].filter((s) => only.length === 0 || only.includes(s));
+const missing = only.filter((slug) => !projects.has(slug));
+if (!slugs.length || missing.length)
+  throw Error("Escopo de pop-up inválido: " + missing.join(", "));
 
 const bundled = chromium.executablePath();
 const root = "/opt/ms-playwright";
@@ -50,7 +62,7 @@ async function getBrowser() {
   browserLaunch = chromium
     .launch({
       headless: true,
-      executablePath: existsSync(bundled) ? bundled : installed,
+      executablePath: process.env.CHROME_PATH || (existsSync(bundled) ? bundled : installed),
     })
     .then((instance) => {
       browser = instance;
@@ -96,9 +108,7 @@ async function installTimerAcceleration(page) {
       const nativeSetTimeout = window.setTimeout.bind(window);
       window.setTimeout = (handler, timeout, ...args) => {
         const delay =
-          typeof timeout === "number" && timeout >= floorMs
-            ? Math.min(timeout, capMs)
-            : timeout;
+          typeof timeout === "number" && timeout >= floorMs ? Math.min(timeout, capMs) : timeout;
         return nativeSetTimeout(handler, delay, ...args);
       };
     },
@@ -138,11 +148,36 @@ async function checkSlug(slug) {
     await page
       .locator('[data-testid="portfolio-upsell"]')
       .screenshot({ path: join(shotDir, `${slug}.png`) });
-    // Uma vez por sessão: recarregar não pode exibir de novo.
+    const popup = page.getByTestId("portfolio-upsell");
+    if (slug === "alarmam") {
+      // Nenhum dado preenchido ou enviado durante o teste.
+      await page.locator('button[data-funnel-client="alarmam"]:visible').first().click();
+      const quiz = page.locator('[aria-labelledby="portfolio-cta-quiz-title"]');
+      await quiz.waitFor({ state: "visible", timeout: APPEAR_WAIT_MS });
+      if (await popup.isVisible()) local.push("Pop-up concorrendo com o questionário");
+      await quiz.getByRole("button", { name: "Fechar mini questionário" }).click();
+      await popup.waitFor({ state: "visible", timeout: APPEAR_WAIT_MS });
+    }
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+    if (!(await popup.isVisible())) local.push(`${slug}: o rodapé fechou o pop-up`);
+    else {
+      await popup.locator("button").first().click();
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await page.waitForTimeout(REAPPEAR_WAIT_MS);
+      if (await popup.count()) local.push(`${slug}: repetição na mesma leitura`);
+    }
     await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(REAPPEAR_WAIT_MS);
-    const again = await page.locator('[data-testid="portfolio-upsell"]').count();
-    if (again !== 0) local.push(`/portfolio/${slug}: pop-up reapareceu na mesma sessão`);
+    await popup
+      .first()
+      .waitFor({ state: "visible", timeout: APPEAR_WAIT_MS })
+      .catch(() => {});
+    if ((await popup.count()) !== 1 || !(await popup.first().isVisible()))
+      local.push(`${slug}: esperado um pop-up visível após recarga`);
   }
   await context.close();
 
@@ -154,7 +189,10 @@ async function checkSlug(slug) {
   await previewRun.context.close();
 
   // Preview interno da 0WEB continua silencioso.
-  const internal = await countPopups(`${url}?0web_preview=1`, { expect: 0, waitMs: SILENT_WAIT_MS });
+  const internal = await countPopups(`${url}?0web_preview=1`, {
+    expect: 0,
+    waitMs: SILENT_WAIT_MS,
+  });
   if (internal.count !== 0) {
     local.push(`/portfolio/${slug}?0web_preview=1: overlay deveria estar silenciado`);
   }

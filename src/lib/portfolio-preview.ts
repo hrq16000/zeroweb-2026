@@ -8,7 +8,9 @@
  */
 const SUPPRESS_PARAMS = ["0web_preview", "0web_overlays_off"] as const;
 
-export function isPortfolioPreviewMode(search = typeof window === "undefined" ? "" : window.location.search): boolean {
+export function isPortfolioPreviewMode(
+  search = typeof window === "undefined" ? "" : window.location.search,
+): boolean {
   const query = search.startsWith("?") ? search.slice(1) : search;
   const params = new URLSearchParams(query);
   return SUPPRESS_PARAMS.some((key) => params.get(key) === "1");
@@ -42,11 +44,10 @@ export function shouldSuppressPortfolioHostOverlays(): boolean {
 /**
  * QA determinístico da camada institucional 0WEB (PLATFORM_0WEB_LAYER).
  *
- * `?force_0web_popup_qa=1` (ou `window.FORCE_0WEB_POPUP_QA = true`) ignora
- * APENAS a regra de frequência e antecipa o gatilho, para que o gate possa
+ * `?force_0web_popup_qa=1` (ou `window.FORCE_0WEB_POPUP_QA = true`) antecipa o gatilho, para que o gate possa
  * observar MOUNTED → TRIGGERED → VISIBLE → DISMISSIBLE em navegador.
  * Não altera nada para o visitante real: sem o parâmetro, o comportamento,
- * o cooldown e a cota por sessão permanecem exatamente os mesmos.
+ * os intervalos e a frequência por entrada permanecem os mesmos.
  */
 export function isPortfolioPopupQaMode(): boolean {
   if (typeof window === "undefined") return false;

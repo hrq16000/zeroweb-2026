@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { X, Sparkles, CheckCircle2 } from "lucide-react";
 import { PortfolioHostLeadDialog } from "@/components/site/PortfolioHostLeadDialog";
 import { subscribeScroll } from "@/lib/scroll-bus";
 import { trackEvent, trackConversion } from "@/lib/analytics";
-import { isPortfolioPopupQaMode, shouldSuppressPortfolioHostOverlays } from "@/lib/portfolio-preview";
 import {
-  portfolioSlugFromPath,
-  resolvePortfolioUpsellConfig,
-} from "@/lib/portfolio-upsell-config";
+  isPortfolioPopupQaMode,
+  shouldSuppressPortfolioHostOverlays,
+} from "@/lib/portfolio-preview";
+import { portfolioSlugFromPath, resolvePortfolioUpsellConfig } from "@/lib/portfolio-upsell-config";
 
 // v3: sessões marcadas pela pré-visualização embutida da vitrine (que agora
 // não exibe nem marca nada) não podem silenciar a visita real.
@@ -30,11 +31,10 @@ const instanceGuard: { owners: Set<string> } = ((globalThis as Record<string, un
   "__0webPortfolioUpsellGuard"
 ] ??= { owners: new Set<string>() }) as { owners: Set<string> };
 
-
 /**
  * Pop-up de captação exibido nas páginas de portfólio.
  * Regras de UX:
- *  - dispara UMA única vez por sessão (10s de leitura, 90% de scroll ou
+ *  - dispara uma vez por entrada no portfólio (10s de leitura, 90% de scroll ou
  *    fallback de 25s quando a página não é rolável);
  *  - o container é pointer-events-none: só o card captura cliques, o conteúdo
  *    da página continua clicável no mobile;
@@ -50,16 +50,18 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   const triggerRef = useRef<Trigger>("timer");
   const funnelActiveRef = useRef(false);
   const fireRef = useRef<((trigger: Trigger) => void) | null>(null);
-  
 
-  const routePath = typeof window === "undefined" ? "/portfolio" : window.location.pathname;
+  const routePath = useRouterState({ select: (state) => state.location.pathname });
+  const portfolio = routePath.startsWith("/portfolio/");
+  const [restoration, setRestoration] = useState(0);
+  const [suspended, setSuspended] = useState(false);
   const slug = useMemo(() => portfolioSlugFromPath(routePath), [routePath]);
   const baseCfg = useMemo(() => resolvePortfolioUpsellConfig(slug), [slug]);
   const [cfg, setCfg] = useState(baseCfg);
   const [widgetReady, setWidgetReady] = useState(false);
   const telemetryRef = useRef({ sampleRate: 1, simulationEnabled: false });
-  // Chave por projeto: a casca e a página do cliente compartilham o mesmo
-  // estado "já exibido", e cada projeto novo volta a exibir uma vez.
+  // Fora das páginas de cliente, preservar a frequência administrada por sessão.
+  const limitToSession = !portfolio && cfg.display.oncePerSession;
   const storageKey = `${STORAGE_KEY}:${slug || pageName}`;
 
   // O widget lateral permanece disponível para reabrir a apresentação da 0WEB
@@ -69,12 +71,26 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     setWidgetReady(!shouldSuppressPortfolioHostOverlays());
   }, []);
 
+  useEffect(() => {
+    if (!portfolio) return;
+    // Uma restauração pelo histórico pode reutilizar o documento inteiro.
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setRestoration((n) => n + 1);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, [portfolio]);
 
   useEffect(() => {
     firedRef.current = false;
     setVisible(false);
+  }, [routePath, restoration]);
+
+  useEffect(() => {
     setFunnelOpen(false);
-  }, [slug]);
+    funnelActiveRef.current = false;
+    setSuspended(false);
+  }, [routePath]);
 
   // Override em runtime vindo do painel administrativo (sem deploy).
   useEffect(() => {
@@ -108,19 +124,22 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
    * Envio de evento respeitando amostragem e modo simulação por slug.
    * Em staging a taxa reduz o volume; eventos simulados ficam marcados.
    */
-  const track = useCallback((name: string, payload: Record<string, string | number | boolean | undefined>) => {
-    const settings = telemetryRef.current;
-    if (settings.sampleRate < 1) {
-      if (settings.sampleRate <= 0) return;
-      if (Math.random() >= settings.sampleRate) return;
-    }
-    trackEvent(name, settings.simulationEnabled ? { ...payload, simulated: true } : payload);
-  }, []);
+  const track = useCallback(
+    (name: string, payload: Record<string, string | number | boolean | undefined>) => {
+      const settings = telemetryRef.current;
+      if (settings.sampleRate < 1) {
+        if (settings.sampleRate <= 0) return;
+        if (Math.random() >= settings.sampleRate) return;
+      }
+      trackEvent(name, settings.simulationEnabled ? { ...payload, simulated: true } : payload);
+    },
+    [],
+  );
 
   // Agendamento depende de valores primitivos: a resposta assíncrona do painel
   // só reinicia a contagem quando REALMENTE muda uma regra de exibição.
   const { enabled } = cfg;
-  const { timerMs, fallbackMs, scrollPct, oncePerSession } = cfg.display;
+  const { timerMs, fallbackMs, scrollPct } = cfg.display;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -144,7 +163,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
 
     let alreadyShown = false;
     try {
-      alreadyShown = !qaMode && oncePerSession && sessionStorage.getItem(storageKey) === "1";
+      alreadyShown = !qaMode && limitToSession && sessionStorage.getItem(storageKey) === "1";
     } catch {
       /* noop */
     }
@@ -152,19 +171,31 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     // projetos seguintes da mesma sessão ficavam sem pop-up.
     if (alreadyShown) return release;
 
+    let pending = false;
+    let retry: number | undefined;
     const fire = (trigger: Trigger) => {
-      if (firedRef.current || funnelActiveRef.current || document.hidden) return;
-      // Não interromper edição, cópia manual, menus ou outros diálogos.
-      const active = document.activeElement;
-      if (active?.matches("input,textarea,select,[contenteditable=true]") ||
-          document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [data-portfolio-funnel-open]')) return;
-      const footer = document.querySelector("[data-portfolio-canonical-footer]");
-      const footerRect = footer?.getBoundingClientRect();
-      if (footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0) return;
+      if (firedRef.current || funnelActiveRef.current) return;
+      pending = document.hidden;
+      if (pending) return;
+      // Adiar durante edição ou outro diálogo, sem perder a chance de exibir.
+      if (
+        document.activeElement?.matches("input,textarea,select,[contenteditable=true]") ||
+        document.querySelector(
+          'dialog[open], [role="dialog"][aria-modal="true"], [data-portfolio-funnel-open]',
+        )
+      ) {
+        if (retry === undefined) {
+          retry = window.setTimeout(() => {
+            retry = undefined;
+            fire(trigger);
+          }, 1500);
+        }
+        return;
+      }
       firedRef.current = true;
       triggerRef.current = trigger;
       try {
-        sessionStorage.setItem(storageKey, "1");
+        if (limitToSession) sessionStorage.setItem(storageKey, "1");
       } catch {
         /* noop */
       }
@@ -177,19 +208,19 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     const t = window.setTimeout(() => fire("timer"), qaMode ? 400 : timerMs);
     // Fallback: páginas curtas (sem scroll possível) ou leitura longa sem rolar.
     const fb = window.setTimeout(() => fire("fallback"), qaMode ? 1200 : fallbackMs);
+    const resume = () => {
+      if (pending && !document.hidden) fire("fallback");
+    };
+    document.addEventListener("visibilitychange", resume);
     const unsub = subscribeScroll((s) => {
-      const footer = document.querySelector("[data-portfolio-canonical-footer]");
-      const r = footer?.getBoundingClientRect();
-      if (r && r.top < window.innerHeight && r.bottom > 0) {
-        setVisible(false);
-        return;
-      }
       if (s.pct >= scrollPct) fire("scroll");
     });
 
     return () => {
       release();
       fireRef.current = null;
+      document.removeEventListener("visibilitychange", resume);
+      window.clearTimeout(retry);
       window.clearTimeout(t);
       window.clearTimeout(fb);
       unsub();
@@ -199,7 +230,8 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     timerMs,
     fallbackMs,
     scrollPct,
-    oncePerSession,
+    limitToSession,
+    restoration,
     storageKey,
     trackingBase,
     track,
@@ -216,10 +248,12 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     const onFunnelOpen = () => {
       window.clearTimeout(rearm);
       funnelActiveRef.current = true;
-      setVisible(false);
+      setSuspended(true);
     };
     const onFunnelClose = () => {
       window.clearTimeout(rearm);
+      // Restabelecer apenas a janela que estava aberta antes do atendimento.
+      setSuspended(false);
       rearm = window.setTimeout(() => {
         funnelActiveRef.current = false;
         if (!firedRef.current) fireRef.current?.("fallback");
@@ -232,14 +266,15 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
       window.removeEventListener("0web:portfolio-funnel-open", onFunnelOpen);
       window.removeEventListener("0web:portfolio-funnel-close", onFunnelClose);
     };
-  }, []);
+  }, [routePath]);
 
   const close = useCallback(
     (reason: "dismiss" | "cta") => {
       setVisible(false);
       if (reason === "dismiss") {
         track("popup_dismiss", { ...trackingBase, trigger: triggerRef.current });
-        if (cardRef.current?.contains(document.activeElement)) lastFocusRef.current?.focus?.({ preventScroll: true });
+        if (cardRef.current?.contains(document.activeElement))
+          lastFocusRef.current?.focus?.({ preventScroll: true });
       }
     },
     [trackingBase, track],
@@ -248,15 +283,19 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
   // Aviso não modal: o visitante continua navegando/operando a página.
   // Escape global não interfere em diálogos reais ou em edição de campos.
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || suspended) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+      if (
+        e.key !== "Escape" ||
+        document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')
+      )
+        return;
       if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
       close("dismiss");
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [visible, close]);
+  }, [visible, suspended, close]);
 
   // Mede conversão do quiz/funil aberto a partir deste pop-up.
   useEffect(() => {
@@ -298,7 +337,7 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
     />
   );
 
-
+  if (suspended || !enabled) return null;
   if (!visible) {
     return (
       <>
@@ -308,13 +347,15 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             type="button"
             data-portfolio-upsell-widget
             data-testid="portfolio-upsell-widget"
-            aria-label={cfg.locale === "es-CL" ? "Abrir apresentação 0WEB" : "Reabrir apresentação 0WEB"}
+            aria-label={
+              cfg.locale === "es-CL" ? "Abrir apresentação 0WEB" : "Reabrir apresentação 0WEB"
+            }
             title={cfg.locale === "es-CL" ? "Abrir apresentação 0WEB" : "Reabrir apresentação 0WEB"}
             onClick={() => {
               firedRef.current = true;
               triggerRef.current = "widget";
               try {
-                sessionStorage.setItem(storageKey, "1");
+                if (limitToSession) sessionStorage.setItem(storageKey, "1");
               } catch {
                 /* noop */
               }
@@ -325,7 +366,12 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             className="fixed left-0 top-1/2 z-40 -translate-y-1/2 flex h-[84px] w-6 flex-col items-center justify-center gap-1 rounded-r-lg border border-l-0 border-primary/30 bg-background/95 py-2 text-primary shadow-xl backdrop-blur transition hover:w-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="text-[8px] font-black tracking-[.08em]" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>0WEB</span>
+            <span
+              className="text-[8px] font-black tracking-[.08em]"
+              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+            >
+              0WEB
+            </span>
           </button>
         ) : null}
       </>
@@ -357,7 +403,10 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
               <Sparkles className="w-3.5 h-3.5" /> {cfg.kicker}
             </p>
-            <h2 id="portfolio-upsell-title" className="mt-1.5 text-lg sm:text-xl font-bold leading-snug text-foreground">
+            <h2
+              id="portfolio-upsell-title"
+              className="mt-1.5 text-lg sm:text-xl font-bold leading-snug text-foreground"
+            >
               {cfg.highlight && cfg.title.includes(cfg.highlight)
                 ? (() => {
                     const [before, ...rest] = cfg.title.split(cfg.highlight);
@@ -377,7 +426,10 @@ export function PortfolioUpsellPopup({ pageName = "portfolio" }: { pageName?: st
             <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-muted-foreground">
               {cfg.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-2">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />
+                  <CheckCircle2
+                    className="w-4 h-4 mt-0.5 text-primary shrink-0"
+                    aria-hidden="true"
+                  />
                   {bullet}
                 </li>
               ))}

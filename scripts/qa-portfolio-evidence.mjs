@@ -46,14 +46,15 @@ try {
       assert(await img.evaluate((el) => el.naturalWidth > 0));
     };
     if (entry.brand.asset) await verifyImage(main, entry.brand.asset);
-    if (entry.instagram.status === "VERIFIED") {
+    for (const feed of [entry.instagram, entry.facebook]) {
+      if (feed?.status !== "VERIFIED") continue;
       assert(
         await main
-          .locator('a[href="' + entry.instagram.officialProfileUrl + '"]')
+          .locator('a[href="' + feed.officialProfileUrl + '"]')
           .first()
           .isVisible(),
       );
-      for (const post of entry.instagram.posts) {
+      for (const post of feed.posts) {
         const link = main.locator('a[href="' + post.permalink + '"]').first();
         await verifyImage(link, post.mediaUrl);
         assert(normalize(await link.innerText()).includes(normalize(post.captionSummary)));

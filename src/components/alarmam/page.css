@@ -795,6 +795,16 @@
   flex: 0 0 var(--size);
   scroll-snap-align: start;
 }
+.alarmam #facebook {
+  border-top: 1px solid #ffffff38;
+}
+.alarmam #facebook-posts li {
+  flex-basis: calc(var(--size) * 0.82);
+}
+.alarmam #facebook-posts .shot {
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
 .alarmam .posts li.reel {
   flex-basis: calc(var(--size) * 0.61);
 }
