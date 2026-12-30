@@ -14,11 +14,19 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
     expect(root).toContain("href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
     expect(root).toContain("isPwe || isServicePerfRoute");
     expect(root).toContain('media: "print", id: "0web-fonts"');
-    expect(root).toContain("{isPwe ? (");
+    expect(root).toContain("{isPwe || isAnnualOffer ? (");
     expect(root).toContain("<Outlet />");
     expect(pweCss).toContain('@source "../routes/presenca-web-essencial.tsx"');
     expect(pweCss).toContain('@source "../components/ui/dialog.tsx"');
     expect(pweCss).not.toContain('@source "../src"');
+  });
+
+  test("legacy render-bound portfolios retain their stylesheet and defer only the shared font sheet", () => {
+    expect(root).toContain('["pousada-azul-atlantica", "adhonep-curitiba"].includes');
+    expect(root).toContain("isAnnualOffer || isRenderBoundPortfolio");
+    expect(root).toContain('media: "print", id: "0web-fonts"');
+    expect(root).toContain('window.addEventListener("load", activate, { once: true })');
+    expect(root).toContain('usePortfolioFirstFrame || useSiteFirstFrame ? { media: "print"');
   });
 
   test("global providers and non-campaign UI load only outside the PWE route", () => {

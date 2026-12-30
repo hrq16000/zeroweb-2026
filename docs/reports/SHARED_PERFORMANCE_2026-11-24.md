@@ -49,3 +49,19 @@ The root entry had statically imported several components that are not needed fo
 A bounded split now defers those modules at their actual trigger. The cart gate listens for the first `0web:cart-open`, loads the drawer, then replays the event only after the drawer has installed its listeners. The funnel wrapper stays mounted after the first open to preserve its loaded definition/state across close/reopen. Header/footer and the 404 logger move to a 404-only module. Auth guard behavior is preserved on `/app*` and `/painel*`; debug overlay remains available only for its explicit query flag. BrandLogo is requested only when the slow-navigation overlay actually appears.
 
 Route-specific image diagnostics remain separate: the same run identified 201–650 kB of responsive-image savings on some individual portfolio routes. No global CSS/font changes, image recompression, brand asset changes, funnel persistence/CRM behavior or database operations were included in this shared JS split. Reassess image candidates only after this JS change is measured.
+
+## 30/12/2026 — R4.1: catálogo apenas na rota que o utiliza
+
+Protocolo `0WEB-SITE-90-ANO-R4-1-ROUTE-BUNDLE-20261230`. Em paralelo à correção focal da oferta anual (PR #778), a análise dos bytes emitidos identificou `portfolio-project-manifests.json` (128.402 B) e outros dados de catálogo no entry estático, embora sejam usados no diretório de portfólios. Isso obriga uma visita de anúncio a baixar dados de uma página que ainda não abriu.
+
+Correção restrita: transportar sem alteração a montagem de catálogo, fallback, capa, identidade, `live` e visibilidade de `src/routes/portfolio.index.tsx` para `src/lib/portfolio-directory-items.ts`. A função puro-catálogo é importada sob demanda pelo head SSR do diretório; o componente usa a mesma função, sem duplicar dados e sem mudar saída ou navegação. Não alterar manifests, slugs, fotos, SEO, contatos, preços, funis, Vite global ou outros portfólios. O teste existente de descoberta de Letícia passa a conferir a implementação no módulo movido (a regra continua idêntica).
+
+Evidência de dois builds locais de produção Cloudflare idênticos em configuração, ambos concluídos, com e sem a extração (base de comparação local R4, ainda não publicada):
+
+| Entry | Bruto | gzip |
+|---|---:|---:|
+| R4 antes da extração | 2.199.733 B | 628.633 B |
+| R4.1 após a extração | 2.000.207 B | 579.756 B |
+| Redução | 199.526 B (9,07%) | 48.877 B (7,78%) |
+
+O manifesto de projetos desaparece da lista de módulos estáticos do entry. A vitrine mantém o catálogo íntegro: validação regional 113 projetos OK, teste de Vidraçaria 4/4 OK. A métrica é do bundle local real, não medição de tempo de carregamento em rede nem produção; os gates SSR/SEO, diretório, Web Vitals e publicação continuam obrigatórios. Próximo candidato de extração: blog-data estático (133.008 B) e dependências realmente não usadas pela landing. Não habilitar globalmente divisão de loaders sem medição/QA, para não aumentar latência das demais rotas. Não confundir separação de chunks com remoção de conteúdo.

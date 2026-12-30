@@ -15,10 +15,12 @@ import {
 } from "lucide-react";
 import { absUrl } from "@/lib/seo";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
-import { parseCampaignSearch } from "@/lib/site-config";
+import { getMetaPixelId, parseCampaignSearch } from "@/lib/site-config";
+import { earlyCampaignMetaPixelScript } from "@/lib/meta-pixel-early";
 import { siteProfessionalNativeAction } from "@/lib/site-profissional/attribution";
 
-import campaign from "@/styles/site-90-por-ano.css?url";
+// This small, route-owned sheet is the entire visual first frame. Inline it
+// to remove the render-blocking round trip without changing any design rule.
 import css from "@/styles/site-profissional.css?url";
 
 // Same quiz and persistence contract as /site-profissional, with explicit attribution even without JS.
@@ -62,77 +64,81 @@ const faq: Array<[string, string]> = [
 
 export const Route = createFileRoute("/site-90-por-ano")({
   validateSearch: parseCampaignSearch,
-  head: () => ({
-    links: [
-      { rel: "canonical", href: url },
-      { rel: "stylesheet", href: css },
-      { rel: "stylesheet", href: campaign },
-    ],
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: url },
-      {
-        property: "og:image",
-        content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
-      },
-      // Landing de campanha com vagas limitadas: fora do índice, sem competir
-      // com a página recorrente /site-profissional.
-      { name: "robots", content: "noindex,follow" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      {
-        property: "og:image:alt",
-        content: "Oferta relâmpago 0WEB: site por R$ 90 por ano",
-      },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      {
-        name: "twitter:image",
-        content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Site 0WEB — oferta relâmpago R$ 90 por ano",
-          serviceType: "Criação de site no portfólio 0WEB com hospedagem inclusa",
-          description,
-          url,
-          provider: { "@type": "Organization", name: "0WEB", url: absUrl("/") },
-          areaServed: { "@type": "Country", name: "Brasil" },
-          offers: {
-            "@type": "Offer",
+  head: async () => {
+    const { default: campaign } = await import("@/styles/site-90-por-ano.css?raw");
+    return {
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "stylesheet", href: css },
+      ],
+      styles: [{ id: "0web-annual-first-frame", children: campaign }],
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        {
+          property: "og:image",
+          content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
+        },
+        // Landing de campanha com vagas limitadas: fora do índice, sem competir
+        // com a página recorrente /site-profissional.
+        { name: "robots", content: "noindex,follow" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Oferta relâmpago 0WEB: site por R$ 90 por ano",
+        },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        {
+          name: "twitter:image",
+          content: absUrl("/images/site-profissional/oferta-90-ano-r2.jpg"),
+        },
+      ],
+      scripts: [
+        { children: earlyCampaignMetaPixelScript(getMetaPixelId()) },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Site 0WEB — oferta relâmpago R$ 90 por ano",
+            serviceType: "Criação de site no portfólio 0WEB com hospedagem inclusa",
+            description,
             url,
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price: "90",
-              priceCurrency: "BRL",
-              unitText: "ano",
+            provider: { "@type": "Organization", name: "0WEB", url: absUrl("/") },
+            areaServed: { "@type": "Country", name: "Brasil" },
+            offers: {
+              "@type": "Offer",
+              url,
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: "90",
+                priceCurrency: "BRL",
+                unitText: "ano",
+              },
             },
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faq.map(([question, answer]) => ({
-            "@type": "Question",
-            name: question,
-            acceptedAnswer: { "@type": "Answer", text: answer },
-          })),
-        }),
-      },
-    ],
-  }),
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map(([question, answer]) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: FlashOffer,
 });
 
@@ -285,6 +291,7 @@ function Showcase() {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const fallbackMp4 = useRef(false);
   const project = projects[index];
   function choose(i: number) {
     if (i === index) return;
@@ -300,6 +307,15 @@ function Showcase() {
       return;
     }
     try {
+      // Never give the browser a playable URL on SSR/hydration or scrolling.
+      // Assign it in the actual user gesture so even browsers that ignore
+      // preload="none" cannot transfer video before the visitor asks for it.
+      if (!player.getAttribute("src")) {
+        const webm = !fallbackMp4.current && Boolean(player.canPlayType("video/webm"));
+        player.src =
+          media + (webm ? "galeria/pousada-navegacao.webm" : "galeria/pousada-navegacao.mp4");
+        fallbackMp4.current = true;
+      }
       await player.play();
     } catch (error) {
       if ((error as Error).name !== "AbortError") setFailed(true);
@@ -346,10 +362,7 @@ function Showcase() {
                   onPause={() => setPlaying(false)}
                   onEnded={() => setPlaying(false)}
                   onError={() => setFailed(true)}
-                >
-                  <source src={media + "galeria/pousada-navegacao.webm"} type="video/webm" />
-                  <source src={media + "galeria/pousada-navegacao.mp4"} type="video/mp4" />
-                </video>
+                />
               ) : (
                 <img
                   alt={"Página de " + project.name}
@@ -610,6 +623,17 @@ function FlashOffer() {
     if (!dialog.current?.showModal) return;
     event.preventDefault();
     exit.current?.close();
+    if (!started) {
+      // Measure the first intentional funnel opening, not the page visit or a lead.
+      void import("@/lib/analytics")
+        .then(({ getConsent, trackEvent }) => {
+          const consent = getConsent();
+          if (consent.decided === true && consent.analytics_storage === "granted") {
+            trackEvent("funnel_open", { path: "/site-90-por-ano", offer: "site-90-por-ano" });
+          }
+        })
+        .catch(() => {});
+    }
     setStarted(true);
     dialog.current.showModal();
   }
@@ -634,7 +658,20 @@ function FlashOffer() {
         <header className="z90-head">
           <div className="z90-wrap">
             <a href="/" aria-label="0WEB, página inicial">
-              <img src="/0web-logo.webp" width="900" height="277" alt="0WEB · Do zero ao digital" />
+              <img
+                src={media + "0web-logo-annual-320.webp"}
+                srcSet={
+                  media +
+                  "0web-logo-annual-320.webp 320w, " +
+                  media +
+                  "0web-logo-annual-480.webp 480w"
+                }
+                sizes="(max-width: 800px) 142px, 174px"
+                width="480"
+                height="148"
+                decoding="async"
+                alt="0WEB · Do zero ao digital"
+              />
             </a>
             <nav aria-label="Navegação da oferta">
               <a href="#exemplos">Exemplos</a>
