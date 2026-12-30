@@ -405,7 +405,9 @@ function PortfolioPage() {
       "",
       `${window.location.pathname}${params.toString() ? `?${params}` : ""}`,
     );
-    setVisibleCount(12);
+    // Keep the six-card first frame after hydration/filter changes. The existing
+    // observer and explicit button reveal subsequent groups as needed.
+    setVisibleCount(6);
   }, [activeBranch, activeCategory, search, sort, shuffleSeed, projectType, region]);
 
   useEffect(() => {
