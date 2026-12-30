@@ -156,6 +156,21 @@ describe("Centro Mega — Store Concept", () => {
     expect(products).toContain("v1790062368/centro-mega-dunk-low-pro-reference.png");
   });
 
+  test("iluminação cinematográfica evita filtros de pintura gigantes na primeira dobra", () => {
+    const hero = page.slice(page.indexOf('<section id="inicio"'), page.indexOf("</section></MotionFirstPaint>"));
+    expect(hero).toContain("radial-gradient(ellipse 34rem 34rem");
+    expect(hero).toContain("radial-gradient(ellipse 32rem 32rem");
+    expect(hero).toContain("radial-gradient(ellipse 30rem 30rem");
+    expect(hero).not.toContain("blur-[110px]");
+    expect(hero).not.toContain("blur-[120px]");
+    expect(hero).toContain("mega-hero-drift");
+    expect(hero).toContain("mega-scan");
+    expect(page).toContain("prefers-reduced-motion: reduce");
+    const root = readFileSync("src/routes/__root.tsx", "utf8");
+    expect(root).toContain('String((params as { slug?: string }).slug ?? "") === "centro-mega"');
+    expect(root).toContain("|| isAptosPortfolio || isCentroMegaPortfolio");
+  });
+
   test("hero mantém largura intrínseca e não colapsa os cards de produto", () => {
     expect(page).toContain("mega-hero-drift relative mx-auto w-full min-w-0 max-w-2xl");
     expect(page).toContain("relative grid min-w-0 gap-4 sm:grid-cols-2");

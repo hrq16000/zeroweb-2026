@@ -86,19 +86,57 @@ try {
       undefined,
       { timeout: 10_000 },
     );
-    // The bootstrap flag is emitted before lazy route chunks finish rendering.
-    // Wait for meaningful page content rather than relying on an arbitrary 250ms delay.
-    await page.waitForFunction(
-      () => (document.body?.innerText.trim().length ?? 0) >= 40,
-      undefined,
-      { timeout: 10_000 },
-    ).catch(() => {});
-
-    const state = await page.evaluate(() => ({
-      bodyText: document.body?.innerText.trim() || "",
-      hasRouterPayload: Boolean(window.$_TSR?.router),
-      renderMode: window.__0WEB_RENDER_MODE__ || "unknown",
-    }));
+    // The bootstrap flag marks the start, not the commit, of hydration. SSR
+    // content can briefly disappear while the lazy route is being reconciled.
+    // Observe the actual route and capture a stable snapshot in the same poll,
+    // avoiding the race between waitForFunction and a separate evaluate.
+    const stateHandle = await page.waitForFunction((target) => {
+      const snapshot = () => ({
+        bodyText: document.body?.innerText.trim() || "",
+        hasRouterPayload: Boolean(window.$_TSR?.router),
+        renderMode: window.__0WEB_RENDER_MODE__ || "unknown",
+      });
+      const routeReady = () => {
+        if (target === "/servicos/criacao-de-sites") {
+          const headings = document.querySelectorAll("main h1");
+          return headings.length === 1 && headings[0].id === "sce-title" &&
+            Boolean(document.querySelector("#contratar-site"));
+        }
+        if (target === "/solucoes") {
+          const headings = document.querySelectorAll("main h1");
+          return headings.length === 1 &&
+            headings[0].textContent.includes("Você não precisa chegar com a solução pronta.");
+        }
+        return true;
+      };
+      const state = snapshot();
+      if (state.bodyText.length < 40 || !routeReady()) {
+        delete window.__0WEB_E2E_READY_SINCE__;
+        return false;
+      }
+      // Playwright polls this synchronous predicate on painted frames.
+      // Do not return a Promise: a resolved false is not a valid snapshot.
+      const now = performance.now();
+      if (window.__0WEB_E2E_READY_SINCE__ === undefined) {
+        window.__0WEB_E2E_READY_SINCE__ = now;
+        return false;
+      }
+      if (now - window.__0WEB_E2E_READY_SINCE__ < 150) return false;
+      delete window.__0WEB_E2E_READY_SINCE__;
+      return state;
+    }, route, { timeout: 10_000 }).catch(async error => {
+      const diagnostics = await page.evaluate(() => ({
+        bodyLength: document.body?.innerText.trim().length ?? 0,
+        headings: [...document.querySelectorAll("main h1")].map(h => ({ id: h.id, text: h.textContent })),
+        renderMode: window.__0WEB_RENDER_MODE__ || "unknown",
+      }));
+      throw new Error(`${route}: conteúdo estável não encontrado: ${JSON.stringify(diagnostics)}; ${error.message}; ${[...consoleErrors, ...pageErrors, ...failedResponses].join(" | ")}`);
+    });
+    const state = await stateHandle.jsonValue();
+    await stateHandle.dispose();
+    if (!state || typeof state.bodyText !== "string") {
+      throw new Error(`${route}: snapshot de hidratação inválido`);
+    }
     const hydrationErrors = [...consoleErrors, ...pageErrors].filter((message) => invariant.test(message));
 
     const actionableConsoleErrors = consoleErrors.filter(
@@ -168,6 +206,16 @@ try {
       await page.locator("#geo-coverage").waitFor({ state: "visible" });
       console.log("✓ /funil-geo-intelligence-360 hydrated=ok combined-locality=editable");
     }
+
+    // Recheck late errors and the final heading; a successful initial poll
+    // cannot hide an error or duplicated heading during interactions.
+    if (route === "/servicos/criacao-de-sites" || route === "/solucoes") {
+      const headings = await page.locator("main h1").count();
+      if (headings !== 1) throw new Error(`${route}: H1 final não único (${headings})`);
+    }
+    const lateErrors = consoleErrors.filter(message =>
+      !message.startsWith("Failed to load resource: the server responded with a status of 404"));
+    if (lateErrors.length || pageErrors.length) throw new Error(`${route}: erros após hidratação: ${[...lateErrors, ...pageErrors].join(" | ")}`);
 
     console.log(
       `✓ ${route} ssrPayload=${hasSsrPayload} runtimePayload=${state.hasRouterPayload} mode=${state.renderMode}`,
