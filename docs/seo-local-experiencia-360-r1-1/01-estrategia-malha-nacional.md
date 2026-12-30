@@ -21,21 +21,21 @@ Uma página só existe se responder, melhor que uma página genérica responderi
 - **Identidade 0WEB preservada** em todas: logo original, ofertas e regras vigentes, tom direto.
 - **Proibido**: inventar escritório/endereço local, cliente, depoimento, avaliação ou resultado; prometer posição ou indexação; gerar páginas quase idênticas trocando só o nome da cidade (doorway). Atendimento online em todo o Brasil é declarado explicitamente — a página é sobre atender aquela cidade, não sobre fingir presença física nela.
 
-## 3. Arquitetura de URLs (proposta para conciliação do Ponto)
+## 3. Arquitetura de URLs — padrão decidido: cidade primeiro
 
-Rotas propostas — a palavra final de rota é do Ponto na integração, preservando a hierarquia e a legibilidade:
+**Decisão do Rike em 30/12/2026:** o padrão oficial da malha é **cidade primeiro** — `https://0web.com.br/recife/criacao-de-sites`. Conferência no ar na mesma data: esse padrão já responde para as cidades dos cartões de `/servicos/criacao-de-sites` (Curitiba, São José dos Pinhais, Araucária, Pinhais, Guaratuba, São Paulo, Rio de Janeiro, Belo Horizonte, Porto Alegre, Fortaleza, Salvador, Brasília, Florianópolis e Recife), mas a rota antiga `/criacao-de-site-institucional/{cidade}` também está no ar para a mesma intenção — duplicidade a eliminar na conciliação (redirecionamento 301 e canonical para o padrão cidade primeiro, sitemap e links internos atualizados). Cidade ainda sem página responde 404 (ex.: Londrina em 30/12/2026), como deve ser até a página homologada existir.
 
 | Nível | Rota proposta | Exemplo | Intenção que resolve |
 |---|---|---|---|
-| Diretório nacional | `/criar-site/` | `/criar-site/` | “criação de sites” genérica; porta de entrada da malha, filtro estado/cidade |
-| Estado | `/criar-site/estado/{uf}` (opcional, só se tiver conteúdo próprio) | `/criar-site/estado/sp` | busca estadual; lista capital + polos com contexto |
-| Cidade | `/criar-site/{cidade}` | `/criar-site/campinas` | “criação de sites em Campinas”, “site profissional em Campinas” |
-| Cidade × segmento | `/criar-site/{cidade}/{segmento}` | `/criar-site/campinas/pizzarias` | “site para pizzaria em Campinas” |
-| Cidade × bairro | `/criar-site/{cidade}/bairro/{bairro}` | `/criar-site/campinas/bairro/cambui` | “site no Cambuí”, busca hiperlocal |
-| Bairro × segmento | `/criar-site/{cidade}/bairro/{bairro}/{segmento}` | só com prova forte de busca | cauda longa hiperlocal — exceção, não padrão |
+| Diretório nacional | `/servicos/criacao-de-sites` (existente, com cartões por cidade) | `/servicos/criacao-de-sites` | “criação de sites” genérica; porta de entrada da malha |
+| Estado | `/{uf}/criacao-de-sites` (opcional, só se tiver conteúdo próprio e sem colidir com cidade) | `/pr/criacao-de-sites` | busca estadual; lista capital + polos com contexto |
+| Cidade | `/{cidade}/criacao-de-sites` | `/campinas/criacao-de-sites` | “criação de sites em Campinas”, “site profissional em Campinas” |
+| Cidade × segmento | `/{cidade}/criacao-de-sites/{segmento}` | `/campinas/criacao-de-sites/pizzarias` | “site para pizzaria em Campinas” |
+| Cidade × bairro | `/{cidade}/{bairro}/criacao-de-sites` | `/campinas/cambui/criacao-de-sites` | “site no Cambuí”, busca hiperlocal |
+| Bairro × segmento | `/{cidade}/{bairro}/criacao-de-sites/{segmento}` | só com prova forte de busca | cauda longa hiperlocal — exceção, não padrão |
 | Oferta (já existentes) | `/site-profissional`, `/site-90-por-ano`, `/servicos/criacao-de-sites` (proposta A aprovada) | — | páginas de oferta/serviço às quais a malha se interliga; não duplicar |
 
-Regras de URL: slug sem acento, minúsculo, hífen; uma intenção primária por URL; variações da mesma intenção (“criação de site em Campinas” × “criar site em Campinas” × “site profissional para empresas em Campinas”) são **seções e FAQ da mesma página**, não URLs separadas, salvo se a intenção for de fato outra (segmento, bairro ou oferta distinta). Cidade homônima em estados diferentes desambigua com UF no slug (ex.: `/criar-site/santa-cruz-rn` × `/criar-site/santa-cruz-pe`) e o nome completo com UF no conteúdo.
+Regras de URL: slug sem acento, minúsculo, hífen; uma intenção primária por URL; variações da mesma intenção (“criação de site em Campinas” × “criar site em Campinas” × “site profissional para empresas em Campinas”) são **seções e FAQ da mesma página**, não URLs separadas, salvo se a intenção for de fato outra (segmento, bairro ou oferta distinta). Cidade homônima em estados diferentes desambigua com UF no slug (ex.: `/santa-cruz-rn/criacao-de-sites` × `/santa-cruz-pe/criacao-de-sites`) e o nome completo com UF no conteúdo. Como a cidade ocupa o primeiro segmento da URL, o registro no motor mantém uma **lista de slugs reservados** (ex.: `servicos`, `portfolio`, `catalogo`, `solucoes`, `sobre`, `app`, `blog` e demais rotas existentes) que nenhuma cidade pode ocupar. A raiz `/{cidade}/` fica reservada para um eventual hub local da cidade — não criar página vazia nela. As páginas de cidade já no ar no padrão cidade primeiro são fila de **enriquecimento** (família visual + conteúdo próprio pelo checklist), não de recriação.
 
 ## 4. Famílias de intenção (o que cada tipo de página responde)
 

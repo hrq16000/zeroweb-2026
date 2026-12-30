@@ -5,7 +5,7 @@ Protocolo `0WEB-SEO-LOCAL-EXPERIENCIA-360-20261230-R1.1-MUSE` · desenhado em 30
 ## Regras da onda
 
 - **Ordem de execução sugerida** (lotes por qualidade, 2–20/dia): lote A polos dos extremos (Londrina, Maringá, Ponta Grossa, Cascavel, Foz do Iguaçu); lote B litoral (Paranaguá, Guaratuba, Matinhos); lote C região metropolitana (Colombo, Pinhais, Araucária, Fazenda Rio Grande, Campo Largo). Curitiba e São José dos Pinhais entram como migração dos pilotos aprovados (F01/F02), sem redesenhar.
-- **Slug** abaixo é o identificador da cidade; a rota final segue a decisão de conciliação do Ponto (evoluir `/criacao-de-site-institucional/{cidade}` × adotar `/criar-site/{cidade}` — nunca as duas indexáveis).
+- **Rota final (decisão do Rike, 30/12/2026):** padrão cidade primeiro — `/{slug}/criacao-de-sites` (ex.: `/londrina/criacao-de-sites`). A rota antiga `/criacao-de-site-institucional/{cidade}` vira 301 para esse padrão na conciliação do Ponto. Curitiba, São José dos Pinhais, Araucária, Pinhais e Guaratuba já respondem nesse padrão (fila de enriquecimento com família visual, não recriação); as demais cidades da onda ainda respondem 404 até a página homologada existir.
 - **Famílias novas registradas nesta onda:** F13 Porto/maré de carga e F14 Vai-e-vem metropolitano (incluídas em `matriz-familias.csv` e na matriz `02-...`). Biblioteca passa a 14 famílias.
 - Toda página: ofertas vigentes intactas, logo original, CTA de briefing com cidade/modalidade de contexto, sem WhatsApp público, atendimento online nacional declarado, schema `Service`+`FAQPage`+`BreadcrumbList` verdadeiros, links nos dois sentidos. Estado inicial de todas: `rascunho`, `indexavel: false` (ver `registros-primeira-onda.csv`).
 

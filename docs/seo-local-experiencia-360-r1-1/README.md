@@ -2,7 +2,7 @@
 
 **Protocolo:** `0WEB-SEO-LOCAL-EXPERIENCIA-360-20261230-R1.1-MUSE`  
 **Data:** 30/12/2026  
-**Estado:** documentação e protótipo independente, registrados **direto no Git** (`hrq16000/zeroweb-2026`, pasta `docs/seo-local-experiencia-360-r1-1/`) por autorização do Rike em 30/12/2026 — é lá que o Ponto acompanha. Nenhum código de produção, preço, regra comercial ou funil foi alterado. Integração e conciliação com o motor EncontreUm são do Ponto. Atenção à conciliação: já existe no repo o template `/criacao-de-site-institucional/{cidade}` — a malha evolui ou substitui essa rota com registro, nunca duplica (ver `04-handoff-ponto-encontreum.md`).
+**Estado:** documentação e protótipo independente, registrados **direto no Git** (`hrq16000/zeroweb-2026`, pasta `docs/seo-local-experiencia-360-r1-1/`) por autorização do Rike em 30/12/2026 — é lá que o Ponto acompanha. Nenhum código de produção, preço, regra comercial ou funil foi alterado. Integração e conciliação com o motor EncontreUm são do Ponto. **Padrão de URL decidido pelo Rike (30/12/2026): cidade primeiro — `/{cidade}/criacao-de-sites`** (ex.: `https://0web.com.br/recife/criacao-de-sites`, já no ar). A rota antiga `/criacao-de-site-institucional/{cidade}`, também no ar para a mesma intenção, vira redirecionamento 301 na conciliação do Ponto — nunca as duas indexáveis (ver `01-...` seção 3 e `04-handoff-ponto-encontreum.md`).
 
 ## Decisão que origina esta revisão
 
