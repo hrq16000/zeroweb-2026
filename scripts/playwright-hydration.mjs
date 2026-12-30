@@ -7,6 +7,7 @@ const routes = [
   "/",
   "/servicos",
   "/servicos/google-ads-299",
+  "/servicos/criacao-de-sites",
   "/solucoes",
   "/blog",
   "/sobre",
@@ -112,6 +113,38 @@ try {
     }
     if (actionableConsoleErrors.length) throw new Error(`${route}: console errors: ${actionableConsoleErrors.join(" | ")}`);
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
+
+    if (route === "/servicos/criacao-de-sites") {
+      await page.locator("#sce-title").waitFor({ state: "visible", timeout: 10000 });
+      if (await page.locator("main h1").count() !== 1) throw new Error("Criação de sites: H1 não único");
+      if (!(await page.locator("#contratar-site").count())) throw new Error("Criação de sites: âncora de contratação ausente");
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const layout = await page.evaluate(() => ({
+          pageWidth: document.documentElement.scrollWidth,
+          windowWidth: document.documentElement.clientWidth,
+          button: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().width ?? 0,
+          image: document.querySelector(".sce-screen-main img")?.getBoundingClientRect().width ?? 0,
+        }));
+        if (layout.pageWidth > layout.windowWidth + 2 || layout.button < 44 || layout.image < 100) {
+          throw new Error(`Criação de sites: layout inválido em ${width}px ${JSON.stringify(layout)}`);
+        }
+      }
+      await page.getByRole("button", { name: "Interiores", exact: true }).click();
+      await page.locator(".sce-feature-copy h3").filter({ hasText: "JKL Decor" }).waitFor();
+      const link = await page.locator(".sce-feature-copy a").getAttribute("href");
+      if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: seletor não atualizou o destino");
+      await page.locator("#sce-reveal").focus();
+      await page.locator("#sce-reveal").press("Home");
+      if (await page.locator("#sce-reveal").inputValue() !== "0") throw new Error("Criação de sites: comparador não responde ao teclado");
+      await page.locator(".sce-video summary").click();
+      await page.locator(".sce-video video").waitFor({ state: "visible" });
+      if (!(await page.locator(".sce-video video").evaluate(video => video.controls && !video.autoplay))) throw new Error("Criação de sites: controles de vídeo ausentes");
+      await page.locator(".sce-video summary").click();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      if (await page.locator(".sce-screen-main").evaluate(el => getComputedStyle(el).transform !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
+      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, contratação, galeria, comparador, vídeo e reduced motion");
+    }
 
     if (route === "/funil-geo-intelligence-360") {
       await page.locator("#geo-company").fill("Empresa de Teste");
