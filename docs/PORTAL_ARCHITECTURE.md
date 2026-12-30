@@ -437,3 +437,14 @@ Regras permanentes:
 
 Esta camada complementa as fronteiras de Home, Catálogo, Soluções e Portfólio
 definidas acima. Não transformar /servicos em blog nem /solucoes em loja.
+
+## 34. Acervo histórico congelado — backups públicos sob pedido (30/12/2026)
+
+Decisão do operador: preservar versões anteriores antes de mudanças materiais, quando solicitado; a cópia histórica permanece acessível por URL própria e não participa das evoluções automáticas do produto. Não reconstruir uma velha página com o mesmo loader, catálogo vivo, preços atuais, componentes globais, funil ou analytics. A versão canônica vigente continua em sua URL original.
+
+- `/servicos/criacao-de-sites_2`: snapshot do conteúdo público observado em 30/12/2026 antes da reestruturação; base Git oficial observada `c8592865fb29f5ca311e0a1755d207e667944c65`. Preservados 63.245 caracteres do texto público do `main`, estilos, logo, imagem de capa e fontes latinas em assets estáticos versionados. Backup privado HTML autossuficiente verificado SHA256 `007d12a9ed85af8964e65070359829fce1056e93a24941e26471d0ef4881e505`. Não publicar HTML SSR bruto com estado de hidratação, URLs assinadas ou scripts.
+- Snapshot somente leitura, banner/data e link para versão vigente. Valores/prazos históricos não constituem oferta atual; desativar checkout, submissões, rastreadores, cookies e execução de JS. Não emitir Product/Offer/FAQ schema comercial histórico, nunca permitir mutação de cadastro/carrinho. Links de navegação não são novo funil.
+- Arquivo estático independente da árvore de componentes e do loader de `/servicos/$slug`, endpoint literal fora do layout de catálogo, sem chamadas ao banco. Assets versionados sob `public/archives/criacao-de-sites-20261230/`, HTML congelado em `src/lib/archives/`. Proteção CSP restrita; navegação normal para página vigente. Não atualizar automaticamente a cópia nem a lista de snapshots em tarefas de SEO, redesign ou nova publicação. Mudança do arquivo histórico só mediante pedido direto do operador; uma falha técnica crítica deve ser relatada e corrigida com escopo mínimo sem reescrever o conteúdo histórico.
+- O operador permite indexação pública e inclusão no sitemap; a cópia é identificada como arquivo histórico com canonical próprio e `index,follow`, sem prometer ranking. Inserir o caminho no sitemap de páginas após reconciliar a frente reservada do Copilot (não sobrescrever sua PR). Não incluí-lo como produto à venda nem em catálogos/cases ativos; não criar duplicatas por lote. Preservar histórico em Git e entrega privada do arquivo, com QA e verificação de publicação no Lovable oficial antes de declarar a URL disponível.
+
+A versão futura pode reaproveitar conteúdo, ideias e elementos do acervo por revisão deliberada, nunca importá-lo como dependência viva nem alterá-lo como efeito colateral.
