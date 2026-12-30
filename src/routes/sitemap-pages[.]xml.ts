@@ -17,6 +17,8 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
             priority: "0.8",
           })),
           { path: "/servicos", changefreq: "weekly", priority: "0.95" },
+          // Historical snapshot requested by the owner; not an active service/product.
+          { path: "/servicos/criacao-de-sites_2", changefreq: "yearly", priority: "0.2", lastmod: "2026-12-30" },
           { path: "/sobre", changefreq: "monthly", priority: "0.7" },
           { path: "/contato", changefreq: "monthly", priority: "0.8" },
           { path: "/presenca-web-essencial", changefreq: "monthly", priority: "0.9" },

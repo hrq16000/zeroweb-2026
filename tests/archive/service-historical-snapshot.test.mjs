@@ -49,3 +49,8 @@ test("assets congelados possuem digests fixos e não dependem de catálogo vivo"
   assert.ok(archive.includes('/archives/criacao-de-sites-20261230/snapshot.css'));
   assert.doesNotMatch(archive, /https?:\/\/[^"<>\s]+\.supabase\.co|fonts\.googleapis\.com|fonts\.gstatic\.com/i);
 });
+
+test("arquivo histórico é listado no sitemap de páginas e não é produto", () => {
+  const pages = readFileSync("src/routes/sitemap-pages[.]xml.ts", "utf8");
+  assert.match(pages, /path: "\/servicos\/criacao-de-sites_2", changefreq: "yearly", priority: "0.2", lastmod: "2026-12-30"/);
+});
