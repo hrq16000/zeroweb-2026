@@ -1,0 +1,33 @@
+# 0WEB SEO Local — Experiência 360 · R1.1
+
+**Protocolo:** `0WEB-SEO-LOCAL-EXPERIENCIA-360-20261230-R1.1-MUSE`  
+**Data:** 30/12/2026  
+**Estado:** documentação e protótipo independente, registrados **direto no Git** (`hrq16000/zeroweb-2026`, pasta `docs/seo-local-experiencia-360-r1-1/`) por autorização do Rike em 30/12/2026 — é lá que o Ponto acompanha. Nenhum código de produção, preço, regra comercial ou funil foi alterado. Integração e conciliação com o motor EncontreUm são do Ponto. Atenção à conciliação: já existe no repo o template `/criacao-de-site-institucional/{cidade}` — a malha evolui ou substitui essa rota com registro, nunca duplica (ver `04-handoff-ponto-encontreum.md`).
+
+## Decisão que origina esta revisão
+
+Os três pilotos estão **aprovados** — Curitiba (jornal/mapa de bairros), São José dos Pinhais (blueprint/ficha técnica) e São Paulo (metrópole noturna) — e essa aprovação **não limita a biblioteca a três layouts**. Eles são as três primeiras famílias de uma biblioteca autoral aberta: cada cidade, bairro e segmento ganha personalidade própria, e famílias novas entram sempre que o contexto pedir.
+
+## Entregáveis desta pasta
+
+| Arquivo | O que é |
+|---|---|
+| `01-estrategia-malha-nacional.md` | Estratégia da malha nacional cidade × bairro × segmento × oferta: arquitetura de URLs, intenções, conteúdo, SEO técnico, dados estruturados, links internos, elegibilidade e medição. |
+| `02-matriz-familias-visuais-e-intencao.md` | Matriz escalável: 12 famílias visuais iniciais (3 aprovadas + 9 novas), famílias de intenção, critérios de escolha, exemplos de composições diferentes (Campinas e outros) e regra anti-repetição. |
+| `03-checklist-homologacao.md` | Checklist de homologação por página e por lote — bloqueante, não decorativo. |
+| `04-handoff-ponto-encontreum.md` | Handoff para o Ponto: o que integrar, contratos de dados sugeridos com o motor EncontreUm, ordem de conciliação e limites. |
+| `matriz-familias.csv` | A matriz em formato tabular, para o Ponto importar/registrar no motor. |
+| `registro-pagina.schema.json` | Schema do registro de cada página (metadados que o motor deve guardar para garantir diversidade e elegibilidade). |
+| `prototipo-biblioteca.html` | Protótipo navegável e independente da biblioteca de famílias (quadro visual com exemplos de composições distintas). `noindex`, sem ligação com produção. |
+
+Como nada desta frente tinha sido passado ao Ponto, o pacote inclui também a base R1 em `pilotos-r1/`: `plano-reformulacao-expansao.md` (priorização e ondas), `alternativas-documentadas.md` (acervo dos pilotos e das direções A/B/C), `nota-experiencia-seo-acessibilidade.md` e os três pilotos aprovados navegáveis (`curitiba.html`, `sao-jose-dos-pinhais.html`, `sao-paulo.html` — protótipos `noindex`, não publicados). Esses documentos continuam valendo e não são substituídos pela R1.1.
+
+## Invariantes (valem para toda página da malha)
+
+1. **Logo original 0WEB** preservada (colorida no topo, branca no rodapé), nunca redesenhada por IA.
+2. **Preços e regras comerciais vigentes** sem alteração: mensal R$ 99,99/mês (prévia antes, só paga se gostar; domínio após o 4º mês por conta da 0WEB; transfere após 12 meses em dia; atrasar/parar antes perde o domínio); anual relâmpago R$ 90/ano (5 primeiros fechamentos, cadastro não reserva vaga, nunca afirmar vagas restantes, sem data final, só paga após aprovado, endereço `/portfolio/xxxx`, 1 atualização/mês não acumulativa, sem domínio, hospedagem inclusa); avulso conforme briefing/escopo, preço só confirmado na fonte vigente.
+3. **CTA sempre briefing/cadastro no site.** Sem WhatsApp público; palavra “funil” nunca voltada ao cliente.
+4. **Nada inventado:** sem escritório local fictício, cliente, avaliação, depoimento ou resultado sem prova. Atendimento online em todo o Brasil declarado. Casos reais só quando existirem e forem verificáveis; simulação sempre rotulada.
+5. **Sem promessa** de posição, indexação ou venda.
+6. **Acessibilidade e performance** são requisito de publicação, não acabamento opcional (ver checklist).
+7. **Mesmo esqueleto proibido:** reutilizar layout/tipografia/estrutura trocando só cor, texto ou nome da cidade é a falha da v1 rejeitada e não volta em nenhum nível da malha.

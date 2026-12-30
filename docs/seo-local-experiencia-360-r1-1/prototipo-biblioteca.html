@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>0WEB SEO Local R1.1 — Biblioteca de famílias (protótipo independente)</title>
+<meta name="description" content="Protótipo independente da biblioteca de famílias visuais da malha nacional 0WEB. Não é página publicada.">
+<style>
+:root{--ink:#14202e;--paper:#f7f4ec;--accent:#0057d9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3rem);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+header img{height:40px;width:auto}
+header p{margin:0;font-size:.95rem}
+main{padding:clamp(1rem,4vw,3rem);max-width:1200px;margin:0 auto}
+h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;margin:.2em 0}
+.lede{max-width:65ch;font-size:1.08rem}
+.filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.filtros button{min-height:44px;padding:.5rem 1rem;border:2px solid var(--ink);background:#fff;border-radius:999px;font:inherit;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:1rem}
+.cartao{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.mini{min-height:150px;padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem}
+.mini .k{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.mini .t{font-size:1.45rem;font-weight:800;line-height:1.12}
+.corpo{padding:1rem}.corpo h2{margin:.1em 0;font-size:1.1rem}.corpo p{margin:.4em 0}
+.selo{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:.1rem .6rem}
+.f01 .mini{background:#fdfaf2;color:#14532d;font-family:Georgia,serif;border-bottom:4px double #14532d}
+.f02 .mini{background:#123a5f;color:#eaf4ff;font-family:ui-monospace,monospace;background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px);background-size:22px 22px}
+.f03 .mini{background:#050505;color:#d8ff3d;font-family:Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.f04 .mini{background:#eef3ff;color:#123a8f;background-image:linear-gradient(#123a8f18 1px,transparent 1px),linear-gradient(90deg,#123a8f18 1px,transparent 1px);background-size:18px 18px}
+.f04 .mini .t span{background:#ffe45c;padding:0 .15em}
+.f05 .mini{background:linear-gradient(180deg,#bfe8dd,#f6ead2);color:#0b4f45;border-radius:0}
+.f06 .mini{background:#f3ead8;color:#4a3517;font-family:Georgia,serif;background-image:repeating-linear-gradient(90deg,#7a9a4d33 0 14px,transparent 14px 28px)}
+.f07 .mini{background:#0b6e3f;color:#fff;border:6px solid #fff;outline:2px solid #0b6e3f}
+.f08 .mini{background:#fbf3df;color:#7a4a12;font-family:Georgia,serif;background-image:radial-gradient(circle at 12px 12px,#2b5ea733 4px,transparent 5px);background-size:28px 28px}
+.f09 .mini{background:#eef6f1;color:#23483c;border-radius:0 0 42px 0}
+.f10 .mini{background:#fff6ea;color:#8f2d16;font-family:Georgia,serif;border-bottom:3px dashed #8f2d16}
+.f11 .mini{background:#22262b;color:#ffb020;font-family:ui-monospace,monospace}
+.f12 .mini{background:#fff;color:#14202e;background-image:linear-gradient(90deg,#e4572e 0 18%,#f2a541 18% 36%,#2e86ab 36% 54%,#7fb069 54% 72%,#6c4ab6 72% 90%,#14202e 90%);background-size:100% 26px;background-repeat:no-repeat;background-position:top}
+footer{background:#101820;color:#fff;padding:1.4rem clamp(1rem,4vw,3rem);margin-top:2rem}
+footer img{height:34px;filter:brightness(0) invert(1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<img src="https://0web.com.br/0web-logo.webp" alt="0WEB — logo original">
+<p><strong>SEO Local · Experiência 360 · R1.1</strong><br>Protótipo independente da biblioteca de famílias. Não publicado, sem ligação com produção.</p>
+</header>
+<main>
+<h1>Uma malha nacional, nenhuma página igual à outra</h1>
+<p class="lede">Os três pilotos aprovados são as primeiras famílias de uma biblioteca autoral aberta — não um limite de três layouts. Cada cidade, bairro e segmento ganha composição, narrativa, tipografia, paleta e interação próprias, com a mesma identidade 0WEB, as mesmas ofertas vigentes e CTA de briefing. Abaixo, as 12 famílias iniciais em miniatura: repare que dá para distinguir cada uma em 3 segundos, sem ler o nome da cidade.</p>
+<div class="filtros" role="group" aria-label="Filtrar famílias">
+<button type="button" data-f="todas" aria-pressed="true">Todas (12)</button>
+<button type="button" data-f="aprovada" aria-pressed="false">Aprovadas nos pilotos (3)</button>
+<button type="button" data-f="nova" aria-pressed="false">Novas da biblioteca (9)</button>
+<button type="button" data-f="segmento" aria-pressed="false">De segmento</button>
+<button type="button" data-f="bairro" aria-pressed="false">De bairro</button>
+</div>
+<p role="status" id="status">Mostrando 12 famílias.</p>
+<section class="grade" id="grade" aria-label="Famílias visuais"></section>
+<h2>Como esta biblioteca é usada</h2>
+<ul>
+<li>A família nasce do caráter verificável do lugar ou segmento — nunca de trocar cor e nome no mesmo esqueleto.</li>
+<li>Páginas vizinhas na malha (cidade × bairros × vizinhas) não repetem família nem composição.</li>
+<li>Referências como Avow, Site94, StriviumTech, Awwwards e Lando Norris ampliam repertório de princípios; nada é copiado.</li>
+<li>Publicação só com o checklist de homologação completo; integração e conciliação com o motor EncontreUm são do Ponto.</li>
+</ul>
+</main>
+<footer>
+<img src="https://0web.com.br/0web-logo.webp" alt="0WEB — logo original em branco">
+<p>0WEB · Atendimento online em todo o Brasil · Protótipo R1.1 — documentação completa nos arquivos ao lado deste protótipo.</p>
+</footer>
+<script>
+const familias=[
+["F01","Jornal / mapa de bairros","aprovada cidade bairro","Curitiba","Criação de sites em Curitiba","Índice de bairros como herói, classificados, FAQ como cartas dos leitores."],
+["F02","Blueprint / ficha técnica","aprovada cidade","São José dos Pinhais","Criação de sites em São José dos Pinhais","Folha de desenho, especificações e serviços codificados."],
+["F03","Metrópole noturna","aprovada cidade","São Paulo","Criação de sites em São Paulo","Grade de zonas luminosa, faixas densas, portfólio em tira."],
+["F04","Campus / universitária","nova cidade","Campinas","Criação de sites em Campinas","Quadro de avisos e grade do site ideal montável por módulos."],
+["F05","Orla / litoral","nova cidade segmento","Balneário Camboriú","Site para pousadas e restaurantes","Horizonte largo, faixas de maré, temporada alta × baixa."],
+["F06","Agro / campo produtivo","nova cidade","Londrina","Criação de sites em Londrina","Talhões como grade e calendário comercial da safra."],
+["F07","Fronteira / passagem","nova cidade","Foz do Iguaçu","Criação de sites em Foz do Iguaçu","Placas de estrada e rotas como navegação."],
+["F08","Histórica / patrimônio","nova cidade segmento","Paraty","Site para pousadas e restaurantes","Azulejos, crônica da cidade e selo de patrimônio."],
+["F09","Saúde / clínica serena","nova segmento","Campinas","Site para clínicas em Campinas","Jornada do paciente e agenda no centro, sem frieza."],
+["F10","Sabor / alimentação","nova segmento","Curitiba","Site para pizzarias em Curitiba","Cardápio como estrutura; modalidade como item de menu com regras claras."],
+["F11","Indústria / B2B pesado","nova cidade segmento","Araucária","Site profissional para indústrias","Ficha de máquina, painel de controle e catálogo técnico."],
+["F12","Bairro vivo / rua comercial","nova bairro","Cambuí, Campinas","Criação de sites no Cambuí","A rua como narrativa: fachadas e segmentos do bairro."]];
+const grade=document.getElementById("grade"),status=document.getElementById("status");
+function render(f){
+ grade.innerHTML="";
+ const lista=familias.filter(x=>f==="todas"||x[2].split(" ").includes(f));
+ for(const [id,nome,tags,cidade,titulo,desc] of lista){
+  const el=document.createElement("article");
+  el.className="cartao "+id.toLowerCase();
+  el.innerHTML=`<div class="mini"><span class="k">${id} · ${cidade}</span><span class="t">${titulo}</span></div>
+  <div class="corpo"><span class="selo">${tags.includes("aprovada")?"Aprovada no piloto":"Nova na biblioteca"}</span>
+  <h2>${nome}</h2><p>${desc}</p></div>`;
+  grade.appendChild(el);
+ }
+ status.textContent=`Mostrando ${lista.length} família${lista.length===1?"":"s"}.`;
+}
+document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed","false"));
+ b.setAttribute("aria-pressed","true");render(b.dataset.f);
+}));
+render("todas");
+</script>
+</body>
+</html>
