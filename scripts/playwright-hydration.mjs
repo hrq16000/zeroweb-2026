@@ -115,9 +115,21 @@ try {
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
 
     if (route === "/servicos/criacao-de-sites") {
-      await page.locator("#sce-title").waitFor({ state: "visible", timeout: 10000 });
-      const homeHeadings = await page.locator("main h1").evaluateAll(nodes => nodes.map(node => ({ id: node.id, text: node.textContent, visible: node.getClientRects().length > 0 })));
-      if (homeHeadings.length !== 1 || homeHeadings[0].id !== "sce-title") throw new Error(`Criação de sites: H1 não único ou incorreto ${JSON.stringify(homeHeadings)}`);
+      // Verify the complete SSR document and hydrated DOM, not just the
+      // selector for the title ID (a visible ID alone does not prove an H1).
+      const ssrHeadings = await page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        return [...doc.querySelectorAll("h1")].map(node => ({ id: node.id, text: node.textContent, inMain: Boolean(node.closest("main")) }));
+      }, ssrHtml);
+      if (ssrHeadings.length !== 1 || ssrHeadings[0].id !== "sce-title" || !ssrHeadings[0].inMain) throw new Error(`Criação de sites: H1 SSR inválido ${JSON.stringify(ssrHeadings)}`);
+      await page.locator("main h1#sce-title").waitFor({ state: "visible", timeout: 10000 });
+      const headingState = await page.evaluate(() => ({
+        headings: [...document.querySelectorAll("h1")].map(node => ({ id: node.id, text: node.textContent, visible: node.getClientRects().length > 0, inMain: Boolean(node.closest("main")) })),
+        titleTag: document.getElementById("sce-title")?.tagName ?? null,
+        mainCount: document.querySelectorAll("main").length,
+      }));
+      const homeHeadings = headingState.headings;
+      if (homeHeadings.length !== 1 || homeHeadings[0].id !== "sce-title" || !homeHeadings[0].inMain || !homeHeadings[0].visible || headingState.titleTag !== "H1") throw new Error(`Criação de sites: H1 hidratado inválido ${JSON.stringify(headingState)}`);
       if (!(await page.locator("#contratar-site").count())) throw new Error("Criação de sites: âncora de contratação ausente");
       for (const width of [390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
