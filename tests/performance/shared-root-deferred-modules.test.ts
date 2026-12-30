@@ -70,3 +70,17 @@ test("the route loader only downloads the brand logo for a visible slow navigati
   expect(loader).toContain('import("@/components/site/BrandLogo")');
   expect(loader).toContain("{visible && shouldShowOverlay ? (");
 });
+
+test("portfolio directory data is not pulled into unrelated initial routes", () => {
+  const route = read("src/routes/portfolio.index.tsx");
+  const directory = read("src/lib/portfolio-directory-items.ts");
+  expect(route).toContain('head: async ({ match, loaderData }');
+  expect(route).toContain('await import("@/lib/portfolio-directory-items")');
+  expect(route).not.toContain('from "@/lib/portfolio-project-lifecycle"');
+  expect(directory).toContain('from "@/lib/portfolio-project-lifecycle"');
+  expect(directory).toContain("export function getVisiblePortfolioItems");
+  expect(directory).toContain("isPublicPortfolioCatalogItem({ ...item, referenceVisible })");
+  expect(directory).toContain("item.canonicalPath ??");
+  expect(route).toContain("visibleItems.map");
+  expect(route).toContain("crawlablePublishedItems.map");
+});
