@@ -1,7 +1,6 @@
 import taperaFirstPaintCss from "@/components/site/tapera-velha.css?url";
 import { lazy, Suspense } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { PrototypeSite } from "./sites.$vertical";
 
 
 
@@ -1555,7 +1554,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
 });
 
 function PortfolioPrototypePage() {
-  const { vertical, slug, overrides, managed, referenceVisible } = Route.useLoaderData();
+  const { slug, overrides, managed, referenceVisible } = Route.useLoaderData();
   const effective = applyPortfolioRuntime(
     {
       slug,
@@ -1814,8 +1813,6 @@ function PortfolioPrototypePage() {
           <DeliciasCaseirasMirassolPage />
         ) : slug === "uberlandia-eletrica-residencial" ? (
           <UberlandiaEletricaResidencialPage />
-        ) : vertical ? (
-          <PrototypeSite vertical={vertical} />
         ) : null}
 
 
