@@ -1,3 +1,4 @@
+import { parseCampaignSearch } from "@/lib/site-config";
 import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-social-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -287,6 +288,33 @@ function Index() {
               <HomeAgencySolutions />
             </MotionChoreo>
           ) : null}
+
+          <section aria-labelledby="home-sites-title" className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
+            <Link
+              to="/sites"
+              search={(current) => parseCampaignSearch(current)}
+              className="group relative isolate flex min-h-48 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-blue-950 to-blue-700 p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-9"
+            >
+              <div className="relative z-10 max-w-[70%]">
+                <p className="text-xs font-bold uppercase tracking-widest text-cyan-200">Sites por segmento</p>
+                <h2 id="home-sites-title" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                  Seu negócio em movimento.
+                </h2>
+                <span className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-cyan-200 px-4 py-2 text-sm font-bold text-blue-950 group-hover:bg-white">
+                  Explorar os sites <span aria-hidden="true">→</span>
+                </span>
+              </div>
+              <img
+                src="/images/segmentos/assembly.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={920}
+                height={920}
+                className="pointer-events-none absolute -right-14 top-1/2 w-44 -translate-y-1/2 -rotate-12 object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:rotate-0 motion-safe:group-hover:scale-105 sm:right-0 sm:w-64 lg:right-12"
+              />
+            </Link>
+          </section>
 
           {on("featured_services") ? (
             <MotionChoreo surface="root-editorial" role="offer">
