@@ -124,7 +124,7 @@ try {
           pageWidth: document.documentElement.scrollWidth,
           windowWidth: document.documentElement.clientWidth,
           button: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().width ?? 0,
-          image: document.querySelector(".sce-screen-main img")?.getBoundingClientRect().width ?? 0,
+          image: document.querySelector(".sce-film-main img")?.getBoundingClientRect().width ?? 0,
           ctaBottom: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().bottom ?? Infinity,
           viewportHeight: window.innerHeight,
         }));
@@ -132,10 +132,23 @@ try {
           throw new Error(`Criação de sites: layout inválido em ${width}px ${JSON.stringify(layout)}`);
         }
       }
-      await page.getByRole("button", { name: "Interiores", exact: true }).click();
-      await page.locator(".sce-feature-copy h3").filter({ hasText: "JKL Decor" }).waitFor();
-      const link = await page.locator(".sce-feature-copy a").getAttribute("href");
-      if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: seletor não atualizou o destino");
+      await page.getByRole("button", { name: /Pareço menor/ }).click();
+      await page.locator(".sce-need-panel h3").filter({ hasText: "Site profissional com identidade própria" }).waitFor();
+      const needHref = await page.locator(".sce-need-panel a").getAttribute("href");
+      if (needHref !== "/site-profissional") throw new Error("Criação de sites: recomendador não atualizou o destino");
+      await page.getByRole("button", { name: "Casa e construção", exact: true }).click();
+      await page.locator(".sce-card h3").filter({ hasText: "JKL Decor" }).waitFor();
+      if (await page.locator(".sce-card").count() !== 1) throw new Error("Criação de sites: filtro da vitrine não isolou o projeto");
+      const link = await page.locator(".sce-card-body a").first().getAttribute("href");
+      if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: vitrine não aponta ao projeto real");
+      await page.getByRole("button", { name: "Celular", exact: true }).click();
+      if (!(await page.locator(".sce-cards-phone").count())) throw new Error("Criação de sites: alternância de dispositivo ausente");
+      await page.locator("#sce-phone-range").focus();
+      await page.locator("#sce-phone-range").press("End");
+      if (await page.locator("#sce-phone-range").inputValue() !== "100") throw new Error("Criação de sites: desmontagem não responde ao teclado");
+      await page.locator("#sce-stay-range").focus();
+      await page.locator("#sce-stay-range").press("End");
+      if (await page.locator("#sce-stay-range").inputValue() !== "100") throw new Error("Criação de sites: hospedagem não responde ao teclado");
       await page.locator("#sce-reveal").focus();
       await page.locator("#sce-reveal").press("Home");
       if (await page.locator("#sce-reveal").inputValue() !== "0") throw new Error("Criação de sites: comparador não responde ao teclado");
@@ -144,8 +157,8 @@ try {
       if (!(await page.locator(".sce-video video").evaluate(video => video.controls && !video.autoplay))) throw new Error("Criação de sites: controles de vídeo ausentes");
       await page.locator(".sce-video summary").click();
       await page.emulateMedia({ reducedMotion: "reduce" });
-      if (await page.locator(".sce-screen-main").evaluate(el => getComputedStyle(el).transform !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
-      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, contratação, galeria, comparador, vídeo e reduced motion");
+      if (await page.locator(".sce-marquee-track").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
+      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, CTA 1ª dobra, recomendador, vitrine, comparador, assinaturas, vídeo e reduced motion");
     }
 
     if (route === "/funil-geo-intelligence-360") {
