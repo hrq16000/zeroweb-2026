@@ -404,7 +404,7 @@ function SegmentBreadcrumb({
   return (
     <>
       <Header />
-      <div className="mx-auto max-w-7xl px-5 pt-4 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pt-page-tight lg:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
           <a
             href={carryCampaign("/sites", search)}
@@ -443,6 +443,7 @@ function SegmentFunnelAction({
         serviceSlug: "criacao-de-sites",
       }}
       fallbackCampaign={search}
+      showArrow={false}
       location={source}
       className={className}
     >
@@ -573,10 +574,10 @@ function RestaurantSitePage({ vertical, search }: InstitutionalPageProps) {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a4f26]">
                 Gastronomia · arquitetura para decidir
               </p>
-              <h1 className="mt-5 max-w-2xl font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="mt-5 max-w-2xl font-display text-5xl font-semibold leading-[1.02] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
                 Cardápio claro. Próximo passo à vista.
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-[#625a50]">
+              <p className="mt-6 max-w-xl text-lg leading-8 max-[380px]:text-base/6 text-[#625a50]">
                 Um site de restaurante pode reunir menu, localização e formas de atendimento.
                 Primeiro definimos o que o estabelecimento oferece; depois organizamos a experiência
                 conforme o material e o escopo aprovados.
@@ -811,10 +812,10 @@ function LegalSitePage({ vertical, search }: InstitutionalPageProps) {
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8b6735]">
                 Presença institucional · advocacia
               </p>
-              <h1 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[0.98] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
                 Informação jurídica pede contexto.
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#4d5b63]">
+              <p className="mt-6 max-w-2xl text-lg leading-8 max-[380px]:text-base/6 text-[#4d5b63]">
                 Apresente a atuação confirmada, as informações do escritório e como iniciar contato.
                 O conteúdo, as áreas e os recursos são definidos com o escritório antes da publicação.
               </p>
@@ -1030,10 +1031,10 @@ function ClinicSitePage({ vertical, search }: InstitutionalPageProps) {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#247766]">
                   Informação institucional · saúde
                 </p>
-                <h1 className="mt-5 max-w-3xl font-display text-5xl font-semibold leading-[1.01] tracking-tight sm:text-6xl lg:text-7xl">
+                <h1 className="mt-5 max-w-3xl font-display text-5xl font-semibold leading-[1.01] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
                   A jornada começa por entender onde seguir.
                 </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-[#49625c]">
+                <p className="mt-6 max-w-2xl text-lg leading-8 max-[380px]:text-base/6 text-[#49625c]">
                   Organize serviços confirmados, informações da equipe e caminhos de contato em um
                   site pensado para a rotina da clínica. Recursos de agendamento ou dados de saúde
                   não são presumidos.
