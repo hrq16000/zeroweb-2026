@@ -125,8 +125,10 @@ try {
           windowWidth: document.documentElement.clientWidth,
           button: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().width ?? 0,
           image: document.querySelector(".sce-screen-main img")?.getBoundingClientRect().width ?? 0,
+          ctaBottom: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().bottom ?? Infinity,
+          viewportHeight: window.innerHeight,
         }));
-        if (layout.pageWidth > layout.windowWidth + 2 || layout.button < 44 || layout.image < 100) {
+        if (layout.pageWidth > layout.windowWidth + 2 || layout.button < 44 || layout.image < 100 || layout.ctaBottom > layout.viewportHeight) {
           throw new Error(`Criação de sites: layout inválido em ${width}px ${JSON.stringify(layout)}`);
         }
       }

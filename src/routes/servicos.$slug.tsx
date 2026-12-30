@@ -341,7 +341,7 @@ function ServicePage() {
       <Header />
       <main className="pt-6">
         {isSiteCreation && (
-          <SiteCreationExperience title={data.h1} description={data.description} priceLabel={priceLabel} pricePeriod={data.pricePeriod} deliveryDays={data.deliveryDays} />
+          <SiteCreationExperience title={data.h1} priceLabel={priceLabel} pricePeriod={data.pricePeriod} deliveryDays={data.deliveryDays} />
         )}
         {isProduct ? (
           // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.

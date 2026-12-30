@@ -35,3 +35,11 @@ test("keyboard and motion alternatives are preserved", () => {
   expect(css).toContain(":focus-visible");
   expect(css).toContain("@supports(animation-timeline:view())");
 });
+
+test("hero copy is concise and the complete catalog description remains available", () => {
+  const summary = view.match(/<p className="sce-summary">([^<]+)<\/p>/)?.[1];
+  expect(summary).toBeDefined();
+  expect(summary!.length).toBeLessThan(160);
+  expect(route).toContain('<p className="text-base text-muted-foreground leading-relaxed">{data.description}</p>');
+  expect(view).not.toContain("{description}");
+});
