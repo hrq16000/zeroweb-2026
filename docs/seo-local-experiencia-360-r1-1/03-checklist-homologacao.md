@@ -10,6 +10,8 @@ Protocolo `0WEB-SEO-LOCAL-EXPERIENCIA-360-20261230-R1.1-MUSE`. Checklist **bloqu
 - [ ] Zonas/bairros ou segmentos como elemento útil e navegável, não lista decorativa.
 - [ ] FAQ próprio da intenção, diferente do FAQ das páginas vizinhas.
 - [ ] Teste do nome trocado aprovado: o texto não continua específico trocando a cidade.
+- [ ] **Anti-espelho aprovado:** a página não é espelho de nenhuma outra da malha — inclusive das páginas da mesma cidade (geral × institucional × segmento × bairro). Intenção, H1, conteúdo, FAQ, família visual e ordem de seções próprios.
+- [ ] **Frase curta + frases longas:** a frase curta da intenção está no H1/title e as frases longas reais daquela intenção estão respondidas em seções/FAQ próprios.
 - [ ] Nenhum escritório/endereço local, cliente, avaliação, depoimento ou resultado inventado; atendimento online nacional declarado.
 - [ ] Casos reais com link e prova; exemplo/simulação rotulado como exemplo.
 - [ ] Nenhuma promessa de posição, indexação ou venda; palavra “funil” ausente do texto ao cliente.

@@ -33,3 +33,4 @@ Como nada desta frente tinha sido passado ao Ponto, o pacote inclui também a ba
 5. **Sem promessa** de posição, indexação ou venda.
 6. **Acessibilidade e performance** são requisito de publicação, não acabamento opcional (ver checklist).
 7. **Mesmo esqueleto proibido:** reutilizar layout/tipografia/estrutura trocando só cor, texto ou nome da cidade é a falha da v1 rejeitada e não volta em nenhum nível da malha.
+8. **Anti-espelho, frase curta + frases longas (Rike, 30/12/2026):** cada página é diferente, não espelho — inclusive dentro da mesma cidade. A malha funciona com SEO de frases curtas (intenção primária no H1/title) e frases longas (cauda longa respondida em seções e FAQ próprios de cada página).

@@ -38,6 +38,15 @@ Uma página só existe se responder, melhor que uma página genérica responderi
 
 Regras de URL: slug sem acento, minúsculo, hífen; uma intenção primária por URL; variações da mesma intenção (“criação de site em Campinas” × “criar site em Campinas” × “site profissional para empresas em Campinas”) são **seções e FAQ da mesma página**, não URLs separadas, salvo se a intenção for de fato outra (segmento, bairro ou oferta distinta). Cidade homônima em estados diferentes desambigua com UF no slug (ex.: `/santa-cruz-rn/criacao-de-sites` × `/santa-cruz-pe/criacao-de-sites`) e o nome completo com UF no conteúdo. Como a cidade ocupa o primeiro segmento da URL, o registro no motor mantém uma **lista de slugs reservados** (ex.: `servicos`, `portfolio`, `catalogo`, `solucoes`, `sobre`, `app`, `blog` e demais rotas existentes) que nenhuma cidade pode ocupar. A raiz `/{cidade}/` fica reservada para um eventual hub local da cidade — não criar página vazia nela. As páginas de cidade já no ar no padrão cidade primeiro são fila de **enriquecimento** (família visual + conteúdo próprio pelo checklist), não de recriação.
 
+### Regra anti-espelho e frases curtas × longas (Rike, 30/12/2026)
+
+**O importante é cada página ser diferente — não espelho.** A intenção da malha é funcionar com SEO de **frases curtas e frases longas** ao mesmo tempo:
+
+- **Frase curta** é a intenção primária da URL, no H1 e no title: “criação de sites em Recife”, “site institucional em Recife”, “criação de sites em Londrina”. É a busca direta, de quem já sabe o que quer.
+- **Frases longas** (cauda longa) são as buscas completas, do jeito que a pessoa pergunta: “quanto custa um site profissional para uma clínica em Campinas”, “empresa que faz site para pizzaria no Cambuí”, “site para pousada em Guaratuba com reserva direta”. Cada página responde às frases longas da **sua** intenção em seções e FAQ próprios — é aí que a página ganha de concorrente genérico e é citada por IA.
+- **Anti-espelho vale dentro da mesma cidade também:** geral × institucional × segmento × bairro da mesma cidade não são espelho uma da outra — intenção, H1, conteúdo, FAQ, família visual e ordem de seções diferentes. Se duas páginas só mudam a frase curta e repetem o resto, uma delas está errada: ou ganha conteúdo próprio de verdade, ou vira seção da outra.
+- Frase longa nova que aparece na medição (Search Console) vira seção/FAQ da página dona da intenção; se crescer e tiver intenção própria, vira página nova na teia — nunca cópia da página-mãe.
+
 ## 4. Famílias de intenção (o que cada tipo de página responde)
 
 | Família | Buscas típicas | Pergunta central da página | Conteúdo que a diferencia |
