@@ -15,6 +15,7 @@ import type { PublicServiceFull, GalleryItem } from "@/lib/services-public.funct
 import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { ProductGallery } from "@/components/site/ProductGallery";
+import { SiteCreationExperience, SiteCreationShowcase } from "@/components/site/SiteCreationExperience";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
@@ -321,6 +322,7 @@ function ServicePage() {
         : `R$ ${Number(data.price).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}`;
 
   const isProduct = !isTrafegoPago && data.price != null && data.price > 0;
+  const isSiteCreation = slug === "criacao-de-sites";
 
   // Constrói galeria do serviço: imagem principal + imagens da galeria (sem duplicar).
   const shopImages = (() => {
@@ -338,9 +340,12 @@ function ServicePage() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
       <main className="pt-6">
+        {isSiteCreation && (
+          <SiteCreationExperience title={data.h1} description={data.description} priceLabel={priceLabel} pricePeriod={data.pricePeriod} deliveryDays={data.deliveryDays} />
+        )}
         {isProduct ? (
           // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.
-          <section className="py-10 lg:py-14">
+          <section id={isSiteCreation ? "contratar-site" : undefined} className="py-10 lg:py-14 scroll-mt-28">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">{data.category}</p>
               <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-8 lg:gap-12 items-start">
@@ -348,9 +353,11 @@ function ServicePage() {
                   <ProductGallery key={slug} images={shopImages} productName={data.name} slug={slug} category={data.category} />
                 </div>
                 <aside className="space-y-5 lg:sticky lg:top-24">
-                  <h1 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
-                    {data.h1}
-                  </h1>
+                  {isSiteCreation ? (
+                    <h2 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">{data.name}: escopo e contratação</h2>
+                  ) : (
+                    <h1 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">{data.h1}</h1>
+                  )}
                   <p className="text-base text-muted-foreground leading-relaxed">{data.description}</p>
 
                   <div className="flex flex-wrap gap-2">
@@ -412,13 +419,17 @@ function ServicePage() {
             </div>
           </section>
         ) : (
-          <section className="py-16 bg-hero">
+          <section id={isSiteCreation ? "contratar-site" : undefined} className="py-16 bg-hero scroll-mt-28">
             <div className="mx-auto max-w-5xl px-5 lg:px-8 text-center">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold">{data.category}</p>
-              <h1 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">
-                {data.h1.split(" ").slice(0, -2).join(" ")}{" "}
-                <span className="text-gradient">{data.h1.split(" ").slice(-2).join(" ")}</span>
-              </h1>
+              {isSiteCreation ? (
+                <h2 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">{data.name}: escopo e contratação</h2>
+              ) : (
+                <h1 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">
+                  {data.h1.split(" ").slice(0, -2).join(" ")}{" "}
+                  <span className="text-gradient">{data.h1.split(" ").slice(-2).join(" ")}</span>
+                </h1>
+              )}
               <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">{data.description}</p>
 
               {(priceLabel || data.deliveryDays) && (
@@ -480,6 +491,7 @@ function ServicePage() {
 
 
 
+        {isSiteCreation && <SiteCreationShowcase />}
         <section className="py-8" aria-labelledby="service-scope-title">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <div className="grid gap-4 rounded-3xl border border-primary/20 bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1fr]">
