@@ -60,7 +60,7 @@ jobs:
       - name: Gate — E2E responsivo Presença Web Essencial (375/390/768/1440px)
         run: bun run test:e2e:pwe-mobile
 
-      - name: Gate — Oferta anual: primeira pintura, consentimento, vídeo sob demanda e funil
+      - name: "Gate — Oferta anual: primeira pintura, consentimento, vídeo sob demanda e funil"
         run: QA_HOST="$E2E_BASE_URL" node scripts/qa-site-90-annual-fast-paint.mjs
 
       - name: Gate — E2E de hidratação (sem console error, sem blank screen)
