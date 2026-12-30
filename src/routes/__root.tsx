@@ -122,7 +122,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // APTOS retains its full route CSS, but its remote font sheet need not block paint.
     const isAptosPortfolio = matches.some(({ routeId, params }) => String(routeId) === "/portfolio/$slug" &&
       String((params as { slug?: string }).slug ?? "") === "autoescola-aptos");
-    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio;
+    // Centro Mega also retains its full route CSS. Like APTOS, keep its
+    // fonts but do not block first paint on the remote sheet.
+    const isCentroMegaPortfolio = matches.some(({ routeId, params }) => String(routeId) === "/portfolio/$slug" &&
+      String((params as { slug?: string }).slug ?? "") === "centro-mega");
+    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio || isCentroMegaPortfolio;
     return ({
     meta: [
       { charSet: "utf-8" },

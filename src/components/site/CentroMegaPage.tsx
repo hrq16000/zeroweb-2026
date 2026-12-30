@@ -421,9 +421,11 @@ export function CentroMegaPage() {
         <main>
           <MotionFirstPaint><section id="inicio" className="relative isolate overflow-hidden px-4 pb-18 pt-14 sm:pb-24 sm:pt-20 lg:px-8 lg:pb-28">
             <div className="absolute inset-0 -z-30 opacity-25 bg-[linear-gradient(rgba(34,211,238,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,.16)_1px,transparent_1px)] bg-[size:54px_54px]" />
-            <div className="absolute left-[-12rem] top-[-10rem] -z-20 h-[34rem] w-[34rem] rounded-full bg-cyan-400/20 blur-[110px]" />
-            <div className="absolute right-[-8rem] top-[8rem] -z-20 h-[32rem] w-[32rem] rounded-full bg-violet-500/20 blur-[120px]" />
-            <div className="absolute bottom-[-12rem] left-[35%] -z-20 h-[30rem] w-[30rem] rounded-full bg-fuchsia-500/10 blur-[120px]" />
+            {/* Preserve the three-color cinematic lighting without rasterizing
+                three large filtered layers on the critical first frame. */}
+            <div aria-hidden="true" className="absolute inset-0 -z-20 pointer-events-none" style={{
+              background: "radial-gradient(ellipse 34rem 34rem at 4% 2%, rgba(34,211,238,.18), transparent 72%), radial-gradient(ellipse 32rem 32rem at 100% 31%, rgba(139,92,246,.18), transparent 72%), radial-gradient(ellipse 30rem 30rem at 58% 100%, rgba(217,70,239,.1), transparent 72%)",
+            }} />
 
             <div className="mx-auto max-w-[92rem]">
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
