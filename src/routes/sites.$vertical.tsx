@@ -1,3 +1,4 @@
+import { SegmentShowcase } from "@/components/segments/SegmentShowcase";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -57,9 +58,9 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   imobiliarias: {
     slug: "imobiliarias",
     name: "Imobiliárias e Corretores",
-    hero: "Site para Imobiliária com busca de imóveis e captação de leads",
+    hero: "Site para imobiliárias e corretores com busca de imóveis",
     subheadline:
-      "Catálogo de imóveis, filtros por bairro/valor/tipo, integração com CRM e WhatsApp. Captura lead enquanto o cliente ainda está navegando.",
+      "Mostre os ambientes de cada imóvel e ofereça filtros por bairro, valor e tipo. O cliente pode pedir uma visita. Integrações com CRM e WhatsApp dependem do projeto.",
     painPoints: [
       "Catálogo desatualizado afasta o cliente",
       "Lead que veio do anúncio se perde antes de virar visita",
@@ -93,9 +94,9 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   oficinas: {
     slug: "oficinas",
     name: "Oficinas Mecânicas e Auto Center",
-    hero: "Site para Oficina que aparece quando o carro quebra",
+    hero: "Site para oficina mecânica e auto center",
     subheadline:
-      "Serviços, especialidades (carro/moto/caminhão), localização, WhatsApp direto. Otimizado para buscas de urgência tipo 'oficina mecânica perto de mim'.",
+      "Mostre quais reparos a oficina faz, os tipos de veículo atendidos e como chegar. Quem busca uma oficina por perto pode conferir o serviço antes de pedir um orçamento.",
     painPoints: [
       "Cliente em emergência acha concorrente primeiro",
       "Não mostra os serviços que você cobra mais caro",
@@ -112,9 +113,9 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   lojas: {
     slug: "lojas",
     name: "Lojas e Comércio Físico",
-    hero: "Site para Loja que leva gente até a porta",
+    hero: "Site para lojas com vitrine de produtos",
     subheadline:
-      "Vitrine digital dos produtos, localização, horários, WhatsApp e integração com Instagram. Atrai cliente do bairro e fortalece a marca local.",
+      "Organize as coleções e mostre a localização e os horários da loja. Combine a vitrine com o Instagram e o atendimento por WhatsApp.",
     painPoints: [
       "Cliente passa na frente mas não conhece a loja",
       "Não aparece no Google Maps quando deveria",
@@ -122,8 +123,8 @@ export const VERTICALS: Record<string, VerticalConfig> = {
       "Sem site, parece pequeno demais para confiar",
     ],
     services: [
-      { title: "Site Express", desc: "Vitrine, contato e localização em 24h.", to: "/servicos/site-express" },
-      { title: "Google Meu Negócio", desc: "Apareça no mapa quando alguém buscar produto.", to: "/servicos/google-meu-negocio" },
+      { title: "Site Express", desc: "Vitrine, contato e localização da loja.", to: "/servicos/site-express" },
+      { title: "Google Meu Negócio", desc: "Informações da loja e dos produtos no mapa.", to: "/servicos/google-meu-negocio" },
       { title: "Gestão de redes sociais", desc: "Conteúdo que vira visita na loja física.", to: "/servicos/gestao-redes-sociais" },
     ],
     keywords: "site para loja, site comércio local, presença digital lojista",
@@ -131,9 +132,9 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   comercios: {
     slug: "comercios",
     name: "Comércios e Pequenos Negócios",
-    hero: "Site para Comércio Local que disputa o Google",
+    hero: "Site para comércio local e pequenos negócios",
     subheadline:
-      "Presença profissional para qualquer comércio: padaria, mercado, pet shop, papelaria. Apareça no Google, no Maps e no WhatsApp do cliente.",
+      "Mostre o que está disponível em cada horário na padaria, no mercado, na papelaria ou no pet shop. Reúna endereço, mapa e formas de atendimento.",
     painPoints: [
       "Sem site, cliente acha que você fechou",
       "Concorrente com loja igual aparece sempre primeiro",
@@ -150,7 +151,7 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   beleza: {
     slug: "beleza",
     name: "Beleza e Estética",
-    hero: "Site para profissionais de beleza que lota a agenda",
+    hero: "Site para salões, barbearias e profissionais de beleza",
     subheadline: "Apresente seus serviços de beleza, resultados e horários com uma página elegante, rápida e otimizada para buscas locais.",
     painPoints: [
       "Cliente não encontra seus serviços no Google",
@@ -168,9 +169,9 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   "prestadores-de-servicos": {
     slug: "prestadores-de-servicos",
     name: "Prestadores de Serviços",
-    hero: "Site para Prestador de Serviço que gera orçamento todo dia",
+    hero: "Site para prestadores de serviços com pedidos de orçamento",
     subheadline:
-      "Eletricista, encanador, dedetizadora, jardineiro, marceneiro, personal, estética, beleza. Site simples, WhatsApp em destaque e SEO local agressivo.",
+      "Da pintura à marcenaria, mostre o antes e depois. Para elétrica, hidráulica, dedetização, jardinagem, personal trainer, estética e beleza, detalhe a região atendida e como pedir orçamento.",
     painPoints: [
       "Cliente urgente busca no Google e acha outro",
       "Sem portfólio visual, perde para concorrente com Insta forte",
@@ -199,13 +200,12 @@ export const Route = createFileRoute("/sites/$vertical")({
     const url = absUrl(`/sites/${v.slug}`);
     const title = `${v.hero} · 0WEB`;
     const desc = v.subheadline;
-    const isInstitutionalVertical = ["restaurantes", "advocacia", "clinicas"].includes(v.slug);
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { name: "keywords", content: v.keywords },
-        ...(isInstitutionalVertical ? [{ name: "robots", content: "index,follow" }] : []),
+        { name: "robots", content: "index,follow" },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
@@ -262,7 +262,8 @@ function VerticalHub() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main>
+      <main className="pt-page-tight">
+        <SegmentShowcase key={v.slug} slug={v.slug} search={search} />
         <nav aria-label="Breadcrumb" className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 pt-5 text-sm lg:px-8">
           <a
             href={carryCampaign("/sites", search)}
@@ -273,7 +274,7 @@ function VerticalHub() {
           <span aria-hidden="true">/</span>
           <span aria-current="page" className="text-muted-foreground">{v.name}</span>
         </nav>
-        <section className="pt-page pb-12">
+        <section id="solucoes-do-segmento" className="scroll-mt-24 pt-8 pb-12">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               Sites por segmento · {v.name}
@@ -282,12 +283,14 @@ function VerticalHub() {
             <p className="mt-5 text-lg text-muted-foreground max-w-3xl">{v.subheadline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <FunnelCTAButton
+                fallbackCampaign={search}
                 intent={{ purpose: "diagnosis", source: `sites_${v.slug}_hero_diag`, pagePath: `/sites/${v.slug}`, placement: "hero", serviceSlug: "criacao-de-sites" }}
                 label="Solicitar diagnóstico grátis"
                 location={`sites_${v.slug}_hero_diag`}
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-primary text-primary-foreground font-semibold px-6 py-3 shadow-glow-primary uppercase text-sm tracking-wide"
               />
               <FunnelCTAButton
+                fallbackCampaign={search}
                 intent={{ purpose: "proposal", source: `sites_${v.slug}_hero`, pagePath: `/sites/${v.slug}`, placement: "hero", serviceSlug: "criacao-de-sites" }}
                 label="Falar com especialista"
                 location={`sites_${v.slug}_hero`}
@@ -318,9 +321,9 @@ function VerticalHub() {
             <h2 className="text-2xl sm:text-3xl font-bold">Serviços recomendados para {v.name}</h2>
             <div className="mt-8 grid md:grid-cols-3 gap-5">
               {v.services.map((s: { title: string; desc: string; to: string }) => (
-                <Link
+                <a
                   key={s.to}
-                  to={s.to as any}
+                  href={carryCampaign(s.to, search)}
                   className="group rounded-2xl border border-border bg-card p-6 hover:border-primary hover:shadow-elegant transition"
                 >
                   <h3 className="text-lg font-bold">{s.title}</h3>
@@ -328,7 +331,7 @@ function VerticalHub() {
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     Ver serviço <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                </Link>
+                </a>
               ))}
             </div>
           </div>
@@ -338,7 +341,7 @@ function VerticalHub() {
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <h2 className="text-2xl font-bold">Explore outros caminhos</h2>
             <div className="mt-5 flex flex-wrap gap-3">
-              {VERTICAL_LIST.filter((item) => item.slug !== v.slug).slice(0, 5).map((item) => (
+              {VERTICAL_LIST.filter((item) => item.slug !== v.slug).map((item) => (
                 <a
                   key={item.slug}
                   href={carryCampaign(`/sites/${item.slug}`, search)}
@@ -366,6 +369,7 @@ function VerticalHub() {
               O diagnóstico ajuda a entender a necessidade. Escopo, investimento e prazo são confirmados antes da contratação.
             </p>
             <FunnelCTAButton
+              fallbackCampaign={search}
               intent={{ purpose: "diagnosis", source: `sites_${v.slug}_footer`, pagePath: `/sites/${v.slug}`, placement: "footer", serviceSlug: "criacao-de-sites" }}
               label="Solicitar diagnóstico grátis"
               location={`sites_${v.slug}_footer`}

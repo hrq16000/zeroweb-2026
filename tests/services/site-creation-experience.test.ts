@@ -39,13 +39,18 @@ test("experiência A inteira: recomendador, famílias, vitrine, comparador, assi
   }
   expect(view).toContain('href="/site-profissional"');
   expect(view).toContain('href="/site-90-por-ano"');
-  expect(view).toContain("modalidades distintas");
+  expect(view).toContain("Modalidades distintas:");
+  expect(view).toContain('h1 id="sce-title" className="sce-manifesto"');
+  expect(view).toContain('device === "phone" ? "-390.webp" : "-640.webp"');
+  expect(view).toContain("new IntersectionObserver");
+  expect(view).toContain("document.hidden || motion.matches");
 });
 
 test("usa mídia real existente, sem autoplay nem alegações fabricadas", () => {
   for (const slug of ["jkl-decor", "old-school-bakecheri", "pousada-azul-atlantica", "barbearia-do-guizao"]) {
     expect(existsSync(`public/images/site-profissional/editorial/${slug}-390.webp`)).toBe(true);
     expect(existsSync(`public/images/site-profissional/editorial/${slug}-640.webp`)).toBe(true);
+    expect(existsSync(`public/images/site-profissional/editorial/${slug}-1060.webp`)).toBe(true);
   }
   expect(existsSync("public/images/site-profissional/galeria/pousada-navegacao.webm")).toBe(true);
   expect(view).toContain('preload="none"');

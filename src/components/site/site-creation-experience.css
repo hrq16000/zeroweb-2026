@@ -23,8 +23,7 @@
 .sce-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sce-hero{background:radial-gradient(900px 500px at 85% -10%,rgba(0,119,255,.35),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(25,211,255,.16),transparent 60%),var(--sce-ink)}
 .sce-hero-inner{width:min(100% - 3rem,1280px);margin-inline:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(2.5rem,6vw,5rem);position:relative}
-.sce-hero h1{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin-top:.8rem}
-.sce-manifesto{font-size:clamp(2.7rem,7.5vw,6.2rem);line-height:.98;letter-spacing:-.02em;font-weight:900;margin-top:.6rem}
+.sce-hero h1.sce-manifesto{font-size:clamp(2.7rem,7.5vw,6.2rem);line-height:.98;letter-spacing:-.02em;font-weight:900;margin-top:.6rem}
 .sce-summary{color:var(--sce-muted);font-size:clamp(1.02rem,1.6vw,1.25rem);max-width:62ch;line-height:1.55;margin-top:1.2rem}
 .sce-offer{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
 .sce-offer span{border:1px solid var(--sce-line);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.9rem}
@@ -167,7 +166,7 @@
   .sce-fam-grid,.sce-cards,.sce-steps{grid-template-columns:1fr}
   .sce-fam{min-height:0}
   .sce-actions .sce-button{width:100%;justify-content:center}
-  .sce-manifesto{font-size:2.55rem}
+  .sce-hero h1.sce-manifesto{font-size:2.55rem}
   .sce-stay-form{grid-template-columns:1fr 1fr}
   .sce-container,.sce-hero-inner{width:min(100% - 2rem,1280px)}
 }

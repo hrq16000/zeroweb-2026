@@ -116,7 +116,8 @@ try {
 
     if (route === "/servicos/criacao-de-sites") {
       await page.locator("#sce-title").waitFor({ state: "visible", timeout: 10000 });
-      if (await page.locator("main h1").count() !== 1) throw new Error("Criação de sites: H1 não único");
+      const homeHeadings = await page.locator("main h1").evaluateAll(nodes => nodes.map(node => ({ id: node.id, text: node.textContent, visible: node.getClientRects().length > 0 })));
+      if (homeHeadings.length !== 1 || homeHeadings[0].id !== "sce-title") throw new Error(`Criação de sites: H1 não único ou incorreto ${JSON.stringify(homeHeadings)}`);
       if (!(await page.locator("#contratar-site").count())) throw new Error("Criação de sites: âncora de contratação ausente");
       for (const width of [390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -143,6 +144,8 @@ try {
       if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: vitrine não aponta ao projeto real");
       await page.getByRole("button", { name: "Celular", exact: true }).click();
       if (!(await page.locator(".sce-cards-phone").count())) throw new Error("Criação de sites: alternância de dispositivo ausente");
+      const phoneImage = await page.locator(".sce-cards-phone .sce-shot img").getAttribute("src");
+      if (!phoneImage?.endsWith("jkl-decor-390.webp")) throw new Error("Criação de sites: captura móvel incorreta");
       await page.locator("#sce-phone-range").focus();
       await page.locator("#sce-phone-range").press("End");
       if (await page.locator("#sce-phone-range").inputValue() !== "100") throw new Error("Criação de sites: desmontagem não responde ao teclado");
@@ -158,6 +161,19 @@ try {
       await page.locator(".sce-video summary").click();
       await page.emulateMedia({ reducedMotion: "reduce" });
       if (await page.locator(".sce-marquee-track").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
+      const grass = page.locator("canvas.sce-grass");
+      await grass.scrollIntoViewIfNeeded();
+      await page.mouse.move(1, 1);
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector("canvas.sce-grass");
+        if (!canvas?.width || !canvas.height) return false;
+        return canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data.some((n, i) => i % 4 === 3 && n > 0);
+      });
+      const grassBefore = await grass.evaluate(canvas => canvas.toDataURL());
+      const grassBox = await grass.boundingBox();
+      if (!grassBox) throw new Error("Criação de sites: gramado não visível");
+      await grass.hover({ position: { x: grassBox.width / 2, y: grassBox.height * 0.8 } });
+      await page.waitForFunction(before => document.querySelector("canvas.sce-grass")?.toDataURL() !== before, grassBefore);
       console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, CTA 1ª dobra, recomendador, vitrine, comparador, assinaturas, vídeo e reduced motion");
     }
 
