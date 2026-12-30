@@ -1,0 +1,16 @@
+ordem,cidade,uf,slug,intencao_primaria,familia_visual,lote,estado,indexavel
+0,Curitiba,PR,curitiba,cidade_transacional,F01,migracao,rascunho,false
+0,Sao Jose dos Pinhais,PR,sao-jose-dos-pinhais,cidade_transacional,F02,migracao,rascunho,false
+1,Londrina,PR,londrina,cidade_transacional,F06,A,rascunho,false
+2,Maringa,PR,maringa,cidade_profissional,F04,A,rascunho,false
+3,Ponta Grossa,PR,ponta-grossa,cidade_profissional,F11,A,rascunho,false
+4,Cascavel,PR,cascavel,cidade_transacional,F06,A,rascunho,false
+5,Foz do Iguacu,PR,foz-do-iguacu,cidade_transacional,F07,A,rascunho,false
+6,Paranagua,PR,paranagua,cidade_profissional,F13,B,rascunho,false
+7,Guaratuba,PR,guaratuba,cidade_transacional,F05,B,rascunho,false
+8,Matinhos,PR,matinhos,cidade_transacional,F12,B,rascunho,false
+9,Colombo,PR,colombo,cidade_transacional,F12,C,rascunho,false
+10,Pinhais,PR,pinhais,cidade_transacional,F03,C,rascunho,false
+11,Araucaria,PR,araucaria,cidade_profissional,F11,C,rascunho,false
+12,Fazenda Rio Grande,PR,fazenda-rio-grande,cidade_transacional,F14,C,rascunho,false
+13,Campo Largo,PR,campo-largo,cidade_transacional,F08,C,rascunho,false

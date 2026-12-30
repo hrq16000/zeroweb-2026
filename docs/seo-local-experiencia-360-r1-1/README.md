@@ -19,6 +19,8 @@ Os três pilotos estão **aprovados** — Curitiba (jornal/mapa de bairros), Sã
 | `matriz-familias.csv` | A matriz em formato tabular, para o Ponto importar/registrar no motor. |
 | `registro-pagina.schema.json` | Schema do registro de cada página (metadados que o motor deve guardar para garantir diversidade e elegibilidade). |
 | `prototipo-biblioteca.html` | Protótipo navegável e independente da biblioteca de famílias (quadro visual com exemplos de composições distintas). `noindex`, sem ligação com produção. |
+| `05-primeira-onda-parana.md` | Primeira onda desenhada página a página para o Ponto executar: polos dos extremos, litoral e RM de Curitiba (13 páginas novas + migração dos pilotos), com família, H1, contexto a verificar, bairros, segmentos, FAQ e links de cada uma. Registra as famílias novas F13 (Porto) e F14 (Vai-e-vem metropolitano). |
+| `registros-primeira-onda.csv` | Fila da primeira onda em formato de registro (slug, intenção, família, lote, estado `rascunho`, `indexavel: false`). |
 
 Como nada desta frente tinha sido passado ao Ponto, o pacote inclui também a base R1 em `pilotos-r1/`: `plano-reformulacao-expansao.md` (priorização e ondas), `alternativas-documentadas.md` (acervo dos pilotos e das direções A/B/C), `nota-experiencia-seo-acessibilidade.md` e os três pilotos aprovados navegáveis (`curitiba.html`, `sao-jose-dos-pinhais.html`, `sao-paulo.html` — protótipos `noindex`, não publicados). Esses documentos continuam valendo e não são substituídos pela R1.1.
 
