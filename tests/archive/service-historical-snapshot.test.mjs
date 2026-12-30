@@ -50,7 +50,15 @@ test("assets congelados possuem digests fixos e não dependem de catálogo vivo"
   assert.doesNotMatch(archive, /https?:\/\/[^"<>\s]+\.supabase\.co|fonts\.googleapis\.com|fonts\.gstatic\.com/i);
 });
 
-test("arquivo histórico é listado no sitemap de páginas e não é produto", () => {
+test("arquivo histórico tem sitemap autônomo, sem duplicidade nem produto", () => {
   const pages = readFileSync("src/routes/sitemap-pages[.]xml.ts", "utf8");
-  assert.match(pages, /path: "\/servicos\/criacao-de-sites_2", changefreq: "yearly", priority: "0.2", lastmod: "2026-12-30"/);
+  const services = readFileSync("src/routes/sitemap-services[.]xml.ts", "utf8");
+  const root = readFileSync("src/routes/sitemap[.]xml.ts", "utf8");
+  const archives = readFileSync("public/sitemap-archives.xml", "utf8");
+  assert.ok(root.includes('"sitemap-archives.xml"'));
+  assert.ok(archives.includes("<loc>https://0web.com.br/servicos/criacao-de-sites_2</loc>"));
+  assert.ok(archives.includes("<lastmod>2026-12-30</lastmod>"));
+  assert.equal((archives.match(/<loc>/g) ?? []).length, 1);
+  assert.ok(!pages.includes("criacao-de-sites_2"));
+  assert.ok(!services.includes("criacao-de-sites_2"));
 });

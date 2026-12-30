@@ -17,6 +17,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           "sitemap-portfolio.xml",
           "sitemap-services.xml",
           "sitemap-pages.xml",
+          // Arquivos históricos são independentes do catálogo comercial.
+          "sitemap-archives.xml",
           "sitemap-solutions.xml",
           "sitemap-cities.xml",
           "sitemap-city-services.xml",
