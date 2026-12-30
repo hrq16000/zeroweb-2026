@@ -61,8 +61,8 @@ try {
   const raw = await setup(390, null, false);
   await raw.page.locator("main h1").waitFor();
   assert.match(await raw.page.locator("main h1").innerText(), /90/);
-  assert.equal(await raw.page.locator("style#0web-annual-first-frame").count(), 1);
-  const full = raw.page.locator("link#0web-full-portfolio-css");
+  assert.equal(await raw.page.locator('style[id="0web-annual-first-frame"]').count(), 1);
+  const full = raw.page.locator('link[id="0web-full-portfolio-css"]');
   assert.equal(await full.getAttribute("media"), "print");
   const action = await raw.page.locator(".z90-hero form").getAttribute("action");
   assert(action);
@@ -87,7 +87,7 @@ try {
     );
     await page.locator(".z90-hero form button").waitFor();
     await page.waitForFunction(
-      () => document.querySelector("link#0web-full-portfolio-css")?.media === "all",
+      () => document.getElementById("0web-full-portfolio-css")?.media === "all",
     );
     assert.equal(stats.pixel, 0);
     assert.equal(stats.video, 0);
