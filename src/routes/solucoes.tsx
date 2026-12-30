@@ -32,7 +32,7 @@ export const Route = createFileRoute("/solucoes")({
     const url = absUrl("/solucoes");
     const title = "Soluções digitais sob medida para empresas · 0WEB";
     const desc =
-      "A 0WEB conecta estratégia, desenvolvimento de sistemas, produtos digitais e execução para transformar desafios empresariais em projetos sob medida.";
+      "A 0WEB conecta criação de sites institucionais, estratégia, desenvolvimento de sistemas e produtos digitais para transformar desafios empresariais em projetos sob medida.";
     const items = loaderData?.solutions ?? [];
     const itemList = {
       "@type": "ItemList",
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/solucoes")({
         {
           name: "keywords",
           content:
-            "soluções digitais, consultoria estratégica, desenvolvimento SaaS, sistemas web, projetos sob medida, 0WEB",
+            "soluções digitais, criação de sites institucionais, sites profissionais para empresas, consultoria estratégica, desenvolvimento SaaS, sistemas web, projetos sob medida, 0WEB",
         },
         { name: "robots", content: "index, follow, max-image-preview:large" },
         { property: "og:title", content: title },
@@ -328,6 +328,62 @@ function SolucoesPage() {
                   );
                 })}
               </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="solutions-sites-title" className="relative isolate overflow-hidden bg-[#eef5fb] px-5 py-16 sm:px-8 sm:py-24" id="criacao-de-sites">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full border border-sky-300/30" />
+            <div className="relative mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
+              <MotionReveal variant="left">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#126eb4]">
+                  <span className="h-px w-8 bg-[#126eb4]" /> Presença digital e aquisição
+                </span>
+                <h2 id="solutions-sites-title" className="mt-5 max-w-2xl font-display text-3xl font-semibold leading-[1.08] tracking-[-.045em] text-[#102039] sm:text-5xl">
+                  Criação de sites que vendem
+                </h2>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-700">
+                  A 0WEB desenvolve sites institucionais com foco em performance e resultados.
+                  Para empresas que precisam de uma presença digital robusta, criamos uma estrutura
+                  que apresenta seus serviços, traduz a identidade da marca e facilita a aquisição
+                  de clientes. Do conteúdo ao formulário, cada etapa é pensada para transformar
+                  interesse em oportunidades de negócio.
+                </p>
+                <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">
+                  Um site profissional precisa carregar rápido no celular, organizar informações
+                  com clareza e oferecer caminhos de contato simples. Trabalhamos SEO técnico,
+                  conteúdo relevante e páginas interligadas para ampliar a visibilidade nas buscas,
+                  sem prometer posições garantidas. No projeto avulso de criação de sites, a entrega
+                  é prevista em até 15 dias conforme briefing completo e escopo combinado.
+                  Atendemos empresas de todo o Brasil, de forma remota.
+                </p>
+                <div className="mt-7 flex flex-col flex-wrap gap-3 sm:flex-row">
+                  <Link to="/servicos/$slug" params={{ slug: "criacao-de-sites" }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#102d50] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#175a89] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#126eb4]">
+                    Conhecer criação de sites <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                  <Link to="/criacao-de-site-institucional" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#b2cce5] px-6 py-3 text-sm font-bold text-[#102d50] hover:border-[#126eb4]">
+                    Sites institucionais por região <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </Link>
+                </div>
+              </MotionReveal>
+              <MotionReveal variant="up" delay={120} className="border-t-2 border-[#83b8df] bg-white p-6 sm:p-8">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-[#102039]">Um ativo digital feito para crescer</h3>
+                <ul className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
+                  {[
+                    "Design responsivo e identidade visual definida para a marca.",
+                    "Arquitetura de conteúdo e SEO para os serviços e cidades relevantes.",
+                    "Jornada de conversão com chamadas claras e funil de contato.",
+                    "Portfólio, provas reais e indicadores de performance conforme o escopo.",
+                  ].map((item) => (
+                    <li className="flex items-start gap-3" key={item}>
+                      <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#126eb4]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/portfolio" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#126eb4] hover:text-[#084b82]">
+                  Explorar projetos reais <ArrowUpRight aria-hidden="true" className="size-4" />
+                </Link>
+              </MotionReveal>
             </div>
           </section>
 
