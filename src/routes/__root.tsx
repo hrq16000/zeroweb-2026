@@ -98,7 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const isSegmentPortal = !hasErrorMatch && matches.some(({ routeId }) =>
       String(routeId).startsWith("/site-profissional_/segmentos/"),
     );
-    const useSiteFirstFrame = isSiteCampaign || isSegmentPortal;
+    const isAnnualOffer = matches.some(({ routeId }) => String(routeId) === "/site-90-por-ano");
+    const useSiteFirstFrame = isSiteCampaign || isSegmentPortal || isAnnualOffer;
     const isPwe = matches.some((match) => String(match.routeId) === "/presenca-web-essencial");
     const serviceSlugMatch = matches.find((match) => String(match.routeId) === "/servicos/$slug");
     const serviceSlug = String((serviceSlugMatch?.params as { slug?: string } | undefined)?.slug ?? "");
@@ -122,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // APTOS retains its full route CSS, but its remote font sheet need not block paint.
     const isAptosPortfolio = matches.some(({ routeId, params }) => String(routeId) === "/portfolio/$slug" &&
       String((params as { slug?: string }).slug ?? "") === "autoescola-aptos");
-    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio;
+    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio || isAnnualOffer;
     return ({
     meta: [
       { charSet: "utf-8" },
@@ -151,11 +152,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       // The campaign uses a local system stack, including its first paint.
-      ...(useSiteFirstFrame ? [] : [
+      ...((isSiteCampaign || isSegmentPortal) ? [] : [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
-        ...(!usePortfolioFirstFrame ? [{ rel: "preload", href: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const }] : []),
-        ...(!usePortfolioFirstFrame ? [{ rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const }] : []),
+        ...(!usePortfolioFirstFrame && !isAnnualOffer ? [{ rel: "preload", href: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const }] : []),
+        ...(!usePortfolioFirstFrame && !isAnnualOffer ? [{ rel: "preload", href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const }] : []),
         {
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
@@ -243,7 +244,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function PortfolioStylesheetUpgrade({ pathname }: { pathname: string }) {
   useEffect(() => {
     const path = pathname.replace(/\/$/, "");
-    const useSiteFirstFrame = path === "/site-profissional" || path === "/site-profissional/segmentos" || path.startsWith("/site-profissional/segmentos/");
+    const useSiteFirstFrame = path === "/site-90-por-ano" || path === "/site-profissional" || path === "/site-profissional/segmentos" || path.startsWith("/site-profissional/segmentos/");
     if (!useSiteFirstFrame && path !== "/portfolio" && !portfolioSlugsWithFastPaint.some((slug) => path === "/portfolio/" + slug)) return;
 
     let afterPaint = 0;
@@ -300,6 +301,9 @@ function RootComponent() {
 
 
   const isPwe = pathname === "/presenca-web-essencial";
+  // The annual offer owns its native form and contextual quiz. It does not
+  // need the global cart, institutional WhatsApp modal, or auth shell.
+  const isAnnualOffer = pathname.replace(/\/$/, "") === "/site-90-por-ano";
 
   return (
     <>
@@ -308,7 +312,7 @@ function RootComponent() {
       <ScrollToTop />
       <RouteLoader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {isPwe ? (
+      {isPwe || isAnnualOffer ? (
         <Outlet />
       ) : (
         <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>

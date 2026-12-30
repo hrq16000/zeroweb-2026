@@ -14,7 +14,7 @@ describe("critical CSS and shell for Presença Web Essencial", () => {
     expect(root).toContain("href: isPwe ? pweCss : isServicePerfRoute ? servicesCss : appCss");
     expect(root).toContain("isPwe || isServicePerfRoute");
     expect(root).toContain('media: "print", id: "0web-fonts"');
-    expect(root).toContain("{isPwe ? (");
+    expect(root).toContain("{isPwe || isAnnualOffer ? (");
     expect(root).toContain("<Outlet />");
     expect(pweCss).toContain('@source "../routes/presenca-web-essencial.tsx"');
     expect(pweCss).toContain('@source "../components/ui/dialog.tsx"');

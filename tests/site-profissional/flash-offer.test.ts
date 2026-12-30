@@ -87,6 +87,24 @@ describe("Amostra de R$ 90 por ano", () => {
     expect(styles).toContain("z90-floor-scroll");
     expect(styles).toContain("z90-frame-scroll");
   });
+  test("primeira pintura e mídia não sacrificam o funil", () => {
+    const root = readFileSync("src/routes/__root.tsx", "utf8");
+    expect(root).toContain("isSiteCampaign || isSegmentPortal || isAnnualOffer");
+    expect(root).toContain("isPwe || isAnnualOffer ? (");
+    expect(root).toContain("<AnalyticsBootstrap />");
+    expect(landing).toContain('await import("@/styles/site-90-por-ano.css?raw")');
+    expect(landing).toContain('id: "0web-annual-first-frame"');
+    expect(landing).toContain('preload="none"');
+    expect(landing).not.toContain("<source src=");
+    expect(landing).toContain("player.src =");
+    expect(landing).toContain("await player.play()");
+    expect(landing).toContain('poster={media + "galeria/pousada-poster.webp"}');
+    for (const width of [320, 480]) {
+      expect(
+        readFileSync(`public/images/site-profissional/0web-logo-annual-${width}.webp`).length,
+      ).toBeLessThan(30000);
+    }
+  });
   test("compartilhamento tem arte anual e nenhuma data final", () => {
     expect(landing.match(/oferta-90-ano-r2\.jpg/g)).toHaveLength(2);
     for (const obsolete of ["priceValidUntil", "30/12/2026", "2026-12-30"])
@@ -95,7 +113,9 @@ describe("Amostra de R$ 90 por ano", () => {
     expect(landing).toContain("o cadastro não reserva uma vaga");
     expect(landing).not.toContain("somente somente");
     expect(landing).toContain("noindex,follow");
-    expect(landing).toContain('src="/0web-logo.webp"');
+    expect(landing).toContain("0web-logo-annual-320.webp");
+    expect(landing).toContain("0web-logo-annual-480.webp");
+    expect(landing).toContain('alt="0WEB · Do zero ao digital"');
     expect(landing).not.toContain("99,99");
   });
 });
