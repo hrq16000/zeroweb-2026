@@ -186,3 +186,4 @@ Regra do lote: nenhuma página da RM repete a família de Curitiba (F01) nem a d
 ## Definição de pronto da onda
 
 Lote publicado = páginas homologadas pelo checklist, ligadas nos dois sentidos, no sitemap só as elegíveis, amostra conferida no ar e resumo do lote registrado (publicadas, reprovadas e motivo). A onda termina quando os lotes A–C estiverem publicados ou explicitamente adiados com motivo — e a medição por página começa a orientar a onda seguinte (bairros estratégicos e polos secundários do Paraná, depois Sudeste/Sul).
+**Regra final de alimentação (Rike, 30/12/2026): o único espectro alimentado para sempre é `/{cidade}/criacao-de-sites`** — é nele que entram cidades, bairros e segmentos novos, continuamente. O institucional existente fica preservado como está (no máximo capitais e cidades próximas às capitais), sem expansão contínua e sem cidades novas do interior.
