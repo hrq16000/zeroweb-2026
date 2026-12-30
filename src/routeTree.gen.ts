@@ -186,6 +186,7 @@ import { Route as ServicosSiteExpressRouteImport } from './routes/servicos.site-
 import { Route as ServicosSiteProRouteImport } from './routes/servicos.site-pro'
 import { Route as ServicosTrafegoPagoRouteImport } from './routes/servicos.trafego-pago'
 import { Route as ServicosTrafegoPagoLocalRouteImport } from './routes/servicos.trafego-pago-local'
+import { Route as ServicosCriacaoDeSites_2RouteImport } from './routes/servicos_.criacao-de-sites_2'
 import { Route as SiteProfissionalObrigadoRouteImport } from './routes/site-profissional_.obrigado'
 import { Route as SitesRobustosIndexRouteImport } from './routes/sites-robustos.index'
 import { Route as SitesRobustosSlugRouteImport } from './routes/sites-robustos.$slug'
@@ -1233,6 +1234,12 @@ const ServicosTrafegoPagoLocalRoute =
     path: '/trafego-pago-local',
     getParentRoute: () => ServicosRoute,
   } as any)
+const ServicosCriacaoDeSites_2Route =
+  ServicosCriacaoDeSites_2RouteImport.update({
+    id: '/servicos_/criacao-de-sites_2',
+    path: '/servicos/criacao-de-sites_2',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SiteProfissionalObrigadoRoute =
   SiteProfissionalObrigadoRouteImport.update({
     id: '/site-profissional_/obrigado',
@@ -2125,6 +2132,7 @@ export interface FileRoutesByFullPath {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/servicos/criacao-de-sites_2': typeof ServicosCriacaoDeSites_2Route
   '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
@@ -2426,6 +2434,7 @@ export interface FileRoutesByTo {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/servicos/criacao-de-sites_2': typeof ServicosCriacaoDeSites_2Route
   '/site-profissional/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
@@ -2731,6 +2740,7 @@ export interface FileRoutesById {
   '/servicos/site-pro': typeof ServicosSiteProRoute
   '/servicos/trafego-pago': typeof ServicosTrafegoPagoRoute
   '/servicos/trafego-pago-local': typeof ServicosTrafegoPagoLocalRoute
+  '/servicos_/criacao-de-sites_2': typeof ServicosCriacaoDeSites_2Route
   '/site-profissional_/obrigado': typeof SiteProfissionalObrigadoRoute
   '/sites-robustos/$slug': typeof SitesRobustosSlugRoute
   '/sites/$vertical': typeof SitesVerticalRoute
@@ -3037,6 +3047,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/servicos/criacao-de-sites_2'
     | '/site-profissional/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
@@ -3338,6 +3349,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/servicos/criacao-de-sites_2'
     | '/site-profissional/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
@@ -3642,6 +3654,7 @@ export interface FileRouteTypes {
     | '/servicos/site-pro'
     | '/servicos/trafego-pago'
     | '/servicos/trafego-pago-local'
+    | '/servicos_/criacao-de-sites_2'
     | '/site-profissional_/obrigado'
     | '/sites-robustos/$slug'
     | '/sites/$vertical'
@@ -3932,6 +3945,7 @@ export interface RootRouteChildren {
   ProfissionalSlugRoute: typeof ProfissionalSlugRoute
   RCodeRoute: typeof RCodeRoute
   RPresencaWebEssencialRoute: typeof RPresencaWebEssencialRoute
+  ServicosCriacaoDeSites_2Route: typeof ServicosCriacaoDeSites_2Route
   SiteProfissionalObrigadoRoute: typeof SiteProfissionalObrigadoRoute
   SitesRobustosSlugRoute: typeof SitesRobustosSlugRoute
   SitesVerticalRoute: typeof SitesVerticalRoute
@@ -5219,6 +5233,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/servicos/trafego-pago-local'
       preLoaderRoute: typeof ServicosTrafegoPagoLocalRouteImport
       parentRoute: typeof ServicosRoute
+    }
+    '/servicos_/criacao-de-sites_2': {
+      id: '/servicos_/criacao-de-sites_2'
+      path: '/servicos/criacao-de-sites_2'
+      fullPath: '/servicos/criacao-de-sites_2'
+      preLoaderRoute: typeof ServicosCriacaoDeSites_2RouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/site-profissional_/obrigado': {
       id: '/site-profissional_/obrigado'
@@ -6624,6 +6645,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfissionalSlugRoute: ProfissionalSlugRoute,
   RCodeRoute: RCodeRoute,
   RPresencaWebEssencialRoute: RPresencaWebEssencialRoute,
+  ServicosCriacaoDeSites_2Route: ServicosCriacaoDeSites_2Route,
   SiteProfissionalObrigadoRoute: SiteProfissionalObrigadoRoute,
   SitesRobustosSlugRoute: SitesRobustosSlugRoute,
   SitesVerticalRoute: SitesVerticalRoute,
