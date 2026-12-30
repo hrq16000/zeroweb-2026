@@ -90,7 +90,7 @@ try {
     // content can briefly disappear while the lazy route is being reconciled.
     // Observe the actual route and capture a stable snapshot in the same poll,
     // avoiding the race between waitForFunction and a separate evaluate.
-    const stateHandle = await page.waitForFunction(async (target) => {
+    const stateHandle = await page.waitForFunction((target) => {
       const snapshot = () => ({
         bodyText: document.body?.innerText.trim() || "",
         hasRouterPayload: Boolean(window.$_TSR?.router),
@@ -109,15 +109,21 @@ try {
         }
         return true;
       };
-      const first = snapshot();
-      if (first.bodyText.length < 40 || !routeReady()) return false;
-      // Verify a complete route on consecutive painted frames, not on an
-      // intermediate SSR/client-reconciliation DOM.
-      for (let frame = 0; frame < 3; frame++) {
-        await new Promise(resolve => requestAnimationFrame(resolve));
-        if (!routeReady() || snapshot().bodyText.length < 40) return false;
+      const state = snapshot();
+      if (state.bodyText.length < 40 || !routeReady()) {
+        delete window.__0WEB_E2E_READY_SINCE__;
+        return false;
       }
-      return snapshot();
+      // Playwright polls this synchronous predicate on painted frames.
+      // Do not return a Promise: a resolved false is not a valid snapshot.
+      const now = performance.now();
+      if (window.__0WEB_E2E_READY_SINCE__ === undefined) {
+        window.__0WEB_E2E_READY_SINCE__ = now;
+        return false;
+      }
+      if (now - window.__0WEB_E2E_READY_SINCE__ < 150) return false;
+      delete window.__0WEB_E2E_READY_SINCE__;
+      return state;
     }, route, { timeout: 10_000 }).catch(async error => {
       const diagnostics = await page.evaluate(() => ({
         bodyLength: document.body?.innerText.trim().length ?? 0,
@@ -128,6 +134,9 @@ try {
     });
     const state = await stateHandle.jsonValue();
     await stateHandle.dispose();
+    if (!state || typeof state.bodyText !== "string") {
+      throw new Error(`${route}: snapshot de hidratação inválido`);
+    }
     const hydrationErrors = [...consoleErrors, ...pageErrors].filter((message) => invariant.test(message));
 
     const actionableConsoleErrors = consoleErrors.filter(
