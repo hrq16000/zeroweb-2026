@@ -18,13 +18,12 @@ const needs = [
 
 type IntroProps = {
   title: string;
-  description: string;
   priceLabel?: string | null;
   pricePeriod?: string | null;
   deliveryDays?: string | null;
 };
 
-export function SiteCreationExperience({ title, description, priceLabel, pricePeriod, deliveryDays }: IntroProps) {
+export function SiteCreationExperience({ title, priceLabel, pricePeriod, deliveryDays }: IntroProps) {
   return (
     <section className="sce-hero" aria-labelledby="sce-title">
       <div className="sce-hero-inner">
@@ -32,7 +31,7 @@ export function SiteCreationExperience({ title, description, priceLabel, pricePe
           <p className="sce-kicker"><span aria-hidden="true" /> ESTÚDIO DIGITAL / 01</p>
           <h1 id="sce-title">{title}</h1>
           <p className="sce-manifesto">Seu negócio, aceso<br className="sce-desktop-break" /> na cidade inteira.</p>
-          <p className="sce-summary">{description}</p>
+          <p className="sce-summary">Sites institucionais sob medida, com identidade própria, navegação rápida e SEO para ajudar seus clientes a encontrar você.</p>
           <div className="sce-offer" aria-label="Condições do serviço avulso">
             {priceLabel && <span><strong>{priceLabel}</strong>{pricePeriod ? ` / ${pricePeriod}` : ""}</span>}
             {deliveryDays && <span>{deliveryDays}</span>}
