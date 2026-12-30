@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, MapPin, Phone, Clock3, Utensils, Scale, HeartPulse } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { TrustStrip } from "@/components/site/TrustStrip";
 import { absUrl } from "@/lib/seo";
 import { FunnelCTAButton } from "@/components/funnel/FunnelCTAButton";
-import { PortfolioUpsellPopup } from "@/components/site/PortfolioUpsellPopup";
+import { parseCampaignSearch, type CampaignSearch } from "@/lib/site-config";
+import { carryCampaign } from "@/lib/site-profissional/segment-portal";
 
 export type VerticalConfig = {
   slug: string;
@@ -21,38 +23,34 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   restaurantes: {
     slug: "restaurantes",
     name: "Restaurantes e Food Service",
-    hero: "Site para Restaurantes que enche a casa",
+    hero: "Site para restaurantes com informação clara para escolher",
     subheadline:
-      "Cardápio digital, reservas online, fotos profissionais dos pratos, integração com iFood e Google Meu Negócio. Apareça em 1º lugar quando alguém buscar 'restaurante perto de mim'.",
+      "Apresente cardápio, horários, localização e formas de atendimento em uma experiência digital organizada para o seu restaurante.",
     painPoints: [
-      "Cliente não acha seu cardápio atualizado no Google",
-      "Reserva por WhatsApp some no meio das mensagens",
-      "Concorrente aparece primeiro mesmo sendo pior",
-      "Fotos do iFood não vendem o ticket que você quer",
+      "Cardápio, horários e formas de atendimento podem estar espalhados por canais diferentes.",
+      "Uma pessoa pode precisar conferir opções e localização antes de decidir como entrar em contato.",
+      "Informações desatualizadas dificultam a escolha do visitante.",
     ],
     services: [
-      { title: "Site Express (cardápio + reservas)", desc: "Landing pronta em 24h com cardápio e botão de reserva.", to: "/servicos/site-express" },
-      { title: "Google Meu Negócio", desc: "Otimização do GMB para aparecer no mapa local.", to: "/servicos/google-meu-negocio" },
-      { title: "Tráfego pago local", desc: "Anúncios geo-segmentados para encher os horários vazios.", to: "/servicos/trafego-pago-local" },
+      { title: "Criação de sites", desc: "Conheça o serviço institucional e alinhe o escopo do projeto.", to: "/servicos/criacao-de-sites" },
+      { title: "Site Profissional", desc: "Veja a oferta mensal e seus termos na página oficial.", to: "/site-profissional" },
     ],
     keywords: "site para restaurante, cardápio digital, reserva online restaurante",
   },
   advocacia: {
     slug: "advocacia",
     name: "Advocacia e Escritórios Jurídicos",
-    hero: "Site para Advogados que gera consultas qualificadas",
+    hero: "Site para advocacia com atuação e informações bem organizadas",
     subheadline:
-      "Página institucional com áreas de atuação, conteúdo jurídico que ranqueia, captação de leads via formulário e WhatsApp. Conformidade total com o Provimento 205/2021 da OAB.",
+      "Uma presença institucional pode apresentar áreas de atuação confirmadas, informações do escritório e formas de contato, conforme o escopo e o conteúdo aprovados.",
     painPoints: [
-      "Site genérico que parece de 2010 e afasta cliente",
-      "Não aparece no Google quando buscam sua especialidade",
-      "Formulário de contato chega sem informação útil",
-      "Concorrente com escritório menor capta mais",
+      "Áreas de atuação e informações institucionais podem estar difíceis de localizar.",
+      "Conteúdo jurídico precisa ser apresentado com contexto e revisão do próprio escritório.",
+      "O próximo passo de contato deve ser claro sem prometer resultado jurídico.",
     ],
     services: [
-      { title: "Site Pro (10+ páginas)", desc: "Site institucional completo com SEO para sua especialidade.", to: "/servicos/site-pro" },
-      { title: "Presença digital", desc: "Google, redes sociais e reputação cuidadas em pacote.", to: "/servicos/presenca-digital" },
-      { title: "Consultoria estratégica", desc: "Plano de marketing jurídico alinhado à OAB.", to: "/servicos/consultoria" },
+      { title: "Criação de sites", desc: "Conheça o serviço institucional e alinhe o escopo do projeto.", to: "/servicos/criacao-de-sites" },
+      { title: "Site Profissional", desc: "Veja a oferta mensal e seus termos na página oficial.", to: "/site-profissional" },
     ],
     keywords: "site para advogado, marketing jurídico, site escritório de advocacia",
   },
@@ -78,19 +76,17 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   clinicas: {
     slug: "clinicas",
     name: "Clínicas e Consultórios",
-    hero: "Site para Clínica que enche a agenda",
+    hero: "Site para clínicas com informações que orientam o próximo passo",
     subheadline:
-      "Agendamento online, especialidades, equipe, convênios e blog de saúde que ranqueia. Conformidade com o CFM/CRM e LGPD para dados sensíveis.",
+      "Organize informações institucionais, serviços confirmados e caminhos de contato; agendamento ou tratamento de dados exige escopo próprio.",
     painPoints: [
-      "Paciente liga, secretária ocupada, ele desiste",
-      "Não aparece no Google ao buscar 'especialidade + cidade'",
-      "Site não passa confiança nem mostra a equipe",
-      "Convênios listados em PDF que ninguém lê",
+      "Serviços, equipe e orientações institucionais podem estar dispersos entre canais.",
+      "A pessoa precisa entender o que a clínica oferece antes de escolher um canal de contato.",
+      "Formulários e agendamento precisam respeitar a finalidade e o tipo de dado tratado.",
     ],
     services: [
-      { title: "Site Pro (10+ páginas)", desc: "Especialidades, equipe, convênios e blog otimizado.", to: "/servicos/site-pro" },
-      { title: "Google Meu Negócio", desc: "Reviews, fotos e horários atualizados no mapa.", to: "/servicos/google-meu-negocio" },
-      { title: "Presença digital", desc: "Pacote completo de presença online da clínica.", to: "/servicos/presenca-digital" },
+      { title: "Criação de sites", desc: "Conheça o serviço institucional e alinhe o escopo do projeto.", to: "/servicos/criacao-de-sites" },
+      { title: "Site Profissional", desc: "Veja a oferta mensal e seus termos na página oficial.", to: "/site-profissional" },
     ],
     keywords: "site para clínica, site para consultório médico, agendamento online clínica",
   },
@@ -191,6 +187,7 @@ export const VERTICALS: Record<string, VerticalConfig> = {
 };
 
 export const Route = createFileRoute("/sites/$vertical")({
+  validateSearch: parseCampaignSearch,
   loader: ({ params }) => {
     const v = VERTICALS[params.vertical];
     if (!v) throw notFound();
@@ -202,11 +199,13 @@ export const Route = createFileRoute("/sites/$vertical")({
     const url = absUrl(`/sites/${v.slug}`);
     const title = `${v.hero} · 0WEB`;
     const desc = v.subheadline;
+    const isInstitutionalVertical = ["restaurantes", "advocacia", "clinicas"].includes(v.slug);
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { name: "keywords", content: v.keywords },
+        ...(isInstitutionalVertical ? [{ name: "robots", content: "index,follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
@@ -256,13 +255,24 @@ export const Route = createFileRoute("/sites/$vertical")({
 
 function VerticalHub() {
   const { vertical: v } = Route.useLoaderData();
+  const search = Route.useSearch();
   if (["clinicas", "advocacia", "restaurantes"].includes(v.slug)) {
-    return <PrototypeSite vertical={v} />;
+    return <SegmentInstitutionalPage vertical={v} search={search} />;
   }
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
       <main>
+        <nav aria-label="Breadcrumb" className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 pt-5 text-sm lg:px-8">
+          <a
+            href={carryCampaign("/sites", search)}
+            className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            ← Todos os segmentos
+          </a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-muted-foreground">{v.name}</span>
+        </nav>
         <section className="pt-page pb-12">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
@@ -324,13 +334,36 @@ function VerticalHub() {
           </div>
         </section>
 
+        <section className="py-12">
+          <div className="mx-auto max-w-5xl px-5 lg:px-8">
+            <h2 className="text-2xl font-bold">Explore outros caminhos</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {VERTICAL_LIST.filter((item) => item.slug !== v.slug).slice(0, 5).map((item) => (
+                <a
+                  key={item.slug}
+                  href={carryCampaign(`/sites/${item.slug}`, search)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {item.name} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
+              <a
+                href={carryCampaign("/site-profissional/segmentos", search)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Ramos do Site Profissional <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="py-20">
           <div className="mx-auto max-w-3xl px-5 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl font-bold">
-              Pronto para ser o primeiro do Google no seu segmento?
+              Planeje uma presença digital adequada ao seu segmento
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Em até 24h, você recebe um diagnóstico gratuito da sua presença digital e uma proposta sob medida.
+              O diagnóstico ajuda a entender a necessidade. Escopo, investimento e prazo são confirmados antes da contratação.
             </p>
             <FunnelCTAButton
               intent={{ purpose: "diagnosis", source: `sites_${v.slug}_footer`, pagePath: `/sites/${v.slug}`, placement: "footer", serviceSlug: "criacao-de-sites" }}
@@ -346,56 +379,841 @@ function VerticalHub() {
   );
 }
 
-export function PrototypeSite({ vertical: v }: { vertical: VerticalConfig }) {
-  const isClinic = v.slug === "clinicas";
-  const isLaw = v.slug === "advocacia";
-  const data = isClinic
-    ? {
-        eyebrow: "Cuidado que olha o todo",
-        title: "Sua saúde em boas mãos, do primeiro acolhimento ao acompanhamento.",
-        desc: "Uma equipe integrada para cuidar de você com escuta, precisão e um plano feito para a sua rotina.",
-        accent: "#1b766d", soft: "#e5f3ef", ink: "#153d3a", image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1400&q=85",
-        icon: HeartPulse, cta: "Agendar avaliação", secondary: "Conheça a clínica",
-        cards: ["Clínica médica", "Psicologia", "Nutrição"],
-        label: "Atendimento humanizado",
-      }
-    : isLaw
-    ? {
-        eyebrow: "Estratégia antes do conflito",
-        title: "Decisões jurídicas mais seguras para momentos que pedem clareza.",
-        desc: "Advocacia consultiva e contenciosa para empresas e pessoas que precisam de direção, presença e resultado.",
-        accent: "#a47745", soft: "#f4ede4", ink: "#2d2925", image: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=85",
-        icon: Scale, cta: "Falar com o escritório", secondary: "Áreas de atuação",
-        cards: ["Direito empresarial", "Contratos e negócios", "Relações de trabalho"],
-        label: "Consultoria com visão de negócio",
-      }
-    : {
-        eyebrow: "Cozinha de autor · Savassi",
-        title: "Uma mesa para desacelerar. Sabores para lembrar.",
-        desc: "Ingredientes brasileiros, técnica artesanal e uma carta feita para acompanhar conversas longas.",
-        accent: "#b85c3d", soft: "#f8e8dc", ink: "#33221c", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85",
-        icon: Utensils, cta: "Reservar uma mesa", secondary: "Ver o cardápio",
-        cards: ["Menu degustação", "Almoço executivo", "Carta de vinhos"],
-        label: "Feito no tempo certo",
-      };
-  const Icon = data.icon;
+type InstitutionalPageProps = {
+  vertical: VerticalConfig;
+  search: CampaignSearch;
+};
+
+function SegmentInstitutionalPage({ vertical, search }: InstitutionalPageProps) {
+  if (vertical.slug === "restaurantes") {
+    return <RestaurantSitePage vertical={vertical} search={search} />;
+  }
+  if (vertical.slug === "advocacia") {
+    return <LegalSitePage vertical={vertical} search={search} />;
+  }
+  if (vertical.slug === "clinicas") {
+    return <ClinicSitePage vertical={vertical} search={search} />;
+  }
+  return null;
+}
+
+function SegmentBreadcrumb({
+  vertical,
+  search,
+}: InstitutionalPageProps) {
   return (
-    <div className="portfolio-theme-prototype min-h-screen" style={{ background: data.soft, color: data.ink }}>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 lg:px-8">
-        <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full text-white" style={{ background: data.accent }}><Icon className="h-5 w-5" /></span><span className="font-display text-lg font-bold">{isClinic ? "integra" : isLaw ? "Almeida & Torres" : "casa nativa"}</span></div>
-        <nav className="hidden items-center gap-7 text-sm font-medium md:flex"><a href="#sobre">Sobre</a><a href="#servicos">{isLaw ? "Atuação" : isClinic ? "Especialidades" : "Experiência"}</a><a href="#contato">Contato</a></nav>
-        <a href="#contato" className="rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: data.accent }}>{data.cta}</a>
-      </header>
+    <>
+      <Header />
+      <div className="mx-auto max-w-7xl px-5 pt-page-tight lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
+          <a
+            href={carryCampaign("/sites", search)}
+            className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />
+            Sites por segmento
+          </a>
+          <span aria-hidden="true" className="text-muted-foreground">/</span>
+          <span aria-current="page" className="text-muted-foreground">{vertical.name}</span>
+        </nav>
+      </div>
+    </>
+  );
+}
+
+function SegmentFunnelAction({
+  vertical,
+  search,
+  placement,
+  className,
+  children,
+}: InstitutionalPageProps & {
+  placement: "hero" | "section" | "footer";
+  className: string;
+  children: ReactNode;
+}) {
+  const source = `sites_${vertical.slug}_${placement}`;
+  return (
+    <FunnelCTAButton
+      intent={{
+        purpose: "diagnosis",
+        source,
+        pagePath: `/sites/${vertical.slug}`,
+        placement,
+        serviceSlug: "criacao-de-sites",
+      }}
+      fallbackCampaign={search}
+      showArrow={false}
+      location={source}
+      className={className}
+    >
+      {children}
+    </FunnelCTAButton>
+  );
+}
+
+function SiteProfessionalOffer({ search }: { search: CampaignSearch }) {
+  return (
+    <section aria-labelledby="site-profissional-offer" className="border-y border-border bg-muted/40 py-12 sm:py-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+            Outra modalidade · Site Profissional mensal
+          </p>
+          <h2 id="site-profissional-offer" className="mt-3 text-3xl font-bold tracking-tight">
+            R$ 99,99/mês, com prévia antes de contratar
+          </h2>
+          <p className="mt-4 leading-7 text-muted-foreground">
+            A oferta específica do Site Profissional inclui prévia grátis, pagamento somente após
+            aprovação e prazo de até 2 dias corridos após o briefing completo para avaliação, sem
+            taxa de instalação e sem fidelidade. Escopos e adicionais são definidos separadamente.
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+          <a
+            href={carryCampaign("/site-profissional", search)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none"
+          >
+            Conferir a oferta <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={carryCampaign("/site-profissional/segmentos", search)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 py-3 text-center font-semibold hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Ver todos os ramos
+          </a>
+          <a
+            href={carryCampaign("/servicos/criacao-de-sites", search)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Serviço de criação de sites
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type FaqItem = { question: string; answer: string };
+
+function SegmentFaq({
+  title,
+  items,
+}: {
+  title: string;
+  items: FaqItem[];
+}) {
+  return (
+    <section aria-labelledby="segment-faq-title" className="mx-auto max-w-4xl px-5 py-16 lg:px-8">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Dúvidas frequentes</p>
+      <h2 id="segment-faq-title" className="mt-3 text-3xl font-bold tracking-tight">{title}</h2>
+      <div className="mt-7 divide-y divide-border border-y border-border">
+        {items.map((item) => (
+          <details key={item.question} className="group py-5">
+            <summary className="min-h-11 cursor-pointer pr-6 text-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {item.question}
+            </summary>
+            <p className="max-w-3xl pt-3 leading-7 text-muted-foreground">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function RestaurantSitePage({ vertical, search }: InstitutionalPageProps) {
+  const [selected, setSelected] = useState(0);
+  const paths = [
+    {
+      label: "Consultar cardápio",
+      title: "Informação de menu em um só percurso",
+      text: "Quando o restaurante fornece um cardápio atualizado, o site pode organizar categorias, descrições e imagens aprovadas para leitura no celular.",
+    },
+    {
+      label: "Planejar uma visita",
+      title: "Localização e reserva, quando disponíveis",
+      text: "Endereço, horários e instruções podem aparecer com destaque. Reserva online só entra se o estabelecimento já tiver esse processo definido e ele fizer parte do escopo.",
+    },
+    {
+      label: "Fazer um pedido",
+      title: "Encaminhamento sem simular uma operação",
+      text: "O site pode direcionar para o canal de pedidos existente. Cardápio transacional, integrações, preços, estoque e cobrança exigem definição e validação próprias.",
+    },
+  ];
+  const projects = [
+    {
+      name: "JK Delícias Gourmet",
+      place: "Colônia Rio Grande · São José dos Pinhais — PR",
+      image: "/images/jk-delicias-gourmet/cover.webp",
+      alt: "Capa do cardápio digital público da JK Delícias Gourmet",
+      href: "/portfolio/jk-delicias-gourmet",
+    },
+    {
+      name: "Tapera Velha Restaurante & Pizzaria",
+      place: "Veneza · Fazenda Rio Grande — PR",
+      image: "/images/tapera-velha/capa-card.webp",
+      alt: "Capa pública do site da Tapera Velha Restaurante & Pizzaria",
+      href: "/portfolio/tapera-velha",
+    },
+    {
+      name: "Açaí Total",
+      place: "Araucária — PR",
+      image: "/images/acai-total-araucaria/acai.webp",
+      alt: "Imagem pública do projeto Açaí Total",
+      href: "/portfolio/acai-total-araucaria",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#fff9f0] text-[#29251f]">
+      <SegmentBreadcrumb vertical={vertical} search={search} />
       <main>
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 pt-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:pb-28 lg:pt-20">
-          <div><p className="text-sm font-bold uppercase tracking-[.18em]" style={{ color: data.accent }}>{data.eyebrow}</p><h1 className="mt-5 max-w-xl font-display text-5xl font-semibold leading-[1.03] tracking-tight sm:text-6xl">{data.title}</h1><p className="mt-6 max-w-lg text-lg leading-8 opacity-75">{data.desc}</p><div className="mt-8 flex flex-wrap gap-3"><a href="#contato" className="rounded-full px-6 py-3.5 font-semibold text-white" style={{ background: data.accent }}>{data.cta} <ArrowRight className="ml-2 inline h-4 w-4" /></a><a href="#sobre" className="rounded-full border px-6 py-3.5 font-semibold">{data.secondary}</a></div></div>
-          <div className="relative"><img src={data.image} alt={data.label} className="h-[430px] w-full rounded-[2rem] object-cover shadow-2xl"/><div className="absolute -bottom-5 -left-3 rounded-2xl bg-white p-4 shadow-xl sm:-left-6"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: data.soft, color: data.accent }}><Icon className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-wider text-slate-500">{data.label}</p><p className="mt-1 text-sm font-semibold text-slate-800">Uma experiência pensada para você</p></div></div></div></div>
+        <section className="px-5 pb-16 pt-8 sm:pb-24 lg:px-8 lg:pt-14">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a4f26]">
+                Gastronomia · arquitetura para decidir
+              </p>
+              <h1 className="mt-5 max-w-2xl font-display text-5xl font-semibold leading-[1.02] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
+                Cardápio claro. Próximo passo à vista.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 max-[380px]:text-base/6 text-[#625a50]">
+                Um site de restaurante pode reunir menu, localização e formas de atendimento.
+                Primeiro definimos o que o estabelecimento oferece; depois organizamos a experiência
+                conforme o material e o escopo aprovados.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <SegmentFunnelAction
+                  vertical={vertical}
+                  search={search}
+                  placement="hero"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#9a4f26] px-6 py-3 font-semibold text-white hover:bg-[#783b1d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a4f26] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                >
+                  Conversar sobre meu projeto <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </SegmentFunnelAction>
+                <a
+                  href="#restaurante-projetos"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#9a4f26]/30 px-6 py-3 font-semibold text-[#783b1d] hover:border-[#9a4f26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a4f26]"
+                >
+                  Ver projetos publicados
+                </a>
+              </div>
+            </div>
+            <figure className="relative min-w-0">
+              <img
+                src="/images/tapera-velha/capa-card.webp"
+                alt="Capa do site da Tapera Velha Restaurante & Pizzaria, projeto publicado pela 0WEB"
+                width="960"
+                height="640"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_24px_70px_-28px_rgba(74,49,26,0.45)] transition-transform duration-300 hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none"
+              />
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#625a50]">
+                <span>Imagem de projeto real publicado · Tapera Velha</span>
+                <a
+                  href={carryCampaign("/portfolio/tapera-velha", search)}
+                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#783b1d] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a4f26]"
+                >
+                  Abrir projeto <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </section>
-        <section id="servicos" className="bg-white/65 py-20"><div className="mx-auto max-w-6xl px-5 lg:px-8"><p className="text-sm font-bold uppercase tracking-[.18em]" style={{ color: data.accent }}>{isLaw ? "Como podemos ajudar" : isClinic ? "Cuidado completo" : "Para cada momento"}</p><h2 className="mt-3 max-w-xl font-display text-4xl font-semibold">{isLaw ? "Conhecimento aplicado ao que importa." : isClinic ? "Tudo conectado para você se sentir bem." : "O melhor da casa chega à sua mesa."}</h2><div className="mt-10 grid gap-4 md:grid-cols-3">{data.cards.map((card, i) => <article key={card} className="rounded-2xl border border-black/10 bg-white p-6"><span className="text-sm font-bold" style={{ color: data.accent }}>0{i + 1}</span><h3 className="mt-10 text-xl font-semibold">{card}</h3><p className="mt-3 text-sm leading-6 opacity-65">Atendimento próximo, informação clara e uma experiência desenhada nos detalhes.</p><a href="#contato" className="mt-6 inline-flex items-center gap-2 text-sm font-bold" style={{ color: data.accent }}>Saiba mais <ArrowRight className="h-4 w-4" /></a></article>)}</div></div></section>
-        <section id="sobre" className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-2 lg:px-8"><div><p className="text-sm font-bold uppercase tracking-[.18em]" style={{ color: data.accent }}>A diferença está no jeito</p><h2 className="mt-3 font-display text-4xl font-semibold">Presença, cuidado e confiança em cada detalhe.</h2></div><div className="space-y-5 text-lg leading-8 opacity-75"><p>Este protótipo foi pensado para transformar a identidade do negócio em uma jornada digital clara, elegante e preparada para gerar contato.</p><div className="flex items-center gap-3 text-sm font-semibold"><CheckCircle2 className="h-5 w-5" style={{ color: data.accent }} /> Resposta rápida e atendimento próximo</div><div className="flex items-center gap-3 text-sm font-semibold"><CheckCircle2 className="h-5 w-5" style={{ color: data.accent }} /> Conteúdo claro para ajudar na decisão</div></div></section>
-        <section id="contato" className="px-5 pb-20 lg:px-8"><div className="mx-auto max-w-6xl rounded-[2rem] p-8 text-white sm:p-12" style={{ background: data.accent }}><div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><p className="text-sm font-bold uppercase tracking-[.18em] text-white/70">Vamos conversar</p><h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold">O próximo passo começa com uma mensagem.</h2></div><a href="/contato" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold" style={{ color: data.accent }}>{data.cta} <ArrowRight className="h-4 w-4" /></a></div><div className="mt-10 flex flex-wrap gap-5 border-t border-white/20 pt-5 text-sm text-white/80"><span><Phone className="mr-2 inline h-4 w-4" />Atendimento por formulário e WhatsApp</span><span><Clock3 className="mr-2 inline h-4 w-4" />Seg–Sex · 8h às 18h</span><span><MapPin className="mr-2 inline h-4 w-4" />Atendimento presencial e online</span></div></div></section>
+
+        <section aria-labelledby="restaurant-path-title" className="bg-[#efe2d1] px-5 py-14 sm:py-20 lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#783b1d]">
+                Interação · escolha de jornada
+              </p>
+              <h2 id="restaurant-path-title" className="mt-3 max-w-lg font-display text-3xl font-semibold sm:text-4xl">
+                O que a pessoa veio resolver?
+              </h2>
+              <p className="mt-4 max-w-md leading-7 text-[#625a50]">
+                Selecione uma intenção para ver como a informação pode ser organizada. A escolha
+                apenas atualiza esta demonstração; nada é enviado nem salvo.
+              </p>
+              <div role="group" aria-label="Escolha uma necessidade de visita" className="mt-7 flex flex-wrap gap-2">
+                {paths.map((path, index) => (
+                  <button
+                    key={path.label}
+                    type="button"
+                    aria-pressed={selected === index}
+                    onClick={() => setSelected(index)}
+                    className={`min-h-12 rounded-full border px-4 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a4f26] focus-visible:ring-offset-2 ${selected === index ? "border-[#783b1d] bg-[#783b1d] text-white" : "border-[#9a4f26]/30 bg-white/70 text-[#783b1d] hover:border-[#9a4f26]"}`}
+                  >
+                    {path.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div aria-live="polite" className="min-w-0 border-l-2 border-[#9a4f26]/35 pl-6 sm:pl-10">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#9a4f26]">
+                Percurso {String(selected + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-4 max-w-2xl font-display text-3xl font-semibold">{paths[selected].title}</h3>
+              <p className="mt-4 max-w-2xl text-lg leading-8 text-[#625a50]">{paths[selected].text}</p>
+              <p className="mt-6 text-sm font-semibold text-[#783b1d]">
+                O formato final depende do processo e dos materiais do restaurante.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-24">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9a4f26]">Possibilidades conforme escopo</p>
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold sm:text-5xl">
+              A operação do restaurante guia a estrutura.
+            </h2>
+            <ul className="mt-8 space-y-5">
+              {[
+                "Menu e imagens fornecidos pelo estabelecimento, organizados para leitura em telas pequenas.",
+                "Informações de visita, localização e atendimento quando confirmadas e atualizadas pelo negócio.",
+                "Links para reserva ou pedido já existentes; integrações e transações são avaliadas separadamente.",
+              ].map((item) => (
+                <li key={item} className="flex gap-3 border-b border-[#9a4f26]/20 pb-5 leading-7">
+                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#9a4f26]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside className="self-center rounded-[2rem] bg-[#29251f] p-7 text-[#fff9f0] sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#edbd91]">Diferencial de execução</p>
+            <h3 className="mt-4 font-display text-2xl font-semibold">Conteúdo e mecanismo no mesmo contexto.</h3>
+            <p className="mt-4 leading-7 text-white/75">
+              A página conecta o que o cliente precisa saber ao canal já utilizado pelo restaurante.
+              Não presume cardápio, horário, integração ou entrega sem validação do negócio.
+            </p>
+            <SegmentFunnelAction
+              vertical={vertical}
+              search={search}
+              placement="section"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#edbd91] px-5 py-3 font-semibold text-[#29251f] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#29251f]"
+            >
+              Planejar a estrutura <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </SegmentFunnelAction>
+          </aside>
+        </section>
+
+        <section id="restaurante-projetos" aria-labelledby="restaurant-projects-title" className="bg-white px-5 py-16 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col gap-4 border-b border-[#29251f]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9a4f26]">Portfólio · gastronomia</p>
+                <h2 id="restaurant-projects-title" className="mt-3 font-display text-4xl font-semibold">Projetos publicados, negócios reais.</h2>
+              </div>
+              <p className="max-w-md leading-7 text-[#625a50]">
+                Cada projeto tem identidade e conteúdo próprios. Os exemplos não representam resultados de busca nem promessa de desempenho.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              {projects.map((project) => (
+                <a
+                  key={project.name}
+                  href={carryCampaign(project.href, search)}
+                  className="group min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a4f26] focus-visible:ring-offset-4"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/2] w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                  <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9a4f26]">Projeto real · 0WEB</p>
+                      <h3 className="mt-1 text-2xl font-semibold">{project.name}</h3>
+                      <p className="mt-1 text-sm text-[#625a50]">{project.place}</p>
+                    </div>
+                    <ArrowUpRight className="mt-2 h-5 w-5 shrink-0 text-[#783b1d] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transform-none" aria-hidden="true" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <SiteProfessionalOffer search={search} />
+        <SegmentFaq
+          title="Perguntas sobre sites para restaurantes"
+          items={[
+            {
+              question: "O site substitui o sistema de pedidos ou o marketplace?",
+              answer: "Não por padrão. O projeto pode apontar para um canal que o restaurante já use; pedidos online, integrações, estoque e cobrança precisam de escopo e validação próprios.",
+            },
+            {
+              question: "O cardápio e os horários ficam atualizados automaticamente?",
+              answer: "Não presumimos atualização automática. A fonte, a responsabilidade de atualização e qualquer integração são combinadas antes da contratação.",
+            },
+            {
+              question: "A 0WEB garante o primeiro lugar no Google?",
+              answer: "Não. Nenhum posicionamento pode ser garantido; a exibição e a ordem dependem de sistemas de busca e fatores externos.",
+            },
+          ]}
+        />
+        <section className="bg-[#29251f] px-5 py-14 text-center text-[#fff9f0] sm:py-18">
+          <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">
+            Vamos organizar a presença digital do seu restaurante?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/75">
+            Conte o segmento pelo funil oficial. A conversa começa pelo diagnóstico; não há envio direto a um número público.
+          </p>
+          <SegmentFunnelAction
+            vertical={vertical}
+            search={search}
+            placement="footer"
+            className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#edbd91] px-6 py-3 font-semibold text-[#29251f] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#29251f]"
+          >
+            Iniciar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </SegmentFunnelAction>
+        </section>
       </main>
-      <PortfolioUpsellPopup pageName={`portfolio-prototype-${v.slug}`} />
+      <Footer />
+    </div>
+  );
+}
+
+function LegalSitePage({ vertical, search }: InstitutionalPageProps) {
+  const [selected, setSelected] = useState(0);
+  const priorities = [
+    {
+      label: "Áreas de atuação",
+      title: "Comece pelo que o escritório confirma.",
+      text: "Páginas de área podem explicar serviços efetivamente prestados, com textos revisados pelo escritório e sem generalizar especialidades.",
+    },
+    {
+      label: "Perfil institucional",
+      title: "Credenciais só com fonte aprovada.",
+      text: "Biografias, registros, equipe e experiência devem vir de informações fornecidas e aprovadas pelo próprio escritório.",
+    },
+    {
+      label: "Primeiro contato",
+      title: "Um caminho claro, sem aconselhamento automático.",
+      text: "A navegação pode orientar como iniciar o contato. O site não substitui consulta jurídica nem deve prometer resultado ou prazo de processo.",
+    },
+  ];
+  const lawPhoto =
+    "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=85";
+
+  return (
+    <div className="min-h-screen bg-[#f2efe9] text-[#1e2932]">
+      <SegmentBreadcrumb vertical={vertical} search={search} />
+      <main>
+        <section className="px-5 pb-16 pt-8 lg:px-8 lg:pb-24 lg:pt-12">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+            <div className="relative z-10 pb-3">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8b6735]">
+                Presença institucional · advocacia
+              </p>
+              <h1 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[0.98] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
+                Informação jurídica pede contexto.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 max-[380px]:text-base/6 text-[#4d5b63]">
+                Apresente a atuação confirmada, as informações do escritório e como iniciar contato.
+                O conteúdo, as áreas e os recursos são definidos com o escritório antes da publicação.
+              </p>
+              <SegmentFunnelAction
+                vertical={vertical}
+                search={search}
+                placement="hero"
+                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#1e2932] px-6 py-3 font-semibold text-white hover:bg-[#334650] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b6735] focus-visible:ring-offset-2"
+              >
+                Conversar sobre um site jurídico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </SegmentFunnelAction>
+            </div>
+            <figure className="min-w-0">
+              <img
+                src={lawPhoto}
+                srcSet={`${lawPhoto.replace("w=1400", "w=720")} 720w, ${lawPhoto} 1400w`}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                alt="Fotografia de contexto jurídico; não representa escritório ou cliente da 0WEB"
+                width="1400"
+                height="933"
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="aspect-[1.18/1] w-full object-cover grayscale-[18%]"
+              />
+              <figcaption className="mt-2 border-l-2 border-[#8b6735] pl-3 text-xs leading-5 text-[#4d5b63]">
+                Fotografia de contexto com licença Unsplash; não é imagem do projeto real abaixo.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="bg-[#1e2932] px-5 py-14 text-white sm:py-20 lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9bd88]">
+                Interação · hierarquia da informação
+              </p>
+              <h2 className="mt-3 max-w-md font-display text-3xl font-medium sm:text-4xl">
+                O que a pessoa precisa compreender primeiro?
+              </h2>
+              <div role="group" aria-label="Escolha uma necessidade de navegação jurídica" className="mt-7 grid gap-2">
+                {priorities.map((item, index) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    aria-pressed={selected === index}
+                    onClick={() => setSelected(index)}
+                    className={`min-h-12 border-l-2 px-4 py-3 text-left font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9bd88] ${selected === index ? "border-[#d9bd88] bg-white/10 text-white" : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"}`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div aria-live="polite" className="self-center border-t border-white/20 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="font-mono text-sm text-[#d9bd88]">LEITURA / 0{selected + 1}</p>
+              <h3 className="mt-4 max-w-2xl font-display text-3xl font-medium">{priorities[selected].title}</h3>
+              <p className="mt-4 max-w-2xl text-lg leading-8 text-white/75">{priorities[selected].text}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8b6735]">Projeto real publicado pela 0WEB</p>
+            <h2 className="mt-3 font-display text-4xl font-medium sm:text-5xl">Almeida Torres Advocacia</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d5b63]">
+              O portfólio público apresenta um projeto institucional de advocacia em São Paulo, com
+              áreas e orientação inicial organizadas. É um exemplo de trabalho publicado, não uma
+              promessa de resultado ou de especialização da 0WEB.
+            </p>
+            <a
+              href={carryCampaign("/portfolio/almeida-torres", search)}
+              className="mt-6 inline-flex min-h-12 items-center gap-2 font-semibold text-[#1e2932] underline decoration-[#8b6735] decoration-2 underline-offset-4 hover:text-[#8b6735] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b6735]"
+            >
+              Ver o projeto real <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <a
+            href={carryCampaign("/portfolio/almeida-torres", search)}
+            className="group min-w-0 border border-[#1e2932]/15 bg-white p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b6735] focus-visible:ring-offset-4"
+          >
+            <img
+              src="/images/almeida-torres/hero-og.jpg"
+              alt="Capa pública do site de Almeida Torres Advocacia"
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[1.9/1] w-full object-cover"
+            />
+            <span className="flex flex-wrap items-center justify-between gap-2 px-3 py-4">
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[0.15em] text-[#8b6735]">Caso real · São Paulo — SP</span>
+                <span className="mt-1 block text-xl font-semibold">Almeida Torres Advocacia</span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#8b6735] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transform-none" aria-hidden="true" />
+            </span>
+          </a>
+        </section>
+
+        <section className="border-y border-[#1e2932]/10 bg-white px-5 py-14 sm:py-18 lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+            {[
+              ["Precisão editorial", "Publicar somente áreas, credenciais e textos aprovados pelo escritório."],
+              ["Arquitetura clara", "Separar atuação, informações institucionais e próximos passos sem misturar intenções."],
+              ["Transparência", "Sem promessa de posição no Google, captação garantida ou resultado jurídico."],
+            ].map(([title, copy], index) => (
+              <article key={title} className="border-t-2 border-[#8b6735] pt-5">
+                <p className="font-mono text-sm text-[#8b6735]">0{index + 1}</p>
+                <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+                <p className="mt-3 leading-7 text-[#4d5b63]">{copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <SiteProfessionalOffer search={search} />
+        <SegmentFaq
+          title="Perguntas sobre sites para advocacia"
+          items={[
+            {
+              question: "O site garante consultas ou resultados jurídicos?",
+              answer: "Não. O site organiza informações e caminhos de contato; não há garantia de captação, posição em buscadores, desfecho ou prazo de processo.",
+            },
+            {
+              question: "A 0WEB define áreas de atuação e escreve orientações jurídicas?",
+              answer: "As áreas e informações devem ser fornecidas ou aprovadas pelo escritório. Qualquer conteúdo jurídico requer revisão profissional antes de publicação.",
+            },
+            {
+              question: "A página garante conformidade com regras profissionais?",
+              answer: "Não oferecemos certificação automática. O escritório precisa revisar e aprovar conteúdo e divulgação conforme as regras que se aplicam à sua atividade.",
+            },
+          ]}
+        />
+        <section className="bg-[#d9bd88] px-5 py-14 text-[#1e2932] sm:py-18">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em]">Próximo passo</p>
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">Uma proposta começa pelo escopo, não por uma promessa.</h2>
+            </div>
+            <SegmentFunnelAction
+              vertical={vertical}
+              search={search}
+              placement="footer"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-sm bg-[#1e2932] px-6 py-3 font-semibold text-white hover:bg-[#334650] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e2932] focus-visible:ring-offset-2"
+            >
+              Solicitar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </SegmentFunnelAction>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ClinicSitePage({ vertical, search }: InstitutionalPageProps) {
+  const [selected, setSelected] = useState(0);
+  const journeys = [
+    {
+      label: "Conhecer serviços",
+      title: "Descrições claras, com conteúdo aprovado pela clínica.",
+      text: "A página pode apresentar serviços e especialidades confirmados, sem ampliar a atuação ou substituir orientação clínica.",
+    },
+    {
+      label: "Entender a equipe",
+      title: "Perfis e credenciais só entram com validação.",
+      text: "A clínica escolhe quais profissionais e informações publicar; registros e qualificações devem ser conferidos antes de aparecer no site.",
+    },
+    {
+      label: "Iniciar contato",
+      title: "Um próximo passo que respeita a finalidade.",
+      text: "O CTA leva ao funil institucional da 0WEB. Agendamento, formulários clínicos e tratamento de dados de saúde exigem escopo e revisão específicos.",
+    },
+  ];
+  const clinicPhoto =
+    "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1400&q=85";
+  const projects = [
+    {
+      name: "Clínica Integrada de Saúde",
+      place: "Curitiba — PR",
+      image: "/images/clinica-integrada/hero-og.jpg",
+      alt: "Capa pública do site da Clínica Integrada de Saúde",
+      href: "/portfolio/clinica-integrada",
+    },
+    {
+      name: "Denise Gomes · Psicóloga",
+      place: "São José dos Pinhais — PR",
+      image: "/images/denise-gomes-psicologa/hero-og.jpg",
+      alt: "Capa pública do site de Denise Gomes, psicóloga",
+      href: "/portfolio/denise-gomes-psicologa",
+    },
+    {
+      name: "Simone Lacerda Vaz · Nutricionista",
+      place: "Atendimento online · Brasil",
+      image: "/images/simone-lacerda-vaz/hero-og.jpg",
+      alt: "Capa pública do site de Simone Lacerda Vaz, nutricionista",
+      href: "/portfolio/simone-lacerda-vaz",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#f4f8f6] text-[#17322f]">
+      <SegmentBreadcrumb vertical={vertical} search={search} />
+      <main>
+        <section className="px-5 pb-16 pt-8 lg:px-8 lg:pb-20 lg:pt-12">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="relative min-w-0">
+              <div className="absolute -left-3 top-2 h-24 w-24 rounded-full border border-[#7abfa9]/50 sm:-left-7 sm:h-36 sm:w-36" aria-hidden="true" />
+              <div className="relative pt-7">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#247766]">
+                  Informação institucional · saúde
+                </p>
+                <h1 className="mt-5 max-w-3xl font-display text-5xl font-semibold leading-[1.01] tracking-tight max-[380px]:text-4xl sm:text-6xl lg:text-7xl">
+                  A jornada começa por entender onde seguir.
+                </h1>
+                <p className="mt-6 max-w-2xl text-lg leading-8 max-[380px]:text-base/6 text-[#49625c]">
+                  Organize serviços confirmados, informações da equipe e caminhos de contato em um
+                  site pensado para a rotina da clínica. Recursos de agendamento ou dados de saúde
+                  não são presumidos.
+                </p>
+                <SegmentFunnelAction
+                  vertical={vertical}
+                  search={search}
+                  placement="hero"
+                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#247766] px-6 py-3 font-semibold text-white hover:bg-[#18584d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247766] focus-visible:ring-offset-2"
+                >
+                  Conversar sobre um site para clínica <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </SegmentFunnelAction>
+              </div>
+              <div className="mt-10 grid grid-cols-3 border-y border-[#247766]/20 py-4 text-center text-sm font-semibold text-[#49625c]">
+                <span className="px-2">Informação</span>
+                <span className="border-x border-[#247766]/20 px-2">Orientação</span>
+                <span className="px-2">Contato</span>
+              </div>
+            </div>
+            <figure className="min-w-0 self-center">
+              <img
+                src={clinicPhoto}
+                srcSet={`${clinicPhoto.replace("w=1400", "w=720")} 720w, ${clinicPhoto} 1400w`}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                alt="Fotografia de contexto de atendimento em saúde; não representa clínica ou equipe cliente"
+                width="1400"
+                height="933"
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="aspect-[4/5] max-h-[34rem] w-full rounded-t-[45%] rounded-b-2xl object-cover"
+              />
+              <figcaption className="mt-3 text-xs leading-5 text-[#49625c]">
+                Fotografia de contexto com licença Unsplash; não representa os projetos publicados abaixo.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="bg-[#e2f0eb] px-5 py-14 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid gap-8 lg:grid-cols-[0.55fr_1.45fr]">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#247766]">Interação · percurso do visitante</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+                  Uma página pode responder a uma dúvida por vez.
+                </h2>
+              </div>
+              <div>
+                <div role="group" aria-label="Escolha uma dúvida de quem visita o site da clínica" className="grid gap-2 sm:grid-cols-3">
+                  {journeys.map((journey, index) => (
+                    <button
+                      key={journey.label}
+                      type="button"
+                      aria-pressed={selected === index}
+                      onClick={() => setSelected(index)}
+                      className={`min-h-12 border-b-2 px-3 py-3 text-left font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247766] ${selected === index ? "border-[#247766] bg-white text-[#17322f]" : "border-[#247766]/20 text-[#49625c] hover:border-[#247766]/60"}`}
+                    >
+                      {journey.label}
+                    </button>
+                  ))}
+                </div>
+                <div aria-live="polite" className="mt-7 grid gap-4 border-l-4 border-[#7abfa9] bg-white p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+                  <span className="font-mono text-sm font-bold text-[#247766]">0{selected + 1}</span>
+                  <div>
+                    <h3 className="text-2xl font-semibold">{journeys[selected].title}</h3>
+                    <p className="mt-3 max-w-3xl leading-7 text-[#49625c]">{journeys[selected].text}</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs leading-5 text-[#49625c]">
+                  A seleção é uma demonstração de navegação: não coleta nem envia informações do visitante.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+          <div className="flex flex-col gap-5 border-b border-[#247766]/20 pb-7 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#247766]">Projetos reais · saúde</p>
+              <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
+                Presenças publicadas em contextos diferentes.
+              </h2>
+            </div>
+            <p className="max-w-lg leading-7 text-[#49625c]">
+              Estes são projetos reais do portfólio da 0WEB. As imagens mostram as capas públicas; não constituem depoimentos ou resultados clínicos.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {projects.map((project, index) => (
+              <a
+                key={project.name}
+                href={carryCampaign(project.href, search)}
+                className={`group min-w-0 rounded-2xl border border-[#247766]/15 bg-white p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247766] focus-visible:ring-offset-4 ${index === 0 ? "md:translate-y-8" : ""} motion-reduce:transform-none`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1.9/1] w-full rounded-xl object-cover"
+                />
+                <span className="block px-2 pb-2 pt-4">
+                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#247766]">{project.place}</span>
+                  <span className="mt-2 flex items-start justify-between gap-2 text-lg font-semibold">
+                    {project.name}
+                    <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transform-none" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-12 max-w-3xl leading-7 text-[#49625c]">
+            Em um novo projeto, a clínica define quais serviços, profissionais, convênios ou orientações pode divulgar. Nada é copiado dos exemplos.
+          </p>
+        </section>
+
+        <section className="bg-[#17322f] px-5 py-14 text-white sm:py-18 lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8ed2bc]">Diferenciais de uma presença organizada</p>
+              <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold sm:text-4xl">
+                Clareza sem expor o que não precisa ser público.
+              </h2>
+            </div>
+            <ul className="space-y-4">
+              {[
+                "Conteúdo institucional separado de informações clínicas individuais.",
+                "Dados de profissionais e serviços publicados apenas após confirmação da clínica.",
+                "Agendamento, integrações e formulários com dados de saúde avaliados como escopo próprio.",
+              ].map((item) => (
+                <li key={item} className="flex gap-3 border-b border-white/20 pb-4 leading-7 text-white/80">
+                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#8ed2bc]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <SiteProfessionalOffer search={search} />
+        <SegmentFaq
+          title="Perguntas sobre sites para clínicas"
+          items={[
+            {
+              question: "O site inclui agendamento ou prontuário?",
+              answer: "Não por padrão. Agendamento, prontuário, integrações e armazenamento de dados de saúde exigem definição de escopo, finalidade e requisitos próprios.",
+            },
+            {
+              question: "A página pode divulgar especialidades, equipe ou convênios?",
+              answer: "Pode apresentar informações que a clínica confirmar e aprovar. A 0WEB não inventa especialidades, profissionais, credenciais ou convênios.",
+            },
+            {
+              question: "A 0WEB garante primeiro lugar no Google?",
+              answer: "Não. Buscadores definem a exibição e o posicionamento; nenhuma posição específica pode ser garantida.",
+            },
+          ]}
+        />
+        <section className="px-5 py-14 text-center sm:py-18">
+          <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold sm:text-4xl">
+            Desenhe a informação antes de escolher os recursos.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#49625c]">
+            O funil oficial ajuda a organizar o diagnóstico sem pedir informações clínicas nesta página.
+          </p>
+          <SegmentFunnelAction
+            vertical={vertical}
+            search={search}
+            placement="footer"
+            className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#247766] px-6 py-3 font-semibold text-white hover:bg-[#18584d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247766] focus-visible:ring-offset-2"
+          >
+            Solicitar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </SegmentFunnelAction>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 }
