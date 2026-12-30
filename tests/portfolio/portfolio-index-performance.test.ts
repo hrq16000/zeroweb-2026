@@ -6,6 +6,8 @@ describe("performance do índice de portfólios", () => {
 
   test("limita somente a vitrine visual inicial sem limitar o diretório crawlable", () => {
     expect(source).toContain("useState(6)");
+    expect(source).toContain("setVisibleCount(6)");
+    expect(source).not.toContain("setVisibleCount(12)");
     expect(source).toContain("Math.min(count + 6, filteredItems.length)");
     expect(source).toContain("crawlablePublishedItems.map");
     expect(source).not.toContain("crawlablePublishedItems.slice");
