@@ -350,16 +350,15 @@ test("sitemap-pages lista apenas verticais reais de /sites", () => {
   const listed = [...sitemapPagesSrc.matchAll(/path: "\/sites\/([a-z-]+)"/g)].map(
     (m) => m[1],
   );
-  assert.ok(listed.length >= 8);
+  assert.deepEqual([...listed].sort(), [...verticalSlugs].sort());
   for (const slug of listed) {
     assert.ok(verticalSlugs.includes(slug), `vertical fantasma no sitemap: ${slug}`);
     assert.ok(resolves(`/sites/${slug}`));
   }
-  // Cobertura completa (9/9) é contrato pendente: /sites/beleza está fora.
 });
 
-test.skip(
-  "PENDENTE R4: /sites/beleza está fora do sitemap-pages (órfã de sitemap)",
+test(
+  "/sites/beleza consta do sitemap-pages",
   () => {
     assert.ok(sitemapPagesSrc.includes('path: "/sites/beleza"'));
   },

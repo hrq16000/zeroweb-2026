@@ -1,0 +1,1754 @@
+@font-face {
+  font-family: SegmentSans;
+  src: url("/fonts/tapera-velha/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: SegmentTall;
+  src: url("/fonts/tapera-velha/oswald-latin.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: SegmentPlay;
+  src: url("/fonts/tapera-velha/playfair-latin-italic-500-600.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+}
+.sites-showcase {
+  --g: 6vw;
+  --h: clamp(565px, calc(100svh - 210px), 64vw);
+  --unit: min(1vw, calc(var(--h) / 50));
+  color: #101620;
+  background: #fff;
+  font:
+    500 16px/1.4 SegmentSans,
+    Arial,
+    sans-serif;
+  isolation: isolate;
+  color-scheme: light;
+}
+.sites-showcase :is(a, button, input) {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+.sites-showcase :is(a, button, input):focus-visible {
+  outline: 3px solid #28cbff;
+  outline-offset: 3px;
+}
+.sites-showcase :is(p, figure) {
+  margin: 0;
+}
+.sites-showcase em {
+  font:
+    italic 500 1em/0.99 SegmentPlay,
+    Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.sites-showcase img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  max-width: none;
+}
+.sites-showcase svg:not(.waves) {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+/* Shared stage and segment navigation */
+.sites-showcase .screen {
+  height: var(--h);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sites-showcase .cta {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color);
+  color: var(--ink);
+  font-size: clamp(16px, 1.2vw, 24px);
+  font-weight: 780;
+  border-radius: 50px;
+  padding: 0 1.6em;
+  min-height: 3.55em;
+  gap: 1.8em;
+  margin-top: calc(2.5 * var(--unit));
+}
+.sites-showcase .cta:hover {
+  filter: brightness(1.08);
+}
+.sites-showcase .show-tools,
+.sites-showcase .segments {
+  padding: 0 4vw;
+}
+.sites-showcase .show-tools,
+.sites-showcase .show-tools :is(button, a),
+.sites-showcase .segments a,
+.sites-showcase .example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.sites-showcase .show-tools {
+  min-height: 56px;
+  font-weight: 700;
+  font-size: 14px;
+  gap: 17px;
+}
+.sites-showcase .show-tools :is(button, a) {
+  min-height: 44px;
+}
+.sites-showcase .spacer {
+  flex: 1;
+}
+.sites-showcase .show-tools .motion-control {
+  width: 44px;
+  border-radius: 50%;
+  border: 1px solid #dde0e5;
+}
+.sites-showcase .show-tools .tour-control {
+  border-radius: 30px;
+  color: white;
+  background: #101722;
+  padding: 0 1.35em;
+}
+.sites-showcase .show-tools .tour-control svg {
+  width: 1em;
+  fill: currentColor;
+}
+.sites-showcase .show-tools :is(a, button):hover {
+  color: #0864e2;
+}
+.sites-showcase .show-tools .tour-control:hover {
+  color: white;
+  background: #064bd8;
+}
+.sites-showcase .segments {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  min-height: 72px;
+  gap: 1vw;
+  border-bottom: 1px solid #cbd5e1;
+}
+.sites-showcase .segments a {
+  position: relative;
+  font-size: clamp(12px, 1.14vw, 22px);
+  font-weight: 670;
+  letter-spacing: -0.025em;
+}
+.sites-showcase .segments small {
+  font-size: 0.75em;
+  color: #647084;
+}
+.sites-showcase .segments a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 4px;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+}
+.sites-showcase .segments :is(a[aria-current], a:hover) {
+  color: #065ce7;
+}
+.sites-showcase .segments :is(a[aria-current], a:hover):after {
+  background: #065ce7;
+}
+.sites-showcase .example {
+  position: absolute;
+  right: 3.2vw;
+  bottom: 2%;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: clamp(13px, 0.99vw, 18px);
+  z-index: 5;
+}
+.sites-showcase .example:hover {
+  text-decoration: underline;
+}
+.sites-showcase .imobiliarias .example {
+  color: white;
+}
+.sites-showcase .eyebrow,
+.sites-showcase .circle,
+.sites-showcase .switch,
+.sites-showcase .shopPanel,
+.sites-showcase .slideControl,
+.sites-showcase .dayNote {
+  display: flex;
+  align-items: center;
+}
+.sites-showcase .scene {
+  --color: #73f7ea;
+  --ink: #111827;
+  inset: 0;
+  position: absolute;
+  color: #fff;
+  overflow: hidden;
+  display: block;
+  isolation: isolate;
+}
+.sites-showcase .scene .sceneTitle {
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+  font-size: calc(7.5 * var(--unit));
+}
+.sites-showcase .eyebrow,
+.sites-showcase .stamp,
+.sites-showcase .dayNote,
+.sites-showcase .swipeHint,
+.sites-showcase .counter,
+.sites-showcase .tech small,
+.sites-showcase .roomName small,
+.sites-showcase .slideControl,
+.sites-showcase .cup small,
+.sites-showcase figcaption,
+.sites-showcase .pLabels {
+  font-size: clamp(10px, 0.83vw, 15px);
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.155em;
+  line-height: 1.45;
+}
+.sites-showcase .eyebrow {
+  gap: 12px;
+  margin-bottom: calc(var(--unit) * 2.3);
+  color: var(--color);
+}
+.sites-showcase .eyebrow b {
+  width: 23px;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+.sites-showcase .lead {
+  position: absolute;
+  left: var(--g);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+}
+.sites-showcase .lead p {
+  font-size: clamp(16px, 1.4vw, 26px);
+  line-height: 1.45;
+  max-width: 24em;
+  letter-spacing: -0.014em;
+  font-weight: 450;
+  opacity: 0.87;
+  margin-top: calc(2 * var(--unit));
+}
+.sites-showcase .circle {
+  border: 1px solid;
+  border-radius: 50%;
+  justify-content: center;
+  width: clamp(46px, 4.2vw, 75px);
+  aspect-ratio: 1;
+  font-size: clamp(16px, 1.45vw, 28px);
+}
+/* Gallery */
+.sites-showcase .intro {
+  background:
+    radial-gradient(ellipse at 66% 65%, #144cff 0, #072677 32%, transparent 69%),
+    linear-gradient(128deg, #050d24, #02163c 66%, #003c86);
+}
+.sites-showcase .intro .lead {
+  width: 50%;
+}
+.sites-showcase .intro .sceneTitle {
+  font-size: calc(7.45 * var(--unit));
+  line-height: 1.03;
+}
+.sites-showcase .intro .sceneTitle em {
+  font-size: 0.91em;
+  color: var(--color);
+  white-space: nowrap;
+}
+.sites-showcase .intro p {
+  max-width: 21em;
+  margin-top: calc(2.8 * var(--unit));
+}
+.sites-showcase .wall {
+  position: absolute;
+  width: 51%;
+  height: 100%;
+  right: -0.5%;
+  display: flex;
+  gap: 1.3vw;
+  justify-content: center;
+  transform: perspective(115vw) rotateY(-21deg) rotateZ(9deg) rotateX(6deg);
+  transform-origin: 50% 42%;
+  mask-image: linear-gradient(180deg, transparent, #000 11%, #000 88%, transparent);
+  padding-left: 2vw;
+}
+.sites-showcase .wall > div {
+  width: 46%;
+  height: max-content;
+}
+.sites-showcase .tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.24;
+  overflow: hidden;
+  border-radius: 1.2vw;
+  background: #162b37;
+  display: block;
+  color: white;
+  text-align: left;
+  margin-bottom: 1.35vw;
+  border: 1px solid #ffffff44;
+}
+.sites-showcase .tile img,
+.sites-showcase .vista img,
+.sites-showcase .window img,
+.sites-showcase .folds img,
+.sites-showcase .compare img,
+.sites-showcase .skies,
+.sites-showcase .skies i,
+.sites-showcase .roomImgs,
+.sites-showcase .barberBG {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.sites-showcase .tile img {
+  transition: scale 0.45s;
+}
+.sites-showcase .tile:hover img {
+  scale: 1.085;
+}
+.sites-showcase .tile:after,
+.sites-showcase .vista:after,
+.sites-showcase .window:after,
+.sites-showcase .folds button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #01050cd9, transparent 62%);
+  pointer-events: none;
+}
+.sites-showcase .tile span,
+.sites-showcase .tile small {
+  position: absolute;
+  z-index: 1;
+  left: 8%;
+}
+.sites-showcase .tile span {
+  bottom: 8%;
+  font-size: 2.3vw;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+}
+.sites-showcase .tile small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  top: 10%;
+  color: white;
+  border-radius: 30px;
+  font: 650 1vw SegmentSans;
+  background: #11192fb0;
+  padding: 0.4em 0.9em;
+}
+.sites-showcase .tile:nth-child(even) span {
+  font: italic 600 2.4vw SegmentPlay;
+}
+.sites-showcase .tile[data-id="1"] {
+  background: radial-gradient(ellipse at 65% 55%, #cb6227 0, #52332d 25%, #1a1d21 64%);
+}
+.sites-showcase .tile[data-id="1"] span {
+  font: 600 2.6vw SegmentTall;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+.sites-showcase .tile[data-id="1"] img {
+  object-fit: contain;
+  left: 9%;
+  top: -7%;
+  height: 103%;
+}
+/* Exploded wheel */
+.sites-showcase .oficinas {
+  --color: #ff6e35;
+  background:
+    radial-gradient(ellipse at 67% 38%, #36414c 0, transparent 49%),
+    radial-gradient(ellipse at 72% 76%, #774535, transparent 32%), #101318;
+}
+.sites-showcase .matrix,
+.sites-showcase .ruler {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #ffffff10 1px, transparent 1px),
+    linear-gradient(to top, #ffffff10 1px, transparent 1px);
+  background-size: 4vw 4vw;
+  mask-image: linear-gradient(90deg, transparent 8%, black);
+}
+.sites-showcase .oficinas .sceneTitle {
+  font:
+    600 calc(6.36 * var(--unit))/0.99 SegmentTall,
+    sans-serif;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transform: skewX(-6deg);
+  margin-left: 0.15em;
+}
+.sites-showcase .oficinas strong {
+  color: var(--color);
+  font-weight: inherit;
+}
+.sites-showcase .oficinas .eyebrow {
+  margin-bottom: 1.8vw;
+}
+.sites-showcase .oficinas p {
+  max-width: 18em;
+}
+.sites-showcase .unpack {
+  min-height: 3em;
+  border-radius: 5px;
+  margin-top: 1.7vw;
+  gap: 1em;
+}
+.sites-showcase .machine {
+  position: absolute;
+  right: 1%;
+  width: 61vw;
+  height: 80%;
+  top: 7%;
+  pointer-events: none;
+}
+.sites-showcase .machine img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(61%, calc(var(--h) * 0.73));
+  translate: -50% -50%;
+  filter: drop-shadow(-4px 14px 14px #02040770);
+}
+.sites-showcase .ring,
+.sites-showcase .axis {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.sites-showcase .ring {
+  width: min(76%, calc(var(--h) * 0.87));
+  border: 1px solid #e8e8e833;
+  border-radius: 100%;
+  aspect-ratio: 1;
+  outline: 1px dashed #ffffff25;
+  outline-offset: 1.7vw;
+}
+.sites-showcase .ring:before,
+.sites-showcase .ring:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 3px solid transparent;
+  border-top-color: var(--color);
+  border-radius: 100%;
+  clip-path: polygon(50% 50%, 16% 0, 38% 0);
+}
+.sites-showcase .ring:after {
+  rotate: 180deg;
+}
+.sites-showcase .axis {
+  width: 101%;
+  border-top: 1px dashed #ffb396b0;
+  rotate: -16deg;
+}
+.sites-showcase .slideControl {
+  position: absolute;
+  right: 18%;
+  width: 31%;
+  gap: 1.4vw;
+  bottom: 10%;
+  color: white;
+}
+.sites-showcase .slideControl input {
+  width: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  accent-color: #ff6e35;
+  height: 44px;
+}
+.sites-showcase .slideControl span:last-child {
+  color: #ff9a6a;
+}
+.sites-showcase .pLabels span {
+  position: absolute;
+  border-left: 2px solid var(--color);
+  padding-left: 0.65em;
+  line-height: 1;
+  left: 5%;
+  top: 30%;
+  text-shadow: 0 1px 5px black;
+}
+.sites-showcase .pLabels span:nth-child(2) {
+  top: 11%;
+  left: 40%;
+}
+.sites-showcase .pLabels span:nth-child(3) {
+  top: 69%;
+  left: 89%;
+}
+/* Floor plan */
+.sites-showcase .imobiliarias {
+  background: #eeefe4;
+  color: #163e32;
+  --color: #355945;
+}
+.sites-showcase .imobiliarias .lead {
+  top: 37%;
+}
+.sites-showcase .imobiliarias .sceneTitle {
+  font-size: calc(6.45 * var(--unit));
+  font-weight: 520;
+  line-height: 0.98;
+}
+.sites-showcase .imobiliarias p {
+  max-width: 19em;
+}
+.sites-showcase .vista {
+  position: absolute;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  overflow: hidden;
+  background: #1c322c;
+}
+.sites-showcase .vista:after {
+  background: linear-gradient(0deg, #071712b5, transparent 43%);
+}
+.sites-showcase .roomName,
+.sites-showcase .stamp,
+.sites-showcase .vista .next {
+  position: absolute;
+  z-index: 1;
+  color: white;
+}
+.sites-showcase .roomName {
+  bottom: 10%;
+  left: 8%;
+  font-size: 4.4vw;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.sites-showcase .roomName small {
+  display: block;
+  margin-bottom: 1em;
+}
+.sites-showcase .stamp {
+  left: 8%;
+  top: 8%;
+  border: 1px solid #ffffff9e;
+  border-radius: 40px;
+  padding: 10px 16px;
+  background: #10231b66;
+}
+.sites-showcase .vista .next {
+  right: 9%;
+  bottom: 12%;
+}
+.sites-showcase .vista .next:hover {
+  background: white;
+  color: #132b23;
+}
+.sites-showcase .plan {
+  position: absolute;
+  left: var(--g);
+  bottom: 8%;
+  width: 31%;
+  height: 23%;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  grid-template-rows: 1fr 1fr;
+  border: 2px solid #1c4738;
+  gap: 2px;
+  background: #1c4738;
+}
+.sites-showcase .plan button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 10px;
+  background: #f6f5ee;
+  font-size: clamp(14px, 1.15vw, 23px);
+}
+.sites-showcase .plan button:first-child {
+  grid-row: span 2;
+}
+.sites-showcase .plan button:before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 4px;
+  top: -3px;
+  left: 28%;
+  background: #eeefe4;
+  border: 1px solid #1c4738;
+}
+.sites-showcase .plan button:after {
+  content: "";
+  position: absolute;
+  top: 23%;
+  left: -3px;
+  width: 4px;
+  height: 26%;
+  background: #eeefe4;
+}
+.sites-showcase .plan button i {
+  width: 9px;
+  height: 9px;
+  background: #91a98d;
+  border-radius: 50%;
+}
+.sites-showcase .plan button[aria-pressed="true"] {
+  background: #194738;
+  color: #fcfcf6;
+}
+.sites-showcase .plan button[aria-pressed="true"] i {
+  background: #ddff9c;
+  box-shadow: 0 0 0 5px #eeffcc30;
+}
+.sites-showcase .plan button:hover {
+  box-shadow: inset 0 0 0 3px #90ae92;
+}
+/* Lookbook */
+.sites-showcase .lojas {
+  --color: #8d1228;
+  background: #ffedce;
+  color: #950f28;
+}
+.sites-showcase .lojas .eyebrow,
+.sites-showcase .beleza .eyebrow {
+  position: absolute;
+  left: var(--g);
+  top: 7%;
+}
+.sites-showcase .typebg {
+  position: absolute;
+  font: 650 22.8vw/1 SegmentTall;
+  letter-spacing: -0.055em;
+  left: 49%;
+  top: 38%;
+  translate: -50% -50%;
+  color: #df233c;
+  white-space: nowrap;
+}
+.sites-showcase .deck {
+  position: absolute;
+  inset: 12% 6% 24%;
+  cursor: grab;
+  touch-action: pan-y;
+  perspective: 1300px;
+  user-select: none;
+}
+.sites-showcase .deck:active {
+  cursor: grabbing;
+}
+.sites-showcase .deck figure {
+  position: absolute;
+  height: 95%;
+  width: min(34vw, calc(var(--h) * 0.535));
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: #fffcf4;
+  box-shadow:
+    0 1.4vw 2vw #43120740,
+    0 2px 6px #44110424;
+  padding: 0.84vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sites-showcase .deck img {
+  width: 100%;
+  height: 90%;
+  object-fit: cover;
+}
+.sites-showcase .deck figcaption {
+  display: flex;
+  align-items: center;
+  padding-top: 1vw;
+  padding-left: 0.4vw;
+  font-size: clamp(10px, 0.9vw, 20px);
+  color: #311315;
+}
+.sites-showcase .shopPanel {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 5%;
+  justify-content: center;
+  gap: 3vw;
+  text-align: center;
+}
+.sites-showcase .shopPanel .sceneTitle {
+  white-space: nowrap;
+  font-size: calc(3.15 * var(--unit));
+  font-weight: 580;
+  letter-spacing: -0.055em;
+}
+.sites-showcase .shopPanel .circle:hover {
+  background: #950f28;
+  color: #ffedce;
+}
+.sites-showcase .counter {
+  margin-top: 10px;
+}
+/* Daylight */
+.sites-showcase .comercios {
+  --color: currentColor;
+  color: #422014;
+  background: #ffc7a3;
+}
+.sites-showcase .skies {
+  z-index: -2;
+}
+.sites-showcase .skies i:first-child {
+  background: linear-gradient(125deg, #f6ebca, #ffbf76);
+}
+.sites-showcase .skies i:nth-child(2) {
+  background: linear-gradient(115deg, #ffe2b5, #ff966a 60%, #f86149);
+}
+.sites-showcase .skies i:last-child {
+  background: radial-gradient(ellipse at 65% 93%, #8f4975, #25335a 54%, #101f3b);
+}
+.sites-showcase .window {
+  position: absolute;
+  right: 10%;
+  top: 9%;
+  height: 81%;
+  width: 38%;
+  overflow: hidden;
+  border-radius: 50% 50% 5px 5px/47% 47% 5px 5px;
+  outline: 1px solid currentColor;
+  outline-offset: 1.15vw;
+}
+.sites-showcase .cup {
+  position: absolute;
+  bottom: 8%;
+  left: 9%;
+  color: white;
+  z-index: 1;
+}
+.sites-showcase .cup span {
+  font-size: calc(5 * var(--unit));
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.sites-showcase .cup small {
+  display: block;
+  margin-top: 10px;
+}
+.sites-showcase .orbit {
+  position: absolute;
+  border: 1px solid #fff7;
+  left: 43%;
+  top: 1%;
+  width: 56vw;
+  height: 106%;
+  border-radius: 100%;
+}
+.sites-showcase .sun {
+  position: absolute;
+  width: 9vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6c9;
+  box-shadow: 0 0 58px 15px #fff9b399;
+  translate: -50% -50%;
+}
+.sites-showcase .switch {
+  margin-top: 3.5vw;
+  padding: 4px;
+  border: 1px solid;
+  border-radius: 50px;
+  width: fit-content;
+}
+.sites-showcase .switch button {
+  border-radius: 50px;
+  min-height: 46px;
+  font-size: clamp(14px, 1.2vw, 22px);
+  padding: 0 1.55em;
+  font-weight: 650;
+}
+.sites-showcase .switch button[aria-pressed="true"] {
+  background: #35190e;
+  color: #ffefd8;
+}
+.sites-showcase .switch button:hover {
+  box-shadow: inset 0 0 0 2px;
+}
+.sites-showcase .dayNote {
+  position: absolute;
+  left: var(--g);
+  bottom: 2.4%;
+  min-height: 42px;
+  font-size: 10px;
+}
+/* Barbershop */
+.sites-showcase .beleza {
+  --color: #e4b878;
+  background: #191008;
+}
+.sites-showcase .barberBG {
+  opacity: 0.26;
+  object-position: 0 68%;
+  width: 62%;
+  mask-image: linear-gradient(90deg, black, transparent);
+}
+.sites-showcase .beleza .lead {
+  top: 53%;
+}
+.sites-showcase .beleza .sceneTitle {
+  font-size: calc(7.5 * var(--unit));
+  font-weight: 480;
+  line-height: 1.04;
+}
+.sites-showcase .beleza .sceneTitle em {
+  color: #f8ce91;
+}
+.sites-showcase .beleza p {
+  max-width: 19em;
+}
+.sites-showcase .tech {
+  margin-top: 4vw;
+  border-top: 1px solid #dbb58391;
+  padding-top: 1.6vw;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: clamp(16px, 1.5vw, 30px);
+  letter-spacing: -0.03em;
+}
+.sites-showcase .tech small {
+  color: #ddb677;
+}
+.sites-showcase .folds {
+  position: absolute;
+  top: 9%;
+  height: 79%;
+  display: flex;
+  width: 53%;
+  right: 3.2%;
+  gap: 1vw;
+}
+.sites-showcase .folds button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12vw 12vw 10px 10px;
+  flex-basis: 0;
+  min-width: 0;
+  flex-grow: 1;
+}
+.sites-showcase .folds button[aria-pressed="true"] {
+  outline: 1px solid #f6d69b;
+  outline-offset: 4px;
+}
+.sites-showcase .folds button span {
+  position: absolute;
+  z-index: 1;
+  bottom: 10%;
+  left: 50%;
+  translate: -50%;
+  font-size: clamp(14px, 1.5vw, 24px);
+  font-weight: 500;
+}
+.sites-showcase .folds button[aria-pressed="false"] span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: clamp(13px, 1.13vw, 20px);
+}
+.sites-showcase .folds button[aria-pressed="true"] span {
+  font: italic 500 3vw SegmentPlay;
+}
+.sites-showcase .folds button[aria-pressed="false"] img {
+  filter: brightness(0.72) saturate(0.68);
+}
+.sites-showcase .folds button:hover img {
+  filter: none;
+}
+/* Before and after */
+.sites-showcase .prestadores-de-servicos {
+  --color: #2449cf;
+  background: #e5efff;
+  color: #101b3c;
+}
+.sites-showcase .ruler {
+  background-image:
+    linear-gradient(to right, #3d68cf1a 1px, transparent 1px),
+    linear-gradient(to top, #3d68cf1a 1px, transparent 1px);
+  mask-image: linear-gradient(90deg, #000, transparent 50%, #000);
+}
+.sites-showcase .paintTitle {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  text-align: center;
+}
+.sites-showcase .paintTitle .eyebrow {
+  justify-content: center;
+  margin: 0 0 1vw;
+}
+.sites-showcase .paintTitle .sceneTitle {
+  font-size: calc(4.7 * var(--unit));
+}
+.sites-showcase .paintTitle em {
+  font: inherit;
+  color: #204bea;
+}
+.sites-showcase .compare {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  translate: -50%;
+  height: 64%;
+  width: min(80vw, calc(1.37 * var(--h)));
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 12px 38px -15px #001c5280;
+  background: #29325c;
+  --pos: 50%;
+}
+.sites-showcase .compare img {
+  object-position: center 52%;
+}
+.sites-showcase .old {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.sites-showcase .compare span {
+  position: absolute;
+  top: 6%;
+  left: 3%;
+  font-size: clamp(13px, 1.02vw, 22px);
+  border-radius: 50px;
+  padding: 8px 18px;
+  color: #fff;
+  background: #101932cf;
+}
+.sites-showcase .compare span:nth-of-type(2) {
+  left: auto;
+  right: 3%;
+  background: #1744ed;
+}
+.sites-showcase .knob {
+  position: absolute;
+  left: var(--pos);
+  translate: -50%;
+  height: 100%;
+  width: 3px;
+  background: white;
+  box-shadow: 0 0 9px #0005;
+}
+.sites-showcase .knob i {
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1547ee;
+  border: 3px solid white;
+  color: white;
+  font: 600 26px SegmentSans;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-content: center;
+}
+.sites-showcase .compare input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.sites-showcase .compare:focus-within {
+  outline: 4px solid #2147dc;
+  outline-offset: 3px;
+}
+.sites-showcase .swipeHint {
+  position: absolute;
+  bottom: 2.4%;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .sites-showcase .slideControl {
+    right: 16%;
+    width: 36%;
+  }
+  .sites-showcase .intro p {
+    max-width: 18em;
+  }
+  .sites-showcase .oficinas p {
+    max-width: 15em;
+  }
+  .sites-showcase .dayNote {
+    letter-spacing: 0.08em;
+  }
+  .sites-showcase .beleza p {
+    max-width: 16em;
+  }
+  .sites-showcase .imobiliarias p {
+    max-width: 17em;
+  }
+  .sites-showcase .switch button {
+    padding: 0 1em;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .sites-showcase .lead,
+  .sites-showcase .intro .lead,
+  .sites-showcase .oficinas .lead,
+  .sites-showcase .imobiliarias .lead,
+  .sites-showcase .comercios .lead,
+  .sites-showcase .beleza .lead {
+    top: 5.6%;
+    left: var(--g);
+    translate: 0;
+    width: 88%;
+  }
+  .sites-showcase .lead p,
+  .sites-showcase .intro p,
+  .sites-showcase .imobiliarias p,
+  .sites-showcase .oficinas p,
+  .sites-showcase .beleza p {
+    font-size: clamp(14px, 3.84vw, 19px);
+    max-width: 94%;
+    margin-top: 16px;
+    line-height: 1.35;
+  }
+  .sites-showcase .eyebrow {
+    margin-bottom: 4vw;
+    gap: 7px;
+    font-size: clamp(9px, 2.37vw, 13px);
+    letter-spacing: 0.12em;
+  }
+  .sites-showcase .eyebrow b {
+    width: 16px;
+  }
+  .sites-showcase .intro .sceneTitle {
+    font-size: calc(13.4 * var(--unit));
+  }
+  .sites-showcase .intro p {
+    max-width: 20em;
+  }
+  .sites-showcase .wall {
+    height: 56%;
+    width: 120%;
+    bottom: -6%;
+    right: -9%;
+    gap: 3vw;
+    transform: perspective(160vw) rotateY(-14deg) rotateZ(10deg);
+    mask-image: linear-gradient(transparent, #000 24%);
+    padding-left: 0;
+  }
+  .sites-showcase .tile {
+    margin-bottom: 3vw;
+    border-radius: 3vw;
+    aspect-ratio: 1.44;
+  }
+  .sites-showcase .tile span,
+  .sites-showcase .tile:nth-child(even) span,
+  .sites-showcase .tile[data-id="1"] span {
+    font-size: 5.8vw;
+  }
+  .sites-showcase .tile small {
+    font-size: 2.7vw;
+  }
+  .sites-showcase .oficinas .sceneTitle,
+  .sites-showcase .imobiliarias .sceneTitle,
+  .sites-showcase .comercios .sceneTitle,
+  .sites-showcase .beleza .sceneTitle {
+    font-size: calc(11.2 * var(--unit));
+  }
+  .sites-showcase .oficinas .sceneTitle br:first-child,
+  .sites-showcase .imobiliarias .sceneTitle br:last-child,
+  .sites-showcase .comercios .sceneTitle br:first-child,
+  .sites-showcase .beleza .sceneTitle br {
+    display: none;
+  }
+  .sites-showcase .oficinas .sceneTitle {
+    max-width: 9em;
+    line-height: 1.05;
+  }
+  .sites-showcase .oficinas .eyebrow {
+    margin-bottom: 14px;
+  }
+  .sites-showcase .oficinas p {
+    max-width: 21em;
+  }
+  .sites-showcase .machine {
+    width: 100%;
+    right: 0;
+    top: 34%;
+    height: 43%;
+  }
+  .sites-showcase .machine img {
+    width: min(62%, calc(var(--h) * 0.416));
+  }
+  .sites-showcase .ring {
+    width: min(73%, calc(var(--h) * 0.46));
+  }
+  .sites-showcase .slideControl {
+    width: 84%;
+    right: 8%;
+    bottom: 14%;
+    gap: 2vw;
+    font-size: 9px;
+  }
+  .sites-showcase .slideControl input {
+    min-width: 0;
+  }
+  .sites-showcase .unpack {
+    margin-top: 0;
+    font-size: 13px;
+    padding: 0 1em;
+  }
+  .sites-showcase .desk {
+    position: absolute;
+    top: calc(var(--h) * 0.843);
+    left: 0;
+  }
+  .sites-showcase .pLabels span {
+    font-size: 9px;
+  }
+  .sites-showcase .pLabels span:nth-child(2) {
+    top: 5%;
+  }
+  .sites-showcase .pLabels span:nth-child(3) {
+    left: 81%;
+    top: 77%;
+  }
+  .sites-showcase .imobiliarias .lead {
+    top: 4.5%;
+  }
+  .sites-showcase .imobiliarias .sceneTitle {
+    font-size: calc(10.6 * var(--unit));
+  }
+  .sites-showcase .imobiliarias p {
+    margin-top: 13px;
+    max-width: 21em;
+  }
+  .sites-showcase .vista {
+    top: 36%;
+    width: 100%;
+    height: 37%;
+  }
+  .sites-showcase .roomName {
+    font-size: 30px;
+    left: 6%;
+  }
+  .sites-showcase .roomName small {
+    margin-bottom: 6px;
+  }
+  .sites-showcase .stamp {
+    left: 6%;
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+  .sites-showcase .vista .next {
+    right: 6%;
+  }
+  .sites-showcase .plan {
+    width: 88%;
+    height: 16%;
+    bottom: 9%;
+  }
+  .sites-showcase .plan button {
+    font-size: 14px;
+  }
+  .sites-showcase .plan button i {
+    width: 7px;
+    height: 7px;
+  }
+  .sites-showcase .lojas .eyebrow,
+  .sites-showcase .beleza .eyebrow {
+    top: 5%;
+  }
+  .sites-showcase .typebg {
+    font-size: 26vw;
+    top: 23%;
+  }
+  .sites-showcase .deck {
+    inset: 20% 0 23%;
+  }
+  .sites-showcase .deck figure {
+    width: min(63vw, calc(var(--h) * 0.49));
+    height: 90%;
+    padding: 2.2vw;
+  }
+  .sites-showcase .deck figcaption {
+    padding-top: 2.6vw;
+  }
+  .sites-showcase .shopPanel {
+    bottom: 11%;
+    gap: 4vw;
+  }
+  .sites-showcase .shopPanel .sceneTitle {
+    font-size: 5.65vw;
+  }
+  .sites-showcase .shopPanel .circle {
+    width: 44px;
+  }
+  .sites-showcase .comercios .lead {
+    top: 4.5%;
+  }
+  .sites-showcase .comercios .sceneTitle {
+    font-size: calc(10.7 * var(--unit));
+  }
+  .sites-showcase .switch {
+    margin-top: 18px;
+    width: fit-content;
+  }
+  .sites-showcase .switch button {
+    min-height: 39px;
+    padding: 0 1.25em;
+  }
+  .sites-showcase .orbit {
+    width: 97vw;
+    height: 60%;
+    top: 36%;
+    left: 1.5vw;
+  }
+  .sites-showcase .sun {
+    width: 14vw;
+  }
+  .sites-showcase .window {
+    top: 41%;
+    width: min(73vw, calc(var(--h) * 0.58));
+    left: 50%;
+    translate: -50%;
+    height: 48%;
+  }
+  .sites-showcase .cup span {
+    font-size: 39px;
+  }
+  .sites-showcase .dayNote {
+    font-size: 8px;
+    max-width: 36%;
+    bottom: 1%;
+    line-height: 1.3;
+  }
+  .sites-showcase .beleza .lead {
+    top: 12%;
+  }
+  .sites-showcase .beleza .sceneTitle {
+    font-size: calc(11 * var(--unit));
+  }
+  .sites-showcase .beleza p {
+    max-width: 22em;
+  }
+  .sites-showcase .folds {
+    width: 88%;
+    right: 6%;
+    height: 45%;
+    top: 33%;
+    gap: 3vw;
+  }
+  .sites-showcase .folds button[aria-pressed="true"] span {
+    font-size: 6.5vw;
+  }
+  .sites-showcase .tech {
+    position: absolute;
+    top: calc(var(--h) * 0.69);
+    margin: 0;
+    width: 100%;
+    gap: 3px;
+    font-size: 15px;
+    padding-top: 10px;
+  }
+  .sites-showcase .barberBG {
+    width: 100%;
+  }
+  .sites-showcase .paintTitle {
+    top: 6%;
+    padding: 0 5%;
+  }
+  .sites-showcase .paintTitle .eyebrow {
+    font-size: clamp(8px, 2.2vw, 13px);
+    margin-bottom: 3vh;
+  }
+  .sites-showcase .paintTitle .sceneTitle {
+    font-size: calc(10.8 * var(--unit));
+    line-height: 0.99;
+  }
+  .sites-showcase .paintTitle .sceneTitle em {
+    display: block;
+  }
+  .sites-showcase .compare {
+    width: 92%;
+    height: 49%;
+    top: 32%;
+    border-radius: 6px;
+  }
+  .sites-showcase .swipeHint {
+    bottom: 10%;
+    font-size: 10px;
+  }
+  .sites-showcase .compare span {
+    font-size: 11px;
+    padding: 7px 13px;
+  }
+  .sites-showcase .knob i {
+    width: 47px;
+  }
+}
+@media (max-width: 366px) {
+  .sites-showcase .pLabels span:nth-child(2) {
+    top: 9%;
+  }
+}
+.sites-showcase .window {
+  isolation: isolate;
+}
+.sites-showcase .window:after {
+  z-index: 2;
+}
+.sites-showcase .cup {
+  z-index: 3;
+}
+.sites-showcase .folds button:focus-visible {
+  outline: 3px solid #43b9ff;
+}
+.sites-showcase .skies {
+  isolation: isolate;
+}
+.sites-showcase .intro .tile {
+  margin-top: 0;
+}
+.sites-showcase .plan {
+  grid-template-columns: 46fr 54fr;
+}
+.sites-showcase .slideControl {
+  bottom: 8%;
+}
+.sites-showcase .imobiliarias .lead {
+  top: 35%;
+}
+.sites-showcase .tile {
+  position: relative;
+}
+.sites-showcase .prestadores-de-servicos .compare {
+  height: 63%;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .sites-showcase .oficinas .sceneTitle br:first-child {
+    display: inline;
+  }
+  .sites-showcase .oficinas .sceneTitle br:last-child {
+    display: none;
+  }
+  .sites-showcase .oficinas .sceneTitle {
+    font-size: calc(10.8 * var(--unit));
+    max-width: none;
+  }
+  .sites-showcase .oficinas p {
+    margin-top: 12px;
+  }
+  .sites-showcase .imobiliarias .lead {
+    top: 4%;
+  }
+  .sites-showcase .imobiliarias .eyebrow {
+    margin-bottom: 12px;
+  }
+  .sites-showcase .imobiliarias .sceneTitle {
+    font-size: calc(9.55 * var(--unit));
+  }
+  .sites-showcase .imobiliarias p {
+    margin-top: 10px;
+  }
+  .sites-showcase .slideControl {
+    bottom: 14%;
+  }
+  .sites-showcase .machine {
+    width: 96%;
+    right: 2%;
+  }
+  .sites-showcase .prestadores-de-servicos .compare {
+    top: 33%;
+    height: 48%;
+  }
+  .sites-showcase .desk {
+    top: calc(var(--h) * 0.855);
+  }
+  .sites-showcase .wall {
+    width: 109%;
+    right: -5%;
+  }
+  .sites-showcase .tile span {
+    left: 11%;
+  }
+  .sites-showcase .intro .eyebrow {
+    margin-bottom: min(4vw, 24px);
+  }
+}
+@media (max-width: 375px) {
+  .sites-showcase .unpack {
+    font-size: 12px;
+    padding: 0 0.9em;
+    min-height: 44px;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  .sites-showcase .imobiliarias .lead {
+    max-width: 37%;
+  }
+  .sites-showcase .imobiliarias .lead p:not(.sceneTitle) {
+    font-size: clamp(15px, calc(1.38 * var(--unit)), 26px);
+  }
+  .sites-showcase .vista .next {
+    bottom: 14%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .sites-showcase .oficinas .sceneTitle br:last-of-type {
+    display: none;
+  }
+  .sites-showcase .oficinas .sceneTitle {
+    font-size: calc(10.5 * var(--unit));
+  }
+  .sites-showcase .oficinas p {
+    margin-top: 15px;
+  }
+  .sites-showcase .pLabels span:nth-child(2) {
+    left: 50%;
+    top: 8%;
+  }
+  .sites-showcase .desk {
+    top: calc(var(--h) * 0.86);
+  }
+}
+/* Motion and direct manipulation */
+.sites-showcase .waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: seg-wave 10s ease-in-out infinite alternate;
+}
+.sites-showcase .wall > div {
+  animation: seg-rail 22s linear infinite;
+}
+.sites-showcase .wall > div + div {
+  animation-direction: reverse;
+  animation-delay: -11s;
+}
+.sites-showcase .wall:hover > div {
+  animation-play-state: paused;
+}
+.sites-showcase .tile {
+  margin-top: 0;
+  line-height: 1.14;
+}
+.sites-showcase .machine .ring {
+  box-shadow: none;
+  animation: seg-turn 20s linear infinite;
+}
+.sites-showcase .machine img {
+  opacity: clamp(0, calc(var(--split) * 12), 1);
+  transform: translate(
+      calc(var(--side, 0) * var(--split) * 59%),
+      calc(var(--side, 0) * var(--split) * -16%)
+    )
+    scale(calc(1 - var(--split) * 0.32));
+}
+.sites-showcase .machine .assembly {
+  opacity: clamp(0, calc(1 - var(--split) * 12), 1);
+  transform: none;
+}
+.sites-showcase .rotor {
+  --side: -1;
+}
+.sites-showcase .wheel {
+  --side: 1;
+}
+.sites-showcase .pLabels {
+  opacity: clamp(0, calc((var(--split) - 0.65) * 3), 1);
+}
+.sites-showcase .machine[data-drag="false"] img {
+  transition: transform 1.28s cubic-bezier(0.62, 0, 0.26, 1);
+}
+.sites-showcase .machine[data-drag="false"][data-closed="true"] img {
+  transition:
+    transform 1.28s cubic-bezier(0.62, 0, 0.26, 1),
+    opacity 0.13s 1.15s;
+}
+.sites-showcase .machine[data-drag="false"] .pLabels {
+  transition: opacity 0.65s;
+}
+.sites-showcase .roomImgs {
+  isolation: isolate;
+}
+.sites-showcase .roomImgs img {
+  transform: scale(1.08);
+  clip-path: inset(0);
+  transition: transform 1s;
+}
+.sites-showcase .roomImgs img[aria-hidden="false"] {
+  z-index: 1;
+  transform: scale(1);
+  animation: seg-wipe 0.67s ease;
+}
+.sites-showcase .roomImgs img[aria-hidden="true"] {
+  opacity: 0;
+  transition: opacity 0s 0.69s;
+}
+.sites-showcase .typebg {
+  animation: seg-letters 5s ease-in-out infinite alternate;
+}
+.sites-showcase .deck figure {
+  z-index: 1;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 0.68, 0.17, 1),
+    translate 0.35s,
+    z-index 0.5s;
+}
+.sites-showcase .deck[data-drag="true"] figure {
+  transition: none;
+}
+.sites-showcase .deck figure[data-position="0"] {
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+.sites-showcase .deck figure[data-position="1"] {
+  transform: translate(var(--fan, 90%), 4%) rotate(8deg) rotateY(-17deg) scale(0.79);
+}
+.sites-showcase .deck figure[data-position="2"] {
+  transform: translate(calc(-1 * var(--fan, 90%)), 4%) rotate(-12deg) rotateY(17deg) scale(0.79);
+}
+.sites-showcase .daylight {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.sites-showcase .daylight[data-period="2"],
+.sites-showcase .daylight[data-period="2"] ~ .example {
+  color: #fff6d9;
+}
+.sites-showcase .window img,
+.sites-showcase .skies i {
+  opacity: 0;
+  transition:
+    opacity 0.75s,
+    scale 1s;
+  scale: 1.05;
+}
+.sites-showcase .window img[aria-hidden="false"],
+.sites-showcase .daylight[data-period="0"] .skies i:first-child,
+.sites-showcase .daylight[data-period="1"] .skies i:nth-child(2),
+.sites-showcase .daylight[data-period="2"] .skies i:last-child {
+  opacity: 1;
+  scale: 1;
+}
+.sites-showcase .sun {
+  left: 7%;
+  top: 28%;
+  transition:
+    top 1.1s ease,
+    left 1.1s ease,
+    background 1s;
+}
+.sites-showcase [data-period="1"] .sun {
+  left: 36%;
+  top: 6%;
+}
+.sites-showcase [data-period="2"] .sun {
+  left: 93%;
+  top: 28%;
+  background: #e1edff;
+  box-shadow: 0 0 45px #e1edff94;
+}
+.sites-showcase .folds button {
+  transition: flex-grow 0.78s cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+.sites-showcase .folds button[aria-pressed="true"] {
+  flex-grow: 3.4;
+}
+.sites-showcase .folds button img {
+  transition: scale 0.8s;
+}
+.sites-showcase .folds button[aria-pressed="false"] img {
+  scale: 1.09;
+}
+.sites-showcase .compare[data-drag="false"] .knob {
+  transition: left 1.14s ease-in-out;
+}
+.sites-showcase .compare[data-drag="false"] .old {
+  transition: clip-path 1.14s ease-in-out;
+}
+.sites-showcase .knob svg {
+  width: 24px;
+  height: 24px;
+}
+.sites-showcase .enter {
+  animation: seg-enter 0.5s ease-out;
+}
+.sites-showcase[data-guided="true"] a[aria-current="step"]::after {
+  animation: seg-progress var(--duration) linear;
+}
+.sites-showcase[data-running="false"] *,
+.sites-showcase[data-running="false"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+.sites-showcase[data-running="false"] .enter,
+.sites-showcase[data-running="false"] .roomImgs img {
+  animation: none;
+}
+.sites-showcase[data-ready="false"] .show-tools button,
+.sites-showcase[data-ready="false"] .scene :is(button, input, .slideControl, .swipeHint) {
+  visibility: hidden;
+}
+@keyframes seg-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes seg-enter {
+  from {
+    transform: translateY(16px);
+    opacity: 0.6;
+  }
+}
+@keyframes seg-wave {
+  from {
+    translate: -5% -8%;
+  }
+  to {
+    translate: 5% 6%;
+  }
+}
+@keyframes seg-rail {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(-39.33333%);
+  }
+}
+@keyframes seg-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes seg-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes seg-letters {
+  from {
+    translate: -55% -50%;
+  }
+  to {
+    translate: -45% -50%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .sites-showcase {
+    --h: max(590px, calc(100svh - 222px));
+    --unit: min(1vw, calc(var(--h) / 62));
+    --fan: 67%;
+  }
+  .sites-showcase .cta {
+    min-height: 46px;
+    margin-top: 18px;
+    font-size: 15px;
+    gap: 22px;
+  }
+  .sites-showcase .segments {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
+    gap: 0;
+    min-height: 96px;
+  }
+  .sites-showcase .segments a {
+    font-size: clamp(12px, 3.2vw, 17px);
+    gap: 5px;
+    border-bottom: 1px solid #eee;
+  }
+  .sites-showcase .segments small {
+    font-size: 10px;
+  }
+  .sites-showcase .show-tools {
+    padding: 0 3vw;
+    font-size: 12px;
+    gap: 7px;
+    min-height: 52px;
+  }
+  .sites-showcase .show-tools :is(a, button) {
+    gap: 4px;
+  }
+  .sites-showcase .show-tools .tour-control {
+    padding: 0 12px;
+  }
+  .sites-showcase .example {
+    right: 5%;
+    font-size: 12px;
+    bottom: 0.8%;
+    gap: 4px;
+  }
+  .sites-showcase .imobiliarias .example {
+    color: #183627;
+  }
+  .sites-showcase .machine .pLabels span:nth-child(2) {
+    left: 50%;
+    top: 7%;
+  }
+  .sites-showcase .oficinas .unpack {
+    margin-top: 0;
+    min-height: 44px;
+    gap: 0.35em;
+  }
+}
+@media (max-width: 370px) {
+  .sites-showcase .segments small,
+  .sites-showcase .unpack svg {
+    display: none;
+  }
+  .sites-showcase .example {
+    font-size: 11px;
+  }
+  .sites-showcase .show-tools a svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sites-showcase *,
+  .sites-showcase *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
