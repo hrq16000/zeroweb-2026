@@ -123,7 +123,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // APTOS retains its full route CSS, but its remote font sheet need not block paint.
     const isAptosPortfolio = matches.some(({ routeId, params }) => String(routeId) === "/portfolio/$slug" &&
       String((params as { slug?: string }).slug ?? "") === "autoescola-aptos");
-    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio || isAnnualOffer;
+    // LHCI #778: legacy Pousada and ADHONEP paint is blocked by the shared remote
+    // font sheet (235–276 ms). Preserve their route styles, fonts, and motion;
+    // use the existing non-blocking font activation mechanism only for these slugs.
+    const isRenderBoundPortfolio = matches.some(({ routeId, params }) =>
+      String(routeId) === "/portfolio/$slug" &&
+      ["pousada-azul-atlantica", "adhonep-curitiba"].includes(String((params as { slug?: string }).slug ?? "")));
+    const deferSharedFontCss = isPwe || isServicePerfRoute || usePortfolioFirstFrame || isAptosPortfolio || isAnnualOffer || isRenderBoundPortfolio;
     return ({
     meta: [
       { charSet: "utf-8" },
