@@ -114,3 +114,12 @@ test("R3 capas, comparador e teia editorial possuem fonte real e fallback honest
   expect(view).toContain('media.addEventListener("change", setup)');
   expect(css).toContain("prefers-reduced-motion:no-preference");
 });
+
+test("R3 tem seis capturas móveis verdadeiras e preserva posição do visitante",()=>{
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-390.webp")).toBe(true);
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-640.webp")).toBe(true);
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-1060.webp")).toBe(true);
+ expect(view).toContain('image: "alarmam"');
+ expect(view).toContain("projectReturn.current={x:window.scrollX,y:window.scrollY}");
+ expect(view).toContain('behavior:"instant"');
+});

@@ -48,6 +48,7 @@ try{
    await page.screenshot({path:dir+"/ficha-"+width+".png",animations:"disabled"});
    await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
    await page.waitForFunction(()=>document.activeElement?.matches(".sce-card a[aria-haspopup=dialog]"));
+   await page.waitForFunction(y=>Math.abs(scrollY-y)<8,previousScroll,{timeout:5000});
    assert(Math.abs(await page.evaluate(()=>scrollY)-previousScroll)<8,"preservar rolagem da vitrine");
    assert.equal(await works.getByRole("button",{name:"Beleza e serviços",exact:true}).getAttribute("aria-pressed"),"true");
    await works.getByRole("button",{name:"Todos",exact:true}).click();

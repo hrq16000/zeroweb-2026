@@ -73,7 +73,7 @@ const projects = [
   { slug: "old-school-bakecheri", name: "Old School Bakecheri", seg: "alimentacao", segLabel: "Alimentação · confeitaria", city: "Paraná", focus: "Identidade, história, localização e próximo passo", image: "old-school-bakecheri" },
   { slug: "pousada-azul-atlantica", name: "Pousada Azul Atlântica", seg: "hospedagem", segLabel: "Hospedagem", city: "Guarapari · ES", focus: "Acomodações, galeria e consulta de disponibilidade", image: "pousada-azul-atlantica" },
   { slug: "gosto-de-verao", name: "Gosto de Verão", seg: "alimentacao", segLabel: "Alimentação · sorveteria", city: "Paraná", focus: "Experiência de sabores e localização", image: "gosto-de-verao" },
-  { slug: "alarmam", name: "ALARMAM", seg: "seguranca", segLabel: "Segurança · monitoramento", city: "Paraná", focus: "Apresentação de serviços e soluções de monitoramento", image: null },
+  { slug: "alarmam", name: "ALARMAM", seg: "seguranca", segLabel: "Segurança · monitoramento", city: "Paraná", focus: "Apresentação de serviços e soluções de monitoramento", image: "alarmam" },
 ] as const;
 
 const filters = [
@@ -186,6 +186,7 @@ export function SiteCreationShowcase() {
   const [modalDevice, setModalDevice] = useState<"desktop" | "phone">("desktop");
   const projectDialog = useRef<HTMLDialogElement>(null);
   const projectOpener = useRef<HTMLAnchorElement>(null);
+  const projectReturn = useRef<{x:number;y:number} | null>(null);
   const projectTitle = useRef<HTMLHeadingElement>(null);
   const projectOpen = selectedProject !== null;
   useEffect(() => {
@@ -197,6 +198,8 @@ export function SiteCreationShowcase() {
     return () => {
       if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
+      const position=projectReturn.current;
+      if(position) window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
     };
   }, [projectOpen]);
   useEffect(() => {
@@ -209,12 +212,17 @@ export function SiteCreationShowcase() {
         !projectDialog.current || typeof projectDialog.current.showModal !== "function") return;
     event.preventDefault();
     projectOpener.current = event.currentTarget;
+    projectReturn.current={x:window.scrollX,y:window.scrollY};
     setModalDevice(device);
     setSelectedProject(project);
   }
   function resetProject() {
     setSelectedProject(null);
-    requestAnimationFrame(() => projectOpener.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      projectOpener.current?.focus({ preventScroll: true });
+      const position=projectReturn.current;
+      if(position) window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+    });
   }
   const [phone, setPhone] = useState(18);
   const [stay, setStay] = useState(12);
@@ -323,15 +331,7 @@ export function SiteCreationShowcase() {
           {visible.map(p => (
             <article key={p.slug} className="sce-card">
               <a className="sce-shot" href={`/portfolio/${p.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ficha de ${p.name}`} aria-haspopup="dialog" onClick={event => openProject(event,p)}>
-                {p.image ? (
-                  <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, (max-width: 1500px) 52vw, 650px" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" />
-                ) : (
-                  <div className="sce-type-shot">
-                    <span className="sce-tag sce-tag-real">Projeto real</span>
-                    <div className="sce-type-name">{p.name}</div>
-                    <small>Painel tipográfico — abra o projeto para ver a página.</small>
-                  </div>
-                )}
+                <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, (max-width: 1500px) 52vw, 650px" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" />
               </a>
               <div className="sce-card-body">
                 <h3>{p.name}</h3>
@@ -360,12 +360,10 @@ export function SiteCreationShowcase() {
                 <button type="button" aria-pressed={modalDevice === "phone"} onClick={() => setModalDevice("phone")}>Celular</button>
               </div>
 
-              {selectedProject.image ? (
                 <figure className={`sce-project-preview sce-project-preview-${modalDevice}`}>
                   <img src={root + selectedProject.image + (modalDevice === "phone" ? "-390.webp" : "-1060.webp")} alt={`Captura real de ${selectedProject.name} em ${modalDevice === "phone" ? "celular" : "computador"}`} width={modalDevice === "phone" ? 390 : 1060} height={modalDevice === "phone" ? 844 : 679} decoding="async" />
                   <figcaption>Captura pública da página · {modalDevice === "phone" ? "celular" : "computador"}</figcaption>
                 </figure>
-              ) : <p>Captura em preparação. A prévia ao vivo está disponível abaixo.</p>}
               </div>
               <div className="sce-project-info">
               <h2 id="sce-project-title" tabIndex={-1} ref={projectTitle}>{selectedProject.name}</h2>
@@ -375,7 +373,7 @@ export function SiteCreationShowcase() {
               <div className="sce-project-related">
                 <h3>Explore também</h3>
                 {projects.filter(p => p.slug !== selectedProject.slug).sort((a,b) => Number(b.seg === selectedProject.seg) - Number(a.seg === selectedProject.seg)).slice(0,3).map(p => (
-                  <button key={p.slug} type="button" onClick={() => setSelectedProject(p)}>{p.image && <img src={root+p.image+"-640.webp"} alt="" width={100} height={63} loading="lazy" decoding="async" />}<span>{p.name}</span><span aria-hidden="true">↗</span></button>
+                  <button key={p.slug} type="button" onClick={() => setSelectedProject(p)}><img src={root+p.image+"-640.webp"} alt="" width={100} height={63} loading="lazy" decoding="async" /><span>{p.name}</span><span aria-hidden="true">↗</span></button>
                 ))}
               </div>
               </div>

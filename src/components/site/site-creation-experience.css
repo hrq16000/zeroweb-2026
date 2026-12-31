@@ -265,3 +265,14 @@
  .sce-showcase[data-sce-motion-ready=true] [data-sce-motion]:focus-within{opacity:1;transform:none;clip-path:none;transition-delay:0ms}
 }
 @media(max-width:820px) and (prefers-reduced-motion:no-preference){.sce-showcase[data-sce-motion-ready=true] [data-sce-motion][data-sce-in=false]{transform:translateY(14px)}}
+
+/* The modal's dismiss control stays reachable; mobile prioritizes the preview
+   and live link, with related projects below rather than obscuring the sample. */
+.sce-project-top{position:sticky;top:0;z-index:5;background:var(--sce-ink);padding:.25rem 0 .5rem}
+@media(max-width:820px){
+ .sce-project-info{display:contents}
+ .sce-project-info h2{order:1}.sce-project-info>.sce-meta{order:2}
+ .sce-project-info>.sce-button{order:3}
+ .sce-project-visual{order:4}
+ .sce-project-info>p{order:5}.sce-project-related{order:6}
+}
