@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="662" viewBox="0 0 1060 662">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c0bcaa" stroke-opacity=".35"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f0ede4"/><stop offset="1" stop-color="#d0cbbc"/></linearGradient></defs>
+<rect width="1060" height="662" fill="url(#bg)"/><rect width="1060" height="662" fill="url(#grid)"/>
+<rect x="148" y="100" width="764" height="474" rx="20" fill="#fdfcf9" stroke="#b5af9e" stroke-width="3"/>
+<path d="M148 155H912" stroke="#b5af9e" stroke-width="2"/><g fill="#a8a292"><circle cx="180" cy="128" r="6"/><circle cx="200" cy="128" r="6"/><circle cx="220" cy="128" r="6"/></g><rect x="298" y="116" width="463" height="24" rx="12" fill="#f0eee6"/>
+<circle cx="250" cy="237" r="51" fill="#c8c2b1"/><path d="M219 231L250 208 281 231V261H219Z" fill="#9f9988"/>
+<g font-family="system-ui, sans-serif" fill="#3e3d37"><text x="329" y="225" font-size="31" font-weight="700">Negócio exemplo</text><text x="330" y="259" font-size="20">Perfil de apresentação básico</text></g>
+<path d="M193 308H867" stroke="#e0ddd3"/><g font-family="system-ui, sans-serif" fill="#737065" font-size="24"><text x="203" y="355">Informações</text><text x="203" y="407">Entre em contato</text><text x="203" y="459">Localização</text></g><g fill="#dfdcd2"><rect x="556" y="334" width="220" height="18" rx="9"/><rect x="556" y="386" width="163" height="18" rx="9"/><rect x="556" y="438" width="197" height="18" rx="9"/></g>
+<rect x="203" y="498" width="348" height="40" rx="8" fill="#e8e5db"/><text x="225" y="525" font-family="system-ui" font-size="18" fill="#5f5b51">Informação limitada · exemplo fictício</text>
+<text x="530" y="616" text-anchor="middle" font-family="system-ui" font-size="17" font-weight="700" letter-spacing="3" fill="#605b50">ILUSTRAÇÃO · NÃO É UM ANTES HISTÓRICO</text></svg>

@@ -82,3 +82,44 @@ test("descrição integral do catálogo permanece disponível aos demais detalhe
   expect(view).not.toContain("{description}");
   expect(route).toContain("isProduct && !isSiteCreation");
 });
+
+test("R3 tem funil institucional dedicado e SSR fallback sem WhatsApp ou contato solto",()=>{
+ const funnel=readFileSync("src/components/site/SiteCreationFunnel.tsx","utf8");
+ expect(view).toContain("<SiteCreationFunnel />");
+ expect(view).toContain('entry="recomendador" need={need.key}');
+ expect(route).toContain('SiteCreationFunnelCTA entry="footer"');
+ expect(funnel).toContain('href="#sce-funil"');
+ expect(funnel).toContain('href="/api/public/criacao-de-sites"');
+ expect(funnel).toContain("GeoIntelligenceLocationField");
+ expect(funnel).toContain("submitSiteCreationLead");
+ expect(funnel).not.toMatch(/wa\.me|mailto:|\/contato\?/);
+});
+
+test("R3 ficha nativa mantém navegação e abertura independente da prévia",()=>{
+ expect(view).toContain("<dialog ref={projectDialog}");
+ expect(view).toContain("dialog.showModal()");
+ expect(view).toContain("focus({ preventScroll: true })");
+ expect(view).toContain('target="_blank" rel="noopener noreferrer"');
+ expect(view).toContain("Prévia ao vivo · nova aba");
+ expect(view).toContain("aria-haspopup=\"dialog\"");
+ expect(view).not.toContain("<iframe");
+});
+
+test("R3 capas, comparador e teia editorial possuem fonte real e fallback honesto",()=>{
+  for(const f of ["presenca-basica-desktop.svg","presenca-basica-mobile.svg","guia-presenca.svg","guia-busca-local.svg","guia-modalidades.svg","gosto-de-verao-390.webp","gosto-de-verao-640.webp","gosto-de-verao-1060.webp"]) expect(existsSync("public/images/site-profissional/editorial/"+f)).toBe(true);
+  expect(view).toContain("simulação de um perfil básico, não um antes histórico");
+  expect(view).toContain("sce-cmp-divider");
+  expect(view).toContain('className="sce-container sce-network"');
+  expect(view).toContain("stage.dataset.sceMotionReady");
+  expect(view).toContain('media.addEventListener("change", setup)');
+  expect(css).toContain("prefers-reduced-motion:no-preference");
+});
+
+test("R3 tem seis capturas móveis verdadeiras e preserva posição do visitante",()=>{
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-390.webp")).toBe(true);
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-640.webp")).toBe(true);
+ expect(existsSync("public/images/site-profissional/editorial/alarmam-1060.webp")).toBe(true);
+ expect(view).toContain('image: "alarmam"');
+ expect(view).toContain("projectReturn.current={x:window.scrollX,y:window.scrollY}");
+ expect(view).toContain('behavior:"instant"');
+});

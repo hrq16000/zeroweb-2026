@@ -16,6 +16,7 @@ import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { ProductGallery } from "@/components/site/ProductGallery";
 import { SiteCreationExperience, SiteCreationShowcase } from "@/components/site/SiteCreationExperience";
+import { SiteCreationFunnelCTA } from "@/components/site/SiteCreationFunnel";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
@@ -724,9 +725,11 @@ function ServicePage() {
                   <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
                     Conhecer GEO <ArrowRight className="h-4 w-4" />
                   </a>
+                  {isSiteCreation ? <SiteCreationFunnelCTA entry="footer" need="invisivel" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white">Preencher briefing ↗</SiteCreationFunnelCTA> : (
                   <a href={geoFunnelHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
                     Preencher briefing
                   </a>
+                  )}
                 </div>
               </aside>
             ) : null}
@@ -751,19 +754,23 @@ function ServicePage() {
                   label="Tirar dúvida sobre este serviço"
                   variant="outline"
                 />
+              ) : isSiteCreation ? (
+                <SiteCreationFunnelCTA entry="footer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Solicitar diagnóstico ↗</SiteCreationFunnelCTA>
               ) : (
                 <ServiceCTA
                   serviceSlug={slug}
                   funnels={funnels}
                   location="detail"
-                  label={isSiteCreation ? "Solicitar diagnóstico" : data.ctaLabel}
+                  label={data.ctaLabel}
                 />
               )}
             </div>
           </div>
         </section>
 
-        {!isProduct && <CTA />}
+        {!isSiteCreation && (
+          <>{!isProduct && <CTA />}</>
+        )}
       </main>
       <Footer />
 </div>

@@ -250,6 +250,7 @@ import { Route as AuthenticatedAppTemplatesRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppTrafegoRouteImport } from './routes/_authenticated/app.trafego'
 import { Route as AuthenticatedAppUsuariosRouteImport } from './routes/_authenticated/app.usuarios'
 import { Route as AuthenticatedAppVisitantesRouteImport } from './routes/_authenticated/app.visitantes'
+import { Route as ApiPublicCriacaoDeSitesRouteImport } from './routes/api/public/criacao-de-sites'
 import { Route as ApiPublicFunnelRecoveryRouteImport } from './routes/api/public/funnel-recovery'
 import { Route as ApiPublicHealthDbRouteImport } from './routes/api/public/health-db'
 import { Route as ApiPublicHydrationReportRouteImport } from './routes/api/public/hydration-report'
@@ -1598,6 +1599,11 @@ const AuthenticatedAppVisitantesRoute =
     path: '/visitantes',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const ApiPublicCriacaoDeSitesRoute = ApiPublicCriacaoDeSitesRouteImport.update({
+  id: '/api/public/criacao-de-sites',
+  path: '/api/public/criacao-de-sites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFunnelRecoveryRoute = ApiPublicFunnelRecoveryRouteImport.update({
   id: '/api/public/funnel-recovery',
   path: '/api/public/funnel-recovery',
@@ -2211,6 +2217,7 @@ export interface FileRoutesByFullPath {
   '/app/trafego': typeof AuthenticatedAppTrafegoRoute
   '/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/app/visitantes': typeof AuthenticatedAppVisitantesRoute
+  '/api/public/criacao-de-sites': typeof ApiPublicCriacaoDeSitesRoute
   '/api/public/funnel-recovery': typeof ApiPublicFunnelRecoveryRoute
   '/api/public/health-db': typeof ApiPublicHealthDbRoute
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
@@ -2513,6 +2520,7 @@ export interface FileRoutesByTo {
   '/app/trafego': typeof AuthenticatedAppTrafegoRoute
   '/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/app/visitantes': typeof AuthenticatedAppVisitantesRoute
+  '/api/public/criacao-de-sites': typeof ApiPublicCriacaoDeSitesRoute
   '/api/public/funnel-recovery': typeof ApiPublicFunnelRecoveryRoute
   '/api/public/health-db': typeof ApiPublicHealthDbRoute
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
@@ -2821,6 +2829,7 @@ export interface FileRoutesById {
   '/_authenticated/app/trafego': typeof AuthenticatedAppTrafegoRoute
   '/_authenticated/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/_authenticated/app/visitantes': typeof AuthenticatedAppVisitantesRoute
+  '/api/public/criacao-de-sites': typeof ApiPublicCriacaoDeSitesRoute
   '/api/public/funnel-recovery': typeof ApiPublicFunnelRecoveryRoute
   '/api/public/health-db': typeof ApiPublicHealthDbRoute
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
@@ -3129,6 +3138,7 @@ export interface FileRouteTypes {
     | '/app/trafego'
     | '/app/usuarios'
     | '/app/visitantes'
+    | '/api/public/criacao-de-sites'
     | '/api/public/funnel-recovery'
     | '/api/public/health-db'
     | '/api/public/hydration-report'
@@ -3431,6 +3441,7 @@ export interface FileRouteTypes {
     | '/app/trafego'
     | '/app/usuarios'
     | '/app/visitantes'
+    | '/api/public/criacao-de-sites'
     | '/api/public/funnel-recovery'
     | '/api/public/health-db'
     | '/api/public/hydration-report'
@@ -3738,6 +3749,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/trafego'
     | '/_authenticated/app/usuarios'
     | '/_authenticated/app/visitantes'
+    | '/api/public/criacao-de-sites'
     | '/api/public/funnel-recovery'
     | '/api/public/health-db'
     | '/api/public/hydration-report'
@@ -3974,6 +3986,7 @@ export interface RootRouteChildren {
   SitesRobustosIndexRoute: typeof SitesRobustosIndexRoute
   SitesIndexRoute: typeof SitesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicCriacaoDeSitesRoute: typeof ApiPublicCriacaoDeSitesRoute
   ApiPublicFunnelRecoveryRoute: typeof ApiPublicFunnelRecoveryRoute
   ApiPublicHealthDbRoute: typeof ApiPublicHealthDbRoute
   ApiPublicHydrationReportRoute: typeof ApiPublicHydrationReportRoute
@@ -5696,6 +5709,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppVisitantesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/api/public/criacao-de-sites': {
+      id: '/api/public/criacao-de-sites'
+      path: '/api/public/criacao-de-sites'
+      fullPath: '/api/public/criacao-de-sites'
+      preLoaderRoute: typeof ApiPublicCriacaoDeSitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/funnel-recovery': {
       id: '/api/public/funnel-recovery'
       path: '/api/public/funnel-recovery'
@@ -6682,6 +6702,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitesRobustosIndexRoute: SitesRobustosIndexRoute,
   SitesIndexRoute: SitesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicCriacaoDeSitesRoute: ApiPublicCriacaoDeSitesRoute,
   ApiPublicFunnelRecoveryRoute: ApiPublicFunnelRecoveryRoute,
   ApiPublicHealthDbRoute: ApiPublicHealthDbRoute,
   ApiPublicHydrationReportRoute: ApiPublicHydrationReportRoute,

@@ -159,8 +159,12 @@ try {
       }
       await page.getByRole("button", { name: /Pareço menor/ }).click();
       await page.locator(".sce-need-panel h3").filter({ hasText: "Site profissional com identidade própria" }).waitFor();
-      const needHref = await page.locator(".sce-need-panel a").getAttribute("href");
-      if (needHref !== "/site-profissional") throw new Error("Criação de sites: recomendador não atualizou o destino");
+      const needCta = page.locator(".sce-need-panel [data-sce-funnel-entry='recomendador']");
+      if (await needCta.getAttribute("href") !== "#sce-funil" ||
+          await page.locator(".sce-need-panel a.sce-need-resource").getAttribute("href") !== "/site-profissional") throw new Error("Criação de sites: recomendador não atualizou o funil local e destino editorial");
+      await needCta.click();
+      await page.locator("#sce-funil .scf-panel h3").filter({hasText:"Qual é o segmento do seu negócio?"}).waitFor();
+      if (!(await page.locator("#sce-funil .scf-picked").innerText()).includes("Preciso de um site profissional")) throw new Error("Criação de sites: necessidade não chegou ao funil");
       await page.getByRole("button", { name: "Casa e construção", exact: true }).click();
       await page.locator(".sce-card h3").filter({ hasText: "JKL Decor" }).waitFor();
       if (await page.locator(".sce-card").count() !== 1) throw new Error("Criação de sites: filtro da vitrine não isolou o projeto");
