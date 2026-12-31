@@ -31,16 +31,16 @@ const formatDate = (v: string) => v ? new Intl.DateTimeFormat("pt-BR",{day:"2-di
 const nightsBetween = (a: string,b: string) => a && b && b>a ? Math.round((new Date(b+"T12:00:00").getTime()-new Date(a+"T12:00:00").getTime())/86400000) : 0;
 
 function Tile({ photo, label, className="", onClick }: { photo: string; label: string; className?: string; onClick?: () => void }) {
-  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchPriority="low"/>;
+  const image = <img src={PHOTOS+photo+".webp"} width="1024" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async"/>;
   return onClick
     ? <button type="button" aria-label={"Ampliar foto: "+label} className={"paa-tile paa-tile-button "+className} onClick={onClick}>{image}<span>{label}</span></button>
     : <div role="img" aria-label={label} className={"paa-tile "+className}>{image}<span>{label}</span></div>;
 }
 
-function CinematicDepth({ children, ready }: { children: ReactNode; ready: boolean }) {
+function CinematicDepth({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const desktop = useDesktopViewport();
-  const active = ready && desktop && !reduced;
+  const active = desktop && !reduced;
   const { ref, progress } = useScrollProgress<HTMLDivElement>(active);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const onPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
@@ -201,8 +201,6 @@ function BookingModal({ onClose }: { onClose: () => void }) {
 
 export function PousadaAzulAtlanticaPage(){
   const [interactive,setInteractive]=useState(false);
-  const [heroEffectsReady,setHeroEffectsReady]=useState(false);
-  const heroPhotoRef=useRef<HTMLImageElement>(null);
   const [bookingOpen,setBookingOpen]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
   const [scrolled,setScrolled]=useState(false);
@@ -306,48 +304,10 @@ export function PousadaAzulAtlanticaPage(){
     if(hero)observer?.observe(hero);
     return()=>{window.removeEventListener("scroll",onScroll);observer?.disconnect();};
   },[]);
-  // Give the eager hero image a paint opportunity before starting decorative
-  // animation, scroll measurements and automatic audio. The static frame is
-  // already visible in SSR; a slow or failed decode cannot stall the effects.
-  useEffect(()=>{
-    const image=heroPhotoRef.current;
-    if(!image)return;
-    let disposed=false;
-    let scheduled=false;
-    let outer=0;
-    let inner=0;
-    const ready=()=>{
-      if(disposed||scheduled)return;
-      scheduled=true;
-      outer=requestAnimationFrame(()=>{
-        inner=requestAnimationFrame(()=>{if(!disposed)setHeroEffectsReady(true);});
-      });
-    };
-    const afterImage=()=>{
-      if(typeof image.decode==="function")void image.decode().then(ready,ready);
-      else ready();
-    };
-    const fallback=window.setTimeout(ready,2500);
-    if(image.complete)afterImage();
-    else{
-      image.addEventListener("load",afterImage,{once:true});
-      image.addEventListener("error",ready,{once:true});
-    }
-    return()=>{
-      disposed=true;
-      window.clearTimeout(fallback);
-      cancelAnimationFrame(outer);
-      cancelAnimationFrame(inner);
-      image.removeEventListener("load",afterImage);
-      image.removeEventListener("error",ready);
-    };
-  },[]);
-  useEffect(()=>{
-    if(heroEffectsReady&&!ambientOptOutRef.current)void startAmbient();
-  },[heroEffectsReady,startAmbient]);
   useEffect(()=>{
     const audio=ambientAudioRef.current;
     if(!audio)return;
+    void startAmbient();
     const resumeOnFirstGesture=(event:Event)=>{
       const target=event.target;
       if(target instanceof Element&&target.closest(".paa-sound-control"))return;
@@ -368,7 +328,7 @@ export function PousadaAzulAtlanticaPage(){
   const floatingVisible=heroPassed&&!bookingOpen;
   const nav=[["A pousada","#experiencia"],["Acomodações","#acomodacoes"],["Café da manhã","#cafe"],["Pet friendly","#pet-friendly"],["Localização","#localizacao"]];
 
-  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-hero-effects-ready={heroEffectsReady} data-ambient-state={soundStatus}>
+  return <MotionScope intensity="IMMERSIVE"><div className="paa-page" data-interactive={interactive} data-ambient-state={soundStatus}>
     <audio ref={ambientAudioRef} className="paa-ambient-audio" src={AMBIENCE_AUDIO} loop preload="none" aria-hidden="true" tabIndex={-1} onPlay={()=>setSoundStatus("playing")} onError={()=>setSoundStatus("error")}/>
     <header className={"paa-header "+(scrolled?"is-scrolled":"")}>
       <div ref={progressRef} className="paa-scroll-progress" aria-hidden="true"/>
@@ -380,14 +340,14 @@ export function PousadaAzulAtlanticaPage(){
       <MotionFirstPaint>
       <section id="inicio" className="paa-hero"><div className="paa-orbit paa-orbit-one"/><div className="paa-orbit paa-orbit-two"/><div className="paa-opening-light" aria-hidden="true"/><div className="paa-container paa-hero-grid">
         <div className="paa-hero-copy"><MotionReveal><p className="paa-kicker paa-kicker-light"><span/> PRAIA DO MORRO · GUARAPARI — ES</p></MotionReveal><MotionReveal as="h1" variant="mask">Seu descanso começa <em>a poucos passos do mar.</em></MotionReveal><MotionReveal delay={140}><p className="paa-hero-description">Na Praia do Morro, a Pousada Azul Atlântica combina hospedagem prática, café da manhã incluso e uma proposta acolhedora para casais, famílias e quem viaja com seu pet.</p></MotionReveal><MotionReveal delay={220}><div className="paa-hero-actions"><button className="paa-btn paa-btn-gold" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar disponibilidade <ArrowRight size={18}/></button><a href="#experiencia" className="paa-text-link">Conheça a pousada <ArrowDown size={16}/></a></div></MotionReveal><div className="paa-trust"><span><MapPin size={15}/> Cerca de 200 m da praia</span><span><Coffee size={15}/> Café da manhã incluso</span><span><PawPrint size={15}/> Pet friendly</span></div></div>
-        <div className="paa-hero-visual"><CinematicDepth ready={heroEffectsReady}><div className="paa-hero-photo"><img ref={heroPhotoRef} loading="eager" decoding="async" width="520" height="693" src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div><div className="paa-depth-card"><span>LOCALIZAÇÃO PRIVILEGIADA</span><strong>200 m</strong><small>da Praia do Morro</small></div></CinematicDepth></div>
+        <div className="paa-hero-visual"><CinematicDepth><div className="paa-hero-photo"><img loading="eager" decoding="async" width="520" height="693" src={HERO} alt="Vista real da orla da Praia do Morro, em Guarapari" fetchPriority="high"/><div className="paa-photo-stamp"><span>AZUL</span><strong>ATLÂNTICA</strong><small>GUARAPARI · ES</small></div></div><div className="paa-depth-card"><span>LOCALIZAÇÃO PRIVILEGIADA</span><strong>200 m</strong><small>da Praia do Morro</small></div></CinematicDepth></div>
         <div className="paa-side-note">01 / 04 <i/> A experiência Azul Atlântica</div>
       </div><div className="paa-scroll-note">DESLIZE PARA DESCOBRIR <span/> MAR · CONFORTO · GUARAPARI</div></section>
       </MotionFirstPaint>
 
       <section id="experiencia" className="paa-section paa-intro"><div className="paa-container paa-intro-grid"><MotionReveal><p className="paa-kicker">UM ENDEREÇO PARA DESACELERAR</p><h2>Mais tempo sentindo a brisa. <em>Menos tempo no caminho.</em></h2></MotionReveal><MotionReveal delay={120}><p>Na Avenida Atlântica, 656, a Pousada Azul Atlântica está na Praia do Morro, em Guarapari. A localização permite incluir a orla no roteiro e aproveitar a cidade com praticidade, seja em uma viagem a dois ou em família.</p><button className="paa-inline-cta" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Planejar minha estadia <ArrowRight size={17}/></button></MotionReveal><div className="paa-distance"><span>A PRAIA DO MORRO FICA A APROXIMADAMENTE</span><strong><MotionCounter value={200} suffix=" m"/></strong><small>da pousada</small><div/></div></div></section>
 
-      <section id="acomodacoes" className="paa-section paa-rooms"><div className="paa-container paa-rooms-grid"><div className="paa-rooms-visual"><MotionParallax className="paa-rooms-parallax" speed={22}><MotionImageReveal><img decoding="async" width="1000" height="732" src={PHOTOS+"quarto.webp"} alt="Quarto da Pousada Azul Atlântica com janela e frigobar" loading="lazy" fetchPriority="low"/></MotionImageReveal></MotionParallax><div className="paa-image-caption"><span>ESTADIA AZUL ATLÂNTICA</span><strong>Conforto essencial, perto de tudo.</strong></div></div><div className="paa-rooms-copy"><MotionReveal><p className="paa-kicker">ACOMODAÇÕES</p><h2>Seu espaço para descansar depois de um dia de mar.</h2><p>Quartos para casais e famílias, com comodidades para uma estadia prática na Praia do Morro. A configuração adequada depende da quantidade de hóspedes e da disponibilidade nas datas escolhidas.</p></MotionReveal><div className="paa-amenities"><div><Snowflake/><span><strong>Ar-condicionado</strong><small>Conforto para descansar</small></span></div><div><Tv/><span><strong>TV</strong><small>Entretenimento no quarto</small></span></div><div><Wifi/><span><strong>Wi-Fi</strong><small>Conectividade na estadia</small></span></div><div><Coffee/><span><strong>Frigobar</strong><small>Praticidade no dia a dia</small></span></div><div><Users/><span><strong>Quartos para famílias</strong><small>Consulte a configuração</small></span></div><div><Check/><span><strong>Café da manhã</strong><small>Incluso na hospedagem</small></span></div></div><button className="paa-btn paa-btn-dark" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar uma acomodação <ArrowRight size={17}/></button></div></div></section>
+      <section id="acomodacoes" className="paa-section paa-rooms"><div className="paa-container paa-rooms-grid"><div className="paa-rooms-visual"><MotionParallax className="paa-rooms-parallax" speed={22}><MotionImageReveal><img decoding="async" width="1000" height="732" src={PHOTOS+"quarto.webp"} alt="Quarto da Pousada Azul Atlântica com janela e frigobar" loading="lazy"/></MotionImageReveal></MotionParallax><div className="paa-image-caption"><span>ESTADIA AZUL ATLÂNTICA</span><strong>Conforto essencial, perto de tudo.</strong></div></div><div className="paa-rooms-copy"><MotionReveal><p className="paa-kicker">ACOMODAÇÕES</p><h2>Seu espaço para descansar depois de um dia de mar.</h2><p>Quartos para casais e famílias, com comodidades para uma estadia prática na Praia do Morro. A configuração adequada depende da quantidade de hóspedes e da disponibilidade nas datas escolhidas.</p></MotionReveal><div className="paa-amenities"><div><Snowflake/><span><strong>Ar-condicionado</strong><small>Conforto para descansar</small></span></div><div><Tv/><span><strong>TV</strong><small>Entretenimento no quarto</small></span></div><div><Wifi/><span><strong>Wi-Fi</strong><small>Conectividade na estadia</small></span></div><div><Coffee/><span><strong>Frigobar</strong><small>Praticidade no dia a dia</small></span></div><div><Users/><span><strong>Quartos para famílias</strong><small>Consulte a configuração</small></span></div><div><Check/><span><strong>Café da manhã</strong><small>Incluso na hospedagem</small></span></div></div><button className="paa-btn paa-btn-dark" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Consultar uma acomodação <ArrowRight size={17}/></button></div></div></section>
 
       <section id="cafe" className="paa-section paa-breakfast"><div className="paa-container paa-breakfast-grid"><MotionReveal><p className="paa-kicker paa-kicker-light">BOM DIA, GUARAPARI</p><h2>O dia começa melhor com <em>café da manhã incluso.</em></h2><p>Antes de caminhar pela orla ou aproveitar a Praia do Morro, comece a manhã com a comodidade do café da manhã oferecido pela pousada.</p><button className="paa-btn paa-btn-gold" data-funnel-cta="portfolio" data-funnel-client="pousada-azul-atlantica" onClick={openBooking}>Quero consultar datas <ArrowRight size={17}/></button></MotionReveal><MotionParallax className="paa-breakfast-parallax" speed={20}><div className="paa-breakfast-art"><Tile photo="cafe" label="Café da manhã da pousada"/><div className="paa-breakfast-note"><Coffee/><span><strong>Uma manhã mais leve</strong><small>Café da manhã incluso na hospedagem</small></span></div></div></MotionParallax></div></section>
 
