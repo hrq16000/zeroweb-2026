@@ -11,8 +11,8 @@
     ],
     "projectType": "landing",
     "status": "draft",
-    "live": false,
-    "indexable": false,
+    "live": true,
+    "indexable": true,
     "city": "São José dos Pinhais",
     "state": "PR",
     "tags": [
@@ -29,7 +29,85 @@
     "image": "/images/campanella-pizzaria/card.webp",
     "fallbackImage": "/images/campanella-pizzaria/social.jpg",
     "metrics": "Experiência interativa · cardápio oficial",
-    "summary": "Apresentação autoral da Campanella Disk Pizzas em São José dos Pinhais, com história, tamanhos de pizza interativos, avaliações públicas, endereço e acesso ao cardápio oficial na Brendi, sem e-commerce próprio."
+    "summary": "Apresentação autoral da Campanella Disk Pizzas em São José dos Pinhais, com história, tamanhos de pizza interativos, avaliações públicas, endereço e acesso ao cardápio oficial na Brendi, sem e-commerce próprio.",
+    "compositionContract": 2,
+    "compositionFingerprint": {
+      "heroGeometry": "a inscrição serifada em escala de cartaz à esquerda, disco fotográfico de pizza inteiro enquadrado por anéis dourados à direita e selo em sobreposição",
+      "headerTreatment": "marca circular pequena em faixa cor de forno, três âncoras discretas e cardápio dourado contornado; no celular a faixa fica sticky",
+      "sectionGraph": "cartaz de noite → memória em dupla página → régua de cinco discos → postal de calzone → opinião contextualizada → endereço gigante 1840 → perguntas expansíveis",
+      "contentOrder": [
+        "noite campanella",
+        "memória 1994",
+        "cinco tamanhos",
+        "calzone postal",
+        "opiniões públicas",
+        "ticket endereço",
+        "perguntas antes do pedido"
+      ],
+      "gridTopology": "dupla cartaz e disco, faixa compartilhável, fotografia em sangria com editorial, painel circular e lista de tamanhos, cartão inclinado em cena vinho e endereço tipográfico",
+      "mediaDistribution": "pizza aérea recortada em círculo, macro fatias em plano editorial separado, calzone em polaroid e banner real no ticket de localização",
+      "backgroundRhythm": "vinho de forno com textura diagonal, creme de papel em memória e régua, vinho sólido no calzone, marrom nas opiniões, vermelho no endereço e creme nas perguntas",
+      "proofPlacement": "ano de tradição a partir do banner, links de cardápio oficial na abertura e nas cenas, avaliações atribuídas após calzone",
+      "ctaDistribution": "cardápio oficial externo no header persistente mobile e abertura, consultar tamanhos/calzone, endereço com mapa; nenhum carrinho, formulário ou pagamento",
+      "navigationPattern": "navegação por capítulos com âncora da pizzaria, roda de tamanhos e localização; cardápio externo por ação explícita",
+      "motionSignature": "disco em perspectiva limitada ao ponteiro, linhas de fatia e escala reagem à seleção, barra de progresso e macrofotografia em parallax de rolagem",
+      "closingStructure": "endereço 1840 como marca arquitetural, ticket com foto, perguntas expansíveis e marca com créditos das fotos e link oficial",
+      "roleGraph": [
+        "imaginar a noite",
+        "reconhecer tradição local",
+        "comparar fatias",
+        "explorar calzone",
+        "ponderar opinião atribuída",
+        "encontrar a pizzaria",
+        "abrir cardápio oficial"
+      ],
+      "mediaCadence": [
+        "disco inteiro com selo",
+        "macro da massa e fatias",
+        "cinco discos interativos",
+        "postal de calzone",
+        "ticket banner oficial"
+      ],
+      "interactionLoci": [
+        "disco acompanha ponteiro",
+        "botões de cinco tamanhos",
+        "indicador de fatias e sabores",
+        "FAQ expansível",
+        "compartilhar em faixa inline"
+      ],
+      "decisionAidPlacement": [
+        "tradição e localização hero",
+        "fatias e combinações antes de abrir menu",
+        "calzone visual separado",
+        "opiniões com fontes",
+        "endereço e FAQ antes do encerramento"
+      ],
+      "densityRhythm": [
+        "cartaz amplo",
+        "dupla página",
+        "régua circular e cinco linhas",
+        "postal vinho",
+        "nota e citação resumida",
+        "endereço gigante",
+        "lista de perguntas"
+      ],
+      "mobileCompositionStrategy": "header sticky cardápio, cartaz com texto antes do disco, compartilhamento após hero, roda acima de botões verticais com contagem protegida, ticket e FAQ empilhados"
+    },
+    "contentFacts": {
+      "ownSourcedContent": true
+    },
+    "perceptualReview": {
+      "screenshots": {
+        "390": "docs/portfolio/qa/campanella-pizzaria/390.png",
+        "768": "docs/portfolio/qa/campanella-pizzaria/768.png",
+        "1440": "docs/portfolio/qa/campanella-pizzaria/1440.png"
+      },
+      "comparedWith": [
+        "gosto-de-verao",
+        "jk-delicias-gourmet"
+      ],
+      "noBrandTest": "PASS"
+    }
   },
   {
     "slug": "alarmam",
