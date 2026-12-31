@@ -24,8 +24,18 @@ try{
       const ready=()=>Boolean(window.__0WEB_RENDER_MODE__)&&document.querySelectorAll(`${selector} button[aria-pressed]`).length===3&&(!document.getElementById("hydration-fallback")||!document.getElementById("hydration-fallback").getClientRects().length);
       if(!ready())return false; await new Promise(requestAnimationFrame); return ready();
     }, legal?".vertical-legal-depth":".vertical-commerce-depth", {timeout:30000});
+    // Render-mode is set before React commits. Let deferred route requests finish
+    // and use locator's auto-wait on the actual third control before interaction.
+    await page.waitForLoadState("networkidle",{timeout:10000}).catch(()=>{});
+    await groups.nth(2).waitFor({state:"visible",timeout:30000});
+    await groups.nth(1).click({timeout:30000});
+    // Inspect the committed interaction, not a pre-hydration SSR snapshot.
+    await page.waitForFunction(selector=>{
+      const controls=document.querySelectorAll(`${selector} button[aria-pressed]`);
+      return controls.length===3&&controls[1].getAttribute("aria-pressed")==="true";
+    },legal?".vertical-legal-depth":".vertical-commerce-depth",{timeout:30000});
     assert.equal(await groups.count(),3);
-   await groups.nth(1).click();assert.equal(await groups.nth(1).getAttribute("aria-pressed"),"true");
+    assert.equal(await groups.nth(1).getAttribute("aria-pressed"),"true");
    assert.equal(await section.locator(legal?".vertical-legal-stack":".vertical-commerce-device").getAttribute(legal?"data-chapter":"data-stage"),"1");
    await groups.nth(2).focus();await page.keyboard.press("Enter");assert.equal(await groups.nth(2).getAttribute("aria-pressed"),"true");
    const detail=section.locator(legal?".vertical-legal-sheet":".vertical-commerce-copy");assert.equal(await detail.evaluate(el=>getComputedStyle(el).animationName),"none");
