@@ -130,7 +130,19 @@ try {
       }));
       const homeHeadings = headingState.headings;
       if (homeHeadings.length !== 1 || homeHeadings[0].id !== "sce-title" || !homeHeadings[0].inMain || !homeHeadings[0].visible || headingState.titleTag !== "H1") throw new Error(`Criação de sites: H1 hidratado inválido ${JSON.stringify(headingState)}`);
-      if (!(await page.locator("#contratar-site").count())) throw new Error("Criação de sites: âncora de contratação ausente");
+      const rejected = await page.evaluate((html) => {
+        const ssr = new DOMParser().parseFromString(html, "text/html");
+        const hasLegacy = (doc) => Boolean(doc.querySelector(".sce-offer, #contratar-site")) ||
+          [...doc.querySelectorAll("main h2")].some(h => /criação de sites:\s*escopo e contratação/i.test(h.textContent ?? ""));
+        const offerNodes = (doc) => [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(node => {
+          try { const parsed = JSON.parse(node.textContent ?? "{}"); return parsed["@graph"] ?? [parsed]; } catch { return []; }
+        }).filter(node => node?.["@type"] === "Product" && node?.url?.endsWith("/servicos/criacao-de-sites") ||
+          node?.["@type"] === "Service" && node?.url?.endsWith("/servicos/criacao-de-sites") && node?.offers);
+        return { ssr: hasLegacy(ssr), hydrated: hasLegacy(document), ssrOffers: offerNodes(ssr).length, domOffers: offerNodes(document).length };
+      }, ssrHtml);
+      if (rejected.ssr || rejected.hydrated || rejected.ssrOffers || rejected.domOffers) throw new Error("Criação de sites: blocos comerciais rejeitados ainda presentes " + JSON.stringify(rejected));
+      const primary = page.locator('.sce-hero .sce-actions .sce-button').first();
+      if (await primary.getAttribute("href") !== "#sce-necessidade" || !(await page.locator("#sce-necessidade").count())) throw new Error("Criação de sites: diagnóstico editorial sem destino");
       for (const width of [390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const layout = await page.evaluate(() => ({
@@ -186,7 +198,7 @@ try {
       if (!grassBox) throw new Error("Criação de sites: gramado não visível");
       await grass.hover({ position: { x: grassBox.width / 2, y: grassBox.height * 0.8 } });
       await page.waitForFunction(before => document.querySelector("canvas.sce-grass")?.toDataURL() !== before, grassBefore);
-      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, CTA 1ª dobra, recomendador, vitrine, comparador, assinaturas, vídeo e reduced motion");
+      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, sem bloco comercial rejeitado, CTA 1ª dobra, recomendador, vitrine, comparador, assinaturas, vídeo e reduced motion");
     }
 
     if (route === "/funil-geo-intelligence-360") {

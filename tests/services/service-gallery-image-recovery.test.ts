@@ -21,8 +21,11 @@ describe("rodada 2: recuperacao de imagens nas paginas de servicos", () => {
   test("produtos sem foto recebem capa institucional sem perder galeria", () => {
     expect(gallery).toContain("catalogImages.length ? catalogImages :");
     expect(gallery).toContain("serviceCoverFallback(slug, category)");
-    expect(route).toContain("{isProduct ? (");
-    expect(route).toContain("<ProductGallery key={slug}");
+    // A página institucional de criação de sites tem um hero próprio. Todos os outros produtos mantêm a galeria.
+    expect(route).toContain('const isSiteCreation = slug === "criacao-de-sites";');
+    const productBranch = route.indexOf(") : isProduct ? (");
+    expect(productBranch).toBeGreaterThan(route.indexOf("<SiteCreationExperience title={data.h1} />"));
+    expect(route.slice(productBranch, route.indexOf("<ServicePurchasePanel", productBranch))).toContain("<ProductGallery key={slug}");
   });
 
   test("recomendacoes e galerias utilizam recuperacao compartilhada", () => {
