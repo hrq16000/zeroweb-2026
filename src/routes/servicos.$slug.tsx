@@ -16,7 +16,9 @@ import { AddToCartButton } from "@/components/site/AddToCartButton";
 import { ServicePurchasePanel } from "@/components/site/ServicePurchasePanel";
 import { ProductGallery } from "@/components/site/ProductGallery";
 import { SiteCreationExperience, SiteCreationShowcase } from "@/components/site/SiteCreationExperience";
-import { SiteCreationFunnelCTA } from "@/components/site/SiteCreationFunnel";
+import { SiteCreationFunnel, SiteCreationFunnelCTA } from "@/components/site/SiteCreationFunnel";
+import { SeoExperience } from "@/components/site/SeoExperience";
+import { SEO_SERVICE_EDITORIAL } from "@/lib/seo-service-editorial";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
@@ -92,7 +94,7 @@ export const Route = createFileRoute("/servicos/$slug")({
     const { getServicePublic } = await import("@/lib/services-public.functions");
     const { service } = await getServicePublic({ data: { slug: params.slug } });
     if (!service) throw notFound();
-    return service;
+    return params.slug === "seo" ? { ...service, ...SEO_SERVICE_EDITORIAL } : service;
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Serviço · 0WEB" }] };
@@ -179,8 +181,10 @@ export const Route = createFileRoute("/servicos/$slug")({
     // Normaliza qualquer Offer presente para garantir priceValidUntil + seller.
     const rawExtra = Array.isArray(loaderData.schemaJsonLd) ? loaderData.schemaJsonLd : [];
     const extraGraph = rawExtra.filter((node: Record<string, unknown>) => {
-      if (showDirectOffer || !node || typeof node !== "object") return true;
+      if (!node || typeof node !== "object") return true;
       const kinds = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+      if (params.slug === "seo" && kinds.includes("FAQPage")) return false; // FAQ shown above and emitted once
+      if (showDirectOffer) return true;
       return !kinds.some(kind => kind === "Product" || kind === "Offer" || kind === "AggregateOffer");
     }).map((node: Record<string, unknown>) => {
       if (!node || typeof node !== "object") return node;
@@ -334,6 +338,7 @@ function ServicePage() {
 
   const isProduct = !isTrafegoPago && data.price != null && data.price > 0;
   const isSiteCreation = slug === "criacao-de-sites";
+  const isSeo = slug === "seo";
 
   // Constrói galeria do serviço: imagem principal + imagens da galeria (sem duplicar).
   const shopImages = (() => {
@@ -353,6 +358,21 @@ function ServicePage() {
       <main className="pt-6">
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />
+        ) : isSeo ? (
+          <>
+            <SeoExperience />
+            <section className="seo-intake-stage"><SiteCreationFunnel profile="seo" /></section>
+            <section className="seo-plan" id="seo-plano" aria-labelledby="seo-plan-title">
+              <div className="seo-shell seo-plan-grid">
+                <div><p className="seo-kicker">CONTRATAÇÃO EXPLÍCITA</p><h2 id="seo-plan-title">Um plano de evolução contínua.</h2><p>Conheça as condições do serviço antes de contratar. O diagnóstico é gratuito, sem compra automática.</p>
+                  {data.deliveryDays && <p>Prazo informado no catálogo: {data.deliveryDays}.</p>}
+                  {data.conditions && <p>{data.conditions}</p>}
+                  <a href="#seo-diagnostico" className="seo-plan-link">Começar pelo diagnóstico ↗</a>
+                </div>
+                {isProduct ? <ServicePurchasePanel item={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} /> : <div className="seo-plan-consult"><p>Escopo e investimento sob consulta.</p><a href="#seo-diagnostico" className="seo-plan-link">Solicitar proposta ↗</a></div>}
+              </div>
+            </section>
+          </>
         ) : isProduct ? (
           // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.
           <section className="py-10 lg:py-14 scroll-mt-28">
@@ -725,7 +745,7 @@ function ServicePage() {
                   <a href={geoCampaignHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
                     Conhecer GEO <ArrowRight className="h-4 w-4" />
                   </a>
-                  {isSiteCreation ? <SiteCreationFunnelCTA entry="footer" need="invisivel" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white">Preencher briefing ↗</SiteCreationFunnelCTA> : (
+                  {isSeo ? <a href="#seo-diagnostico" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white">Diagnóstico de SEO ↗</a> : isSiteCreation ? <SiteCreationFunnelCTA entry="footer" need="invisivel" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white">Preencher briefing ↗</SiteCreationFunnelCTA> : (
                   <a href={geoFunnelHref("service-" + slug)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
                     Preencher briefing
                   </a>
@@ -734,7 +754,9 @@ function ServicePage() {
               </aside>
             ) : null}
             <div className="mt-10 flex justify-center">
-              {isProduct && !isSiteCreation ? (
+              {isSeo ? (
+                <a href="#seo-diagnostico" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Solicitar diagnóstico de SEO ↗</a>
+              ) : isProduct && !isSiteCreation ? (
                 <ProductActionGate
                   product={{
                     slug,
@@ -768,7 +790,7 @@ function ServicePage() {
           </div>
         </section>
 
-        {!isSiteCreation && (
+        {!isSiteCreation && !isSeo && (
           <>{!isProduct && <CTA />}</>
         )}
       </main>

@@ -256,6 +256,7 @@ import { Route as ApiPublicHealthDbRouteImport } from './routes/api/public/healt
 import { Route as ApiPublicHydrationReportRouteImport } from './routes/api/public/hydration-report'
 import { Route as ApiPublicLeadWebhookRouteImport } from './routes/api/public/lead-webhook'
 import { Route as ApiPublicPortfolioVitalsRouteImport } from './routes/api/public/portfolio-vitals'
+import { Route as ApiPublicSeoRouteImport } from './routes/api/public/seo'
 import { Route as ApiPublicSeoSyncRouteImport } from './routes/api/public/seo-sync'
 import { Route as ApiPublicSiteProfissionalRouteImport } from './routes/api/public/site-profissional'
 import { Route as BlogClusterClusterRouteImport } from './routes/blog.cluster.$cluster'
@@ -1631,6 +1632,11 @@ const ApiPublicPortfolioVitalsRoute =
     path: '/api/public/portfolio-vitals',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSeoRoute = ApiPublicSeoRouteImport.update({
+  id: '/api/public/seo',
+  path: '/api/public/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSeoSyncRoute = ApiPublicSeoSyncRouteImport.update({
   id: '/api/public/seo-sync',
   path: '/api/public/seo-sync',
@@ -2223,6 +2229,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
+  '/api/public/seo': typeof ApiPublicSeoRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
   '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
@@ -2526,6 +2533,7 @@ export interface FileRoutesByTo {
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
+  '/api/public/seo': typeof ApiPublicSeoRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
   '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
@@ -2835,6 +2843,7 @@ export interface FileRoutesById {
   '/api/public/hydration-report': typeof ApiPublicHydrationReportRoute
   '/api/public/lead-webhook': typeof ApiPublicLeadWebhookRoute
   '/api/public/portfolio-vitals': typeof ApiPublicPortfolioVitalsRoute
+  '/api/public/seo': typeof ApiPublicSeoRoute
   '/api/public/seo-sync': typeof ApiPublicSeoSyncRoute
   '/api/public/site-profissional': typeof ApiPublicSiteProfissionalRoute
   '/blog/cluster/$cluster': typeof BlogClusterClusterRoute
@@ -3144,6 +3153,7 @@ export interface FileRouteTypes {
     | '/api/public/hydration-report'
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
+    | '/api/public/seo'
     | '/api/public/seo-sync'
     | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
@@ -3447,6 +3457,7 @@ export interface FileRouteTypes {
     | '/api/public/hydration-report'
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
+    | '/api/public/seo'
     | '/api/public/seo-sync'
     | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
@@ -3755,6 +3766,7 @@ export interface FileRouteTypes {
     | '/api/public/hydration-report'
     | '/api/public/lead-webhook'
     | '/api/public/portfolio-vitals'
+    | '/api/public/seo'
     | '/api/public/seo-sync'
     | '/api/public/site-profissional'
     | '/blog/cluster/$cluster'
@@ -3992,6 +4004,7 @@ export interface RootRouteChildren {
   ApiPublicHydrationReportRoute: typeof ApiPublicHydrationReportRoute
   ApiPublicLeadWebhookRoute: typeof ApiPublicLeadWebhookRoute
   ApiPublicPortfolioVitalsRoute: typeof ApiPublicPortfolioVitalsRoute
+  ApiPublicSeoRoute: typeof ApiPublicSeoRoute
   ApiPublicSeoSyncRoute: typeof ApiPublicSeoSyncRoute
   ApiPublicSiteProfissionalRoute: typeof ApiPublicSiteProfissionalRoute
   BlogClusterClusterRoute: typeof BlogClusterClusterRoute
@@ -5751,6 +5764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPortfolioVitalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/seo': {
+      id: '/api/public/seo'
+      path: '/api/public/seo'
+      fullPath: '/api/public/seo'
+      preLoaderRoute: typeof ApiPublicSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/seo-sync': {
       id: '/api/public/seo-sync'
       path: '/api/public/seo-sync'
@@ -6708,6 +6728,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHydrationReportRoute: ApiPublicHydrationReportRoute,
   ApiPublicLeadWebhookRoute: ApiPublicLeadWebhookRoute,
   ApiPublicPortfolioVitalsRoute: ApiPublicPortfolioVitalsRoute,
+  ApiPublicSeoRoute: ApiPublicSeoRoute,
   ApiPublicSeoSyncRoute: ApiPublicSeoSyncRoute,
   ApiPublicSiteProfissionalRoute: ApiPublicSiteProfissionalRoute,
   BlogClusterClusterRoute: BlogClusterClusterRoute,

@@ -19,3 +19,19 @@ describe("Criação de sites — contrato próprio sem mistura com campanhas",()
   }
   test("telefone normalizado e mascarado",()=>expect(maskSiteCreationPhone("+55 41 99999-0000")).toBe("(41) 99999-0000"));
 });
+
+test("perfil SEO mantém fonte e caminho próprios, sem alterar R3",()=>{
+  const valid=siteCreationIntakeSchema.parse(input);
+  const at="2026-12-31T06:00:00Z";
+  const original=buildSiteCreationLeadRecord(valid,valid.municipality,at);
+  expect(original).toEqual(buildSiteCreationLeadRecord(valid,valid.municipality,at,"creation"));
+  expect(original.payload_json.need).toBe("Preciso de um site profissional");
+  const record=buildSiteCreationLeadRecord(valid,valid.municipality,at,"seo");
+  expect(record.source).toBe("seo");expect(record.landing_page).toBe("/servicos/seo");
+  expect(record.payload_json.funnel).toBe("seo-r1");
+  expect(record.payload_json.need).toBe("Quero fortalecer a autoridade da minha marca");
+  expect(record.payload_json.geo_location).toEqual(original.payload_json.geo_location);
+  expect(record.utm_campaign).toBe("r3");
+  expect(siteCreationIntakeSchema.safeParse({...input,profile:"seo"}).success).toBe(false);
+  expect(siteCreationIntakeSchema.safeParse({...input,source:"seo"}).success).toBe(false);
+});

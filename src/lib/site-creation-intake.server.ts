@@ -1,10 +1,11 @@
 import type { Database } from "@/integrations/supabase/types";
+import type { ServiceIntakeProfile } from "./site-creation-contract";
 import { completeSiteCreationIntake } from "./site-creation-intake";
 import { verifySubmittedGeoIntelligenceLocation } from "@/lib/geo-intelligence-location.server";
 import { allowPublicIntake } from "@/lib/public-intake-throttle.server";
 
 /** Dedicated adapter, same lead_submissions, GEO contract, RPC limit and dedup trigger. No new DB table. */
-export async function submitSiteCreationOnServer(raw:unknown, request:Request, clientIp:string|null){
+export async function submitSiteCreationOnServer(raw:unknown, request:Request, clientIp:string|null,profile:ServiceIntakeProfile="creation"){
   const origin=request.headers.get("origin");
   let sameOrigin=true;
   if(origin)try{sameOrigin=new URL(origin).origin===new URL(request.url).origin}catch{sameOrigin=false}
@@ -23,5 +24,5 @@ export async function submitSiteCreationOnServer(raw:unknown, request:Request, c
       return data?.id??null;
     },
     now:()=>new Date().toISOString(),
-  });
+  },profile);
 }

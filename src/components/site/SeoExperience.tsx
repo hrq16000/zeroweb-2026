@@ -26,7 +26,7 @@ export function SeoExperience() {
       <div className="seo-shell seo-hero-grid">
         <div>
           <p className="seo-kicker">0WEB / INTELIGÊNCIA DE BUSCA</p>
-          <h1 id="seo-exp-title">Ser encontrado.<br/><em>Ser escolhido.</em></h1>
+          <h1 id="seo-exp-title">SEO para ser encontrado.<br/><em>Ser escolhido.</em></h1>
           <p className="seo-lede">SEO técnico, local e estratégico para empresas que precisam transformar buscas relevantes em novas oportunidades. Atendimento online em todo o Brasil.</p>
           <a className="seo-cta" href="#seo-diagnostico">Solicitar diagnóstico de SEO <span aria-hidden="true">↗</span></a>
           <a className="seo-secondary" href="#seo-plano">Ver escopo e plano mensal ↓</a>
