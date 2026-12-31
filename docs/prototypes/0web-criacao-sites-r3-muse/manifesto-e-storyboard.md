@@ -28,9 +28,25 @@ Vitrine 6 projetos reais com filtros e computador/celular; ficha modal com galer
 
 Ponto implementa motor real, integração, QA, merge e publicação.
 
-## Teia interativa (complemento 31/12)
-Sentido do protocolo: enriquecimento da teia de links. "Como queremos vender algo interativo se as páginas não são interativas!"
-- Padrões reutilizáveis por nó: recomendador por necessidade, vitrine com filtros + ficha modal, comparador antes/depois rotulado, capas editoriais de guias, funil em etapas sem texto livre, motion por máscara/stagger/parallax com reduced-motion.
-- Cada página de cidade/bairro (/{cidade}/criacao-de-sites) reaproveita os padrões com personalidade própria (família visual, contexto local, FAQ e interações do segmento) — reutilizar interação nunca significa espelhar página.
-- Ligações demonstradas no protótipo: seção Teia linka cidades (Curitiba/SJP/Recife), vitrine/catálogo de portfólios, guias e modalidades (mensal/anual/cadastro); modal linka prévia ao vivo e relacionados; recomendador alimenta o funil; guias e famílias apontam ao cadastro.
-- Ficha modal, comparador e funil são prova viva do produto: o visitante experimenta na página da 0WEB exatamente o tipo de interação que compraria para o negócio dele.
+## Teia de serviços (correção de escopo 31/12 — supersede cidade/bairro)
+Sentido do protocolo: enriquecimento da teia entre as PÁGINAS NORMAIS DE SERVIÇOS, hoje secas e sem vida. "Como queremos vender algo interativo se as páginas não são interativas!" Esta página é a mãe interativa e o padrão vivo das outras. Cidade/bairro fora deste protocolo.
+
+### Inventário (repo, src/lib/services-data.ts + rota servicos.$slug)
+Criação de Sites (mãe, já viva com a A), Landing Pages, Loja Virtual, SEO, Marketing Digital, Tráfego Pago, Google Meu Negócio, Automação com IA, Chatbot WhatsApp, Desenvolvimento de SaaS, Sistemas Web, Gestão de Redes Sociais, Site Express, Cartão Digital, Catálogo Digital, Identidade Visual, Portfólio Empresarial, E-Book Profissional, Vídeos Empresariais, Comunicação Visual, Outdoor Digital.
+Secas (template genérico escopo/preço/FAQ sem interação própria): todas exceto Criação de Sites; Tráfego Pago tem variação parcial na rota.
+
+### Reaproveitamento sem espelho (interação → serviço)
+- Recomendador por necessidade → SEO/Marketing/Tráfego (dor: ninguém me encontra), Automação/Chatbot (perco contato), Identidade/Redes (pareço menor).
+- Vitrine + ficha modal → Landing Pages, Loja Virtual, Portfólio Empresarial, Vídeos, Comunicação Visual/Outdoor (galeria de peças).
+- Comparador antes/depois rotulado → SEO, Google Meu Negócio, Identidade Visual, Loja Virtual.
+- Capas editoriais de guias → todos, cada um com família visual própria.
+- Funil em etapas sem texto livre → todos os CTAs de serviço, com perguntas do segmento.
+- Motion máscara/stagger/parallax + reduced-motion → padrão global, ritmo por página.
+
+### Mapa de links serviço ↔ serviço
+Ser encontrado: SEO ↔ Marketing Digital ↔ Tráfego Pago ↔ Google Meu Negócio → Criação de Sites.
+Vender online: Landing Pages ↔ Loja Virtual ↔ Catálogo Digital → portfólios.
+Atender: Automação com IA ↔ Chatbot WhatsApp ↔ Sistemas Web/SaaS.
+Imagem: Identidade Visual ↔ Gestão de Redes ↔ Vídeos ↔ Portfólio Empresarial ↔ Cartão Digital.
+Modalidades (mensal/anual) e guias ligam todos os nós ao mesmo cadastro.
+Ficha modal, comparador e funil são prova viva: o visitante experimenta na 0WEB a interação que compraria.
