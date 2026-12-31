@@ -150,6 +150,7 @@ import { Route as PortfolioBemMeCottonRouteImport } from './routes/portfolio.bem
 import { Route as PortfolioBplLocacoesDeBrinquedosRouteImport } from './routes/portfolio.bpl-locacoes-de-brinquedos'
 import { Route as PortfolioBrechoDoVidroRouteImport } from './routes/portfolio.brecho-do-vidro'
 import { Route as PortfolioBrunaOliveiraStudioDeBelezaRouteImport } from './routes/portfolio.bruna-oliveira-studio-de-beleza'
+import { Route as PortfolioCampanellaPizzariaRouteImport } from './routes/portfolio.campanella-pizzaria'
 import { Route as PortfolioCantinhoDaTiaMariRouteImport } from './routes/portfolio.cantinho-da-tia-mari'
 import { Route as PortfolioDeliciasDaCamiRouteImport } from './routes/portfolio.delicias-da-cami'
 import { Route as PortfolioDyzpromoRouteImport } from './routes/portfolio.dyzpromo'
@@ -1036,6 +1037,12 @@ const PortfolioBrunaOliveiraStudioDeBelezaRoute =
   PortfolioBrunaOliveiraStudioDeBelezaRouteImport.update({
     id: '/portfolio/bruna-oliveira-studio-de-beleza',
     path: '/portfolio/bruna-oliveira-studio-de-beleza',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioCampanellaPizzariaRoute =
+  PortfolioCampanellaPizzariaRouteImport.update({
+    id: '/portfolio/campanella-pizzaria',
+    path: '/portfolio/campanella-pizzaria',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PortfolioCantinhoDaTiaMariRoute =
@@ -2097,6 +2104,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
   '/portfolio/brecho-do-vidro': typeof PortfolioBrechoDoVidroRoute
   '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
+  '/portfolio/campanella-pizzaria': typeof PortfolioCampanellaPizzariaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
@@ -2399,6 +2407,7 @@ export interface FileRoutesByTo {
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
   '/portfolio/brecho-do-vidro': typeof PortfolioBrechoDoVidroRoute
   '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
+  '/portfolio/campanella-pizzaria': typeof PortfolioCampanellaPizzariaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
@@ -2705,6 +2714,7 @@ export interface FileRoutesById {
   '/portfolio/bpl-locacoes-de-brinquedos': typeof PortfolioBplLocacoesDeBrinquedosRoute
   '/portfolio/brecho-do-vidro': typeof PortfolioBrechoDoVidroRoute
   '/portfolio/bruna-oliveira-studio-de-beleza': typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
+  '/portfolio/campanella-pizzaria': typeof PortfolioCampanellaPizzariaRoute
   '/portfolio/cantinho-da-tia-mari': typeof PortfolioCantinhoDaTiaMariRoute
   '/portfolio/delicias-da-cami': typeof PortfolioDeliciasDaCamiRoute
   '/portfolio/dyzpromo': typeof PortfolioDyzpromoRoute
@@ -3012,6 +3022,7 @@ export interface FileRouteTypes {
     | '/portfolio/bpl-locacoes-de-brinquedos'
     | '/portfolio/brecho-do-vidro'
     | '/portfolio/bruna-oliveira-studio-de-beleza'
+    | '/portfolio/campanella-pizzaria'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/delicias-da-cami'
     | '/portfolio/dyzpromo'
@@ -3314,6 +3325,7 @@ export interface FileRouteTypes {
     | '/portfolio/bpl-locacoes-de-brinquedos'
     | '/portfolio/brecho-do-vidro'
     | '/portfolio/bruna-oliveira-studio-de-beleza'
+    | '/portfolio/campanella-pizzaria'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/delicias-da-cami'
     | '/portfolio/dyzpromo'
@@ -3619,6 +3631,7 @@ export interface FileRouteTypes {
     | '/portfolio/bpl-locacoes-de-brinquedos'
     | '/portfolio/brecho-do-vidro'
     | '/portfolio/bruna-oliveira-studio-de-beleza'
+    | '/portfolio/campanella-pizzaria'
     | '/portfolio/cantinho-da-tia-mari'
     | '/portfolio/delicias-da-cami'
     | '/portfolio/dyzpromo'
@@ -3921,6 +3934,7 @@ export interface RootRouteChildren {
   PortfolioBplLocacoesDeBrinquedosRoute: typeof PortfolioBplLocacoesDeBrinquedosRoute
   PortfolioBrechoDoVidroRoute: typeof PortfolioBrechoDoVidroRoute
   PortfolioBrunaOliveiraStudioDeBelezaRoute: typeof PortfolioBrunaOliveiraStudioDeBelezaRoute
+  PortfolioCampanellaPizzariaRoute: typeof PortfolioCampanellaPizzariaRoute
   PortfolioCantinhoDaTiaMariRoute: typeof PortfolioCantinhoDaTiaMariRoute
   PortfolioDeliciasDaCamiRoute: typeof PortfolioDeliciasDaCamiRoute
   PortfolioDyzpromoRoute: typeof PortfolioDyzpromoRoute
@@ -4980,6 +4994,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio/bruna-oliveira-studio-de-beleza'
       fullPath: '/portfolio/bruna-oliveira-studio-de-beleza'
       preLoaderRoute: typeof PortfolioBrunaOliveiraStudioDeBelezaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/campanella-pizzaria': {
+      id: '/portfolio/campanella-pizzaria'
+      path: '/portfolio/campanella-pizzaria'
+      fullPath: '/portfolio/campanella-pizzaria'
+      preLoaderRoute: typeof PortfolioCampanellaPizzariaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/cantinho-da-tia-mari': {
@@ -6619,6 +6640,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioBrechoDoVidroRoute: PortfolioBrechoDoVidroRoute,
   PortfolioBrunaOliveiraStudioDeBelezaRoute:
     PortfolioBrunaOliveiraStudioDeBelezaRoute,
+  PortfolioCampanellaPizzariaRoute: PortfolioCampanellaPizzariaRoute,
   PortfolioCantinhoDaTiaMariRoute: PortfolioCantinhoDaTiaMariRoute,
   PortfolioDeliciasDaCamiRoute: PortfolioDeliciasDaCamiRoute,
   PortfolioDyzpromoRoute: PortfolioDyzpromoRoute,
