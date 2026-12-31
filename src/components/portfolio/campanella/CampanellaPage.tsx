@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./campanella.css";
 
 export const CAMPANELLA_MENU = "https://pedido.brendi.com.br/campanella-centro?utm_source=brendi&v=PECAPELOLINK";
@@ -29,7 +29,7 @@ function Brand({ small = false }: {small?:boolean}) {
   return <a href="#inicio" className={"cp-brand"+(small?" cp-brand-small":"")} aria-label="Campanella, início"><img src={ASSET+"logo.webp"} alt="Logo Disk-Pizza Campanella" width="120" height="120"/><span><strong>Campanella</strong><small>DISK-PIZZA · SJP</small></span></a>;
 }
 
-export function CampanellaPage() {
+export function CampanellaPage({shareControls}:{shareControls?:ReactNode} = {}) {
   const [sizeIndex, setSizeIndex] = useState(2);
   const size = SIZES[sizeIndex];
   const hero = useRef<HTMLElement>(null);
@@ -89,6 +89,7 @@ export function CampanellaPage() {
       </div>
       <div className="cp-hero-bottom"><span>01 — A MESA ESTÁ POSTA</span><span className="cp-scroll-indicator">ROLE PARA EXPLORAR <i aria-hidden="true">↓</i></span><span>25° S · PARANÁ</span></div>
     </section>
+    {shareControls && <aside className="cp-share-strip" aria-label="Compartilhar apresentação"><p>Uma noite boa merece ser compartilhada.</p>{shareControls}</aside>}
     <section id="historia" className="cp-story" ref={story}>
       <div className="cp-story-photo">
         <img src={ASSET+"fatias.webp"} alt="Detalhe de pizza cortada, fotografia editorial ilustrativa de Brett Jordan" width="1000" height="750" loading="lazy" decoding="async"/>
@@ -145,6 +146,5 @@ export function CampanellaPage() {
     </section>
     <section className="cp-faq" aria-labelledby="cp-faq-title"><div><p className="cp-eyebrow"><span/> ANTES DE PEDIR</p><h2 id="cp-faq-title">Tudo sobre<br/><em>a sua próxima pizza.</em></h2><p>Informações úteis sobre a pizzaria e o delivery local.</p></div><div className="cp-faq-list">{CAMPANELLA_FAQ.map(f=><details key={f.question}><summary>{f.question}<span aria-hidden="true">+</span></summary><p>{f.answer}</p></details>)}</div></section>
     <div className="cp-end"><Brand small/><p>Apresentação independente desenvolvida pela <a href="/portfolio">0WEB</a>. Pedidos, pagamentos, condições e atendimento são realizados pela Campanella no canal oficial.</p><details><summary>Fontes e imagens</summary><p>Identidade e calzone: <a href={CAMPANELLA_MENU} target="_blank" rel="noopener noreferrer">cardápio Campanella / Brendi</a> e material promocional fornecido. Imagens editoriais ilustrativas (não são produtos fotografados na Campanella): <a href="https://www.pexels.com/photo/yummy-pizza-with-pepperoni-slices-on-dark-background-6488932/" target="_blank" rel="noopener noreferrer">Piotr Arnoldes</a> e <a href="https://www.pexels.com/photo/pizza-on-brown-wooden-board-825661/" target="_blank" rel="noopener noreferrer">Brett Jordan</a>, Pexels.</p></details></div>
-    <a className="cp-float-menu" href={CAMPANELLA_MENU} target="_blank" rel="noopener noreferrer">Cardápio oficial <span aria-hidden="true">↗</span></a>
   </main>;
 }

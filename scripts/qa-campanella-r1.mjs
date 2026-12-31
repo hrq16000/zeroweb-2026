@@ -24,10 +24,15 @@ try {
   const links=await content.locator("a[href*='pedido.brendi.com.br']").evaluateAll(as=>as.map(a=>a.getAttribute("href")));
   assert(links.length>=5&&links.every(h=>h===menu));
   assert.equal(await content.locator("form").count(),0);
+  const share=content.locator("[data-portfolio-share-controls]");
+  assert.equal(await page.locator("[data-portfolio-share-controls]").count(),1);
+  assert.notEqual(await share.evaluate(el=>getComputedStyle(el).position),"fixed");
+  assert.equal(await content.locator(".cp-nav").evaluate(el=>getComputedStyle(el).position),width===390?"sticky":"relative");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   assert.equal(await content.locator(".cp-cut-lines line").count(),8);
   await page.screenshot({path:"artifacts/campanella-r1/"+width+".png",animations:"disabled"});
   if(width===1440){
+   await page.screenshot({path:"artifacts/campanella-r1/sem-marca-1440.png",animations:"disabled",mask:[content.locator(".cp-brand").first(),content.locator(".cp-hero h1")]});
    const tilt=content.locator(".cp-hero-art");
    await tilt.hover({position:{x:100,y:100}});
    assert.notEqual(await content.locator(".cp-hero").evaluate(el=>el.style.getPropertyValue("--ry")),"");

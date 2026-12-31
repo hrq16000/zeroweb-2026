@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
 import { CampanellaPage, CAMPANELLA_FAQ, CAMPANELLA_MENU, CAMPANELLA_MAP } from "@/components/portfolio/campanella/CampanellaPage";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
@@ -33,8 +34,8 @@ export const Route = createFileRoute("/portfolio/campanella-pizzaria")({
 });
 function CampanellaPortfolio() {
   return <PortfolioStandardShell slug={slug} clientKeyOverride={slug} siteNameOverride={name}
-    contactFloatingEnabled={false} conversionNarrativeEnabled={false}
+    contactFloatingEnabled={false} conversionNarrativeEnabled={false} shareButtonInClientContent
     seoContextOverride={{city:"São José dos Pinhais",state:"PR",neighborhood:"Centro"}}>
-      <CampanellaPage/>
+      <CampanellaPage shareControls={<PortfolioShareButton slug={slug} siteName={name} placement="inline" variant="dark" className="cp-share-btn" shareClassName="cp-share-btn"/>}/>
   </PortfolioStandardShell>;
 }
