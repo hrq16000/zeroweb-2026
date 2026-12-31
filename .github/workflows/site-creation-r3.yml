@@ -1,0 +1,43 @@
+name: 0WEB R3 — jornada e capturas reais
+on:
+  pull_request:
+    paths:
+      - 'src/components/site/SiteCreation*.tsx'
+      - 'src/components/site/site-creation*.css'
+      - 'src/lib/site-creation*'
+      - 'src/routes/api/public/criacao-de-sites.ts'
+      - 'src/routes/servicos.$slug.tsx'
+      - 'public/images/site-profissional/editorial/**'
+      - 'scripts/qa-site-creation-r3.mjs'
+      - '.github/workflows/site-creation-r3.yml'
+permissions:
+  contents: read
+concurrency:
+  group: site-creation-r3-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  visual-and-journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - run: bun install --frozen-lockfile
+      - run: bun test src/lib/site-creation-contract.test.ts src/lib/site-creation-intake.test.ts
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run build
+        env:
+          VERCEL: '1'
+          VITE_E2E_GEO_FIXTURE: '1'
+      - run: node scripts/ci-with-prod-preview.mjs -- node scripts/qa-site-creation-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-creation-r3-evidence
+          path: artifacts/site-creation-r3/
+          if-no-files-found: warn
+          retention-days: 3
