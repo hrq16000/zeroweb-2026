@@ -18,7 +18,13 @@ try{
    const section=page.locator(legal?".vertical-legal-depth":".vertical-commerce-depth");await section.waitFor();
    assert.equal(await page.locator("h1").count(),1);
    assert(await section.evaluate(el=>el.scrollWidth<=el.clientWidth+2),"overflow na seção editorial");
-   const groups=section.locator("button[aria-pressed]");assert.equal(await groups.count(),3);
+   const groups=section.locator("button[aria-pressed]");
+    // SSR may hand off to the lazy hydrated route; require the actual controls, not the transient shell.
+    await page.waitForFunction(async (selector) => {
+      const ready=()=>Boolean(window.__0WEB_RENDER_MODE__)&&document.querySelectorAll(`${selector} button[aria-pressed]`).length===3&&(!document.getElementById("hydration-fallback")||!document.getElementById("hydration-fallback").getClientRects().length);
+      if(!ready())return false; await new Promise(requestAnimationFrame); return ready();
+    }, legal?".vertical-legal-depth":".vertical-commerce-depth", {timeout:30000});
+    assert.equal(await groups.count(),3);
    await groups.nth(1).click();assert.equal(await groups.nth(1).getAttribute("aria-pressed"),"true");
    assert.equal(await section.locator(legal?".vertical-legal-stack":".vertical-commerce-device").getAttribute(legal?"data-chapter":"data-stage"),"1");
    await groups.nth(2).focus();await page.keyboard.press("Enter");assert.equal(await groups.nth(2).getAttribute("aria-pressed"),"true");
