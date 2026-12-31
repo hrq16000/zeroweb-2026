@@ -5,7 +5,7 @@ const route = readFileSync("src/routes/servicos.$slug.tsx", "utf8");
 const view = readFileSync("src/components/site/SiteCreationExperience.tsx", "utf8");
 const css = readFileSync("src/components/site/site-creation-experience.css", "utf8");
 
-test("editorial experience is exclusive to creation of sites and keeps the transactional route", () => {
+test("fidelidade A é exclusiva da criação de sites e mantém a rota transacional", () => {
   expect(route).toContain('const isSiteCreation = slug === "criacao-de-sites";');
   expect(route).toContain("{isSiteCreation && <SiteCreationShowcase />}");
   expect(route).toContain("title={data.h1}");
@@ -14,32 +14,63 @@ test("editorial experience is exclusive to creation of sites and keeps the trans
   expect(route).toContain("<ProductActionGate");
   expect(route).toContain("<ServiceKnowledge serviceSlug={slug}");
   expect(route).toContain("const url = absUrl(");
-  expect(view).not.toMatch(/wa\.me|api\.whatsapp|tel:|<form/);
+  expect(view).not.toMatch(/wa\.me|api\.whatsapp|tel:|<form|<iframe/);
   expect(view).toContain('href="#contratar-site"');
 });
-test("uses existing project media and no autoplay or fabricated claims", () => {
-  for (const slug of ["jkl-decor","old-school-bakecheri","pousada-azul-atlantica","barbearia-do-guizao"]) {
+
+test("experiência A inteira: recomendador, famílias, vitrine, comparador, assinaturas, editorial, FAQ e CTA final", () => {
+  for (const marker of [
+    "Seu negócio, <em>aceso</em> na cidade inteira.",
+    "O que seu negócio precisa",
+    "Quatro famílias.",
+    "Não acredite.",
+    "Ser encontrado é",
+    "UMA PARCERIA SIMPLES",
+    "Cada segmento pede uma",
+    "O gramado responde à mão",
+    "O aparelho abre na sua frente",
+    "Do amanhecer à chegada",
+    "Entenda antes de",
+    "Vamos acender",
+    "Preciso contratar tudo de uma vez?",
+  ]) expect(view).toContain(marker);
+  for (const slug of ["jkl-decor", "barbearia-do-guizao", "old-school-bakecheri", "pousada-azul-atlantica", "gosto-de-verao", "alarmam"]) {
+    expect(view).toContain(`slug: "${slug}"`);
+  }
+  expect(view).toContain('href="/site-profissional"');
+  expect(view).toContain('href="/site-90-por-ano"');
+  expect(view).toContain("Modalidades distintas:");
+  expect(view).toContain('h1 id="sce-title" className="sce-manifesto"');
+  expect(view).toContain('device === "phone" ? "-390.webp" : "-640.webp"');
+  expect(view).toContain("new IntersectionObserver");
+  expect(view).toContain("document.hidden || motion.matches");
+});
+
+test("usa mídia real existente, sem autoplay nem alegações fabricadas", () => {
+  for (const slug of ["jkl-decor", "old-school-bakecheri", "pousada-azul-atlantica", "barbearia-do-guizao"]) {
     expect(existsSync(`public/images/site-profissional/editorial/${slug}-390.webp`)).toBe(true);
     expect(existsSync(`public/images/site-profissional/editorial/${slug}-640.webp`)).toBe(true);
+    expect(existsSync(`public/images/site-profissional/editorial/${slug}-1060.webp`)).toBe(true);
   }
   expect(existsSync("public/images/site-profissional/galeria/pousada-navegacao.webm")).toBe(true);
   expect(view).toContain('preload="none"');
   expect(view).not.toContain("autoPlay");
-  expect(view).toContain("esboço ilustrativo");
-});
-test("keyboard and motion alternatives are preserved", () => {
-  expect(view).toContain('aria-pressed={index === active}');
-  expect(view).toContain('type="range"');
-  expect(view).toContain('htmlFor="sce-reveal"');
-  expect(css).toContain("prefers-reduced-motion:reduce");
-  expect(css).toContain(":focus-visible");
-  expect(css).toContain("@supports(animation-timeline:view())");
+  expect(view).toContain("Exemplo ilustrativo · simulação");
+  expect(view).toContain("simulações de direção, não sites de clientes");
 });
 
-test("hero copy is concise and the complete catalog description remains available", () => {
-  const summary = view.match(/<p className="sce-summary">([^<]+)<\/p>/)?.[1];
-  expect(summary).toBeDefined();
-  expect(summary!.length).toBeLessThan(160);
+test("teclado, foco e movimento reduzido preservados", () => {
+  expect(view).toContain("aria-pressed={need.key === n.key}");
+  expect(view).toContain('id="sce-reveal"');
+  expect(view).toContain('id="sce-phone-range"');
+  expect(view).toContain('id="sce-stay-range"');
+  expect(css).toContain("prefers-reduced-motion:reduce");
+  expect(css).toContain(":focus-visible");
+  expect(css).toContain("--sce-ink:#04101d");
+  expect(css).toContain("--sce-paper:#f4efe4");
+});
+
+test("descrição integral do catálogo permanece na contratação", () => {
   expect(route).toContain('<p className="text-base text-muted-foreground leading-relaxed">{data.description}</p>');
   expect(view).not.toContain("{description}");
 });

@@ -115,8 +115,21 @@ try {
     if (pageErrors.length) throw new Error(`${route}: page errors: ${pageErrors.join(" | ")}`);
 
     if (route === "/servicos/criacao-de-sites") {
-      await page.locator("#sce-title").waitFor({ state: "visible", timeout: 10000 });
-      if (await page.locator("main h1").count() !== 1) throw new Error("Criação de sites: H1 não único");
+      // Verify the complete SSR document and hydrated DOM, not just the
+      // selector for the title ID (a visible ID alone does not prove an H1).
+      const ssrHeadings = await page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        return [...doc.querySelectorAll("h1")].map(node => ({ id: node.id, text: node.textContent, inMain: Boolean(node.closest("main")) }));
+      }, ssrHtml);
+      if (ssrHeadings.length !== 1 || ssrHeadings[0].id !== "sce-title" || !ssrHeadings[0].inMain) throw new Error(`Criação de sites: H1 SSR inválido ${JSON.stringify(ssrHeadings)}`);
+      await page.locator("main h1#sce-title").waitFor({ state: "visible", timeout: 10000 });
+      const headingState = await page.evaluate(() => ({
+        headings: [...document.querySelectorAll("h1")].map(node => ({ id: node.id, text: node.textContent, visible: node.getClientRects().length > 0, inMain: Boolean(node.closest("main")) })),
+        titleTag: document.getElementById("sce-title")?.tagName ?? null,
+        mainCount: document.querySelectorAll("main").length,
+      }));
+      const homeHeadings = headingState.headings;
+      if (homeHeadings.length !== 1 || homeHeadings[0].id !== "sce-title" || !homeHeadings[0].inMain || !homeHeadings[0].visible || headingState.titleTag !== "H1") throw new Error(`Criação de sites: H1 hidratado inválido ${JSON.stringify(headingState)}`);
       if (!(await page.locator("#contratar-site").count())) throw new Error("Criação de sites: âncora de contratação ausente");
       for (const width of [390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -124,7 +137,7 @@ try {
           pageWidth: document.documentElement.scrollWidth,
           windowWidth: document.documentElement.clientWidth,
           button: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().width ?? 0,
-          image: document.querySelector(".sce-screen-main img")?.getBoundingClientRect().width ?? 0,
+          image: document.querySelector(".sce-film-main img")?.getBoundingClientRect().width ?? 0,
           ctaBottom: document.querySelector(".sce-hero .sce-button")?.getBoundingClientRect().bottom ?? Infinity,
           viewportHeight: window.innerHeight,
         }));
@@ -132,10 +145,25 @@ try {
           throw new Error(`Criação de sites: layout inválido em ${width}px ${JSON.stringify(layout)}`);
         }
       }
-      await page.getByRole("button", { name: "Interiores", exact: true }).click();
-      await page.locator(".sce-feature-copy h3").filter({ hasText: "JKL Decor" }).waitFor();
-      const link = await page.locator(".sce-feature-copy a").getAttribute("href");
-      if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: seletor não atualizou o destino");
+      await page.getByRole("button", { name: /Pareço menor/ }).click();
+      await page.locator(".sce-need-panel h3").filter({ hasText: "Site profissional com identidade própria" }).waitFor();
+      const needHref = await page.locator(".sce-need-panel a").getAttribute("href");
+      if (needHref !== "/site-profissional") throw new Error("Criação de sites: recomendador não atualizou o destino");
+      await page.getByRole("button", { name: "Casa e construção", exact: true }).click();
+      await page.locator(".sce-card h3").filter({ hasText: "JKL Decor" }).waitFor();
+      if (await page.locator(".sce-card").count() !== 1) throw new Error("Criação de sites: filtro da vitrine não isolou o projeto");
+      const link = await page.locator(".sce-card-body a").first().getAttribute("href");
+      if (link !== "/portfolio/jkl-decor") throw new Error("Criação de sites: vitrine não aponta ao projeto real");
+      await page.getByRole("button", { name: "Celular", exact: true }).click();
+      if (!(await page.locator(".sce-cards-phone").count())) throw new Error("Criação de sites: alternância de dispositivo ausente");
+      const phoneImage = await page.locator(".sce-cards-phone .sce-shot img").getAttribute("src");
+      if (!phoneImage?.endsWith("jkl-decor-390.webp")) throw new Error("Criação de sites: captura móvel incorreta");
+      await page.locator("#sce-phone-range").focus();
+      await page.locator("#sce-phone-range").press("End");
+      if (await page.locator("#sce-phone-range").inputValue() !== "100") throw new Error("Criação de sites: desmontagem não responde ao teclado");
+      await page.locator("#sce-stay-range").focus();
+      await page.locator("#sce-stay-range").press("End");
+      if (await page.locator("#sce-stay-range").inputValue() !== "100") throw new Error("Criação de sites: hospedagem não responde ao teclado");
       await page.locator("#sce-reveal").focus();
       await page.locator("#sce-reveal").press("Home");
       if (await page.locator("#sce-reveal").inputValue() !== "0") throw new Error("Criação de sites: comparador não responde ao teclado");
@@ -144,8 +172,21 @@ try {
       if (!(await page.locator(".sce-video video").evaluate(video => video.controls && !video.autoplay))) throw new Error("Criação de sites: controles de vídeo ausentes");
       await page.locator(".sce-video summary").click();
       await page.emulateMedia({ reducedMotion: "reduce" });
-      if (await page.locator(".sce-screen-main").evaluate(el => getComputedStyle(el).transform !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
-      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, contratação, galeria, comparador, vídeo e reduced motion");
+      if (await page.locator(".sce-marquee-track").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Criação de sites: reduced motion não respeitado");
+      const grass = page.locator("canvas.sce-grass");
+      await grass.scrollIntoViewIfNeeded();
+      await page.mouse.move(1, 1);
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector("canvas.sce-grass");
+        if (!canvas?.width || !canvas.height) return false;
+        return canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data.some((n, i) => i % 4 === 3 && n > 0);
+      });
+      const grassBefore = await grass.evaluate(canvas => canvas.toDataURL());
+      const grassBox = await grass.boundingBox();
+      if (!grassBox) throw new Error("Criação de sites: gramado não visível");
+      await grass.hover({ position: { x: grassBox.width / 2, y: grassBox.height * 0.8 } });
+      await page.waitForFunction(before => document.querySelector("canvas.sce-grass")?.toDataURL() !== before, grassBefore);
+      console.log("✓ /servicos/criacao-de-sites 390/768/1440, H1, CTA 1ª dobra, recomendador, vitrine, comparador, assinaturas, vídeo e reduced motion");
     }
 
     if (route === "/funil-geo-intelligence-360") {
