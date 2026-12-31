@@ -42,13 +42,22 @@ export function SiteCreationFunnel(){
   const [locating,setLocating]=useState(false);
   const [error,setError]=useState("");
   const [result,setResult]=useState<Result|null>(null);
-  const locked=useRef(false),title=useRef<HTMLHeadingElement>(null),locationAttempt=useRef(0),started=useRef(false);
+  const panel=useRef<HTMLDivElement>(null),locked=useRef(false),title=useRef<HTMLHeadingElement>(null),locationAttempt=useRef(0),started=useRef(false);
   const submit=useServerFn(submitSiteCreationLead);
   const notify=useServerFn(dispatchCrmLead);
   const geo=useGeoLocation();
 
   function advance(next:number){started.current=true;setError("");setStep(next);}
-  useEffect(()=>{if(started.current)title.current?.focus({preventScroll:true})},[step,result]);
+  useEffect(()=>{
+    if(!started.current)return;
+    title.current?.focus({preventScroll:true});
+    const frame=requestAnimationFrame(()=>{
+      const bounds=title.current?.getBoundingClientRect();
+      if(bounds&&(bounds.top<100||bounds.bottom>innerHeight-30))
+        panel.current?.scrollIntoView({block:"start",behavior:"auto"});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[step,result]);
   useEffect(()=>{
     const onIntent=(event:Event)=>{
       if(locked.current)return;
@@ -119,7 +128,7 @@ export function SiteCreationFunnel(){
 
   return <section id="sce-funil" className="scf-section sce-container" aria-labelledby="scf-heading">
     <div className="scf-intro"><p className="sce-kicker">DIAGNÓSTICO · 0WEB</p><h2 id="scf-heading">Seu projeto começa pela <em>necessidade real.</em></h2><p>Responda em etapas. O pedido de diagnóstico é gratuito e não envolve pagamento nem contratação.</p><ol><li>Identifique o objetivo</li><li>Confirme seu segmento e sua cidade</li><li>Receba orientação pelo contato informado</li></ol></div>
-    <div className="scf-panel" data-testid="site-creation-funnel">
+    <div ref={panel} className="scf-panel" data-testid="site-creation-funnel">
       {result ? <div className="scf-success" role="status"><p className="scf-eyebrow">REGISTRO CONFIRMADO</p><h3 ref={title} tabIndex={-1}>{result.created?"Recebemos sua solicitação.":"Seu interesse já está registrado."}</h3><p>{result.created?"O diagnóstico chega à equipe da 0WEB pelo cadastro, mesmo que você feche a página.":"A organização do atendimento foi atualizada. Não é necessário enviar novamente."}</p><a href="#sce-projetos">Continuar explorando os projetos ↗</a><p>Não houve contratação, cobrança ou mensagem enviada por você.</p></div>:<>
       <div className="scf-step"><span>ETAPA 0{step+1} / 05</span><progress aria-label="Progresso do diagnóstico" value={step+1} max={5}>{step+1} de 5</progress></div>
       <h3 ref={title} tabIndex={-1}>{questions[step]}</h3>

@@ -94,3 +94,13 @@ test("R3 tem funil institucional dedicado e SSR fallback sem WhatsApp ou contato
  expect(funnel).toContain("submitSiteCreationLead");
  expect(funnel).not.toMatch(/wa\.me|mailto:|\/contato\?/);
 });
+
+test("R3 ficha nativa mantém navegação e abertura independente da prévia",()=>{
+ expect(view).toContain("<dialog ref={projectDialog}");
+ expect(view).toContain("dialog.showModal()");
+ expect(view).toContain("focus({ preventScroll: true })");
+ expect(view).toContain('target="_blank" rel="noopener noreferrer"');
+ expect(view).toContain("Prévia ao vivo · nova aba");
+ expect(view).toContain("aria-haspopup=\"dialog\"");
+ expect(view).not.toContain("<iframe");
+});

@@ -22,3 +22,6 @@
 .scf-success{display:grid;gap:12px;padding-block:18px}.scf-eyebrow{color:#6cedd6;font-weight:800;font-size:.75rem;letter-spacing:.12em}.scf-success p:not(.scf-eyebrow){color:#d7e4f0;line-height:1.55}.scf-error{background:#3a1a28;color:#ffd3d3;border:1px solid #a35763;padding:12px;border-radius:9px;margin:10px 0}
 @media(max-width:820px){.scf-section{grid-template-columns:1fr;gap:22px;scroll-margin-top:90px}.scf-intro{position:static}.scf-intro ol{display:none}.scf-intro h2{font-size:clamp(32px,8vw,46px)}.scf-panel{padding:20px}.scf-step{gap:8px;letter-spacing:.07em}}
 @media(prefers-reduced-motion:reduce){.scf-section *{scroll-behavior:auto!important;animation:none!important;transition:none!important}.scf-choices button:hover{transform:none}}
+
+.scf-panel{scroll-margin-top:100px}
+.scf-panel input,.scf-panel button{scroll-margin-top:100px;scroll-margin-bottom:28px}

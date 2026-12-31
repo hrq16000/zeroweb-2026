@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import "./site-creation-experience.css";
 import { SiteCreationFunnel, SiteCreationFunnelCTA } from "./SiteCreationFunnel";
 
@@ -181,6 +181,40 @@ export function SiteCreationShowcase() {
   const [filter, setFilter] = useState<string>("todos");
   const [device, setDevice] = useState<"desktop" | "phone">("desktop");
   const [reveal, setReveal] = useState(50);
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
+  const [modalDevice, setModalDevice] = useState<"desktop" | "phone">("desktop");
+  const projectDialog = useRef<HTMLDialogElement>(null);
+  const projectOpener = useRef<HTMLAnchorElement>(null);
+  const projectTitle = useRef<HTMLHeadingElement>(null);
+  const projectOpen = selectedProject !== null;
+  useEffect(() => {
+    if (!projectOpen || !projectDialog.current) return;
+    const dialog = projectDialog.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [projectOpen]);
+  useEffect(() => {
+    if (!selectedProject || !projectDialog.current?.open) return;
+    projectDialog.current.scrollTop = 0;
+    projectTitle.current?.focus({ preventScroll: true });
+  }, [selectedProject]);
+  function openProject(event: MouseEvent<HTMLAnchorElement>, project: (typeof projects)[number]) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        !projectDialog.current || typeof projectDialog.current.showModal !== "function") return;
+    event.preventDefault();
+    projectOpener.current = event.currentTarget;
+    setModalDevice(device);
+    setSelectedProject(project);
+  }
+  function resetProject() {
+    setSelectedProject(null);
+    requestAnimationFrame(() => projectOpener.current?.focus({ preventScroll: true }));
+  }
   const [phone, setPhone] = useState(18);
   const [stay, setStay] = useState(12);
   const [stayDate, setStayDate] = useState("");
@@ -273,11 +307,41 @@ export function SiteCreationShowcase() {
                   <span className="sce-tag sce-tag-real">No ar</span>
                 </div>
                 <p><strong>Foco:</strong> {p.focus}</p>
-                <a href={`/portfolio/${p.slug}`}>Abrir projeto real ↗</a>
+                <a href={`/portfolio/${p.slug}`} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" onClick={event => openProject(event,p)}>Abrir projeto real ↗</a>
               </div>
             </article>
           ))}
         </div>
+        <dialog ref={projectDialog} className="sce-project-dialog" aria-labelledby="sce-project-title" onClose={resetProject} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+          {selectedProject && (
+            <div className="sce-project-panel">
+              <div className="sce-project-top">
+                <span className="sce-tag sce-tag-real">Projeto real · 0WEB</span>
+                <button type="button" className="sce-project-close" aria-label="Fechar ficha do projeto" onClick={() => projectDialog.current?.close()}>×</button>
+              </div>
+              <h2 id="sce-project-title" tabIndex={-1} ref={projectTitle}>{selectedProject.name}</h2>
+              <div className="sce-meta"><span className="sce-tag">{selectedProject.segLabel}</span><span className="sce-tag">{selectedProject.city}</span></div>
+              <div className="sce-device" role="group" aria-label="Dispositivo da ficha">
+                <button type="button" aria-pressed={modalDevice === "desktop"} onClick={() => setModalDevice("desktop")}>Computador</button>
+                <button type="button" aria-pressed={modalDevice === "phone"} onClick={() => setModalDevice("phone")}>Celular</button>
+              </div>
+              {selectedProject.image ? (
+                <figure className={`sce-project-preview sce-project-preview-${modalDevice}`}>
+                  <img src={root + selectedProject.image + (modalDevice === "phone" ? "-390.webp" : "-1060.webp")} alt={`Captura real de ${selectedProject.name} em ${modalDevice === "phone" ? "celular" : "computador"}`} width={modalDevice === "phone" ? 390 : 1060} height={modalDevice === "phone" ? 844 : 679} decoding="async" />
+                  <figcaption>Captura pública da página · {modalDevice === "phone" ? "celular" : "computador"}</figcaption>
+                </figure>
+              ) : <p>Captura em preparação. A prévia ao vivo está disponível abaixo.</p>}
+              <p><strong>Foco:</strong> {selectedProject.focus}</p>
+              <a href={`/portfolio/${selectedProject.slug}`} target="_blank" rel="noopener noreferrer" className="sce-button">Prévia ao vivo · nova aba ↗</a>
+              <div className="sce-project-related">
+                <h3>Explore também</h3>
+                {projects.filter(p => p.slug !== selectedProject.slug).sort((a,b) => Number(b.seg === selectedProject.seg) - Number(a.seg === selectedProject.seg)).slice(0,3).map(p => (
+                  <button key={p.slug} type="button" onClick={() => setSelectedProject(p)}>{p.name} <span aria-hidden="true">↗</span></button>
+                ))}
+              </div>
+            </div>
+          )}
+        </dialog>
         <p className="sce-works-note">Capturas públicas dos projetos. Exemplos de entrega visual — não são depoimentos, métricas nem promessas de resultado. <a href="/portfolio">Ver portfólio completo →</a></p>
         <details className="sce-video" onToggle={event => { if (!event.currentTarget.open) event.currentTarget.querySelector("video")?.pause(); }}>
           <summary>Assistir a uma navegação real pela Pousada Azul Atlântica <span aria-hidden="true">▸</span></summary>

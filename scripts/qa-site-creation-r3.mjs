@@ -11,18 +11,45 @@ try{
  for(const [slug,h1] of [["gosto-de-verao",/O VERÃO/],["alarmam",/Tranquilidade pra você/]]){
    const p=await isolatedPage({width:390,height:844});
    const res=await p.goto(base+"/portfolio/"+slug+"?0web_preview=1",{waitUntil:"domcontentloaded",timeout:60000});assert.equal(res?.status(),200);
-   await p.getByRole("heading",{name:h1,level:1}).waitFor({timeout:30000});
+   const heading=p.getByRole("heading",{name:h1,level:1});
+   await p.waitForFunction(()=>Boolean(window.__0WEB_RENDER_MODE__),{},{timeout:30000});
+   await p.waitForLoadState("networkidle",{timeout:10000}).catch(()=>{});
+   await heading.waitFor({timeout:30000});
    await p.evaluate(()=>document.fonts.ready);
    const close=p.getByRole("button",{name:"Fechar aviso",exact:true}).first();if(await close.isVisible())await close.click();
-   await p.waitForFunction(()=>[...document.querySelectorAll("main img")].filter(img=>img.getBoundingClientRect().top<innerHeight&&img.getBoundingClientRect().bottom>0).every(img=>img.complete&&img.naturalWidth>0));
+   await p.evaluate(()=>window.scrollTo(0,0));
+   await p.waitForFunction(()=>{
+     const h=document.querySelector("main h1")??document.querySelector("h1");
+     const visible=img=>img.getBoundingClientRect().top<innerHeight&&img.getBoundingClientRect().bottom>0;
+     const imgs=[...document.querySelectorAll("main img")].filter(visible);
+     return h&&h.getClientRects().length>0&&document.body.innerText.trim().length>200&&imgs.length>0&&imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!document.getElementById("hydration-fallback")||!document.getElementById("hydration-fallback").getClientRects().length);
+   },{},{timeout:30000});
+   await heading.waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-   await p.screenshot({path:dir+"/"+slug+"-390.png",animations:"disabled"});
+   const png=await p.screenshot({path:dir+"/"+slug+"-390.png",animations:"disabled"});
+   assert(png.byteLength>10000,"captura vazia ou transição de hidratação: "+slug);
    console.log("PASS captura real mobile",slug);await p.close();
  }
  for(const [width,height] of [[390,844],[768,1024],[1440,900]]){
    const page=await isolatedPage({width,height});const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/servicos/criacao-de-sites?utm_source=synthetic-r3&utm_campaign=fixture",{waitUntil:"domcontentloaded",timeout:60000});
    const scope=page.locator("#sce-funil");await scope.waitFor({timeout:30000});
+   const works=page.locator("#sce-projetos");
+   await works.getByRole("button",{name:"Beleza e serviços",exact:true}).click();
+   const card=works.locator(".sce-card").getByRole("link",{name:"Abrir projeto real ↗"});await card.waitFor();assert.equal(await card.count(),1);
+   assert.equal(await card.getAttribute("target"),"_blank");
+   await card.scrollIntoViewIfNeeded();const previousScroll=await page.evaluate(()=>scrollY);
+   await card.click();const dialog=page.locator(".sce-project-dialog[open]");await dialog.waitFor();
+   assert.match(await dialog.getByRole("heading",{level:2}).innerText(),/Barbearia do Guizão/);
+   await dialog.getByRole("button",{name:"Celular",exact:true}).click();
+   const picture=dialog.locator("img");await picture.evaluate(img=>img.decode());assert(await picture.evaluate(img=>img.naturalWidth>0));
+   const live=dialog.getByRole("link",{name:/Prévia ao vivo/});assert.equal(await live.getAttribute("target"),"_blank");assert.equal(await live.getAttribute("href"),"/portfolio/barbearia-do-guizao");
+   await page.screenshot({path:dir+"/ficha-"+width+".png",animations:"disabled"});
+   await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+   await page.waitForFunction(()=>document.activeElement?.matches(".sce-card a[aria-haspopup=dialog]"));
+   assert(Math.abs(await page.evaluate(()=>scrollY)-previousScroll)<8,"preservar rolagem da vitrine");
+   assert.equal(await works.getByRole("button",{name:"Beleza e serviços",exact:true}).getAttribute("aria-pressed"),"true");
+   await works.getByRole("button",{name:"Todos",exact:true}).click();
    await page.getByRole("button",{name:/Pareço menor/}).click();
    const cta=page.locator(".sce-need-panel [data-sce-funnel-entry=recomendador]");assert.equal(await cta.getAttribute("href"),"#sce-funil");await cta.click();
    await scope.getByRole("heading",{name:"Qual é o segmento do seu negócio?"}).waitFor({timeout:30000});
@@ -32,6 +59,7 @@ try{
    const confirm=scope.getByRole("button",{name:"Confirmar Curitiba/PR",exact:true});
    if(!await confirm.isVisible())await scope.locator("#sce-criacao-cidade").fill("Curitiba/PR");
    await confirm.waitFor({timeout:30000});
+   await scope.locator(".scf-panel").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
    await page.screenshot({path:dir+"/municipio-"+width+".png",animations:"disabled"});
    await confirm.click();await scope.getByRole("button",{name:/Mais clientes/}).click();
    await scope.getByRole("heading",{name:"Como podemos entrar em contato?"}).waitFor();
@@ -40,6 +68,7 @@ try{
    assert.equal(await scope.locator("button[type=submit]").isEnabled(),false);
    await scope.getByRole("checkbox").check();
    assert.equal(await scope.locator("button[type=submit]").isEnabled(),true);
+   await scope.locator(".scf-panel").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
    await page.screenshot({path:dir+"/contato-"+width+".png",animations:"disabled"});
    await scope.getByRole("button",{name:/Enviar meu diagnóstico/}).click();
    await scope.getByRole("alert").waitFor({timeout:30000});
@@ -60,7 +89,7 @@ try{
  await n.getByRole("button",{name:"Comércio",exact:true}).click();
  await n.getByRole("heading",{name:"Em qual município você atende?"}).waitFor();
  await n.getByLabel("Escolha o estado").selectOption("PR");await n.getByRole("button",{name:"Mostrar municípios da UF"}).click();
- await n.getByLabel("Município",{exact:true}).selectOption("4106902");await n.getByRole("button",{name:"Confirmar município"}).click();
+ await n.getByRole("combobox",{name:"Município",exact:true}).waitFor();await n.getByRole("combobox",{name:"Município",exact:true}).selectOption("4106902");await n.getByRole("button",{name:"Confirmar município"}).click();
  await n.getByRole("button",{name:"Mais clientes",exact:true}).click();
  await n.getByRole("heading",{name:"Como podemos entrar em contato?"}).waitFor();
  assert.equal(await n.locator('meta[name=robots]').getAttribute("content"),"noindex,nofollow");

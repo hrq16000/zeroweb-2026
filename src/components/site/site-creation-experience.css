@@ -186,3 +186,20 @@
 }
 
 .sce-need-resource{display:block;margin-top:.85rem;min-height:44px;line-height:1.5;color:var(--sce-cyan);font-weight:800;text-underline-offset:4px}
+
+/* Native modal: preserve the visitor's scroll, filters and keyboard context.
+   The live project always opens independently; no embedded customer scripts. */
+.sce-project-dialog{position:fixed;inset:0;margin:auto;width:min(940px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;background:var(--sce-ink);color:var(--sce-paper);border:1px solid var(--sce-line);border-radius:20px;padding:0;box-shadow:0 24px 90px #0009}
+.sce-project-dialog:not([open]){display:none}
+.sce-project-dialog::backdrop{background:rgba(3,13,24,.84);backdrop-filter:blur(6px)}
+.sce-project-panel{padding:clamp(1rem,4vw,2.5rem);display:grid;gap:1rem}
+.sce-project-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.sce-project-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sce-line);border-radius:50%;background:transparent;color:inherit;font-size:2rem;line-height:1;cursor:pointer}
+.sce-project-preview{margin:0;min-width:0;background:#071827;border:1px solid var(--sce-line);border-radius:12px;overflow:hidden;text-align:center}
+.sce-project-preview img{width:100%;height:auto;max-height:60dvh;object-fit:contain;display:block}
+.sce-project-preview-phone img{max-width:300px;margin:auto}
+.sce-project-preview figcaption{color:var(--sce-muted);padding:.6rem;font-size:.85rem}
+.sce-project-panel>.sce-button{justify-self:start}
+.sce-project-related{border-top:1px solid var(--sce-line);padding-top:1rem;display:grid;gap:.6rem}
+.sce-project-related button{display:flex;justify-content:space-between;gap:1rem;text-align:left;min-height:44px;padding:.65rem .85rem;border:1px solid var(--sce-line);border-radius:10px;background:transparent;color:var(--sce-paper);cursor:pointer}
+.sce-project-close:focus-visible,.sce-project-related button:focus-visible,.sce-project-panel a:focus-visible{outline:3px solid var(--sce-cyan);outline-offset:3px}
