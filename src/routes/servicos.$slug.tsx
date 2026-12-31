@@ -94,7 +94,13 @@ export const Route = createFileRoute("/servicos/$slug")({
     const { getServicePublic } = await import("@/lib/services-public.functions");
     const { service } = await getServicePublic({ data: { slug: params.slug } });
     if (!service) throw notFound();
-    return params.slug === "seo" ? { ...service, ...SEO_SERVICE_EDITORIAL } : service;
+    return params.slug === "seo" ? {
+      ...service,
+      ...SEO_SERVICE_EDITORIAL,
+      // Explicit managed SEO metadata remains the panel contract; editorial values are fallbacks.
+      title: service.seoTitle || SEO_SERVICE_EDITORIAL.title,
+      seoDescription: service.seoDescription || SEO_SERVICE_EDITORIAL.seoDescription,
+    } : service;
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Serviço · 0WEB" }] };

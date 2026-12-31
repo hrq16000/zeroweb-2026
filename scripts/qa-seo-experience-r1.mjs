@@ -17,7 +17,9 @@ try{
    const hero=page.locator(".seo-hero");await hero.waitFor();
    const cta=hero.getByRole("link",{name:/Solicitar diagnóstico de SEO/});
    assert.equal(await cta.getAttribute("href"),"#seo-diagnostico");
-   assert(await cta.evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+   const ctaBounds=await cta.evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,viewport:innerHeight}));
+   console.log("SEO CTA first fold",width,JSON.stringify(ctaBounds));
+   assert(ctaBounds.top>=0&&ctaBounds.bottom<=ctaBounds.viewport,"CTA integral na primeira dobra");
    await page.screenshot({path:dir+"/seo-hero-"+width+".png",animations:"disabled"});
    await hero.getByRole("button",{name:/Cidade e região/}).click();assert.equal(await hero.getByRole("button",{name:/Cidade e região/}).getAttribute("aria-pressed"),"true");
    assert.match(await hero.locator(".seo-instrument-caption").innerText(),/SEO local/);
