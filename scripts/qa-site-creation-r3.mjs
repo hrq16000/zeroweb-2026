@@ -22,7 +22,8 @@ try{
      const h=document.querySelector("main h1")??document.querySelector("h1");
      const visible=img=>img.getBoundingClientRect().top<innerHeight&&img.getBoundingClientRect().bottom>0;
      const imgs=[...document.querySelectorAll("main img")].filter(visible);
-     return h&&h.getClientRects().length>0&&document.body.innerText.trim().length>200&&imgs.length>0&&imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!document.getElementById("hydration-fallback")||!document.getElementById("hydration-fallback").getClientRects().length);
+     const heroMedia=imgs.length>0||Boolean(document.querySelector(".alarmam .hero svg.plan g"));
+     return h&&h.getClientRects().length>0&&document.body.innerText.trim().length>200&&heroMedia&&imgs.every(img=>img.complete&&img.naturalWidth>0)&&(!document.getElementById("hydration-fallback")||!document.getElementById("hydration-fallback").getClientRects().length);
    },{},{timeout:30000});
    await heading.waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -36,13 +37,13 @@ try{
    const scope=page.locator("#sce-funil");await scope.waitFor({timeout:30000});
    const works=page.locator("#sce-projetos");
    await works.getByRole("button",{name:"Beleza e serviços",exact:true}).click();
-   const card=works.locator(".sce-card").getByRole("link",{name:"Abrir projeto real ↗"});await card.waitFor();assert.equal(await card.count(),1);
+   const card=works.locator(".sce-card").getByRole("link",{name:"Abrir projeto real ↗",exact:true});await card.waitFor();assert.equal(await card.count(),1);
    assert.equal(await card.getAttribute("target"),"_blank");
    await card.scrollIntoViewIfNeeded();const previousScroll=await page.evaluate(()=>scrollY);
    await card.click();const dialog=page.locator(".sce-project-dialog[open]");await dialog.waitFor();
    assert.match(await dialog.getByRole("heading",{level:2}).innerText(),/Barbearia do Guizão/);
    await dialog.getByRole("button",{name:"Celular",exact:true}).click();
-   const picture=dialog.locator("img");await picture.evaluate(img=>img.decode());assert(await picture.evaluate(img=>img.naturalWidth>0));
+   const picture=dialog.locator(".sce-project-preview img");await picture.evaluate(img=>img.decode());assert(await picture.evaluate(img=>img.naturalWidth>0));
    const live=dialog.getByRole("link",{name:/Prévia ao vivo/});assert.equal(await live.getAttribute("target"),"_blank");assert.equal(await live.getAttribute("href"),"/portfolio/barbearia-do-guizao");
    await page.screenshot({path:dir+"/ficha-"+width+".png",animations:"disabled"});
    await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
@@ -50,6 +51,18 @@ try{
    assert(Math.abs(await page.evaluate(()=>scrollY)-previousScroll)<8,"preservar rolagem da vitrine");
    assert.equal(await works.getByRole("button",{name:"Beleza e serviços",exact:true}).getAttribute("aria-pressed"),"true");
    await works.getByRole("button",{name:"Todos",exact:true}).click();
+   const comparison=page.locator(".sce-cmp");await comparison.scrollIntoViewIfNeeded();
+   for(const img of await comparison.locator("img").all()){await img.evaluate(el=>el.decode());assert(await img.evaluate(el=>el.naturalWidth>0));}
+   const slider=comparison.locator("input[type=range]");await slider.focus();await page.keyboard.press("Home");
+   assert.equal(await slider.inputValue(),"0");await page.keyboard.press("End");assert.equal(await slider.inputValue(),"100");await page.keyboard.press("ArrowLeft");
+   assert.equal(await slider.inputValue(),"99");const bar=await slider.boundingBox();assert(bar);await slider.click({position:{x:bar.width/2,y:bar.height/2}});assert(Number(await slider.inputValue())>=40&&Number(await slider.inputValue())<=60);
+   await page.screenshot({path:dir+"/comparador-"+width+".png",animations:"disabled"});
+   const guides=page.locator(".sce-ed-grid .sce-guide-cover");assert.equal(await guides.count(),3);
+   for(const img of await guides.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert(await img.evaluate(el=>el.naturalWidth>0));}
+   await page.locator(".sce-ed-grid").evaluate(el=>el.scrollIntoView({block:"start"}));
+   await page.screenshot({path:dir+"/guias-"+width+".png",animations:"disabled"});
+   const mesh=page.locator(".sce-network a");assert.equal(await mesh.count(),12);
+   assert.equal(await page.locator("[data-sce-motion-ready]").count(),0,"reduced motion deve evitar armar animações");
    await page.getByRole("button",{name:/Pareço menor/}).click();
    const cta=page.locator(".sce-need-panel [data-sce-funnel-entry=recomendador]");assert.equal(await cta.getAttribute("href"),"#sce-funil");await cta.click();
    await scope.getByRole("heading",{name:"Qual é o segmento do seu negócio?"}).waitFor({timeout:30000});
@@ -79,6 +92,20 @@ try{
    assert.equal(errors.length,0,errors.join(";"));
    console.log("PASS",width,"intent, Outro, GEO, prioridade, consentimento, retry, nenhum envio real");await page.close();
  }
+ // Motion is progressive, reversible and never required for content.
+ const moving=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+ await moving.route("**/*",r=>new URL(r.request().url()).origin===base&&r.request().method()==="GET"?r.continue():r.abort());
+ await moving.goto(base+"/servicos/criacao-de-sites",{waitUntil:"domcontentloaded"});
+ await moving.locator(".sce-showcase[data-sce-motion-ready=true]").waitFor({timeout:30000});
+ const chapter=moving.locator(".sce-need-panel");
+ await chapter.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+ await moving.waitForFunction(()=>document.querySelector(".sce-need-panel")?.getAttribute("data-sce-in")==="true");
+ await moving.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+ await moving.waitForFunction(()=>document.querySelector(".sce-need-panel")?.getAttribute("data-sce-in")==="false");
+ await chapter.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+ await moving.waitForFunction(()=>document.querySelector(".sce-need-panel")?.getAttribute("data-sce-in")==="true");
+ assert(await chapter.getByRole("heading",{level:3}).isVisible());
+ console.log("PASS motion entrada, saída, reentrada");await moving.close();
  // No real lead submission: only native wizard state transitions.
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
  const n=await ctx.newPage();await n.goto(base+"/api/public/criacao-de-sites");

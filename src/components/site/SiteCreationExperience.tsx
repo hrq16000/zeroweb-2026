@@ -72,7 +72,7 @@ const projects = [
   { slug: "barbearia-do-guizao", name: "Barbearia do Guizão", seg: "beleza", segLabel: "Beleza e serviços", city: "Paraná", focus: "Identidade, estilo e apresentação dos serviços", image: "barbearia-do-guizao" },
   { slug: "old-school-bakecheri", name: "Old School Bakecheri", seg: "alimentacao", segLabel: "Alimentação · confeitaria", city: "Paraná", focus: "Identidade, história, localização e próximo passo", image: "old-school-bakecheri" },
   { slug: "pousada-azul-atlantica", name: "Pousada Azul Atlântica", seg: "hospedagem", segLabel: "Hospedagem", city: "Guarapari · ES", focus: "Acomodações, galeria e consulta de disponibilidade", image: "pousada-azul-atlantica" },
-  { slug: "gosto-de-verao", name: "Gosto de Verão", seg: "alimentacao", segLabel: "Alimentação · sorveteria", city: "Paraná", focus: "Experiência de sabores e localização", image: null },
+  { slug: "gosto-de-verao", name: "Gosto de Verão", seg: "alimentacao", segLabel: "Alimentação · sorveteria", city: "Paraná", focus: "Experiência de sabores e localização", image: "gosto-de-verao" },
   { slug: "alarmam", name: "ALARMAM", seg: "seguranca", segLabel: "Segurança · monitoramento", city: "Paraná", focus: "Apresentação de serviços e soluções de monitoramento", image: null },
 ] as const;
 
@@ -177,6 +177,7 @@ function GrassCanvas() {
 }
 
 export function SiteCreationShowcase() {
+  const showcase = useRef<HTMLDivElement>(null);
   const [need, setNeed] = useState<(typeof needs)[number]>(needs[0]);
   const [filter, setFilter] = useState<string>("todos");
   const [device, setDevice] = useState<"desktop" | "phone">("desktop");
@@ -220,11 +221,44 @@ export function SiteCreationShowcase() {
   const [stayDate, setStayDate] = useState("");
   const [stayGuests, setStayGuests] = useState("2 hóspedes");
   const [stayOut, setStayOut] = useState("");
+  // Progressive enhancement: the SSR content never depends on animation.
+  // Off-screen chapters reset for a second entrance; focus is always readable.
+  useEffect(() => {
+    const stage = showcase.current;
+    if (!stage || !("IntersectionObserver" in window)) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | undefined;
+    const setup = () => {
+      observer?.disconnect();
+      delete stage.dataset.sceMotionReady;
+      const nodes = Array.from(stage.querySelectorAll<HTMLElement>("[data-sce-motion]"));
+      nodes.forEach(el => delete el.dataset.sceIn);
+      if (media.matches) return;
+      nodes.forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.dataset.sceIn = String(r.bottom > 0 && r.top < innerHeight);
+      });
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          (entry.target as HTMLElement).dataset.sceIn = String(entry.isIntersecting);
+        });
+      }, { rootMargin: "5% 0px 5% 0px", threshold: 0.02 });
+      nodes.forEach(el => observer?.observe(el));
+      stage.dataset.sceMotionReady = "true";
+    };
+    setup();
+    media.addEventListener("change", setup);
+    return () => {
+      observer?.disconnect(); media.removeEventListener("change",setup);
+      delete stage.dataset.sceMotionReady;
+      stage.querySelectorAll<HTMLElement>("[data-sce-motion]").forEach(el => delete el.dataset.sceIn);
+    };
+  }, []);
   const visible = projects.filter(p => filter === "todos" || p.seg === filter);
   const night = stay / 100;
 
   return (
-    <div className="sce-showcase">
+    <div ref={showcase} className="sce-showcase">
       <section className="sce-need-section sce-container" id="sce-necessidade" aria-labelledby="sce-need-title">
         <div className="sce-need-grid">
           <div>
@@ -240,7 +274,7 @@ export function SiteCreationShowcase() {
               ))}
             </div>
           </div>
-          <aside className="sce-need-panel" aria-live="polite">
+          <aside className="sce-need-panel" data-sce-motion="right" aria-live="polite">
             <span className="sce-tag sce-tag-real">Recomendação</span>
             <h3>{need.title}</h3>
             <p>{need.text}</p>
@@ -258,7 +292,7 @@ export function SiteCreationShowcase() {
           <p className="sce-lead sce-lead-dark">Cada família cumpre um papel na jornada — do primeiro clique ao contato organizado. Você entra pela que resolve a dor de hoje.</p>
           <div className="sce-fam-grid">
             {families.map((f,i) => (
-              <article key={f.title} className={`sce-fam ${f.cls}`}>
+              <article key={f.title} className={`sce-fam ${f.cls}`} data-sce-motion="rise" style={{ "--sce-delay": `${i * 75}ms` } as CSSProperties}>
                 <div><div className="sce-fam-big" aria-hidden="true">{f.big}</div><h3>{f.title}</h3><p>{f.text}</p></div>
                 <SiteCreationFunnelCTA entry="familia" need={(["credibilidade","parado","invisivel","contato"] as const)[i]} className="sce-fam-link">{f.action} ↗</SiteCreationFunnelCTA>
               </article>
@@ -269,7 +303,7 @@ export function SiteCreationShowcase() {
       </section>
 
       <section className="sce-works sce-container" id="sce-projetos" aria-labelledby="sce-works-title">
-        <div className="sce-vitrine-head">
+        <div className="sce-vitrine-head" data-sce-motion="rise">
           <div>
             <p className="sce-kicker">VITRINE VIVA · PROJETOS REAIS</p>
             <h2 id="sce-works-title">Não acredite. <em>Abra e navegue.</em></h2>
@@ -285,12 +319,12 @@ export function SiteCreationShowcase() {
             <button key={f.key} type="button" className="sce-chip" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>{f.label}</button>
           ))}
         </div>
-        <div className={`sce-cards${device === "phone" ? " sce-cards-phone" : ""}`}>
+        <div className={`sce-cards${device === "phone" ? " sce-cards-phone" : ""}${device === "desktop" && filter === "todos" ? " sce-cards-editorial" : ""}`}>
           {visible.map(p => (
             <article key={p.slug} className="sce-card">
-              <div className="sce-shot">
+              <a className="sce-shot" href={`/portfolio/${p.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ficha de ${p.name}`} aria-haspopup="dialog" onClick={event => openProject(event,p)}>
                 {p.image ? (
-                  <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, 30vw" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" />
+                  <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, (max-width: 1500px) 52vw, 650px" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" />
                 ) : (
                   <div className="sce-type-shot">
                     <span className="sce-tag sce-tag-real">Projeto real</span>
@@ -298,7 +332,7 @@ export function SiteCreationShowcase() {
                     <small>Painel tipográfico — abra o projeto para ver a página.</small>
                   </div>
                 )}
-              </div>
+              </a>
               <div className="sce-card-body">
                 <h3>{p.name}</h3>
                 <div className="sce-meta">
@@ -319,25 +353,32 @@ export function SiteCreationShowcase() {
                 <span className="sce-tag sce-tag-real">Projeto real · 0WEB</span>
                 <button type="button" className="sce-project-close" aria-label="Fechar ficha do projeto" onClick={() => projectDialog.current?.close()}>×</button>
               </div>
-              <h2 id="sce-project-title" tabIndex={-1} ref={projectTitle}>{selectedProject.name}</h2>
-              <div className="sce-meta"><span className="sce-tag">{selectedProject.segLabel}</span><span className="sce-tag">{selectedProject.city}</span></div>
+              <div className="sce-project-details">
+                <div className="sce-project-visual">
               <div className="sce-device" role="group" aria-label="Dispositivo da ficha">
                 <button type="button" aria-pressed={modalDevice === "desktop"} onClick={() => setModalDevice("desktop")}>Computador</button>
                 <button type="button" aria-pressed={modalDevice === "phone"} onClick={() => setModalDevice("phone")}>Celular</button>
               </div>
+
               {selectedProject.image ? (
                 <figure className={`sce-project-preview sce-project-preview-${modalDevice}`}>
                   <img src={root + selectedProject.image + (modalDevice === "phone" ? "-390.webp" : "-1060.webp")} alt={`Captura real de ${selectedProject.name} em ${modalDevice === "phone" ? "celular" : "computador"}`} width={modalDevice === "phone" ? 390 : 1060} height={modalDevice === "phone" ? 844 : 679} decoding="async" />
                   <figcaption>Captura pública da página · {modalDevice === "phone" ? "celular" : "computador"}</figcaption>
                 </figure>
               ) : <p>Captura em preparação. A prévia ao vivo está disponível abaixo.</p>}
+              </div>
+              <div className="sce-project-info">
+              <h2 id="sce-project-title" tabIndex={-1} ref={projectTitle}>{selectedProject.name}</h2>
+              <div className="sce-meta"><span className="sce-tag">{selectedProject.segLabel}</span><span className="sce-tag">{selectedProject.city}</span></div>
               <p><strong>Foco:</strong> {selectedProject.focus}</p>
               <a href={`/portfolio/${selectedProject.slug}`} target="_blank" rel="noopener noreferrer" className="sce-button">Prévia ao vivo · nova aba ↗</a>
               <div className="sce-project-related">
                 <h3>Explore também</h3>
                 {projects.filter(p => p.slug !== selectedProject.slug).sort((a,b) => Number(b.seg === selectedProject.seg) - Number(a.seg === selectedProject.seg)).slice(0,3).map(p => (
-                  <button key={p.slug} type="button" onClick={() => setSelectedProject(p)}>{p.name} <span aria-hidden="true">↗</span></button>
+                  <button key={p.slug} type="button" onClick={() => setSelectedProject(p)}>{p.image && <img src={root+p.image+"-640.webp"} alt="" width={100} height={63} loading="lazy" decoding="async" />}<span>{p.name}</span><span aria-hidden="true">↗</span></button>
                 ))}
+              </div>
+              </div>
               </div>
             </div>
           )}
@@ -359,15 +400,18 @@ export function SiteCreationShowcase() {
           <p className="sce-kicker">COMPARATIVO HONESTO</p>
           <h2 id="sce-compare-title">Ser encontrado é <em>só o começo.</em></h2>
           <p className="sce-lead">Arraste e compare uma presença básica com um site que apresenta o negócio inteiro.</p>
-          <div className="sce-cmp" style={{ "--sce-split": `${reveal}%` } as CSSProperties}>
-            <img src={root + "old-school-bakecheri-640.webp"} srcSet={root + "old-school-bakecheri-640.webp 640w, " + root + "old-school-bakecheri-1060.webp 1060w"} sizes="(max-width: 700px) 92vw, 70vw" alt="Captura pública do projeto real Old School Bakecheri" width={640} height={410} loading="lazy" decoding="async" />
+          <div className="sce-cmp" data-sce-motion="mask" style={{ "--sce-split": `${reveal}%` } as CSSProperties}>
+            <picture className="sce-cmp-after">
+              <source media="(max-width: 820px)" srcSet={root+"old-school-bakecheri-390.webp"} />
+              <img src={root + "old-school-bakecheri-640.webp"} srcSet={root + "old-school-bakecheri-640.webp 640w, " + root + "old-school-bakecheri-1060.webp 1060w"} sizes="(max-width: 700px) 92vw, 70vw" alt="Captura pública do projeto real Old School Bakecheri" width={640} height={410} loading="lazy" decoding="async" />
+            </picture>
             <div className="sce-cmp-before">
-              <div>
-                <span className="sce-tag sce-tag-sim">Exemplo ilustrativo · simulação</span>
-                <h3>Seu negócio</h3>
-                <p>Nome, telefone e localização. O visitante precisa caçar o resto para decidir.</p>
-              </div>
+              <picture>
+                <source media="(max-width: 820px)" srcSet={root+"presenca-basica-mobile.svg"} />
+                <img src={root+"presenca-basica-desktop.svg"} alt="Exemplo ilustrativo · simulação de um perfil básico, não um antes histórico" width={1060} height={662} loading="lazy" decoding="async" />
+              </picture>
             </div>
+            <span className="sce-cmp-divider" aria-hidden="true" />
             <span className="sce-cmp-label sce-cmp-label-l">PRESENÇA BÁSICA · SIMULAÇÃO</span>
             <span className="sce-cmp-label sce-cmp-label-r">PROJETO REAL · OLD SCHOOL BAKECHERI</span>
             <label className="sce-sr-only" htmlFor="sce-reveal">Comparar presença básica e site profissional: {reveal}%</label>
@@ -457,13 +501,29 @@ export function SiteCreationShowcase() {
         <p className="sce-kicker">EDITORIAL · LEITURA HONESTA</p>
         <h2 id="sce-ed-title">Entenda antes de <em>contratar.</em></h2>
         <div className="sce-ed-grid">
-          <a className="sce-ed" href="/servicos/presenca-digital"><span className="sce-tag">Guia</span><h3>Site, rede social ou os dois?</h3><p>O que cada um faz de verdade pelo negócio local — e quando um só não basta.</p></a>
-          <a className="sce-ed" href="#guia-seo-tecnico-para-sites-novos-checklist"><span className="sce-tag">Guia</span><h3>Ser encontrado na sua cidade</h3><p>Busca, mapa e página clara: o básico bem feito, sem promessa de primeiro lugar.</p></a>
-          <a className="sce-ed" href="#guia-quanto-custa-criar-um-site-profissional"><span className="sce-tag">Transparência</span><h3>Quanto custa um site, afinal?</h3><p>Mensal, anual, avulso ou autônomo: o que muda de verdade entre as modalidades.</p></a>
+          <a className="sce-ed" href="/servicos/presenca-digital" data-sce-motion="left"><img className="sce-guide-cover" src={root+"guia-presenca.svg"} alt="" width={640} height={400} loading="lazy" decoding="async" /><span className="sce-tag">Guia</span><h3>Site, rede social ou os dois?</h3><p>O que cada um faz de verdade pelo negócio local — e quando um só não basta.</p></a>
+          <a className="sce-ed" href="#guia-seo-tecnico-para-sites-novos-checklist" data-sce-motion="rise"><img className="sce-guide-cover" src={root+"guia-busca-local.svg"} alt="" width={640} height={400} loading="lazy" decoding="async" /><span className="sce-tag">Guia</span><h3>Ser encontrado na sua cidade</h3><p>Busca, mapa e página clara: o básico bem feito, sem promessa de primeiro lugar.</p></a>
+          <a className="sce-ed" href="#guia-quanto-custa-criar-um-site-profissional" data-sce-motion="right"><img className="sce-guide-cover" src={root+"guia-modalidades.svg"} alt="" width={640} height={400} loading="lazy" decoding="async" /><span className="sce-tag">Transparência</span><h3>Quanto custa um site, afinal?</h3><p>Mensal, anual, avulso ou autônomo: o que muda de verdade entre as modalidades.</p></a>
         </div>
         <p className="sce-works-note">Modalidades distintas: <a href="/site-profissional">mensal R$ 99,99/mês</a> · <a href="/site-90-por-ano">anual R$ 90/ano</a> · avulso com escopo no diagnóstico · criação autônoma no diagnóstico.</p>
       </section>
 
+      <section className="sce-container sce-network" aria-labelledby="sce-network-title">
+        <p className="sce-kicker">UM CAMINHO PARA CADA OBJETIVO</p>
+        <h2 id="sce-network-title">Seu site é o ponto de partida. <em>Conecte o restante.</em></h2>
+        <p className="sce-lead">Conheça as soluções complementares e veja como cada uma participa da jornada de um cliente, da descoberta até o atendimento.</p>
+        <div className="sce-network-grid">
+          {[
+            {n:"01",title:"Ser encontrado",intro:"Organize a presença na busca e os anúncios.",links:[["SEO e busca orgânica","/servicos/seo"],["Marketing digital","/servicos/marketing-digital"],["Tráfego pago","/servicos/trafego-pago"]]},
+            {n:"02",title:"Vender online",intro:"Apresente produtos ou capte contatos no contexto certo.",links:[["Landing pages","/servicos/landing-pages"],["Loja virtual","/servicos/loja-virtual"],["Catálogo digital","/servicos/catalogo-digital"]]},
+            {n:"03",title:"Atender melhor",intro:"Conecte os canais e organize solicitações.",links:[["Automação com IA","/servicos/automacao-com-ia"],["Chatbot WhatsApp","/servicos/chatbot-whatsapp"],["Sistemas web","/servicos/sistemas-web"]]},
+            {n:"04",title:"Valorizar a marca",intro:"Construa uma presença coerente com seu trabalho.",links:[["Identidade visual","/servicos/identidade-visual"],["Gestão de redes sociais","/servicos/gestao-redes-sociais"],["Portfólios reais","/portfolio"]]},
+          ].map((group,i) => <article className="sce-network-card" key={group.n} data-sce-motion="rise" style={{"--sce-delay": `${i*60}ms`} as CSSProperties}>
+            <span aria-hidden="true" className="sce-network-number">{group.n}</span><h3>{group.title}</h3><p>{group.intro}</p>
+            <ul>{group.links.map(([label,href])=><li key={href}><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          </article>)}
+        </div>
+      </section>
       <SiteCreationFunnel />
 
       <section className="sce-final" aria-labelledby="sce-final-title">

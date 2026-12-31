@@ -104,3 +104,13 @@ test("R3 ficha nativa mantém navegação e abertura independente da prévia",()
  expect(view).toContain("aria-haspopup=\"dialog\"");
  expect(view).not.toContain("<iframe");
 });
+
+test("R3 capas, comparador e teia editorial possuem fonte real e fallback honesto",()=>{
+  for(const f of ["presenca-basica-desktop.svg","presenca-basica-mobile.svg","guia-presenca.svg","guia-busca-local.svg","guia-modalidades.svg","gosto-de-verao-390.webp","gosto-de-verao-640.webp","gosto-de-verao-1060.webp"]) expect(existsSync("public/images/site-profissional/editorial/"+f)).toBe(true);
+  expect(view).toContain("simulação de um perfil básico, não um antes histórico");
+  expect(view).toContain("sce-cmp-divider");
+  expect(view).toContain('className="sce-container sce-network"');
+  expect(view).toContain("stage.dataset.sceMotionReady");
+  expect(view).toContain('media.addEventListener("change", setup)');
+  expect(css).toContain("prefers-reduced-motion:no-preference");
+});
