@@ -5,17 +5,24 @@ const route = readFileSync("src/routes/servicos.$slug.tsx", "utf8");
 const view = readFileSync("src/components/site/SiteCreationExperience.tsx", "utf8");
 const css = readFileSync("src/components/site/site-creation-experience.css", "utf8");
 
-test("fidelidade A é exclusiva da criação de sites e mantém a rota transacional", () => {
+test("fidelidade A editorial é exclusiva da criação de sites; demais serviços preservam compra direta", () => {
   expect(route).toContain('const isSiteCreation = slug === "criacao-de-sites";');
   expect(route).toContain("{isSiteCreation && <SiteCreationShowcase />}");
   expect(route).toContain("title={data.h1}");
-  expect(route).toContain("priceLabel={priceLabel}");
+  expect(route).toContain("<SiteCreationExperience title={data.h1} />");
+  expect(route).toContain(") : isProduct ? (");
+  expect(route).not.toContain('"contratar-site"');
+  expect(route).toContain('const showDirectOffer = params.slug !== "criacao-de-sites";');
+  expect(route).toContain('showDirectOffer && typeof loaderData.price === "number"');
   expect(route).toContain("<ServicePurchasePanel");
   expect(route).toContain("<ProductActionGate");
   expect(route).toContain("<ServiceKnowledge serviceSlug={slug}");
   expect(route).toContain("const url = absUrl(");
   expect(view).not.toMatch(/wa\.me|api\.whatsapp|tel:|<form|<iframe/);
-  expect(view).toContain('href="#contratar-site"');
+  expect(view).not.toContain('className="sce-offer"');
+  expect(view).not.toContain('Contrato avulso · escopo fechado');
+  expect(view).not.toContain('href="#contratar-site"');
+  expect(view).toContain('href="#sce-necessidade"');
 });
 
 test("experiência A inteira: recomendador, famílias, vitrine, comparador, assinaturas, editorial, FAQ e CTA final", () => {
@@ -70,7 +77,8 @@ test("teclado, foco e movimento reduzido preservados", () => {
   expect(css).toContain("--sce-paper:#f4efe4");
 });
 
-test("descrição integral do catálogo permanece na contratação", () => {
+test("descrição integral do catálogo permanece disponível aos demais detalhes de serviço", () => {
   expect(route).toContain('<p className="text-base text-muted-foreground leading-relaxed">{data.description}</p>');
   expect(view).not.toContain("{description}");
+  expect(route).toContain("isProduct && !isSiteCreation");
 });

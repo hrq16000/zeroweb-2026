@@ -96,6 +96,8 @@ export const Route = createFileRoute("/servicos/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Serviço · 0WEB" }] };
     const url = absUrl(`/servicos/${params.slug}`);
+    // Página editorial aprovada: oferta avulsa continua no catálogo, não nesta apresentação.
+    const showDirectOffer = params.slug !== "criacao-de-sites";
     const knowledgePosts = posts.filter((post) => post.relatedServiceSlug === params.slug);
     // Crawlers não resolvem `data:` nem caminhos relativos: só publicamos
     // uma imagem social absoluta, senão caímos no share padrão da 0WEB.
@@ -132,14 +134,14 @@ export const Route = createFileRoute("/servicos/$slug")({
         ...(loaderData.imageUrl ? { image: loaderData.imageUrl } : {}),
         areaServed: { "@type": "Country", name: "BR" },
         provider: { "@id": `${ORIGIN}/#org` },
-        ...(typeof loaderData.price === "number" && loaderData.price > 0
+        ...(showDirectOffer && typeof loaderData.price === "number" && loaderData.price > 0
           ? { offers: buildSingleOffer(loaderData.price, url) }
           : {}),
       },
       // Product/Offer só para itens realmente transacionais (preço > 0).
       // Sem AggregateRating: não há avaliações reais cadastradas e schema
       // de nota inventada viola as diretrizes do Google.
-      ...(typeof loaderData.price === "number" && loaderData.price > 0
+      ...(showDirectOffer && typeof loaderData.price === "number" && loaderData.price > 0
         ? [{
             "@type": "Product",
             "@id": `${url}#product`,
@@ -175,8 +177,16 @@ export const Route = createFileRoute("/servicos/$slug")({
     // Blocos JSON-LD adicionais editáveis pelo painel (aba SEO).
     // Normaliza qualquer Offer presente para garantir priceValidUntil + seller.
     const rawExtra = Array.isArray(loaderData.schemaJsonLd) ? loaderData.schemaJsonLd : [];
-    const extraGraph = rawExtra.map((node: Record<string, unknown>) => {
+    const extraGraph = rawExtra.filter((node: Record<string, unknown>) => {
+      if (showDirectOffer || !node || typeof node !== "object") return true;
+      const kinds = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+      return !kinds.some(kind => kind === "Product" || kind === "Offer" || kind === "AggregateOffer");
+    }).map((node: Record<string, unknown>) => {
       if (!node || typeof node !== "object") return node;
+      if (!showDirectOffer && "offers" in node) {
+        const { offers: _hiddenOffer, ...editorialNode } = node;
+        return editorialNode;
+      }
       const offers = (node as { offers?: unknown }).offers;
       if (Array.isArray(offers)) {
         return { ...node, offers: offers.map((o) => withOfferDefaults(o as OfferLike, url)) };
@@ -340,12 +350,11 @@ function ServicePage() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
       <main className="pt-6">
-        {isSiteCreation && (
-          <SiteCreationExperience title={data.h1} priceLabel={priceLabel} pricePeriod={data.pricePeriod} deliveryDays={data.deliveryDays} />
-        )}
-        {isProduct ? (
+        {isSiteCreation ? (
+          <SiteCreationExperience title={data.h1} />
+        ) : isProduct ? (
           // Layout de detalhe comercial: galeria à esquerda, informações do serviço à direita.
-          <section id={isSiteCreation ? "contratar-site" : undefined} className="py-10 lg:py-14 scroll-mt-28">
+          <section className="py-10 lg:py-14 scroll-mt-28">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold mb-2">{data.category}</p>
               <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-8 lg:gap-12 items-start">
@@ -353,11 +362,7 @@ function ServicePage() {
                   <ProductGallery key={slug} images={shopImages} productName={data.name} slug={slug} category={data.category} />
                 </div>
                 <aside className="space-y-5 lg:sticky lg:top-24">
-                  {isSiteCreation ? (
-                    <h2 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">{data.name}: escopo e contratação</h2>
-                  ) : (
-                    <h1 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">{data.h1}</h1>
-                  )}
+                  <h1 className="text-3xl lg:text-4xl font-bold tracking-tight leading-tight">{data.h1}</h1>
                   <p className="text-base text-muted-foreground leading-relaxed">{data.description}</p>
 
                   <div className="flex flex-wrap gap-2">
@@ -419,17 +424,13 @@ function ServicePage() {
             </div>
           </section>
         ) : (
-          <section id={isSiteCreation ? "contratar-site" : undefined} className="py-16 bg-hero scroll-mt-28">
+          <section className="py-16 bg-hero scroll-mt-28">
             <div className="mx-auto max-w-5xl px-5 lg:px-8 text-center">
               <p className="text-xs uppercase tracking-wider text-primary font-semibold">{data.category}</p>
-              {isSiteCreation ? (
-                <h2 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">{data.name}: escopo e contratação</h2>
-              ) : (
-                <h1 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">
-                  {data.h1.split(" ").slice(0, -2).join(" ")}{" "}
-                  <span className="text-gradient">{data.h1.split(" ").slice(-2).join(" ")}</span>
-                </h1>
-              )}
+              <h1 className="mt-3 text-4xl lg:text-6xl font-bold tracking-tight">
+                {data.h1.split(" ").slice(0, -2).join(" ")}{" "}
+                <span className="text-gradient">{data.h1.split(" ").slice(-2).join(" ")}</span>
+              </h1>
               <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">{data.description}</p>
 
               {(priceLabel || data.deliveryDays) && (
@@ -498,7 +499,7 @@ function ServicePage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-primary">Clareza comercial</p>
                 <h2 id="service-scope-title" className="mt-2 text-xl font-bold">Escopo e contratação</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{isProduct ? COMMERCIAL_SCOPE_RULE : COMMERCIAL_APPROVAL_RULE}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{isProduct && !isSiteCreation ? COMMERCIAL_SCOPE_RULE : COMMERCIAL_APPROVAL_RULE}</p>
               </div>
               <div className="rounded-2xl bg-muted/40 p-4">
                 <p className="flex items-center gap-2 font-semibold text-sm"><CheckCircle2 className="size-4 text-primary" /> Pontos a confirmar</p>
@@ -566,7 +567,7 @@ function ServicePage() {
         )}
 
 
-        {!isProduct && data.gallery.length > 0 && (
+        {!isSiteCreation && !isProduct && data.gallery.length > 0 && (
           <section className="py-16">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <h2 className="text-2xl lg:text-3xl font-bold mb-6">Galeria</h2>
@@ -730,7 +731,7 @@ function ServicePage() {
               </aside>
             ) : null}
             <div className="mt-10 flex justify-center">
-              {isProduct ? (
+              {isProduct && !isSiteCreation ? (
                 <ProductActionGate
                   product={{
                     slug,
@@ -755,7 +756,7 @@ function ServicePage() {
                   serviceSlug={slug}
                   funnels={funnels}
                   location="detail"
-                  label={data.ctaLabel}
+                  label={isSiteCreation ? "Solicitar diagnóstico" : data.ctaLabel}
                 />
               )}
             </div>
