@@ -10,3 +10,10 @@ Base 09afe779be10bf77cb1e8437c40a49b63102ff4b. Auditoria visual em produção, d
 
 ## R4.2 — acabamento de assinatura (pendente)
 Experiências específicas: gramado com volume e corte/recomposição, desmontagem com geometria técnica, hospedagem com fotografia ilustrativa e iluminação dia/noite; vitrine com detalhes de projetos e prévia sem perda de contexto. Campanella deve preservar identidade e Brendi, sem carrinho, com fatias em profundidade. Advocacia editorial autoral; Comércios: unificar tour e bloco genérico, validar claims de infraestrutura. SEO: aprofundar exemplos local/long-tail/IA em cenas e conteúdo verificável. Não inventar dados ou resultados; motion contextual progressivo, fallback e reduced motion. Trabalhar em rodadas isoladas; não marcar completo sem capturas e gestos reais.
+
+
+## R4.1.1 — desempenho sem reduzir a experiência
+O gate do shard 0 no HEAD 30aa9f7 registrou Criação 0,89/0,89, LCP 1,64s; Automação 0,89/0,86, LCP 1,55–1,75s e CLS até 0,13, com render delay dominante. Não baixar critérios nem modificar arquivos de marca. A candidata focal adia recomendações abaixo da dobra até aproximação da leitura (IntersectionObserver); duas rotas passam a usar cópias locais licenciadas Inter/Space Grotesk, pré-carregadas e sem troca tardia (opcional), estritamente no main, com licenças preservadas e arquivo histórico intacto; textura SVG por filtro substituída por pontilhado CSS leve. Medir novamente para confirmar efeito, não prometer score.
+
+### Conciliação Muse #786
+#785 e #787 já publicam Criação e SEO; #786 permanece como referência docs-only. Próximas: Loja Virtual e Automação com IA, depois demais serviços, uma personalidade por página, teia e funis dedicados; sem alteração de ofertas ou checkout real. Validar sitemap e slug existente do SaaS, sem indexar páginas rasas.

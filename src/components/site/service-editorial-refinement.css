@@ -44,3 +44,10 @@
 @media (max-width: 640px) {
   .service-editorial-anchor [id] { scroll-margin-top: 4.75rem; }
 }
+
+/* R4.1: preserve font families in two audited details, but use local licensed
+   copies and avoid a late font swap. Institutional header/footer not affected. */
+@font-face{font-family:"0WEB Detail Inter";font-style:normal;font-weight:400 700;font-display:optional;src:url("/fonts/service-detail/inter.woff2") format("woff2")}
+@font-face{font-family:"0WEB Detail Space";font-style:normal;font-weight:500 700;font-display:optional;src:url("/fonts/service-detail/space-grotesk.woff2") format("woff2")}
+.service-font-local{font-family:"0WEB Detail Inter",system-ui,sans-serif}
+.service-font-local :is(h1,h2,h3,h4){font-family:"0WEB Detail Space","0WEB Detail Inter",system-ui,sans-serif}

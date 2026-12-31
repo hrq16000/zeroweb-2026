@@ -1,6 +1,6 @@
 /* Fidelidade R1 à Proposta A aprovada — estilos isolados (prefixo sce-). */
 .sce-hero,.sce-showcase{--sce-ink:#04101d;--sce-ink2:#071a2c;--sce-paper:#f4efe4;--sce-cyan:#19d3ff;--sce-cyan2:#0077ff;--sce-amber:#ffb02e;--sce-coral:#ff5c39;--sce-line:rgba(244,239,228,.16);--sce-muted:#a9bccb;--sce-radius:22px;--sce-serif:Georgia,"Times New Roman",serif;background:var(--sce-ink);color:var(--sce-paper);overflow:hidden;position:relative}
-.sce-hero::before,.sce-showcase::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.sce-hero::before,.sce-showcase::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:radial-gradient(circle at 2px 2px,#fff 0 .5px,transparent .8px),radial-gradient(circle at 4px 7px,#fff 0 .45px,transparent .8px);background-size:11px 13px,17px 19px}
 .sce-hero :focus-visible,.sce-showcase :focus-visible{outline:3px solid var(--sce-amber);outline-offset:3px;border-radius:6px}
 .sce-container{width:min(100% - 3rem,1280px);margin-inline:auto;position:relative}
 .sce-showcase>section{padding-block:clamp(3.5rem,8vw,7rem)}

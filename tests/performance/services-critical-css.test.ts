@@ -45,3 +45,18 @@ test("social hero reserves two CTA columns on mobile during the font swap", () =
   expect(socialRoute).toContain('px-2 sm:px-6 py-3.5 text-center');
   expect(socialRoute).toContain('Escolher plano <ArrowRight className="w-4 h-4 shrink-0"');
 });
+
+
+test("two audited service details preload local licensed typography; header outside main scope",()=>{
+  const detail=readFileSync("src/routes/servicos.$slug.tsx","utf8");
+  const refinement=readFileSync("src/components/site/service-editorial-refinement.css","utf8");
+  const editorial=readFileSync("src/components/site/site-creation-experience.css","utf8");
+  expect(detail).toContain('"/fonts/service-detail/inter.woff2"');
+  expect(detail).toContain('"/fonts/service-detail/space-grotesk.woff2"');
+  expect(detail).toContain('service-font-local');
+  expect(refinement).toContain('font-display:optional');
+  expect(refinement).toContain(".service-font-local :is(h1,h2,h3,h4)");
+  expect(detail).toContain("if (!relatedReady) return;");
+  expect(detail).toContain("[slug, relatedReady]");
+  expect(editorial).not.toContain("feTurbulence");
+});
