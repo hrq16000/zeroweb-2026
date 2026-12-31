@@ -1,5 +1,37 @@
 [
   {
+    "slug": "campanella-pizzaria",
+    "clientKey": "campanella-pizzaria",
+    "title": "Campanella Disk Pizzas",
+    "segment": "restaurantes",
+    "subsegments": [
+      "pizzaria",
+      "delivery",
+      "calzones"
+    ],
+    "projectType": "landing",
+    "status": "draft",
+    "live": false,
+    "indexable": false,
+    "city": "São José dos Pinhais",
+    "state": "PR",
+    "tags": [
+      "Campanella",
+      "pizzaria",
+      "pizza delivery",
+      "calzone",
+      "Centro",
+      "São José dos Pinhais"
+    ],
+    "subtitle": "Pizzaria no Centro de São José dos Pinhais",
+    "location": "Rua Joaquim Nabuco, 1840 · Centro · São José dos Pinhais — PR",
+    "badge": "Projeto autoral 0WEB",
+    "image": "/images/campanella-pizzaria/card.webp",
+    "fallbackImage": "/images/campanella-pizzaria/social.jpg",
+    "metrics": "Experiência interativa · cardápio oficial",
+    "summary": "Apresentação autoral da Campanella Disk Pizzas em São José dos Pinhais, com história, tamanhos de pizza interativos, avaliações públicas, endereço e acesso ao cardápio oficial na Brendi, sem e-commerce próprio."
+  },
+  {
     "slug": "alarmam",
     "clientKey": "alarmam",
     "title": "ALARMAM Monitoramento",
