@@ -46,6 +46,7 @@ try {
   assert.equal(await content.locator(".cp-cut-lines line").count(),4);
   assert.equal(await content.locator(".cp-number").innerText(),"4");
   await content.locator(".cp-wheel-stage").scrollIntoViewIfNeeded();
+  if(width===390) assert(Number.parseFloat(await content.locator(".cp-size-options button").last().evaluate(el=>getComputedStyle(el).paddingInlineEnd))>=58,"contagem de fatias protegida do controle flutuante");
   await page.screenshot({path:"artifacts/campanella-r1/roda-"+width+".png",animations:"disabled"});
   await content.locator(".cp-faq details summary").first().click();
   assert(await content.locator(".cp-faq details").first().evaluate(el=>el.open));

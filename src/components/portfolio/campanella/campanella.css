@@ -23,3 +23,6 @@
 .cp-share-strip dialog{color:#241912}
 .cp-share-strip dialog button{color:#241912}
 @media(max-width:620px){.cp-nav{position:sticky;top:0;z-index:20}.cp-page section[id]{scroll-margin-top:84px}.cp-share-strip{padding:13px 20px;justify-content:flex-start}.cp-end{padding-bottom:30px}}
+
+/* Keep the slice count clear of the universal floating back-to-top control. */
+@media(max-width:620px){.cp-size-options button{padding-inline-end:58px}}

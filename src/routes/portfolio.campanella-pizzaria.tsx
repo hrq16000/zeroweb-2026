@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PortfolioShareButton } from "@/components/site/PortfolioShareButton";
 import { PortfolioStandardShell } from "@/components/portfolio/PortfolioStandardShell";
-import { CampanellaPage, CAMPANELLA_FAQ, CAMPANELLA_MENU, CAMPANELLA_MAP } from "@/components/portfolio/campanella/CampanellaPage";
+import { CampanellaPage } from "@/components/portfolio/campanella/CampanellaPage";
+import { CAMPANELLA_FAQ, CAMPANELLA_MENU, CAMPANELLA_MAP } from "@/components/portfolio/campanella/campanella-content";
 import { breadcrumbNode, graph, organizationNode } from "@/lib/portfolio-seo";
 const slug = "campanella-pizzaria";
 const name = "Campanella Disk Pizzas";

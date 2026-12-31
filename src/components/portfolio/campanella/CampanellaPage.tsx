@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./campanella.css";
 
-export const CAMPANELLA_MENU = "https://pedido.brendi.com.br/campanella-centro?utm_source=brendi&v=PECAPELOLINK";
-export const CAMPANELLA_MAP = "https://www.google.com/maps/search/?api=1&query=Campanella+Disk+Pizzas+Rua+Joaquim+Nabuco+1840+S%C3%A3o+Jos%C3%A9+dos+Pinhais";
+import { CAMPANELLA_MENU, CAMPANELLA_MAP, CAMPANELLA_FAQ } from "./campanella-content";
 const REVIEWS = "https://www.tripadvisor.com.br/Restaurant_Review-g303455-d4531083-Reviews-Campanella_Pizzas-Sao_Jose_Dos_Pinhais_State_of_Parana.html";
 const REVIEW_GURU = "https://restaurantguru.com.br/Campanella-Pizzas-Sao-Jose-dos-Pinhais";
 const ASSET = "/images/campanella-pizzaria/";
@@ -12,14 +11,6 @@ const SIZES = [
   { label: "Grande", slices: 8, flavors: "1, 2 ou 3", scale: .82, note: "Uma boa razão para reunir a mesa." },
   { label: "Big", slices: 12, flavors: "1, 2 ou 3", scale: .92, note: "Para dividir com quem chegou junto." },
   { label: "Master", slices: 16, flavors: "1, 2, 3 ou 4", scale: 1, note: "A noite inteira cabe nessa conversa." },
-] as const;
-export const CAMPANELLA_FAQ = [
-  { question: "Onde fica a Pizzaria Campanella em São José dos Pinhais?", answer: "A Campanella fica na Rua Joaquim Nabuco, 1840, Centro, São José dos Pinhais – PR, CEP 83040-210. O mapa abre a localização pelo endereço." },
-  { question: "Como pedir pizza delivery no Centro de São José dos Pinhais?", answer: "Acesse o cardápio oficial da Campanella na Brendi para conferir sabores, tamanhos, disponibilidade, entrega ou retirada e valores atuais. O pedido é feito exclusivamente no canal oficial." },
-  { question: "Quais tamanhos de pizza a Campanella tem?", answer: "O cardápio público lista pequena (4 pedaços), média (6), grande (8), Big (12) e Master (16); as combinações variam por item. Consulte os detalhes e os sabores no cardápio oficial." },
-  { question: "A Campanella também tem calzone?", answer: "Sim. O cardápio oficial lista calzones pequenos e grandes, incluindo combinações de queijos e frango com catupiry; consulte as opções disponíveis na Brendi." },
-  { question: "Qual é o horário de atendimento?", answer: "Segundo o panfleto informado, de segunda a sábado das 18h à meia-noite; domingo das 18h às 23h. Verifique o horário e feriados diretamente no canal oficial antes de pedir." },
-  { question: "Há promoções e combos?", answer: "A Campanella divulga promoções no material comercial e no cardápio digital. Valores, condições, dias e taxa de entrega podem variar; confirme tudo no pedido oficial. Esta apresentação não processa pagamentos." },
 ] as const;
 
 function MenuLink({ className = "", label = "Ver cardápio oficial" }: {className?:string; label?:string}) {
