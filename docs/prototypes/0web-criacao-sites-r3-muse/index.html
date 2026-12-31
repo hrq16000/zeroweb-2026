@@ -1,0 +1,276 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0WEB — Criação de sites · Evolução R3 (protótipo)</title>
+<meta name="description" content="Protótipo R3 da evolução da página de criação de sites da 0WEB, preservando a Proposta A aprovada.">
+<style>
+:root{--ink:#071426;--navy:#0a1f3d;--cyan:#19c8f5;--lime:#b7f04a;--paper:#f4f1e8;--mut:#5a6b80;--card:#fff;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:.98;margin:0}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{width:min(1240px,92vw);margin:auto}
+header{position:sticky;top:0;z-index:40;background:rgba(7,20,38,.92);backdrop-filter:blur(10px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;padding:14px 0}header img{height:34px;width:auto;filter:brightness(0) invert(1)}
+header nav{display:flex;gap:22px;margin-left:auto;font-size:14px}header nav a{text-decoration:none;opacity:.85}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#10240a;font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:transform .25s}
+.cta:hover{transform:translateY(-2px) rotate(-.5deg)}.cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#14507e,transparent),linear-gradient(160deg,#071426,#0a2a52 70%);color:#fff;padding:64px 0 0;overflow:hidden}
+.eyebrow{letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase}
+.hero h1{font-size:clamp(44px,7.4vw,96px);max-width:9.5ch;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{max-width:52ch;color:#cfe2f2;font-size:18px;line-height:1.55}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.stage{position:relative;min-height:420px}
+.shot{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px #0009;will-change:transform}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.a{width:78%;aspect-ratio:16/10;right:0;top:10px;transform:rotate(2deg)}
+.shot.b{width:34%;aspect-ratio:9/17;left:0;bottom:0;transform:rotate(-4deg);border:6px solid #0d2038}
+.badge{position:absolute;right:6%;bottom:8%;background:var(--lime);color:#10240a;font-weight:900;padding:10px 16px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 14px 30px #0007}
+.marquee{margin-top:56px;border-top:1px solid #ffffff2a;padding:16px 0;overflow:hidden;white-space:nowrap;font-family:"Space Grotesk";font-weight:700;letter-spacing:.06em}
+.marquee span{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0;overflow:hidden}.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px);margin:12px 0}.sec-head p{color:var(--mut);font-size:17px;line-height:1.6}
+/* motion: visible by default; JS adds .armed then .in */
+.rv{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s}
+.armed .rv{opacity:0;transform:translateY(46px)}
+.armed .rv.in{opacity:1;transform:none}
+.armed .rv.mask{clip-path:inset(0 0 100% 0);transform:none;transition:clip-path 1.1s cubic-bezier(.16,1,.3,1)}
+.armed .rv.mask.in{clip-path:inset(0 0 0 0)}
+.armed .rv.from-l{transform:translateX(-60px) rotate(-1.5deg)}.armed .rv.from-r{transform:translateX(60px) rotate(1.5deg)}
+.armed .rv.from-l.in,.armed .rv.from-r.in{transform:none}
+/* recomendador */
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pains{display:grid;gap:14px}
+.pain{text-align:left;background:var(--card);border:2px solid #e3ddcf;border-radius:var(--r);padding:22px;font-size:18px;font-weight:700;cursor:pointer;transition:.25s}
+.pain small{display:block;font-weight:500;color:var(--mut);margin-top:6px;font-size:14px}
+.pain[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateX(8px)}
+.pain[aria-pressed="true"] small{color:#bcd4ea}
+.rec-out{background:linear-gradient(150deg,#0a2a52,#071426);color:#fff;border-radius:28px;padding:36px;position:relative;overflow:hidden}
+.rec-out h3{font-size:32px;margin:10px 0}.rec-out ul{line-height:2;color:#cfe2f2;padding-left:20px}
+/* famílias */
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fam article{background:var(--card);border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;transition:transform .35s}
+.fam article:hover{transform:translateY(-8px) rotate(-.6deg)}
+.fam .num{font-family:"Space Grotesk";font-size:44px;color:var(--cyan)}
+.fam h3{font-size:24px;margin:14px 0 10px}.fam p{color:var(--mut);line-height:1.55;flex:1}
+/* vitrine */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.device{margin-left:auto;display:flex;gap:6px}.device .chip{border-color:#c9c2ae}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.proj{grid-column:span 4;background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;border:0;text-align:left;padding:0;transition:transform .35s;box-shadow:0 10px 30px #07142614}
+.proj:nth-child(1){grid-column:span 7}.proj:nth-child(2){grid-column:span 5}
+.proj:hover{transform:translateY(-6px)}
+.proj .ph{aspect-ratio:16/10;overflow:hidden;background:#0a2a52}.proj .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.proj:hover .ph img{transform:scale(1.05)}
+body.mobile-view .proj .ph img{object-fit:contain;background:#071426}
+.typo{height:100%;display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-size:34px;font-weight:700;text-align:center;padding:20px;background:linear-gradient(140deg,#123c6e,#19c8f5)}
+.proj .meta{padding:18px 20px}.proj h3{font-size:21px}.proj p{color:var(--mut);margin:6px 0 0}
+.live{color:#2c7a12;font-weight:800;font-size:12px;letter-spacing:.14em}
+/* comparador */
+.cmp{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/8;background:#0a2a52;--pos:50%}
+.cmp .side{position:absolute;inset:0}.cmp .side img{width:100%;height:100%;object-fit:cover}
+.cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);background:#e8e2d2;display:grid;place-items:center}
+.sim{background:#fff;border:2px dashed #b7ad92;border-radius:16px;padding:28px;text-align:center;color:#6b6250;max-width:340px}
+.cmp .tag{position:absolute;top:18px;z-index:3;background:#071426;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.1em}
+.cmp .tag.l{left:18px}.cmp .tag.r{right:18px;background:var(--lime);color:#10240a}
+.cmp input{position:absolute;inset:auto 0 22px 0;width:92%;margin:auto;z-index:4;accent-color:var(--lime);height:28px}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;background:var(--lime);z-index:2}
+/* guias */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.guide{border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cover{aspect-ratio:4/3;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.cover h3{font-size:28px}.cover small{letter-spacing:.2em;font-weight:800}
+.c1{background:radial-gradient(400px 260px at 80% 0,#19c8f5,transparent),linear-gradient(150deg,#071426,#14507e)}
+.c2{background:repeating-linear-gradient(45deg,#0d3b2e 0 26px,#0a2f24 26px 52px)}
+.c3{background:conic-gradient(from 210deg at 70% 20%,#b7f04a,#19c8f5,#0a2a52,#b7f04a)}
+.guide p{padding:20px;color:var(--mut);line-height:1.55;margin:0}
+/* funil */
+.funnel{background:linear-gradient(160deg,#071426,#0a2a52);color:#fff;border-radius:32px;padding:44px}
+.steps{display:flex;gap:8px;margin:24px 0}.steps i{flex:1;height:6px;border-radius:99px;background:#ffffff2e}.steps i.on{background:var(--lime)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.opt{background:#ffffff12;color:#fff;border:1.5px solid #ffffff33;border-radius:16px;padding:18px;font-weight:700;cursor:pointer;text-align:left}
+.opt[aria-pressed="true"]{background:var(--lime);color:#10240a;border-color:var(--lime)}
+.funnel input[type=text],.funnel input[type=tel]{width:100%;padding:16px;border-radius:14px;border:1.5px solid #ffffff33;background:#ffffff12;color:#fff;font-size:16px;margin-bottom:12px}
+.funnel .row{display:flex;gap:12px;margin-top:26px;align-items:center}
+.linkbtn{background:none;border:0;color:#bcd4ea;cursor:pointer;font-weight:700}
+.done{text-align:center;padding:30px 0}.done .big{font-size:64px}
+footer{background:#050f1f;color:#9fb6cc;padding:56px 0}footer img{height:36px;filter:brightness(0) invert(1)}
+/* modal */
+dialog{border:0;border-radius:26px;padding:0;width:min(980px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#071426cc;backdrop-filter:blur(4px)}
+.modal-in{display:grid;grid-template-columns:1.25fr .75fr}
+.modal-in .gal{background:#071426}.modal-in .gal img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.modal-in .info{padding:32px}.modal-in h3{font-size:32px;margin:8px 0}
+.rel{display:flex;gap:10px;margin-top:16px}.rel button{flex:1;border-radius:12px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#0a2a52;color:#fff;font-weight:700}
+.rel img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.x{position:sticky;top:0;float:right;margin:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;z-index:5}
+@media(max-width:1024px){.hero-grid{grid-template-columns:1fr}.stage{min-height:340px}}
+@media(max-width:900px){.hero-grid,.rec,.modal-in{grid-template-columns:1fr}.fam{grid-template-columns:1fr 1fr}.guides{grid-template-columns:1fr}
+.proj,.proj:nth-child(1),.proj:nth-child(2){grid-column:span 12}header nav{display:none}.stage{min-height:320px}.cmp{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+.armed .rv{opacity:1;transform:none;clip-path:none}}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+</style></head><body>
+<header><div class="wrap"><img src="assets/0web-logo.webp" alt="0WEB">
+<nav><a href="#necessidade">Necessidade</a><a href="#vitrine">Vitrine</a><a href="#comparador">Comparador</a><a href="#guias">Guias</a></nav>
+<a class="cta" href="#comecar">Começar pelo cadastro</a></div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Criação de sites que vendem</p>
+<h1>Seu negócio, <em>aceso</em> na cidade inteira.</h1>
+<p>Site, conteúdo, Google, campanhas e atendimento trabalhando como uma coisa só para pequenas empresas. Comece por uma solução. Amplie quando o negócio pedir.</p>
+<p style="display:flex;gap:12px;flex-wrap:wrap"><a class="cta" href="#comecar">Descobrir por onde começar</a><a class="cta ghost" href="#vitrine">Ver projetos reais</a></p></div>
+<div class="stage" aria-hidden="true">
+<div class="shot a" data-parallax="14"><img src="assets/jkl-decor-640.webp" alt=""></div>
+<div class="shot b" data-parallax="-22"><img src="assets/jkl-decor-260.webp" alt=""></div>
+<div class="badge">PROJETO REAL · NO AR</div></div>
+</div>
+<div class="marquee" aria-hidden="true"><span>SITE PROFISSIONAL ✦ CONTEÚDO E REDES ✦ GOOGLE E CAMPANHAS ✦ ATENDIMENTO E AUTOMAÇÃO ✦ SITE PROFISSIONAL ✦ CONTEÚDO E REDES ✦ GOOGLE E CAMPANHAS ✦ ATENDIMENTO E AUTOMAÇÃO ✦&nbsp;</span></div></div>
+
+<section id="necessidade"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Comece pela necessidade</p><h2>O que seu negócio precisa resolver agora?</h2></div>
+<div class="rec"><div class="pains" id="pains"></div>
+<div class="rec-out rv from-r" id="recOut" aria-live="polite"></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Ecossistema 0WEB</p><h2>Quatro famílias. Um objetivo: o próximo cliente.</h2></div>
+<div class="fam" id="fam"></div></div></section>
+
+<section id="vitrine" style="background:#ece7d8"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Vitrine viva · projetos reais</p><h2>Não acredite. Abra e navegue.</h2>
+<p>Seis projetos no ar. Filtre por ramo, alterne computador/celular e abra a ficha de cada um.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Filtrar por ramo"></div>
+<div class="grid" id="grid"></div>
+<p style="margin-top:28px"><a class="cta" href="https://0web.com.br/portfolio" target="_blank" rel="noopener">Ver catálogo completo de portfólios ↗</a></p>
+</div></section>
+
+<section id="comparador"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Comparativo honesto</p><h2>Ser encontrado é só o começo.</h2>
+<p>Arraste: à esquerda, presença básica simulada e rotulada. À direita, projeto real.</p></div>
+<div class="cmp rv mask" id="cmp">
+<div class="side"><img src="assets/old-school-bakecheri-640.webp" alt="Projeto real Old School Bakecheri"></div>
+<div class="side before"><div class="sim"><strong>Seu negócio</strong><p>Perfil básico, sem site próprio, sem caminho claro pro contato.</p><small>EXEMPLO ILUSTRATIVO</small></div></div>
+<span class="tag l">ANTES · SIMULAÇÃO</span><span class="tag r">DEPOIS · PROJETO REAL</span>
+<div class="bar"></div>
+<input type="range" min="4" max="96" value="50" aria-label="Comparar presença básica simulada e site profissional real" id="cmpRange">
+</div></div></section>
+
+<section id="guias" style="padding-top:0"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Entenda antes de contratar</p><h2>Três guias, três olhares.</h2></div>
+<div class="guides">
+<article class="guide rv from-l"><div class="cover c1"><small>GUIA 01</small><h3>Presença digital que passa confiança</h3></div><p>O que o cliente percebe nos primeiros segundos — e o que faz ele ficar ou sair.</p></article>
+<article class="guide rv"><div class="cover c2"><small>GUIA 02</small><h3>Ser encontrado na sua cidade</h3></div><p>Busca local, mapa e páginas por cidade trabalhando a favor do seu bairro.</p></article>
+<article class="guide rv from-r"><div class="cover c3"><small>GUIA 03</small><h3>Modalidades de contratação</h3></div><p>Mensal, anual e projetos sob medida são caminhos distintos. Entenda cada um.</p></article>
+</div></div></section>
+
+<section id="comecar" style="padding-top:0"><div class="wrap">
+<div class="funnel rv mask" id="funnel" aria-live="polite"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Teia de serviços</p><h2>Esta página é a mãe. As outras ganham vida dela.</h2>
+<p>Como queremos vender algo interativo se as páginas não são interativas? Cada página de serviço herda um padrão vivo daqui — com personalidade própria, nunca espelho — e linka para as vizinhas.</p></div>
+<div class="fam">
+<article class="rv"><div class="num">01</div><h3>Ser encontrado</h3><p>SEO, marketing digital, tráfego pago e Google Meu Negócio com comparador e recomendador próprios.</p><p><a href="https://0web.com.br/servicos/seo" target="_blank" rel="noopener">SEO →</a><br><a href="https://0web.com.br/servicos/marketing-digital" target="_blank" rel="noopener">Marketing digital →</a><br><a href="https://0web.com.br/servicos/trafego-pago" target="_blank" rel="noopener">Tráfego pago →</a></p></article>
+<article class="rv"><div class="num">02</div><h3>Vender online</h3><p>Landing pages e loja virtual com vitrine, ficha modal e funil em etapas.</p><p><a href="https://0web.com.br/servicos/landing-pages" target="_blank" rel="noopener">Landing pages →</a><br><a href="https://0web.com.br/servicos/loja-virtual" target="_blank" rel="noopener">Loja virtual →</a><br><a href="#vitrine">Ver a vitrine viva →</a></p></article>
+<article class="rv"><div class="num">03</div><h3>Atender sem perder</h3><p>Automação com IA e chatbot com simulador de conversa e cadastro guiado.</p><p><a href="https://0web.com.br/servicos/automacao-com-ia" target="_blank" rel="noopener">Automação com IA →</a><br><a href="https://0web.com.br/servicos/chatbot-whatsapp" target="_blank" rel="noopener">Chatbot WhatsApp →</a><br><a href="#comecar">Testar o funil →</a></p></article>
+<article class="rv"><div class="num">04</div><h3>Parecer do tamanho que é</h3><p>Identidade visual, redes sociais, vídeos e portfólio com capas editoriais próprias.</p><p><a href="https://0web.com.br/servicos/identidade-visual" target="_blank" rel="noopener">Identidade visual →</a><br><a href="https://0web.com.br/servicos/gestao-redes-sociais" target="_blank" rel="noopener">Gestão de redes →</a><br><a href="https://0web.com.br/portfolio" target="_blank" rel="noopener">Portfólios →</a></p></article>
+</div></div></section>
+<footer><div class="wrap"><img src="assets/0web-logo.webp" alt="0WEB">
+<p>Protótipo R3 — evolução da Proposta A aprovada. Sem envio real neste protótipo.</p></div></footer>
+
+<dialog id="modal" aria-labelledby="mTitle"><button class="x" id="mClose" aria-label="Fechar ficha">✕</button>
+<div class="modal-in"><div class="gal" id="mGal"></div><div class="info" id="mInfo"></div></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){document.body.classList.add('armed');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{threshold:.18});
+ $$('.rv').forEach(el=>io.observe(el));
+ addEventListener('scroll',()=>{const y=scrollY;$$('[data-parallax]').forEach(el=>{el.style.translate=`0 ${y*+el.dataset.parallax/900}px`})},{passive:true});
+}
+/* recomendador */
+const PAINS=[
+ ["Ninguém me encontra","Busca no Google e não aparece","Google e campanhas + site que a busca lê",["Página por cidade e bairro","Perfil local alinhado","Site rápido que o Google entende"]],
+ ["Pareço menor do que sou","O trabalho é bom, a imagem não mostra","Site profissional + conteúdo",["Vitrine de projetos reais","Identidade consistente","Prova visual do seu trabalho"]],
+ ["Meu perfil está parado","Rede social sem ritmo nem destino","Conteúdo e redes com destino",["Posts que levam pro site","Calendário simples e constante","Cada post com próximo passo"]],
+ ["Perco contato no caminho","Cliente chama e some sem resposta","Atendimento e automação",["Cadastro guiado em etapas","Resposta rápida e organizada","Nenhum contato perdido"]]];
+let need=0;
+function renderPains(){$('#pains').innerHTML=PAINS.map((p,i)=>`<button class="pain" aria-pressed="${i===need}" data-i="${i}">${p[0]}<small>${p[1]}</small></button>`).join('');
+ const p=PAINS[need];$('#recOut').innerHTML=`<p class="eyebrow">Recomendação</p><h3>${p[2]}</h3><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="cta" href="#comecar" data-need="${need}">Começar por aqui</a>`;
+ $$('.pain').forEach(b=>b.onclick=()=>{need=+b.dataset.i;renderPains()});}
+renderPains();
+/* famílias */
+$('#fam').innerHTML=[["Site profissional","Sua casa própria na internet, rápida e feita pra converter visita em contato."],
+["Conteúdo e redes","Presença constante que mostra o trabalho e leva a pessoa pro lugar certo."],
+["Google e campanhas","Ser encontrado por quem já está procurando, na sua cidade e no seu bairro."],
+["Atendimento e automação","Cadastro guiado e resposta organizada pra nenhum cliente se perder."]]
+.map((f,i)=>`<article class="rv" style="transition-delay:${i*90}ms"><div class="num">0${i+1}</div><h3>${f[0]}</h3><p>${f[1]}</p><a href="#comecar"><strong>Começar pela necessidade →</strong></a></article>`).join('');
+if(!reduced){const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.15});$$('#fam .rv').forEach(el=>io2.observe(el))}
+/* vitrine */
+const PROJ=[
+ {n:"JKL Decor",r:"Casa e construção",img:"assets/jkl-decor-640.webp",slug:"jkl-decor",d:"Móveis planejados em São José dos Pinhais · PR, com vitrine de ambientes e caminho direto pro orçamento."},
+ {n:"Barbearia do Guizão",r:"Beleza e serviços",img:"assets/barbearia-do-guizao-640.webp",slug:"barbearia-do-guizao",d:"Barbearia com identidade forte, serviços claros e agendamento sem fricção."},
+ {n:"Old School Bakecheri",r:"Alimentação",img:"assets/old-school-bakecheri-640.webp",slug:"old-school-bakecheri",d:"Padaria artesanal com cardápio visual e encomenda guiada."},
+ {n:"Pousada Azul Atlântica",r:"Hospedagem",img:"assets/pousada-azul-atlantica-640.webp",slug:"pousada-azul-atlantica",d:"Hospedagem com galeria, quartos e consulta de estadia em etapas."},
+ {n:"Gosto de Verão",r:"Alimentação",img:"",slug:"gosto-de-verao",d:"Projeto real no ar — abra a prévia ao vivo para navegar pela página completa."},
+ {n:"ALARMAM",r:"Segurança",img:"",slug:"alarmam",d:"Segurança eletrônica com serviços, evidência social e contato guiado."}];
+const CATS=["Todos",...new Set(PROJ.map(p=>p.r))];let cat="Todos",lastFocus=null,scrollPos=0;
+function renderFilters(){$('#filters').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')
+ +`<span class="device"><button class="chip" id="dDesk" aria-pressed="${!document.body.classList.contains('mobile-view')}">Computador</button><button class="chip" id="dMob" aria-pressed="${document.body.classList.contains('mobile-view')}">Celular</button></span>`;
+ $$('#filters [data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderFilters();renderGrid()});
+ $('#dDesk').onclick=()=>{document.body.classList.remove('mobile-view');renderFilters()};
+ $('#dMob').onclick=()=>{document.body.classList.add('mobile-view');renderFilters()};}
+function renderGrid(){const list=PROJ.filter(p=>cat==="Todos"||p.r===cat);
+ $('#grid').innerHTML=list.map(p=>{const i=PROJ.indexOf(p);return `<button class="proj" data-i="${i}" aria-haspopup="dialog">
+ <span class="ph">${p.img?`<img src="${p.img}" alt="Captura do projeto ${p.n}" loading="lazy">`:`<span class="typo">${p.n}</span>`}</span>
+ <span class="meta"><span class="live">● NO AR</span><h3>${p.n}</h3><p>${p.r} · Abrir ficha do projeto ↗</p></span></button>`}).join('');
+ $$('.proj').forEach(b=>b.onclick=()=>openModal(+b.dataset.i,b));}
+renderFilters();renderGrid();
+/* modal */
+const modal=$('#modal');
+function openModal(i,from){lastFocus=from;scrollPos=scrollY;const p=PROJ[i];
+ $('#mGal').innerHTML=p.img?`<img src="${p.img}" alt="Galeria do projeto ${p.n}">`:`<div class="typo" style="min-height:340px">${p.n}</div>`;
+ const rel=PROJ.filter((x,j)=>j!==i).slice(0,3);
+ $('#mInfo').innerHTML=`<span class="live">● PROJETO REAL · NO AR</span><h3 id="mTitle">${p.n}</h3>
+ <p style="color:var(--mut);line-height:1.6">${p.d}</p>
+ <p><strong>Ramo:</strong> ${p.r}<br><strong>Endereço:</strong> 0web.com.br/portfolio/${p.slug}</p>
+ <a class="cta" href="https://0web.com.br/portfolio/${p.slug}" target="_blank" rel="noopener">Prévia ao vivo ↗</a>
+ <h4 style="margin:26px 0 0">Projetos relacionados</h4><div class="rel">${rel.map(x=>`<button data-rel="${PROJ.indexOf(x)}">${x.img?`<img src="${x.img}" alt="">`:`<span class="typo" style="font-size:16px;aspect-ratio:16/10">${x.n}</span>`}<span style="display:block;padding:8px">${x.n}</span></button>`).join('')}</div>`;
+ $$('#mInfo [data-rel]').forEach(b=>b.onclick=()=>openModal(+b.dataset.rel,lastFocus));
+ if(!modal.open)modal.showModal();$('#mClose').focus();}
+function closeModal(){modal.close();scrollTo(0,scrollPos);if(lastFocus)lastFocus.focus()}
+$('#mClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+/* comparador */
+$('#cmpRange').addEventListener('input',e=>$('#cmp').style.setProperty('--pos',e.target.value+'%'));
+/* funil */
+const FUNNEL=[
+ {t:"Qual é a sua maior necessidade hoje?",opts:PAINS.map(p=>p[0])},
+ {t:"Qual é o ramo do seu negócio?",opts:["Alimentação","Beleza e serviços","Casa e construção","Hospedagem","Saúde","Outro ramo"]},
+ {t:"Onde você atende?",opts:["São José dos Pinhais · PR","Curitiba · PR","Outra cidade do PR","Outro estado"]},
+ {t:"Qual é a prioridade?",opts:["Ser encontrado","Passar mais confiança","Receber mais contatos","Organizar o atendimento"]}];
+let step=0,answers=[];
+function renderFunnel(){const f=$('#funnel');
+ if(step>=FUNNEL.length){f.innerHTML=`<p class="eyebrow">Última etapa</p><h2 style="font-size:38px;margin:10px 0 20px">Para onde enviamos sua amostra?</h2>
+ <div class="steps">${FUNNEL.map(()=>'<i class="on"></i>').join('')}<i class="on"></i></div>
+ <label>Seu nome<input type="text" id="fName" autocomplete="name" placeholder="Nome"></label>
+ <label>Seu WhatsApp<input type="tel" id="fWhats" autocomplete="tel" placeholder="(41) 90000-0000"></label>
+ <div class="row"><button class="linkbtn" id="fBack">← Voltar</button><button class="cta" id="fSend">Quero minha amostra</button></div>
+ <p style="color:#9fb6cc">Protótipo: nenhum dado é enviado.</p>`;
+  $('#fBack').onclick=()=>{step--;renderFunnel()};
+  $('#fSend').onclick=()=>{f.innerHTML=`<div class="done"><div class="big">✦</div><h2 style="font-size:38px">Recebido! Vamos preparar sua amostra.</h2>
+  <p style="color:#cfe2f2">${answers.join(' · ')}</p><p style="color:#9fb6cc">Demonstração do protótipo — sem envio real.</p></div>`};return}
+ const s=FUNNEL[step];
+ f.innerHTML=`<p class="eyebrow">Comece pelo cadastro · etapa ${step+1} de ${FUNNEL.length+1}</p>
+ <h2 style="font-size:38px;margin:10px 0">${s.t}</h2>
+ <div class="steps">${FUNNEL.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}<i></i></div>
+ <div class="opts">${s.opts.map((o,i)=>`<button class="opt" aria-pressed="${answers[step]===o}" data-o="${o}">${o}</button>`).join('')}</div>
+ <div class="row">${step?'<button class="linkbtn" id="fBack">← Voltar</button>':''}<span style="color:#9fb6cc">Sem texto livre: toque e avance.</span></div>`;
+ $$('#funnel .opt').forEach(b=>b.onclick=()=>{answers[step]=b.dataset.o;if(step===0)need=s.opts.indexOf(b.dataset.o),renderPains();step++;renderFunnel()});
+ const back=$('#fBack');if(back)back.onclick=()=>{step--;renderFunnel()};}
+renderFunnel();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(a){answers[0]=PAINS[+a.dataset.need][0];step=Math.max(step,1);renderFunnel()}});
+</script></body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO — Otimização para Google | 0WEB</title>
+<meta name="description" content="Especialistas otimizam seu site com SEO para gerar tráfego e leads qualificados.">
+<style>
+:root{
+  --bg:#060d1a; --bg2:#0a1628; --panel:#0e1d33; --panel2:#122640;
+  --ink:#f2f7ff; --muted:#b9cbe4; --cyan:#38e1ff; --green:#3dff9e;
+  --amber:#ffc857; --line:#274a75; --dark:#04101f;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;overflow-x:hidden}
+img{max-width:100%}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--dark);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,13,26,.94);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.04em}
+.logo img{height:38px;width:auto;display:block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;padding:.45rem .65rem;border-radius:999px;font-size:.92rem}
+nav.main a:hover,nav.main a[aria-current]{color:var(--dark);background:var(--cyan)}
+.cta{display:inline-block;background:var(--green);color:var(--dark);font-weight:800;
+  padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.cta:hover{background:var(--cyan)}
+.cta.ghost{background:transparent;color:var(--cyan);border:2px solid var(--cyan)}
+.cta.ghost:hover{background:var(--cyan);color:var(--dark)}
+
+/* hero radar */
+.hero{position:relative;padding:52px 0 44px;overflow:hidden;
+  background:radial-gradient(720px 420px at 85% 10%,rgba(56,225,255,.18),transparent 60%),
+             radial-gradient(560px 380px at 8% 90%,rgba(61,255,158,.12),transparent 60%),var(--bg2)}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(61,255,158,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(61,255,158,0)}100%{box-shadow:0 0 0 0 rgba(61,255,158,0)}}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:.5rem 0 .8rem}
+h1 .hl{color:var(--cyan)}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;margin:.4rem 0 .6rem}
+h3{margin:.2rem 0 .4rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:56ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--muted);font-size:.88rem;background:rgba(14,29,51,.7)}
+.radar-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.radar{position:relative;aspect-ratio:1;max-width:380px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,255,158,.10) 0 18%,transparent 19%),
+             repeating-radial-gradient(circle,transparent 0 46px,rgba(56,225,255,.35) 47px 48px),
+             radial-gradient(circle,#0a2a22,#061a16 75%);
+  border:2px solid rgba(61,255,158,.55);overflow:hidden}
+.radar::before,.radar::after{content:"";position:absolute;background:rgba(56,225,255,.30)}
+.radar::before{left:50%;top:0;width:1px;height:100%}
+.radar::after{top:50%;left:0;height:1px;width:100%}
+.sweep{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(61,255,158,.55),rgba(61,255,158,0) 70deg);
+  animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 14px var(--amber);animation:blink 2.6s ease-in-out infinite}
+.blip.b1{left:64%;top:28%}.blip.b2{left:30%;top:58%;animation-delay:.7s;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.blip.b3{left:52%;top:72%;animation-delay:1.3s}
+.blip.you{left:47%;top:45%;width:16px;height:16px;background:var(--green);box-shadow:0 0 18px var(--green)}
+@keyframes blink{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.radar-cap{text-align:center;color:var(--muted);font-size:.9rem;margin:12px 0 0}
+.radar-cap strong{color:var(--green)}
+
+section{padding:52px 0}
+section.alt{background:var(--bg2)}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.sub{color:var(--muted);max-width:68ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.grid{display:grid;gap:16px}
+.tag{display:inline-block;background:var(--amber);color:var(--dark);font-weight:800;font-size:.75rem;
+  letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.25rem .7rem}
+
+/* simulator */
+.sim{display:grid;gap:20px}
+.sim-form label{display:block;font-weight:700;margin:14px 0 6px}
+.sim-form input[type=text],select,input[type=tel]{
+  width:100%;padding:.8rem .9rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--dark);color:var(--ink);font-size:1rem}
+.fronts{display:grid;gap:10px;margin-top:8px}
+.front{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+.front input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.front small{display:block;color:var(--muted)}
+.front:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.serp{background:#f7f9fc;color:#17233a;border-radius:var(--radius);padding:18px;border:1px solid #cfdaea}
+.serp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #dbe4f0;padding-bottom:12px}
+.serp-q{flex:1;min-width:160px;background:#fff;border:1px solid #c4d2e4;border-radius:999px;
+  padding:.55rem 1rem;color:#33465f;overflow-wrap:anywhere}
+.serp ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.result{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:13px 15px;
+  display:flex;gap:13px;align-items:flex-start;transition:transform .55s ease,opacity .55s ease}
+.pos{flex:none;width:34px;height:34px;border-radius:50%;background:#e4ecf7;color:#1c3f6e;
+  font-weight:800;display:grid;place-items:center}
+.result .t{font-weight:700;color:#0b57d0;overflow-wrap:anywhere}
+.result .u{font-size:.85rem;color:#3f5a43;overflow-wrap:anywhere}
+.result .d{font-size:.92rem;color:#43536b}
+.result.you{border:2px solid #0a7a42;background:#eafff3}
+.result.you .pos{background:#0a7a42;color:#fff}
+.result.you .t{color:#065f34}
+.stars{color:#b26a00;letter-spacing:2px}
+.serp-note{font-size:.86rem;color:#43536b;margin-top:12px}
+.meter{height:14px;border-radius:999px;background:#dbe4f0;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#0b57d0,#0a7a42);
+  transition:width .6s ease}
+.meter-label{font-weight:700;color:#17233a;margin-top:16px}
+
+/* before/after */
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.ba-pane{padding:24px;min-height:340px}
+.ba-before{background:linear-gradient(160deg,#2a2f3a,#171b24);color:#d7dce6}
+.ba-after{position:absolute;inset:0;background:linear-gradient(160deg,#07304a,#06281c);color:var(--ink);
+  clip-path:inset(0 0 0 var(--split,50%))}
+.ba h3{font-size:1.3rem}
+.ba ul{margin:.6rem 0;padding-left:1.2rem}
+.ba li{margin:.35rem 0}
+.ba .dim{color:#aeb8c8}.ba-after .dim{color:var(--muted)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:var(--amber);transform:translateX(-50%)}
+.ba input[type=range]{width:100%;margin-top:16px;accent-color:var(--amber);height:32px}
+.ba-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+
+/* pain recommender */
+.pains{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.pain{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  padding:.7rem 1.1rem;cursor:pointer;font-size:.98rem}
+.pain:hover{border-color:var(--cyan)}
+.pain[aria-pressed=true]{background:var(--cyan);color:var(--dark);font-weight:800;border-color:var(--cyan)}
+.rec{border-left:5px solid var(--green);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;padding:18px 20px}
+.rec p{color:var(--muted);margin:.4rem 0}
+.rec a{font-weight:700}
+
+/* steps */
+.steps-head{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.dot{flex:1;min-width:52px;text-align:center;font-size:.78rem;color:var(--muted);
+  border-top:4px solid var(--line);padding-top:8px}
+.dot.on{color:var(--green);border-top-color:var(--green);font-weight:800}
+.step{display:none}
+.step.active{display:block;animation:rise .45s ease both}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.opt:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.step-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.err{color:#ffb3b3;font-weight:700;min-height:1.4em}
+.summary{background:var(--panel2);border:1px dashed var(--green);border-radius:14px;padding:16px 18px}
+.summary li{margin:.3rem 0}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text].f{width:100%;padding:.8rem .9rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--dark);color:var(--ink);font-size:1rem}
+
+/* web of links */
+.web{display:grid;gap:14px}
+.web a.card{text-decoration:none;color:var(--ink);display:block;transition:transform .3s ease,border-color .3s ease}
+.web a.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.web p{color:var(--muted);margin:.3rem 0 0}
+.web .go{color:var(--cyan);font-weight:800}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);background:var(--bg2)}
+footer .cols{display:grid;gap:20px}
+footer a{color:var(--muted)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+
+/* scroll motion: visible by default, replays on re-entry */
+.reveal.in{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+@media(min-width:760px){
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .sim{grid-template-columns:.9fr 1.1fr;align-items:start}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .web{grid-template-columns:repeat(3,1fr)}
+  .opts.c2{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1.4fr 1fr 1fr}
+  .ba-pane{padding:34px 40px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="https://0web.com.br/"><img src="https://0web.com.br/0web-logo.webp" alt="0WEB" width="120" height="38"></a>
+    <nav class="main" aria-label="Serviços">
+      <a href="https://0web.com.br/servicos/criacao-de-sites">Criação de sites</a>
+      <a href="https://0web.com.br/servicos/seo" aria-current="page">SEO</a>
+      <a href="https://0web.com.br/servicos/google-meu-negocio">Google Meu Negócio</a>
+      <a href="https://0web.com.br/servicos/marketing-digital">Marketing digital</a>
+      <a href="https://0web.com.br/servicos/trafego-pago">Tráfego pago</a>
+      <a href="https://0web.com.br/portfolio">Portfólio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Radar de busca ligado</span>
+      <h1>SEO — Otimização para <span class="hl">Google</span></h1>
+      <p class="lead">Nossos especialistas otimizam seu site com SEO para ele aparecer quando o cliente procura — gerando tráfego e leads qualificados, sem depender só de anúncio.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#simulador">Simular minha posição</a>
+        <a class="cta ghost" href="#comecar">Quero ser encontrado</a>
+      </div>
+      <ul class="chips">
+        <li>Busca local e nacional</li>
+        <li>Site rápido e rastreável</li>
+        <li>Conteúdo que responde</li>
+        <li>Presença no mapa</li>
+      </ul>
+    </div>
+    <div class="radar-box reveal" aria-hidden="true">
+      <div class="radar">
+        <div class="sweep"></div>
+        <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+        <span class="blip you"></span>
+      </div>
+      <p class="radar-cap">Cada ponto é uma busca acontecendo agora. <strong>O ponto verde é você sendo encontrado.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATOR -->
+<section id="simulador">
+  <div class="wrap">
+    <span class="kicker">Página de resultados viva</span>
+    <h2>Veja seu negócio subindo na busca</h2>
+    <p class="sub">Digite seu segmento e sua cidade e ligue as frentes de trabalho. A página de resultados ao lado reage na hora. <strong>É uma simulação ilustrativa</strong> — posições reais dependem de concorrência, histórico e execução.</p>
+
+    <div class="sim" style="margin-top:24px">
+      <form class="card sim-form reveal" id="simForm">
+        <span class="tag">Simulação</span>
+        <label for="seg">Seu segmento</label>
+        <input type="text" id="seg" value="marido de aluguel" maxlength="40" autocomplete="off">
+        <label for="cid">Sua cidade</label>
+        <input type="text" id="cid" value="São José dos Pinhais" maxlength="40" autocomplete="off">
+        <p style="font-weight:700;margin:18px 0 4px">Ligue as frentes de SEO:</p>
+        <div class="fronts">
+          <label class="front"><input type="checkbox" class="front-check" value="site">
+            <span><strong>Site rápido e bem estruturado</strong><small>Carrega rápido no celular e o Google entende cada página.</small></span></label>
+          <label class="front"><input type="checkbox" class="front-check" value="gmn">
+            <span><strong>Google Meu Negócio completo</strong><small>Perfil no mapa com categoria, área de atendimento e fotos.</small></span></label>
+          <label class="front"><input type="checkbox" class="front-check" value="conteudo">
+            <span><strong>Conteúdo que responde dúvidas</strong><small>Páginas por serviço e cidade, do jeito que o cliente pergunta.</small></span></label>
+          <label class="front"><input type="checkbox" class="front-check" value="avaliacoes">
+            <span><strong>Avaliações de clientes reais</strong><small>Reputação visível na busca, construída com atendimento de verdade.</small></span></label>
+        </div>
+      </form>
+
+      <div class="serp reveal" aria-live="polite">
+        <div class="serp-head">
+          <strong>Google</strong>
+          <span class="serp-q" id="serpQuery">marido de aluguel em São José dos Pinhais</span>
+          <span class="tag">Simulação</span>
+        </div>
+        <ol id="serpList"></ol>
+        <p class="meter-label">Visibilidade estimada na simulação: <span id="meterPct">8%</span></p>
+        <div class="meter" role="img" aria-label="Medidor de visibilidade da simulação"><i id="meterBar"></i></div>
+        <p class="serp-note" id="serpNote">Sem nenhuma frente ligada, seu negócio fica no fim da página — onde quase ninguém clica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Antes e depois</span>
+    <h2>O mesmo negócio, duas realidades na busca</h2>
+    <p class="sub">Arraste o controle e compare. <strong>Comparador ilustrativo</strong> — não é resultado de nenhum cliente específico.</p>
+    <div class="reveal" style="margin-top:22px">
+      <div class="ba" id="ba">
+        <div class="ba-pane ba-before">
+          <span class="tag">Antes</span>
+          <h3>Site existe, mas ninguém acha</h3>
+          <ul>
+            <li class="dim">Aparece só quem já conhece o nome</li>
+            <li class="dim">Página lenta no celular, cliente desiste</li>
+            <li class="dim">Sem perfil no mapa da cidade</li>
+            <li class="dim">Concorrente leva o clique todo dia</li>
+          </ul>
+        </div>
+        <div class="ba-pane ba-after" aria-hidden="true">
+          <span class="tag">Depois</span>
+          <h3>Encontrado na hora da procura</h3>
+          <ul>
+            <li>Aparece para o serviço + cidade</li>
+            <li>Página rápida, direto ao ponto</li>
+            <li>Perfil no mapa com avaliações</li>
+            <li>Clique vira conversa qualificada</li>
+          </ul>
+        </div>
+        <div class="ba-line" aria-hidden="true"></div>
+      </div>
+      <label for="baRange" style="font-weight:700;display:block;margin-top:14px">Arraste para comparar (ilustração)</label>
+      <input type="range" id="baRange" min="0" max="100" value="50">
+      <div class="ba-labels"><span>← Antes</span><span>Depois →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section>
+  <div class="wrap">
+    <span class="kicker">O trabalho por trás do radar</span>
+    <h2>Quatro frentes que se reforçam</h2>
+    <div class="grid c2" style="margin-top:20px">
+      <article class="card reveal"><h3>⚡ Base técnica</h3>
+        <p class="sub">Velocidade, estrutura de títulos, dados organizados e páginas que o Google consegue ler sem tropeçar. Sem base, o resto não sustenta.</p></article>
+      <article class="card reveal"><h3>📍 Busca local</h3>
+        <p class="sub">Perfil no mapa, categorias certas e páginas por cidade e bairro para aparecer quando a procura é perto de você.</p></article>
+      <article class="card reveal"><h3>✍️ Conteúdo útil</h3>
+        <p class="sub">Respostas claras para as perguntas reais do seu cliente — serviço, preço de referência quando fizer sentido, prazos e dúvidas frequentes.</p></article>
+      <article class="card reveal"><h3>⭐ Reputação</h3>
+        <p class="sub">Avaliações verdadeiras, respostas atenciosas e prova social que transforma posição em clique — e clique em contato.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN RECOMMENDER -->
+<section class="alt" id="dor">
+  <div class="wrap">
+    <span class="kicker">Qual é a sua dor?</span>
+    <h2>Toque no problema. A gente aponta o caminho.</h2>
+    <div class="pains" role="group" aria-label="Escolha sua maior dor">
+      <button type="button" class="pain" data-pain="invisivel" aria-pressed="false">Ninguém me encontra no Google</button>
+      <button type="button" class="pain" data-pain="concorrente" aria-pressed="false">O concorrente aparece antes</button>
+      <button type="button" class="pain" data-pain="mapa" aria-pressed="false">Não apareço no mapa</button>
+      <button type="button" class="pain" data-pain="visita" aria-pressed="false">Tenho visita, mas não vira contato</button>
+      <button type="button" class="pain" data-pain="anuncio" aria-pressed="false">Dependo só de anúncio pago</button>
+    </div>
+    <div class="rec reveal" id="recBox" aria-live="polite">
+      <h3 id="recTitle">Escolha uma dor acima</h3>
+      <p id="recText">A recomendação aparece aqui e já deixa o primeiro passo preenchido para você continuar logo abaixo.</p>
+      <p><a href="#comecar" id="recGo" hidden>Continuar com essa recomendação ↓</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="comecar">
+  <div class="wrap">
+    <span class="kicker">Comece em menos de um minuto</span>
+    <h2>Conte o essencial. A gente faz o resto.</h2>
+    <p class="sub">Cinco passos rápidos, só com toques. No fim, você confere o resumo antes de qualquer envio.</p>
+
+    <div class="card reveal" style="margin-top:22px">
+      <div class="steps-head" aria-hidden="true">
+        <span class="dot on">1 · Necessidade</span><span class="dot">2 · Segmento</span>
+        <span class="dot">3 · Cidade/UF</span><span class="dot">4 · Prioridade</span><span class="dot">5 · Contato</span>
+      </div>
+      <form id="stepsForm" novalidate>
+        <fieldset class="step active" data-step="1" style="border:0;padding:0;margin:0">
+          <legend><h3>O que você mais precisa agora?</h3></legend>
+          <div class="opts c2">
+            <label class="opt"><input type="radio" name="need" value="Aparecer no Google"><span>Aparecer no Google</span></label>
+            <label class="opt"><input type="radio" name="need" value="Aparecer no mapa da cidade"><span>Aparecer no mapa da cidade</span></label>
+            <label class="opt"><input type="radio" name="need" value="Passar o concorrente"><span>Passar o concorrente</span></label>
+            <label class="opt"><input type="radio" name="need" value="Transformar visita em contato"><span>Transformar visita em contato</span></label>
+            <label class="opt"><input type="radio" name="need" value="Depender menos de anúncio"><span>Depender menos de anúncio</span></label>
+            <label class="opt"><input type="radio" name="need" value="Ainda não sei, quero orientação"><span>Ainda não sei, quero orientação</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" style="border:0;padding:0;margin:0">
+          <legend><h3>Qual é o seu segmento?</h3></legend>
+          <label class="f" for="segmento">Segmento do negócio</label>
+          <select id="segmento">
+            <option value="">Selecione…</option>
+            <option>Serviços residenciais e reparos</option><option>Saúde e bem-estar</option>
+            <option>Beleza e estética</option><option>Alimentação</option>
+            <option>Comércio e lojas</option><option>Educação e cursos</option>
+            <option>Advocacia e contabilidade</option><option>Imobiliária e construção</option>
+            <option>Tecnologia e informática</option><option>Outro segmento</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="step" data-step="3" style="border:0;padding:0;margin:0">
+          <legend><h3>Onde você atende?</h3></legend>
+          <label class="f" for="uf">Estado (UF)</label>
+          <select id="uf">
+            <option value="">Selecione…</option>
+            <option>PR</option><option>SP</option><option>SC</option><option>RS</option>
+            <option>MG</option><option>RJ</option><option>ES</option><option>GO</option>
+            <option>DF</option><option>BA</option><option>PE</option><option>CE</option>
+            <option>Outro estado</option>
+          </select>
+          <label class="f" for="municipio">Município principal</label>
+          <select id="municipio">
+            <option value="">Selecione…</option>
+            <option>Curitiba</option><option>São José dos Pinhais</option>
+            <option>Colombo</option><option>Pinhais</option><option>Araucária</option>
+            <option>São Paulo</option><option>Florianópolis</option>
+            <option>Porto Alegre</option><option>Belo Horizonte</option>
+            <option>Outra cidade</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="step" data-step="4" style="border:0;padding:0;margin:0">
+          <legend><h3>Qual é a sua prioridade?</h3></legend>
+          <div class="opts c2">
+            <label class="opt"><input type="radio" name="prio" value="Começar o quanto antes"><span>Começar o quanto antes</span></label>
+            <label class="opt"><input type="radio" name="prio" value="Entender o plano primeiro"><span>Entender o plano primeiro</span></label>
+            <label class="opt"><input type="radio" name="prio" value="Comparar com o que já tenho"><span>Comparar com o que já tenho</span></label>
+            <label class="opt"><input type="radio" name="prio" value="Só pesquisando por enquanto"><span>Só pesquisando por enquanto</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="5" style="border:0;padding:0;margin:0">
+          <legend><h3>Para onde mandamos a resposta?</h3></legend>
+          <div class="summary" id="summary" aria-live="polite"></div>
+          <label class="f" for="nome">Seu nome</label>
+          <input class="f" type="text" id="nome" autocomplete="name" maxlength="60" placeholder="Como podemos te chamar?">
+          <label class="f" for="whats">Seu WhatsApp (com DDD)</label>
+          <input type="tel" id="whats" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(41) 90000-0000">
+          <p class="sub" style="font-size:.9rem">Protótipo: ao confirmar, nada é enviado de verdade — é só a demonstração da experiência.</p>
+        </fieldset>
+
+        <p class="err" id="stepErr" role="alert"></p>
+        <div class="step-nav">
+          <button type="button" class="cta ghost" id="btnBack" hidden>← Voltar</button>
+          <button type="button" class="cta" id="btnNext">Continuar →</button>
+          <button type="submit" class="cta" id="btnSend" hidden>Confirmar interesse</button>
+        </div>
+        <div class="rec" id="doneBox" hidden style="margin-top:18px" aria-live="polite">
+          <h3>✅ Recebido (demonstração)</h3>
+          <p id="doneText"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- WEB -->
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">A teia 0WEB</span>
+    <h2>SEO funciona melhor conectado</h2>
+    <p class="sub">Cada serviço puxa o outro: site bom alimenta a busca, o mapa traz quem está perto, o anúncio acelera enquanto o orgânico cresce.</p>
+    <div class="web" style="margin-top:20px">
+      <a class="card reveal" href="https://0web.com.br/servicos/criacao-de-sites"><h3>Criação de sites</h3><p>A base rápida e bem estruturada que o Google adora ler.</p><p class="go">Conhecer →</p></a>
+      <a class="card reveal" href="https://0web.com.br/servicos/google-meu-negocio"><h3>Google Meu Negócio</h3><p>Seu perfil no mapa, pronto para quem procura perto.</p><p class="go">Conhecer →</p></a>
+      <a class="card reveal" href="https://0web.com.br/servicos/marketing-digital"><h3>Marketing digital</h3><p>Presença completa para transformar busca em relacionamento.</p><p class="go">Conhecer →</p></a>
+      <a class="card reveal" href="https://0web.com.br/servicos/trafego-pago"><h3>Tráfego pago</h3><p>Resultado imediato enquanto o SEO constrói o longo prazo.</p><p class="go">Conhecer →</p></a>
+      <a class="card reveal" href="https://0web.com.br/portfolio"><h3>Portfólio</h3><p>Veja sites reais já publicados pela 0WEB.</p><p class="go">Ver trabalhos →</p></a>
+      <a class="card reveal" href="https://0web.com.br/site-profissional"><h3>Site profissional</h3><p>Site completo com presença pensada para ser encontrada.</p><p class="go">Conhecer →</p></a>
+      <a class="card reveal" href="https://0web.com.br/site-90-por-ano"><h3>Site 90 por ano</h3><p>Comece enxuto e cresça com a busca a seu favor.</p><p class="go">Conhecer →</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">Perguntas frequentes</span>
+    <h2>Antes de ligar o radar</h2>
+    <div style="margin-top:18px">
+      <details class="reveal"><summary>SEO dá resultado de um dia para o outro?</summary>
+        <p>Não — e desconfie de quem promete isso. SEO é construção: base técnica e perfil local respondem primeiro; conteúdo e autoridade crescem mês a mês. Para urgência, o tráfego pago cobre o curto prazo.</p></details>
+      <details class="reveal"><summary>Preciso ter site para fazer SEO?</summary>
+        <p>Um site próprio é a base mais forte, porque é o único espaço totalmente seu na busca. Se ainda não tem, a <a href="https://0web.com.br/servicos/criacao-de-sites">criação de sites</a> resolve isso junto.</p></details>
+      <details class="reveal"><summary>SEO local é diferente do nacional?</summary>
+        <p>Sim. No local, pesam mapa, avaliações, cidade e bairro. No nacional, pesam conteúdo e autoridade. A estratégia mistura os dois conforme o seu atendimento.</p></details>
+      <details class="reveal"><summary>Vocês garantem primeira posição?</summary>
+        <p>Ninguém honesto garante posição exata — o Google muda e o concorrente também trabalha. O que fazemos é executar as frentes certas e mostrar a evolução com transparência.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="logo" href="https://0web.com.br/"><img src="https://0web.com.br/0web-logo.webp" alt="0WEB" width="120" height="38"></a>
+      <p>SEO — Otimização para Google. Especialistas otimizando seu site para gerar tráfego e leads qualificados.</p>
+    </div>
+    <nav aria-label="Serviços no rodapé"><h3>Serviços</h3>
+      <ul>
+        <li><a href="https://0web.com.br/servicos/criacao-de-sites">Criação de sites</a></li>
+        <li><a href="https://0web.com.br/servicos/seo">SEO</a></li>
+        <li><a href="https://0web.com.br/servicos/google-meu-negocio">Google Meu Negócio</a></li>
+        <li><a href="https://0web.com.br/servicos/marketing-digital">Marketing digital</a></li>
+        <li><a href="https://0web.com.br/servicos/trafego-pago">Tráfego pago</a></li>
+      </ul></nav>
+    <nav aria-label="Comece agora"><h3>Comece agora</h3>
+      <ul>
+        <li><a href="https://0web.com.br/portfolio">Portfólio</a></li>
+        <li><a href="https://0web.com.br/site-profissional">Site profissional</a></li>
+        <li><a href="https://0web.com.br/site-90-por-ano">Site 90 por ano</a></li>
+        <li><a href="#comecar">Pedir orientação de SEO</a></li>
+      </ul></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* scroll motion: content visible by default; animation replays on re-entry */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("in");}
+      else{e.target.classList.remove("in");}
+    });
+  },{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}
+
+/* ---------- search simulator ---------- */
+var seg=$("#seg"),cid=$("#cid"),list=$("#serpList"),query=$("#serpQuery"),
+    note=$("#serpNote"),bar=$("#meterBar"),pct=$("#meterPct");
+var weights={site:22,gmn:26,conteudo:24,avaliacoes:20};
+var notes=[
+ "Sem nenhuma frente ligada, seu negócio fica no fim da página — onde quase ninguém clica.",
+ "Primeiro sinal no radar: você já aparece, mas ainda atrás dos concorrentes.",
+ "Subindo: metade das frentes ligada já coloca você no meio da disputa.",
+ "Quase lá: com três frentes, você entra na zona que recebe a maioria dos cliques.",
+ "Radar completo: as quatro frentes juntas colocam seu negócio no topo da simulação."
+];
+function esc(s){return s.replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderSim(){
+  var s=(seg.value.trim()||"seu serviço"), c=(cid.value.trim()||"sua cidade");
+  query.textContent=s+" em "+c;
+  var on=$$(".front-check").filter(function(x){return x.checked});
+  var score=8+on.reduce(function(a,x){return a+weights[x.value]},0);
+  var youPos=5-on.length; /* 5th with none, 1st with all four */
+  var rivals=["Concorrente A","Concorrente B","Concorrente C","Concorrente D"];
+  var items=[],ri=0;
+  for(var pos=1;pos<=5;pos++){
+    if(pos===youPos){
+      var stars=on.some(function(x){return x.value==="avaliacoes"})
+        ? '<div class="stars" aria-label="Avaliações ilustrativas">★★★★★</div>' : "";
+      items.push('<li class="result you"><span class="pos">'+pos+'</span><div>'+
+        '<div class="t">Seu negócio — '+esc(s)+' em '+esc(c)+'</div>'+
+        '<div class="u">seusite.com.br</div>'+stars+
+        '<div class="d">Atendimento em '+esc(c)+' e região. Peça orientação e receba resposta rápida.</div></div></li>');
+    }else{
+      var r=rivals[ri++];
+      items.push('<li class="result"><span class="pos">'+pos+'</span><div>'+
+        '<div class="t">'+r+' — '+esc(s)+' em '+esc(c)+'</div>'+
+        '<div class="u">concorrente-exemplo.com.br</div>'+
+        '<div class="d">Resultado genérico da simulação, sem relação com empresa real.</div></div></li>');
+    }
+  }
+  list.innerHTML=items.join("");
+  bar.style.width=score+"%"; pct.textContent=score+"%";
+  note.textContent=notes[on.length];
+}
+seg.addEventListener("input",renderSim);
+cid.addEventListener("input",renderSim);
+$$(".front-check").forEach(function(x){x.addEventListener("change",renderSim)});
+$("#simForm").addEventListener("submit",function(e){e.preventDefault()});
+renderSim();
+
+/* ---------- before/after ---------- */
+var ba=$("#ba"),range=$("#baRange");
+function setSplit(){ba.style.setProperty("--split",range.value+"%")}
+range.addEventListener("input",setSplit); setSplit();
+
+/* ---------- pain recommender ---------- */
+var recs={
+ invisivel:{need:"Aparecer no Google",title:"Comece pela base: site rastreável + páginas por serviço",
+   text:"Se ninguém encontra, o problema costuma ser base técnica e falta de páginas para cada serviço e cidade. É a primeira frente que ligamos no radar."},
+ concorrente:{need:"Passar o concorrente",title:"Conteúdo e reputação para ultrapassar",
+   text:"Quem aparece antes geralmente responde melhor à busca e tem mais avaliações. Conteúdo útil + reputação real é a combinação que vira o jogo."},
+ mapa:{need:"Aparecer no mapa da cidade",title:"Google Meu Negócio completo e otimizado",
+   text:"A procura local decide no mapa. Perfil completo, categorias certas e avaliações colocam você entre as opções de quem está perto."},
+ visita:{need:"Transformar visita em contato",title:"Página rápida e chamada clara",
+   text:"Visita sem contato é página lenta ou confusa. Velocidade, prova de confiança e um caminho óbvio para pedir orientação resolvem."},
+ anuncio:{need:"Depender menos de anúncio",title:"SEO construindo tráfego que não desliga",
+   text:"Anúncio para quando o orçamento para. SEO acumula: cada página boa continua trazendo procura qualificada mês após mês."}
+};
+$$(".pain").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $$(".pain").forEach(function(b){b.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");
+    var r=recs[btn.dataset.pain];
+    $("#recTitle").textContent=r.title;
+    $("#recText").textContent=r.text;
+    $("#recGo").hidden=false;
+    var radio=$$('input[name="need"]').filter(function(x){return x.value===r.need})[0];
+    if(radio){radio.checked=true;}
+  });
+});
+
+/* ---------- steps ---------- */
+var step=1,total=5;
+var dots=$$(".dot"),err=$("#stepErr");
+function show(n){
+  step=n;
+  $$(".step").forEach(function(f){f.classList.toggle("active",+f.dataset.step===n)});
+  dots.forEach(function(d,i){d.classList.toggle("on",i<n)});
+  $("#btnBack").hidden=n===1;
+  $("#btnNext").hidden=n===total;
+  $("#btnSend").hidden=n!==total;
+  err.textContent="";
+  if(n===total){renderSummary();}
+}
+function val(name){var r=$('input[name="'+name+'"]:checked');return r?r.value:""}
+function valid(n){
+  if(n===1)return !!val("need");
+  if(n===2)return !!$("#segmento").value;
+  if(n===3)return !!($("#uf").value&&$("#municipio").value);
+  if(n===4)return !!val("prio");
+  return true;
+}
+var msgs={1:"Escolha uma necessidade para continuar.",2:"Selecione o segmento para continuar.",
+  3:"Selecione estado e município para continuar.",4:"Escolha uma prioridade para continuar."};
+function renderSummary(){
+  $("#summary").innerHTML="<strong>Confira seu resumo:</strong><ul>"+
+    "<li>Necessidade: "+esc(val("need")||"—")+"</li>"+
+    "<li>Segmento: "+esc($("#segmento").value||"—")+"</li>"+
+    "<li>Atendimento: "+esc($("#municipio").value||"—")+" / "+esc($("#uf").value||"—")+"</li>"+
+    "<li>Prioridade: "+esc(val("prio")||"—")+"</li></ul>";
+}
+$("#btnNext").addEventListener("click",function(){
+  if(!valid(step)){err.textContent=msgs[step];return;}
+  show(Math.min(total,step+1));
+});
+$("#btnBack").addEventListener("click",function(){show(Math.max(1,step-1))});
+$("#stepsForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=$("#nome").value.trim(), whats=$("#whats").value.replace(/\D/g,"");
+  if(nome.length<2){err.textContent="Conte seu nome para continuarmos.";$("#nome").focus();return;}
+  if(whats.length<10){err.textContent="Confira o WhatsApp com DDD para continuarmos.";$("#whats").focus();return;}
+  err.textContent="";
+  $("#doneText").textContent="Obrigado, "+nome.split(" ")[0]+"! Na versão real, nossa equipe responderia no seu WhatsApp sobre “"+val("need")+"” em "+$("#municipio").value+"/"+$("#uf").value+". Neste protótipo, nenhum dado saiu desta página.";
+  $("#doneBox").hidden=false;
+  $("#doneBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+show(1);
+})();
+</script>
+</body>
+</html>
