@@ -1,3 +1,4 @@
+import { CommerceEditorialDepth, LegalEditorialDepth, SegmentExploreNetwork } from "@/components/segments/EditorialDepth";
 import { SegmentShowcase } from "@/components/segments/SegmentShowcase";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -41,7 +42,7 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   advocacia: {
     slug: "advocacia",
     name: "Advocacia e Escritórios Jurídicos",
-    hero: "Site para advocacia com atuação e informações bem organizadas",
+    hero: "Criação de site para advocacia e escritórios de advogados",
     subheadline:
       "Uma presença institucional pode apresentar áreas de atuação confirmadas, informações do escritório e formas de contato, conforme o escopo e o conteúdo aprovados.",
     painPoints: [
@@ -132,14 +133,14 @@ export const VERTICALS: Record<string, VerticalConfig> = {
   comercios: {
     slug: "comercios",
     name: "Comércios e Pequenos Negócios",
-    hero: "Site para comércio local e pequenos negócios",
+    hero: "Criação de site para comércio local e pequenos negócios",
     subheadline:
       "Mostre o que está disponível em cada horário na padaria, no mercado, na papelaria ou no pet shop. Reúna endereço, mapa e formas de atendimento.",
     painPoints: [
-      "Sem site, cliente acha que você fechou",
-      "Concorrente com loja igual aparece sempre primeiro",
-      "WhatsApp lota e você perde pedido por desorganização",
-      "Não consegue mostrar promoções que faz",
+      "Horários e endereço podem ficar difíceis de encontrar quando as informações estão dispersas.",
+      "Produtos e categorias sem vitrine organizada exigem mais perguntas antes da visita.",
+      "Mensagens sem contexto tornam o atendimento menos eficiente.",
+      "Promoções e novidades precisam de um canal de divulgação atualizado pelo comércio.",
     ],
     services: [
       { title: "Site Express", desc: "Site enxuto, rápido e pronto para vender.", to: "/servicos/site-express" },
@@ -301,6 +302,7 @@ function VerticalHub() {
         </section>
 
         <TrustStrip variant="compact" />
+        {v.slug === "comercios" && <CommerceEditorialDepth search={search} />}
 
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
@@ -377,6 +379,7 @@ function VerticalHub() {
             />
           </div>
         </section>
+        <SegmentExploreNetwork search={search} />
       </main>
       <Footer />
     </div>
@@ -778,6 +781,7 @@ function RestaurantSitePage({ vertical, search }: InstitutionalPageProps) {
             Iniciar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </SegmentFunnelAction>
         </section>
+        <SegmentExploreNetwork search={search} />
       </main>
       <Footer />
     </div>
@@ -883,6 +887,8 @@ function LegalSitePage({ vertical, search }: InstitutionalPageProps) {
           </div>
         </section>
 
+        <LegalEditorialDepth search={search} />
+
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
           <div className="max-w-xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8b6735]">Projeto real publicado pela 0WEB</p>
@@ -972,6 +978,7 @@ function LegalSitePage({ vertical, search }: InstitutionalPageProps) {
             </SegmentFunnelAction>
           </div>
         </section>
+        <SegmentExploreNetwork search={search} />
       </main>
       <Footer />
     </div>
@@ -1216,6 +1223,7 @@ function ClinicSitePage({ vertical, search }: InstitutionalPageProps) {
             Solicitar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </SegmentFunnelAction>
         </section>
+        <SegmentExploreNetwork search={search} />
       </main>
       <Footer />
     </div>

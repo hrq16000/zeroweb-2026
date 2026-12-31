@@ -8,6 +8,7 @@ import { graph, breadcrumbNode } from "@/lib/portfolio-seo";
 import { Footer } from "@/components/site/Footer";
 import { VERTICAL_LIST } from "./sites.$vertical";
 import { absUrl } from "@/lib/seo";
+import { carryCampaign } from "@/lib/site-profissional/segment-portal";
 
 const TITLE = "Sites por segmento · Soluções por nicho · 0WEB";
 const DESC =
@@ -101,25 +102,25 @@ function SitesIndex() {
           </p>
           <ul className="mt-5 flex flex-wrap gap-4 text-sm">
             <li>
-              <Link to="/cases" className="font-semibold text-primary underline underline-offset-4">
+              <a href={carryCampaign("/cases", search)} className="font-semibold text-primary underline underline-offset-4">
                 Aplicações de presença digital
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                to="/portfolio-em"
+              <a
+                href={carryCampaign("/portfolio-em", search)}
                 className="font-semibold text-primary underline underline-offset-4"
               >
                 Projetos por cidade e bairro
-              </Link>
+              </a>
             </li>
             <li>
-              <Link
-                to="/portfolio"
+              <a
+                href={carryCampaign("/portfolio", search)}
                 className="font-semibold text-primary underline underline-offset-4"
               >
                 Portfólio completo
-              </Link>
+              </a>
             </li>
           </ul>
         </section>
