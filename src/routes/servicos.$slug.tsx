@@ -22,6 +22,7 @@ import { SEO_SERVICE_EDITORIAL } from "@/lib/seo-service-editorial";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
+import "@/components/site/service-editorial-refinement.css";
 import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
@@ -360,8 +361,8 @@ function ServicePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="pt-6">
+      <Header solid={isSiteCreation || isSeo} />
+      <main className={isSiteCreation || isSeo ? "pt-6 service-editorial-anchor" : "pt-6"}>
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />
         ) : isSeo ? (
@@ -520,6 +521,7 @@ function ServicePage() {
 
 
         {isSiteCreation && <SiteCreationShowcase />}
+        <div className={isSiteCreation ? "service-editorial-tail service-editorial-creation" : isSeo ? "service-editorial-tail service-editorial-seo" : undefined}>
         <section className="py-8" aria-labelledby="service-scope-title">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <div className="grid gap-4 rounded-3xl border border-primary/20 bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1fr]">
@@ -537,7 +539,7 @@ function ServicePage() {
           </div>
         </section>
 
-        <section className="py-12 bg-muted/30">
+        {data.problems.length > 0 && <section className="py-12 bg-muted/30">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-6">O que costuma travar o resultado</h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -549,9 +551,9 @@ function ServicePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section className="py-16">
+        {data.benefits.length > 0 && <section className="py-16">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-6">Possibilidades e benefícios conforme o escopo</h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -563,9 +565,9 @@ function ServicePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section className="py-16 bg-muted/30">
+        {data.process.length > 0 && <section className="py-16 bg-muted/30">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-8">Como entregamos</h2>
             <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -578,7 +580,7 @@ function ServicePage() {
               ))}
             </ol>
           </div>
-        </section>
+        </section>}
 
         {data.richHtml && data.richHtml.trim().length > 0 && (
           <section className="py-16">
@@ -652,7 +654,7 @@ function ServicePage() {
 
         <ServiceKnowledge serviceSlug={slug} />
 
-        <section className="py-16">
+        {data.faq.length > 0 && <section className="py-16">
           <div className="mx-auto max-w-3xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-8 flex items-center gap-3">
               <HelpCircle className="w-7 h-7 text-primary" /> Perguntas frequentes
@@ -675,7 +677,7 @@ function ServicePage() {
             </Accordion>
 
           </div>
-        </section>
+        </section>}
 
         {hasGeo && (
           <section className="py-16 bg-muted/30">
@@ -799,6 +801,7 @@ function ServicePage() {
         {!isSiteCreation && !isSeo && (
           <>{!isProduct && <CTA />}</>
         )}
+        </div>
       </main>
       <Footer />
 </div>

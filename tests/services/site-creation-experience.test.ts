@@ -123,3 +123,20 @@ test("R3 tem seis capturas móveis verdadeiras e preserva posição do visitante
  expect(view).toContain("projectReturn.current={x:window.scrollX,y:window.scrollY}");
  expect(view).toContain('behavior:"instant"');
 });
+
+
+test("R4 não renderiza títulos vazios e limita o tratamento editorial às rotas aprovadas", () => {
+  for (const key of ["problems", "benefits", "process", "faq"]) expect(route).toContain(`{data.${key}.length > 0 && <section`);
+  expect(route).toContain("<Header solid={isSiteCreation || isSeo} />");
+  expect(route).toContain('"service-editorial-tail service-editorial-creation"');
+  expect(route).toContain('"service-editorial-tail service-editorial-seo"');
+  const tail=readFileSync("src/components/site/service-editorial-refinement.css","utf8");
+  expect(tail).toContain("scroll-margin-top");
+  const annual=readFileSync("src/routes/site-90-por-ano.tsx","utf8");
+  expect(annual).toContain("const SiteQuiz = lazy(loadSiteQuiz)");
+  expect(annual).toContain("onPointerEnter={prepareSiteQuiz}");
+  expect(annual).toContain("onFocus={prepareSiteQuiz}");
+  expect(annual).toContain('offer="site-90-por-ano"');
+  const quiz=readFileSync("src/lib/site-profissional/Quiz.tsx","utf8");
+  expect(quiz).toContain("Sua amostra gratuita · R$ 90/ano");
+});

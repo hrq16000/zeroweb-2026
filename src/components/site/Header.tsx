@@ -33,7 +33,7 @@ const mobileNav: { to: string; label: string }[] = [
 ];
 
 
-export function Header() {
+export function Header({ solid = false }: { solid?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -115,7 +115,7 @@ export function Header() {
     <header
       ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass shadow-elegant" : "bg-transparent"
+        solid ? "bg-background border-b border-border/70 shadow-sm" : scrolled ? "glass shadow-elegant" : "bg-transparent"
       }`}
     >
       <div

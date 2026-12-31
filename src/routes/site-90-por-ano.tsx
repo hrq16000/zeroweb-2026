@@ -24,11 +24,10 @@ import { siteProfessionalNativeAction } from "@/lib/site-profissional/attributio
 import css from "@/styles/site-profissional.css?url";
 
 // Same quiz and persistence contract as /site-profissional, with explicit attribution even without JS.
-const SiteQuiz = lazy(() =>
-  import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({
-    default: SiteQuiz,
-  })),
-);
+const loadSiteQuiz = () => import("@/lib/site-profissional/Quiz").then(({ SiteQuiz }) => ({ default: SiteQuiz }));
+const SiteQuiz = lazy(loadSiteQuiz);
+// Warm only on explicit intent; never in the initial render or a scrolling callback.
+function prepareSiteQuiz() { void loadSiteQuiz().catch(() => {}); }
 const url = absUrl("/site-90-por-ano");
 const title = "Site profissional por R$ 90 por ano | Só para os 5 primeiros fechamentos | 0WEB";
 const description =
@@ -642,7 +641,7 @@ function FlashOffer() {
       <form method="post" action={nativeAction} onSubmit={openRequest} className="z90-request">
         <input type="hidden" name="_wizard" value="1" />
         <input type="hidden" name="offer" value="site-90-por-ano" />
-        <button type="submit" aria-haspopup="dialog">
+        <button type="submit" aria-haspopup="dialog" onPointerEnter={prepareSiteQuiz} onPointerDown={prepareSiteQuiz} onFocus={prepareSiteQuiz}>
           {label}
           <ArrowRight size={21} aria-hidden="true" />
         </button>
@@ -839,7 +838,7 @@ function FlashOffer() {
             <Suspense
               fallback={
                 <h2 id="sp-dialog-title" role="status">
-                  Abrindo diagnóstico…
+                  Preparando sua amostra grátis…
                 </h2>
               }
             >
