@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automação com Inteligência Artificial — 0WEB</title>
+<meta name="description" content="Automação com IA da 0WEB para otimizar processos, atendimento, leads e tarefas internas: a conversa acontece na frente e o trabalho se organiza atrás.">
+<style>
+:root{
+  --ink:#06101f; --ink2:#0a1a30; --panel:#0d213c; --panel2:#10294a;
+  --paper:#f4f8ff; --text:#f2f7ff; --muted:#c6d6ec; --muted2:#a9c0dd;
+  --cyan:#3fd8ff; --cyan-deep:#0077a8; --lime:#9be15d; --amber:#ffc24d; --rose:#ff8fa3;
+  --line:rgba(140,190,240,.28); --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+img{max-width:100%}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#1a1200;padding:10px 16px;font-weight:700;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+/* fundo circuito */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(700px 420px at 85% -5%,rgba(63,216,255,.16),transparent 60%),
+   radial-gradient(600px 500px at -10% 35%,rgba(0,119,168,.18),transparent 60%),
+   radial-gradient(500px 400px at 110% 80%,rgba(155,225,93,.08),transparent 60%)}
+header,main,footer{position:relative;z-index:1}
+
+header{position:sticky;top:0;z-index:50;background:rgba(6,16,31,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.02em}
+.logo img{height:40px;width:auto;display:block;background:#f4f8ff;border-radius:12px;padding:5px 10px}
+.logo small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+nav.top{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.top a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:999px}
+nav.top a:hover{color:var(--text);background:rgba(63,216,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;
+  padding:13px 22px;border-radius:999px;background:var(--cyan);color:#03222f;font-size:1rem;transition:transform .25s ease,background .25s ease}
+.btn:hover{background:#7ce6ff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cyan);border:2px solid var(--cyan)}
+.btn.ghost:hover{background:rgba(63,216,255,.12)}
+.btn.small{padding:10px 18px;font-size:.94rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* hero */
+.hero{padding:52px 0 30px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(63,216,255,.07)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(155,225,93,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(155,225,93,0)}100%{box-shadow:0 0 0 0 rgba(155,225,93,0)}}
+h1{font-size:clamp(2.15rem,6.4vw,4.3rem);line-height:1.04;margin:20px 0 16px;letter-spacing:-.02em;max-width:14ch}
+h1 .hl{color:var(--cyan)}
+h1 .hl2{color:var(--lime)}
+.lead{font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--muted);max-width:62ch;margin:0 0 26px}
+.lead strong{color:var(--text)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-note{color:var(--muted2);font-size:.92rem;margin:0}
+.hero-grid{display:grid;gap:34px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.02fr .98fr;align-items:center}}
+
+/* grafo de nós do hero */
+.graph{background:linear-gradient(160deg,var(--panel2),var(--ink2));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
+.graph figcaption{color:var(--muted);font-size:.9rem;margin-top:12px}
+.graph figcaption strong{color:var(--text)}
+.graph svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--cyan);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 7;opacity:.85;animation:flow 1.6s linear infinite}
+.wire.soft{stroke:#5f87b8}
+.wire.lime{stroke:var(--lime)}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.node-dot{fill:var(--ink);stroke:var(--cyan);stroke-width:2.4}
+.node-dot.lime{stroke:var(--lime)} .node-dot.amber{stroke:var(--amber)} .node-dot.rose{stroke:var(--rose)}
+.node-txt{fill:var(--text);font:700 13.5px Inter,system-ui,sans-serif}
+.node-sub{fill:var(--muted);font:500 11.5px Inter,system-ui,sans-serif}
+.packet{fill:var(--amber)}
+@media(prefers-reduced-motion:reduce){.packet{display:none}}
+
+section{padding:56px 0 10px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin:0 0 10px}
+h2{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.015em;max-width:26ch}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 28px;font-size:1.05rem}
+
+/* simulador */
+.sim{background:linear-gradient(165deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+.sim-tag{display:inline-block;background:rgba(255,194,77,.16);color:#ffd98a;border:1px solid rgba(255,194,77,.45);
+  font-weight:700;font-size:.84rem;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.scenarios{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.scenario{cursor:pointer;border:2px solid var(--line);background:rgba(63,216,255,.05);color:var(--text);
+  padding:12px 18px;border-radius:16px;font:inherit;font-weight:700;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.scenario small{display:block;color:var(--muted);font-weight:500;font-size:.85rem;margin-top:2px}
+.scenario:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.scenario[aria-pressed="true"]{border-color:var(--cyan);background:rgba(63,216,255,.16)}
+.sim-grid{display:grid;gap:18px}
+@media(min-width:900px){.sim-grid{grid-template-columns:1.08fr .92fr}}
+.chat{background:var(--paper);color:#10233c;border-radius:22px;padding:18px;min-height:340px;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e4f5;padding-bottom:12px;margin-bottom:14px}
+.chat-head .avatar{width:40px;height:40px;border-radius:50%;background:var(--cyan-deep);color:#fff;display:grid;place-items:center;font-weight:900}
+.chat-head strong{display:block;line-height:1.2}
+.chat-head span{color:#3d5878;font-size:.86rem}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:.98rem;animation:pop .35s ease both}
+.msg small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.msg.visitor{align-self:flex-end;background:#d9f3ff;color:#07304a;border-bottom-right-radius:6px}
+.msg.visitor small{color:#00618c}
+.msg.assistant{align-self:flex-start;background:#fff;color:#10233c;border:1px solid #d7e4f5;border-bottom-left-radius:6px}
+.msg.assistant small{color:#4a6a8f}
+.msg.system{align-self:center;background:#eaf6df;color:#2f5512;font-size:.88rem;text-align:center;border-radius:999px;padding:7px 14px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chat-empty{color:#3d5878;text-align:center;margin:auto;max-width:34ch}
+.tasks{background:rgba(6,16,31,.55);border:1px dashed var(--line);border-radius:22px;padding:18px}
+.tasks h3{margin:0 0 4px;font-size:1.05rem}
+.tasks p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid transparent;margin-bottom:8px;opacity:.45;transition:opacity .3s,background .3s,border-color .3s}
+.task .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted2);display:grid;place-items:center;color:#0b2a12;font-weight:900;font-size:.9rem}
+.task strong{display:block}
+.task span{color:var(--muted);font-size:.9rem}
+.task.done{opacity:1;background:rgba(155,225,93,.09);border-color:rgba(155,225,93,.4)}
+.task.done .box{background:var(--lime);border-color:var(--lime)}
+.sim-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.dots{display:flex;gap:7px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:#33507a}
+.dots i.on{background:var(--cyan)}
+.sim-status{color:var(--muted);font-size:.94rem;margin:12px 0 0}
+
+/* mapa de fluxo clicável */
+.flowmap{display:grid;gap:18px}
+@media(min-width:900px){.flowmap{grid-template-columns:1.15fr .85fr;align-items:start}}
+.nodes{display:grid;gap:0}
+.fnode{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;cursor:pointer;font:inherit;color:var(--text);
+  background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px;width:100%;transition:border-color .2s,background .2s,transform .2s}
+.fnode:hover{transform:translateX(4px);border-color:var(--cyan)}
+.fnode[aria-pressed="true"]{border-color:var(--cyan);background:var(--panel2)}
+.fnode .num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;font-weight:900;color:var(--cyan);background:var(--ink)}
+.fnode[aria-pressed="true"] .num{background:var(--cyan);color:#03222f}
+.fnode strong{display:block;font-size:1.05rem}
+.fnode span{color:var(--muted);font-size:.93rem}
+.connector{width:2px;height:26px;margin-left:37px;background:repeating-linear-gradient(var(--cyan) 0 5px,transparent 5px 10px);opacity:.7}
+.detail{background:linear-gradient(165deg,var(--panel2),var(--ink2));border:1px solid var(--line);border-radius:22px;padding:24px;position:sticky;top:92px}
+.detail h3{margin:0 0 8px;font-size:1.3rem}
+.detail p{color:var(--muted);margin:0 0 14px}
+.detail ul{margin:0;padding-left:20px;color:var(--muted)}
+.detail li{margin-bottom:7px}
+.detail li strong{color:var(--text)}
+.detail .tag{display:inline-block;color:var(--lime);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+
+/* cartões */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(63,216,255,.13);margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.card li{margin-bottom:5px}
+
+/* etapas guiadas */
+.steps-shell{background:linear-gradient(165deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.progress{height:10px;border-radius:999px;background:#1a3357;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:999px;transition:width .45s ease}
+.progress-label{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+.step{display:none}
+.step.active{display:block;animation:pop .35s ease both}
+.step h3{margin:0 0 6px;font-size:1.35rem}
+.step .hint{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{cursor:pointer;font:inherit;font-weight:700;color:var(--text);background:rgba(63,216,255,.06);
+  border:2px solid var(--line);border-radius:999px;padding:11px 18px;transition:border-color .2s,background .2s,transform .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#03222f;border-color:var(--cyan)}
+.fields{display:grid;gap:14px}
+@media(min-width:640px){.fields.two{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-weight:700}
+label.f span{display:block;color:var(--muted);font-weight:500;font-size:.9rem;margin:2px 0 8px}
+input[type=text],input[type=tel],select{width:100%;font:inherit;color:var(--text);background:var(--ink);
+  border:2px solid var(--line);border-radius:14px;padding:13px 15px}
+input::placeholder{color:#7e97ba}
+input:focus,select:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(63,216,255,.35)}
+.steps-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.steps-nav .spacer{flex:1}
+.summary{background:rgba(155,225,93,.08);border:1px solid rgba(155,225,93,.45);border-radius:18px;padding:20px}
+.summary h4{margin:0 0 12px;font-size:1.1rem}
+.summary dl{display:grid;gap:8px;margin:0 0 14px}
+@media(min-width:640px){.summary dl{grid-template-columns:1fr 1fr}}
+.summary div{background:rgba(6,16,31,.5);border-radius:12px;padding:10px 14px}
+.summary dt{color:var(--muted2);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.summary dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}
+.summary p{color:var(--muted);margin:0}
+
+/* teia */
+.web{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.web a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--text);transition:transform .25s,border-color .25s}
+.web a:hover{transform:translateY(-4px);border-color:var(--lime)}
+.web .rel{color:var(--lime);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.web strong{display:block;font-size:1.12rem;margin:6px 0 6px}
+.web span{color:var(--muted);font-size:.94rem}
+.web .go{display:block;margin-top:12px;color:var(--cyan);font-weight:800}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--muted);margin:10px 0 4px}
+
+.final{background:linear-gradient(150deg,#0b3550,#0a1a30 65%);border:1px solid var(--line);border-radius:28px;padding:34px 26px;text-align:center;margin:56px 0 70px}
+.final h2{margin-inline:auto}
+.final p{color:var(--muted);max-width:56ch;margin:0 auto 24px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted2);font-size:.92rem}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--cyan)}
+
+/* reaparição no scroll — conteúdo visível por padrão; JS liga o movimento */
+html.motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+html.motion .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.motion .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="https://0web.com.br/">
+      <img src="https://0web.com.br/0web-logo.webp" alt="0WEB" width="150" height="40">
+      <span><small>Automação com IA</small></span>
+    </a>
+    <nav class="top" aria-label="Nesta página">
+      <a href="#simulador">Simulador</a>
+      <a href="#fluxo">Como flui</a>
+      <a href="#automatizar">O que automatizar</a>
+      <a href="#teia">Serviços ligados</a>
+    </nav>
+    <a class="btn small" href="#comecar">Montar meu cenário</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="eyebrow"><i aria-hidden="true"></i> Serviços 0WEB · Automação com IA</p>
+        <h1>Automação com <span class="hl">Inteligência</span> <span class="hl2">Artificial</span></h1>
+        <p class="lead">A conversa acontece na frente — e o trabalho se organiza atrás. A 0WEB desenha automações para <strong>otimizar processos, atendimento, leads e tarefas internas</strong>: cada mensagem que chega vira cadastro, aviso e próximo passo, sem depender de alguém copiando e colando o dia inteiro.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#simulador">Ver a conversa acontecendo</a>
+          <a class="btn ghost" href="#fluxo">Entender o fluxo</a>
+        </div>
+        <p class="hero-note">Sem robô genérico: o fluxo é desenhado a partir do jeito que o seu negócio já atende — e chama uma pessoa quando o assunto foge do roteiro.</p>
+      </div>
+
+      <figure class="graph reveal" aria-label="Diagrama do fluxo: a mensagem chega, a automação entende a intenção e dispara cadastro, aviso à equipe e retorno programado.">
+        <svg viewBox="0 0 460 300" role="img" aria-hidden="true">
+          <path class="wire soft" d="M70 66 C 190 66, 210 150, 320 150"/>
+          <path class="wire" d="M70 66 C 150 66, 150 150, 228 150"/>
+          <path class="wire lime" d="M250 150 C 320 150, 330 62, 398 62"/>
+          <path class="wire lime" d="M250 150 L 398 150"/>
+          <path class="wire" d="M250 150 C 320 150, 330 238, 398 238"/>
+          <path class="wire soft" d="M70 240 C 150 240, 160 168, 228 158"/>
+          <circle class="packet" r="6"><animateMotion dur="4.6s" repeatCount="indefinite" path="M58 66 C 150 66, 150 150, 240 150 C 320 150, 330 62, 404 62"/></circle>
+          <circle class="node-dot" cx="58" cy="66" r="17"/><text class="node-txt" x="58" y="71" text-anchor="middle">✉</text>
+          <text class="node-txt" x="58" y="104" text-anchor="middle">Mensagem</text>
+          <text class="node-sub" x="58" y="120" text-anchor="middle">chega</text>
+          <circle class="node-dot amber" cx="58" cy="240" r="17"/><text class="node-txt" x="58" y="245" text-anchor="middle">◷</text>
+          <text class="node-txt" x="58" y="278" text-anchor="middle">Horário</text>
+          <text class="node-sub" x="58" y="294" text-anchor="middle">combinado</text>
+          <circle class="node-dot" cx="240" cy="150" r="24"/><text class="node-txt" x="240" y="156" text-anchor="middle">IA</text>
+          <text class="node-txt" x="240" y="196" text-anchor="middle">Entende a intenção</text>
+          <text class="node-sub" x="240" y="212" text-anchor="middle">e decide o caminho</text>
+          <circle class="node-dot lime" cx="404" cy="62" r="15"/><text class="node-txt" x="404" y="67" text-anchor="middle">✓</text>
+          <text class="node-txt" x="452" y="98" text-anchor="end">Cadastro</text>
+          <circle class="node-dot lime" cx="404" cy="150" r="15"/><text class="node-txt" x="404" y="155" text-anchor="middle">!</text>
+          <text class="node-txt" x="452" y="186" text-anchor="end">Aviso à equipe</text>
+          <circle class="node-dot rose" cx="404" cy="238" r="15"/><text class="node-txt" x="404" y="243" text-anchor="middle">↩</text>
+          <text class="node-txt" x="452" y="274" text-anchor="end">Retorno programado</text>
+        </svg>
+        <figcaption><strong>Um pedido entra, três coisas acontecem:</strong> o contato fica cadastrado, a equipe é avisada e o retorno já nasce programado. É esse desenho que você testa logo abaixo.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- SIMULADOR -->
+  <section id="simulador" class="wrap reveal">
+    <p class="kicker">Teste agora</p>
+    <h2>Simulador de atendimento: a conversa na frente, a tarefa atrás</h2>
+    <p class="sub">Escolha um cenário e avance passo a passo. À esquerda, o que o visitante lê; à direita, o trabalho interno que a automação faz ao mesmo tempo — cadastro, aviso e retorno programado.</p>
+
+    <div class="sim">
+      <span class="sim-tag">Simulação ilustrativa — conversa de exemplo, nenhum dado é enviado</span>
+      <div class="scenarios" role="group" aria-label="Escolha o cenário da simulação">
+        <button type="button" class="scenario" data-scenario="orcamento" aria-pressed="true">Pedir um orçamento<small>“Quanto custa e como funciona?”</small></button>
+        <button type="button" class="scenario" data-scenario="agendamento" aria-pressed="false">Agendar um horário<small>“Quero marcar para esta semana”</small></button>
+        <button type="button" class="scenario" data-scenario="horario" aria-pressed="false">Dúvida de horário<small>“Vocês abrem no sábado?”</small></button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="chat" aria-live="polite">
+          <div class="chat-head">
+            <span class="avatar" aria-hidden="true">0W</span>
+            <div><strong>Atendimento da sua empresa</strong><span>responde na hora, a qualquer hora</span></div>
+          </div>
+          <div class="msgs" id="msgs">
+            <p class="chat-empty">Toque em <strong>“Avançar conversa”</strong> para ver a primeira mensagem chegar.</p>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <h3>Nos bastidores, ao mesmo tempo</h3>
+          <p>Cada passo da conversa dispara uma tarefa interna — sem ninguém precisar anotar à mão.</p>
+          <div id="taskList"></div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <button type="button" class="btn" id="nextStep">Avançar conversa →</button>
+        <button type="button" class="btn ghost" id="restartSim">Reiniciar</button>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+      <p class="sim-status" id="simStatus" role="status"></p>
+    </div>
+  </section>
+
+  <!-- MAPA DE FLUXO -->
+  <section id="fluxo" class="wrap reveal">
+    <p class="kicker">Mapa do fluxo</p>
+    <h2>Toque em cada nó e veja o que acontece ali</h2>
+    <p class="sub">Toda automação da 0WEB segue este desenho: entra um pedido, a IA entende, decide o caminho, executa a tarefa interna e programa o retorno. Quando algo foge do roteiro, uma pessoa da sua equipe é chamada — com o contexto já organizado.</p>
+
+    <div class="flowmap">
+      <div class="nodes" role="group" aria-label="Nós do fluxo de automação">
+        <button type="button" class="fnode" data-node="entrada" aria-pressed="true"><span class="num">1</span><span><strong>Entrada</strong><span>A mensagem chega pelo canal que o cliente já usa.</span></span></button>
+        <div class="connector" aria-hidden="true"></div>
+        <button type="button" class="fnode" data-node="entendimento" aria-pressed="false"><span class="num">2</span><span><strong>Entendimento</strong><span>A IA lê a intenção: orçamento, agendamento, dúvida…</span></span></button>
+        <div class="connector" aria-hidden="true"></div>
+        <button type="button" class="fnode" data-node="decisao" aria-pressed="false"><span class="num">3</span><span><strong>Decisão</strong><span>O fluxo escolhe o caminho — ou chama uma pessoa.</span></span></button>
+        <div class="connector" aria-hidden="true"></div>
+        <button type="button" class="fnode" data-node="acao" aria-pressed="false"><span class="num">4</span><span><strong>Ação interna</strong><span>Cadastro, aviso à equipe, tarefa criada.</span></span></button>
+        <div class="connector" aria-hidden="true"></div>
+        <button type="button" class="fnode" data-node="retorno" aria-pressed="false"><span class="num">5</span><span><strong>Retorno programado</strong><span>Follow-up na hora certa, sem esquecer ninguém.</span></span></button>
+      </div>
+
+      <aside class="detail" id="nodeDetail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- O QUE AUTOMATIZAR -->
+  <section id="automatizar" class="wrap reveal">
+    <p class="kicker">Onde a IA trabalha por você</p>
+    <h2>Quatro frentes, um mesmo desenho</h2>
+    <p class="sub">A automação não é um robô solto: é o processo da sua empresa desenhado em fluxo, com a IA cuidando das etapas repetitivas e a sua equipe cuidando do que pede julgamento humano.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fd8ff" stroke-width="2"><path d="M21 12a8 8 0 1 1-3.2-5.9L21 5v4h-4"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Processos</h3>
+        <p>Etapas que hoje dependem de alguém lembrar viram fluxo: o pedido entra, anda sozinho e só para onde precisa de decisão.</p>
+        <ul><li>Triagem e encaminhamento</li><li>Confirmações automáticas</li><li>Lembretes de prazo</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fd8ff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Atendimento</h3>
+        <p>Respostas na hora para as perguntas de sempre — horário, endereço, como funciona — com a linguagem da sua empresa.</p>
+        <ul><li>Dúvidas frequentes</li><li>Horários e funcionamento</li><li>Passagem para uma pessoa</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fd8ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#3fd8ff"/></svg></div>
+        <h3>Leads</h3>
+        <p>Quem pede orçamento é acolhido na hora, cadastrado com o contexto da conversa e acompanhado até a resposta.</p>
+        <ul><li>Cadastro com contexto</li><li>Aviso imediato à equipe</li><li>Retorno programado</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fd8ff" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg></div>
+        <h3>Tarefas internas</h3>
+        <p>O trabalho invisível — anotar, avisar, cobrar retorno, atualizar planilha — acontece nos bastidores de cada conversa.</p>
+        <ul><li>Avisos internos</li><li>Tarefas com responsável</li><li>Resumo do dia para a equipe</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMO COMEÇA -->
+  <section class="wrap reveal">
+    <p class="kicker">Como começa</p>
+    <h2>Primeiro o seu processo, depois a tecnologia</h2>
+    <div class="cards">
+      <article class="card"><h3>1 · Escuta do processo</h3><p>Você conta como atende hoje: quais perguntas se repetem, onde o pedido trava, o que a equipe anota à mão.</p></article>
+      <article class="card"><h3>2 · Desenho do fluxo</h3><p>A 0WEB desenha os nós da conversa e das tarefas internas, com os pontos em que uma pessoa assume.</p></article>
+      <article class="card"><h3>3 · Teste com cenários reais</h3><p>Você testa como no simulador acima — orçamento, agendamento, dúvida — e ajusta as respostas antes de valer.</p></article>
+      <article class="card"><h3>4 · Ajuste contínuo</h3><p>Com o uso, o fluxo aprende onde as pessoas travam e ganha novos caminhos, sem recomeçar do zero.</p></article>
+    </div>
+  </section>
+
+  <!-- TEIA -->
+  <section id="teia" class="wrap reveal">
+    <p class="kicker">Serviços ligados a este</p>
+    <h2>A automação conversa com o resto da 0WEB</h2>
+    <p class="sub">Um nó puxa o outro: o atendimento automatizado rende mais quando o site, a presença nas buscas e os sistemas internos falam a mesma língua.</p>
+    <div class="web">
+      <a href="https://0web.com.br/servicos/chatbot-whatsapp"><span class="rel">Canal de entrada</span><strong>Chatbot para WhatsApp</strong><span>A porta onde a conversa automatizada acontece, no aplicativo que o cliente já abre todo dia.</span><span class="go">Conhecer →</span></a>
+      <a href="https://0web.com.br/servicos/sistemas-web"><span class="rel">Bastidores</span><strong>Sistemas Web</strong><span>Onde cadastros, tarefas e avisos da automação ficam organizados para a equipe.</span><span class="go">Conhecer →</span></a>
+      <a href="https://0web.com.br/servicos/criacao-de-sites"><span class="rel">Vitrine</span><strong>Criação de Sites</strong><span>O site que recebe a visita e entrega o pedido direto para o fluxo automatizado.</span><span class="go">Conhecer →</span></a>
+      <a href="https://0web.com.br/servicos/seo"><span class="rel">Descoberta</span><strong>SEO</strong><span>Ser encontrado nas buscas para a automação ter conversa para atender.</span><span class="go">Conhecer →</span></a>
+      <a href="https://0web.com.br/portfolio"><span class="rel">Prova de trabalho</span><strong>Portfólio 0WEB</strong><span>Veja páginas e projetos já no ar, feitos para negócios de vários segmentos.</span><span class="go">Ver portfólio →</span></a>
+      <a href="https://0web.com.br/site-profissional"><span class="rel">Comece pelo site</span><strong>Site Profissional</strong><span>A base completa para a sua empresa aparecer, ser encontrada e receber pedidos.</span><span class="go">Conhecer →</span></a>
+      <a href="https://0web.com.br/site-90-por-ano"><span class="rel">Entrada leve</span><strong>Site 90 por ano</strong><span>Uma forma simples de colocar a empresa na internet e começar a receber contatos.</span><span class="go">Conhecer →</span></a>
+    </div>
+  </section>
+
+  <!-- ETAPAS GUIADAS -->
+  <section id="comecar" class="wrap reveal">
+    <p class="kicker">Monte o seu cenário</p>
+    <h2>Cinco passos para desenhar a sua automação</h2>
+    <p class="sub">Responda no seu ritmo. No fim, você vê o resumo do cenário montado — nesta página de demonstração, nada é enviado.</p>
+
+    <div class="steps-shell">
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      <p class="progress-label" id="progressLabel">Passo 1 de 5 — Necessidade</p>
+
+      <div class="step active" data-step="0">
+        <h3>O que você quer automatizar primeiro?</h3>
+        <p class="hint">Escolha a necessidade que mais pesa hoje. Dá para ampliar depois.</p>
+        <div class="chips" data-field="necessidade">
+          <button type="button" class="chip" aria-pressed="false">Atendimento e dúvidas</button>
+          <button type="button" class="chip" aria-pressed="false">Pedidos de orçamento</button>
+          <button type="button" class="chip" aria-pressed="false">Agendamentos</button>
+          <button type="button" class="chip" aria-pressed="false">Tarefas internas da equipe</button>
+          <button type="button" class="chip" aria-pressed="false">Acompanhamento de leads</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="1">
+        <h3>Qual é o segmento do negócio?</h3>
+        <p class="hint">O fluxo muda conforme o ramo: as perguntas de uma clínica não são as de uma oficina.</p>
+        <div class="fields">
+          <label class="f">Segmento
+            <span>Escolha o mais próximo — ou descreva com suas palavras.</span>
+            <select id="segmento">
+              <option value="">Selecione…</option>
+              <option>Saúde e bem-estar</option><option>Beleza e estética</option>
+              <option>Serviços e manutenção</option><option>Comércio e lojas</option>
+              <option>Alimentação</option><option>Educação e cursos</option>
+              <option>Imobiliário</option><option>Outro segmento</option>
+            </select>
+          </label>
+          <label class="f">Se quiser, detalhe
+            <span>Ex.: “clínica odontológica”, “oficina mecânica”, “loja de móveis”.</span>
+            <input type="text" id="segmentoDetalhe" placeholder="Descreva o seu negócio" autocomplete="organization-title">
+          </label>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>Onde o negócio atende?</h3>
+        <p class="hint">Município e UF ajudam a desenhar horários, área de atendimento e linguagem do fluxo.</p>
+        <div class="fields two">
+          <label class="f">Município
+            <span>Cidade principal de atendimento.</span>
+            <input type="text" id="municipio" placeholder="Ex.: Curitiba" autocomplete="address-level2">
+          </label>
+          <label class="f">UF
+            <span>Sigla do estado.</span>
+            <select id="uf">
+              <option value="">UF</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
+              <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
+              <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+              <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
+              <option>SE</option><option>TO</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>Qual é a prioridade agora?</h3>
+        <p class="hint">Isso define por onde o desenho começa: responder rápido, organizar a casa ou não perder pedido.</p>
+        <div class="chips" data-field="prioridade">
+          <button type="button" class="chip" aria-pressed="false">Responder na hora, mesmo fora do horário</button>
+          <button type="button" class="chip" aria-pressed="false">Não perder nenhum pedido</button>
+          <button type="button" class="chip" aria-pressed="false">Organizar cadastros e tarefas</button>
+          <button type="button" class="chip" aria-pressed="false">Acompanhar quem pediu orçamento</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h3>Quem recebe o desenho do cenário?</h3>
+        <p class="hint">Nome e WhatsApp para a conversa continuar com uma pessoa da 0WEB. Nesta demonstração, nada é enviado.</p>
+        <div class="fields two">
+          <label class="f">Seu nome
+            <span>Como podemos te chamar.</span>
+            <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+          </label>
+          <label class="f">Seu WhatsApp
+            <span>Com DDD — é para onde o retorno vai.</span>
+            <input type="tel" id="whats" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel">
+          </label>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="summary" id="summaryBox"></div>
+      </div>
+
+      <div class="steps-nav">
+        <button type="button" class="btn ghost" id="backBtn" disabled>← Voltar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="nextBtn">Continuar →</button>
+      </div>
+      <p class="sim-status" id="stepsStatus" role="status"></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap reveal">
+    <p class="kicker">Perguntas frequentes</p>
+    <h2>Antes de automatizar</h2>
+    <details>
+      <summary>A IA substitui a minha equipe?</summary>
+      <p>Não. Ela assume as etapas repetitivas — responder o básico, cadastrar, avisar, lembrar — e chama uma pessoa quando o assunto pede julgamento, negociação ou cuidado. A equipe ganha tempo para o que só gente faz bem.</p>
+    </details>
+    <details>
+      <summary>E se o cliente perguntar algo fora do roteiro?</summary>
+      <p>O fluxo reconhece o limite e passa a conversa para a sua equipe já com o contexto organizado: quem é, o que pediu e o que já foi respondido. Ninguém fica falando sozinho com um robô travado.</p>
+    </details>
+    <details>
+      <summary>Preciso já ter site ou sistema para automatizar?</summary>
+      <p>Não necessariamente. A automação pode começar pelo atendimento e crescer para os bastidores. Se fizer sentido, ela se liga ao site e aos sistemas da 0WEB — veja os <a href="#teia">serviços ligados</a> acima.</p>
+    </details>
+    <details>
+      <summary>As respostas têm a cara da minha empresa?</summary>
+      <p>Sim. O fluxo é desenhado a partir do seu processo e da sua linguagem: horários, regras, jeito de falar. Você testa os cenários antes de a automação atender de verdade.</p>
+    </details>
+  </section>
+
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Qual conversa da sua empresa merece andar sozinha?</h2>
+      <p>Monte o cenário em cinco passos e veja o desenho tomar forma: a conversa na frente, o trabalho organizado atrás.</p>
+      <a class="btn" href="#comecar">Montar meu cenário</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="https://0web.com.br/"><img src="https://0web.com.br/0web-logo.webp" alt="0WEB" width="130" height="36"></a>
+    <span>Automação com Inteligência Artificial — processos, atendimento, leads e tarefas internas.</span>
+    <nav aria-label="Rodapé">
+      <a href="https://0web.com.br/servicos/chatbot-whatsapp">Chatbot WhatsApp</a>
+      <a href="https://0web.com.br/servicos/sistemas-web">Sistemas Web</a>
+      <a href="https://0web.com.br/servicos/criacao-de-sites">Criação de Sites</a>
+      <a href="https://0web.com.br/servicos/seo">SEO</a>
+      <a href="https://0web.com.br/portfolio">Portfólio</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* reaparição no scroll (conteúdo visível por padrão sem JS) */
+  if(!reduced && "IntersectionObserver" in window){
+    document.documentElement.classList.add("motion");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.classList.toggle("in", e.isIntersecting); });
+    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- SIMULADOR ---------- */
+  var scenarios = {
+    orcamento: {
+      label:"Pedido de orçamento",
+      steps:[
+        {who:"visitor", text:"Oi! Vocês fazem orçamento? Queria saber quanto fica e como funciona.",
+         task:{t:"Lead cadastrado", s:"Nome, canal e assunto registrados com o contexto da conversa."}},
+        {who:"assistant", text:"Oi! Faço sim. Para montar o orçamento certo, me conta: o que você precisa e para quando?",
+         task:{t:"Aviso enviado à equipe", s:"“Novo pedido de orçamento” chega na hora para quem atende."}},
+        {who:"visitor", text:"Preciso para a semana que vem, é um serviço aqui na minha cidade mesmo.",
+         task:{t:"Pedido qualificado", s:"Prazo e cidade anotados no cadastro, sem digitação manual."}},
+        {who:"assistant", text:"Perfeito, já deixei tudo registrado. Uma pessoa da equipe confirma os detalhes e te passa os valores por aqui mesmo.",
+         task:{t:"Retorno programado", s:"Se não houver resposta, o follow-up lembra a equipe — e o cliente."}},
+        {who:"system", text:"Conversa entregue à equipe com cadastro, contexto e próximo passo.",
+         task:{t:"Tarefa criada com responsável", s:"O pedido vira tarefa acompanhável até o fechamento."}}
+      ]
+    },
+    agendamento: {
+      label:"Agendamento",
+      steps:[
+        {who:"visitor", text:"Olá, queria agendar um horário para esta semana. Tem vaga?",
+         task:{t:"Contato cadastrado", s:"Quem pediu, por qual canal e o que procura — registrado."}},
+        {who:"assistant", text:"Tem sim! Prefere manhã ou tarde? Te mostro os horários livres.",
+         task:{t:"Agenda consultada", s:"A automação lê os horários disponíveis antes de responder."}},
+        {who:"visitor", text:"Tarde é melhor para mim.",
+         task:{t:"Preferência anotada", s:"A escolha entra no cadastro e orienta as próximas ofertas."}},
+        {who:"assistant", text:"Reservado para você no período da tarde. Te mando a confirmação e um lembrete antes do horário.",
+         task:{t:"Aviso + lembrete programados", s:"Equipe avisada da reserva; lembrete ao cliente já agendado."}},
+        {who:"system", text:"Horário na agenda, equipe avisada e lembrete a caminho.",
+         task:{t:"Follow-up pós-atendimento", s:"Depois do horário, a automação pergunta como foi."}}
+      ]
+    },
+    horario: {
+      label:"Dúvida de horário",
+      steps:[
+        {who:"visitor", text:"Boa noite! Vocês abrem no sábado?",
+         task:{t:"Dúvida registrada", s:"A pergunta entra no histórico, mesmo fora do horário comercial."}},
+        {who:"assistant", text:"Boa noite! Abrimos sim, no sábado pela manhã. Quer que eu já deixe um horário reservado para você?",
+         task:{t:"Resposta na hora", s:"A dúvida de sempre não espera a equipe chegar na segunda."}},
+        {who:"visitor", text:"Quero sim, sábado de manhã está ótimo.",
+         task:{t:"Interesse convertido em cadastro", s:"A dúvida vira contato qualificado, com preferência anotada."}},
+        {who:"assistant", text:"Pronto, deixei anotado. A equipe confirma com você no próximo horário de atendimento.",
+         task:{t:"Aviso à equipe", s:"“Cliente quer sábado de manhã” espera organizado na fila."}},
+        {who:"system", text:"Dúvida respondida à noite, pedido pronto para a equipe de manhã.",
+         task:{t:"Retorno programado", s:"Follow-up garante que o pedido não esfrie até a confirmação."}}
+      ]
+    }
+  };
+
+  var msgsEl = document.getElementById("msgs"),
+      taskListEl = document.getElementById("taskList"),
+      nextStepBtn = document.getElementById("nextStep"),
+      restartBtn = document.getElementById("restartSim"),
+      dotsEl = document.getElementById("dots"),
+      simStatus = document.getElementById("simStatus"),
+      current = "orcamento", stepIndex = 0;
+
+  function renderTasks(){
+    var steps = scenarios[current].steps;
+    taskListEl.innerHTML = steps.map(function(st,i){
+      return '<div class="task'+(i<stepIndex?" done":"")+'"><span class="box" aria-hidden="true">'+(i<stepIndex?"✓":"")+
+        '</span><span><strong>'+st.task.t+'</strong><span>'+st.task.s+'</span></span></div>';
+    }).join("");
+    dotsEl.innerHTML = steps.map(function(_,i){ return '<i class="'+(i<stepIndex?"on":"")+'"></i>'; }).join("");
+  }
+  function resetSim(){
+    stepIndex = 0;
+    msgsEl.innerHTML = '<p class="chat-empty">Toque em <strong>“Avançar conversa”</strong> para ver a primeira mensagem chegar.</p>';
+    nextStepBtn.disabled = false;
+    nextStepBtn.textContent = "Avançar conversa →";
+    simStatus.textContent = "Cenário: " + scenarios[current].label + ". Passo 0 de " + scenarios[current].steps.length + ".";
+    renderTasks();
+  }
+  function advance(){
+    var steps = scenarios[current].steps;
+    if(stepIndex >= steps.length) return;
+    if(stepIndex === 0) msgsEl.innerHTML = "";
+    var st = steps[stepIndex];
+    var div = document.createElement("div");
+    div.className = "msg " + st.who;
+    if(st.who === "visitor") div.innerHTML = "<small>Visitante</small>" + st.text;
+    else if(st.who === "assistant") div.innerHTML = "<small>Atendimento automatizado</small>" + st.text;
+    else div.textContent = st.text;
+    msgsEl.appendChild(div);
+    stepIndex++;
+    renderTasks();
+    if(stepIndex >= steps.length){
+      nextStepBtn.disabled = true;
+      nextStepBtn.textContent = "Conversa concluída ✓";
+      simStatus.textContent = "Fim da simulação de " + scenarios[current].label.toLowerCase() +
+        ": a conversa terminou e todas as tarefas internas ficaram feitas. Troque de cenário ou reinicie para ver de novo.";
+    } else {
+      simStatus.textContent = "Passo " + stepIndex + " de " + steps.length + " — repare na tarefa interna que acendeu à direita.";
+    }
+  }
+  document.querySelectorAll(".scenario").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".scenario").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      current = btn.getAttribute("data-scenario");
+      resetSim();
+    });
+  });
+  nextStepBtn.addEventListener("click", advance);
+  restartBtn.addEventListener("click", resetSim);
+  resetSim();
+
+  /* ---------- MAPA DE FLUXO ---------- */
+  var nodes = {
+    entrada:{tag:"Nó 1 · Entrada", title:"A mensagem chega onde o cliente já está",
+      body:"Nada de obrigar o visitante a aprender um canal novo. O pedido entra pelo caminho que ele já usa — e a automação assume a partir daí, a qualquer hora do dia ou da noite.",
+      items:["<strong>Fora do horário</strong> a conversa não espera: é acolhida na hora.","<strong>Origem registrada:</strong> de onde veio o contato entra no cadastro."]},
+    entendimento:{tag:"Nó 2 · Entendimento", title:"A IA lê a intenção, não só palavras soltas",
+      body:"“Quanto fica?”, “tem vaga sábado?” e “vocês abrem hoje?” são pedidos diferentes — e cada um merece um caminho. A automação interpreta o que a pessoa quer antes de responder.",
+      items:["<strong>Intenções do seu ramo:</strong> orçamento, agendamento, dúvida, suporte.","<strong>Linguagem real:</strong> entende o jeito que o cliente escreve, com pressa e abreviação."]},
+    decisao:{tag:"Nó 3 · Decisão", title:"O fluxo escolhe o caminho — e sabe a hora de chamar gente",
+      body:"Pergunta simples, resposta direta. Assunto delicado, negociação ou algo fora do roteiro: a conversa passa para uma pessoa da equipe, com tudo o que já foi dito organizado.",
+      items:["<strong>Regras suas:</strong> você define o que a IA resolve e o que é humano.","<strong>Sem beco sem saída:</strong> ninguém fica preso falando com um robô."]},
+    acao:{tag:"Nó 4 · Ação interna", title:"Enquanto conversa, o bastidor trabalha",
+      body:"Cada passo da conversa dispara a tarefa correspondente: cadastro criado, equipe avisada, compromisso na agenda, tarefa com responsável. O trabalho invisível deixa de depender de memória.",
+      items:["<strong>Cadastro com contexto:</strong> quem é, o que pediu, para quando.","<strong>Aviso imediato:</strong> a equipe sabe do pedido novo na hora."]},
+    retorno:{tag:"Nó 5 · Retorno programado", title:"Nenhum pedido esfria esquecido",
+      body:"Quem pediu orçamento e sumiu, quem agendou e precisa de lembrete, quem foi atendido e merece um “como foi?”: o retorno já nasce programado junto com a conversa.",
+      items:["<strong>Follow-up no tempo certo:</strong> nem cobrança chata, nem silêncio.","<strong>Histórico completo:</strong> cada retorno sabe do que está falando."]}
+  };
+  var detailEl = document.getElementById("nodeDetail");
+  function showNode(key){
+    var n = nodes[key];
+    detailEl.innerHTML = '<span class="tag">'+n.tag+'</span><h3>'+n.title+'</h3><p>'+n.body+'</p><ul>'+
+      n.items.map(function(i){ return "<li>"+i+"</li>"; }).join("") + "</ul>";
+    document.querySelectorAll(".fnode").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-node")===key ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".fnode").forEach(function(btn){
+    btn.addEventListener("click", function(){ showNode(btn.getAttribute("data-node")); });
+  });
+  showNode("entrada");
+
+  /* ---------- ETAPAS GUIADAS ---------- */
+  var answers = {necessidade:"", prioridade:""};
+  document.querySelectorAll(".chips").forEach(function(group){
+    var field = group.getAttribute("data-field");
+    group.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        group.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+        chip.setAttribute("aria-pressed","true");
+        answers[field] = chip.textContent.trim();
+        stepsStatus.textContent = "";
+      });
+    });
+  });
+
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".step")),
+      bar = document.getElementById("progressBar"),
+      label = document.getElementById("progressLabel"),
+      backBtn = document.getElementById("backBtn"),
+      nextBtn = document.getElementById("nextBtn"),
+      stepsStatus = document.getElementById("stepsStatus"),
+      summaryBox = document.getElementById("summaryBox"),
+      names = ["Necessidade","Segmento","Município/UF","Prioridade","Nome e WhatsApp","Resumo"],
+      cur = 0;
+
+  function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; }
+  function esc(s){ return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  function validate(){
+    if(cur===0 && !answers.necessidade) return "Escolha uma necessidade para continuar — é ela que desenha o primeiro nó do fluxo.";
+    if(cur===1 && !val("segmento") && !val("segmentoDetalhe")) return "Conte o segmento do negócio: ele muda as perguntas que a automação faz.";
+    if(cur===2 && (!val("municipio") || !val("uf"))) return "Informe município e UF para o desenho considerar a sua área de atendimento.";
+    if(cur===3 && !answers.prioridade) return "Escolha a prioridade: ela define por onde o desenho começa.";
+    if(cur===4 && (!val("nome") || val("whats").replace(/\D/g,"").length < 10)) return "Informe seu nome e um WhatsApp com DDD para o retorno chegar à pessoa certa.";
+    return "";
+  }
+  function renderSummary(){
+    var segmento = val("segmentoDetalhe") || val("segmento") || "—";
+    summaryBox.innerHTML =
+      "<h4>Resumo do seu cenário</h4><dl>"+
+      "<div><dt>Necessidade</dt><dd>"+esc(answers.necessidade||"—")+"</dd></div>"+
+      "<div><dt>Segmento</dt><dd>"+esc(segmento)+"</dd></div>"+
+      "<div><dt>Onde atende</dt><dd>"+esc((val("municipio")||"—")+" / "+(val("uf")||"—"))+"</dd></div>"+
+      "<div><dt>Prioridade</dt><dd>"+esc(answers.prioridade||"—")+"</dd></div>"+
+      "<div><dt>Nome</dt><dd>"+esc(val("nome")||"—")+"</dd></div>"+
+      "<div><dt>WhatsApp</dt><dd>"+esc(val("whats")||"—")+"</dd></div></dl>"+
+      "<p>É a partir deste desenho que a 0WEB monta o fluxo: a conversa na frente, cadastro, aviso e retorno programado atrás. "+
+      "Nesta página de demonstração, <strong>nada foi enviado</strong> — o resumo fica só no seu navegador.</p>";
+  }
+  function showStep(n){
+    cur = n;
+    stepEls.forEach(function(el,i){ el.classList.toggle("active", i===cur); });
+    bar.style.width = ((cur+1)/stepEls.length*100) + "%";
+    label.textContent = cur < 5 ? ("Passo "+(cur+1)+" de 5 — "+names[cur]) : "Cenário montado — confira o resumo";
+    backBtn.disabled = cur===0;
+    nextBtn.textContent = cur===4 ? "Ver meu resumo →" : (cur===5 ? "Montar outro cenário" : "Continuar →");
+    stepsStatus.textContent = "";
+    if(cur===5) renderSummary();
+  }
+  nextBtn.addEventListener("click", function(){
+    if(cur===5){ showStep(0); return; }
+    var err = validate();
+    if(err){ stepsStatus.textContent = err; return; }
+    showStep(cur+1);
+  });
+  backBtn.addEventListener("click", function(){ if(cur>0) showStep(cur-1); });
+  showStep(0);
+})();
+</script>
+</body>
+</html>
