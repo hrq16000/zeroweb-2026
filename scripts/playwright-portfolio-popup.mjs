@@ -98,7 +98,7 @@ const failures = [];
 
 // A renderer that stops responding must fail the gate instead of holding the
 // entire catalog until GitHub cancels the job. Keep the original assertions.
-const SLUG_DEADLINE_MS = 120_000;
+const SLUG_DEADLINE_MS = 210_000;
 const CLOSE_DEADLINE_MS = 12_000;
 async function deadline(label, work, ms) {
   let timer;
@@ -117,9 +117,12 @@ function createScope(slug) {
   const contexts = new Set();
   let closed = false;
   let phase = "início";
+  const diagnostics = new Set();
   return {
     mark(next) { phase = next; },
+    note(event) { diagnostics.add(event); },
     phase: () => phase,
+    diagnostics: () => [...diagnostics].join(", "),
     async open(active) {
       if (closed) throw Error(`${slug}: tentativa já encerrada`);
       const context = await active.newContext({ viewport: { width: 1280, height: 1200 } });
@@ -152,41 +155,34 @@ function createScope(slug) {
 const CONCURRENCY = Number(process.env.POPUP_CONCURRENCY ?? 6);
 
 /**
- * O gate verifica estado/comportamento, não a precisão do relógio de 10s.
- * Para o catálogo inteiro, timers longos do browser são comprimidos somente
- * no contexto E2E. Isso mantém as mesmas asserções (inclusive regressões que
- * voltariam a agendar o popup), sem multiplicar 10–25s por slug.
- *
- * POPUP_REAL_TIMING=1 restaura os tempos reais para uma auditoria temporal.
+ * Exercise the actual production timers. A global timer monkeypatch also
+ * compressed the 5s hydration guard to 800ms, causing false blank-screen
+ * recovery while lazy routes were still committing. Never compress application
+ * timers or use the QA mode that bypasses the preview/suppression rules.
+ * Observe the 10s primary timer and 25s fallback with reasonable CI headroom.
  */
-const REAL_TIMING = process.env.POPUP_REAL_TIMING === "1";
-const TIMER_FLOOR_MS = Number(process.env.POPUP_TEST_TIMER_FLOOR_MS ?? 5000);
-const TIMER_CAP_MS = Number(process.env.POPUP_TEST_TIMER_CAP_MS ?? 800);
-const APPEAR_WAIT_MS = Number(process.env.POPUP_APPEAR_MS ?? (REAL_TIMING ? 20000 : 6000));
-const REAPPEAR_WAIT_MS = Number(process.env.POPUP_REAPPEAR_MS ?? (REAL_TIMING ? 13000 : 2200));
-const SILENT_WAIT_MS = Number(process.env.POPUP_SILENT_MS ?? (REAL_TIMING ? 13000 : 2200));
-
-async function installTimerAcceleration(page) {
-  if (REAL_TIMING) return;
-  await page.addInitScript(
-    ({ floorMs, capMs }) => {
-      const nativeSetTimeout = window.setTimeout.bind(window);
-      window.setTimeout = (handler, timeout, ...args) => {
-        const delay =
-          typeof timeout === "number" && timeout >= floorMs ? Math.min(timeout, capMs) : timeout;
-        return nativeSetTimeout(handler, delay, ...args);
-      };
-    },
-    { floorMs: TIMER_FLOOR_MS, capMs: TIMER_CAP_MS },
-  );
-}
+const APPEAR_WAIT_MS = 35_000;
+const REAPPEAR_WAIT_MS = 28_000;
+const SILENT_WAIT_MS = 28_000;
 
 async function countPopups(url, scope, { expect = 1, waitMs = APPEAR_WAIT_MS } = {}) {
   scope.mark(`abrir ${new URL(url).pathname}${new URL(url).search}`);
   const active = await getBrowser();
   const context = await scope.open(active);
   const page = await context.newPage();
-  await installTimerAcceleration(page);
+  // Collect only classifications; never log query values, messages or PII.
+  page.on("console", message => {
+    if (/\[hydration\]|\[hydration-fallback\]/i.test(message.text())) scope.note("console:hydration");
+  });
+  page.on("pageerror", error => {
+    if (/\$_TSR|dehydrated|Invariant failed|dynamically imported module/i.test(String(error?.message || ""))) {
+      scope.note("pageerror:hydration");
+    } else scope.note("pageerror:other");
+  });
+  page.on("framenavigated", frame => {
+    if (frame !== page.mainFrame()) return;
+    try { if (new URL(frame.url()).searchParams.has("__hb")) scope.note("navigation:hydration-retry"); } catch {}
+  });
   scope.mark(`navegação ${new URL(url).search || "normal"}`);
   const response = await page.goto(url, { waitUntil: "domcontentloaded" });
   if (!response || response.status() !== 200) {
@@ -195,8 +191,7 @@ async function countPopups(url, scope, { expect = 1, waitMs = APPEAR_WAIT_MS } =
   }
   scope.mark(`verificação de pop-up ${new URL(url).search || "normal"}`);
   if (expect > 0) {
-    // Timer padrão do pop-up é 10s; espera orientada a evento com folga para
-    // compilação a frio do dev server.
+    // Wait for the real primary or fallback timer. Never alter runtime clocks.
     await page
       .locator('[data-testid="portfolio-upsell"]')
       .first()
@@ -204,6 +199,9 @@ async function countPopups(url, scope, { expect = 1, waitMs = APPEAR_WAIT_MS } =
       .catch(() => {});
   } else {
     await page.waitForTimeout(waitMs);
+  }
+  if (await page.locator("#hydration-fallback").isVisible()) {
+    throw Error("fallback de hidratação visível na entrada");
   }
   const count = await page.locator('[data-testid="portfolio-upsell"]').count();
   return { context, page, count };
@@ -279,6 +277,9 @@ async function checkSlug(slug, scope) {
       return Math.abs(root.scrollHeight - root.clientHeight - root.scrollTop) <= 4;
     }, undefined, { polling: 100, timeout: 10_000 });
     await page.waitForTimeout(500);
+    if (await page.locator("#hydration-fallback").isVisible()) {
+      throw Error("fallback de hidratação visível após rolagem");
+    }
     if (!(await popup.isVisible())) local.push(`${slug}: o rodapé fechou o pop-up`);
     else {
       scope.mark("fechamento e retorno ao topo");
@@ -293,6 +294,9 @@ async function checkSlug(slug, scope) {
       .first()
       .waitFor({ state: "visible", timeout: APPEAR_WAIT_MS })
       .catch(() => {});
+    if (await page.locator("#hydration-fallback").isVisible()) {
+      throw Error("fallback de hidratação visível após recarga");
+    }
     if ((await popup.count()) !== 1 || !(await popup.first().isVisible()))
       local.push(`${slug}: esperado um pop-up visível após recarga`);
   }
@@ -343,7 +347,7 @@ async function runSlug(slug) {
         await new Promise((resolveRetry) => setTimeout(resolveRetry, 250));
         continue;
       }
-      result = [...(result ?? []), `/portfolio/${slug} [${scope.phase()}]: ${error instanceof Error ? error.message : String(error)}`];
+      result = [...(result ?? []), `/portfolio/${slug} [${scope.phase()}; ${scope.diagnostics() || "sem diagnóstico de hidratação"}]: ${error instanceof Error ? error.message : String(error)}`];
     }
   }
   const local = result ?? [`/portfolio/${slug}: falha desconhecida`];
@@ -354,8 +358,7 @@ async function runSlug(slug) {
 }
 
 // O catálogo continua sendo verificado por slug em contextos isolados e
-// paralelos. Por padrão, apenas os timers longos do browser são comprimidos no
-// E2E; use POPUP_REAL_TIMING=1 quando o objetivo for auditar o atraso temporal.
+// paralelos. Temporizadores reais e watchdog preservam todos os fluxos.
 const queue = [...slugs];
 const workers = Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
   for (let slug = queue.shift(); slug; slug = queue.shift()) {
