@@ -1,0 +1,23 @@
+{
+  "slug":"campanella-pizzaria",
+  "checkedAt":"2026-12-31",
+  "brand":{"asset":"/images/campanella-pizzaria/logo.webp","source":"https://pedido.brendi.com.br/campanella-centro","mediaSource":"https://images.brendi.com.br/optimized/016bf8b10a05857d504c8a6e4c77e733"},
+  "instagram":{"status":"NOT_FOUND","reason":"Busca pública por nome, endereço e telefone não confirmou perfil oficial atribuível à unidade Centro. Isso não demonstra inexistência de perfil; não reproduzir posts de homônimos.","attempts":["https://www.google.com/search?q=Campanella+Disk+Pizzas+Joaquim+Nabuco+1840+Instagram","https://www.google.com/search?q=Campanella+3283-6050+Instagram","https://restaurantguru.com.br/Campanella-Pizzas-Sao-Jose-dos-Pinhais"]},
+  "facebook":{"status":"NOT_FOUND","reason":"O agregador cita avaliações do Facebook, mas não foi confirmado perfil oficial com permalinks e mídia recente. Nenhuma publicação atribuída sem fonte.","attempts":["https://www.google.com/search?q=Campanella+Disk+Pizzas+S%C3%A3o+Jos%C3%A9+dos+Pinhais+Facebook","https://restaurantguru.com.br/Campanella-Pizzas-Sao-Jose-dos-Pinhais"]},
+  "google":{"status":"NOT_FOUND","reason":"A busca local confirmou nome, endereço e telefone; o Restaurant Guru reproduz comentários do Google. Place ID e URL do perfil Google não foram confirmados diretamente. Usar busca de mapa por endereço e apresentar avaliações explicitamente atribuídas às fontes públicas, não alegar validação direta no Google.","attempts":["https://www.google.com/maps/search/?api=1&query=Campanella+Disk+Pizzas+Rua+Joaquim+Nabuco+1840+S%C3%A3o+Jos%C3%A9+dos+Pinhais","https://restaurantguru.com.br/Campanella-Pizzas-Sao-Jose-dos-Pinhais","https://www.tripadvisor.com.br/Restaurant_Review-g303455-d4531083-Reviews-Campanella_Pizzas-Sao_Jose_Dos_Pinhais_State_of_Parana.html"]},
+  "search":{"short":["pizza delivery","pizzas doces"],"long":["Onde fica a Pizzaria Campanella em São José dos Pinhais?","Como pedir pizza delivery no Centro de São José dos Pinhais?","Quais tamanhos de pizza a Campanella tem?"]},
+  "sources":[
+    {"url":"https://pedido.brendi.com.br/campanella-centro?utm_source=brendi&v=PECAPELOLINK","facts":"Menu oficial, cinco tamanhos e fatias, opções de sabores, calzones e bebidas. O banner da marca afirma desde 1994; preços, cashback, prazo e promoções variáveis não codificados."},
+    {"url":"https://www.tripadvisor.com.br/Restaurant_Review-g303455-d4531083-Reviews-Campanella_Pizzas-Sao_Jose_Dos_Pinhais_State_of_Parana.html","facts":"4,7 de 5 em seis avaliações na consulta de 31/12/2026; endereço e telefone corroborados. Não atribuir esse rating ao Google."},
+    {"url":"https://restaurantguru.com.br/Campanella-Pizzas-Sao-Jose-dos-Pinhais","facts":"Comentários públicos sobre massa, recheio e sabor; também relata condições de brinde e entrega. Síntese editorial com link, sem depoimentos fictícios."},
+    {"url":"https://cnpj.biz/82226523000115","facts":"Cadastro empresarial de 1990; não confundir data cadastral com a tradição anunciada desde 1994."},
+    {"source":"Panfleto comercial fornecido por Henrique em 31/12/2026","facts":"Rua Joaquim Nabuco 1840 Centro, horários seg-sáb 18h–00h/dom 18h–23h; WhatsApp comercial (41) 98437-8922 e fixo (41) 3283-6050. Promoções seg-qui podem variar; direcionar ao Brendi, sem hardcode de preços promocionais."}
+  ],
+  "media":[
+    {"asset":"/images/campanella-pizzaria/marca-banner.webp","source":"https://images.brendi.com.br/optimized/80f9512f807e2e39cca4e2c2a4bcd449","kind":"material oficial, origem Brendi"},
+    {"asset":"/images/campanella-pizzaria/calzone.webp","source":"https://images.brendi.com.br/optimized/a3030e0f9953947bd84452027d1311c6","kind":"foto publicada no cardápio oficial"},
+    {"asset":"/images/campanella-pizzaria/pizza-disco.webp","source":"https://www.pexels.com/photo/yummy-pizza-with-pepperoni-slices-on-dark-background-6488932/","author":"Piotr Arnoldes","license":"https://www.pexels.com/license/","kind":"fotografia editorial ilustrativa, recorte/compressão; não é foto comprovada dos produtos Campanella"},
+    {"asset":"/images/campanella-pizzaria/fatias.webp","source":"https://www.pexels.com/photo/pizza-on-brown-wooden-board-825661/","author":"Brett Jordan","license":"https://www.pexels.com/license/","kind":"fotografia editorial ilustrativa, compressão; não é foto comprovada dos produtos Campanella"},
+    {"asset":"/images/campanella-pizzaria/social.jpg","kind":"composição original 0WEB com logo público e fotografia editorial creditada; não representa fachada ou produto da unidade"}
+  ]
+}
