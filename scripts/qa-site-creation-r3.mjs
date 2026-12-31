@@ -96,6 +96,36 @@ try{
    assert.equal(await page.locator("[data-sce-motion-ready]").count(),0,"reduced motion deve evitar armar animações");
 
  });
+ await feature(width,height,"assinaturas-r42",async(page)=>{
+   const canvas=page.locator(".sce-grass");
+   await canvas.scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>{const c=document.querySelector(".sce-grass");return c instanceof HTMLCanvasElement && c.getContext("2d").getImageData(0,0,1,1).data[3]===255});
+   const before=await canvas.evaluate(c=>c.toDataURL());
+   await page.getByRole("button",{name:"Cortar faixa",exact:true}).click();
+   assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),before,"corte acessível realmente altera a superfície");
+   await page.getByRole("button",{name:"Restaurar",exact:true}).click();
+   assert.equal(await canvas.evaluate(c=>c.toDataURL()),before,"restauração determinística");
+   await canvas.evaluate(c=>c.scrollIntoView({block:"center",behavior:"instant"}));
+   const b=await canvas.boundingBox();assert(b);
+   await page.mouse.move(b.x+b.width*.2,b.y+b.height*.55);await page.mouse.move(b.x+b.width*.8,b.y+b.height*.55,{steps:8});
+   assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),before,"ponteiro muda os pixels do gramado");
+   await page.screenshot({path:dir+"/gramado-"+width+".png",animations:"disabled"});
+   const phone=page.locator("#sce-phone-range");await phone.focus();await page.keyboard.press("Home");
+   const assembled=await page.locator(".sce-layer-4").evaluate(el=>getComputedStyle(el).transform);
+   await page.keyboard.press("End");
+   assert.equal(await phone.inputValue(),"100");
+   assert.notEqual(await page.locator(".sce-layer-4").evaluate(el=>getComputedStyle(el).transform),assembled,"camadas separam em profundidade");
+   await page.locator(".sce-phone-stage").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+   await page.screenshot({path:dir+"/aparelho-"+width+".png",animations:"disabled"});
+   const stay=page.locator("#sce-stay-range"), photo=page.locator(".sce-stay-photo");
+   await photo.scrollIntoViewIfNeeded();await photo.evaluate(el=>el.decode());assert(await photo.evaluate(el=>el.naturalWidth>0));
+   await stay.focus();await page.keyboard.press("Home");
+   const day=await photo.evaluate(el=>getComputedStyle(el).filter);
+   await page.keyboard.press("End");assert.equal(await stay.inputValue(),"100");
+   assert.notEqual(await photo.evaluate(el=>getComputedStyle(el).filter),day,"iluminação muda com slider");
+   await page.locator(".sce-stay-stage").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+   await page.screenshot({path:dir+"/hospedagem-"+width+".png",animations:"disabled"});
+ });
  await feature(width,height,"funil",async(page,scope)=>{
    await page.getByRole("button",{name:/Pareço menor/}).click();
    const cta=page.locator(".sce-need-panel [data-sce-funnel-entry=recomendador]");assert.equal(await cta.getAttribute("href"),"#sce-funil");await cta.click();
@@ -126,6 +156,16 @@ try{
    console.log("PASS",width,"intent, Outro, GEO, prioridade, consentimento, retry, nenhum envio real");
  });
  }
+ const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+ await check("gramado-toque",touch,async()=>{
+   await touch.route("**/*",r=>new URL(r.request().url()).origin===base&&r.request().method()==="GET"?r.continue():r.abort());
+   await touch.goto(base+"/servicos/criacao-de-sites",{waitUntil:"domcontentloaded"});
+   const canvas=touch.locator(".sce-grass");await canvas.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+   await touch.waitForFunction(()=>document.querySelector(".sce-grass")?.getContext("2d").getImageData(0,0,1,1).data[3]===255);
+   const before=await canvas.evaluate(c=>c.toDataURL());const b=await canvas.boundingBox();assert(b);
+   await touch.touchscreen.tap(b.x+b.width*.5,b.y+b.height*.55);
+   assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),before,"toque real altera pixels");
+ });await touch.close();
  // Motion is progressive, reversible and never required for content.
  const moving=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
  await check("motion",moving,async()=>{
