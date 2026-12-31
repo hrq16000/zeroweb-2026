@@ -22,6 +22,7 @@ import { SEO_SERVICE_EDITORIAL } from "@/lib/seo-service-editorial";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
 import { WorkProcess } from "@/components/site/WorkProcess";
+import "@/components/site/service-editorial-refinement.css";
 import { COMMERCIAL_APPROVAL_RULE, COMMERCIAL_SCOPE_RULE, serviceScopeConfirmations } from "@/lib/service-commercial-scope";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { geoCampaignHref, geoFunnelHref } from "@/lib/geo-campaign-links";
@@ -227,6 +228,10 @@ export const Route = createFileRoute("/servicos/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
+        ...(params.slug === "criacao-de-sites" ? [
+          { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/service-detail/inter.woff2", crossOrigin: "anonymous" as const },
+          { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/service-detail/space-grotesk.woff2", crossOrigin: "anonymous" as const },
+        ] : []),
         { rel: "alternate", hrefLang: "pt-BR", href: url },
         { rel: "alternate", hrefLang: "x-default", href: url },
       ],
@@ -270,10 +275,13 @@ function ServicePage() {
   type AiItem = Awaited<ReturnType<typeof import("@/lib/services-public.functions").listServicesStorefront>>["services"][number];
   const [aiItems, setAiItems] = useState<AiItem[] | null>(null);
   const relatedRef = useRef<HTMLDivElement | null>(null);
-  const [relatedReady, setRelatedReady] = useState(false);
+  const [relatedReadySlug, setRelatedReadySlug] = useState<string | null>(null);
+  const relatedReady = relatedReadySlug === slug;
   useEffect(() => {
     let alive = true;
     setAiItems(null);
+    // Recommendations are below the fold; do not fetch AI recommendations before the visitor approaches them.
+    if (!relatedReady) return;
     const timer = window.setTimeout(() => {
       void (async () => {
         try {
@@ -298,7 +306,7 @@ function ServicePage() {
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [slug]);
+  }, [slug, relatedReady]);
   // Padrão por categoria no primeiro render; troca pela escolha da IA quando chega.
   const otherSvcs = aiItems
     ? aiItems.map((s) => ({ ...(SERVICES[s.slug] ?? {}), ...s }) as unknown as ReturnType<typeof relatedServices>[number] & { price: number; imageUrl: string })
@@ -309,16 +317,16 @@ function ServicePage() {
   const [failedImageUrls, setFailedImageUrls] = useState<string[]>([]);
   useEffect(() => setFailedImageUrls([]), [slug]);
   useEffect(() => {
-    setRelatedReady(false);
+    setRelatedReadySlug(null);
     const target = relatedRef.current;
     if (!target) return;
     if (typeof IntersectionObserver === "undefined") {
-      setRelatedReady(true);
+      setRelatedReadySlug(slug);
       return;
     }
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        setRelatedReady(true);
+        setRelatedReadySlug(slug);
         observer.disconnect();
       }
     }, { rootMargin: "480px 0px" });
@@ -361,7 +369,7 @@ function ServicePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className="pt-6">
+      <main className={`pt-6${isSiteCreation || isSeo ? " service-editorial-anchor" : ""}${isSiteCreation ? " service-font-local" : slug === "automacao-com-ia" ? " service-font-system" : ""}`}>
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />
         ) : isSeo ? (
@@ -520,6 +528,7 @@ function ServicePage() {
 
 
         {isSiteCreation && <SiteCreationShowcase />}
+        <div className={isSiteCreation ? "service-editorial-tail service-editorial-creation" : isSeo ? "service-editorial-tail service-editorial-seo" : undefined}>
         <section className="py-8" aria-labelledby="service-scope-title">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <div className="grid gap-4 rounded-3xl border border-primary/20 bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1fr]">
@@ -537,7 +546,7 @@ function ServicePage() {
           </div>
         </section>
 
-        <section className="py-12 bg-muted/30">
+        {data.problems.length > 0 && <section className="py-12 bg-muted/30">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-6">O que costuma travar o resultado</h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -549,9 +558,9 @@ function ServicePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section className="py-16">
+        {data.benefits.length > 0 && <section className="py-16">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-6">Possibilidades e benefícios conforme o escopo</h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -563,9 +572,9 @@ function ServicePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section className="py-16 bg-muted/30">
+        {data.process.length > 0 && <section className="py-16 bg-muted/30">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-8">Como entregamos</h2>
             <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -578,7 +587,7 @@ function ServicePage() {
               ))}
             </ol>
           </div>
-        </section>
+        </section>}
 
         {data.richHtml && data.richHtml.trim().length > 0 && (
           <section className="py-16">
@@ -652,7 +661,7 @@ function ServicePage() {
 
         <ServiceKnowledge serviceSlug={slug} />
 
-        <section className="py-16">
+        {data.faq.length > 0 && <section className="py-16">
           <div className="mx-auto max-w-3xl px-5 lg:px-8">
             <h2 className="text-2xl lg:text-3xl font-bold mb-8 flex items-center gap-3">
               <HelpCircle className="w-7 h-7 text-primary" /> Perguntas frequentes
@@ -675,7 +684,7 @@ function ServicePage() {
             </Accordion>
 
           </div>
-        </section>
+        </section>}
 
         {hasGeo && (
           <section className="py-16 bg-muted/30">
@@ -799,6 +808,7 @@ function ServicePage() {
         {!isSiteCreation && !isSeo && (
           <>{!isProduct && <CTA />}</>
         )}
+        </div>
       </main>
       <Footer />
 </div>

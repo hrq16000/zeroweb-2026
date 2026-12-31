@@ -1,0 +1,59 @@
+/* R4 — editorial continuity, scoped to the two approved service experiences. */
+.service-editorial-anchor [id] { scroll-margin-top: 5.75rem; }
+.service-editorial-tail {
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+  --background: var(--editorial-paper);
+  --foreground: var(--editorial-ink);
+  --card: var(--editorial-card);
+  --card-foreground: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --muted-foreground: var(--editorial-secondary);
+  --border: var(--editorial-line);
+  --primary: var(--editorial-accent);
+  --primary-foreground: white;
+  --ring: var(--editorial-accent);
+}
+.service-editorial-creation {
+  --editorial-paper: #f4efe4;
+  --editorial-card: #fffcf5;
+  --editorial-muted: #eae4d9;
+  --editorial-ink: #071a2c;
+  --editorial-secondary: #44566b;
+  --editorial-line: #c9c6bc;
+  --editorial-accent: #075ca7;
+  border-top: 4px solid #19d3ff;
+}
+.service-editorial-seo {
+  --editorial-paper: #f3f1e8;
+  --editorial-card: #fdfbf5;
+  --editorial-muted: #dfe8d9;
+  --editorial-ink: #0a242a;
+  --editorial-secondary: #35565b;
+  --editorial-line: #b9c9bb;
+  --editorial-accent: #215c4c;
+  border-top: 4px solid #90d88c;
+}
+.service-editorial-tail > section { padding-block: clamp(2.25rem, 4.4vw, 4rem); }
+.service-editorial-tail > section + section { border-top: 1px solid var(--editorial-line); }
+.service-editorial-tail > section h2 { letter-spacing: -.035em; }
+.service-editorial-tail > section a:focus-visible,
+.service-editorial-tail > section button:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: 3px; }
+.service-editorial-creation > section h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+.service-editorial-tail #conhecimento-integrado { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+@media (max-width: 640px) {
+  .service-editorial-anchor [id] { scroll-margin-top: 4.75rem; }
+}
+
+/* R4.1: preserve the locally licensed font families in the approved creation
+   experience. Institutional header/footer not affected. */
+@font-face{font-family:"0WEB Detail Inter";font-style:normal;font-weight:400 700;font-display:optional;src:url("/fonts/service-detail/inter.woff2") format("woff2")}
+@font-face{font-family:"0WEB Detail Space";font-style:normal;font-weight:500 700;font-display:optional;src:url("/fonts/service-detail/space-grotesk.woff2") format("woff2")}
+.service-font-local{font-family:"0WEB Detail Inter",system-ui,sans-serif}
+.service-font-local :is(h1,h2,h3,h4){font-family:"0WEB Detail Space","0WEB Detail Inter",system-ui,sans-serif}
+
+/* Automação: the measured CLS cluster was caused entirely by the two late
+   local font requests. Use stable native fonts for this detail only; the
+   approved creation experience and institutional chrome retain their fonts. */
+.service-font-system{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.service-font-system :is(h1,h2,h3,h4){font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}

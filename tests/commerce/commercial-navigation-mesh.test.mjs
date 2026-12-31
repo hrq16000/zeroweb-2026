@@ -88,14 +88,30 @@ function resolves(target) {
   return false;
 }
 
-/** Extrai destinos internos estáticos (to= / href= / to: / href:). */
+/** Extrai navegação estática. Preload de fonte não é um link navegável;
+ * valida o arquivo público exato em vez de exigir routeTree para um asset.
+ * Um href/to comum para o mesmo caminho ainda passa pelo contrato de rotas.
+ */
 function staticTargets(src) {
+  const navigable = src.replace(/\{\s*rel:\s*["']preload["']\s*,\s*as:\s*["']font["']\s*,\s*type:\s*["']font\/woff2["']\s*,\s*href:\s*["'](\/fonts\/[a-zA-Z0-9_/-]+\.woff2)["'][^}]*\}/g, (_, path) => {
+    const file = join("public", path.slice(1));
+    assert.ok(statSync(file).isFile(), `preload não resolve para arquivo: ${path}`);
+    assert.ok(statSync(file).size > 0, `preload vazio: ${path}`);
+    return "";
+  });
   const out = [];
-  for (const m of src.matchAll(/\b(?:to|href)\s*[:=]\s*["'](\/[^"']*)["']/g)) {
+  for (const m of navigable.matchAll(/\b(?:to|href)\s*[:=]\s*["'](\/[^"']*)["']/g)) {
     out.push(m[1]);
   }
   return out;
 }
+
+test("preload de fonte é validado como asset real, não como rota de navegação", () => {
+  const preload = '{ rel: "preload", as: "font", type: "font/woff2", href: "/fonts/service-detail/inter.woff2" }';
+  assert.deepEqual(staticTargets(preload), []);
+  assert.throws(() => staticTargets(preload.replace("inter.woff2", "inexistente.woff2")));
+  assert.deepEqual(staticTargets('<a href="/fonts/service-detail/inter.woff2">link</a>'), ["/fonts/service-detail/inter.woff2"]);
+});
 
 // Arquivos da malha comercial auditada (rotas + chrome institucional).
 const MESH_FILES = [

@@ -400,7 +400,7 @@ export function SiteQuiz({
   }
   return (
     <form className="sp-quiz" method="post" action={action} onSubmit={submit} aria-busy={busy}>
-      <small>Diagnóstico gratuito</small>
+      <small>{offer === "site-90-por-ano" ? "Sua amostra gratuita · R$ 90/ano" : "Diagnóstico gratuito"}</small>
       <div className="sp-steps">
         <progress
           value={initialName ? step + 1 : step}
@@ -414,6 +414,9 @@ export function SiteQuiz({
       <h2 id="sp-dialog-title" ref={title} tabIndex={-1}>
         {other && step === 2 ? "Qual destas áreas combina com seu negócio?" : questions[step - 1]}
       </h2>
+      {step === 1 && offer === "site-90-por-ano" && (
+        <p>Escolha seu objetivo para prepararmos uma prévia do seu negócio. Só paga se aprovar.</p>
+      )}
       {step === 1 && (
         <Choices
           items={needs}
