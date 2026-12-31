@@ -1,0 +1,39 @@
+name: 0WEB R16.1 — visual editorial
+on:
+  pull_request:
+    paths:
+      - 'src/components/segments/EditorialDepth.tsx'
+      - 'src/components/segments/editorial-depth.css'
+      - 'src/routes/sites.$vertical.tsx'
+      - 'src/routes/sites.index.tsx'
+      - 'scripts/qa-sites-editorial-r16.mjs'
+      - '.github/workflows/sites-editorial-r16.yml'
+permissions:
+  contents: read
+concurrency:
+  group: r16-editorial-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run build
+        env:
+          VERCEL: '1'
+      - run: node scripts/ci-with-prod-preview.mjs -- node scripts/qa-sites-editorial-r16.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-editorial-visual
+          path: artifacts/r16-editorial/
+          if-no-files-found: warn
+          retention-days: 3
