@@ -768,7 +768,9 @@ function ServicePage() {
           </div>
         </section>
 
-        {!isProduct && !isSiteCreation && <CTA />}
+        {!isSiteCreation && (
+          <>{!isProduct && <CTA />}</>
+        )}
       </main>
       <Footer />
 </div>
