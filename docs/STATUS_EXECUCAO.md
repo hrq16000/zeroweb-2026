@@ -1,3 +1,10 @@
+## 31/12/2026 — SEO: experiência editorial R1
+
+- **Feito:** #785 publicada e homologada na main `9e7b70695f881bac044b31e1de5cf49ffcacb087`; manter Proposta A, funil e acervo `_2` imutáveis nesta rodada. Produção /servicos/seo auditada: catálogo real R$ 1.290/mês, chip de 10 dias e contrato de escopo recorrente, CTA de dúvida com sugestão de carrinho; nenhuma alteração comercial autorizada.
+- **Em andamento:** Ponto, branch exclusiva `feat/0web-seo-experiencia-r1-20261231`, base publicada acima. Muse #786 é documentação/protótipo, sem merge de runtime. Sem colisão com outras PRs abertas. Componentes isolados em desenvolvimento, ainda não ligados à rota.
+- **Direção:** radar editorial e exemplo comparativo de resultados de pesquisa, sem dados de tráfego/posição fabricados. Radar explica quatro frentes (técnica, local, conteúdo, autoridade), exemplos curtos/longos ilustrativos rotulados; conteúdo visível e interação real sem dependências novas, CSS escopado, animação discreta e reduced motion. A página mantém identidade 0WEB mas tem composição própria, sem replicar a criação de sites.
+- **Pendente:** manter preço/período/condições do catálogo e contratação explícita; integrar conteúdo específico e adequar metadados, FAQ e schema visível; captação SEO dedicada com origem própria, GEO/IBGE, opções fechadas, UTM, dedup, consentimento, fallback sem JS (R1–R4), sem alterar comportamento da R3. Conferir links canônicos, preservar index/sitemap; testar 390/768/1440, teclado, reduced motion, CI, homologar prévia e publicar somente após gates. Nenhum lead real, gasto, ajuste de campanha, infra ou banco. Reversão pelo revert exclusivo da rodada.
+ 
 ## 30/12/2026 — Vitrine interativa de sites por segmento
 
 - Base `dca63e2`, branch `feat/0web-sites-seis-experiencias-20261230`. A home liga a `/sites`. A apresentação antecede o catálogo de nove ramos e a comparação de projetos. As seis cenas usam as rotas existentes. Sem alterações em portfólios, ofertas, Header, Footer, marca, contatos ou infraestrutura. Beleza completa as nove entradas do sitemap.
