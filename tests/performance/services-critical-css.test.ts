@@ -60,3 +60,10 @@ test("two audited service details preload local licensed typography; header outs
   expect(detail).toContain("[slug, relatedReady]");
   expect(editorial).not.toContain("feTurbulence");
 });
+
+
+test("primeira dobra preserva tipografia da Criação e elimina font swap na Automação",()=>{
+  const detail=readFileSync("src/routes/servicos.$slug.tsx","utf8");const refinement=readFileSync("src/components/site/service-editorial-refinement.css","utf8");const creation=readFileSync("src/components/site/SiteCreationExperience.tsx","utf8");
+  expect(detail).toContain('params.slug === "criacao-de-sites" ? [');expect(detail).toContain('slug === "automacao-com-ia" ? " service-font-system"');
+  expect(refinement).toContain(".service-font-system :is(h1,h2,h3,h4){font-family:system-ui");expect(creation).toContain("resizeWhenVisible");expect(creation).toContain('loading="lazy" decoding="async" fetchPriority="low"');
+});

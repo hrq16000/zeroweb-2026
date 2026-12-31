@@ -237,3 +237,13 @@
     height: 100%;
   }
 }
+
+/* Keep the SSR hero visible and static until the eager photo has had a paint
+   opportunity. Pausing (not removing) the existing animation preserves each
+   scene and its timing once ready; reduced-motion overrides remain intact. */
+.paa-page[data-hero-effects-ready="false"] .paa-opening-light:before,
+.paa-page[data-hero-effects-ready="false"] .paa-opening-light:after,
+.paa-page[data-hero-effects-ready="false"] .paa-orbit-one,
+.paa-page[data-hero-effects-ready="false"] .paa-orbit-two,
+.paa-page[data-hero-effects-ready="false"] .paa-depth-card,
+.paa-page[data-hero-effects-ready="false"] .paa-scroll-note span{animation-play-state:paused}

@@ -228,7 +228,7 @@ export const Route = createFileRoute("/servicos/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        ...(["criacao-de-sites", "automacao-com-ia"].includes(params.slug) ? [
+        ...(params.slug === "criacao-de-sites" ? [
           { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/service-detail/inter.woff2", crossOrigin: "anonymous" as const },
           { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/service-detail/space-grotesk.woff2", crossOrigin: "anonymous" as const },
         ] : []),
@@ -369,7 +369,7 @@ function ServicePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className={`pt-6${isSiteCreation || isSeo ? " service-editorial-anchor" : ""}${["criacao-de-sites", "automacao-com-ia"].includes(slug) ? " service-font-local" : ""}`}>
+      <main className={`pt-6${isSiteCreation || isSeo ? " service-editorial-anchor" : ""}${isSiteCreation ? " service-font-local" : slug === "automacao-com-ia" ? " service-font-system" : ""}`}>
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />
         ) : isSeo ? (

@@ -157,10 +157,12 @@ function GrassCanvas() {
       if (visible && (!width || !height)) resize(); else reconcile();
     });
     observer.observe(canvas);
-    resize();
+    // A below-fold canvas needs no synchronous layout or blade allocation on
+    // hydration. Prepare the first frame only as it enters the viewport.
+    const resizeWhenVisible = () => { if (visible) resize(); else width = 0; };
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resizeWhenVisible);
     document.addEventListener("visibilitychange", reconcile);
     motion.addEventListener("change", reconcile);
     return () => {
@@ -168,7 +170,7 @@ function GrassCanvas() {
       observer.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", resizeWhenVisible);
       document.removeEventListener("visibilitychange", reconcile);
       motion.removeEventListener("change", reconcile);
     };
@@ -331,7 +333,7 @@ export function SiteCreationShowcase() {
           {visible.map(p => (
             <article key={p.slug} className="sce-card">
               <a className="sce-shot" href={`/portfolio/${p.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ficha de ${p.name}`} aria-haspopup="dialog" onClick={event => openProject(event,p)}>
-                <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, (max-width: 1500px) 52vw, 650px" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" />
+                <img src={root + p.image + (device === "phone" ? "-390.webp" : "-640.webp")} srcSet={device === "desktop" ? root + p.image + "-640.webp 640w, " + root + p.image + "-1060.webp 1060w" : undefined} sizes={device === "desktop" ? "(max-width: 560px) 92vw, (max-width: 1024px) 45vw, (max-width: 1500px) 52vw, 650px" : undefined} alt={`Captura pública do projeto ${p.name} em ${device === "phone" ? "celular" : "computador"}`} width={device === "phone" ? 390 : 640} height={device === "phone" ? 844 : 410} loading="lazy" decoding="async" fetchPriority="low" />
               </a>
               <div className="sce-card-body">
                 <h3>{p.name}</h3>
