@@ -361,7 +361,7 @@ function ServicePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header solid={isSiteCreation || isSeo} />
+      <Header />
       <main className={isSiteCreation || isSeo ? "pt-6 service-editorial-anchor" : "pt-6"}>
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />

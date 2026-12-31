@@ -127,7 +127,7 @@ test("R3 tem seis capturas móveis verdadeiras e preserva posição do visitante
 
 test("R4 não renderiza títulos vazios e limita o tratamento editorial às rotas aprovadas", () => {
   for (const key of ["problems", "benefits", "process", "faq"]) expect(route).toContain(`{data.${key}.length > 0 && <section`);
-  expect(route).toContain("<Header solid={isSiteCreation || isSeo} />");
+  expect(route).toContain("service-editorial-anchor");
   expect(route).toContain('"service-editorial-tail service-editorial-creation"');
   expect(route).toContain('"service-editorial-tail service-editorial-seo"');
   const tail=readFileSync("src/components/site/service-editorial-refinement.css","utf8");

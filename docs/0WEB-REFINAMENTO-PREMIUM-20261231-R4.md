@@ -4,7 +4,7 @@ Base 09afe779be10bf77cb1e8437c40a49b63102ff4b. Auditoria visual em produção, d
 ## R4.1 — correções objetivas
 - Criação de Sites: constatados quatro títulos sem conteúdo (dores, benefícios, entrega e FAQ); renderizar as seções somente com conteúdo, sem excluir os dados ou guias. Área editorial final assume paleta coerente própria, sem alterar os componentes de outros serviços.
 - SEO: conservar radar, funil e plano; harmonizar conteúdo complementar (token de cor distinto da Criação).
-- Cabeçalho sólido nas duas rotas, inclusive entrada direta por âncora; scroll-margin protege o título.
+- Scroll-margin protege os títulos na entrada direta por âncora. O Header institucional é congelado pelo AGENTS.md e gate de integridade; restaurado exatamente ao original. Não modificar marca/cabeçalho por CSS indireto ou hash; contraste do header global fica fora do escopo até autorização específica.
 - Anual: modal inicial mostrava “Abrindo diagnóstico…” ao clicar. Pré-aquecer lazy chunk somente por intenção do visitante, contextualizar o passo inicial à amostra. Não remover passos contratuais R1–R4, não registrar prévia como lead, não mudar orçamento, consentimento, UTM, preço, checkout, oferta ou destino.
 - Homologar SSR e hidratação 390/768/1440, contraste, ausência de blocos vazios, navegação, CTA, lazy video/pixel consent, testes existentes, CI. Nenhum lead real.
 
