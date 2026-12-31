@@ -184,3 +184,5 @@
   .sce-hero *,.sce-showcase *{animation-duration:.001s!important;transition-duration:.001s!important}
   .sce-marquee-track{animation:none}
 }
+
+.sce-need-resource{display:block;margin-top:.85rem;min-height:44px;line-height:1.5;color:var(--sce-cyan);font-weight:800;text-underline-offset:4px}

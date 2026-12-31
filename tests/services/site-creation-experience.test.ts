@@ -82,3 +82,15 @@ test("descrição integral do catálogo permanece disponível aos demais detalhe
   expect(view).not.toContain("{description}");
   expect(route).toContain("isProduct && !isSiteCreation");
 });
+
+test("R3 tem funil institucional dedicado e SSR fallback sem WhatsApp ou contato solto",()=>{
+ const funnel=readFileSync("src/components/site/SiteCreationFunnel.tsx","utf8");
+ expect(view).toContain("<SiteCreationFunnel />");
+ expect(view).toContain('entry="recomendador" need={need.key}');
+ expect(route).toContain('SiteCreationFunnelCTA entry="footer"');
+ expect(funnel).toContain('href="#sce-funil"');
+ expect(funnel).toContain('href="/api/public/criacao-de-sites"');
+ expect(funnel).toContain("GeoIntelligenceLocationField");
+ expect(funnel).toContain("submitSiteCreationLead");
+ expect(funnel).not.toMatch(/wa\.me|mailto:|\/contato\?/);
+});

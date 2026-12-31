@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import "./site-creation-experience.css";
+import { SiteCreationFunnel, SiteCreationFunnelCTA } from "./SiteCreationFunnel";
 
 /* Fidelidade R1 à Proposta A aprovada (protótipo R4): composição, paleta,
    texturas, hierarquia, recomendador, famílias, vitrine, comparador,
@@ -22,7 +23,7 @@ export function SiteCreationExperience({ title }: IntroProps) {
           <p className="sce-summary">Site, conteúdo, Google, campanhas e atendimento trabalhando como uma coisa só — para pequenas empresas, MEIs e negócios locais serem encontrados, entendidos e chamados.</p>
           <div className="sce-actions">
             <a className="sce-button" href="#sce-necessidade">Descobrir por onde começar <span aria-hidden="true">↗</span></a>
-            <a className="sce-button sce-button-secondary" href="/site-profissional">Pedir prévia grátis</a>
+            <SiteCreationFunnelCTA entry="hero" need="credibilidade" className="sce-button sce-button-secondary">Pedir prévia grátis</SiteCreationFunnelCTA>
           </div>
           <p className="sce-hero-note"><strong>Comece por uma solução.</strong> Amplie quando o negócio pedir — sem contratar tudo de uma vez.</p>
         </div>
@@ -210,7 +211,8 @@ export function SiteCreationShowcase() {
             <h3>{need.title}</h3>
             <p>{need.text}</p>
             <ul>{need.list.map(item => <li key={item}>{item}</li>)}</ul>
-            <a className="sce-button" href={need.href}>{need.cta}</a>
+            <SiteCreationFunnelCTA entry="recomendador" need={need.key}>Começar meu diagnóstico ↗</SiteCreationFunnelCTA>
+            <a className="sce-need-resource" href={need.href}>{need.cta} ↗</a>
           </aside>
         </div>
       </section>
@@ -221,10 +223,10 @@ export function SiteCreationShowcase() {
           <h2 id="sce-families-title">Quatro famílias. <em>Um objetivo:</em> o próximo cliente.</h2>
           <p className="sce-lead sce-lead-dark">Cada família cumpre um papel na jornada — do primeiro clique ao contato organizado. Você entra pela que resolve a dor de hoje.</p>
           <div className="sce-fam-grid">
-            {families.map(f => (
+            {families.map((f,i) => (
               <article key={f.title} className={`sce-fam ${f.cls}`}>
                 <div><div className="sce-fam-big" aria-hidden="true">{f.big}</div><h3>{f.title}</h3><p>{f.text}</p></div>
-                <a href={f.href}>{f.action}</a>
+                <SiteCreationFunnelCTA entry="familia" need={(["credibilidade","parado","invisivel","contato"] as const)[i]} className="sce-fam-link">{f.action} ↗</SiteCreationFunnelCTA>
               </article>
             ))}
           </div>
@@ -341,7 +343,7 @@ export function SiteCreationShowcase() {
               <span className="sce-tag sce-tag-sim">Exemplo · jardinagem e áreas verdes</span>
               <h3>O gramado responde à mão</h3>
               <p>Passe o mouse ou o dedo: as folhas se inclinam e voltam. Num site real, a mesma superfície vira escolha de grama e pedido de orçamento por tipo de terreno.</p>
-              <a className="sce-button sce-button-secondary" href="/site-profissional">Quero uma assinatura assim</a>
+              <SiteCreationFunnelCTA className="sce-button sce-button-secondary" entry="assinatura" need="credibilidade">Quero uma assinatura assim</SiteCreationFunnelCTA>
             </div>
           </article>
           <article className="sce-sig">
@@ -358,7 +360,7 @@ export function SiteCreationShowcase() {
               <p>Arraste para desmontar e remontar as camadas. Num site real, cada camada vira diagnóstico por defeito e modelo, com o pedido já organizado.</p>
               <label className="sce-sr-only" htmlFor="sce-phone-range">Desmontar e remontar o aparelho</label>
               <input id="sce-phone-range" type="range" min={0} max={100} value={phone} onChange={e => setPhone(Number(e.currentTarget.value))} />
-              <a className="sce-button sce-button-secondary" href="/site-profissional">Quero uma assinatura assim</a>
+              <SiteCreationFunnelCTA className="sce-button sce-button-secondary" entry="assinatura" need="credibilidade">Quero uma assinatura assim</SiteCreationFunnelCTA>
             </div>
           </article>
           <article className="sce-sig">
@@ -398,12 +400,14 @@ export function SiteCreationShowcase() {
         <p className="sce-works-note">Modalidades distintas: <a href="/site-profissional">mensal R$ 99,99/mês</a> · <a href="/site-90-por-ano">anual R$ 90/ano</a> · avulso com escopo no diagnóstico · criação autônoma no diagnóstico.</p>
       </section>
 
+      <SiteCreationFunnel />
+
       <section className="sce-final" aria-labelledby="sce-final-title">
         <div className="sce-container">
           <p className="sce-kicker sce-kicker-center">PRÓXIMO PASSO</p>
           <h2 id="sce-final-title">Vamos acender <em>o seu negócio?</em></h2>
           <p className="sce-lead sce-lead-center">Conte o que você quer alcançar. A conversa começa pelo seu objetivo — não por uma lista de ferramentas.</p>
-          <a className="sce-button sce-button-big" href="/contato?purpose=diagnosis&source=site_creation_proposta_a&placement=section">Começar pelo cadastro</a>
+          <SiteCreationFunnelCTA className="sce-button sce-button-big" entry="final">Começar pelo cadastro</SiteCreationFunnelCTA>
         </div>
       </section>
     </div>
