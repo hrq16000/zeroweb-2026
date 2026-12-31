@@ -6,6 +6,11 @@ on:
       - 'src/components/site/site-creation*.css'
       - 'src/lib/site-creation*'
       - 'src/routes/api/public/criacao-de-sites.ts'
+      - 'src/routes/api/public/seo.ts'
+      - 'src/components/site/SeoExperience.tsx'
+      - 'src/components/site/seo-experience.css'
+      - 'src/lib/seo-service-editorial.ts'
+      - 'scripts/qa-seo-experience-r1.mjs'
       - 'src/routes/servicos.$slug.tsx'
       - 'public/images/site-profissional/editorial/**'
       - 'scripts/qa-site-creation-r3.mjs'
@@ -34,6 +39,7 @@ jobs:
           VERCEL: '1'
           VITE_E2E_GEO_FIXTURE: '1'
       - run: node scripts/ci-with-prod-preview.mjs -- node scripts/qa-site-creation-r3.mjs
+      - run: node scripts/ci-with-prod-preview.mjs -- node scripts/qa-seo-experience-r1.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

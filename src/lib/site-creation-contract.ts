@@ -48,21 +48,38 @@ export function maskSiteCreationPhone(raw: string) {
   const n = normalizeSiteCreationPhone(raw);
   return n.length <= 2 ? n : "(" + n.slice(0,2) + ") " + n.slice(2).replace(/^(\d{4,5})(\d{4})$/, "$1-$2");
 }
-export function needLabel(id: SiteCreationNeed) {
-  return SITE_CREATION_NEEDS.find(n => n.id === id)?.label ?? "";
+export const SEO_SERVICE_NEEDS: readonly { id: SiteCreationNeed; label: string }[] = [
+  { id: "invisivel", label: "Meu site não aparece no Google" },
+  { id: "credibilidade", label: "Quero fortalecer a autoridade da minha marca" },
+  { id: "parado", label: "Meu conteúdo não gera tráfego qualificado" },
+  { id: "contato", label: "Quero transformar visitas em oportunidades" },
+  { id: "renovar", label: "Quero corrigir o SEO técnico do meu site" },
+  { id: "loja", label: "Quero melhorar a descoberta da minha loja virtual" },
+];
+export type ServiceIntakeProfile = "creation" | "seo";
+export function getServiceIntakeProfile(profile: ServiceIntakeProfile = "creation") {
+  return profile === "seo"
+    ? {source:"seo",path:"/servicos/seo",funnel:"seo-r1",needs:SEO_SERVICE_NEEDS,
+      endpoint:"/api/public/seo",anchor:"seo-diagnostico",returnAnchor:"seo-exp-title"}
+    : {source:SITE_CREATION_SOURCE,path:SITE_CREATION_PATH,funnel:"criacao-de-sites-r3",needs:SITE_CREATION_NEEDS,
+      endpoint:"/api/public/criacao-de-sites",anchor:"sce-funil",returnAnchor:"sce-projetos"};
 }
-export function buildSiteCreationLeadRecord(input: SiteCreationIntake, municipality: SiteCreationIntake["municipality"], consentedAt: string) {
+export function needLabel(id: SiteCreationNeed, profile: ServiceIntakeProfile = "creation") {
+  return getServiceIntakeProfile(profile).needs.find(n => n.id === id)?.label ?? "";
+}
+export function buildSiteCreationLeadRecord(input: SiteCreationIntake, municipality: SiteCreationIntake["municipality"], consentedAt: string, profile: ServiceIntakeProfile = "creation") {
+  const config = getServiceIntakeProfile(profile);
   return {
     name: input.name,
     phone: input.phone,
-    source: SITE_CREATION_SOURCE,
-    landing_page: SITE_CREATION_PATH,
+    source: config.source,
+    landing_page: config.path,
     ...input.attribution,
     payload_json: {
-      source: SITE_CREATION_SOURCE,
-      funnel: "criacao-de-sites-r3",
+      source: config.source,
+      funnel: config.funnel,
       placement: input.entry,
-      need: needLabel(input.need),
+      need: needLabel(input.need, profile),
       need_id: input.need,
       segment: input.segment,
       priority: input.priority,

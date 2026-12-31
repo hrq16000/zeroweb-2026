@@ -6,8 +6,8 @@ import { primary, extra } from "@/lib/site-profissional/choices";
 import { getAttributionPayload } from "@/lib/site-config";
 import { getConsent, trackConversion } from "@/lib/analytics";
 import { dispatchCrmLead } from "@/lib/crm-intake.functions";
-import { submitSiteCreationLead } from "@/lib/site-creation-intake.functions";
-import { SITE_CREATION_NEEDS, SITE_CREATION_PRIORITIES, SITE_CREATION_SOURCE, SITE_CREATION_ENTRY_POINTS,
+import { submitSiteCreationLead, submitSeoLead } from "@/lib/site-creation-intake.functions";
+import { SITE_CREATION_PRIORITIES, SITE_CREATION_ENTRY_POINTS, getServiceIntakeProfile, type ServiceIntakeProfile,
   type SiteCreationNeed, type SiteCreationEntryPoint, type SiteCreationIntake,
   maskSiteCreationPhone, normalizeSiteCreationPhone, needLabel, siteCreationIntakeSchema } from "@/lib/site-creation-contract";
 import "./site-creation-funnel.css";
@@ -26,7 +26,9 @@ const questions=["O que você precisa resolver?","Qual é o segmento do seu neg�
 type Selected=NonNullable<SiteCreationIntake["municipality"]>;
 type Result={created:boolean};
 
-export function SiteCreationFunnel(){
+export function SiteCreationFunnel({profile="creation"}:{profile?:ServiceIntakeProfile}={}){
+  const config=getServiceIntakeProfile(profile);
+  const isSeo=profile==="seo";
   const [step,setStep]=useState(0);
   const [entry,setEntry]=useState<SiteCreationEntryPoint>("recomendador");
   const [need,setNeed]=useState<SiteCreationNeed|undefined>();
@@ -43,7 +45,9 @@ export function SiteCreationFunnel(){
   const [error,setError]=useState("");
   const [result,setResult]=useState<Result|null>(null);
   const panel=useRef<HTMLDivElement>(null),locked=useRef(false),title=useRef<HTMLHeadingElement>(null),locationAttempt=useRef(0),started=useRef(false);
-  const submit=useServerFn(submitSiteCreationLead);
+  const submitCreation=useServerFn(submitSiteCreationLead);
+  const submitSeo=useServerFn(submitSeoLead);
+  const submit=isSeo?submitSeo:submitCreation;
   const notify=useServerFn(dispatchCrmLead);
   const geo=useGeoLocation();
 
@@ -60,16 +64,16 @@ export function SiteCreationFunnel(){
   },[step,result]);
   useEffect(()=>{
     const onIntent=(event:Event)=>{
-      if(locked.current)return;
+      if(locked.current||isSeo)return;
       const intent=(event as CustomEvent<Intent>).detail;
       if(!intent||!SITE_CREATION_ENTRY_POINTS.includes(intent.entry))return;
       setEntry(intent.entry);
-      if(intent.need&&SITE_CREATION_NEEDS.some(n=>n.id===intent.need)){
+      if(intent.need&&config.needs.some(n=>n.id===intent.need)){
         setNeed(intent.need);setResult(null);advance(1);
       }else if(!started.current)advance(0);
     };
     window.addEventListener(EVENT,onIntent);return()=>window.removeEventListener(EVENT,onIntent)
-  },[]);
+  },[isSeo,profile]);
   const pickCity=useCallback((selected:GeoIntelligenceLocationSelection|null)=>{
     if(!selected?.id){setCity(null);return}
     const next:Selected={id:selected.id,city:selected.city,state:selected.state,source:selected.source};
@@ -109,13 +113,13 @@ export function SiteCreationFunnel(){
       setResult({created:response.created});setName("");setPhone("");setConsent(false);
       if(response.created){
         // Existing CRM dispatch only on a new committed lead — no extra conversion on a deduplicated attempt.
-        void notify({data:{phone:payload.data.phone,source:SITE_CREATION_SOURCE}}).catch(()=>{});
+        void notify({data:{phone:payload.data.phone,source:config.source}}).catch(()=>{});
         try{
-          trackConversion("generate_lead",{source:SITE_CREATION_SOURCE,meta_event_name:"Lead"});
+          trackConversion("generate_lead",{source:config.source,meta_event_name:"Lead"});
           const c=getConsent();
           const pixel=window as unknown as {fbq?:(...args:unknown[])=>void;__0web_meta_pixel_id?:string};
           if(c.decided===true&&c.ad_storage==="granted"&&pixel.__0web_meta_pixel_id&&typeof pixel.fbq==="function")
-            pixel.fbq("track","Lead",{source:SITE_CREATION_SOURCE});
+            pixel.fbq("track","Lead",{source:config.source});
         }catch{/* Conversion telemetry must not invalidate an accepted lead. */}
       }
     }catch{setError("Não conseguimos confirmar o envio. Tente novamente.")}
@@ -126,22 +130,22 @@ export function SiteCreationFunnel(){
     return <div className="scf-choices">{options.map(value=><button key={value} type="button" aria-pressed={selected===value} onClick={()=>pick(value)}>{value}<span aria-hidden="true">{selected===value?"✓":"↗"}</span></button>)}</div>;
   }
 
-  return <section id="sce-funil" className="scf-section sce-container" aria-labelledby="scf-heading">
-    <div className="scf-intro"><p className="sce-kicker">DIAGNÓSTICO · 0WEB</p><h2 id="scf-heading">Seu projeto começa pela <em>necessidade real.</em></h2><p>Responda em etapas. O pedido de diagnóstico é gratuito e não envolve pagamento nem contratação.</p><ol><li>Identifique o objetivo</li><li>Confirme seu segmento e sua cidade</li><li>Receba orientação pelo contato informado</li></ol></div>
-    <div ref={panel} className="scf-panel" data-testid="site-creation-funnel">
-      {result ? <div className="scf-success" role="status"><p className="scf-eyebrow">REGISTRO CONFIRMADO</p><h3 ref={title} tabIndex={-1}>{result.created?"Recebemos sua solicitação.":"Seu interesse já está registrado."}</h3><p>{result.created?"O diagnóstico chega à equipe da 0WEB pelo cadastro, mesmo que você feche a página.":"A organização do atendimento foi atualizada. Não é necessário enviar novamente."}</p><a href="#sce-projetos">Continuar explorando os projetos ↗</a><p>Não houve contratação, cobrança ou mensagem enviada por você.</p></div>:<>
+  return <section id={config.anchor} className={isSeo?"scf-section seo-intake seo-shell":"scf-section sce-container"} aria-labelledby={isSeo?"seo-funnel-heading":"scf-heading"}>
+    <div className="scf-intro"><p className="sce-kicker">DIAGNÓSTICO · 0WEB</p><h2 id={isSeo?"seo-funnel-heading":"scf-heading"}>{isSeo?<>Sua busca começa pelo <em>diagnóstico certo.</em></>:<>Seu projeto começa pela <em>necessidade real.</em></>}</h2><p>Responda em etapas. O pedido de diagnóstico é gratuito e não envolve pagamento nem contratação.</p><ol><li>Identifique o objetivo</li><li>Confirme seu segmento e sua cidade</li><li>Receba orientação pelo contato informado</li></ol></div>
+    <div ref={panel} className="scf-panel" data-testid={isSeo?"seo-funnel":"site-creation-funnel"}>
+      {result ? <div className="scf-success" role="status"><p className="scf-eyebrow">REGISTRO CONFIRMADO</p><h3 ref={title} tabIndex={-1}>{result.created?"Recebemos sua solicitação.":"Seu interesse já está registrado."}</h3><p>{result.created?"O diagnóstico chega à equipe da 0WEB pelo cadastro, mesmo que você feche a página.":"A organização do atendimento foi atualizada. Não é necessário enviar novamente."}</p>{isSeo?<a href="#seo-exp-title">Continuar explorando SEO ↗</a>:<a href="#sce-projetos">Continuar explorando os projetos ↗</a>}<p>Não houve contratação, cobrança ou mensagem enviada por você.</p></div>:<>
       <div className="scf-step"><span>ETAPA 0{step+1} / 05</span><progress aria-label="Progresso do diagnóstico" value={step+1} max={5}>{step+1} de 5</progress></div>
       <h3 ref={title} tabIndex={-1}>{questions[step]}</h3>
-      {step===0&&<div className="scf-choices">{SITE_CREATION_NEEDS.map(n=><button key={n.id} type="button" aria-pressed={need===n.id} onClick={()=>{setNeed(n.id);advance(1)}}>{n.label}<span aria-hidden="true">↗</span></button>)}</div>}
-      {step===1&&<>{need&&<p className="scf-picked">Objetivo: {needLabel(need)}</p>}{choices(expanded?extra:primary,segment,value=>{setSegment(value);advance(2)})}{!expanded&&<button className="scf-secondary" type="button" onClick={()=>setExpanded(true)}>Outro segmento ↗</button>}</>}
+      {step===0&&<div className="scf-choices">{config.needs.map(n=><button key={n.id} type="button" aria-pressed={need===n.id} onClick={()=>{setNeed(n.id);advance(1)}}>{n.label}<span aria-hidden="true">↗</span></button>)}</div>}
+      {step===1&&<>{need&&<p className="scf-picked">Objetivo: {needLabel(need,profile)}</p>}{choices(expanded?extra:primary,segment,value=>{setSegment(value);advance(2)})}{!expanded&&<button className="scf-secondary" type="button" onClick={()=>setExpanded(true)}>Outro segmento ↗</button>}</>}
       {step===2&&<div className="scf-city"><p>Podemos detectar seu município aproximado. Se preferir, selecione pela lista. Nunca precisamos da sua localização precisa para o diagnóstico.</p>
         <button type="button" className="scf-secondary" disabled={locating} onClick={locate}>{locating?"Buscando município…":"Usar localização do dispositivo"}</button>
-        <GeoIntelligenceLocationField id="sce-criacao-cidade" city={city?.city??""} state={city?.state??""} municipalityIbgeId={city?.id??null} locationSource={city?.source==="gps"?"ibge":city?.source??""} locationScope="business" onChange={pickCity} label="Cidade de atendimento" showGpsFallback={false}/>
+        <GeoIntelligenceLocationField id={isSeo?"seo-cidade":"sce-criacao-cidade"} city={city?.city??""} state={city?.state??""} municipalityIbgeId={city?.id??null} locationSource={city?.source==="gps"?"ibge":city?.source??""} locationScope="business" onChange={pickCity} label="Cidade de atendimento" showGpsFallback={false}/>
         <button type="button" className="sce-button" disabled={!city||locating} onClick={()=>{if(city){locationAttempt.current++;setCity({...city,source:"manual"});advance(3)}}}>{city?"Confirmar "+city.city+"/"+city.state:"Confirme um município"}</button>
       </div>}
       {step===3&&choices(SITE_CREATION_PRIORITIES,priority,value=>{setPriority(value);advance(4)})}
       {step===4&&<form className="scf-contact" onSubmit={finish}>
-        <p className="scf-picked">{need?needLabel(need):""} · {segment} · {city?.city}/{city?.state}</p>
+        <p className="scf-picked">{need?needLabel(need,profile):""} · {segment} · {city?.city}/{city?.state}</p>
         <label>Seu nome<input name="name" autoComplete="name" maxLength={100} required value={name} onChange={e=>setName(e.target.value)}/></label>
         <label>WhatsApp com DDD<input name="phone" type="tel" autoComplete="tel-national" inputMode="tel" required value={phone} onChange={e=>setPhone(maskSiteCreationPhone(e.target.value))}/></label>
         <label className="scf-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" value={honey} onChange={e=>setHoney(e.target.value)}/></label>
@@ -151,7 +155,7 @@ export function SiteCreationFunnel(){
       {error&&<p role="alert" className="scf-error">{error}</p>}
       {step>0&&<button className="scf-back" type="button" onClick={back} disabled={busy}>← Voltar uma etapa</button>}
       </>}
-      <noscript><a href="/api/public/criacao-de-sites">Continuar no diagnóstico sem JavaScript ↗</a></noscript>
+      <noscript>{isSeo?<a href="/api/public/seo">Continuar no diagnóstico SEO sem JavaScript ↗</a>:<a href="/api/public/criacao-de-sites">Continuar no diagnóstico sem JavaScript ↗</a>}</noscript>
     </div>
   </section>;
 }
