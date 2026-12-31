@@ -17,3 +17,5 @@ O gate do shard 0 no HEAD 30aa9f7 registrou Criação 0,89/0,89, LCP 1,64s; Auto
 
 ### Conciliação Muse #786
 #785 e #787 já publicam Criação e SEO; #786 permanece como referência docs-only. Próximas: Loja Virtual e Automação com IA, depois demais serviços, uma personalidade por página, teia e funis dedicados; sem alteração de ofertas ou checkout real. Validar sitemap e slug existente do SaaS, sem indexar páginas rasas.
+
+CI inicial R4.1.1: validador de navegação interpretou preload WOFF2 como rota inexistente. Ajuste do contrato para exigir arquivo público real e não vazio apenas no objeto explícito rel=preload/as=font/type=font/woff2. Href/to navegáveis continuam exigindo routeTree; regressão cobre arquivo ausente e link comum. Nenhum gate relaxado.
