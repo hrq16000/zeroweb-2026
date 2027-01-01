@@ -140,3 +140,19 @@ test("R4 não renderiza títulos vazios e limita o tratamento editorial às rota
   const quiz=readFileSync("src/lib/site-profissional/Quiz.tsx","utf8");
   expect(quiz).toContain("Sua amostra gratuita · R$ 90/ano");
 });
+
+test("R4.2 assinaturas usam interação real, trilha determinística e mídia conceitual",()=>{
+ expect(view).toContain("Math.imul(seed, 1664525)");
+ expect(view).toContain("cutPath(previous ?? point, point");
+ expect(view).toContain("if (!visible || document.hidden || motion.matches)");
+ expect(view).toContain("time - last >= 50");
+ expect(view).toContain("Cortar faixa");
+ expect(view).toContain("Gramado restaurado.");
+ expect(view).toContain("pointercancel");
+ expect(view).toContain("translate3d(");
+ expect(css).toContain("transform-style:preserve-3d");
+ expect(view).toContain('src="/images/pousada-azul-atlantica/hero.webp"');
+ expect(existsSync("public/images/pousada-azul-atlantica/hero.webp")).toBe(true);
+ expect(view).toContain("iluminação conceitual simulada");
+ expect(css).toContain("filter:brightness");
+});

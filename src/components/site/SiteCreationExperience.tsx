@@ -87,95 +87,130 @@ const filters = [
 
 function GrassCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const controls = useRef<{ cut: () => void; restore: () => void } | null>(null);
+  const [message, setMessage] = useState("Passe o ponteiro ou toque para cortar; restaure quando quiser.");
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
+    let raf = 0, width = 0, height = 0, last = 0;
     let visible = false;
-    let width = 0;
-    let height = 0;
-    let pointer = { x: -999, y: -999 };
-    const blades: { x: number; y: number; h: number; phase: number; color: number }[] = [];
-    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+    let previous: { x: number; y: number } | null = null;
+    const blades: { x: number; y: number; h: number; lean: number; phase: number; shade: string; cut: number }[] = [];
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; };
     const paint = (time: number) => {
       ctx.clearRect(0, 0, width, height);
+      const ground = ctx.createLinearGradient(0, 0, 0, height);
+      ground.addColorStop(0, "#345d2e"); ground.addColorStop(.45, "#193d22"); ground.addColorStop(1, "#0a291a");
+      ctx.fillStyle = ground; ctx.fillRect(0, 0, width, height);
       for (const b of blades) {
-        const dx = b.x - pointer.x;
-        const dy = b.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const bend = distance < 90 ? (1 - distance / 90) * 34 * Math.sign(dx || 1) : 0;
-        const sway = motion.matches ? 0 : Math.sin(time / 900 + b.phase) * 3;
-        ctx.strokeStyle = `hsl(${118 + b.color * 0.2} 62% ${26 + b.color * 0.28}%)`;
-        ctx.lineWidth = 2;
+        const h = b.h * (1 - b.cut * .76);
+        const sway = motion.matches ? 0 : Math.sin(time / 1100 + b.phase) * h * .055;
+        const tip = b.x + b.lean * h + sway;
+        const w = Math.max(1.1, h * .075);
+        ctx.fillStyle = b.shade;
         ctx.beginPath();
-        ctx.moveTo(b.x, b.y);
-        ctx.quadraticCurveTo(b.x + bend * 0.4 + sway, b.y - b.h * 0.6, b.x + bend + sway, b.y - b.h);
-        ctx.stroke();
+        ctx.moveTo(b.x - w, b.y);
+        ctx.quadraticCurveTo(b.x + b.lean * h * .18 - w, b.y - h * .6, tip, b.y - h);
+        ctx.quadraticCurveTo(b.x + b.lean * h * .5 + w, b.y - h * .42, b.x + w, b.y);
+        ctx.fill();
       }
+      const vignette = ctx.createLinearGradient(0, 0, 0, height);
+      vignette.addColorStop(0, "rgba(254,229,147,.18)"); vignette.addColorStop(.6, "rgba(0,0,0,0)"); vignette.addColorStop(1, "rgba(0,18,10,.23)");
+      ctx.fillStyle = vignette; ctx.fillRect(0, 0, width, height);
     };
     const frame = (time: number) => {
       raf = 0;
       if (!visible || document.hidden || motion.matches) return;
-      paint(time);
+      if (!last || time - last >= 50) {
+        const elapsed = last ? Math.min(100, time - last) : 0;
+        for (const b of blades) b.cut = Math.max(0, b.cut - elapsed / 15000);
+        paint(time); last = time;
+      }
       raf = requestAnimationFrame(frame);
     };
     const reconcile = () => {
       stop();
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || !width) return;
       paint(0);
       if (!motion.matches) raf = requestAnimationFrame(frame);
     };
     const resize = () => {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
+      width = canvas.clientWidth; height = canvas.clientHeight;
       if (!width || !height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       blades.length = 0;
-      const count = Math.min(520, Math.max(260, Math.round(width * 1.6)));
+      // Deterministic depth, shape and light; no layout or allocation on hydration.
+      let seed = 826243;
+      const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+      const count = Math.min(1000, Math.max(420, Math.round(width * 2.6)));
       for (let i = 0; i < count; i++) {
-        blades.push({ x: Math.random() * width, y: height - Math.random() * height * 0.55, h: 26 + Math.random() * 54, phase: Math.random() * 6.28, color: 90 + Math.random() * 70 });
+        const depth = random();
+        blades.push({ x: random() * width, y: height * (.24 + depth * .8), h: (14 + 45 * depth) * (.6 + random() * .8), lean: (random() - .5) * .65, phase: random() * 6.28, shade: `hsl(${89 + random() * 42} ${34 + random() * 35}% ${21 + random() * 31}%)`, cut: 0 });
       }
+      blades.sort((a, b) => a.y - b.y);
       reconcile();
     };
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+    const cutPath = (from: { x: number; y: number }, to: { x: number; y: number }, radius: number) => {
+      const dx = to.x - from.x, dy = to.y - from.y, length = dx * dx + dy * dy;
+      for (const b of blades) {
+        const bx = b.x, by = b.y - b.h * .48;
+        const t = length ? Math.max(0, Math.min(1, ((bx - from.x) * dx + (by - from.y) * dy) / length)) : 0;
+        const distance = Math.hypot(bx - from.x - t * dx, by - from.y - t * dy);
+        if (distance < radius) b.cut = Math.max(b.cut, Math.min(1, (1 - distance / radius) * 1.7));
+      }
       if (visible && motion.matches) paint(0);
     };
-    const onLeave = () => {
-      pointer = { x: -999, y: -999 };
-      if (visible && motion.matches) paint(0);
+    const onMove = (e: PointerEvent) => {
+      if (!visible || !width || (e.pointerType !== "mouse" && !e.buttons)) return;
+      const r = canvas.getBoundingClientRect();
+      const point = { x: e.clientX - r.left, y: e.clientY - r.top };
+      cutPath(previous ?? point, point, Math.min(55, width * .18));
+      previous = point;
+    };
+    const onLeave = () => { previous = null; };
+    controls.current = {
+      cut: () => { if (width) cutPath({ x: 0, y: height * .67 }, { x: width, y: height * .67 }, 40); },
+      restore: () => { for (const b of blades) b.cut = 0; if (visible && !document.hidden) paint(0); },
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && (!width || !height)) resize(); else reconcile();
     });
     observer.observe(canvas);
-    // A below-fold canvas needs no synchronous layout or blade allocation on
-    // hydration. Prepare the first frame only as it enters the viewport.
     const resizeWhenVisible = () => { if (visible) resize(); else width = 0; };
+    canvas.addEventListener("pointerdown", onMove);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("pointerup", onLeave);
+    canvas.addEventListener("pointercancel", onLeave);
     window.addEventListener("resize", resizeWhenVisible);
     document.addEventListener("visibilitychange", reconcile);
     motion.addEventListener("change", reconcile);
     return () => {
-      stop();
-      observer.disconnect();
+      stop(); observer.disconnect(); controls.current = null;
+      canvas.removeEventListener("pointerdown", onMove);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointerup", onLeave);
+      canvas.removeEventListener("pointercancel", onLeave);
       window.removeEventListener("resize", resizeWhenVisible);
       document.removeEventListener("visibilitychange", reconcile);
       motion.removeEventListener("change", reconcile);
     };
   }, []);
-  return <canvas ref={ref} className="sce-grass" aria-label="Superfície verde que reage ao ponteiro ou toque" />;
+  return <div className="sce-grass-demo">
+    <canvas ref={ref} className="sce-grass" aria-label="Superfície de gramado que pode ser cortada com ponteiro ou toque" />
+    <div className="sce-grass-controls">
+      <button type="button" onClick={() => { controls.current?.cut(); setMessage("Faixa aparada."); }}>Cortar faixa</button>
+      <button type="button" onClick={() => { controls.current?.restore(); setMessage("Gramado restaurado."); }}>Restaurar</button>
+    </div>
+    <span className="sce-sr-only" role="status">{message}</span>
+  </div>;
 }
 
 export function SiteCreationShowcase() {
@@ -450,15 +485,17 @@ export function SiteCreationShowcase() {
             <div className="sce-sig-body">
               <span className="sce-tag sce-tag-sim">Exemplo · jardinagem e áreas verdes</span>
               <h3>O gramado responde à mão</h3>
-              <p>Passe o mouse ou o dedo: as folhas se inclinam e voltam. Num site real, a mesma superfície vira escolha de grama e pedido de orçamento por tipo de terreno.</p>
+              <p>Passe o mouse ou toque para aparar o gramado; experimente também os controles de corte e recomposição. Num site real, a mesma superfície vira escolha de grama e pedido de orçamento por tipo de terreno.</p>
               <SiteCreationFunnelCTA className="sce-button sce-button-secondary" entry="assinatura" need="credibilidade">Quero uma assinatura assim</SiteCreationFunnelCTA>
             </div>
           </article>
           <article className="sce-sig">
             <div className="sce-sig-stage sce-phone-stage">
               <div className="sce-phone-layers" aria-hidden="true">
-                {["PLACA", "BATERIA", "CONECTOR", "TELA"].map((label, i) => (
-                  <div key={label} className={`sce-layer sce-layer-${i + 1}`} style={{ transform: `translate(${(i - 1.5) * phone * 0.55}px, ${(i - 1.5) * phone * -0.28}px) rotate(${(i - 1.5) * phone * 0.06}deg)` }}>{label}</div>
+                {["CHASSI", "PLACA", "BATERIA", "TELA"].map((label, i) => (
+                  <div key={label} className={`sce-layer sce-layer-${i + 1}`} style={{ transform: `translate3d(${(i - 1.5) * phone * .40}px, ${(1.5 - i) * phone * .14}px, ${i * phone * .15}px) rotateY(-10deg) rotateX(9deg) rotateZ(${(i - 1.5) * phone * .045}deg)` }}>
+                    <i className="sce-layer-detail" /><span>{label}</span>
+                  </div>
                 ))}
               </div>
             </div>
@@ -473,13 +510,14 @@ export function SiteCreationShowcase() {
           </article>
           <article className="sce-sig">
             <div className="sce-sig-stage sce-stay-stage" style={{ "--sce-night": night } as CSSProperties} aria-hidden="true">
-              <div className="sce-stay-sun" style={{ left: `${12 + night * 62}%`, top: `${16 + night * 30}%`, opacity: 1 - night * 0.75 }} />
-              <div className="sce-stay-house"><span className="sce-stay-win" style={{ left: 18 }} /><span className="sce-stay-win" style={{ right: 18 }} /></div>
+              <img src="/images/pousada-azul-atlantica/hero.webp" alt="" width={960} height={640} loading="lazy" decoding="async" fetchPriority="low" className="sce-stay-photo" />
+              <span className="sce-stay-light" />
+              <span className="sce-stay-clock">{stay < 32 ? "06:30 · Amanhecer" : stay < 66 ? "16:45 · Fim de tarde" : "21:00 · Noite"}</span>
             </div>
             <div className="sce-sig-body">
               <span className="sce-tag sce-tag-sim">Exemplo · hospedagem</span>
               <h3>Do amanhecer à chegada</h3>
-              <p>Arraste o dia até a noite e monte a consulta: datas e hóspedes já chegam organizados para quem recebe.</p>
+              <p>Arraste o dia até a noite e monte a consulta: datas e hóspedes já chegam organizados para quem recebe. Fotografia da Pousada Azul Atlântica, com iluminação conceitual simulada; não representa horários reais.</p>
               <label className="sce-sr-only" htmlFor="sce-stay-range">Transição do dia para a noite</label>
               <input id="sce-stay-range" type="range" min={0} max={100} value={stay} onChange={e => setStay(Number(e.currentTarget.value))} />
               <div className="sce-stay-form">
