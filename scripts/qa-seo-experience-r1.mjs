@@ -29,7 +29,7 @@ try{
    await ex.getByRole("button",{name:"Com contexto",exact:true}).click();
    assert.match(await ex.locator(".seo-search-result h3").innerText(),/São José dos Pinhais/);
    await ex.evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));await page.screenshot({path:dir+"/seo-comparativo-"+width+".png",animations:"disabled"});
-   assert.equal(await page.locator(".seo-network-links a").count(),6);
+   assert.equal(await page.locator(".seo-network-links a").count(),9);
    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"),"https://0web.com.br/servicos/seo");
    assert.match(await page.locator("meta[name=robots]").getAttribute("content"),/index, follow/);
    const scope=page.locator("#seo-diagnostico");

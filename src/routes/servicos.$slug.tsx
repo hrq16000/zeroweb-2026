@@ -18,6 +18,8 @@ import { ProductGallery } from "@/components/site/ProductGallery";
 import { SiteCreationExperience, SiteCreationShowcase } from "@/components/site/SiteCreationExperience";
 import { SiteCreationFunnel, SiteCreationFunnelCTA } from "@/components/site/SiteCreationFunnel";
 import { SeoExperience } from "@/components/site/SeoExperience";
+import { LojaVirtualExperience } from "@/components/site/LojaVirtualExperience";
+import { AutomacaoIaExperience } from "@/components/site/AutomacaoIaExperience";
 import { SEO_SERVICE_EDITORIAL } from "@/lib/seo-service-editorial";
 import { ServiceCoverImage } from "@/components/site/ServiceCoverImage";
 import { serviceCoverFallback } from "@/lib/service-cover-fallback";
@@ -353,6 +355,9 @@ function ServicePage() {
   const isProduct = !isTrafegoPago && data.price != null && data.price > 0;
   const isSiteCreation = slug === "criacao-de-sites";
   const isSeo = slug === "seo";
+  const isLojaVirtual = slug === "loja-virtual";
+  const isAutomacaoIa = slug === "automacao-com-ia";
+  const isPersonalized = isSiteCreation || isSeo || isLojaVirtual || isAutomacaoIa;
 
   // Constrói galeria do serviço: imagem principal + imagens da galeria (sem duplicar).
   const shopImages = (() => {
@@ -369,7 +374,7 @@ function ServicePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className={`pt-6${isSiteCreation || isSeo ? " service-editorial-anchor" : ""}${isSiteCreation ? " service-font-local" : slug === "automacao-com-ia" ? " service-font-system" : ""}`}>
+      <main className={`pt-6${isPersonalized ? " service-editorial-anchor" : ""}${isSiteCreation ? " service-font-local" : slug === "automacao-com-ia" ? " service-font-system" : ""}`}>
         {isSiteCreation ? (
           <SiteCreationExperience title={data.h1} />
         ) : isSeo ? (
@@ -384,6 +389,40 @@ function ServicePage() {
                   <a href="#seo-diagnostico" className="seo-plan-link">Começar pelo diagnóstico ↗</a>
                 </div>
                 {isProduct ? <ServicePurchasePanel item={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} /> : <div className="seo-plan-consult"><p>Escopo e investimento sob consulta.</p><a href="#seo-diagnostico" className="seo-plan-link">Solicitar proposta ↗</a></div>}
+              </div>
+            </section>
+          </>
+        ) : isLojaVirtual ? (
+          <>
+            <LojaVirtualExperience title={data.h1} description={data.description} />
+            <section className="loja-plan" id="loja-contratar" aria-labelledby="loja-plan-title">
+              <div className="loja-shell loja-plan-grid">
+                <div><p className="loja-kicker">CONTRATAÇÃO EXPLÍCITA</p><h2 id="loja-plan-title">Sua loja, com escopo claro antes de contratar.</h2><p>Conheça as condições do serviço antes de contratar. O diagnóstico é gratuito, sem compra automática.</p>
+                  {priceLabel && <p>Valor do catálogo: {priceLabel}{data.pricePeriod ? `/${data.pricePeriod}` : ""}.</p>}
+                  {data.deliveryDays && <p>Prazo informado no catálogo: {data.deliveryDays}.</p>}
+                  {data.conditions && <p className="whitespace-pre-line">{data.conditions}</p>}
+                  <div className="loja-plan-actions">
+                    {isProduct ? <ProductActionGate product={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} intent={{purpose:"diagnosis",source:`product_${slug}_hero`,pagePath:`/servicos/${slug}`,placement:"hero",serviceSlug:slug}} label="Tirar dúvida sobre este serviço" variant="outline" className="w-full" /> : <ServiceCTA serviceSlug={slug} funnels={funnels} location="hero" label={data.ctaLabel} />}
+                  </div>
+                </div>
+                {isProduct ? <ServicePurchasePanel item={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} /> : <div className="loja-plan-consult"><p>Escopo e investimento sob consulta.</p><ServiceCTA serviceSlug={slug} funnels={funnels} location="detail" label={data.ctaLabel} /></div>}
+              </div>
+            </section>
+          </>
+        ) : isAutomacaoIa ? (
+          <>
+            <AutomacaoIaExperience title={data.h1} description={data.description} />
+            <section className="auto-plan" id="automacao-contratar" aria-labelledby="auto-plan-title">
+              <div className="auto-shell auto-plan-grid">
+                <div><p className="auto-kicker">CONTRATAÇÃO EXPLÍCITA</p><h2 id="auto-plan-title">Monte o seu cenário, com escopo claro.</h2><p>Conheça as condições do serviço antes de contratar. O diagnóstico é gratuito, sem compra automática — primeiro o seu processo, depois a tecnologia.</p>
+                  {priceLabel && <p>Valor do catálogo: {priceLabel}{data.pricePeriod ? `/${data.pricePeriod}` : ""}.</p>}
+                  {data.deliveryDays && <p>Prazo informado no catálogo: {data.deliveryDays}.</p>}
+                  {data.conditions && <p className="whitespace-pre-line">{data.conditions}</p>}
+                  <div className="auto-plan-actions">
+                    {isProduct ? <ProductActionGate product={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} intent={{purpose:"diagnosis",source:`product_${slug}_hero`,pagePath:`/servicos/${slug}`,placement:"hero",serviceSlug:slug}} label="Tirar dúvida sobre este serviço" variant="outline" className="w-full" /> : <ServiceCTA serviceSlug={slug} funnels={funnels} location="hero" label={data.ctaLabel} />}
+                  </div>
+                </div>
+                {isProduct ? <ServicePurchasePanel item={{slug,name:data.name,category:data.category,price:data.price!,pricePeriod:data.pricePeriod??null,imageUrl:data.imageUrl??null}} /> : <div className="auto-plan-consult"><p>Escopo e investimento sob consulta.</p><ServiceCTA serviceSlug={slug} funnels={funnels} location="detail" label={data.ctaLabel} /></div>}
               </div>
             </section>
           </>
@@ -603,7 +642,7 @@ function ServicePage() {
         )}
 
 
-        {!isSiteCreation && !isProduct && data.gallery.length > 0 && (
+        {!isSiteCreation && (!isProduct || isLojaVirtual || isAutomacaoIa) && data.gallery.length > 0 && (
           <section className="py-16">
             <div className="mx-auto max-w-6xl px-5 lg:px-8">
               <h2 className="text-2xl lg:text-3xl font-bold mb-6">Galeria</h2>
@@ -805,7 +844,7 @@ function ServicePage() {
           </div>
         </section>
 
-        {!isSiteCreation && !isSeo && (
+        {!isSiteCreation && !isSeo && !isLojaVirtual && !isAutomacaoIa && (
           <>{!isProduct && <CTA />}</>
         )}
         </div>
